@@ -34,11 +34,12 @@ KINDS = ["variable", "layer", "table", "boundary", "category", "measure", "metho
 VALUE_TYPES = ["count", "rate", "level", "ratio", "index", "flag", "code", "text", "date", "geometry"]
 TIMELINES = ["snapshot", "annual", "five-year window", "decennial", "event-based", "live", "static"]
 REQUIRED = ["id", "name", "domain", "domains", "group", "kind", "plain", "definition", "unit", "value_type", "geography", "coverage", "method", "sources", "where", "added"]
+KNOWN = set(REQUIRED) | {"how_to_read", "see_also", "caveats", "source_detail", "example", "ask", "values", "status", "has_moe"}   # every field an author can write; names that start with _ are the build's own
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
 FILEREF_RE = re.compile(r"^[A-Za-z0-9_.\-/]+:(\*|\S.*)$")
 FILE_LEVEL = {"buildings_gap.pmtiles", "visitor_economy.json", "visitor_regions.json", "visitor_air.json", "visitor_lodging.json", "operators.json", "trips.json", "trips_sa.json", "trips_su.json", "population_blocks.json", "gazetteer.json", "roads.bin",
               "housing.json", "meta.json", "registry.json", "wanted.json", "catalog.json", "catalog_index.json", "catalog_domains.json", "facility_hazards.json", "catalog_es.json", "catalog_views.json", "geo/crosswalk.json", "transit_supply.json", "population_age.json", "women_labor.json", "nightlights_monthly.json", "inflation.json", "health_conditions.json", "air_travel.json", "air_routes.json", "air_airports.json", "birds.json", "tourism_supply.json", "tourism_places.json", "cancer_types.json"}   # documented as whole files (file:*), or field by field if an author prefers
-SKIP_FILES = {"dictionary.json", "dictionary_summary.json"}   # and the files of the dictionary page made from dictionary.json (is_page_file), and the highlighter's (GLOSSARY_FILES)
+SKIP_FILES = {"dictionary.json", "dictionary_summary.json", "datapackage.json"}   # and the files of the dictionary page made from dictionary.json (is_page_file), and the highlighter's (GLOSSARY_FILES)
 
 # series variables that no author has covered yet get a domain from their catalog group (registry ids; see dictionary_src/domains.json)
 SERIES_DOMAIN = {"economy": {"Public money": "public-money", "People": "population"},
@@ -221,6 +222,10 @@ def validate(entries, sources, aliases, inv, known_ids=None, domain_ids=None):
 
         def err(msg, sev="error"):
             P.append((sev, f, i, msg))
+        for k in sorted(k for k in set(e) - KNOWN if not k.startswith("_")):   # a misspelled field would be left out of the page with no notice
+            err(f"unknown field '{k}' (the fields of an entry are in dictionary.py, KNOWN)")
+        for k in sorted(k for k, v in e.items() if not k.startswith("_") and "HANDOFF" in json.dumps(v)):   # readers see this text
+            err(f"'{k}' names HANDOFF, an internal log: state the rule itself")
         for k in REQUIRED:
             if k not in e or e[k] in (None, "", [], {}):
                 if k == "where" and isinstance(e.get("where"), dict) and "files" in e["where"]:

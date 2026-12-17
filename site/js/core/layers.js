@@ -53,13 +53,16 @@
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
       { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
       { id: 'lyQct', domain: 'housing', also: ['public-money'], key: 'qct', en: 'Qualified Census Tracts', es: 'Sectores censales cualificados', src: 'HUD', views: B },   // program_areas.py (decision 136)
+      { id: 'lyFemaHomes', domain: 'housing', also: ['hazards', 'public-money'], key: 'femahomes', en: 'Homes FEMA inspected after disasters (ZIP codes)', es: 'Viviendas inspeccionadas por FEMA tras desastres (códigos postales)', src: 'OpenFEMA', views: B },   // fema_homes.py (decision 136, H9)
     ] },
     { id: 'education', en: 'Education', es: 'Educación', icon: 'school', rows: [
       { id: 'lyLibraries', domain: 'education', also: ['communities'], key: 'libraries', en: 'Public libraries', es: 'Bibliotecas públicas', src: 'USAC E-Rate', views: B },
       { id: 'lyTractSchool', domain: 'education', key: 'tractschool', en: 'Adults with a bachelor\'s degree (census tracts)', es: 'Adultos con bachillerato universitario (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, D5 (tract_layers.py)
       { id: 'lySchools', domain: 'education', key: 'schools', en: 'Public schools', es: 'Escuelas públicas', src: 'NCES', views: B },
       { id: 'lyColleges', domain: 'education', key: 'colleges', en: 'Colleges and universities', es: 'Colegios y universidades', src: 'NCES IPEDS', views: B },   // colleges.py (decision 136)
+      { id: 'lySchoolMeasures', domain: 'education', key: 'schoolmeasures', en: 'Public schools by a measure', es: 'Escuelas públicas según una medida', src: 'NCES', views: B },   // school_measures.py (decision 136, D4)
       { id: 'lyClosedSchools', domain: 'education', key: 'closedschools', en: 'Public schools closed since 2010', es: 'Escuelas públicas cerradas desde 2010', src: 'NCES', views: B },   // closed_schools.py (decision 136)
+      { id: 'lyPrivateSchools', domain: 'education', key: 'privateschools', en: 'Private schools in the E-Rate program', es: 'Escuelas privadas en el programa E-Rate', src: 'USAC', views: B },   // private_schools.py (decision 136, D3)
     ] },
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [
       { id: 'lySurfHeat', domain: 'environment', also: ['health', 'hazards'], key: 'surfheat', en: 'Surface heat, summer mornings and nights', es: 'Calor de la superficie, mañanas y noches de verano', src: 'USGS Landsat', views: B },   // the 60 m image of heat.py (decision 88)
@@ -77,6 +80,7 @@
       { id: 'lyLanduse', domain: 'environment.land', also: ['housing'], key: 'landuse', en: 'Land Use Plan (2015)', es: 'Plan de Uso de Terrenos (2015)', src: 'Junta de Planificación', views: B },
       { id: 'lySoil', domain: 'environment.land', also: ['hazards'], key: 'soil', en: 'Soils', es: 'Suelos', src: 'USDA NRCS SSURGO', views: B },
       { id: 'lyLandcover', domain: 'environment.land', also: ['environment'], key: 'landcover', en: 'Land cover', es: 'Cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first: the 3D view has no land cover layer yet' },
+      { id: 'lyLandcoverChange', domain: 'environment.land', also: ['environment'], key: 'landchange', en: 'Land cover change', es: 'Cambio en la cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first, like the land cover layer' },
       { id: 'lySlope', domain: 'environment.land', also: ['hazards'], key: 'slope', en: 'Slope', es: 'Pendiente', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
       { id: 'lyContours', domain: 'environment.land', key: 'contours', en: 'Contour lines', es: 'Curvas de nivel', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
     ] },

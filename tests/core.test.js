@@ -10,6 +10,7 @@ const { flat } = require('./golden_flat.js');
 
 globalThis.fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });   // the page's fmt, in English
 const core = (n) => require(path.join(__dirname, '..', 'site', 'js', 'core', n + '.js'));
+const haveData = (...f) => f.every(x => fs.existsSync(path.join(__dirname, '..', 'site', 'data', x)));
 const readData = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', f), 'utf8'));
 const sha = (v) => crypto.createHash('sha1').update(JSON.stringify(v)).digest('hex');
 const reliability = core('reliability'), palettes = core('palettes'), classify = core('classify'), time = core('time'), stats = core('stats'), normalize = core('normalize'), format = core('format'), engine = core('engine'), adapters = core('adapters'), legend = core('legend'), stackLegend = core('stack'), panel = core('panel'), popup = core('popup'), datasets = core('datasets'), composite = core('composite'), minimap = core('minimap');
@@ -798,6 +799,63 @@ test('reliability: the municipalities flagged in real survey series match an ind
   assert.strictEqual(X.reliability(layerOf(X, 'qcew_jobs').L, null).n.flagged, 0, 'no evaluation, no flags');
   assert.strictEqual(X.reliability(layerOf(X, 'qcew_jobs', { norm: 'per1000' }).L, layerOf(X, 'qcew_jobs').ev).moe, null, 'a series without margins has none to flag');
 });
+test('reliability: a survey share of exactly 100% with no margin is flagged; any other value with no margin is counted, not flagged', () => {
+  const w = reliability.isWhole;
+  assert.deepStrictEqual([w(100, null, '%'), w(100, 0, '%'), w(100, undefined, '%'), w(100, 4, '%'), w(99.9, null, '%'), w(100, null, ''), w(null, null, '%')], [true, true, true, false, false, false, false]);
+  const Y = engine.create(); Y.setGeo(['a', 'b', 'c', 'd', 'e', 'p'], ['A', 'B', 'C', 'D', 'E', 'PR'], [1, 1, 1, 1, 1, 5]);
+  Y.add({ key: 's', label: 'S', group: 'g', unit: '%', d: 1, type: 'rate', years: { 2014: [10, 20, 100, 50, 5, 20], 2020: [100, 20, 10, 50, null, 25] }, moe: { 2014: [1, 1, null, 1, 1, 1], 2020: [null, null, 1, 40, null, 1] } });
+  Y.add({ key: 'n', label: 'N', group: 'g', unit: '', d: 0, type: 'count', years: { 2020: [100, 100, 5, 5, 5, 215] }, moe: { 2020: [null, 1, 1, 1, 1, 1] } });
+  Y.add({ key: 'q', label: 'Q', group: 'g', unit: '%', d: 1, type: 'rate', years: { 2020: [100, 20, 10, 50, null, 25] } });
+  const at = (k, o) => { const { L, ev } = layerOf(Y, k, o); return { r: Y.reliability(L, ev), n: reliability.notes(Y, L, ev) }; };
+  const s = at('s', { norm: 'value' });
+  assert.deepStrictEqual([s.r.whole, s.r.bare, s.r.flagged], [[true, false, false, false, false], [false, true, false, false, false], [true, false, false, true, false]], 'no estimate (E) is neither');
+  assert.deepStrictEqual(s.n.map(x => [x.kind, x.n, x.swatch, x.label]), [['moe', 1, 'hatch', 'Hatched: margin of error above 30% of the estimate'], ['whole', 1, 'hatch', 'Hatched: a share of exactly 100%, with no margin of error'], ['bare', 1, null, '1 value has no margin of error, so it is not marked']]);
+  const one = layerOf(Y, 's', { norm: 'value' }); assert.deepStrictEqual(reliability.notes(Y, one.L, one.ev, (i) => i === 0).map(x => [x.kind, x.n]), [['whole', 1]], 'counted within a region');
+  const es = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'i18n_src', 'es', 'reliability.json'), 'utf8'))['{n} value has no margin of error, so it is not marked'];
+  assert.ok(Array.isArray(es) && es.length === 2 && /valores no tienen/.test(es[1]), 'Spanish has one form for one value and another for more');
+  assert.deepStrictEqual(at('s', { norm: 'value', mode: 'symbol' }).n.map(x => x.swatch), ['dash', 'dash', null]);
+  assert.deepStrictEqual(at('s', { norm: 'change' }).r.whole, [true, false, true, false, false], 'a change: either of its two years');
+  assert.deepStrictEqual([at('n', { norm: 'value' }).r.n.whole, at('n', { norm: 'value' }).r.n.bare], [0, 1], 'a count of 100 is not a share');
+  assert.deepStrictEqual(at('q', { norm: 'value' }).n, [], 'a series that is not a survey has no margins to miss');
+  assert.ok(reliability.cautions(Y.V.s).some(c => c.kind === 'noMargin') && !reliability.cautions(Y.V.q).some(c => c.kind === 'noMargin'));
+});
+test('reliability: the municipios with no margin in the published survey series are counted in the legend and not hatched', { skip: !haveData('population_series.json') }, () => {
+  const X = realEngine(); adapters.seriesFile(X, readData('population_series.json'), { dict: 'population.', group: 'Population · ' });
+  const { L, ev } = layerOf(X, 'acs_female_pct', { norm: 'value' }), v = X.V.acs_female_pct;
+  const want = v.years[ev.y].slice(0, 78).filter((x, i) => x != null && v.moe[ev.y][i] == null).length;
+  assert.ok(want > 0);
+  const html = stackLegend.blocks(X, [L], { 1: ev }, false).join('');
+  assert.ok(html.includes(`<div class="el-note">${want} values have no margin of error, so they are not marked</div>`), html.slice(-400));
+  assert.strictEqual(X.reliability(L, ev).n.whole, 0);
+  for (const k of ['bachelors_pct', 'acs_no_hs_pct']) {   // their total is fixed too, but the part that was surveyed has a margin (housing_series.fixed_total)
+    const b = layerOf(X, k, { norm: 'value' });
+    assert.strictEqual(X.reliability(b.L, b.ev).n.bare, 0, k);
+    assert.ok(!/no margin of error/.test(stackLegend.blocks(X, [b.L], { 1: b.ev }, false).join('')), k);
+  }
+});
+/** The legend of the barrio map (js/econ_level.js) for layer L of engine X: the page's script run with a stand-in for Leaflet. The tooltip of each barrio is kept in `tips`. */
+async function barrioLegend(X, L, tips = {}) {
+  const none = () => {}, box = { style: {}, querySelector: () => null }, fc = readData('barrios.geojson');
+  const layer = { setStyle: none, addTo: none, clearLayers() { return layer; }, addData: none }, t = (s, v = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const c = { Core: { reliability, classify, palettes }, E: X, EC: { V: X.V, year: null, layers: [L], sources: {} }, T: t, esc: (s) => String(s), fmt: (n, d) => Number(n).toFixed(d || 0), I18N: { lang: 'en' }, toast: none, ecHatch: none, ecRender: none,
+    ECON: { loadLevel: async () => {} }, getJson: async () => fc, map: { getPane: () => box, hasLayer: () => true, removeLayer: none },
+    L: { svg: none, geoJSON: (d, o) => { if (d) for (const f of d.features) o.onEachFeature(f, { bindTooltip: (fn) => { tips[f.properties.geoid] = fn; } }); return layer; } } };
+  c.window = c;
+  const el = require('node:vm').runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'econ_level.js'), 'utf8') + ';EconLevel', c);
+  await el.ensure(L); el.draw(L);
+  return el.legend(L);
+}
+test('reliability: the barrio map hatches a share of exactly 100% with no margin, in a legend row of its own', { skip: !haveData('acs_barrio.json', 'barrios.geojson') }, async () => {
+  const d = readData('acs_barrio.json'), v = d.vars.find(x => x.key === 'poverty_pct'), y = String(Math.max(...d.windows)), a = v.years[y], m = v.moe[y];
+  const wide = a.filter((x, i) => reliability.isUnreliable(x, m[i])).length, whole = a.filter((x, i) => reliability.isWhole(x, m[i], '%')).length;
+  assert.strictEqual(whole, a.filter((x, i) => x != null && m[i] == null).length, 'every poverty rate with no margin is a share of exactly 100%');
+  const X = realEngine(), L = X.makeLayer('poverty_pct', 'fill', { norm: 'value' }, []); L.id = 1; adapters.levelFile(X, d, { level: 'barrio' });
+  const tips = {}, as = await barrioLegend(X, L, tips), pct = await barrioLegend(X, { ...L, norm: 'pctile' });
+  assert.ok(as.includes(`less reliable (margin of error above 30%)<small>${wide}</small>`) && as.includes(`less reliable (exactly 100%, with no margin of error)<small>${whole}</small>`), as);
+  const tip = tips[d.geo.ids[a.findIndex((x, i) => x === 100 && m[i] == null)]]();
+  assert.ok(tip.includes('less reliable: a share of exactly 100%, with no margin of error') && !tip.includes('±'), tip);
+  assert.ok(!/row rel|no margin of error/.test(pct), 'the barrio at percentile 100 is not a share of 100%');
+});
 test('reliability: a rate of a count of fewer than 10 is flagged, a raw count is not', () => {
   const X = exposureEngine(false);
   for (const [k, n] of [['exp_slr_3ft_hu', 10], ['exp_slr_3ft_pop', 2], ['exp_flood_sfha_hu', 3], ['exp_flood_sfha_pop', 0]]) {
@@ -1440,7 +1498,6 @@ test('levelTable: the CSV by area marks the less reliable values and says why a 
   assert.strictEqual(adapters.levelTable(X, 'acs_x', 'barrio'), null, 'a level the dataset does not have');
   assert.strictEqual(adapters.levelTable(X, 'not_a_dataset', 'tract'), null);
 });
-const haveData = (...f) => f.every(x => fs.existsSync(path.join(__dirname, '..', 'site', 'data', x)));
 test('landslide by barrio: only the 15 barrios the map does not cover are "not mapped"; the 3 with no residents in 2020 say so', { skip: !haveData('landslide_series.json', 'landslide_barrio.json') }, () => {
   const X = realEngine(); adapters.snapshotFile(X, readData('landslide_series.json'), { dict: 'landslide.' }); adapters.levelFile(X, readData('landslide_barrio.json'), { level: 'barrio' });
   const s = X.series({ key: 'ls_res_high_pct' }, null, 'barrio'), empty = s.values.filter(x => x == null).length, own = s.flags.why.filter(Boolean);

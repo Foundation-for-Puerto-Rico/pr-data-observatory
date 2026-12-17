@@ -45,7 +45,7 @@
   "credit": "Source: Overture Maps Foundation, overturemaps.org, Places theme, release 2026-11-18.0, accessed 11 December 2026 (Meta, Microsoft, Foursquare, AllThePlaces and others). Foursquare records: © Foursquare Labs, Inc., Apache License 2.0, transformed to the Overture schema",
   "access": "The overturemaps command-line tool downloads the Places theme from Overture's public cloud-hosted files, cut to a box around Puerto Rico (west -67.97, south 17.85, east -65.20, north 18.57). The tourism places come from Overture release 2026-11-18.0, downloaded on 11 December 2026 (places_refresh.py). The distance to essentials and the jobs within reach were built with release 2026-10-21.0.",
   "cadence": "Overture releases the Places theme every month. The observatory checks for a new release every week. It renews the tourism places after a person has read the new listings against the privacy rule and Overture's attribution page against the licenses (refresh unit places).",
-  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published).",
+  "used_for": "Every tourism place on the maps (name, category, location, address, website, confidence score and source dataset) and every count, density and exposure figure built from those places. Also the road distance from where residents live to the nearest supermarket, food store, pharmacy and bank or cooperativa, by barrio and municipio (essentials_series.json, essentials_barrio.json; only the distances, never the shops). Also, to spread each municipio's jobs over its business places in the estimate of jobs within reach (jobs_reach_series.json; no place is published). Also the point of each private school and each public library of the E-Rate program on the map (private_schools.geojson, libraries.geojson), and, for the road distance to a library, the libraries that the map does not draw (only the distances, never the places).",
   "terms_note": "The license depends on who contributed the record: CDLA-Permissive-2.0 for Meta, Microsoft and others, Apache 2.0 for Foursquare and CC0 1.0 for AllThePlaces. From release 2026-11-18.0 the observatory publishes 34,668 listings. The listed source is Meta for 34,099, Microsoft for 239, Foursquare for 220, AllThePlaces for 100, Uberall for 6 and OpenTravel Alliance for 4; the last two also carry the CDLA-Permissive-2.0. Overture's other themes (Buildings, Divisions, Transportation) use ODbL; the observatory also uses Buildings, under its own source card (overture_buildings). Overture suggests citing 'Overture Maps Foundation, overturemaps.org' with the access date. Foursquare's notice asks anyone who uses its records to keep attribution to Foursquare (including the full text of its NOTICE.txt), to give recipients a copy of the Apache 2.0 license and to mark any changes; Overture's attribution page carries Foursquare's copyright line. The CDLA-Permissive-2.0 asks anyone who shares the data to make the text of the license available with it, and sets no conditions on the results of an analysis. The observatory carries the three license texts and Foursquare's notice, followed by FPR's notice of changes, in its licenses folder; a notice there says in plain language what to do when copying or sharing the list (links above). A refresh stops when a record carries a license that is not one of these three. Listings are third-party business records, not an official register. FPR classifies and de-duplicates them. Phone numbers, emails and social-media links are not published.",
   "verified": {
    "date": "2026-12-11",
@@ -320,7 +320,7 @@
   "credit": "Source: US Census Bureau, TIGERweb (2010 and 2020 Census counts, 2020 Census blocks, 2023 generalized boundaries)",
   "access": "ArcGIS REST services (public web services that return map data on request) on tigerweb.geo.census.gov, no key, always filtered to STATE='72'. 2020 Census Counties (layer 82) give each municipio's population, housing units and area. Generalized_ACS2023 Counties 500K (layer 11) give the shoreline-clipped boundaries drawn on the maps. 2010 Census Counties (layer 100) give 2010 population. 2020 Census Blocks (layer 10) give block population. Generalized_ACS2023 County Subdivisions 500K (layer 7) give barrio outlines. 2020 Census Tracts (layer 6), Block Groups (layer 8) and County Subdivisions (layer 20) give each unit's name, land area, residents and housing units; the county subdivision outlines at full resolution place each census block in its barrio (geo.py). Layer 10 also gives each block's 15-digit id, housing units and land area.",
   "cadence": "The Census Bureau issues these layers by vintage (the 2010 and 2020 censuses, and 2023 generalized boundaries), so they do not change between vintages. The observatory keeps one snapshot, downloaded on 1 October 2026 (the tract, block group and county subdivision tables and the block ids on 6 October 2026), and renews it only when FPR rebuilds the data (a new snapshot).",
-  "used_for": "Municipality and barrio boundaries, the 2010 and 2020 population and housing-unit counts per municipality, the block population behind the transit coverage figures, and the municipality of each place and stop. The 2020 geography crosswalk (units, parents, residents and housing units of each unit, barrio-to-tract weights) and the block ids and housing units behind it.",
+  "used_for": "Municipality and barrio boundaries, the 2010 and 2020 population and housing-unit counts per municipality, the block population behind the transit coverage figures, and the municipality of each place and stop. The 2020 geography crosswalk (units, parents, residents and housing units of each unit, barrio-to-tract weights) and the block ids and housing units behind it. The ZIP Code Tabulation Areas of the Homes FEMA inspected map layer (fema_homes_zip.geojson).",
   "terms_note": "The Census Bureau's TIGER/Line technical documentation says copyright protection is not available for works of the US Government and asks users to cite the Census Bureau as the source. The Bureau's citation page adds that conclusions drawn from any analysis of the data are the sole responsibility of the performing party. FPR's use of these data is not endorsed by the Census Bureau. The 2020 layer's legal boundaries include coastal water (they reach 3 nautical miles out), so the maps and point lookups use the shoreline-clipped generalized boundaries instead. Barrios are Census county subdivisions. The observatory does not use parcel (catastro) data from CRIM, the Centro de Recaudación de Ingresos Municipales (Municipal Revenue Collection Center).",
   "verified": {
    "date": "2026-10-06",
@@ -532,6 +532,47 @@
    "en": "FEMA's own project and subapplication records. Authoritative for Public Assistance and Hazard Mitigation dollars by applicant or benefiting municipio; COR3 and USAspending report the same obligations and are never added to them."
   }
  },
+ "openfema_housing_assistance": {
+  "id": "openfema_housing_assistance",
+  "kind": "data",
+  "name": "FEMA — OpenFEMA Housing Assistance Program Data (owners and renters)",
+  "publisher": "Federal Emergency Management Agency (FEMA)",
+  "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+  "more_links": [
+   {
+    "label": "OpenFEMA terms and conditions",
+    "url": "https://www.fema.gov/about/openfema/terms-conditions"
+   },
+   {
+    "label": "Housing Assistance Program Data, Owners, v2",
+    "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2"
+   },
+   {
+    "label": "Housing Assistance Program Data, Renters, v2",
+    "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-renters-v2"
+   },
+   {
+    "label": "Disaster Declarations Summaries, v2",
+    "url": "https://www.fema.gov/openfema-data-page/disaster-declarations-summaries-v2"
+   }
+  ],
+  "licence": "US Government work; OpenFEMA terms apply",
+  "licence_class": "open",
+  "licence_url": "https://www.fema.gov/about/openfema/terms-conditions",
+  "credit": "Source: Federal Emergency Management Agency (FEMA), OpenFEMA API v2 (https://www.fema.gov/api/open/v2/): Housing Assistance Program Data - Owners and - Renters, and Disaster Declarations Summaries, retrieved 15 December 2026. This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).",
+  "access": "OpenFEMA API, version 2 (https://www.fema.gov/api/open/v2/), no key, read 1,000 rows at a time: HousingAssistanceOwners and HousingAssistanceRenters (state eq 'PR'), DisasterDeclarationsSummaries (used to date each disaster), PublicAssistanceFundedProjectsDetails (stateNumberCode eq '72') and HmaSubapplications (subapplicantStateAbbreviation eq 'PR').",
+  "cadence": "FEMA refreshes its housing and public assistance datasets daily, and the declarations about every 20 minutes. The observatory reads them only when FPR rebuilds the data (a new snapshot) and keeps a copy between rebuilds, so its figures can differ from FEMA's current data.",
+  "used_for": "The Homes FEMA inspected after disasters map layer (fema_homes_zip.geojson): registrations, inspected homes by damage and aid approved, by disaster and ZIP code.",
+  "terms_note": "OpenFEMA's terms ask users to name the endpoint (with its version) and the date and time the data were retrieved. They also ask users to include this statement: 'This product uses the Federal Emergency Management Agency's OpenFEMA API, but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).' The terms limit use to statistical research or as a reporting record, bar re-identifying people, and bar using the data to decide anyone's eligibility for benefits. FEMA says the housing and project figures come from its case systems, not its official financial systems, and can differ slightly from USAspending. Housing records are aggregated and non-personal. A large part of Public Assistance is recorded as statewide and cannot be placed in a municipality: in the 2026-10 snapshot, the statewide share of each declaration year's obligations ranges from 11% (2010) to 88% (2009).",
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "FEMA's own count of registrations for Individual Assistance, inspections and aid approved, summed by FEMA by disaster, county, city and ZIP code. Authoritative for those counts; it holds only households that registered."
+  }
+ },
  "hrsa_sites": {
   "id": "hrsa_sites",
   "kind": "data",
@@ -555,7 +596,7 @@
   "access": "Direct download of one CSV file from data.hrsa.gov (all states and territories); no key. The build streams the file, keeps the Puerto Rico rows (Site State Abbreviation = PR) and only seven columns (status, type, location type, county code, state, record date), and drops names, addresses, telephone numbers, web addresses and coordinates before anything is written to disk.",
   "cadence": "HRSA says it refreshes the file daily. The observatory keeps one snapshot (6 October 2026) and renews it only when FPR rebuilds the data (python health_series.py).",
   "used_for": "Counts of permanent health center sites and of mobile vans in each municipality (health_series.json: hc_sites, hc_vans).",
-  "terms_note": "HRSA's download page lists \"Usage limitations: None\" for this file. Data.gov's record for it gives the license as CC0 1.0 (\"No rights reserved. This data is in the public domain.\") but lists only the Excel version of the file; the build reads the CSV. Data.gov's record for the HRSA Data Warehouse as a whole names the Open Database License 1.0 (credit and share-alike) and says its portal offers downloadable data files on health center sites, so the same doubt as for the shortage-area files applies. The observatory treats the file as open, credits HRSA in the dataset window, the data dictionary and the About tab, and HANDOFF decision 38 asks the owner whether to ask HRSA to confirm the terms in writing. It publishes counts for each municipality only and never names, addresses, telephone numbers, web addresses or coordinates.",
+  "terms_note": "HRSA's download page lists \"Usage limitations: None\" for this file. Data.gov's record for it gives the license as CC0 1.0 (\"No rights reserved. This data is in the public domain.\") but lists only the Excel version of the file; the build reads the CSV. Data.gov's record for the HRSA Data Warehouse as a whole names the Open Database License 1.0 (credit and share-alike) and says its portal offers downloadable data files on health center sites, so the same doubt as for the shortage-area files applies. The observatory treats the file as open, credits HRSA in the dataset window, the data dictionary and the About tab. It publishes counts for each municipality only and never names, addresses, telephone numbers, web addresses or coordinates.",
   "verified": {
    "date": "2026-10-07",
    "status": "link-works-licence-unclear"
@@ -601,7 +642,7 @@
   "access": "Direct download of three CSV files from data.hrsa.gov (one for each discipline, all states and territories); no key. The build streams each file, keeps the Puerto Rico rows (Primary State or Common State = PR) and sixteen columns (status, designation type, score, practitioners in place and needed, population, county code and the like), and drops the names of the designations before anything is written to disk.",
   "cadence": "HRSA says it refreshes the files daily; designations change when HRSA reviews them and when withdrawals are published in the Federal Register, generally once a year. The observatory keeps one snapshot (6 October 2026) and renews it only when FPR rebuilds the data (python health_series.py).",
   "used_for": "Priority score, practitioners still needed and share of need met of the area-level shortage designations in each municipality, for primary care, dental health and mental health (health_series.json).",
-  "terms_note": "HRSA's download page lists \"Usage limitations: None\" for these files. Data.gov's record for the Shortage Designation Management System (published by HRSA's Bureau of Health Workforce; a file entry is dated 3 September 2026 and Data.gov last crawled the record on 28 September 2026) lists the three files and gives the license as CC0 1.0 and the rights statement \"No rights reserved. This data is in the public domain.\" It also sets the access level \"restricted public\" (the federal metadata schema defines it as \"available under certain use restrictions\") and marks every file \"Restricted - Partly\": the record contradicts itself, which is why the source is marked link-works-license-unclear. Data.gov's record for the HRSA Data Warehouse as a whole (modified 26 July 2023, last crawled 10 September 2026) names the Open Database License 1.0, which asks for credit and share-alike, and says the portal offers downloadable data files on health center sites and shortage areas, so it may cover these files too: if it applied, the credit line would need to say so. The observatory treats the files as open, credits HRSA in the dataset window, the data dictionary and the About tab, and HANDOFF decision 38 asks the owner whether to ask HRSA to confirm the terms in writing. The observatory publishes counts for each municipality only and never names, addresses, telephone numbers, web addresses or coordinates. HRSA warns that its formulas count certain practitioners only: primary care physicians (not nurse practitioners or physician assistants), dentists, and, for every mental health designation of Puerto Rico, psychiatrists (not psychologists, social workers or other providers).",
+  "terms_note": "HRSA's download page lists \"Usage limitations: None\" for these files. Data.gov's record for the Shortage Designation Management System (published by HRSA's Bureau of Health Workforce; a file entry is dated 3 September 2026 and Data.gov last crawled the record on 28 September 2026) lists the three files and gives the license as CC0 1.0 and the rights statement \"No rights reserved. This data is in the public domain.\" It also sets the access level \"restricted public\" (the federal metadata schema defines it as \"available under certain use restrictions\") and marks every file \"Restricted - Partly\": the record contradicts itself, which is why the source is marked link-works-license-unclear. Data.gov's record for the HRSA Data Warehouse as a whole (modified 26 July 2023, last crawled 10 September 2026) names the Open Database License 1.0, which asks for credit and share-alike, and says the portal offers downloadable data files on health center sites and shortage areas, so it may cover these files too: if it applied, the credit line would need to say so. The observatory treats the files as open, credits HRSA in the dataset window, the data dictionary and the About tab. The observatory publishes counts for each municipality only and never names, addresses, telephone numbers, web addresses or coordinates. HRSA warns that its formulas count certain practitioners only: primary care physicians (not nurse practitioners or physician assistants), dentists, and, for every mental health designation of Puerto Rico, psychiatrists (not psychologists, social workers or other providers).",
   "verified": {
    "date": "2026-10-07",
    "status": "link-works-licence-unclear"
@@ -2052,7 +2093,7 @@
   },
   "credit": "Source: Urban Institute, Education Data Portal, Common Core of Data school directory, National Center for Education Statistics; downloaded October 2026, under the ODC Attribution License",
   "access": "The portal's public API (no key), one request per school year for Puerto Rico (fips=72). The build keeps ten columns (school id, year, county, status, type, level, students, teachers, charter, virtual) and drops names, addresses, telephone numbers and coordinates before anything is written to disk.",
-  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory.",
+  "used_for": "Public schools open, students, teachers, students per teacher and closures in each municipality, every school year since 2010 (education_series.json: sch_open, sch_enroll, sch_teachers, sch_ptr, sch_closed). Also the Public schools closed since 2010 map layer (closed_schools.geojson, closed_schools.py), which keeps the names and points of the directory. Also the students per teacher and the five-year change of each school in the Public schools by a measure map layer (school_measures.geojson).",
   "authority": "secondary",
   "lineage": {
    "en": "The Urban Institute's Education Data Portal republishes the Common Core of Data of the National Center for Education Statistics (NCES), the publisher of record. The observatory reads the portal's copy."
@@ -2742,15 +2783,44 @@
   "licence_class": "open",
   "licence_url": "https://opendata.usac.org/E-rate/E-Rate-Supplemental-Entity-Information/7i5i-83qf",
   "credit": "Source: Universal Service Administrative Company, E-Rate Supplemental Entity Information",
-  "access": "Socrata API (no key), physical_state = 'PR' and entity_type = 'Library', asking only for the entity number and name, type, status, city, county, state, the public, main, bookmobile and kiosk flags and the point. Contacts, telephone, e-mail, web address and street address are never requested.",
+  "access": "Socrata API (no key), physical_state = 'PR' and entity_type = 'Library' (for private schools: 'School' and private_school = 'Yes'), asking only for the entity number and name, type, status, city, county, state, the public, main, bookmobile and kiosk flags and the point. Contacts, telephone, e-mail, web address and street address are never requested.",
   "cadence": "USAC updates the dataset daily (2026-10-16 on 2026-10-17). The observatory re-reads it when the data are rebuilt (python facilities.py --refresh usac).",
-  "used_for": "Public libraries on the 2D map (libraries.geojson) and their count in each municipio (facility_series.json: libraries). Also the road distance to the nearest library, by barrio and municipio (essentials_series.json, essentials_barrio.json).",
-  "terms_note": "IMLS's Public Libraries Survey has no Puerto Rico rows, so USAC's list is the only machine-readable national source. In Puerto Rico it includes community technology centers and other community libraries registered as public libraries. Some of USAC's points fall in another town: those libraries are counted in the municipio of their address and not drawn. A few names carry a telephone number, which the build removes.",
+  "used_for": "Public libraries on the 2D map (libraries.geojson) and their count in each municipio (facility_series.json: libraries). Also the road distance to the nearest library, by barrio and municipio (essentials_series.json, essentials_barrio.json). Also which schools are private, and the municipio of their address, for the Private schools in the E-Rate program map layer (private_schools.geojson).",
+  "terms_note": "IMLS's Public Libraries Survey has no Puerto Rico rows, so USAC's list is the only machine-readable national source. In Puerto Rico it includes community technology centers and other community libraries registered as public libraries. USAC's points are often wrong in Puerto Rico (tested on 2026-12-16: half of those that could be compared stood more than 0.5 km from the place of the same name), so each library is drawn at its place in Overture Maps, and one with no sure place is counted in the municipio of its address and not drawn. A few names carry a telephone number, which the build removes.",
   "verified": {
    "date": "2026-10-17",
    "status": "link-works"
   },
   "authority": "authoritative"
+ },
+ "usac_erate_requests": {
+  "id": "usac_erate_requests",
+  "kind": "data",
+  "name": "USAC — E-Rate Recipient Details And Commitments (open data)",
+  "publisher": "Universal Service Administrative Company (USAC), for the Federal Communications Commission's E-Rate program",
+  "url": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9",
+  "more_links": [
+   {
+    "label": "Socrata API (the build reads it)",
+    "url": "https://opendata.usac.org/resource/avi8-svp9.json"
+   }
+  ],
+  "licence": "Public Domain (stated on the dataset)",
+  "licence_class": "open",
+  "licence_url": "https://opendata.usac.org/E-rate/E-Rate-Recipient-Details-And-Commitments/avi8-svp9",
+  "credit": "Source: Universal Service Administrative Company, E-Rate Recipient Details And Commitments",
+  "access": "Socrata API (no key), ros_physical_state = 'PR' and ros_entity_type = 'School', asking only for each school's entity number and the newest funding year of a request that names it. Contacts and amounts are never requested.",
+  "cadence": "USAC updates the dataset daily; a funding year's requests arrive mostly in its filing window, early in the year. The freshness check counts the private schools named in requests every 30 days.",
+  "used_for": "Which private schools a recent E-Rate request names, for the Private schools in the E-Rate program map layer (private_schools.geojson).",
+  "terms_note": "The dataset states Public Domain. It holds one row for each recipient and line of a request from funding year 2016 on, funded or not; the observatory reads only which schools are named and in which year.",
+  "verified": {
+   "date": "2026-12-15",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "USAC's own record of the requests for E-Rate discounts (FCC Form 471) and of the schools and libraries each one names. Authoritative for who is named in a request; it is not a list of every school."
+  }
  },
  "irs_eo_bmf": {
   "id": "irs_eo_bmf",
@@ -2847,7 +2917,7 @@
   "licence": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty",
   "licence_class": "open",
   "licence_url": "https://edg.epa.gov/EPA_Data_License.html",
-  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024), downloaded October 2026",
+  "credit": "Source: US EPA, Toxics Release Inventory, Basic Data File for Puerto Rico (reporting year 2024 for the count of facilities, 2025 for the pounds released), downloaded October and December 2026",
   "access": "Envirofacts' download service (no key): the Basic Data File of Puerto Rico for the newest reporting year EPA has published (the build tries this year and the three before). One row per chemical; the build keeps one row per facility with its TRI id, name, industry sector, reporting year and point. Street addresses, parent companies and the rest are dropped as the file is read.",
   "cadence": "EPA publishes a reporting year's data the following summer and revises it later. The observatory re-reads it when the conditions unit is rebuilt (python conditions.py --refresh tri).",
   "used_for": "TRI facilities in each barrio and municipio (conditions_series.json and conditions_barrio.json: epa_tri). Pounds of toxic chemicals released, in total and to the air, in each municipio (infrastructure_series.json: tri_release_lb, tri_air_lb). No name or point is published.",
@@ -3399,7 +3469,7 @@
   },
   "licence_url": "https://www.fac.gov/data/",
   "credit": "Source: Federal Audit Clearinghouse, US General Services Administration, single audits of the municipio governments",
-  "access": "FAC API (https://api.fac.gov), with a free api.data.gov key in the X-Api-Key header (FAC_API_KEY, HANDOFF decision 70; the only key the build uses, never stored in the repository or published). One request to the general table for every Puerto Rico audit (auditee_state PR, without the contact fields), then one request to the federal_awards table per fiscal year for the municipio governments' audits (first downloaded 2026-10-31).",
+  "access": "FAC API (https://api.fac.gov), with a free api.data.gov key in the X-Api-Key header (FAC_API_KEY; the only key the build uses, never stored in the repository or published). One request to the general table for every Puerto Rico audit (auditee_state PR, without the contact fields), then one request to the federal_awards table per fiscal year for the municipio governments' audits (first downloaded 2026-10-31).",
   "cadence": "An audit is due 30 days after the auditor's report or nine months after the fiscal year ends, whichever is first, and many are late. The FAC holds audits of fiscal years 2016 onward; in the 2026-10 snapshot the observatory holds municipal fiscal years 2016 to 2025. It re-reads the list of audits only when FPR rebuilds the data (economy_series.py --fac --refresh), and downloads award lines only for fiscal years with new audits.",
   "used_for": "Federal money spent by each municipio government in its fiscal year, in total, received directly or through a pass-through entity, and by federal agency (economy_series.json).",
   "terms_note": "The FAC data page states that the data it collects are free to use and in the public domain (checked 2026-10-31). Audits of fiscal years 2016 to 2022 were migrated from the Census Bureau's clearinghouse to GSA in federal fiscal year 2024. The general table also holds the names, e-mail addresses and phone numbers of auditee and auditor contacts; the build never requests those fields.",
@@ -3556,7 +3626,7 @@
   "licence_class": "open",
   "licence_url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance",
   "credit": "Source: NASA Black Marble, VNP46A3 collection 2 (https://doi.org/10.5067/VIIRS/VNP46A3.002), LAADS DAAC; Román, M.O., et al., 2018, NASA's Black Marble nighttime lights product suite, Remote Sensing of Environment 210, 113–143, https://doi.org/10.1016/j.rse.2018.03.017",
-  "access": "LAADS DAAC lists the files openly; a download needs a free NASA Earthdata login. The build reads one user token from the EARTHDATA_TOKEN environment variable (a GitHub Actions secret) and sends it only to LAADS; the site never calls NASA and visitors need no login (HANDOFF decision 75). One HDF5 file a month for tile h11v07, which holds all of Puerto Rico (about 70 MB); the build keeps a summary for each area and deletes the file. No image is published.",
+  "access": "LAADS DAAC lists the files openly; a download needs a free NASA Earthdata login. The build reads one user token from the EARTHDATA_TOKEN environment variable (a GitHub Actions secret) and sends it only to LAADS; the site never calls NASA and visitors need no login. One HDF5 file a month for tile h11v07, which holds all of Puerto Rico (about 70 MB); the build keeps a summary for each area and deletes the file. No image is published.",
   "cadence": "NASA posts each month about seven weeks after it ends. The observatory reads the new months when FPR runs the build (python nightlights.py, or the Night-time lights workflow).",
   "used_for": "The mean night-time radiance and the share of pixels of poor quality or gap-filled, by month (2012-01 to 2026-09) and by year (2012-2025), for the 78 municipios, the 901 barrios and Puerto Rico (nightlights_series.json, nightlights_barrio.json, nightlights_monthly.json). Also the months for night-time light to come back after Hurricanes María and Fiona, and the lowest month after each, by barrio and municipio (storm_recovery_series.json, storm_recovery_barrio.json).",
   "terms_note": "NASA's data use guidance says data from NASA-led missions are CC0 unless marked otherwise, places no restriction on their use and strongly urges users to cite them; it also asks that NASA be acknowledged as the source and that use not suggest endorsement. The observatory will cite the product's DOI and Román et al. (2018) wherever the figures appear. The login is NASA's condition for downloading, not a license term.",
@@ -4238,7 +4308,7 @@
   "licence_class": "unstated",
   "licence_url": "https://energia.pr.gov/",
   "credit": "Source: LUMA Energy, filings with the Puerto Rico Energy Bureau (cases NEPR-MI-2019-0016 and NEPR-MI-2019-0007)",
-  "access": "Excel files linked from the Energy Bureau's case pages, no key: Exhibit 2 of the distributed generation data (quarterly) and the monthly metrics workbook 'Resumen Metricas Master'. energy_series.py reads the case pages for the newest file names. LUMA's own website bars automated access and is not used (HANDOFF decision 104 (d)).",
+  "access": "Excel files linked from the Energy Bureau's case pages, no key: Exhibit 2 of the distributed generation data (quarterly) and the monthly metrics workbook 'Resumen Metricas Master'. energy_series.py reads the case pages for the newest file names. LUMA's own website bars automated access and is not used.",
   "cadence": "Metrics monthly; distributed generation data quarterly. The observatory rebuilds energy.json when a new file is filed (python energy_series.py --refresh).",
   "used_for": "The Energy in Puerto Rico page (energy.json): production by source since 2010, rooftop solar, batteries, electricity sales and smart meters by municipio, rooftop solar by district and SAIDI.",
   "terms_note": "energia.pr.gov states no terms of use and its robots.txt blocks only /wp-admin/ (checked 2026-11-13). The figures are LUMA's totals by month, municipio or district: no customer, address or installation.",
@@ -5505,7 +5575,7 @@
   "kind": "data",
   "name": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)",
   "publisher": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
-  "url": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+  "url": "https://energia.pr.gov/numero_orden/nerp-mi-2020-0001/",
   "more_links": [
    {
     "label": "Order of 2026-06-30 on the factors of July to September 2026 (PDF)",
@@ -5521,10 +5591,10 @@
   "licence_url": "https://energia.pr.gov/",
   "authority": "authoritative",
   "lineage": {
-   "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+   "en": "The Energy Bureau sets every factor in its orders, and every factor here is read from the order that sets it. A check stops the build when a factor does not appear at least twice in the orders."
   },
   "credit": "Source: Puerto Rico Energy Bureau, orders in case NEPR-MI-2020-0001",
-  "access": "PDF orders on the Energy Bureau's case page, one each quarter (and one a year for the annual riders), no key. LUMA tabulates every period's factors in its table of factors (Tabla de Factores), but LUMA's own website bars automated access (HANDOFF decision 104 (d)), so the factors are copied by hand into energy_src/electricity_factors.csv, each row with the date of its order. The build downloads the 20 orders a script can find (energy_src/electricity_orders.csv: 2022-03-31, 2022-07-31 and every order from 2023-05-24 on) and checks every factor against their text; the periods whose orders no script can read are marked as compiled by FPR.",
+  "access": "PDF orders listed on the Energy Bureau's page of the case, one each quarter (and one a year for the annual riders), no key. electricity_orders.py reads that page, downloads the orders that set factors (case NEPR-MI-2020-0001; CEPR-AP-2015-0001 for 2019; the order of 2025-07-31 in NEPR-AP-2023-0003 for the pension and provisional charges) and takes the factors from each order's table of effective dates. The orders of 2019 and most of 2020, and the order of 2023-12-21, are scanned images, read with text recognition software.",
   "cadence": "Quarterly: the Bureau sets each quarter's fuel and purchased power factors near the end of the quarter before; the other riders once a year, for July.",
   "used_for": "The factors of every bill on the page What we pay for electricity (electricity_bill.json: factors), from May 2019.",
   "terms_note": "Each order prints a reference bill (800 kWh for a home, 1,200 kWh for a small business); electricity_bill.py fails if its computation does not match those of October 2025 to December 2026 and the home bills of August to December 2023.",
@@ -5741,6 +5811,33 @@
   "verified": {
    "date": "2026-12-15",
    "status": "verified"
+  }
+ },
+ "ddec_incentives": {
+  "id": "ddec_incentives",
+  "kind": "data",
+  "name": "DDEC • Performance Evaluation of Economic Incentives (2024)",
+  "publisher": "Departamento de Desarrollo Económico y Comercio de Puerto Rico",
+  "url": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+  "licence": "No reuse license identified in the report",
+  "licence_class": "unstated",
+  "short": {
+   "en": "DDEC incentives evaluation",
+   "es": "Evaluación de incentivos del DDEC"
+  },
+  "licence_url": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+  "credit": "DDEC, Performance Evaluation of Economic Incentives, 2024, figures 17–22.",
+  "access": "Public PDF, figures 17–22. No key required.",
+  "cadence": "2024 evaluation covering 2020–2022.",
+  "used_for": "Export services and resident investor indicators.",
+  "terms_note": "The figures examined state no reuse license.",
+  "verified": {
+   "date": "2026-12-16",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "DDEC analysis of tax returns and annual reports."
   }
  }
 }

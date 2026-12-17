@@ -102,6 +102,58 @@
     }
   },
   {
+    "id": "layers.school_measures",
+    "name": "Public schools by a measure (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-16",
+    "domain": "education",
+    "domains": [
+      "education",
+      "communities"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the public schools open now, colored by one of three measures: their students, their students per teacher, or the change in their students over five school years.",
+    "definition": "school_measures.geojson: one point per public school open in school year 2024-25 (862), with name, municipio, geoid, grades and nces (as in public_schools.geojson), students, teachers (full-time equivalents), ratio (students per teacher), kind (special: a special education school; vocational), before (students five school years earlier), change (the change in percent, only where the grades are the same) and, where there is no change, why (g other grades, with grades_before; u no grades given in a year; n not open then; s no student count in a year).",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2024,
+      "last": 2024,
+      "frequency": "NCES publishes each school year about two years after it starts. A person runs python school_measures.py --refresh when the Public schools layer gains a year."
+    },
+    "method": "school_measures.py takes the schools and points of the Public schools layer and adds, from the school directory of NCES's Common Core of Data, the teachers of the same year and the students of five school years before. Students per teacher is the students divided by the full-time equivalent teachers. The change is given only when the school has the same NCES id, the same lowest and highest grade and a student count in both years. The change since 2010-11 is not given: only 22 of the 820 schools with counts in both years teach the same grades. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "urban_ccd"
+    ],
+    "source_detail": "NCES Common Core of Data school directory, school years 2019-20 and 2024-25, through the Urban Institute Education Data API, read 2026-12-16.",
+    "how_to_read": "Choose the measure under the layer. Over the 854 schools with both counts there are 9.7 students per teacher. The 598 schools that teach the same grades as in 2019-20 had 220,170 students then and 172,390 in 2024-25, 21.7% fewer. Gray points have no value for the measure chosen; the pop-up says why a school has no change.",
+    "caveats": [
+      "Students per teacher is not the size of a class: it counts special education teachers and other special teachers, whom class size leaves out.",
+      "A change is a comparison of a school with itself. It says nothing about the quality of the school, and a small school can show a large percentage for a few students.",
+      "264 schools have no change: 222 teach other grades than in 2019-20, 13 special education schools had no grades in the directory then, 20 were not open then and 9 have no student count in one of the years.",
+      "Eight schools of music and fine arts have teachers and no student count: the directory gives none.",
+      "The directory's year 2024 is school year 2024-25."
+    ],
+    "see_also": [
+      "layers.public_schools",
+      "layers.closed_schools",
+      "education.sch_ptr"
+    ],
+    "where": {
+      "files": [
+        "school_measures.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=schoolmeasures"
+        }
+      ]
+    }
+  },
+  {
     "id": "layers.closed_schools",
     "name": "Public schools closed since 2010 (map layer)",
     "kind": "layer",
@@ -148,6 +200,62 @@
         {
           "label": "Map, Layers tab: Education",
           "href": "index.html#l=closedschools"
+        }
+      ]
+    }
+  },
+  {
+    "id": "layers.private_schools",
+    "name": "Private schools in the E-Rate program (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-15",
+    "domain": "education",
+    "domains": [
+      "education",
+      "communities"
+    ],
+    "group": "Education layers",
+    "plain": "A map layer of the private schools that a recent request for E-Rate discounts names. E-Rate is the federal program that discounts internet service for schools and libraries, so a private school that does not take part is not here.",
+    "definition": "private_schools.geojson: one point per active private school of USAC's E-Rate registry that a request for one of the two newest funding years (2025 and 2026) names and that has one sure place of the same name in Overture Maps, with name, municipio and geoid (its 5-digit Census code), students (full-time, as the school reported them), prek (y when it has prekindergarten), year (the newest funding year of a request), id (USAC's entity number), by and lic (the contributor and license of the Overture record).",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2025,
+      "last": 2026,
+      "frequency": "USAC updates its data daily. A person rebuilds the layer when a new funding year has requests or a new Overture release is read (refresh unit private_schools)."
+    },
+    "method": "private_schools.py reads the active entities that USAC marks as private schools in Puerto Rico and keeps those that a request for one of the two newest funding years names, funded or not. Charter schools, which are public, are left out. USAC derives its points from addresses, and they are often wrong in Puerto Rico, so each school is drawn at the Overture place of the same name in the municipio of its address. Names match when their words are the same, accents, punctuation, legal forms and the municipio's name aside, or when a person read the pair and confirmed it (44 schools). When places of the name stand more than 500 m apart, USAC's point picks the one within 500 m of it; otherwise the school is not drawn. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "usac_erate",
+      "usac_erate_requests",
+      "overture",
+      "census_tiger"
+    ],
+    "source_detail": "USAC, E-Rate Supplemental Entity Information and E-Rate Recipient Details And Commitments, read 2026-12-15. Overture Maps Foundation, Places, release 2026-11-18.0, downloaded 2026-12-11; 227 of the 228 points come from records contributed by Meta and one from Foursquare.",
+    "how_to_read": "USAC's registry has 617 active private schools in Puerto Rico; requests for funding years 2025 and 2026 name 363 of them, and 228 have a point. Click a point for the students the school reported and for how many private schools of the municipio have a point.",
+    "caveats": [
+      "It is not a list of every private school: a school that does not take part in E-Rate is not here.",
+      "135 of the 363 schools have no point, so a municipio with few points can have more private schools. The pop-up gives both counts.",
+      "The point is where Overture Maps places the school. Of 45 that OpenStreetMap also has, 41 stand within 500 meters of its point, and half within 40 meters.",
+      "Schools that report fewer than 10 students and schools of a sensitive kind are counted, not drawn or named.",
+      "The students are the ones the school reported to the program, which can be from an earlier year.",
+      "Being named in a request does not mean that it was funded."
+    ],
+    "see_also": [
+      "layers.public_schools",
+      "layers.closed_schools",
+      "layers.colleges"
+    ],
+    "where": {
+      "files": [
+        "private_schools.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Education",
+          "href": "index.html#l=privateschools"
         }
       ]
     }

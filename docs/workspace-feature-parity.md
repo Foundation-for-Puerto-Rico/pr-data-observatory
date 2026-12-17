@@ -63,7 +63,7 @@ This list was made from the code, the registered datasets, the routes and the te
 | Undo and redo | — | The layer switches, the engine's layers, the planned route and the year, up to 60 steps (Ctrl + Z, Ctrl + Y). It reuses the snapshot that "Turn all off" restores | New | C |
 | Saved maps | Scenarios only | Named maps in the browser (`twin.maps`): save, open, copy link, delete, download and open a file. A saved map is its address | New | C: saved and listed. Reopening reloads the page |
 | Widgets | — | Key figure, over time, spread, by tourism region, highest and lowest, for one dataset on the map. They follow the timeline. Region and range filters and "only what the map shows" state what they count and clear with one button | New | C |
-| Widgets filter the map and the workbench | Prototype | The filters change the widgets only. The page says so | **Partial** | — |
+| Widgets filter the map and the workbench | Prototype | Since 14 December 2026 a switch, "Also on the map and in the table", veils the municipios the filters leave out and cuts the workbench table and its CSV to the same set. Off by default. The legend, the classes and the rankings still cover all of Puerto Rico, and the page says so. The filters are kept in the address (`wf=`) | Kept, with a stated limit | `tests/analysis_context.test.js`, browser check |
 | Widgets a person adds, removes and reorders | Prototype | Fixed set; each one folds | **Partial** | — |
 
 ### The timeline
@@ -123,9 +123,9 @@ Each keeps its route, scripts and data. Each gained the shell and both themes.
 
 ## 6. Known limits
 
-1. The widgets' filters do not dim the map or filter the workbench table.
+1. The widgets' filters reach the map and the workbench table only with the switch on (14 December 2026). They never change the legend's classes, the scatter, the correlations or the rankings; the Insights panel says what still covers all of Puerto Rico.
 2. A workflow's result reaches the map through a download, not directly.
-3. Rankings and the place profiles do not follow the timeline (as on `main`).
+3. Since 14 December 2026 the rankings follow the timeline and the area profiles open in the map's year (`?y=`). The municipality panel (places, stops, services) is a current snapshot and does not follow the timeline; it says so when a year is chosen.
 4. The new Spanish needs a native speaker's review.
 5. No screen-reader or keyboard-only walk-through was done by a person.
 6. `tests/browser/usability.js` (manual) expects the old two-row phone top bar, and `tests/browser/bars.js` the old button bar. Both need updating before they are used again.

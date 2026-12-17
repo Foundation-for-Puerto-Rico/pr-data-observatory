@@ -1305,8 +1305,8 @@
   "es": "Un conteo dividido entre la cantidad de viviendas del municipio y multiplicado por 1,000. Muestra qué tan común es algo en relación con las viviendas que hay, para que un municipio no parezca alto solo porque tiene más viviendas."
  },
  "measures.less_reliable_values": {
-  "en": "A value is marked less reliable when it is a survey estimate whose margin of error is large next to the estimate, or a rate or share built on fewer than ten counted. On a shaded map the municipality is hatched, a symbol gets a dashed outline, and the value in a pop-up or table is in italics. The mark says how much to trust a number, not whether it is right.",
-  "es": "Un valor se marca como menos confiable cuando es un estimado de encuesta con un margen de error grande en comparación con el estimado, o una tasa o proporción basada en menos de diez casos contados. En un mapa sombreado el municipio aparece rayado, un símbolo lleva un contorno de línea discontinua y el valor en una ventana emergente o una tabla aparece en cursiva. La marca indica cuánto confiar en una cifra, no si es correcta."
+  "en": "A value is marked less reliable when it is a survey estimate whose margin of error is large next to the estimate, a survey share of exactly 100% with no margin, or a rate or share built on fewer than ten counted. On a shaded map the municipality is hatched, a symbol gets a dashed outline, and the value in a pop-up or table is in italics. The mark says how much to trust a number, not whether it is right.",
+  "es": "Un valor se marca como menos confiable cuando es un estimado de encuesta con un margen de error grande en comparación con el estimado, una proporción de encuesta de exactamente 100% sin margen de error, o una tasa o proporción basada en menos de diez casos contados. En un mapa sombreado el municipio aparece rayado, un símbolo lleva un contorno de línea discontinua y el valor en una ventana emergente o una tabla aparece en cursiva. La marca indica cuánto confiar en una cifra, no si es correcta."
  },
  "methods.hexagon_counts": {
   "en": "The Map layers tab can draw the tourism places that pass its filters as hexagons instead of pins. Every hexagon covers the same area, so the number in it also says how crowded the place is. Three more shading choices count the places that pass the filters in each municipality.",
@@ -2225,8 +2225,8 @@
   "es": "El mapa 2D muestra a Puerto Rico sobre un mapa base de OpenStreetMap. Un panel lateral tiene ocho pestañas: Resumen, Capas, Catálogo, Municipio, Posiciones, Transporte, Economía e Info. Una barra superior lleva a la vista 3D, a la página de Vivienda y al diccionario de datos."
  },
  "layers.about_tab": {
-  "en": "The About tab explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that Foundation for Puerto Rico (FPR) developed the observatory as a tool for public use and benefit. It also shows seven headline counts.",
-  "es": "La pestaña Info explica qué es el Observatorio de Datos de PR, para quién es, cómo empezar y cómo citarlo. Indica que Foundation for Puerto Rico (FPR) desarrolló el observatorio como una herramienta para uso y beneficio público. También muestra siete cifras principales."
+  "en": "The About page explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that the observatory is an initiative of Foundation for Puerto Rico (FPR) and a tool for public use and benefit. It also shows three headline counts.",
+  "es": "La página Info explica qué es el Observatorio de Datos de PR, para quién es, cómo empezar y cómo citarlo. Indica que el observatorio es una iniciativa de Foundation for Puerto Rico (FPR) y una herramienta para el uso y beneficio del público. También muestra tres cifras principales."
  },
  "layers.help_buttons": {
   "en": "A round '?' button beside a layer, a tile or a chart opens a small box with a short explanation of what it shows and where it comes from.",
@@ -2981,8 +2981,8 @@
   "es": "Los cuarteles de la policía tal como los trazaron los voluntarios de OpenStreetMap, con su nombre, tipo y municipio."
  },
  "layers.libraries": {
-  "en": "Libraries registered as public libraries in the E-Rate program, on the map, with their name, type and municipio.",
-  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate, en el mapa, con su nombre, tipo y municipio."
+  "en": "The libraries registered as public libraries in the E-Rate program whose place is known, on the map, with their name, type and municipio.",
+  "es": "Las bibliotecas inscritas como bibliotecas públicas en el programa E-Rate cuyo lugar se conoce, en el mapa, con su nombre, tipo y municipio."
  },
  "facilities.ph_devs": {
   "en": "How many public housing developments HUD lists in each municipio.",
@@ -4133,8 +4133,8 @@
   "es": "A qué distancia, por carretera, viven en promedio los residentes de la sucursal de banco o cooperativa más cercana."
  },
  "essentials.ess_library_km": {
-  "en": "How far residents live from the nearest library on the map, along the roads, on average.",
-  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana del mapa."
+  "en": "How far residents live from the nearest library whose place is known, along the roads, on average.",
+  "es": "A qué distancia, por carretera, viven en promedio los residentes de la biblioteca más cercana cuyo lugar se conoce."
  },
  "essentials.ess_fire_km": {
   "en": "How far residents live from the nearest fire or EMS station, along the roads, on average.",
@@ -5127,5 +5127,73 @@
  "compare.gii_education": {
   "en": "How the sources that measure education series of the innovation index differ, and which one the observatory uses for what.",
   "es": "En qué difieren las fuentes que miden series de educación del índice de innovación y cuál usa el observatorio para qué."
+ },
+ "infrastructure.air_travel": {
+  "en": "How many passengers, seats and flights, and how much freight and mail, moved on non-stop flights into and out of Puerto Rico, by airport and month since 1990 and by route and year.",
+  "es": "Cuántos pasajeros, asientos y vuelos, y cuánta carga y correo, se movieron en vuelos sin escala hacia y desde Puerto Rico, por aeropuerto y mes desde 1990 y por ruta y año."
+ },
+ "economy.visitor_air": {
+  "en": "Passengers who landed at each Puerto Rico airport each month since 2014, by the airport their last flight left from, as kept in FPR's visitor economy model.",
+  "es": "Pasajeros que aterrizaron en cada aeropuerto de Puerto Rico cada mes desde 2014, según el aeropuerto de donde salió su último vuelo, como los guarda el modelo de economía del visitante de FPR."
+ },
+ "economy.visitor_economy": {
+  "en": "FPR's estimates of how many visitors come to Puerto Rico, how many nights they stay, what they spend and how many jobs that spending supports, by type of lodging and by tourism region.",
+  "es": "Estimados de FPR de cuántos visitantes llegan a Puerto Rico, cuántas noches se quedan, cuánto gastan y cuántos empleos sostiene ese gasto, por tipo de alojamiento y por región turística."
+ },
+ "economy.visitor_lodging": {
+  "en": "The hotels, inns and other lodging the Puerto Rico Tourism Company endorses, with their type, municipio and rooms, and FPR's own list of lodging without that endorsement, by municipio.",
+  "es": "Los hoteles, paradores y otras hospederías que endosa la Compañía de Turismo de Puerto Rico, con su tipo, municipio y habitaciones, y la lista de FPR de hospederías sin ese endoso, por municipio."
+ },
+ "economy.tourism_supply": {
+  "en": "How many attractions, places to eat, places to stay and visitor services Puerto Rico has in Overture's open map data, by type, municipio and tourism region, how many have a website, phone or social account, and how the counts change with each release.",
+  "es": "Cuántos atractivos, lugares para comer, hospederías y servicios al visitante tiene Puerto Rico en los datos abiertos de Overture, por tipo, municipio y región turística, cuántos tienen página web, teléfono o red social, y cómo cambian los conteos con cada versión."
+ },
+ "environment.birds": {
+  "en": "How many bird records, species and checklists birdwatchers sent to eBird over five years, by municipio and by calendar month, and the birds of Puerto Rico that federal law protects.",
+  "es": "Cuántos registros de aves, especies y listas de cotejo enviaron los observadores a eBird en cinco años, por municipio y por mes del año, y las aves de Puerto Rico que protege la ley federal."
+ },
+ "health.conditions_survey": {
+  "en": "The share of adults in Puerto Rico who report each of 15 conditions and risk factors, such as high blood pressure, diabetes, obesity and smoking, each year since 2011, beside the median US state.",
+  "es": "La parte de los adultos en Puerto Rico que informa cada una de 15 condiciones y factores de riesgo, como presión alta, diabetes, obesidad y fumar, cada año desde 2011, junto al estado mediano de Estados Unidos."
+ },
+ "health.cancer_types": {
+  "en": "How often each of 19 types of cancer, and all cancers together, is found and causes death in Puerto Rico, by sex, beside the United States.",
+  "es": "Con qué frecuencia se detecta y causa muerte cada uno de 19 tipos de cáncer, y todos juntos, en Puerto Rico, por sexo, junto a Estados Unidos."
+ },
+ "health.substance_use": {
+  "en": "Drug overdose deaths in Puerto Rico over each 12 months since 2015, by drug, and the share of adults and high school students who drink, vape or smoke, beside the United States.",
+  "es": "Muertes por sobredosis de drogas en Puerto Rico en cada periodo de 12 meses desde 2015, por droga, y la parte de los adultos y estudiantes de escuela superior que bebe, vapea o fuma, junto a Estados Unidos."
+ },
+ "environment.urban_heat": {
+  "en": "How hot the ground gets on summer mornings and nights and how green each barrio is, beside the share of its residents who are older, below the poverty level, without a vehicle or living alone, and the drive to a hospital.",
+  "es": "Cuánto se calienta la superficie en las mañanas y noches de verano y cuán verde es cada barrio, junto a la parte de sus residentes que son mayores, viven bajo el nivel de pobreza, no tienen vehículo o viven solos, y el viaje en auto a un hospital."
+ },
+ "environment.upstream": {
+  "en": "For each reservoir and river gauge, the land whose rain runs to it, and the residents, homes, buildings, wastewater plants and protected land on that land.",
+  "es": "Para cada embalse y medidor de río, el terreno cuya lluvia corre hacia él, y los residentes, viviendas, edificios, plantas de aguas residuales y terreno protegido que hay en ese terreno."
+ },
+ "infrastructure.electricity_bill": {
+  "en": "Each charge of the electricity bill since May 2019, the base rates of homes and small businesses, what customers pay on average each year, and the price of oil.",
+  "es": "Cada cargo de la factura de la luz desde mayo de 2019, las tarifas base de hogares y negocios pequeños, lo que pagan en promedio los clientes cada año y el precio del petróleo."
+ },
+ "transit.reach_by_barrio": {
+  "en": "Which of the 901 barrios have a transit stop with a current timetable, which have only service without one, and which have nothing in the published lists, with the residents and households without a vehicle in each.",
+  "es": "Cuáles de los 901 barrios tienen una parada con horario vigente, cuáles solo tienen servicio sin horario y cuáles no tienen nada en las listas publicadas, con los residentes y los hogares sin vehículo de cada uno."
+ },
+ "transit.reach_15": {
+  "en": "The stops, trips and walking links that the 15-minute page uses to show how far public transit goes from a point of the San Juan metro area on a weekday at 5:00 p.m.",
+  "es": "Las paradas, los viajes y los enlaces a pie que la página de 15 minutos usa para mostrar hasta dónde llega el transporte público desde un punto del área metropolitana de San Juan un día laborable a las 5:00 p. m."
+ },
+ "hazards.landslides_maria_model": {
+  "en": "The landslides mapped in each barrio after Hurricane María, beside its slope, rain and soil, and how many a statistical model would expect from those conditions.",
+  "es": "Los deslizamientos trazados en cada barrio tras el huracán María, junto a su pendiente, lluvia y suelo, y cuántos esperaría un modelo estadístico según esas condiciones."
+ },
+ "facility_exposure.point_flags": {
+  "en": "Which of the public facilities on the map stand in FEMA's flood area, in NOAA's 3 ft sea level rise area or on land highly susceptible to landslides. The map shows it when you click a facility.",
+  "es": "Cuáles de las instalaciones públicas del mapa están en el área inundable de FEMA, en el área de aumento del nivel del mar de 3 pies de NOAA o en terreno muy susceptible a deslizamientos. El mapa lo muestra al hacer clic en una instalación."
+ },
+ "economy.act60": {
+  "en": "Jobs, pay and taxes at export firms, plus investor decrees, donors and donations.",
+  "es": "Empleos, salarios y contribuciones de empresas exportadoras, decretos de inversionistas, donantes y donativos."
  }
 }

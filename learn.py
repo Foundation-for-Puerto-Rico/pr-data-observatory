@@ -290,9 +290,14 @@ def fig_relations(own, data=DATA):
             "no_point_no_barrio": sum(1 for p in places if not p.get("barrio") and "lat" not in p), **own}
 
 
+def whole_share(v, moe):
+    """Core.reliability.isWhole, for a share: exactly 100% with no margin of error, which the map marks too."""
+    return v == 100 and not moe
+
+
 def fig_sure(data=DATA):
     """How sure a survey figure is, by the size of the area (lesson A6): the poverty rate of the municipios and of the barrios in the newest
-    five-year window, and how many carry a margin of error above 30% of the estimate, the rule the map hatches (Core.reliability)."""
+    five-year window, and how many the map hatches (Core.reliability): a margin of error above 30% of the estimate, or a rate of exactly 100% with no margin."""
     h = load_json(data / "housing_series.json")
     y = str(h["latest"]["acs"])
     names = h["geo"]["names"][:-1]   # the last place is Puerto Rico as a whole
@@ -304,17 +309,18 @@ def fig_sure(data=DATA):
     bv, bm = V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y]
     iv, im = V["median_hh_income"]["years"][y], V["median_hh_income"]["moe"][y]
     pop = V["acs_population"]["years"][y]
-    def level(vals, moes):
+    def level(vals, moes, share=True):
         n = sum(1 for v in vals if v is not None)
-        bad = sum(1 for v, m in zip(vals, moes) if unreliable(v, m))
-        return {"n": n, "flagged": bad, "pct": round(bad / n * 100, 1), "none": sum(1 for v in vals if v is None)}
+        whole = sum(1 for v, m in zip(vals, moes) if share and whole_share(v, m))
+        bad = whole + sum(1 for v, m in zip(vals, moes) if unreliable(v, m))
+        return {"n": n, "flagged": bad, "whole": whole, "pct": round(bad / n * 100, 1), "none": sum(1 for v in vals if v is None)}
     # two barrios with a published rate, to read the margin: the most populous, and the one at the tenth of the barrios with the fewest residents
     feats = load_json(data / "barrios.geojson")["features"]
     names_b = {f["properties"]["geoid"]: (f["properties"]["barrio"], f["properties"]["municipality"]) for f in feats}
     have = sorted((pop[i], a["geo"]["ids"][i], i) for i in range(len(pop)) if bv[i] is not None and pop[i])
     big, small = have[-1], have[len(have) // 10]
     ex = lambda t: {"barrio": names_b[t[1]][0], "municipality": names_b[t[1]][1], "residents": t[0], "rate": bv[t[2]], "moe": bm[t[2]]}
-    return {"window": a["notes"]["windows"][-1], "year": int(y), "muni": level(mv, mm), "barrio": level(bv, bm), "income_barrio": level(iv, im),
+    return {"window": a["notes"]["windows"][-1], "year": int(y), "muni": level(mv, mm), "barrio": level(bv, bm), "income_barrio": level(iv, im, share=False),
             "big": ex(big), "small": ex(small)}
 
 
@@ -327,7 +333,8 @@ def fig_areasize(data=DATA):
     names = h["geo"]["names"][:-1]
     mv = dict(zip(names, next(v for v in h["vars"] if v["key"] == "poverty_pct")["years"][y][:len(names)]))
     a, by, V = acs_barrios(data)
-    ok = [None if unreliable(v, m) else v for v, m in zip(V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y])]   # only the estimates the map does not flag (lesson A6)
+    # only the estimates with a margin, and one the map does not flag (lesson A6). A rate of 100% comes with no margin: nothing says how sure it is
+    ok = [None if m is None or unreliable(v, m) else v for v, m in zip(V["poverty_pct"]["years"][y], V["poverty_pct"]["moe"][y])]
     bv = dict(zip(a["geo"]["ids"], ok))
     feats = load_json(data / "barrios.geojson")["features"]
     rows = [(f["properties"]["municipality"], f["properties"]["barrio"], bv.get(f["properties"]["geoid"])) for f in feats]
@@ -407,13 +414,13 @@ def fig_qgis(attr, data=DATA):
 
 def fig_own_code(spec, centre, data=DATA):
     """The figures the map's own code computes (learn_src/figures.js, run with Node): a walk from the plaza and the places in hexagons (lessons B4 and B6)."""
-    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"]), json.dumps(spec["ask"]), json.dumps(spec["near"])]
+    cmd = ["node", str(ROOT / "learn_src" / "figures.js"), str(data.parent), str(centre["lng"]), str(centre["lat"]), ",".join(str(m) for m in spec["walk_minutes"]), json.dumps(spec["classes"]), json.dumps(spec["read"]), json.dumps(spec["ask"]), json.dumps(spec["near"]), json.dumps(spec["judge"]), json.dumps(fig_owndata(data.parent)), json.dumps(spec["more"])]
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", timeout=600)
     except FileNotFoundError:
         raise ValueError("Node is needed to compute the walking and hexagon figures (learn_src/figures.js): it was not found")
     if r.returncode:
-        raise ValueError("learn_src/figures.js failed: " + (r.stderr or r.stdout)[-400:])
+        raise ValueError("learn_src/figures.js failed: " + (r.stderr or r.stdout)[:600])
     out = json.loads(r.stdout)
     blocks = load_json(data / "population_blocks.json")
     for w in out["walk"]:   # the ring of the same distance, measured as lesson B3 measures it, beside each walk
@@ -424,10 +431,18 @@ def fig_own_code(spec, centre, data=DATA):
     return out
 
 
-def agree(out, ask):
-    """The lessons of "Ask a question" that the visitor does count in Node (learn_src/do_ask.js) what this file counts for the rest of the page:
+def fig_flow(spec, data=DATA):
+    """The values and answers of lesson D3, computed by the Workflows page's own code (learn_src/do_flow.js, run with Node)."""
+    r = subprocess.run(["node", str(ROOT / "learn_src" / "do_flow.js"), str(data.parent), json.dumps(spec)], capture_output=True, text=True, encoding="utf-8", timeout=600)
+    if r.returncode:
+        raise ValueError("learn_src/do_flow.js failed: " + (r.stderr or r.stdout)[:600])
+    return json.loads(r.stdout)
+
+
+def agree(out, ask, judge):
+    """Two lessons of "Judge a map" and those of "Ask a question" count in Node (learn_src/do_ask.js, do_judge.js) what this file counts by itself:
     the two must give the same numbers, or the build stops."""
-    same = lambda a, b, what: None if a == b else (_ for _ in ()).throw(ValueError(f"{what}: learn.py gives {a}, learn_src/do_ask.js gives {b}"))
+    same = lambda a, b, what: None if a == b else (_ for _ in ()).throw(ValueError(f"{what}: learn.py gives {a}, the lesson's own code gives {b}"))
     c, a = out["count"], ask["count"]
     same((c["barrios"], c["total"], c["mean"], c["median"], c["none"], c["below_mean"], c["hist"]), (a["n"], a["total"], a["means"][0], a["medians"][0], a["none"], a["below"], a["hist"]), "lesson B1")
     same((c["max"], c["max_barrio"]), (a["top"]["count"], a["top"]["barrio"]), "lesson B1, the largest barrio")
@@ -441,6 +456,10 @@ def agree(out, ask):
         same(w, {k: s[k] for k in w}, f"lesson B4, the walk of {w['min']} minutes")
     h, s = out["hex"], next(x for x in ask["concentrate"]["sizes"] if x["km2"] == out["hex"]["km2"])
     same((h["cells"], h["places"], h["max"], h["half_cells"], h["one"]), (s["cells"], s["places"], s["max"], s["half"], s["one"]), "lesson B6")
+    m, b, j = out["areasize"]["muni"], out["areasize"]["barrio"], judge["areasize"]
+    same((m["lo"], m["hi"], b["n"], b["lo"], b["hi"], b["above"], b["below"]), (j["lo"], j["hi"], j["kept"], j["low"], j["high"], j["above"], j["below"]), "lesson C1")
+    k, j = out["leftout"], judge["leftout"]["all"]
+    same((k["withheld"], k["reasons"].get("holiday_rental", 0), k["barrios"], k["no_income"]), (j["withheld"], j["rentals"], j["barrios"], j["none"]), "lesson C3")
 
 
 def figures(reg, data=DATA):
@@ -451,9 +470,9 @@ def figures(reg, data=DATA):
     out["hex"] = own["hex"]
     out["attributes"] = fig_attributes(data)
     out["relations"] = fig_relations(own["relations"], data)
-    out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
-    agree(out, own["ask"])
+    out["_do"] = {"classes": own["classes"], **own["read"], **own["ask"], **own["judge"], **own["more"]}   # the lessons the visitor does: each in a file of its own, loaded when the lesson is opened (do_files)
     out["_do"]["shapes"]["at"] = {k: out["near"][k] for k in ("place", "municipality", "lat", "lng")}   # the piece of the map of lesson A1 is around the plaza of lesson B3
+    out["_do"].update(fig_flow(spec["flow"], data))   # lesson D3, by the Workflows page's own code
     out["_map"] = own["map"]
     out["sure"] = fig_sure(data)
     out["areasize"] = fig_areasize(data)
@@ -462,6 +481,7 @@ def figures(reg, data=DATA):
     out["stack"] = fig_stack(data)
     out["owndata"] = fig_owndata(data.parent)
     out["qgis"] = fig_qgis(out["attributes"], data)
+    agree(out, own["ask"], own["judge"])
     if out["relations"]["places"] != out["shapes"]["counted"]:
         raise ValueError("the relations lesson and the layers lesson count different places")
     if out["hex"]["places"] != out["shapes"]["points"]:
@@ -476,26 +496,6 @@ def figures(reg, data=DATA):
 # ---- the file ----
 def do_js(lesson):
     return SITE / "js" / f"learn_do_{lesson}_data.js"
-
-
-FIGURE_OF = {"network": "walk", "concentrate": "hex"}   # the two lessons whose figure has another name than the lesson
-
-
-def page_figures(F, built, figs=None):
-    """What the page's own file keeps of the figures. A lesson the visitor does keeps its values in a file of its own, loaded when the lesson is opened,
-    so the page carries only what a figure of another lesson still quotes from it (site/js/learn_figs.js: F.<lesson>.<name>). learn.py still computes
-    every figure: figures() checks that the lessons agree with each other, and the tests read them all."""
-    figs = (SITE / "js" / "learn_figs.js").read_text(encoding="utf-8") if figs is None else figs
-    do = {FIGURE_OF.get(l["id"], l["id"]) for l in built if l.get("do")}
-    out = {}
-    for k, v in F.items():
-        if k not in do:
-            out[k] = v
-            continue
-        quoted = sorted(set(re.findall(r"\bF\." + re.escape(k) + r"\.(\w+)", figs)))
-        if quoted:
-            out[k] = {q: v[q] for q in quoted}   # a name the figure quotes and learn.py does not compute stops the build here
-    return out
 
 
 def items(reg, tools, es, data=DATA):
@@ -514,7 +514,6 @@ def items(reg, tools, es, data=DATA):
                      "tools": [{"mt": t, "en": tools[t], "es": es[tools[t]]} for t in l.get("tools") or []],
                      "layers": l.get("layers") or [], **({"do": True} if l.get("do") else {})} for l in built],
         "planned": sum(1 for l in reg["lessons"] if l["status"] == "planned"),
-        "figures": page_figures(F, built),
     }, later
 
 

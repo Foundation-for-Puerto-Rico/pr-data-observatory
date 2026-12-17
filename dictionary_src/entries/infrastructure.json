@@ -955,7 +955,7 @@
   "group": "Toxic chemical releases",
   "kind": "variable",
   "plain": "How many pounds of listed toxic chemicals the reporting facilities of each municipality released in a year.",
-  "definition": "The pounds of listed toxic chemicals that the facilities reporting to EPA's Toxics Release Inventory (TRI) released in 2024: on site, to the air, to water and to land, and off site, sent elsewhere for disposal. Summed for the municipality that holds each facility's point.",
+  "definition": "The pounds of listed toxic chemicals that the facilities reporting to EPA's Toxics Release Inventory (TRI) released in 2025: on site, to the air, to water and to land, and off site, sent elsewhere for disposal. Summed for the municipality that holds each facility's point.",
   "unit": "lb",
   "value_type": "count",
   "geography": "78 municipalities and Puerto Rico",
@@ -963,19 +963,19 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One reporting year (2024), the newest EPA has published for Puerto Rico; EPA publishes a year in the autumn of the next. Rebuilt with each full build (python infrastructure_series.py)."
+   "frequency": "One reporting year (2025), the newest EPA has published for Puerto Rico; EPA publishes a year in the autumn of the next. Rebuilt with each full build (python infrastructure_series.py)."
   },
-  "method": "infrastructure_series.py downloads EPA's TRI Basic Data File for Puerto Rico (reporting year 2024: 104 facilities), which has one row for each facility and chemical. It adds each facility's pounds (dioxins, reported in grams, are converted) and sums them for the municipality whose boundary holds the facility's point. Puerto Rico's value is the sum of the facilities. Values are whole pounds. The facility's name is never read, and its point is not published.",
+  "method": "infrastructure_series.py downloads EPA's TRI Basic Data File for Puerto Rico (reporting year 2025: 101 facilities), which has one row for each facility and chemical. It adds each facility's pounds (dioxins, reported in grams, are converted) and sums them for the municipality whose boundary holds the facility's point. Puerto Rico's value is the sum of the facilities. Values are whole pounds. The facility's name is never read, and its point is not published.",
   "sources": [
    "epa_tri"
   ],
-  "source_detail": "TRI Basic Data File, Puerto Rico: columns 2 (TRIFD), 12-13 (point), 50 (unit), 51-52 (fugitive and stack air), 107 (total releases)",
-  "how_to_read": "In 2024, 104 facilities in 43 municipalities reported 2,686,420 pounds; the most in Guayama 919,665, Ponce 575,010, Peñuelas 384,782. One facility reported 32.6% of the total.",
+  "source_detail": "TRI Basic Data File, Puerto Rico: columns TRIFD, LATITUDE and LONGITUDE, UNIT OF MEASURE, 5.1 - FUGITIVE AIR, 5.2 - STACK AIR and TOTAL RELEASES, matched by name because EPA's column numbers move",
+  "how_to_read": "In 2025, 101 facilities in 42 municipalities reported 3,900,040 pounds; the most in Ponce 1,595,005, Salinas 640,016, Guayama 459,331. One facility reported 40.9% of the total.",
   "caveats": [
    "Pounds of different chemicals are added together: a pound of one chemical can be far more harmful than a pound of another, so the figure shows amount, not toxicity or risk.",
    "A release is reported and usually allowed by a permit; it is not by itself a violation.",
    "Only larger facilities in certain industries report, and only for the chemicals on EPA's list. Smaller sources and vehicles are not counted.",
-   "18 of the 43 municipalities with a reporting facility have only one: there the figure is that facility's own public report.",
+   "16 of the 42 municipalities with a reporting facility have only one: there the figure is that facility's own public report.",
    "A facility counts where it stands. What it releases to the air or to water travels to other municipalities.",
    "The amounts are the facilities' own estimates."
   ],
@@ -1020,7 +1020,7 @@
   "group": "Toxic chemical releases",
   "kind": "variable",
   "plain": "How many pounds of listed toxic chemicals the reporting facilities of each municipality released to the air in a year.",
-  "definition": "Of the pounds the TRI facilities released in 2024, the ones released on site to the air: from stacks and vents (stack air) and as leaks and evaporation (fugitive air). Summed for the municipality that holds each facility's point.",
+  "definition": "Of the pounds the TRI facilities released in 2025, the ones released on site to the air: from stacks and vents (stack air) and as leaks and evaporation (fugitive air). Summed for the municipality that holds each facility's point.",
   "unit": "lb",
   "value_type": "count",
   "geography": "78 municipalities and Puerto Rico",
@@ -1028,19 +1028,19 @@
    "timeline": "snapshot",
    "first": 2026,
    "last": 2026,
-   "frequency": "One reporting year (2024), the newest EPA has published for Puerto Rico; EPA publishes a year in the autumn of the next. Rebuilt with each full build (python infrastructure_series.py)."
+   "frequency": "One reporting year (2025), the newest EPA has published for Puerto Rico; EPA publishes a year in the autumn of the next. Rebuilt with each full build (python infrastructure_series.py)."
   },
-  "method": "infrastructure_series.py downloads EPA's TRI Basic Data File for Puerto Rico (reporting year 2024: 104 facilities), which has one row for each facility and chemical. It adds each facility's pounds (dioxins, reported in grams, are converted) and sums them for the municipality whose boundary holds the facility's point. Puerto Rico's value is the sum of the facilities. Values are whole pounds. The facility's name is never read, and its point is not published.",
+  "method": "infrastructure_series.py downloads EPA's TRI Basic Data File for Puerto Rico (reporting year 2025: 101 facilities), which has one row for each facility and chemical. It adds each facility's pounds (dioxins, reported in grams, are converted) and sums them for the municipality whose boundary holds the facility's point. Puerto Rico's value is the sum of the facilities. Values are whole pounds. The facility's name is never read, and its point is not published.",
   "sources": [
    "epa_tri"
   ],
-  "source_detail": "TRI Basic Data File, Puerto Rico: columns 2 (TRIFD), 12-13 (point), 50 (unit), 51-52 (fugitive and stack air), 107 (total releases)",
-  "how_to_read": "In 2024 the facilities reported 1,264,140 pounds released to the air, of 2,686,420 pounds in all; the most in Peñuelas 384,761, Guayama 316,292, Salinas 119,868.",
+  "source_detail": "TRI Basic Data File, Puerto Rico: columns TRIFD, LATITUDE and LONGITUDE, UNIT OF MEASURE, 5.1 - FUGITIVE AIR, 5.2 - STACK AIR and TOTAL RELEASES, matched by name because EPA's column numbers move",
+  "how_to_read": "In 2025 the facilities reported 1,744,404 pounds released to the air, of 3,900,040 pounds in all; the most in Salinas 632,986, Toa Baja 421,338, Peñuelas 185,980.",
   "caveats": [
    "Pounds of different chemicals are added together, so the figure shows amount, not toxicity or risk.",
    "It is not a measure of air quality: the wind carries a release away from the municipality where the facility stands.",
    "Only larger facilities in certain industries report, and only for the chemicals on EPA's list.",
-   "18 of the 43 municipalities with a reporting facility have only one: there the figure is that facility's own public report."
+   "16 of the 42 municipalities with a reporting facility have only one: there the figure is that facility's own public report."
   ],
   "see_also": [
    "infrastructure.tri_release_lb",

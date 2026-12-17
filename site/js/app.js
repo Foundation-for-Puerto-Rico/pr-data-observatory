@@ -316,7 +316,7 @@ function renderMuni(name) {
   const rankAll = Object.values(S.muni).sort((a, b) => b.assets - a.assets).map(x => x.municipality);
   const rankSfha = Object.values(S.muni).filter(x => x.sfha_pct != null).sort((a, b) => b.sfha_pct - a.sfha_pct).map(x => x.municipality);
   $('#muniBody').innerHTML = `
-    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof"><a href="profile.html?area=${muniGeoid(name)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Area profile: every dataset for {name}, with its rank and trend', { name }))}</a></div>` : ''}</div></div>
+    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof"><a href="profile.html?area=${muniGeoid(name)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Area profile: every dataset for {name}, with its rank and trend', { name }))}</a></div>` : ''}<p class="note" id="muniYearNote" hidden></p></div></div>
     <h3 class="sec">${icon('place', { size: 14 })}${esc(T('Visitor economy'))}</h3>
     <div class="kpis">
       <div class="kpi"><div class="v">${fmt(nPlaces)}</div><div class="l">${esc(loaded ? T('tourism places (current filters)') : T('tourism places (default filters)'))}</div></div>
@@ -389,8 +389,10 @@ function flyToPlace(id) {
 
 // ── Rankings ───────────────────────────────────────────────────────────────
 // Rankings rank any dataset of the layer engine (navigation plan, decision 81 (e)): the menu lists every dataset by group, in the order of the layer menu, with the normalizations
-// it allows; the value is the dataset's latest year. The datasets load the first time the tab opens (economy.js ready()).
-let rankDesc = true, rankBuilt = false;
+// it allows. The value is of the year of the map's timeline, so the ranking and the map never show two different years; with the timeline on "Latest" it is the
+// dataset's latest year, and "Show the latest available" asks for that whatever the map shows. A dataset with no figure for the map's year says so and ranks nothing.
+// The datasets load the first time the tab opens (economy.js ready()). ws_map.js draws the ranking again when the year changes.
+let rankDesc = true, rankBuilt = false, rankLatest = false;
 async function renderRank() {
   const by = $('#rankBy'), nm = $('#rankNorm'), api = typeof ECON !== 'undefined' && ECON.api;
   if (!rankBuilt) {
@@ -401,16 +403,22 @@ async function renderRank() {
   }
   const key = by.value, opts = api.normOptions(key);
   if (nm.dataset.key !== key) { nm.innerHTML = opts.map(([v, l]) => `<option value="${esc(v)}">${esc(T(l))}</option>`).join(''); nm.value = 'value'; nm.dataset.key = key; nm.disabled = opts.length < 2; }
-  const norm = nm.value || 'value', r = api.values(key, { norm }), names = api.places(), pr = names.length - 1;
+  const norm = nm.value || 'value', mapYear = api.state().year == null ? null : api.state().year, ask = rankLatest ? null : mapYear;
+  const r = api.values(key, ask == null ? { norm } : { norm, year: ask }), names = api.places(), pr = names.length - 1;
+  const sw = (text) => ` <button type="button" class="linklike" id="rankYearSw">${esc(text)}</button>`, swWire = () => { const b = $('#rankYearSw'); if (b) b.onclick = () => { rankLatest = !rankLatest; renderRank(); }; };
+  if (ask != null && (!r || r.year !== ask)) {   // the map is on a year this dataset has no figure for: nothing of another year is ranked under it
+    $('#rankBody').innerHTML = `<div class="note">${esc(T('No figures for {year}, the year of the map. This dataset has: {years}.', { year: ask, years: (api.meta(key).ys || []).join(', ') }))}${sw(T('Show the latest available'))}</div>`; swWire(); return;
+  }
+  const yearNote = ask != null ? ' ' + esc(T('It is the year of the map.')) + sw(T('Show the latest available')) : mapYear != null ? ' ' + esc(T('The latest available, not the year of the map ({year}).', { year: mapYear })) + sw(T('Follow the map')) : '';
   if (!r) { $('#rankBody').innerHTML = `<div class="empty">${esc(T('No values for this dataset.'))}</div>`; return; }
   const rows = names.slice(0, pr).map((n, i) => [n, r.values[i]]).filter(x => x[1] != null).sort((a, b) => rankDesc ? b[1] - a[1] : a[1] - b[1]);
   const label = T(api.meta(key).label), isl = r.values[pr], n = rows.length;
   const mo = norm === 'value' && api.moe ? api.moe(key, r.year) : null, rr = mo && Core.stats.rankRanges(r.values, mo, pr);   // with margins: the ranks each place could hold
   const rng = (m) => { const t = Core.stats.rangeAt(rr, names.indexOf(m), n, rankDesc); return t && ` <small title="${esc(T('The ranks it could hold, given the margins of error (90%)'))}">${t}</small>`; };
-  $('#rankBody').innerHTML = `<div class="note">${esc(T('{n} municipalities with a value, {year}.', { n: rows.length, year: r.year }))}${isl == null ? '' : ' ' + esc(T('Puerto Rico: {v}', { v: api.fmt(key, isl, norm) }))}</div>`
+  $('#rankBody').innerHTML = `<div class="note">${esc(T('{n} municipalities with a value, {year}.', { n: rows.length, year: r.year }))}${isl == null ? '' : ' ' + esc(T('Puerto Rico: {v}', { v: api.fmt(key, isl, norm) }))}${yearNote}</div>`
     + `<table class="rank"><thead><tr><th scope="col">#</th><th scope="col">${esc(T('Municipality'))}</th><th class="sorted" aria-sort="${rankDesc ? 'descending' : 'ascending'}" style="text-align:right"><button type="button" class="linklike sortbtn" id="rankHead">${esc(label)} ${rankDesc ? '▼' : '▲'}</button></th></tr></thead><tbody>
     ${rows.map(([n, v], i) => `<tr class="row ${n === S.selected ? 'me' : ''}" data-m="${esc(n)}"><td class="num">${i + 1}${rng(n)}</td><td><button type="button" class="linklike" data-m="${esc(n)}">${esc(n)}</button></td><td class="num"><b>${esc(api.fmt(key, v, norm))}</b></td></tr>`).join('')}</tbody></table>`;
-  $('#rankHead').onclick = () => { rankDesc = !rankDesc; renderRank(); };
+  $('#rankHead').onclick = () => { rankDesc = !rankDesc; renderRank(); }; swWire();
   $('#rankBody').querySelectorAll('tr.row').forEach(tr => tr.onclick = () => selectMuni(tr.dataset.m));
 }
 // "Show on the map": the ranked dataset, shaded, on the map
@@ -521,7 +529,7 @@ const MT_LINK = (/(?:^#|&)mt=([\w:.-]+)(?=&|$)/.exec(location.hash) || [])[1] ||
 // The lesson of the Learn page that teaches a tool or a layer (js/learn_links.js, written by learn.py; decision 106, step 2): loaded the first time a help
 // button is pressed or the Tools pane opens. A layer's "?" shows the link under its text.
 let llP = null;
-const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=7').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
+const learnLinks = () => llP || (llP = addJs('js/learn_links.js?v=9').then(() => window.LEARN_LINKS || null, () => { llP = null; return null; }));
 const lessonName = (l) => T('Lesson: {title}', { title: l[1][I18N.lang === 'es' ? 'es' : 'en'] || l[1].en });
 document.addEventListener('click', (e) => {
   const h = e.target.closest('[data-help]'), a = $('#helpLearn'); if (!h || !a) return;
@@ -560,7 +568,7 @@ function renderAbout() {
 // ── Shareable state: #Municipality&c=lat,lng,zoom&l=layers&s=shading ──────────
 // The schema is shared with the 3D view (js/core/viewstate.js, docs/view-state.md): what this map does not use (the 3D camera's b= and p=, a layer or a measure
 // of the 3D view only, a key of a later version) is kept as it came, and the 3D link carries the whole address.
-const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney' };
+const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', landchange: 'lyLandcoverChange', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney', femahomes: 'lyFemaHomes', privateschools: 'lyPrivateSchools', schoolmeasures: 'lySchoolMeasures' };
 let hashTimer = null, ready = false;
 // The base map the viewer chose (bm=<a name of OPTIONS in js/core/basemap.js>, which loads after ready, so the names are listed here too: a test keeps them
 // equal), carried in the address and in the 3D link; null: none chosen, so each view opens on the viewer's default kept in this browser, or on its own
@@ -593,6 +601,7 @@ function writeHash() {
       slr: $('#lySlr').checked ? $('#slr').value : null,
       bm: bmLink || null,
       rg: rgLink || null,   // the region filter of Reference (decision 113)
+      ra: MapArea.on() ? '1' : null,   // count only the places inside it (docs/regions.md, "Count only this area")
       mf: S.focus === 'hide' ? '1' : S.focus === 'show' ? 's' : null,   // the municipality in focus: alone, or with its surroundings (docs/municipality-focus.md)
       qm: !$('#lyQuakes').checked ? null : typeof Facilities === 'undefined' ? undefined : Core.facilities.quakeMin() > 2.5 ? String(Core.facilities.quakeMin()) : null,   // the earthquakes' minimum magnitude, while the layer is on; as it came until the layer's script has read it
     });
@@ -623,7 +632,8 @@ function applyHash() {
   }
   if (!h.muni && S.focus) setFocus(null);   // a pasted address with no municipality
   if (S.focus) h.rg = null;   // one scope at a time: the municipality in focus wins over a region in the same address
-  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); }   // a pasted address with another region, or none
+  if (rfCtl && (h.ra === '1') !== areaOn) areaOn = h.ra === '1';
+  if (rfCtl && (h.rg || null) !== rfCtl.value()) { rgLink = rfCtl.set(h.rg || null); regionChanged(); } else if (rfCtl) areaSync();   // a pasted address with another region, or none
   if (BM_NAMES.test(h.bm || '') && h.bm !== bmLink) { bmLink = h.bm; if (bmH) { bmH.set(bmLink); bmCtl.set(bmLink); } }   // a pasted address with another base map
   const c = h.c && h.c.split(',').map(Number);
   if (c && c.length === 3 && c.every(Number.isFinite)) { const h = mapHome.split(',').map(Number); map.setView([c[0], c[1]], c[2], { animate: false }); if (c[2] === h[2] && Math.abs(c[0] - h[0]) < 1e-3) mapHome = viewKey(); }   // a link at the whole-island view (perhaps shifted beside the panel) is still home
@@ -644,6 +654,7 @@ map.on('click', e => {
   if (S.soil && $('#lySoil').checked) sections.push(...soilAt(e.latlng));   // js/soil.js
   if (window.slopeAt && $('#lySlope').checked) sections.push(...slopeAt(e.latlng));   // js/terrain.js
   if (window.landcoverAt && $('#lyLandcover').checked) sections.push(...landcoverAt(e.latlng));   // js/landcover.js
+  if (window.landcoverChangeAt && $('#lyLandcoverChange').checked) sections.push(...landcoverChangeAt(e.latlng));
   if (window.shedAt && $('#lyWatersheds').checked) sections.push(...shedAt(e.latlng));
   if ($('#lyComunidades').checked && S.comunidades) featuresAt(S.comunidades, e.latlng, () => true, 1).forEach(f => sections.push(comunidadPopup(f.properties, false)));
   const bf = $('#lyBarrios').checked && S.barrios ? featuresAt(S.barrios, e.latlng, () => true, 1)[0] : null;
@@ -673,11 +684,12 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=41')).then(() => addJs('js/facilities.js?v=24')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
-['oz', 'nmtctracts', 'qct', 'munimoney', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'closedschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'].forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=45')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'];
+FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
-const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=15'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
+const helpLoad = () => helpP || (helpP = allIn([I18N.load('help'), helpJs = helpJs || new Promise((ok, fail) => { const s = document.createElement('script'); s.src = 'js/help.js?v=17'; s.onload = ok; s.onerror = () => { s.remove(); helpJs = null; fail(new Error(s.src)); }; document.body.appendChild(s); })]).catch(e => { helpP = null; throw e; }));
 document.addEventListener('click', e => { const h = e.target.closest('[data-help]'), key = h && h.dataset.help; if (!h || HELP[key]) return; e.preventDefault(); e.stopPropagation(); (key.startsWith('fac_') ? facLoad() : helpLoad()).then(() => { if (HELP[key]) h.click(); }, () => toast(T('The help could not be loaded. Check your connection and try again.'), 5000)); }, true);
 $('#lyMuni').onchange = e => { if (muniLayer) { e.target.checked ? (map.addLayer(muniLayer), map.getZoom() >= 10 && map.addLayer(labelLayer)) : (map.removeLayer(muniLayer), map.removeLayer(labelLayer)); } writeHash(); };
 $('#lySlr').onchange = e => { setSlr(e.target.checked); writeHash(); };
@@ -693,12 +705,14 @@ $('#rankBy').onchange = () => { rankDesc = true; renderRank(); }; $('#rankNorm')
 $('#dlCsv').onclick = () => { const t = csvTable(Object.values(S.muni)); if (t) saveFile({ name: `pr_observatory_municipalities_${(S.meta.label || 'snapshot').replace(/[^0-9A-Za-z-]+/g, '_')}.csv`, rows: t, from: ['municipalities.json'] }); };
 initPanel(); initTabs(); initFolds($('#tab-layers'));
 const regionWanted = (/[#&]rg=([\w-]+)/.exec(location.hash) || [])[1];   // a regional profile's "Open on the map" sends #rg=<id> (docs/regions.md); read now, before the map rewrites the address
-const regionTab = !!regionWanted && !/^[sr]d-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
+const regionTab = !!regionWanted && !/^([sr]d|m)-/.test(regionWanted) && !/[#&]c=/.test(location.hash);   // a legislative district (sd-, rd-) or one municipio (m-) is not a region of the Region tab; only that link opens the Region tab: an address the map wrote (it always has c=) keeps rg= for the region filter of Reference
 // The "layers on" chip at the top of the map (core/activelayers.js). Límites, the municipality boundaries, is the reference layer: it stays on and is never counted.
 Core.activelayers.mount(Core.activelayers.combine(
   Core.activelayers.switches(Object.entries(LAYER_KEYS).filter(([k]) => k !== 'muni').map(([, id]) => $('#' + id)), { walkRings: () => T('Walk rings') }, { walkRings: () => map.hasLayer(ringLayer) }),   // the rings count while they are drawn (zoom 14 and stops or stations on)
   Core.activelayers.econ(() => typeof ECON !== 'undefined' && ECON.api),
-  Core.activelayers.plan(() => typeof Plan !== 'undefined' && Plan.root ? Plan : null)), $('#map'));
+  Core.activelayers.plan(() => typeof Plan !== 'undefined' && Plan.root ? Plan : null),
+  // the panel's Workbench button while no dataset by municipio is on the map (with one, the dataset cards bring their own): places open as a list (js/points.js)
+  { ...Core.activelayers.state(() => null, () => {}), actions: () => ECON.api.active().length ? [] : [{ label: T('Workbench'), icon: 'table_view', on: document.body.classList.contains('bench-open'), run: () => Workspace.bench() }] }), $('#map'));
 // Map space (review 2026-11-05): what covers the map, in px from each edge: the chip and message at the top, the On the map panel pinned on the right of a wide screen,
 // the legend at the bottom. Pop-ups open inside what is left, and the island's whole view is centered in it (a pan, not a padded fit: that would drop a zoom level).
 function mapInsets() {
@@ -782,8 +796,9 @@ const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 // Land cover: js/landcover.js, loaded on first use (GeoAI sources step B; docs/land-cover.md)
 let lcLoadP = null;
-const landcoverLoad = () => lcLoadP || (lcLoadP = allIn([I18N.load('landcover'), addJs('js/landcover.js?v=1')]).catch(e => { lcLoadP = null; throw e; }));
+const landcoverLoad = () => lcLoadP || (lcLoadP = allIn([I18N.load('landcover'), addJs('js/landcover.js?v=3')]).catch(e => { lcLoadP = null; throw e; }));
 $('#lyLandcover').onchange = guarded(async e => { $('#landcoverLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await landcoverLoad(); await window.landcoverOn(); } else if (window.landcoverOff) window.landcoverOff(); });
+$('#lyLandcoverChange').onchange = guarded(async e => { $('#landcoverChangeLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await landcoverLoad(); await window.landcoverChangeOn(); } else if (window.landcoverChangeOff) window.landcoverChangeOff(); });
 async function loadComunidades() {
   if (!ceLayer) {
     S.comunidades = await getJson('data/comunidades.geojson', 'Comunidades Especiales');   // the program's name, the same in Spanish
@@ -892,7 +907,7 @@ function startBasemap() {
   const off = () => map.getContainer().dataset.basemap = 'off';
   (window.Core.basemap ? Promise.resolve() : addJs('js/core/basemap.js?v=8')).then(() => {
     const B = Core.basemap;
-    bmH = Core.basemap.leaflet(map, { style: bmLink || B.stored(), onState: (st, msg) => { osmiSync(st); if (st === 'off') Core.basemap.notice(map.getContainer(), msg); } });   // its own notice: the message bar may hold an Undo
+    bmH = Core.basemap.leaflet(map, { style: bmLink || B.stored(), onState: (st, msg) => { osmiSync(st); if (window.landcoverChangeBase) window.landcoverChangeBase(); if (st === 'off') Core.basemap.notice(map.getContainer(), msg); } });   // its own notice: the message bar may hold an Undo
     // a pick is kept as the viewer's default only once its style has loaded (keep), as in 3D; a style that loads also takes away a pending failure notice
     bmCtl = B.control($('#basemap'), { value: bmH.name, onPick: n => { bmLink = n; bmH.set(n, { keep: true }); writeHash(); } });
   }, () => { off(); osmiSync('off'); });
@@ -912,8 +927,8 @@ let rfP = null;
 /** The region filter's menu and outlines, made once: when the Reference group is first opened, at once for an address with a region, or when the two-dataset
     legend's "Groups within" picks a region (setRegionFilter). Resolves when the control is ready. */
 function regionLoad(fit) {
-  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=5')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
-    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
+  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=6')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+    rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, scope: () => (MapArea.on() ? T('The Insights, the list of places and its download count only the places inside it. The legends and the datasets by municipio still cover all of Puerto Rico.') : null), more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
     rgLink = rfCtl.value(); writeHash(); regionChanged();   // an unknown region in the address is dropped
   }, () => { rfP = null; $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));
 }
@@ -931,7 +946,21 @@ function setRegionFilter(id) {
   if (!rfCtl) rgLink = id;   // the menu is made with it, so its first report is this region, not none
   return regionLoad(false).then(() => { if (rfCtl) regionPicked(rfCtl.set(id)); });
 }
-function regionChanged() { if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
+// "Count only this area" (off until a person turns it on; ra=1 in the address): the layers of places are counted inside the region picked above, in the Insights
+// and in the workbench's Places tab (js/points.js, core/area.js). The same switch is under the Region menu, in the Insights and in the Places tab.
+let areaOn = /[#&]ra=1(&|$)/.test(location.hash);
+const MapArea = {
+  region: () => (rfCtl ? rfCtl.region() : null), on: () => areaOn && !!rgLink,
+  set(on) { areaOn = !!on; writeHash(); areaSync(); },
+};
+function areaSync() {
+  if (!rgLink) areaOn = false;
+  $('#regionCountRow').hidden = !rgLink; $('#regionCount').checked = areaOn;
+  if (rfCtl) rfCtl.note();
+  if (window.Workspace) Workspace.area();
+}
+$('#regionCount').onchange = (e) => MapArea.set(e.target.checked);
+function regionChanged() { areaSync(); if (window.ECON && typeof ECON.region === 'function') ECON.region(); }   // the shaded layers' groups follow the region (economy.js ecRegionChanged)
 // The OSM inspector: the "Inspect map" toggle under the base map; core/osminspect.js and its Spanish load the first time it is used (docs/basemap.md, section 8).
 // It works only while an OpenStreetMap base map is drawn (not the USGS pictures); while it is on it takes the map's clicks before the observatory's layers.
 let osmiP = null, osmiM = null;

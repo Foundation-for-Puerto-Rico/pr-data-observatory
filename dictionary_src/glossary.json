@@ -6920,8 +6920,8 @@
   "id": "e-rate",
   "term": "E-Rate",
   "expansion": "",
-  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it.",
-  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él.",
+  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it. Its private schools layer shows those that a recent request names.",
+  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él. Su capa de escuelas privadas muestra las que nombra una solicitud reciente.",
   "source": {
    "name": "USAC, E-Rate program",
    "url": "https://www.usac.org/e-rate/",
@@ -6939,7 +6939,8 @@
   "highlight": true,
   "priority": 2,
   "see_also": [
-   "facilities.libraries"
+   "facilities.libraries",
+   "layers.private_schools"
   ]
  },
  {
@@ -7504,6 +7505,33 @@
    "es": [
     "hexágono",
     "hexágonos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.hexagon_counts"
+  ]
+ },
+ {
+  "id": "kernel-density",
+  "term": "Kernel density",
+  "term_es": "Densidad de kernel",
+  "expansion": "",
+  "plain": "A way to turn points into a smooth map of how many there are per square kilometer. Each point is spread over the area around it, most at the point and less with distance, down to zero at a set distance; the values of all the points are then added. It is the usual way to draw a heat map of places.",
+  "plain_es": "Una forma de convertir puntos en un mapa continuo de cuántos hay por kilómetro cuadrado. Cada punto se reparte en el área que lo rodea, más en el punto y menos con la distancia, hasta llegar a cero a una distancia fija; luego se suman los valores de todos los puntos. Es la forma usual de dibujar un mapa de calor de lugares.",
+  "source": {
+   "name": "Esri, ArcGIS Pro documentation: How Kernel Density works",
+   "url": "https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-kernel-density-works.htm",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "kernel density"
+   ],
+   "es": [
+    "densidad de kernel"
    ]
   },
   "case_sensitive": false,
@@ -16575,6 +16603,58 @@
   ]
  },
  {
+  "id": "data-package",
+  "term": "Data Package",
+  "term_es": "Data Package",
+  "plain": "An open standard for describing a set of data files in one file, datapackage.json: where each file is, its format, its sources and, for a table, the schema of its columns. A program that reads the standard can load the files with the right types. The observatory follows version 2, in the file data/datapackage.json.",
+  "plain_es": "Estándar abierto para describir un grupo de archivos de datos en un solo archivo, datapackage.json: dónde está cada archivo, su formato, sus fuentes y, si es una tabla, el esquema de sus columnas. Un programa que lee el estándar puede cargar los archivos con los tipos correctos. El observatorio sigue la versión 2, en el archivo data/datapackage.json.",
+  "source": {
+   "name": "Data Package standard, version 2",
+   "url": "https://datapackage.org/standard/data-package/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Data Package"
+   ],
+   "es": [
+    "Data Package"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "table-schema",
+  "term": "Table Schema",
+  "term_es": "Table Schema",
+  "plain": "The part of the Data Package standard that describes the columns of a table: the name, type and meaning of each one, which texts stand for a missing value, and which column identifies a row.",
+  "plain_es": "La parte del estándar Data Package que describe las columnas de una tabla: el nombre, el tipo y el significado de cada una, qué textos representan un valor que falta y qué columna identifica una fila.",
+  "source": {
+   "name": "Data Package standard, version 2: Table Schema",
+   "url": "https://datapackage.org/standard/table-schema/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Table Schema"
+   ],
+   "es": [
+    "Table Schema"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
   "id": "average-household-size",
   "term": "Average household size",
   "term_es": "Tamaño promedio del hogar",
@@ -16728,6 +16808,31 @@
     "SUBA-HH",
     "SUBA-NHH",
     "SUBA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "tup",
+  "term": "TUP",
+  "term_es": "TUP",
+  "expansion": "True-up Provisional Rate Increase Rider",
+  "expansion_es": "Cláusula de ajuste para reconciliar la tarifa provisional",
+  "plain": "A refund in the electricity bills of July 2019 to June 2020: 0.7771 cents per kWh. It gave back to customers what the provisional rate of August 2016 to April 2019 had collected above the permanent rate.",
+  "plain_es": "Una devolución en las facturas de electricidad de julio de 2019 a junio de 2020: 0.7771 centavos por kWh. Les devolvió a los clientes lo que la tarifa provisional de agosto de 2016 a abril de 2019 había cobrado por encima de la tarifa permanente.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 28 June 2019, case CEPR-AP-2015-0001",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2019/06/Resolution-and-Order-CEPR-AP-2015-0001-NEPR-AP-2018-0003-2.pdf",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "TUP"
+   ],
+   "es": [
+    "TUP"
    ]
   },
   "case_sensitive": true,
@@ -17356,6 +17461,320 @@
   "priority": 2,
   "see_also": [
    "layers.money_munis"
+  ]
+ },
+ {
+  "id": "zip-code-tabulation-area",
+  "term": "ZIP Code Tabulation Area",
+  "term_es": "Área de Tabulación por Código Postal",
+  "expansion": "ZCTA",
+  "expansion_es": "",
+  "plain": "An area the Census Bureau draws from census blocks to stand for a postal ZIP code, so that data by ZIP code can be put on a map. It follows the ZIP code most addresses in each block use, so its edges are approximate, and a ZIP code used only for post office boxes has no area.",
+  "plain_es": "Un área que el Negociado del Censo dibuja con bloques censales para representar un código postal, de modo que los datos por código postal puedan ponerse en un mapa. Sigue el código postal que usa la mayoría de las direcciones de cada bloque, así que sus bordes son aproximados, y un código postal que solo se usa para apartados postales no tiene área.",
+  "source": {
+   "name": "US Census Bureau, ZIP Code Tabulation Areas (ZCTAs)",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "ZIP Code Tabulation Area",
+    "ZIP Code Tabulation Areas",
+    "ZIP code area",
+    "ZIP code areas"
+   ],
+   "es": [
+    "Área de Tabulación por Código Postal",
+    "áreas de código postal"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ]
+ },
+ {
+  "id": "valid-registration-fema",
+  "term": "Valid registration (FEMA)",
+  "term_es": "Solicitud válida (FEMA)",
+  "expansion": "",
+  "plain": "A household's application for FEMA Individual Assistance that counts in FEMA's figures: the applicant is in a state and county declared for Individual Assistance and registered within the period FEMA set for the disaster.",
+  "plain_es": "La solicitud de un hogar a la Asistencia Individual de FEMA que cuenta en las cifras de FEMA: el solicitante está en un estado y condado declarados para Asistencia Individual y solicitó dentro del periodo que FEMA fijó para el desastre.",
+  "source": {
+   "name": "FEMA, OpenFEMA Dataset: Housing Assistance Program Data - Owners - v2 (data dictionary, field validRegistrations)",
+   "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "valid registrations",
+    "valid registration"
+   ],
+   "es": [
+    "solicitudes válidas",
+    "solicitud válida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "vertical-exaggeration",
+  "term": "Vertical exaggeration",
+  "term_es": "Exageración vertical",
+  "expansion": "",
+  "plain": "How many times higher than its true height a 3D view or a profile draws the ground. It makes gentle slopes visible; the heights in the data do not change.",
+  "plain_es": "Cuántas veces más alto que su altura real se dibuja el terreno en una vista 3D o en un perfil. Deja ver las pendientes suaves; las alturas de los datos no cambian.",
+  "source": {
+   "name": "Esri GIS Dictionary, vertical exaggeration",
+   "url": "https://support.esri.com/en-us/gis-dictionary/vertical-exaggeration",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "vertical exaggeration",
+    "terrain exaggeration"
+   ],
+   "es": [
+    "exageración vertical",
+    "exageración del terreno"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "attribute-query",
+  "term": "Attribute query",
+  "term_es": "Consulta por atributos",
+  "expansion": "",
+  "plain": "A request for the places whose values meet one or more conditions, such as a poverty rate above a limit. The map keeps the places that meet them all.",
+  "plain_es": "Petición de los lugares cuyos valores cumplen una o más condiciones, como una tasa de pobreza sobre un límite. El mapa conserva los lugares que las cumplen todas.",
+  "source": {
+   "name": "Esri GIS Dictionary, attribute query",
+   "url": "https://support.esri.com/en-us/gis-dictionary/attribute-query",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "attribute query",
+    "attribute queries"
+   ],
+   "es": [
+    "consulta por atributos",
+    "consultas por atributos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "moving-average",
+  "term": "Moving average",
+  "term_es": "Media móvil",
+  "expansion": "",
+  "plain": "The average of a fixed number of years in a row, worked out again for each year as the group of years moves forward. It smooths out single years and shows changes late.",
+  "plain_es": "El promedio de un número fijo de años seguidos, que se calcula de nuevo para cada año a medida que el grupo de años avanza. Suaviza los años sueltos y muestra los cambios con retraso.",
+  "source": {
+   "name": "NIST/SEMATECH e-Handbook of Statistical Methods, Single Moving Average",
+   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "moving average",
+    "moving averages"
+   ],
+   "es": [
+    "media móvil",
+    "medias móviles",
+    "promedio móvil"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "small-multiples",
+  "term": "Small multiples",
+  "term_es": "Pequeños múltiplos",
+  "expansion": "",
+  "plain": "Several small maps or charts of the same kind, one beside the other, each with one dataset, one year or one group, so that they can be compared.",
+  "plain_es": "Varios mapas o gráficas pequeños del mismo tipo, uno al lado del otro, cada uno con un conjunto de datos, un año o un grupo, para poder compararlos.",
+  "source": {
+   "name": "UK Government Analysis Function, Data visualisation: charts",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "small multiples",
+    "small multiple"
+   ],
+   "es": [
+    "pequeños múltiplos",
+    "mapas pequeños"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "workflow",
+  "term": "Workflow",
+  "term_es": "Flujo de trabajo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A list of steps that turns data into a result. Each step works with what the step before it gave, so the same list can be run again, checked by someone else, or changed in one place.",
+  "plain_es": "Una lista de pasos que convierte datos en un resultado. Cada paso trabaja con lo que dio el paso anterior, así que la misma lista se puede ejecutar otra vez, la puede revisar otra persona o se puede cambiar en un solo lugar.",
+  "source": {
+   "name": "QGIS User Guide, The model designer (Definition of the workflow)",
+   "url": "https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "workflow",
+    "workflows"
+   ],
+   "es": [
+    "flujo de trabajo",
+    "flujos de trabajo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "private-school",
+  "term": "Private school",
+  "term_es": "Escuela privada",
+  "expansion": "",
+  "plain": "A school that is not supported mainly by public funds and that teaches one or more of the grades from kindergarten to 12.",
+  "plain_es": "Una escuela que no se sostiene principalmente con fondos públicos y que enseña uno o más de los grados de kínder a duodécimo.",
+  "source": {
+   "name": "National Center for Education Statistics, Private School Universe Survey",
+   "url": "https://nces.ed.gov/surveys/pss/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "private school",
+    "private schools"
+   ],
+   "es": [
+    "escuela privada",
+    "escuelas privadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools"
+  ]
+ },
+ {
+  "id": "funding-year-e-rate",
+  "term": "Funding year (E-Rate)",
+  "term_es": "Año de financiamiento (E-Rate)",
+  "expansion": "",
+  "plain": "The year of the E-Rate program, from July 1 to June 30 of the next year. Funding year 2026 starts on July 1, 2026.",
+  "plain_es": "El año del programa E-Rate, del 1 de julio al 30 de junio del año siguiente. El año de financiamiento 2026 empieza el 1 de julio de 2026.",
+  "source": {
+   "name": "USAC, E-Rate program, Get started",
+   "url": "https://www.usac.org/e-rate/get-started/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "funding year",
+    "funding years"
+   ],
+   "es": [
+    "año de financiamiento",
+    "años de financiamiento"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools",
+   "e-rate"
+  ]
+ },
+ {
+  "id": "students-per-teacher",
+  "term": "Students per teacher",
+  "term_es": "Estudiantes por maestro",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The students of a school divided by its teachers, with teachers counted as full-time equivalents. It is not the size of a class, because special education teachers and other special teachers count too.",
+  "plain_es": "Los estudiantes de una escuela divididos entre sus maestros, contados como equivalentes a tiempo completo. No es el tamaño de un salón, porque también cuentan los maestros de educación especial y otros maestros especiales.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "students per teacher",
+    "student/teacher ratio"
+   ],
+   "es": [
+    "estudiantes por maestro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures",
+   "education.sch_ptr"
+  ]
+ },
+ {
+  "id": "full-time-equivalents-teachers",
+  "term": "Full-time equivalents (teachers)",
+  "term_es": "Equivalentes a tiempo completo (maestros)",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A way to count teachers by the time they work: a part-time position counts as its share of a full-time position, so two half-time teachers count as one.",
+  "plain_es": "Una forma de contar maestros según el tiempo que trabajan: un puesto a tiempo parcial cuenta como su parte de un puesto a tiempo completo, así que dos maestros a medio tiempo cuentan como uno.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "teachers (full-time equivalents)",
+    "full-time equivalent teachers"
+   ],
+   "es": [
+    "maestros (equivalentes a tiempo completo)",
+    "maestros, contados como equivalentes a tiempo completo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures"
   ]
  }
 ]

@@ -1,0 +1,45 @@
+[
+ {
+  "id": "economy.act60",
+  "name": "Act 60 in Puerto Rico",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Tax incentives",
+  "kind": "table",
+  "plain": "Jobs, pay and taxes at export firms, plus investor decrees, donors and donations.",
+  "definition": "Annual counts of export decree holders, direct and estimated indirect jobs, investor decrees and reporting donors. Dollar amounts cover average pay, estimated payroll, corporate tax, estimated fiscal benefits and donations.",
+  "unit": "counts and US dollars",
+  "value_type": "level",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2020,
+   "last": 2022,
+   "frequency": "Annual"
+  },
+  "method": "DDEC tables. Payroll equals direct employment times mean salary.",
+  "sources": [
+   "ddec_incentives"
+  ],
+  "source_detail": "DDEC (2024), figures 17–22.",
+  "how_to_read": "Compare years within a measure. Corporate tax is part of total fiscal benefits.",
+  "caveats": [
+   "Participating firms change. These counts cannot isolate jobs caused by the incentive."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "act60.json:*"
+   ],
+   "view": [
+    {
+     "label": "Act 60",
+     "href": "act60.html"
+    }
+   ]
+  },
+  "added": "2026-12-16"
+ }
+]

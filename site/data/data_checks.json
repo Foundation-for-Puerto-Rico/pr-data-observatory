@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-14",
- "series": 665,
+ "changed": "2026-12-16",
+ "series": 669,
  "places": 79,
  "rules": [
   {
@@ -1578,9 +1578,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 45,
+    "series": 49,
     "facts": 6,
-    "no_figure": 39,
+    "no_figure": 43,
     "done": "2026-12-08"
    },
    {
@@ -3124,8 +3124,8 @@
      }
     ],
     "why": {
-     "en": "Overture Maps and OpenStreetMap publish each store, pharmacy and bank as a point; USAC lists the libraries and USGS the fire stations. No publisher states how far residents live from them. The road distances, and the share of residents far from a supermarket, are worked out by the observatory along the OpenStreetMap roads from the 2020 census blocks. No publisher states the result.",
-     "es": "Overture Maps y OpenStreetMap publican cada tienda, farmacia y banco como un punto; USAC lista las bibliotecas, y el USGS, las estaciones de bomberos. Ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, y la proporción de residentes lejos de un supermercado, las calcula el observatorio por las calles de OpenStreetMap desde los bloques censales de 2020. Ninguna fuente publica el resultado."
+     "en": "Overture Maps and OpenStreetMap publish each store, pharmacy, bank and library as a point; USAC lists the libraries and USGS the fire stations. No publisher states how far residents live from them. The road distances, and the share of residents far from a supermarket, are worked out by the observatory along the OpenStreetMap roads from the 2020 census blocks. No publisher states the result.",
+     "es": "Overture Maps y OpenStreetMap publican cada tienda, farmacia, banco y biblioteca como un punto; USAC lista las bibliotecas, y el USGS, las estaciones de bomberos. Ninguna fuente publica a qué distancia viven los residentes de ellos. Las distancias por carretera, y la proporción de residentes lejos de un supermercado, las calcula el observatorio por las calles de OpenStreetMap desde los bloques censales de 2020. Ninguna fuente publica el resultado."
     }
    },
    {
@@ -3304,8 +3304,8 @@
    },
    {
     "label": {
-     "en": "Land cover, Impact Observatory (7 series)",
-     "es": "Cobertura del suelo, Impact Observatory (7 series)"
+     "en": "Land cover, Impact Observatory (11 series)",
+     "es": "Cobertura del suelo, Impact Observatory (11 series)"
     },
     "series": [
      "lc_trees_pct",
@@ -3314,7 +3314,11 @@
      "lc_built_pct",
      "lc_bare_pct",
      "lc_flooded_pct",
-     "lc_water_pct"
+     "lc_water_pct",
+     "lcc_changed_pct",
+     "lcc_to_built_pct",
+     "lcc_to_trees_pct",
+     "lcc_from_trees_pct"
     ],
     "labels": [
      {
@@ -3344,6 +3348,22 @@
      {
       "en": "Water (% of the area)",
       "es": "Agua (% del área)"
+     },
+     {
+      "en": "Land that changed cover class, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que cambió de clase de cobertura, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that became built area, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que pasó a ser área construida, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that became trees, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que pasó a ser árboles, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that stopped being trees, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que dejó de ser árboles, 2017-2019 a 2022-2024 (% del terreno)"
      }
     ],
     "why": {

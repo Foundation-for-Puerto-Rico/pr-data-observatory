@@ -143,6 +143,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | BLS consumer prices (CPI) | every 30 days | Jan | by hand (local) | after a person reviews it |
 | USAspending federal awards | every 30 days | Nov | by hand (local) | after a person reviews it |
 | OpenFEMA assistance | every 30 days | — | by hand (local) | after a person reviews it |
+| OpenFEMA Housing Assistance (owners and renters) | every 30 days | Sep, Oct, Nov | automatic | after a person reviews it |
 | Federal Audit Clearinghouse single audits | every 30 days | — | by hand (local) | after a person reviews it |
 | CDFI Fund New Markets Tax Credit public data release | every 30 days | Jul, Aug | by hand (local) | after a person reviews it |
 | Police Type I crimes (December reports) | every 30 days | Jan, Feb, Mar | by hand (local) | after a person reviews it |
@@ -178,6 +179,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |
 | USAC E-Rate entities (libraries) | every 7 days | — | automatic | when the checks pass |
+| USAC E-Rate requests (private schools) | every 30 days | Mar, Apr, May | by hand (local) | after a person reviews it |
 | IRS exempt organizations (EO BMF, Puerto Rico) | every 14 days | — | automatic | when the checks pass |
 | EPA Toxics Release Inventory (Puerto Rico file) | every 30 days | Jul, Aug, Sep, Oct | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |
 | EPA Facility Registry Service (RMP and NPL) | every 30 days | — | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |

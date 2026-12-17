@@ -45,6 +45,10 @@
 .ts-out { stroke:#6b7785; stroke-width:.7; stroke-opacity:.8; fill:none; }
 .ts-out.on { stroke:var(--color-primary-strong); stroke-width:2.6; stroke-opacity:1; }
 .ts-hex { stroke:#fff; stroke-opacity:.6; }
+.ts-views { display:flex; flex-wrap:wrap; gap:6px; padding:8px 10px; } .ts-views:empty { display:none; }
+.ts-views button { padding:5px 11px; border-radius:999px; border:1px solid var(--color-border, color-mix(in srgb, var(--color-text) 25%, transparent)); background:transparent; color:inherit; font:inherit; font-size:13px; cursor:pointer; }
+.ts-views button[aria-pressed="true"] { background:var(--color-text); border-color:var(--color-text); color:var(--color-surface); }
+.hd-legend i.ts-heatbar { width:130px; border:1px solid color-mix(in srgb, var(--color-text) 30%, transparent); }
 @media (max-width: 640px) { .ts-filters label { flex:1 1 44%; min-width:0; } .ts-filters select { width:100%; max-width:100%; } }
 /* On a phone the map comes first, then the filters, then the ring (the order on the screen only: the filters stay first for a keyboard and a screen reader). */
 @media (max-width: 640px) {

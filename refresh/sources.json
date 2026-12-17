@@ -717,19 +717,21 @@
     "landcover_series.json",
     "landcover_barrio.json",
     "landcover_surface.json",
-    "landcover_surface.png"
+    "landcover_surface.png",
+    "landcover_surface_change.json",
+    "landcover_surface_change.png"
    ],
    "where": "local",
    "why": "Impact Observatory adds a year each January; a person adds it to YEARS after reading the release notes, and reads the build's checks (built area, trees, clouds, cover) before publishing."
   },
   "electricity_bill": {
-   "how": "python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), then python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
+   "how": "python electricity_orders.py (reads the Energy Bureau's case pages and downloads its new orders; no key; needs pdftotext, and for a scanned order pip install pypdfium2 rapidocr-onnxruntime), then python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
    "runs": [],
    "files": [
     "electricity_bill.json"
    ],
    "where": "local",
-   "why": "A new quarter's factors are copied by hand from the Energy Bureau's order into energy_src/electricity_factors.csv (LUMA's site bars scripts); a person checks the reference bill before publishing."
+   "why": "The factors are read from the PDF of each new order, which can be a scanned image: a person adds the order's reference bill to REFERENCE in electricity_bill.py, which the build must match, before publishing."
   },
   "dams": {
    "how": "python dams.py --refresh",
@@ -769,6 +771,33 @@
    "where": "local",
    "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
   },
+  "school_measures": {
+   "how": "python school_measures.py --refresh (after facility_exposure.py, whose Public schools layer gives the schools and the points)",
+   "runs": [],
+   "files": [
+    "school_measures.geojson"
+   ],
+   "where": "local",
+   "why": "It must be read for the same year as the Public schools layer, which a person rebuilds, and the Urban Institute's API often times out (see the unit education)."
+  },
+  "private_schools": {
+   "how": "python private_schools.py --refresh (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python private_schools.py --review (lists the schools with no pin and the nearest names, for a person to add the sure pairs to SAME)",
+   "runs": [],
+   "files": [
+    "private_schools.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ."
+  },
+  "library_points": {
+   "how": "python facilities.py --only usac (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python library_points.py --review (lists the libraries with no point and the nearest names, for a person to add the sure pairs to SAME), then python facility_exposure.py and python essentials.py",
+   "runs": [],
+   "files": [
+    "libraries.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ. The automatic run of the unit facilities keeps the published points and renews the list and the counts."
+  },
   "program_areas": {
    "how": "python program_areas.py --refresh",
    "runs": [
@@ -777,6 +806,16 @@
    "files": [
     "qct_tracts.geojson",
     "nmtc_tracts.geojson"
+   ],
+   "where": "ci"
+  },
+  "fema_homes": {
+   "how": "python fema_homes.py --refresh",
+   "runs": [
+    "python fema_homes.py --refresh"
+   ],
+   "files": [
+    "fema_homes_zip.geojson"
    ],
    "where": "ci"
   }
@@ -847,7 +886,7 @@
    "hot_months": [],
    "unit": "places",
    "review": "human",
-   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools and of the public libraries come from the same download (units private_schools and library_points)."
   },
   {
    "id": "fema_nfhl",
@@ -1193,6 +1232,29 @@
    "unit": "economy",
    "review": "human",
    "note": "Public money: held for Compliance (decision 21)."
+  },
+  {
+   "id": "openfema_housing_assistance",
+   "name": "OpenFEMA Housing Assistance (owners and renters)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages",
+     "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages"
+    ],
+    "paths": [
+     "metadata.count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "fema_homes",
+   "review": "human",
+   "note": "The row count for Puerto Rico moves when FEMA adds a disaster or revises one. A person reviews the diff and adds a new large disaster to DISASTERS in fema_homes.py."
   },
   {
    "id": "fac",
@@ -1841,6 +1903,29 @@
    "unit": "facilities",
    "review": "auto",
    "note": "USAC updates the whole dataset daily, so its date says nothing; the check counts the active public libraries of Puerto Rico."
+  },
+  {
+   "id": "usac_erate_requests",
+   "name": "USAC E-Rate requests (private schools)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://opendata.usac.org/resource/avi8-svp9.json?%24select=max%28funding_year%29%20as%20year%2C%20count%28distinct%20ros_entity_number%29%20as%20n&%24where=ros_physical_state%3D%27PR%27%20AND%20ros_entity_type%3D%27School%27%20AND%20ros_subtype%20like%20%27%25Private%20School%25%27%20AND%20funding_year%20%3E%3D%20%272025%27"
+    ],
+    "paths": [
+     "0.year",
+     "0.n"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "private_schools",
+   "review": "human",
+   "note": "The newest funding year and the private schools that requests from funding year 2025 on name. A new funding year moves the two-year window of private_schools.py."
   },
   {
    "id": "irs_eo_bmf",
@@ -2847,7 +2932,7 @@
    ],
    "unit": "electricity_bill",
    "review": "human",
-   "note": "The Bureau sets each quarter's factors near the end of the quarter before. Add a row to energy_src/electricity_factors.csv from the order (and its reference bill to REFERENCE in electricity_bill.py), then rebuild."
+   "note": "The Bureau sets each quarter's factors near the end of the quarter before. Run python electricity_orders.py to read the new order, add its reference bill to REFERENCE in electricity_bill.py, then rebuild."
   },
   {
    "id": "eia_epa",
@@ -2900,6 +2985,7 @@
   }
  ],
  "static": [
+    {"id": "ddec_incentives", "why": "Fixed 2024 evaluation of the 2020 to 2022 tax years. A subsequent evaluation needs a separate review."},
   {
    "id": "usda_agcensus_pr_2012",
    "why": "A past census (2012, with 2007 beside it): the volume does not change."
