@@ -63,6 +63,7 @@
       { id: 'lySchoolMeasures', domain: 'education', key: 'schoolmeasures', en: 'Public schools by a measure', es: 'Escuelas públicas según una medida', src: 'NCES', views: B },   // school_measures.py (decision 136, D4)
       { id: 'lyClosedSchools', domain: 'education', key: 'closedschools', en: 'Public schools closed since 2010', es: 'Escuelas públicas cerradas desde 2010', src: 'NCES', views: B },   // closed_schools.py (decision 136)
       { id: 'lyPrivateSchools', domain: 'education', key: 'privateschools', en: 'Private schools in the E-Rate program', es: 'Escuelas privadas en el programa E-Rate', src: 'USAC', views: B },   // private_schools.py (decision 136, D3)
+      { id: 'lyCrece', domain: 'education', key: 'crece', en: 'Test results by municipio (CRECE)', es: 'Resultados de pruebas por municipio (CRECE)', src: { en: 'PR Department of Education', es: 'Departamento de Educación de PR' }, views: B },   // crece_layers.py (decision 136, D6)
     ] },
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [
       { id: 'lySurfHeat', domain: 'environment', also: ['health', 'hazards'], key: 'surfheat', en: 'Surface heat, summer mornings and nights', es: 'Calor de la superficie, mañanas y noches de verano', src: 'USGS Landsat', views: B },   // the 60 m image of heat.py (decision 88)

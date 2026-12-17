@@ -1887,6 +1887,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#crece_munis",
+     "@type": "dcat:Dataset",
+     "identifier": "crece_munis",
+     "title": {
+      "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer",
+      "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa"
+     },
+     "description": {
+      "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer. 78 records and 6 fields.",
+      "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa. 78 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-dde_perfil_escolar"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/crece_munis.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 258819,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#credit_series",
      "@type": "dcat:Dataset",
      "identifier": "credit_series",

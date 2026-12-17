@@ -9234,6 +9234,53 @@
    "review": []
   },
   {
+   "id": "crece_munis",
+   "file": "crece_munis.geojson",
+   "title": {
+    "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer",
+    "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "dde_perfil_escolar"
+   ],
+   "licence_class": "unstated",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per municipio (78): g (GEOID), m (municipio) and the percent of public school students at proficient or above on CRECE in the school year 2024-25 (stored as 2025), all tested grades together: sp (Spanish), ma (math), en (English), sc (science). The same shares as the crece_* series of economy_series.json; notes.island_pct gives Puerto Rico's share and notes.above_island how many municipios are above it. Outlines of municipios.geojson to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer crece). Built by crece_layers.py; docs/crece-layer.md.",
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "opened": "2026-12-17",
+     "owner": "legal-reviewer",
+     "due": "2027-03-10",
+     "fields": [
+      "features"
+     ],
+     "note": "The same CRECE shares as economy_series.json (crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct), joined to the municipios' outlines; this file follows that open license review: the Department of Education's school profile site states no reuse terms.",
+     "summary": {
+      "en": "license review of the CRECE results by municipio (no reuse terms stated); follows the review of economy_series.json",
+      "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización); sigue la revisión de economy_series.json"
+     }
+    }
+   ]
+  },
+  {
    "id": "closed_schools",
    "file": "closed_schools.geojson",
    "title": {

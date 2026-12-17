@@ -696,7 +696,7 @@
    "why": "The Comptroller replaces one workbook about once a year and can move its columns. The build stops if a heading is missing; a person reads what changed before publishing."
   },
   "crece": {
-   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py)",
+   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py); then python crece_layers.py (the CRECE test results map layer reads the series)",
    "runs": [],
    "where": "local",
    "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
