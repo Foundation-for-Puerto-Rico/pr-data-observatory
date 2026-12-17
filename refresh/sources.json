@@ -789,6 +789,15 @@
    "where": "local",
    "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ."
   },
+  "library_points": {
+   "how": "python facilities.py --only usac (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python library_points.py --review (lists the libraries with no point and the nearest names, for a person to add the sure pairs to SAME), then python facility_exposure.py and python essentials.py",
+   "runs": [],
+   "files": [
+    "libraries.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ. The automatic run of the unit facilities keeps the published points and renews the list and the counts."
+  },
   "program_areas": {
    "how": "python program_areas.py --refresh",
    "runs": [
@@ -877,7 +886,7 @@
    "hot_months": [],
    "unit": "places",
    "review": "human",
-   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools come from the same download (unit private_schools)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools and of the public libraries come from the same download (units private_schools and library_points)."
   },
   {
    "id": "fema_nfhl",

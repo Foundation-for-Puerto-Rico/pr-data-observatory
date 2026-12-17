@@ -22,7 +22,9 @@ class Rules(unittest.TestCase):
                                 ("grocery_store", "Doña Elena Mini Market", None), ("grocery_store", "Superdescuentos Morales Market", "supermarket"),
                                 ("convenience_store", "Supermercado Isla Nena", "supermarket"), ("convenience_store", "Colmado el Mambo", None),
                                 ("department_store", "Walmart Supercenter", "supermarket"), ("pharmacy", "Walmart Pharmacy", "pharmacy"), ("money_transfer_service", "Walmart MoneyCenter", None),
-                                ("drugstore", "Walgreens", "pharmacy"), ("credit_union", "Cooperativa Caguas", "bank"), ("atm", "ATH Popular", None)]:
+                                ("drugstore", "Walgreens", "pharmacy"), ("credit_union", "Cooperativa Caguas", "bank"), ("atm", "ATH Popular", None),
+                                ("library", "Biblioteca Pública Ejemplo", "library"), ("library", "Example Public Library", "library"), ("library", "Biblioteca Escolar Ejemplo", None),
+                                ("library", "Ejemplo Print", None), ("bookstore", "Biblioteca Ejemplo", None)]:
             self.assertEqual(E.classify(cat, name), want, f"{cat} {name}")
 
     def test_roll_up_weights_by_residents_and_skips_what_cannot_be_measured(self):
@@ -36,6 +38,13 @@ class Rules(unittest.TestCase):
         ours = [[-66.0, 18.0]]
         self.assertEqual(E.matched_share([[-66.0, 18.002], [-66.0, 18.01]], ours), 50.0)   # about 220 m and 1.1 km
         self.assertIsNone(E.matched_share([], ours))
+
+    @unittest.skipUnless(E.POINTS.exists(), "needs cache/essentials/points.json")
+    def test_the_libraries_are_the_maps_and_the_ones_it_lacks(self):
+        n = json.loads(E.OUT_SERIES.read_text(encoding="utf-8"))["notes"]["kinds"]["library"]
+        drawn = json.loads((DATA / "libraries.geojson").read_text(encoding="utf-8"))["features"]
+        self.assertEqual(n["from_the_map_layer"], len(drawn))
+        self.assertGreater(n["points"], len(drawn))
 
     def test_openstreetmap_fills_only_the_gaps(self):
         doc = {"points": [["supermarket", -66.0, 18.0], ["grocery", -66.0, 18.0]], "osm": [["supermarket", -66.0, 18.001], ["supermarket", -66.1, 18.1], ["pharmacy", -66.2, 18.2]]}
