@@ -92,7 +92,7 @@ This list was made from the code, the registered datasets, the routes and the te
 | Data (`data.html`) | All 1,174 documented entries as cards: 496 datasets by year, 46 map layers and places, 632 documented only. Search (also by Spanish name and summary), filters by topic, what it holds, geography, license, period and source. The filters are in the address | `catalog.json`, `catalog_index.json`, `catalog_es.json` | New | C |
 | Data: preview of values on a card | Prototype (sparkline, highest and lowest rows) | Not carried over: it would load the 43 series files on the catalog page. The card opens the data dictionary entry instead | **Not carried over** | — |
 | Workflows (`workflows.html`) | Source, filter, "lie inside", summary by municipio, output. 17 sources (every published file of points) and six kinds of area | `registry.json` | New | C: the example gives 95 schools and 27,114 students in the 1% flood area and names 13 schools within 5 m of an edge, the prototype's figures |
-| Workflow output on the map | Prototype: datasets on the map at once | The table downloads as CSV, and in the model-output form that the map's Scenarios tool reads | **Partial** | The download was not opened on the map |
+| Workflow output on the map | Prototype: datasets on the map at once | Since 14 December 2026, "Show on map" opens the map shaded by the result, named "Computed from …". The link holds the steps; the opening browser counts again from the published files. The two downloads remain | Kept | `tests/brief_and_flow.test.js`; browser check: the example gives San Juan 15, Ponce 14, Puerto Rico 95 on the map, the page's own figures |
 | Import a CSV or GeoJSON | Prototype: points and tables | The map's own tools do this: Count my points, Study areas (GeoJSON), model outputs (CSV) | Kept (existing tools) | D |
 
 ## 4. The other pages
@@ -124,7 +124,7 @@ Each keeps its route, scripts and data. Each gained the shell and both themes.
 ## 6. Known limits
 
 1. The widgets' filters reach the map and the workbench table only with the switch on (14 December 2026). They never change the legend's classes, the scatter, the correlations or the rankings; the Insights panel says what still covers all of Puerto Rico.
-2. A workflow's result reaches the map through a download, not directly.
+2. A workflow's result reaches the map with "Show on map" (14 December 2026). It is in 2D only; the 3D view does not draw it.
 3. Since 14 December 2026 the rankings follow the timeline and the area profiles open in the map's year (`?y=`). The municipality panel (places, stops, services) is a current snapshot and does not follow the timeline; it says so when a year is chosen.
 4. The new Spanish needs a native speaker's review.
 5. No screen-reader or keyboard-only walk-through was done by a person.

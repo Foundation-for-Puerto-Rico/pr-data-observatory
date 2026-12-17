@@ -593,7 +593,7 @@ function writeHash() {
       pv: hexArea() ? S.placesView : null,
       r: typeof Plan !== 'undefined' && Plan.root ? Plan.encode() || null : planInLink || null,   // before the planner has loaded, a link's route stays in the address
       e: econ || null, ey: econ ? ex.ey || null : null, eb: econ ? ex.eb || null : null,   // a composite or a scenario is kept even with no layer on the map
-      ix: ex.ix || null, sc: ex.sc || null,
+      ix: ex.ix || null, sc: ex.sc || null, wfo: ex.wfo || null,   // wfo: the workflow whose result is on the map (js/flow_map.js)
       sv: ex.sv || null,   // the datasets side by side (decision 132, step 4, sidebyside.js): written while open, taken out when closed
       sw: ex.sw || null,   // and the condition on each of its maps (step 5), one code per map: hi, lo, gt, lt, rg, rl or -
       gw: ex.gw || null,   // the two-dataset grid's groups cut within the region of rg= (decision 133, step 3a)
@@ -685,7 +685,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
 const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=45')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
-const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'];
+const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'subbarrios', 'dams', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'];
 FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
