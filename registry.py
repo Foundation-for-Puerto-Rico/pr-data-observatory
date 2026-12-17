@@ -23,7 +23,9 @@ from collections import Counter
 from pathlib import Path
 
 import contract
+import datapackage
 import dcat
+import header
 import ledger
 
 DATA = Path(__file__).parent / "site" / "data"
@@ -124,7 +126,8 @@ def review_of(rec, srcs=None):
     federal-grant, counts-only (the contract's flags) and the license class when it is unstated or licensed-not-open, with licence_from, the
     sources that set it."""
     revs = [r for r in rec.get("review") or [] if isinstance(r, dict)]
-    open_ = [{"type": r["type"], "summary": r.get("summary")} for r in revs if r.get("status") == "open"]
+    open_ = [{"type": r["type"], "summary": r.get("summary"), **{k: r[k] for k in ("opened", "owner", "due") if r.get(k)}}
+             for r in revs if r.get("status") == "open"]   # opened, owner and due: rule 4.10 of docs/governance.md
     cleared = [r for r in revs if r.get("status") == "cleared"]
     dates = sorted(r["date"] for r in cleared if r.get("date"))
     flags = list(rec.get("flags") or [])
@@ -265,6 +268,7 @@ def write(reg, day):
 def apply(log=print, day=None):
     """Update the ledger and rewrite registry.json when something changed. Returns True when registry.json was written."""
     day = day or ledger.today()
+    header.apply(log=log, today=day)   # first: a file a build just rewrote gets its header back
     cur = ledger.current()
     items = ledger.documented_items()
     before = ledger.load()
@@ -282,6 +286,8 @@ def apply(log=print, day=None):
                f"{t['fields']:,} fields, {t['values']:,} values in {t['counted_files']} data files")
     if dcat.write(reg):
         log(f"{dcat.NAME}: {dcat.summary(dcat.build(reg))['datasets']} datasets")
+    if datapackage.write(reg):
+        log(f"{datapackage.NAME}: {datapackage.summary(dcat._load(datapackage.OUT))['resources']} resources")
     if old is not None and comparable(old) == comparable(reg):
         log(f"registry.json: unchanged ({summary})")
         return False
@@ -304,10 +310,12 @@ def check():
         P.append("registry.json is not what the files and the ledger give")
     if not dcat.current(reg):
         P.append(f"{dcat.NAME} is not what the inventory gives")
+    if not datapackage.current(reg):
+        P.append(f"{datapackage.NAME} is not what the inventory, the contract and the dictionary give")
     for p in P[:20]:
         print("  " + p)
     if P:
-        print(f"registry: {len(P)} problem(s). Run python registry.py and commit site/data/registry.json, site/data/dcat.jsonld and dictionary_src/data_ledger.json "
+        print(f"registry: {len(P)} problem(s). Run python registry.py and commit site/data/registry.json, site/data/dcat.jsonld, site/data/datapackage.json and dictionary_src/data_ledger.json "
               "(on a conflict in the ledger, take main's version first).")
         return 1
     print(f"registry.json and data_ledger.json are current ({len(cur)} files)")

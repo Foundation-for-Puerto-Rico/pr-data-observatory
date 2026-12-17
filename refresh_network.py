@@ -36,8 +36,10 @@ import muni_locate
 import network
 import registry
 import supply
+import place_codes
 import trip_paths
 from municipalities import MUNICIPALITIES
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
@@ -49,6 +51,7 @@ def load(name):
 
 
 def dump(name, data):
+    data = place_codes.apply(name, data)   # the Census code beside each municipio name (place_codes.FILES)
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {name}")
 
@@ -147,10 +150,10 @@ def main():
         old = load("operators.json")
     except FileNotFoundError:
         old = {}
-    same = {k: v for k, v in old.items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(ops_doc)).items() if k != "built"}
+    same = {k: v for k, v in header.bare(old).items() if k != "built"} == {k: v for k, v in json.loads(json.dumps(ops_doc)).items() if k != "built"}
     routes_fc = {"type": "FeatureCollection", "features": net["routes"]}
     try:
-        same = same and load("transit_routes.geojson") == json.loads(json.dumps(routes_fc))
+        same = same and header.bare(load("transit_routes.geojson"), like=routes_fc) == json.loads(json.dumps(routes_fc))
     except FileNotFoundError:
         same = False
     same = same and [f for f in old_transport if f.get("source") in ("ati_gtfs", "muni_gtfs")] == json.loads(json.dumps(net["stops"]))

@@ -1,5 +1,6 @@
 """Opportunity Zones 2.0 in Puerto Rico for the PR Data Observatory: the census tracts the US Treasury designated as Qualified Opportunity Zones for ten years
 from January 1, 2027, the tracts that were eligible, and the zones of the first round (2018), which end on December 31, 2027.
+import header
 
     python opportunity_zones.py            # download the files missing from cache/oz/ and build the two files below
     python opportunity_zones.py --refresh  # read Treasury's Data Transparency page again, take its newest files and download everything again
@@ -370,7 +371,7 @@ def build(refresh=False, check=False):
     for path, d in ((OUT_JSON, doc), (OUT_LAYER, layer)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python opportunity_zones.py")
                 status = 1
             else:

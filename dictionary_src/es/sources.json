@@ -2,12 +2,12 @@
  "overture": {
   "access": "La herramienta de línea de comandos overturemaps descarga el tema Places de los archivos públicos de Overture alojados en la nube, recortado a un recuadro alrededor de Puerto Rico (oeste -67.97, sur 17.85, este -65.20, norte 18.57). Los lugares turísticos vienen de la versión 2026-11-18.0 de Overture, descargada el 11 de diciembre de 2026 (places_refresh.py). La distancia a servicios esenciales y los empleos al alcance se construyeron con la versión 2026-10-21.0.",
   "cadence": "Overture publica el tema Places cada mes. El observatorio verifica cada semana si hay una versión nueva. Renueva los lugares turísticos después de que una persona lee los listados nuevos frente a la regla de privacidad y la página de atribución de Overture frente a las licencias (unidad de actualización places).",
-  "used_for": "Cada lugar turístico en los mapas (nombre, categoría, ubicación, dirección, sitio web, puntuación de confianza y conjunto de datos de origen) y cada conteo, densidad y cifra de exposición que se calcula a partir de esos lugares. También la distancia por carretera desde donde vive la gente hasta el supermercado, la tienda de alimentos, la farmacia y el banco o la cooperativa más cercanos, por barrio y municipio (essentials_series.json, essentials_barrio.json; solo las distancias, nunca los comercios). También, para repartir los empleos de cada municipio entre sus lugares de negocio en el estimado de empleos al alcance (jobs_reach_series.json; no se publica ningún lugar).",
+  "used_for": "Cada lugar turístico en los mapas (nombre, categoría, ubicación, dirección, sitio web, puntuación de confianza y conjunto de datos de origen) y cada conteo, densidad y cifra de exposición que se calcula a partir de esos lugares. También la distancia por carretera desde donde vive la gente hasta el supermercado, la tienda de alimentos, la farmacia y el banco o la cooperativa más cercanos, por barrio y municipio (essentials_series.json, essentials_barrio.json; solo las distancias, nunca los comercios). También, para repartir los empleos de cada municipio entre sus lugares de negocio en el estimado de empleos al alcance (jobs_reach_series.json; no se publica ningún lugar). También el punto de cada escuela privada del programa E-Rate en el mapa (private_schools.geojson).",
   "terms_note": "La licencia depende de quién aportó el registro: CDLA-Permissive-2.0 para Meta, Microsoft y otros; Apache 2.0 para Foursquare, y CC0 1.0 para AllThePlaces. De la versión 2026-11-18.0, el observatorio publica 34,668 listados. La fuente indicada es Meta para 34,099, Microsoft para 239, Foursquare para 220, AllThePlaces para 100, Uberall para 6 y OpenTravel Alliance para 4; las dos últimas también usan la CDLA-Permissive-2.0. Los otros temas de Overture (Buildings, Divisions, Transportation) usan la ODbL; el observatorio también usa Buildings, con su propia ficha de fuente (overture_buildings). Overture sugiere citar 'Overture Maps Foundation, overturemaps.org' con la fecha de consulta. El aviso de Foursquare pide a quien use sus registros que mantenga la atribución a Foursquare (incluido el texto completo de su NOTICE.txt), que entregue a quienes los reciban una copia de la licencia Apache 2.0 y que indique cualquier cambio; la página de atribución de Overture incluye la línea de derechos de autor de Foursquare. La CDLA-Permissive-2.0 pide a quien comparta los datos que ponga a disposición el texto de la licencia junto con ellos, y no pone condiciones a los resultados de un análisis. El observatorio tiene los tres textos de licencia y el aviso de Foursquare, seguido del aviso de cambios de FPR, en su carpeta licenses; un aviso allí dice en lenguaje sencillo qué hacer al copiar o compartir la lista (enlaces arriba). Una actualización se detiene cuando un registro trae una licencia que no es una de estas tres. Los listados son registros comerciales de terceros, no un registro oficial. FPR los clasifica y elimina los duplicados. No se publican números de teléfono, correos electrónicos ni enlaces a redes sociales.",
   "_en": {
    "access": "ae89518b",
    "cadence": "cbf27aed",
-   "used_for": "97dae326",
+   "used_for": "dcff5c51",
    "terms_note": "58bfb5be"
   }
  },
@@ -612,12 +612,12 @@
   }
  },
  "nasa_black_marble": {
-  "access": "LAADS DAAC publica la lista de archivos sin restricción; para descargarlos se necesita una cuenta gratuita de NASA Earthdata. La compilación lee un token de usuario de la variable de entorno EARTHDATA_TOKEN (un secreto de GitHub Actions) y lo envía solo a LAADS; el sitio nunca consulta a la NASA y los visitantes no necesitan cuenta (decisión 75 de HANDOFF). Un archivo HDF5 al mes del mosaico h11v07, que contiene todo Puerto Rico (unos 70 MB); la compilación guarda un resumen por área y borra el archivo. No se publica ninguna imagen.",
+  "access": "LAADS DAAC publica la lista de archivos sin restricción; para descargarlos se necesita una cuenta gratuita de NASA Earthdata. La compilación lee un token de usuario de la variable de entorno EARTHDATA_TOKEN (un secreto de GitHub Actions) y lo envía solo a LAADS; el sitio nunca consulta a la NASA y los visitantes no necesitan cuenta. Un archivo HDF5 al mes del mosaico h11v07, que contiene todo Puerto Rico (unos 70 MB); la compilación guarda un resumen por área y borra el archivo. No se publica ninguna imagen.",
   "cadence": "La NASA publica cada mes unas siete semanas después de que termina. El observatorio lee los meses nuevos cuando FPR corre la compilación (python nightlights.py o el flujo Night-time lights).",
   "used_for": "La radiancia nocturna media y la proporción de píxeles de calidad baja o rellenados, por mes (2012-01 a 2026-09) y por año (2012-2025), para los 78 municipios, los 901 barrios y Puerto Rico (nightlights_series.json, nightlights_barrio.json, nightlights_monthly.json). También los meses para que volviera la luz nocturna tras los huracanes María y Fiona, y el mes más oscuro después de cada uno, por barrio y municipio (storm_recovery_series.json, storm_recovery_barrio.json).",
   "terms_note": "La guía de uso de datos de la NASA dice que los datos de misiones dirigidas por la NASA son CC0 salvo que se indique otra cosa, que no tienen restricciones de uso y que se recomienda encarecidamente citarlos; también pide reconocer a la NASA como fuente y no sugerir su respaldo. El observatorio citará el DOI del producto y a Román et al. (2018) dondequiera que aparezcan las cifras. La cuenta es la condición de la NASA para descargar, no un término de la licencia.",
   "_en": {
-   "access": "bf891252",
+   "access": "48a613a6",
    "cadence": "37dcffb1",
    "used_for": "b9ba9e9b",
    "terms_note": "5166e5f0"
@@ -1029,6 +1029,74 @@
    "cadence": "007bc8fa",
    "used_for": "e6b6885e",
    "terms_note": "c82fb03d"
+  }
+ },
+ "io_lulc": {
+  "access": "Los mapas anuales como GeoTIFF optimizados para la nube en el depósito abierto io-10m-annual-lulc del Registry of Open Data de AWS, sin cuenta; los archivos de Puerto Rico (superceldas UTM 19Q y 20Q) los lista el catálogo STAC de Impact Observatory. Solo se leen los mosaicos sobre Puerto Rico, por solicitudes HTTP de rangos.",
+  "cadence": "Anual: cada enero se añade un año nuevo; la versión 2 comienza en 2017.",
+  "used_for": "La proporción del terreno de cada barrio y municipio en árboles, pastos y matorrales, cultivos, área construida, suelo desnudo y vegetación inundada, y su agua, cada año desde 2017 (landcover_series.json, landcover_barrio.json), y la capa Cobertura del suelo del mapa 2D (landcover_surface.png).",
+  "terms_note": "Es la lectura de un modelo sobre imágenes Sentinel-2, no una encuesta: Impact Observatory indica una exactitud promedio de más de 75 %. Todos los años se toman de una misma versión, como recomienda quien la publica; un cambio de uno o dos puntos entre años puede ser ruido del modelo.",
+  "_en": {
+   "access": "b638f0f8",
+   "cadence": "ed4bd830",
+   "used_for": "50dae445",
+   "terms_note": "400ca700"
+  }
+ },
+ "nepr_factors": {
+  "access": "Órdenes en PDF que el Negociado de Energía lista en la página del caso, una cada trimestre (y una al año para los riders anuales), sin clave. electricity_orders.py lee esa página, descarga las órdenes que fijan factores (caso NEPR-MI-2020-0001; CEPR-AP-2015-0001 para 2019; la orden de 2025-07-31 en NEPR-AP-2023-0003 para los cargos de pensiones y provisional) y toma los factores de la tabla de fechas de efectividad de cada orden. Las órdenes de 2019 y casi todas las de 2020, y la orden de 2023-12-21, son imágenes escaneadas, leídas con un programa de reconocimiento de texto.",
+  "cadence": "Trimestral: el Negociado fija los factores de combustible y de compra de energía de cada trimestre cerca del final del trimestre anterior; los demás riders una vez al año, para julio.",
+  "used_for": "Los factores de cada factura de la página ¿Qué pagamos por la luz? (electricity_bill.json: factors), desde mayo de 2019.",
+  "terms_note": "Cada orden publica una factura de referencia (800 kWh para un hogar, 1,200 kWh para un pequeño negocio); electricity_bill.py falla si su cálculo no coincide con las de octubre de 2025 a diciembre de 2026 y las de un hogar de agosto a diciembre de 2023.",
+  "_en": {
+   "access": "1d623030",
+   "cadence": "d6da9111",
+   "used_for": "091a08c3",
+   "terms_note": "1d875d6e"
+  }
+ },
+ "nepr_rate_review": {
+  "access": "Documentos en PDF, sin clave. El cargo por cliente y el cargo por energía de las tarifas residencial (GRS) y de pequeño comercio (GSS) se copian a mano en energy_src/electricity_base_rates.csv, cada fila con su libro de tarifas y su hoja: el libro de tarifas de 2019 (de mayo de 2019 a junio de 2026) y el libro de tarifas de LUMA para el AF 2027, en español (desde julio de 2026).",
+  "cadence": "Solo cambia con una revisión tarifaria; la orden final del 15 de abril de 2026 también fija las tarifas del AF 2028 (desde julio de 2027).",
+  "used_for": "La tarifa base de cada factura de la página ¿Qué pagamos por la luz? (electricity_bill.json: base), y lo que la página explica de la revisión tarifaria, el cargo de pensiones y la deuda heredada.",
+  "terms_note": "La orden final oficial está en inglés; el resumen ejecutivo en español del Negociado es solo informativo.",
+  "_en": {
+   "access": "3de7f0f0",
+   "cadence": "509a55df",
+   "used_for": "ec4d2683",
+   "terms_note": "73e80e58"
+  }
+ },
+ "eia_epa": {
+  "access": "Un archivo de Excel por tabla (epa_12_01.xlsx a epa_12_04.xlsx, epa_02_04.xlsx), sin clave: los clientes, las ventas, los ingresos y el precio promedio de Puerto Rico por sector cada año desde 2015, y el precio promedio de Estados Unidos por sector.",
+  "cadence": "Anual, en otoño, para el año anterior.",
+  "used_for": "La factura, el uso y el precio mensual promedio de hogares y negocios en la página ¿Qué pagamos por la luz? (electricity_bill.json: eia).",
+  "_en": {
+   "access": "6c513a36",
+   "cadence": "bec77e5d",
+   "used_for": "12346ace"
+  }
+ },
+ "eia_brent": {
+  "access": "El archivo de Excel RBRTEm.xls (hoja Data 1), sin clave.",
+  "cadence": "Mensual.",
+  "used_for": "El precio del petróleo junto al cargo de combustible en la página ¿Qué pagamos por la luz? (electricity_bill.json: brent).",
+  "_en": {
+   "access": "ad6c8d40",
+   "cadence": "a3c26d6f",
+   "used_for": "13dc6ce8"
+  }
+ },
+ "ddec_incentives": {
+  "access": "PDF público, figuras 17–22. No requiere clave.",
+  "cadence": "Evaluación de 2024 para 2020–2022.",
+  "used_for": "Indicadores de servicios de exportación e inversionistas residentes.",
+  "terms_note": "Las figuras examinadas no indican una licencia de reutilización.",
+  "_en": {
+   "access": "e68f491c",
+   "cadence": "2cbfb694",
+   "used_for": "8a376dd0",
+   "terms_note": "71072191"
   }
  }
 }

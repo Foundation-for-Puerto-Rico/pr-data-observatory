@@ -77,7 +77,7 @@ Two counts are measured from the points, so they leave the withheld places out, 
 A withheld row has no name, id or point. Under decision 49 (2026-10-18) its other values were made coarser wherever that changes no published figure:
 
 - `transit_m` (any mapped stop): 400 (within 400 m), 700 (more than 400 and less than 800), 800 (exactly 800, cut) or 1000 (more than 800). The readers use `transit_400m` for 400 m, `< 800` (`access.js`) and `<= 800` (the nightly refresh), so each keeps its class.
-- In `place_access.json`, `ts_m` and `tw_m`: 400, 800, 1000 (more than 800, up to the 1,000 m walk bound) or 99,999 (beyond it); a place walked in a straight line (`tw_straight`) keeps `tw_m` equal to `ts_m`, and a walk is never shorter than the straight line. `ts_calls` and `tw_calls`: 0, 1 (1 to 19) or 20 (20 or more). The weekend flags are kept.
+- In `place_access.json`, `ts_m` and `tw_m`: 400, 800, 1000 (more than 800, up to the 1,000 m walk bound) or blank (beyond it: `null`, status "capped" in the data contract; 99,999 until 2026-12-14); a place walked in a straight line (`tw_straight`) keeps `tw_m` equal to `ts_m`, and a walk is never shorter than the straight line. `ts_calls` and `tw_calls`: 0, 1 (1 to 19) or 20 (20 or more). The weekend flags are kept.
 - The update date is dropped and the confidence cut down to the slider's 0.05 step.
 - The withheld rows come after all the drawn rows, sorted by their own published fields (`publish_order`), and `place_access.json` follows the same order. In Overture's order, which follows location, a withheld row sat next to drawn rows a median 0.45 km from it (70% within 1 km), so its position gave its place away.
 

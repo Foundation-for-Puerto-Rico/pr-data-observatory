@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-14",
- "series": 658,
+ "changed": "2026-12-17",
+ "series": 669,
  "places": 79,
  "rules": [
   {
@@ -1556,9 +1556,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 38,
+    "series": 49,
     "facts": 6,
-    "no_figure": 32,
+    "no_figure": 43,
     "done": "2026-12-08"
    },
    {
@@ -3278,6 +3278,75 @@
     "why": {
      "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
      "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Land cover, Impact Observatory (11 series)",
+     "es": "Cobertura del suelo, Impact Observatory (11 series)"
+    },
+    "series": [
+     "lc_trees_pct",
+     "lc_range_pct",
+     "lc_crops_pct",
+     "lc_built_pct",
+     "lc_bare_pct",
+     "lc_flooded_pct",
+     "lc_water_pct",
+     "lcc_changed_pct",
+     "lcc_to_built_pct",
+     "lcc_to_trees_pct",
+     "lcc_from_trees_pct"
+    ],
+    "labels": [
+     {
+      "en": "Trees (% of the land)",
+      "es": "Árboles (% del terreno)"
+     },
+     {
+      "en": "Rangeland (grass and shrubs) (% of the land)",
+      "es": "Pastos y matorrales (% del terreno)"
+     },
+     {
+      "en": "Crops (% of the land)",
+      "es": "Cultivos (% del terreno)"
+     },
+     {
+      "en": "Built area (% of the land)",
+      "es": "Área construida (% del terreno)"
+     },
+     {
+      "en": "Bare ground (% of the land)",
+      "es": "Suelo desnudo (% del terreno)"
+     },
+     {
+      "en": "Flooded vegetation (% of the land)",
+      "es": "Vegetación inundada (% del terreno)"
+     },
+     {
+      "en": "Water (% of the area)",
+      "es": "Agua (% del área)"
+     },
+     {
+      "en": "Land that changed cover class, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que cambió de clase de cobertura, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that became built area, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que pasó a ser área construida, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that became trees, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que pasó a ser árboles, 2017-2019 a 2022-2024 (% del terreno)"
+     },
+     {
+      "en": "Land that stopped being trees, 2017-2019 to 2022-2024 (% of the land)",
+      "es": "Terreno que dejó de ser árboles, 2017-2019 a 2022-2024 (% del terreno)"
+     }
+    ],
+    "why": {
+     "en": "The maps give a class per 10 m pixel, not shares by area; the observatory counts the pixels by barrio (landcover.py). No publisher states the result.",
+     "es": "Los mapas dan una clase por píxel de 10 m, no proporciones por área; el observatorio cuenta los píxeles por barrio (landcover.py). Ninguna fuente publica el resultado."
     }
    }
   ]

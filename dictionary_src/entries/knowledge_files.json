@@ -1,0 +1,891 @@
+[
+ {
+  "id": "infrastructure.air_travel",
+  "name": "Air travel to and from Puerto Rico: passengers, seats, flights and cargo by airport and route (BTS T-100)",
+  "domain": "infrastructure",
+  "domains": [
+   "infrastructure",
+   "economy"
+  ],
+  "group": "Air travel",
+  "kind": "table",
+  "plain": "How many passengers, seats and flights, and how much freight and mail, moved on non-stop flights into and out of Puerto Rico, by airport and month since 1990 and by route and year.",
+  "definition": "Three files. air_travel.json: months; airports (code, name, municipio, first month with passengers, and recent: whether it had any in the last five years); and monthly, by month for Puerto Rico (ALL) and each airport: in and out (passengers from and to airports outside Puerto Rico) and island (passengers between two Puerto Rico airports, counted once, at the destination); for ALL also seats, flights and cargo each way. air_routes.json: for each Puerto Rico airport, rows of outside airport, year, passengers in and out, seats, flights and the number of airlines that carried passengers. air_airports.json: passengers in, out and within Puerto Rico in the last 12 months, and passengers in and out in the 12 months before, for the map's airport pop-up.",
+  "unit": "passengers, seats, flights; pounds (freight and mail)",
+  "value_type": "count",
+  "geography": "Puerto Rico and each of its airports",
+  "coverage": {
+   "timeline": "annual",
+   "first": 1990,
+   "last": 2026,
+   "frequency": "Monthly, when BTS publishes a new month. air_travel.json has months; air_routes.json has years."
+  },
+  "method": "air_travel.py reads the rows of the T-100 Segment (All Carriers) table whose origin or destination is in Puerto Rico, one file a year, and adds them up by airport and month and by route and year. Routes with cargo only are left out. No airline is named.",
+  "sources": [
+   "bts_t100_segment"
+  ],
+  "how_to_read": "Read in and out as seats filled on flights, not as people or visitors. Compare a month with the same month of another year, because travel is seasonal.",
+  "caveats": [
+   "Passengers are counted on each non-stop flight: someone who changes planes in Puerto Rico counts arriving and leaving, and a round trip counts twice.",
+   "The last year has only the months published so far, so it cannot be compared with a full year.",
+   "Residents and visitors are counted together."
+  ],
+  "see_also": [
+   "layers.airports",
+   "economy.visitor_air"
+  ],
+  "where": {
+   "files": [
+    "air_travel.json:*",
+    "air_routes.json:*",
+    "air_airports.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Air travel",
+     "href": "air-travel.html"
+    },
+    {
+     "label": "Map, Layers tab: Airports (pop-up)",
+     "href": "index.html#l=airports"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "economy.visitor_air",
+  "name": "Air passengers arriving in Puerto Rico by month, airport and origin (BTS T-100, from FPR's visitor economy model)",
+  "domain": "economy.visitor-economy",
+  "domains": [
+   "economy.visitor-economy"
+  ],
+  "group": "Visitor economy (FPR model)",
+  "kind": "table",
+  "plain": "Passengers who landed at each Puerto Rico airport each month since 2014, by the airport their last flight left from, as kept in FPR's visitor economy model.",
+  "definition": "visitor_air.json: months; airports (those of Puerto Rico); state (the US state or territory of the larger origins); arrivals, for each Puerto Rico airport and origin, pairs of month (its place in months, from 0) and passengers, only for months with passengers; and seats, for each airport, the seats on arriving flights in each month. The origin OTHER adds the origins with under 0.5% of the airport's passengers, and PR adds the flights from another Puerto Rico airport, which the island's total leaves out.",
+  "unit": "passengers; seats",
+  "value_type": "count",
+  "geography": "Puerto Rico's airports",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2014,
+   "last": 2026,
+   "frequency": "Monthly, with the visitor economy model."
+  },
+  "method": "visitor_economy.py reads the passengers of BTS's T-100 segment table from FPR's model, already added up by month, Puerto Rico airport and origin airport. The airline is added away.",
+  "sources": [
+   "bts_t100",
+   "fpr_vep"
+  ],
+  "how_to_read": "Use it to see where arriving flights come from. For departures, routes and years before 2014, use the air travel files, which read BTS directly.",
+  "caveats": [
+   "The origin is the airport of the last flight, not where the trip began.",
+   "Every passenger counts, resident or visitor.",
+   "BTS revises recent months, so a few can differ from the air travel files until the model is read again."
+  ],
+  "see_also": [
+   "infrastructure.air_travel",
+   "economy.visitor_economy"
+  ],
+  "where": {
+   "files": [
+    "visitor_air.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Visitor economy",
+     "href": "visitor-economy.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "economy.visitor_economy",
+  "name": "Visitor economy of Puerto Rico: visitors, nights, spending and jobs supported (FPR model)",
+  "domain": "economy.visitor-economy",
+  "domains": [
+   "economy.visitor-economy"
+  ],
+  "group": "Visitor economy (FPR model)",
+  "kind": "table",
+  "plain": "FPR's estimates of how many visitors come to Puerto Rico, how many nights they stay, what they spend and how many jobs that spending supports, by type of lodging and by tourism region.",
+  "definition": "visitor_economy.json holds the results of FPR's Visitor Economy Performance (VEP) model: annual (visitors, nights, daily rate, daily spending and total spending by year and lodging type, for Puerto Rico); region (the same for the East region); trend (visitors and spending by year since 2014, with growth options to project them); jobs (workers the spending supports, by spending category, with the multipliers used); spend (what a visitor spends in a day, by category); and gdp_gni (the contribution to gross domestic product and gross national income). kind marks each year as actual or projected. visitor_regions.json holds visitors, nights and spending by year and lodging type for the seven tourism regions, with each region's municipios and outline.",
+  "unit": "visitors; visitor nights; US dollars; jobs; shares",
+  "value_type": "level",
+  "geography": "Puerto Rico, the East region and the seven tourism regions",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2014,
+   "last": 2026,
+   "frequency": "Monthly, after the model's final run of the month. The detail by lodging type starts in 2024; the trend starts in 2014."
+  },
+  "method": "visitor_economy.py copies the model's result tables, from a fixed list of tables and columns, and checks that the lodging types add up to each total. The model's inputs are not published.",
+  "sources": [
+   "fpr_vep",
+   "acs5"
+  ],
+  "how_to_read": "Look at kind first: a projected year is not yet observed. Compare spending between lodging types next to the number of nights, because total spending follows how many people stay.",
+  "caveats": [
+   "These are estimates of a model, not a count of visitors.",
+   "The figures by tourism region are a first estimate.",
+   "The East region's results and the results by tourism region come from separate tables of the model: do not add them.",
+   "Jobs supported are not new jobs: they are the workers that this amount of spending sustains under the model's assumptions."
+  ],
+  "see_also": [
+   "classes.visitor_segments",
+   "economy.visitor_lodging",
+   "economy.visitor_air"
+  ],
+  "where": {
+   "files": [
+    "visitor_economy.json:*",
+    "visitor_regions.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Visitor economy",
+     "href": "visitor-economy.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "economy.visitor_lodging",
+  "name": "Places to stay in Puerto Rico: endorsed lodging with its rooms, and FPR's list of non-endorsed lodging",
+  "domain": "economy.visitor-economy",
+  "domains": [
+   "economy.visitor-economy"
+  ],
+  "group": "Visitor economy (FPR model)",
+  "kind": "table",
+  "plain": "The hotels, inns and other lodging the Puerto Rico Tourism Company endorses, with their type, municipio and rooms, and FPR's own list of lodging without that endorsement, by municipio.",
+  "definition": "visitor_lodging.json: snapshot (the month of the Tourism Company's inventory); endorsed, one record for each place with n (name), k (type), g (the municipio's Census code), m (municipio) and rooms; and non_endorsed, one record for each place of FPR's list with n, g and m.",
+  "unit": "places; rooms",
+  "value_type": "count",
+  "geography": "Lodging places, with their municipio",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "When the Tourism Company's inventory or FPR's list changes."
+  },
+  "method": "visitor_economy.py reads the Tourism Company's room inventory as FPR's model keeps it, and FPR's list from a file of the repository. No room counts are published for FPR's list.",
+  "sources": [
+   "prtc_room_inventory",
+   "fpr_vep"
+  ],
+  "how_to_read": "Add up rooms only for endorsed lodging. The two lists were made by different organizations, so read them side by side and do not add them into one total.",
+  "caveats": [
+   "Neither list is a full count of the places to stay in Puerto Rico.",
+   "One place of the non-endorsed list has no municipio.",
+   "The Tourism Company states no license for its inventory."
+  ],
+  "see_also": [
+   "classes.prtc_lodging_types",
+   "economy.tourism_supply"
+  ],
+  "where": {
+   "files": [
+    "visitor_lodging.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Visitor economy",
+     "href": "visitor-economy.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "economy.tourism_supply",
+  "name": "Tourism supply: tourism places by category, type, municipio and region, on the map and over time (Overture)",
+  "domain": "economy.visitor-economy",
+  "domains": [
+   "economy.visitor-economy"
+  ],
+  "group": "Tourism places counted",
+  "kind": "table",
+  "plain": "How many attractions, places to eat, places to stay and visitor services Puerto Rico has in Overture's open map data, by type, municipio and tourism region, how many have a website, phone or social account, and how the counts change with each release.",
+  "definition": "Three files. tourism_supply.json: pr, types, municipios and regions, with the counted places, the places by category, with_website, with_phone and with_social, presence0 to presence3 (places with none to all three of those signs), withheld (counted but never drawn), and endorsed and rooms (the Tourism Company's endorsed lodging); municipios also have the barrio with most places and the number of types. tourism_places.json: one value for each drawn place in parallel lists: name, type, municipio, latitude and longitude times 100,000, signs (a code of which of the three signs it has) and source (the contributor). tourism_change.json: the counts by municipio and type in each Overture release read.",
+  "unit": "places; rooms; % of places",
+  "value_type": "count",
+  "geography": "78 municipios, seven tourism regions and Puerto Rico; points for the drawn places",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "With each Overture release the Observatory reads."
+  },
+  "method": "tourism_supply.py counts the places of places.json with a confidence score of 0.50 or more, leaving out places of worship. Places that could be a private home or a sensitive service are counted but never drawn or named. tourism_change.json applies the same rules to each release.",
+  "sources": [
+   "overture",
+   "prtc_room_inventory",
+   "prtc_regions",
+   "census_tiger"
+  ],
+  "how_to_read": "Compare municipios by places per resident or per km², not by the count alone. A change between releases can come from the map data improving, not from a business opening or closing.",
+  "caveats": [
+   "It counts listings in open map data, not licensed businesses: some places are missing and some may have closed.",
+   "Almost every listing has a social account because most come from Meta, so that sign says little about a place.",
+   "Endorsed lodging comes from another source and is not a part of the places counted."
+  ],
+  "see_also": [
+   "economy.tourism_places",
+   "places.missing_values",
+   "economy.visitor_lodging"
+  ],
+  "where": {
+   "files": [
+    "tourism_supply.json:*",
+    "tourism_places.json:*",
+    "tourism_change.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Tourism supply",
+     "href": "tourism-supply.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "environment.birds",
+  "name": "Birds reported in Puerto Rico: checklists, species and records by municipio and month (eBird)",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Birds (eBird)",
+  "kind": "table",
+  "plain": "How many bird records, species and checklists birdwatchers sent to eBird over five years, by municipio and by calendar month, and the birds of Puerto Rico that federal law protects.",
+  "definition": "birds.json: edition (the eBird dataset read, with its date and DOI); period (the first and last year counted); pr, months and municipios (records, species and checklists for Puerto Rico, for each calendar month and for each municipio); years (records by year since 2000); licences (bird records of Puerto Rico in GBIF by license); listed (the birds on the Endangered Species Act list, with their status, listing date and the checklists that report them in Puerto Rico as a whole); and sensitive (every listed species of Puerto Rico, which no file may place more finely than the island).",
+  "unit": "records, species, checklists",
+  "value_type": "count",
+  "geography": "78 municipios and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2021,
+   "last": 2025,
+   "frequency": "Once a year, when GBIF publishes the new eBird edition."
+  },
+  "method": "birds.py asks GBIF for counts only, never for a record or a point, filtered to the eBird dataset and Puerto Rico. The list of protected species comes from the US Fish and Wildlife Service.",
+  "sources": [
+   "gbif_ebird",
+   "gbif",
+   "usfws_ecos"
+  ],
+  "how_to_read": "Read species next to checklists: a municipio with many checklists has had more people looking. Few species can mean few visits.",
+  "caveats": [
+   "The counts follow where people go to watch birds as much as where the birds are.",
+   "A record is a report, not a number of birds.",
+   "Where protected birds were seen is not given below the level of Puerto Rico."
+  ],
+  "see_also": [
+   "layers.birds_hex"
+  ],
+  "where": {
+   "files": [
+    "birds.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Birds of Puerto Rico",
+     "href": "birds.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "health.conditions_survey",
+  "name": "Health conditions of adults: share with each of 15 chronic conditions and risk factors (CDC BRFSS)",
+  "domain": "health",
+  "domains": [
+   "health"
+  ],
+  "group": "Health conditions (survey)",
+  "kind": "table",
+  "plain": "The share of adults in Puerto Rico who report each of 15 conditions and risk factors, such as high blood pressure, diabetes, obesity and smoking, each year since 2011, beside the median US state.",
+  "definition": "health_conditions.json: years, and indicators, one record for each condition or risk factor with pr (the share in Puerto Rico each year), lo and hi (its 95% confidence interval), n (respondents who gave the answer), us (the median state), pr_adj and us_adj (the shares adjusted for age), and by (the latest year by sex, age, income and education).",
+  "unit": "% of adults 18 and over",
+  "value_type": "rate",
+  "geography": "Puerto Rico as a whole",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2011,
+   "last": 2025,
+   "frequency": "Once a year, when CDC publishes a new survey year. High blood pressure and high cholesterol are asked in odd years only."
+  },
+  "method": "health_conditions.py reads CDC's survey results as published. The age-adjusted median state is computed here from CDC's state values. No number of respondents under 10 is published.",
+  "sources": [
+   "cdc_brfss"
+  ],
+  "how_to_read": "Use the age-adjusted shares to compare with the United States, because Puerto Rico's adults are older. When two confidence intervals overlap, the difference may be chance.",
+  "caveats": [
+   "People report their own conditions, so cases not yet diagnosed are missed.",
+   "The survey covers adults who live in households, not in institutions.",
+   "There are no figures by municipio."
+  ],
+  "see_also": [
+   "classes.brfss_indicators",
+   "classes.brfss_groups",
+   "health.cancer_types"
+  ],
+  "where": {
+   "files": [
+    "health_conditions.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Health conditions",
+     "href": "health-conditions.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "health.cancer_types",
+  "name": "Cancer by type: new cases and deaths per 100,000, by sex, with the United States (NCI State Cancer Profiles)",
+  "domain": "health",
+  "domains": [
+   "health"
+  ],
+  "group": "Cancer by type",
+  "kind": "table",
+  "plain": "How often each of 19 types of cancer, and all cancers together, is found and causes death in Puerto Rico, by sex, beside the United States.",
+  "definition": "cancer_types.json: types, one record for each type of cancer (the first is all cancers) with only (the sex, for a type given for one sex) and by: for all residents, men and women, or for that one sex, the rate of new cases and of deaths with its 95% confidence interval, the average number a year and the recent trend, for Puerto Rico and the United States.",
+  "unit": "per 100,000 residents a year, age-adjusted; cases and deaths a year",
+  "value_type": "rate",
+  "geography": "Puerto Rico as a whole",
+  "coverage": {
+   "timeline": "five-year window",
+   "first": 2019,
+   "last": 2024,
+   "frequency": "Once a year. New cases are for 2019-2023 and deaths for 2020-2024."
+  },
+  "method": "cancer_types.py reads the tables of State Cancer Profiles (National Cancer Institute and CDC). Rates are five-year averages adjusted to the 2000 US standard population. Nothing is estimated here.",
+  "sources": [
+   "nci_scp"
+  ],
+  "how_to_read": "Compare rates, not numbers of cases, with the United States. A lower rate of new cases can mean less cancer or less testing.",
+  "caveats": [
+   "A blank means the source hides the figure because it has fewer than 16 cases or deaths in the period.",
+   "New cases and deaths cover different years.",
+   "The United States figures do not include Puerto Rico.",
+   "There are no figures by municipio."
+  ],
+  "see_also": [
+   "classes.cancer_sites",
+   "deaths_cause.deaths_cancer_rate"
+  ],
+  "where": {
+   "files": [
+    "cancer_types.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Health conditions, cancer by type",
+     "href": "health-conditions.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "health.substance_use",
+  "name": "Substance use: overdose deaths by month and drug, and drinking, vaping and smoking (CDC)",
+  "domain": "health",
+  "domains": [
+   "health"
+  ],
+  "group": "Substance use (survey and provisional deaths)",
+  "kind": "table",
+  "plain": "Drug overdose deaths in Puerto Rico over each 12 months since 2015, by drug, and the share of adults and high school students who drink, vape or smoke, beside the United States.",
+  "definition": "substance_use.json: overdose (months; for each drug, reported, the deaths counted so far, and predicted, CDC's estimate once pending investigations close; pending and specified, the shares of deaths still under investigation and with the drug named; us, the United States; and rate per 100,000 residents); adults (survey shares by year with their 95% confidence intervals, the median state, and the latest year by sex and age); and youth (shares of high school students in 2019, 2021 and 2023, with the United States, and the latest year by sex).",
+  "unit": "deaths in 12 months; per 100,000 residents; % of adults; % of high school students",
+  "value_type": "count",
+  "geography": "Puerto Rico as a whole",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2011,
+   "last": 2026,
+   "frequency": "Overdose deaths monthly; adults once a year; high school students every two years."
+  },
+  "method": "substance_use.py reads three CDC datasets and the Census Bureau's population estimates. Any count or number of respondents under 10 is left out. Rates are the predicted deaths over the residents and are not adjusted for age.",
+  "sources": [
+   "cdc_vsrr_overdose",
+   "cdc_brfss",
+   "cdc_cdi",
+   "census_pep"
+  ],
+  "how_to_read": "Each month's figure covers the 12 months that end in it, so two months in a row share 11 months: compare the same month of two years. Do not add the drugs: a death with two drugs counts under both.",
+  "caveats": [
+   "Overdose deaths are provisional and CDC revises them.",
+   "Deaths are placed where they occurred, not where the person lived.",
+   "Figures by drug start in 2021.",
+   "The surveys rely on what people say about themselves.",
+   "There are no figures by municipio here."
+  ],
+  "see_also": [
+   "substance_deaths.deaths_overdose",
+   "health.conditions_survey"
+  ],
+  "where": {
+   "files": [
+    "substance_use.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Substance use",
+     "href": "substance-use.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "environment.urban_heat",
+  "name": "Urban heat: summer surface heat and greenness beside measures of the residents, by barrio",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "population"
+  ],
+  "group": "Urban heat (heat and residents)",
+  "kind": "table",
+  "plain": "How hot the ground gets on summer mornings and nights and how green each barrio is, beside the share of its residents who are older, below the poverty level, without a vehicle or living alone, and the drive to a hospital.",
+  "definition": "urban_heat.json: geo (barrio codes, names and municipio); population (2020 Census); land: day and night (median land surface temperature, °C) and ndvi (greenness); land_summers (the summers read); people: age65, pov, noveh (households without a vehicle), alone (households of one person) and hosp (minutes by car to a general hospital); moe (the 90% margins of error of the survey figures); rho (the rank correlation of each pair of measures, with the number of barrios n); and inputs (the file and field each measure comes from).",
+  "unit": "°C; greenness index (-1 to 1); %; minutes",
+  "value_type": "level",
+  "geography": "901 barrios",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Once a year, when its input files are rebuilt. It covers the last three complete summers (June to September)."
+  },
+  "method": "urban_heat.py gathers figures the Observatory already publishes: Landsat mornings, ECOSTRESS nights, Sentinel-2 greenness, American Community Survey shares and the estimated drive time. The measures are never combined into one score.",
+  "sources": [
+   "usgs_landsat_c2_st",
+   "nasa_ecostress_lste",
+   "copernicus_sentinel2_l2a",
+   "acs5",
+   "census_tiger",
+   "census_tiger_lines",
+   "cms_provider_data",
+   "osm"
+  ],
+  "how_to_read": "The temperature is that of roofs, pavement and treetops, not of the air. A correlation near 0 means the two measures do not rise and fall together across barrios; it never shows a cause.",
+  "caveats": [
+   "Survey shares of small barrios have wide margins of error.",
+   "Each figure is for the whole barrio: hot blocks inside a cool barrio do not show.",
+   "Night heat is the median of passes at different hours between 21:00 and 06:00."
+  ],
+  "see_also": [
+   "heat.heat_lst_med",
+   "conditions.hosp_drive_min"
+  ],
+  "where": {
+   "files": [
+    "urban_heat.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Urban heat",
+     "href": "urban-heat.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "environment.upstream",
+  "name": "What lies upstream of each reservoir and river gauge: land, residents, buildings, wastewater plants and protected land",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "infrastructure",
+   "hazards"
+  ],
+  "group": "Water: upstream land",
+  "kind": "table",
+  "plain": "For each reservoir and river gauge, the land whose rain runs to it, and the residents, homes, buildings, wastewater plants and protected land on that land.",
+  "definition": "upstream.json: sites, one record for each reservoir or gauge with its USGS number, name, kind, municipio, km2 (the land found here), usgs_km2 (USGS's own figure) and agrees (whether the first is within 25% of the second), withheld (why a site has no figures), residents, housing units and buildings on that land, residents per km², its wastewater plants and the share of it that is protected; and notes (the counts, the checks and the limits).",
+  "unit": "km²; residents, housing units, buildings, plants; %",
+  "value_type": "count",
+  "geography": "25 reservoirs and 71 river gauges",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "When one of its input layers changes."
+  },
+  "method": "upstream.py follows the national stream network upstream from each site, adds up the land that drains to it, and counts what the published layers show on that land: 2020 Census blocks, building footprints, wastewater plants with a permit in force and protected areas.",
+  "sources": [
+   "usgs_nhdplus_hr",
+   "usgs_water",
+   "epa_frs",
+   "drna_anp",
+   "padus",
+   "census_tiger",
+   "overture_buildings"
+  ],
+  "how_to_read": "The counts say what is on the land, not what reaches the water. Sites on the same river share land, so never add them.",
+  "caveats": [
+   "Six reservoirs fed by canals or pumps have no figures: the stream network cannot say what feeds them.",
+   "In the northern karst, water also moves underground, so the land on the surface is not all that feeds a site.",
+   "Where agrees is false, the land found here differs from USGS's by more than 25%."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "upstream.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Reservoirs",
+     "href": "reservoirs.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "infrastructure.electricity_bill",
+  "name": "What Puerto Rico pays for electricity: the charges of the bill, average bills and the price of oil",
+  "domain": "infrastructure.energy",
+  "domains": [
+   "infrastructure.energy",
+   "economy"
+  ],
+  "group": "Electricity bill",
+  "kind": "table",
+  "plain": "Each charge of the electricity bill since May 2019, the base rates of homes and small businesses, what customers pay on average each year, and the price of oil.",
+  "definition": "electricity_bill.json: factors (keys, the charges that change during the year; billed, those a regular customer pays; periods, each with its months, the orders of the Energy Bureau that set its charges, and the charges; orders, each with its date, case, address and scan: 1 when it is a scanned image; months); base (the customer and energy charges of the residential rate GRS and the small business rate GSS); reference (bills printed in the Bureau's orders, used as a check); eia (customers, sales, revenue and price by sector each year, with the US price); and brent (the monthly price of oil).",
+  "unit": "dollars per kWh (factors, base energy charges); cents per kWh (average prices); MWh; thousands of dollars; dollars a barrel",
+  "value_type": "level",
+  "geography": "Puerto Rico as a whole",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2015,
+   "last": 2026,
+   "frequency": "When the Energy Bureau sets new factors, about every quarter; the averages by sector once a year."
+  },
+  "method": "A program reads the factors from the Energy Bureau's orders; electricity_bill.py puts them in force month by month, adds the base rates from a table kept by hand, and adds the US Energy Information Administration's yearly figures and the price of Brent oil.",
+  "sources": [
+   "nepr_factors",
+   "nepr_rate_review",
+   "eia_epa",
+   "eia_brent"
+  ],
+  "how_to_read": "To estimate a bill, add the customer charge, the energy charge for the kWh used, and the sum of the factors times the kWh. Leave out the factor fos: it is a credit only some subsidized customers receive.",
+  "caveats": [
+   "The orders with scan 1 were read from an image with text recognition software; each of their factors appears at least twice in the orders.",
+   "Average bills by sector mix customers of every size.",
+   "Only two rates are here: the general residential rate and the small business rate."
+  ],
+  "see_also": [
+   "energy.page",
+   "compare.electricity"
+  ],
+  "where": {
+   "files": [
+    "electricity_bill.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: What we pay for electricity",
+     "href": "electricity-bill.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "transit.reach_by_barrio",
+  "name": "Transit by barrio: stops with a current timetable, other service, or none on file",
+  "domain": "infrastructure.mobility",
+  "domains": [
+   "infrastructure.mobility"
+  ],
+  "group": "Service coverage and planning",
+  "kind": "table",
+  "plain": "Which of the 901 barrios have a transit stop with a current timetable, which have only service without one, and which have nothing in the published lists, with the residents and households without a vehicle in each.",
+  "definition": "transit_reach.json: pr (the island's totals); barrios and municipios, rows whose columns are named in barrio_fields and muni_fields; lines (the paths of current routes, for the map); rules and inputs. cls is the class of a barrio: 3, a stop of the ATI or a municipal system whose timetable has not ended; 2, only a stop whose timetable ended, a stop mapped in OpenStreetMap or a route of the 2020 list of públicos; 1, none of these. passes marks a barrio that a current route crosses without a stop in it.",
+  "unit": "class (1 to 3); residents; households; %",
+  "value_type": "code",
+  "geography": "901 barrios, 78 municipios and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Every night, with the timetables of the operators."
+  },
+  "method": "transit_reach.py checks which stops and routes fall inside each barrio and whether the operator's timetable is still in force on the day of the build. Residents are from the 2020 Census; households without a vehicle are survey estimates.",
+  "sources": [
+   "ati_gtfs",
+   "muni_gtfs",
+   "iepr_publicos",
+   "osm",
+   "acs5",
+   "census_tiger"
+  ],
+  "how_to_read": "Class 3 says a barrio has at least one stop with a timetable, not that all its residents live near it or that service is frequent.",
+  "caveats": [
+   "Class 1 means nothing is in these lists, not that no one provides service.",
+   "The list of públicos is from 2020.",
+   "Vehicle shares of barrios with few residents are unreliable; the field low marks them."
+  ],
+  "see_also": [
+   "infrastructure.transit_links",
+   "transit.supply_file"
+  ],
+  "where": {
+   "files": [
+    "transit_reach.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Transit by barrio",
+     "href": "transit-reach.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "transit.reach_15",
+  "name": "15-minute reach: the weekday 5:00 p.m. timetable of the San Juan metro area",
+  "domain": "infrastructure.mobility",
+  "domains": [
+   "infrastructure.mobility"
+  ],
+  "group": "Service coverage and planning",
+  "kind": "table",
+  "plain": "The stops, trips and walking links that the 15-minute page uses to show how far public transit goes from a point of the San Juan metro area on a weekday at 5:00 p.m.",
+  "definition": "reach15.json: start and minutes (the window); day (the weekday read); operators (those with a current timetable); stops (longitude and latitude); trips (how many run in the window); connections (one row for each hop between two stops in the window); footpaths (pairs of stops a short walk apart); systems (the state of each metro municipio's bus system); and area (the ten municipios, their codes and outline).",
+  "unit": "stops, trips; seconds; longitude and latitude",
+  "value_type": "geometry",
+  "geography": "Ten municipios of the San Juan metro area",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Every night, with the timetables of the operators."
+  },
+  "method": "reach15.py cuts the window from the trips the Observatory publishes, for operators whose timetable has not ended. It downloads nothing. The page computes the areas reached.",
+  "sources": [
+   "ati_gtfs",
+   "muni_gtfs",
+   "census_tiger"
+  ],
+  "how_to_read": "The file holds the timetable, not the areas reached: open the page to see those. A timetable is what an operator plans, not what ran that day.",
+  "caveats": [
+   "Públicos have no timetable, so they are not in it.",
+   "It covers one time of day: weekdays at 5:00 p.m."
+  ],
+  "see_also": [
+   "transit.supply_file",
+   "transit.reach_by_barrio"
+  ],
+  "where": {
+   "files": [
+    "reach15.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: 15 minutes from here",
+     "href": "reach-15.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "hazards.landslides_maria_model",
+  "name": "Hurricane María landslides by barrio: landslides, slope, rain, soil and a model's expected value",
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment"
+  ],
+  "group": "Hurricane María landslides (study)",
+  "kind": "table",
+  "plain": "The landslides mapped in each barrio after Hurricane María, beside its slope, rain and soil, and how many a statistical model would expect from those conditions.",
+  "definition": "landslides_maria.json: barrios, by Census code: b and m (barrio and municipio), n (landslides), y (landslides per km² of mapped land), slope (mean slope, %), rain (mean yearly rain, mm), susc (% of the land with High or greater landslide susceptibility), km2 (the mapped land), dom (the main soil order), fit (the model's value) and res (observed minus expected, in the model's log scale); kept (the four measures with a clear association, each with the change in landslides for one standard deviation more and its 95% interval); by_order (landslides by soil order); n_model (barrios in the model); and east (the Eastern Region's municipios and outline).",
+  "unit": "landslides; landslides per km²; %; mm",
+  "value_type": "level",
+  "geography": "901 barrios",
+  "coverage": {
+   "timeline": "static",
+   "first": 2017,
+   "last": 2017,
+   "frequency": "Does not change: one event, September 2017."
+  },
+  "method": "The analysis fits a linear regression of the logarithm of landslides per km² (plus 1) on 16 measures of each barrio: slope, yearly rain, peak river flow, soil permeability and soil orders. docs/analysis/landslides-maria-2026-11/make_data.py copies its results and adds none.",
+  "sources": [
+   "usgs_slope_failures",
+   "usgs_landslide_map",
+   "usda_ssurgo",
+   "usgs_water",
+   "census_tiger"
+  ],
+  "how_to_read": "A positive res marks a barrio with more landslides than the model expects from its land and rain; a negative one, fewer. The model shows what goes together, not what caused a landslide.",
+  "caveats": [
+   "It describes one storm, so it does not predict the next.",
+   "Barrios without all the measures are not in the model.",
+   "The rain is the yearly average of rain gauges, not the rain of the hurricane, and many barrios share a gauge."
+  ],
+  "see_also": [
+   "environment.landslides_maria",
+   "environment.landslides_maria_km2"
+  ],
+  "where": {
+   "files": [
+    "landslides_maria.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Hurricane María landslides",
+     "href": "landslides-maria.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "facility_exposure.point_flags",
+  "name": "Hazard marks of the facility points: flood area, sea level rise and landslide susceptibility",
+  "domain": "hazards",
+  "domains": [
+   "hazards"
+  ],
+  "group": "Facilities and roads in hazard zones",
+  "kind": "table",
+  "plain": "Which of the public facilities on the map stand in FEMA's flood area, in NOAA's 3 ft sea level rise area or on land highly susceptible to landslides. The map shows it when you click a facility.",
+  "definition": "facility_hazards.json: layers, one list for each layer of points (airports, fire stations, libraries, power plants, police stations, public housing and city halls), with the marks of each point keyed by its longitude and latitude to 5 decimals: f (FEMA's 1% annual chance flood area), s (NOAA's 3 ft sea level rise area) and l (High, Very High or Extremely High landslide susceptibility, USGS). A point can have more than one mark. codes and note explain them.",
+  "unit": "marks (f, s, l)",
+  "value_type": "flag",
+  "geography": "Public facility points",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "When the facility layers or the hazard layers are rebuilt."
+  },
+  "method": "facility_exposure.py lays each facility point over the three published hazard layers and keeps the points that fall in at least one.",
+  "sources": [
+   "fema_nfhl",
+   "noaa_slr",
+   "usgs_landslide_map",
+   "fpr_twin"
+  ],
+  "how_to_read": "A mark says where the point stands, not that the building floods or slides.",
+  "caveats": [
+   "A point that is not listed is in none of the three areas, shares its coordinates with another point of its layer (not tested) or was added after the last build.",
+   "The height of the building's floor is not known."
+  ],
+  "see_also": [
+   "facility_exposure.fx_flood_n",
+   "facility_exposure.fx_slr_n",
+   "facility_exposure.fx_ls_n"
+  ],
+  "where": {
+   "files": [
+    "facility_hazards.json:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: click a public facility",
+     "href": "index.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "communities.federal_civil",
+  "name": "Federal civil cases filed in Puerto Rico by year, nature of suit and basis of jurisdiction",
+  "domain": "communities",
+  "domains": [
+   "communities",
+   "public-money"
+  ],
+  "group": "Federal civil cases",
+  "kind": "table",
+  "plain": "How many civil cases were filed each year in the federal district court for Puerto Rico, by what they are about and by why the case is in federal court.",
+  "definition": "federal_civil.json: rows, one for each calendar year, whose columns are named in columns: year; filed (cases filed); the cases by nature of suit, under the headings of the court's cover sheet, with foreclosure apart from other real property; and the cases by basis of jurisdiction: the United States as plaintiff, the United States as defendant, a federal question, or parties from different states or countries. Each of the two groups adds up to filed. notes states each definition.",
+  "unit": "cases filed",
+  "value_type": "count",
+  "geography": "Puerto Rico as a whole (US District Court for the District of Puerto Rico)",
+  "coverage": {
+   "timeline": "annual",
+   "first": 1988,
+   "last": 2025,
+   "frequency": "When the Federal Judicial Center's file holds the whole next year."
+  },
+  "method": "federal_civil.py reads the Federal Judicial Center's Integrated Database, keeps the cases of the District of Puerto Rico and counts them by year of filing. The names of the parties and the docket numbers are never kept.",
+  "sources": [
+   "fjc_idb_civil"
+  ],
+  "how_to_read": "A case filed is a claim made, not a claim proved. Look at one nature of suit at a time, because a jump in the total can come from one kind of case.",
+  "caveats": [
+   "A reopened case is a new record, so it counts again.",
+   "Cases of Puerto Rico's own courts, criminal cases and bankruptcy court cases are not included.",
+   "There are no figures by municipio: the source's county field is not reliable for Puerto Rico."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "federal_civil.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Federal civil cases",
+     "href": "federal-civil-cases.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ },
+ {
+  "id": "economy.ssi_gap",
+  "name": "Supplemental Security Income (SSI) and Puerto Rico: what the program would pay, by municipio (estimate)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Supplemental Security Income (SSI)",
+  "kind": "table",
+  "plain": "The Social Security actuary's estimate of what SSI would pay if it covered Puerto Rico, and that amount split among the municipios by the people below the poverty level whom SSI could cover.",
+  "definition": "ssi_gap.json: letter (the actuary's letter of 2024-11-08: the estimated payments each year from 2025 to 2034, in millions of dollars, and the other amounts it gives); aabd_fy2020 (people paid and average payment of Puerto Rico's Aid to the Aged, Blind and Disabled, AABD, beside SSI, fiscal year 2020); fbr (the full federal SSI payment for one person); island (Puerto Rico's totals); and rows, one for each municipio, whose columns are named in columns: the people of the key, with the 90% margins of error of children and adults, and the split amount. kids_lr marks an unreliable estimate of children. notes states the split.",
+  "unit": "US dollars (not adjusted for inflation); people; dollars per resident",
+  "value_type": "level",
+  "geography": "78 municipios and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2034,
+   "frequency": "When the actuary publishes a new estimate, or the survey or the payment for one person changes. The split is for one year."
+  },
+  "method": "ssi_gap.py multiplies the actuary's amount for Puerto Rico by each municipio's share of a key: children and adults under 65 with a disability below the poverty level, and everyone 65 and over below it (American Community Survey, 5-year). A second key leaves out people 65 and over with no disability.",
+  "sources": [
+   "ssa_oact_ssi_pr",
+   "crs_in11793",
+   "ssa_cola",
+   "acs5"
+  ],
+  "how_to_read": "The amount of a municipio is a share of one island estimate, not a Social Security figure and not a count of the people who would qualify.",
+  "caveats": [
+   "SSI also tests resources and has its own definition of income, which the key cannot show.",
+   "What AABD already pays is not subtracted, here or in the actuary's estimate.",
+   "The survey figures have margins of error, wide for children in small municipios."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "ssi_gap.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: SSI and Puerto Rico",
+     "href": "ssi.html"
+    }
+   ]
+  },
+  "added": "2026-12-15"
+ }
+]

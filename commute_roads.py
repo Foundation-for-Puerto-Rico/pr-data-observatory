@@ -42,6 +42,7 @@ from pathlib import Path
 import numpy as np
 
 import jobs_reach as jr
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -362,7 +363,7 @@ def build(check_only=False, reuse=False):
                         "work": {m: layer(R, work[i], FLOOR_MUNI) for i, m in enumerate(munis)}}}
     if check_only:
         bad = [p.name for p, d in files.items() if not p.exists()
-               or {**json.loads(p.read_text(encoding="utf-8")), "built": None} != {**json.loads(json.dumps(d)), "built": None}]
+               or {**header.bare(json.loads(p.read_text(encoding="utf-8"))), "built": None} != {**json.loads(json.dumps(d)), "built": None}]
         log(f"  {len(files) - len(bad)} of {len(files)} files match" + (f"; differ: {', '.join(bad)}" if bad else ""))
         return 1 if bad else 0
     for p, d in files.items():

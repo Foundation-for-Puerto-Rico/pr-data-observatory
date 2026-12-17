@@ -57,6 +57,12 @@ const DM = (() => {
   }
   /** Days from the first date, for a time axis of calendar dates (YYYY-MM-DD). */
   const dayNo = (d) => Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10)) / 864e5;
+  /** How long an open review has been open on `today` ("YYYY-MM-DD"), and whether its target date has passed (docs/governance.md, rule 4.10).
+      Null when the review has no opening day. */
+  function reviewAge(o, today) {
+    if (!o || !o.opened) return null;
+    return { days: Math.max(0, dayNo(today) - dayNo(o.opened)), overdue: !!o.due && o.due < today };
+  }
 
   /** The review filter: a flag (federal-grant, counts-only) or a status; "unstated" keeps every file whose license class is unstated, also those with a
       review (their status is open or cleared and they carry the license-unstated flag). */
@@ -98,7 +104,7 @@ const DM = (() => {
     return { grew: fell.length === 0, fell, drop };
   }
 
-  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, ticks, stepPath, dayNo, RANK };
+  return { sortRows, reviewKey, reviewMatch, domainMatch, domainOptions, sortChoice, sortParse, mapHref, growthFacts, totalsOf, ticks, stepPath, dayNo, reviewAge, RANK };
 })();
 
 if (typeof module !== 'undefined' && module.exports) module.exports = DM;
@@ -114,6 +120,16 @@ else (() => {
     'licensed-not-open': ['lock', TK('Licensed, not open')],
   };
   const REVIEW_TYPE = { pii: TK('personal data'), licence: TK('license'), compliance: TK('compliance') };
+  // the role that owns an open review (dictionary_src/datasets.json, review "owner"; docs/governance.md, section 3)
+  const OWNER = { 'data-steward': TK('Data steward'), 'compliance-reviewer': TK('Compliance reviewer'), 'legal-reviewer': TK('Legal reviewer'), 'data-owner': TK('Data owner') };
+  const TODAY = new Date(Date.now() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico's day, like the ledger's
+  function ageText(o) {
+    const a = DM.reviewAge(o, TODAY);
+    if (!a) return '';
+    const parts = [Tn(a.days, 'open for {n} day', 'open for {n} days'), o.owner ? T('owner: {role}', { role: T(OWNER[o.owner] || o.owner) }) : '',
+      o.due ? (a.overdue ? T('was due {date}', { date: o.due }) : T('due {date}', { date: o.due })) : ''].filter(Boolean);
+    return ' (' + parts.join('; ') + ')';
+  }
   const KIND = { data: TK('Data'), documentation: TK('Documentation'), index: TK('Index') };
   const MEASURES = [['values', TK('Values')], ['records', TK('Records')], ['bytes', TK('Size')], ['files', TK('Files')], ['items', TK('Documented items')]];
   const dname = (id) => { const n = (S.reg.domain_names || {})[id]; return n ? (n[LANG] || n.en) : id; };
@@ -125,7 +141,7 @@ else (() => {
   const withFrom = (label, r) => (r.licence_from || []).length ? T('{label}: {sources}', { label, sources: fromText(r) }) : label;
   function reviewParts(f) {
     const r = f.review || { status: 'none', flags: [] }, lines = [];
-    if (r.status === 'open') for (const o of r.open || []) lines.push(T('Open: {reason}', { reason: o.summary ? (o.summary[LANG] || o.summary.en) : T(REVIEW_TYPE[o.type] || o.type) }));
+    if (r.status === 'open') for (const o of r.open || []) lines.push(T('Open: {reason}', { reason: o.summary ? (o.summary[LANG] || o.summary.en) : T(REVIEW_TYPE[o.type] || o.type) }) + ageText(o));
     else if (r.status === 'cleared') lines.push(r.cleared ? T('Cleared {date}', { date: r.cleared }) : T('Cleared'));
     else if (r.status === 'unstated') lines.push(withFrom(T('License not stated'), r));
     else lines.push(T('Not required'));
@@ -329,7 +345,7 @@ else (() => {
   function startChecks() {
     const later = (spanish, src, start) => { const go = () => { const s = document.createElement('script'); s.src = 'js/' + src; s.onload = start; document.body.appendChild(s); }; spanish.then(go, go); };
     later(I18N.load('checks'), 'datachecks.js?v=5', () => DataChecks.start());
-    later(I18N.load('standards'), 'datastandards.js?v=1', () => DataStandards.start());
+    later(I18N.load('standards'), 'datastandards.js?v=5', () => DataStandards.start());
   }
   async function boot() {
     try { S.reg = await fetchJson('data/registry.json'); } catch (e) { $('#dmTbl').innerHTML = `<tbody><tr><td>${esc(T('The list of files could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; return; }

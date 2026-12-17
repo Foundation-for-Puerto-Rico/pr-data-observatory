@@ -81,7 +81,7 @@ def conf_step(c):
 #   transit_m (places.json; any mapped stop, cut to whole meters): transit_400m says <= 400 m (access._carry), the map's class rule reads < 800
 #             (access.js accessClass) and the nightly refresh <= 800 (access.flags any800): 400 / 700 / 800 (exactly 800) / 1000 (more than 800)
 #   ts_m (place_access.json; current stop, straight line, rounded up): <= 400 and <= 800 (cur400, cur800, accessClass), and the walk bound for the
-#             places walked in a straight line (tw_straight, where tw_m is ts_m): 400 / 800 / 1000 / the cap (99,999, beyond the bound)
+#             places walked in a straight line (tw_straight, where tw_m is ts_m): 400 / 800 / 1000 / blank (null: beyond the bound, status "capped")
 #   tw_m (the same on foot): <= 400, <= 800 and the walk bound (1,000 m; accessClass, walk400, walk800): 400 / 800 / 1000 / the cap; never below ts_m
 #   ts_calls, tw_calls (weekday departures): >= 20 (frequent) and > 0: 0 / 1 / 20. ts_we and tw_we (weekend service flags) are kept.
 TRANSIT_CLASSES = (400, 700, 800, 1000)
@@ -96,8 +96,11 @@ def coarse_transit(m, near400):
     return 400 if near400 else 700 if m < 800 else 800 if m == 800 else 1000
 
 
-def coarse_distance(m, cap=99999, bound=1000):
-    """ts_m or tw_m of a withheld place: 400, 800 or 1000 (within 400 m, 800 m, the walk bound), the cap when beyond the bound."""
+def coarse_distance(m, cap=None, bound=1000):
+    """ts_m or tw_m of a withheld place: 400, 800 or 1000 (within 400 m, 800 m, the walk bound), blank (None) when beyond the bound or already blank
+    (status "capped": docs/data-standards.md, rule 8). `cap` is what "beyond" is written as: None in the published file."""
+    if m is None:
+        return cap
     return 400 if m <= 400 else 800 if m <= 800 else bound if m <= bound else cap
 
 
@@ -108,7 +111,7 @@ def coarse_calls(n):
 def coarsen_columns(doc, places):
     """Coarsen the place_access.json columns of the withheld places in place (see TRANSIT_CLASSES); returns doc. A walk stays at least the straight
     line, and a place with no walkable road (tw_straight) keeps its walk equal to its straight line."""
-    cap, bound = doc.get("cap_m", 99999), doc.get("walk_bound_m", 1000)
+    cap, bound = None, doc.get("walk_bound_m", 1000)
     straight = set(doc.get("tw_straight", []))
     for i, p in enumerate(places):
         if not p.get("withheld"):
@@ -125,7 +128,9 @@ def coarsen_columns(doc, places):
 
 
 def _canonical(row):
-    return json.dumps(row, sort_keys=True, ensure_ascii=False)
+    """A row as text, the key of publish_order. Without geoid: place_codes.py adds it when the file is written, after the order is set, and it
+    follows from the municipality already in the row, so leaving it out changes no order."""
+    return json.dumps({k: v for k, v in row.items() if k != "geoid"}, sort_keys=True, ensure_ascii=False)
 
 
 def publish_order(rows):
@@ -166,13 +171,14 @@ def order_problems(places):
 def column_problems(doc, places):
     """What breaks the coarsening in place_access.json (row numbers only)."""
     out = []
-    cap = doc.get("cap_m", 99999)
+    cap = None   # beyond the bound: a blank (status "capped")
+    far = lambda m: float("inf") if m is None else m
     for i, p in enumerate(places):
         if not p.get("withheld"):
             continue
         if doc["ts_m"][i] not in DISTANCE_CLASSES + (cap,) or doc["ts_calls"][i] not in CALL_CLASSES:
             out.append(f"row {i}: withheld place's ts_m or ts_calls is not coarsened")
-        if "tw_m" in doc and (doc["tw_m"][i] not in DISTANCE_CLASSES + (cap,) or doc["tw_calls"][i] not in CALL_CLASSES or doc["tw_m"][i] < doc["ts_m"][i]):
+        if "tw_m" in doc and (doc["tw_m"][i] not in DISTANCE_CLASSES + (cap,) or doc["tw_calls"][i] not in CALL_CLASSES or far(doc["tw_m"][i]) < far(doc["ts_m"][i])):
             out.append(f"row {i}: withheld place's tw_m or tw_calls is not coarsened")
     return out
 

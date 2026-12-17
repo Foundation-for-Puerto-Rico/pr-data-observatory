@@ -11,10 +11,11 @@ The rules these files follow are stated once, in `docs/governance.md` (the polic
 |---|---|
 | `ledger.py` | Counts each file (one adapter per family of files, section 2) and computes its content hash (section 4). Keeps the ledger. `python ledger.py --count FILE [--fields]` prints the counts of a file and the fields counted; `python ledger.py --backfill [REF]` rebuilds the ledger from git. |
 | `dictionary_src/data_ledger.json` | The ledger, committed: for each file `first_published`, `last_updated`, `versions`, `hash`, `bytes`, `kind`, `records`, `fields`, `values`, `vertices`; files no longer published under `removed`; `history`, the totals on each date they changed. Written by `registry.py`, never by hand. |
+| `header.py` | Gives each data file the header its builder leaves out: `built`, the day its content last changed, and `source_ids`, the sources of its contract record. `registry.py` runs it first. Neither field counts as a change of content. `python header.py --check` says which files lack it. |
 | `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
-| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary` for an open one and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
+| `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary`, the `opened` day, the `owner` role and the `due` day for an open one, and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
 
 ## 1. Definitions
 
@@ -28,7 +29,8 @@ them as terms (section 8).
   record is a group of fields (`by_category.ATTRACTIONS`). A cell that holds a list (24 hourly counts, the stop times of a trip) is one field. A field is
   counted when at least one record has a value in it; in a file with several tables, the fields of each table are counted (`(table, field)` pairs).
 - **Value (data point)**: a non-null scalar in a field of a record. A list cell counts its non-null elements. **Missing**: `null`, an absent key, the empty
-  string, NaN. A coded value (99,999 meters: beyond the search limit) is a value.
+  string, NaN. A blank that is a limit (a distance beyond the search limit, status "capped" in the data contract's `value_status`) counts as missing
+  here too; until 2026-12-14 those distances were written as 99,999 and 9,999 and counted as values.
 - **Not values**: metadata (titles, labels, units, definitions, notes, sources, about, build stamps, method and check blocks, the `type` members of GeoJSON);
   geometry coordinates (counted as vertices); the keys a file stores once as a lookup (`geo.ids`, `geo.names`, the `years` list), which identify a record but
   are not observations of it; and lookup tables (the land-use legend, the CPI deflator of `economy_series.json`, the gazetteer). A key stored *inside* each
@@ -137,7 +139,7 @@ From the file's record in `dictionary_src/datasets.json` (`registry.review_of`):
 
 | Status | Shown | When |
 |---|---|---|
-| `open` | Pendiente: *reason* / Open: *reason* (one line per open review) | a review is open; *reason* is the review's `summary` (`en`, `es`) |
+| `open` | Pendiente: *reason* / Open: *reason* (open for *n* days; owner: *role*; due *date*), one line per open review | a review is open; *reason* is the review's `summary` (`en`, `es`); the days count from its `opened` day, *role* is its `owner` and *date* its `due` day, which reads "was due" once it has passed (`docs/governance.md`, rule 4.10) |
 | `cleared` | Aprobada AAAA-MM-DD / Cleared YYYY-MM-DD | every review was cleared; the latest `date` |
 | `unstated` | Licencia sin declarar: *sources* / License not stated: *sources* | no review, and at least one source states no license: a file takes the most restrictive license class of its sources (`contract.py` enforces it), so the cell names the sources that set it (`review.licence_from`, from their `short` names in `sources.json`) |
 | `none` | No requiere / Not required | nothing to review |
@@ -488,18 +490,19 @@ section "Data standards" (`#standards`), after the data checks.
 | Piece | What it does |
 |---|---|
 | `tests/data_standards.js` | Measures the twelve standards on every published JSON and GeoJSON file (235 on 2026-12-11) and on every series the map's engine loads (658). `node tests/data_standards.js` writes `site/data/data_standards.json`; `--check` fails when a file breaks a required standard with no stated reason, when a stated reason matches nothing, or when the file is not current; `--list` prints what was found. |
+| `dictionary_src/value_status.json` | The one list of value statuses (step 6): each status with its SDMX code, its name and meaning in both languages, `blank_reasons` (each series' `noValue` tied to a status; a reason with none fails `--check`) and `series_marks`. The row of standard 8 shows how many series have blanks, how many say why, and the list with the number of series that take each status (`#value-status`). |
 | `dictionary_src/standards_exceptions.json` | The files that differ from a required standard, in groups: the standard, the reason in English and Spanish, and the items (`"file: part"`, or `"*: part"` for a part that every file may have). A group with `"ok": true` and a `note` holds items a person reviewed that do not break the standard (a field of transit operators named after towns); the page does not show those. |
 | `site/data/data_standards.json` | What the page shows: each standard with its name and what it asks in both languages, how many files, series or records meet it, and the files that differ under each reason. It holds no values, so a refresh that breaks no standard leaves it as it is; `changed` is the date the results last changed. Contract record `data_standards` (`system.docs`). |
 | `site/js/datastandards.js` | The page's section. `datamgmt.js` loads it after the page is ready, with its Spanish module `standards` (`i18n_src/es/datastandards.json`); route `datamgmt` lists both under `deferred` and the file under `later`. |
 | `tests/data_standards.test.js` | Runs the check on the published data; tests each detection on small files, the matching of reasons, and the page's helpers. Part of `node --test tests/*.test.js`, so every pull request runs it. |
 
-**Two kinds of standard.** Nine are **required** today (five on 2026-12-11; the kind of period since step 3 of the plan; units and the kind of dollars since step 4; the boundary year since step 5), because the observatory already has the standard: a file that breaks one fails its pull request
-until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). Three are **counted**: they need a field that the contract or the
-series do not have yet, so the check counts how many have it and stops nothing. A counted standard becomes required in the step of the plan that adds its field.
+**Two kinds of standard.** All twelve are **required** since 2026-12-15 (five were on 2026-12-11; the others since the step of the plan that added what they need: steps 3, 4, 5, 7, 8 and 9): a file that breaks one fails its pull request
+until it is fixed or its reason is stated (decision (d) of the plan, taken as recommended). A new standard may start as **counted**: the check counts how
+many files or series have the field it needs and stops nothing, until a step adds the field everywhere.
 
 | # | Standard | Kind | What the check reads | 2026-12-11 |
 |---|---|---|---|---|
-| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. | 128 of 143 files that name municipios |
+| 1 | Places are joined by code | required | A field names municipios when nine in ten of its values (five rows or more) are one of the 78 names, without accents or capital letters. The same list of records must then carry a field of GEOIDs, as text, of one length. Lists side by side, objects keyed by name and rows stored as lists are read the same way. The `notes` of a file are for readers and are not judged. A file keyed by names counts as coded when each value carries the code. Since 2026-12-14 every file carries it (`place_codes.py`); the items left are reviewed: transit operators, LUMA's districts, and a land-use table keyed by the names whose codes sit in the list beside it. | 143 of 143 files that name municipios |
 | 2 | Boundaries have a year | required since 2026-12-13 | `geography.boundary_year` in the contract record of a file with Census areas, or of shapes joined to them (`joins_to`): 2020, the year of the crosswalk's areas. `contract.py` stops a record without it. | 130 of 130 records |
 | 3 | Each figure states its kind of period | required since 2026-12-12 | `Core.time.faults` on each series: its time type; the kind of year (calendar, Puerto Rico fiscal, federal fiscal, school) when a year names its periods; the date of a snapshot, in ISO 8601 (`docs/engine.md`, "Time"). | 380 of 658 series (658 of 658 on 2026-12-12) |
 | 4 | Dates are written one way | required | The top-level fields `built`, `generated`, `generated_at`, `snapshot_built`, `updated`, `as_of`, `asof`, `vintage`, `accessed`, `retrieved` and `release`: text in ISO 8601 (`YYYY`, `YYYY-MM`, `YYYY-MM-DD` or a date and time; a month is 01 to 12, so a school year `2024-25` is not a date). The date a file refers to is in `as_of`: a file with `vintage` and no `as_of` breaks the standard (since 2026-12-13). | 233 of 238 files |
@@ -507,10 +510,10 @@ series do not have yet, so the check counts how many have it and stops nothing. 
 | 6 | Dollar figures say which dollars | required since 2026-12-13 | The field `dollars` of the dictionary entry of a dollar series: `nominal` (dollars of each year, as reported), `acs_window_end` (dollars of the last year of a survey window), `assessed_1957` (the CRIM's 1957 values) or `unstated` (the source does not say). | 75 of 75 series |
 | 7 | Each figure has a value type | required | `count`, `rate`, `total$`, `level$`, `ratio` or `level`. | 658 of 658 series |
 | 8 | Missing values are blank, not a code | required | No Census survey code (-222222222 to -999999999) anywhere, and no number made of nines (9999, 99999, 999999, 9999999, -999, -9999) that repeats ten times or more outside a geometry. | 190 of 192 files |
-| 9 | Lists of classes name their revision | counted | The registered lists of classes (NAICS, ICD-10 and the like). None is registered yet. | 0 of 0 |
+| 9 | Lists of classes name their revision | required | The lists of classes in `dictionary_src/classifications.json` (step 7, 2026-12-14): each names its source and the revision the source states, or the stated reason it has none. | 27 of 99 |
 | 10 | Files use standard formats | required | Field names of records in lower case with underscores (a key made of digits is a year or a code); GeoJSON with no reference system other than WGS 84, six decimals at most, and longitude before latitude. | 136 of 192 files |
-| 11 | Files describe themselves | counted | A file states when it was built (`built`) and its sources at its top. | 100 of 192 files |
-| 12 | Sources say which one to rely on | counted | `authority` or `lineage` in the source record. | 10 of 169 source records (89 of 169 on 2026-12-13) |
+| 11 | Files describe themselves | required since 2026-12-15 | A file states at its top when it was built (`built`) and its sources (`sources`, `source` or `source_ids`); `source_ids` are those of its contract record. `header.py` writes what is missing. | 100 of 192 files; 201 of 206 on 2026-12-15 |
+| 12 | Sources say how they differ | required since 2026-12-15 | Each subject of `dictionary_src/comparisons.json` names two sources or more, each with a `lineage` in its source record; says what differs; has its dictionary entry (`compare.<id>`, `comparisons.py`); and each entry it names exists, shares a source with it and links back to it. | 23 of 23 subjects (until 2026-12-14 the standard counted source records with `authority` or `lineage`: 10 of 169 source records (89 of 169 on 2026-12-13; 91 of 174 on 2026-12-14; 91 of 175 with the dams; 93 of 177 with HUD's assisted properties and USDA's rural rental projects; 95 of 179 with HUD's Qualified Census Tracts and the CDFI Fund's low-income communities); 96 of 180 with OpenFEMA's Housing Assistance data; 97 of 181 with USAC's E-Rate requests) |
 
 Files of the domains `system.docs` and `system.tools` (the registry, the catalog, the results of the checks) are measured for dates only: they hold texts and
 settings, not figures. That is why standards 1, 8, 10 and 11 count 192 files and standard 4 counts 235.
@@ -523,7 +526,7 @@ When a file is fixed, its item becomes stale and the check asks to remove it.
 **First run (2026-12-11).** No file was changed. The check found, and the page lists with reasons: 15 files that identify municipios by name with no code
 (18 fields); four files whose date of the data is a five-year range or a number; two distance fields that hold a code or a cap (99,999 in `place_access.json`,
 9,999 in `population_blocks.json`); and 56 files with field names that are not in lower case with underscores (51 series files with settings the map reads by
-name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them. Numbers that look
+name, six files with the publisher's field names, one with two added fields written like the publisher's). Steps 5 to 7 of the plan close them; step 6b (2026-12-14) turned the two distance codes into blanks with a status. Numbers that look
 like codes and are not were reviewed and left: -99 is a longitude in the hurricane tracks, and the few single values of 9,999 or 999,999 are real figures, which
 is why a number made of nines counts only when it repeats ten times.
 

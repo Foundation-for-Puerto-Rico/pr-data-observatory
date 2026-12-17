@@ -19,6 +19,7 @@ from pathlib import Path
 import shapely
 from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site" / "data" / "geo" / "mapby.geojson"
@@ -61,7 +62,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     text = build()
     if "--check" in argv:
-        same = OUT.exists() and OUT.read_text(encoding="utf-8") == text
+        same = OUT.exists() and header.same_text(OUT.read_text(encoding="utf-8"), text)
         print("mapby_geo: up to date" if same else "mapby_geo: site/data/geo/mapby.geojson differs from a fresh build")
         return 0 if same else 1
     OUT.write_bytes(text.encode("utf-8"))

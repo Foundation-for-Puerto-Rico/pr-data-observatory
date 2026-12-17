@@ -150,3 +150,14 @@ test('the "Show on the map" link: the layers of a file switched on, its first da
   }
   assert.ok(n >= 20, 'the registry says how the map shows its files (' + n + ')');
 });
+
+test('an open review: how long it has been open, and whether its target date has passed (docs/governance.md, rule 4.10)', () => {
+  const DMx = require('../site/js/datamgmt.js');
+  assert.deepStrictEqual(DMx.reviewAge({ opened: '2026-10-06', due: '2027-01-04' }, '2026-12-14'), { days: 69, overdue: false });
+  assert.deepStrictEqual(DMx.reviewAge({ opened: '2026-10-06', due: '2027-01-04' }, '2027-01-04'), { days: 90, overdue: false });
+  assert.deepStrictEqual(DMx.reviewAge({ opened: '2026-10-06', due: '2027-01-04' }, '2027-01-05'), { days: 91, overdue: true });
+  assert.strictEqual(DMx.reviewAge({ type: 'compliance' }, '2026-12-14'), null, 'no opening day, no age');
+  const reg = JSON.parse(require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'site', 'data', 'registry.json'), 'utf8'));
+  const open = reg.files.filter(f => f.review && f.review.status === 'open').flatMap(f => f.review.open);
+  assert.ok(open.length && open.every(o => o.opened && o.owner && o.due), 'registry.json carries opened, owner and due for every open review');
+});

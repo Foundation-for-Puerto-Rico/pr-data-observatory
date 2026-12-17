@@ -23,6 +23,7 @@ from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
 import access
+import header
 
 DATA = Path(__file__).resolve().parent / "site" / "data"
 OUT = "transit_reach.json"
@@ -160,14 +161,14 @@ def main(argv=None):
     if a.check:
         old = path.read_text(encoding="utf-8")
         new = dump(build(as_of=date.fromisoformat(json.loads(old)["as_of"])))
-        if new != old:
+        if not header.same_text(old, new):
             print(f"{OUT} is not what the files in site/data give; run python transit_reach.py")
             return 1
         print(f"{OUT} matches")
         return 0
     doc = build(as_of=date.fromisoformat(a.as_of) if a.as_of else None)
     text = dump(doc)
-    if path.exists() and path.read_text(encoding="utf-8") == text:
+    if path.exists() and header.same_text(path.read_text(encoding="utf-8"), text):
         print(f"{OUT} unchanged")
         return 0
     path.write_text(text, encoding="utf-8", newline="\n")

@@ -6920,8 +6920,8 @@
   "id": "e-rate",
   "term": "E-Rate",
   "expansion": "",
-  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it.",
-  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él.",
+  "plain": "The federal Schools and Libraries Program of the Universal Service Fund, run by USAC, which discounts telecommunications and internet services for schools and libraries. The observatory's public libraries are those registered in it. Its private schools layer shows those that a recent request names.",
+  "plain_es": "El Programa federal de Escuelas y Bibliotecas del Fondo de Servicio Universal, administrado por USAC, que da descuentos en telecomunicaciones e internet a escuelas y bibliotecas. Las bibliotecas públicas del observatorio son las inscritas en él. Su capa de escuelas privadas muestra las que nombra una solicitud reciente.",
   "source": {
    "name": "USAC, E-Rate program",
    "url": "https://www.usac.org/e-rate/",
@@ -6939,7 +6939,8 @@
   "highlight": true,
   "priority": 2,
   "see_also": [
-   "facilities.libraries"
+   "facilities.libraries",
+   "layers.private_schools"
   ]
  },
  {
@@ -7504,6 +7505,33 @@
    "es": [
     "hexágono",
     "hexágonos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.hexagon_counts"
+  ]
+ },
+ {
+  "id": "kernel-density",
+  "term": "Kernel density",
+  "term_es": "Densidad de kernel",
+  "expansion": "",
+  "plain": "A way to turn points into a smooth map of how many there are per square kilometer. Each point is spread over the area around it, most at the point and less with distance, down to zero at a set distance; the values of all the points are then added. It is the usual way to draw a heat map of places.",
+  "plain_es": "Una forma de convertir puntos en un mapa continuo de cuántos hay por kilómetro cuadrado. Cada punto se reparte en el área que lo rodea, más en el punto y menos con la distancia, hasta llegar a cero a una distancia fija; luego se suman los valores de todos los puntos. Es la forma usual de dibujar un mapa de calor de lugares.",
+  "source": {
+   "name": "Esri, ArcGIS Pro documentation: How Kernel Density works",
+   "url": "https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-kernel-density-works.htm",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "kernel density"
+   ],
+   "es": [
+    "densidad de kernel"
    ]
   },
   "case_sensitive": false,
@@ -16572,6 +16600,1181 @@
   "priority": 2,
   "see_also": [
    "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "data-package",
+  "term": "Data Package",
+  "term_es": "Data Package",
+  "plain": "An open standard for describing a set of data files in one file, datapackage.json: where each file is, its format, its sources and, for a table, the schema of its columns. A program that reads the standard can load the files with the right types. The observatory follows version 2, in the file data/datapackage.json.",
+  "plain_es": "Estándar abierto para describir un grupo de archivos de datos en un solo archivo, datapackage.json: dónde está cada archivo, su formato, sus fuentes y, si es una tabla, el esquema de sus columnas. Un programa que lee el estándar puede cargar los archivos con los tipos correctos. El observatorio sigue la versión 2, en el archivo data/datapackage.json.",
+  "source": {
+   "name": "Data Package standard, version 2",
+   "url": "https://datapackage.org/standard/data-package/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Data Package"
+   ],
+   "es": [
+    "Data Package"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "table-schema",
+  "term": "Table Schema",
+  "term_es": "Table Schema",
+  "plain": "The part of the Data Package standard that describes the columns of a table: the name, type and meaning of each one, which texts stand for a missing value, and which column identifies a row.",
+  "plain_es": "La parte del estándar Data Package que describe las columnas de una tabla: el nombre, el tipo y el significado de cada una, qué textos representan un valor que falta y qué columna identifica una fila.",
+  "source": {
+   "name": "Data Package standard, version 2: Table Schema",
+   "url": "https://datapackage.org/standard/table-schema/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Table Schema"
+   ],
+   "es": [
+    "Table Schema"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "methods.std_documentation"
+  ]
+ },
+ {
+  "id": "average-household-size",
+  "term": "Average household size",
+  "term_es": "Tamaño promedio del hogar",
+  "expansion": "",
+  "plain": "The number of people who live in households divided by the number of households: the average number of people in each occupied home. The map calls it persons per household. It comes from the American Community Survey (table B25010), so each value is an estimate with a margin of error.",
+  "plain_es": "El número de personas que viven en hogares dividido entre el número de hogares: el promedio de personas en cada vivienda ocupada. El mapa lo llama personas por hogar. Viene de la Encuesta sobre la Comunidad (tabla B25010), así que cada valor es un estimado con un margen de error.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey, table B25010 (Average Household Size of Occupied Housing Units by Tenure)",
+   "url": "https://api.census.gov/data/2024/acs/acs5/groups/B25010.html",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "average household size",
+    "persons per household"
+   ],
+   "es": [
+    "tamaño promedio del hogar",
+    "personas por hogar"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.avg_household_size",
+   "layers.household_tracts"
+  ]
+ },
+ {
+  "id": "rider-adjustment-clause",
+  "term": "Rider (adjustment clause)",
+  "term_es": "Cláusula de ajuste (rider)",
+  "plain": "A charge of the electricity bill, in dollars per kWh, that is added to the base rate and that the Energy Bureau updates on its own schedule, without a full rate review: fuel (FCA), purchased power (PPCA), the municipalities (CILTA), subsidies (SUBA) and others.",
+  "plain_es": "Un cargo de la factura de electricidad, en dólares por kWh, que se suma a la tarifa base y que el Negociado de Energía actualiza en su propio calendario, sin una revisión tarifaria completa: combustible (FCA), compra de energía (PPCA), municipios (CILTA), subsidios (SUBA) y otros.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "adjustment clause",
+    "adjustment clauses"
+   ],
+   "es": [
+    "cláusula de ajuste",
+    "cláusulas de ajuste"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "fca",
+  "term": "FCA",
+  "term_es": "FCA",
+  "expansion": "Fuel Charge Adjustment",
+  "expansion_es": "Cláusula de Ajuste por Compra de Combustible",
+  "plain": "The charge of the electricity bill that pays for the fuel burned in the Electric Power Authority's power plants. The Energy Bureau sets it every three months, in dollars per kWh, from the fuel expected for those months plus or minus what was over- or under-collected before.",
+  "plain_es": "El cargo de la factura de electricidad que paga el combustible que se quema en las plantas de la Autoridad de Energía Eléctrica. El Negociado de Energía lo fija cada tres meses, en dólares por kWh, según el combustible que se espera usar en esos meses, más o menos lo que se cobró de más o de menos antes.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "FCA"
+   ],
+   "es": [
+    "FCA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "ppca",
+  "term": "PPCA",
+  "term_es": "PPCA",
+  "expansion": "Purchased Power Charge Adjustment",
+  "expansion_es": "Cláusula de Ajuste por Compra de Energía",
+  "plain": "The charge of the electricity bill that pays for the power the Electric Power Authority buys from private plants. The Energy Bureau sets it every three months, in dollars per kWh, the same way as the fuel charge (FCA).",
+  "plain_es": "El cargo de la factura de electricidad que paga la energía que la Autoridad de Energía Eléctrica compra a plantas privadas. El Negociado de Energía lo fija cada tres meses, en dólares por kWh, de la misma forma que el cargo de combustible (FCA).",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "PPCA"
+   ],
+   "es": [
+    "PPCA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "cilta",
+  "term": "CILTA",
+  "term_es": "CILTA (CELI)",
+  "expansion": "Contribution in Lieu of Taxes Adjustment",
+  "expansion_es": "Contribución en Lugar de Impuestos",
+  "plain": "The charge of the electricity bill that spreads over every kWh customers buy the cost of the electricity the municipalities use without paying for it, in place of the taxes the Electric Power Authority does not pay them.",
+  "plain_es": "El cargo de la factura de electricidad que reparte entre cada kWh que compran los clientes el costo de la electricidad que usan los municipios sin pagarla, en lugar de los impuestos que la Autoridad de Energía Eléctrica no les paga.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "CILTA"
+   ],
+   "es": [
+    "CILTA",
+    "CELI"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "suba-hh-and-suba-nhh",
+  "term": "SUBA-HH and SUBA-NHH",
+  "term_es": "SUBA-HH y SUBA-NHH",
+  "expansion": "Subsidies adjustment clauses (households; not households)",
+  "expansion_es": "Cláusulas de ajuste por subsidios (residenciales; no residenciales)",
+  "plain": "Two charges of the electricity bill that pay for discounts, spread over every kWh customers buy. SUBA-HH pays for discounts to people, such as life-preserving equipment and public housing; SUBA-NHH pays for the others, such as churches, farms, hotels and rural aqueducts.",
+  "plain_es": "Dos cargos de la factura de electricidad que pagan descuentos, repartidos entre cada kWh que compran los clientes. SUBA-HH paga los descuentos a personas, como los equipos para preservar la vida y los residenciales públicos; SUBA-NHH paga los demás, como iglesias, fincas, hoteles y acueductos rurales.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 16 July 2025, case NEPR-MI-2020-0001 (it lists the adjustment clauses of the bill)",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2025/07/20250716-MI20200001-Resolucion-y-Orden.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "SUBA-HH",
+    "SUBA-NHH",
+    "SUBA"
+   ],
+   "es": [
+    "SUBA-HH",
+    "SUBA-NHH",
+    "SUBA"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "tup",
+  "term": "TUP",
+  "term_es": "TUP",
+  "expansion": "True-up Provisional Rate Increase Rider",
+  "expansion_es": "Cláusula de ajuste para reconciliar la tarifa provisional",
+  "plain": "A refund in the electricity bills of July 2019 to June 2020: 0.7771 cents per kWh. It gave back to customers what the provisional rate of August 2016 to April 2019 had collected above the permanent rate.",
+  "plain_es": "Una devolución en las facturas de electricidad de julio de 2019 a junio de 2020: 0.7771 centavos por kWh. Les devolvió a los clientes lo que la tarifa provisional de agosto de 2016 a abril de 2019 había cobrado por encima de la tarifa permanente.",
+  "source": {
+   "name": "Puerto Rico Energy Bureau, Resolution and Order of 28 June 2019, case CEPR-AP-2015-0001",
+   "url": "https://energia.pr.gov/wp-content/uploads/sites/7/2019/06/Resolution-and-Order-CEPR-AP-2015-0001-NEPR-AP-2018-0003-2.pdf",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "TUP"
+   ],
+   "es": [
+    "TUP"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "sdmx",
+  "term": "SDMX",
+  "term_es": "SDMX",
+  "expansion": "Statistical Data and Metadata eXchange",
+  "plain": "An international standard for exchanging statistics and their descriptions. Its code lists, kept in the SDMX Global Registry, give every agency the same codes, for example for why a value is missing.",
+  "plain_es": "Norma internacional para intercambiar estadísticas y sus descripciones (Statistical Data and Metadata eXchange). Sus listas de códigos, que se guardan en el registro global de SDMX, dan a todas las agencias los mismos códigos; por ejemplo, para la razón por la que falta un valor.",
+  "source": {
+   "name": "SDMX, Content-Oriented Guidelines and the SDMX Global Registry",
+   "url": "https://sdmx.org/?page_id=4345",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "SDMX"
+   ],
+   "es": [
+    "SDMX"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "methods.std_missing"
+  ]
+ },
+ {
+  "id": "observation-status",
+  "term": "Observation status",
+  "term_es": "Estado de la observación",
+  "expansion": "",
+  "plain": "A code beside a value that says what kind of value it is or why it is blank: for example estimated, provisional, withheld by the source, or missing. The observatory uses one list of statuses, matched to the SDMX codes.",
+  "plain_es": "Código junto a un valor que dice qué tipo de valor es o por qué está en blanco; por ejemplo, estimado, provisional, retenido por la fuente o faltante. El observatorio usa una sola lista de estados, alineada con los códigos SDMX.",
+  "source": {
+   "name": "SDMX, Code list for Observation Status (CL_OBS_STATUS) version 2.3, SDMX Global Registry",
+   "url": "https://registry.sdmx.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_OBS_STATUS/latest?format=sdmx-json",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "observation status",
+    "value status",
+    "value statuses"
+   ],
+   "es": [
+    "estado de la observación",
+    "estado del valor",
+    "estados del valor"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 1,
+  "see_also": [
+   "methods.std_missing"
+  ]
+ },
+ {
+  "id": "condition-assessment-dam",
+  "term": "Condition assessment (dam)",
+  "term_es": "Evaluación de la condición (represa)",
+  "expansion": "",
+  "plain": "The rating that best describes a dam's condition from the information available, which the state or federal regulator records in the National Inventory of Dams: satisfactory, fair, poor, unsatisfactory or not rated. It is the rating at the dam's last assessment.",
+  "plain_es": "La clasificación que mejor describe la condición de una represa con la información disponible, que el regulador estatal o federal registra en el Inventario Nacional de Represas: satisfactoria, regular, mala, insatisfactoria o sin evaluar. Es la clasificación de la última evaluación de la represa.",
+  "source": {
+   "name": "FEMA, Glossary of Terms for Dam Safety (FEMA P-148): Condition Assessment as Used in the National Inventory of Dams",
+   "url": "https://www.fema.gov/grants/mitigation/learn/dam-safety/federal-guidelines/glossary",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "condition assessment",
+    "satisfactory condition",
+    "unsatisfactory condition"
+   ],
+   "es": [
+    "evaluación de la condición",
+    "condición satisfactoria",
+    "condición insatisfactoria"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "hazard-potential-dam",
+  "term": "Hazard potential (dam)",
+  "term_es": "Potencial de riesgo (represa)",
+  "expansion": "",
+  "plain": "How much harm a dam's failure would cause downstream, not how likely the dam is to fail. High means a failure would probably cost lives; significant means it would not necessarily cost lives but could cause large economic losses.",
+  "plain_es": "Cuánto daño causaría la falla de una represa aguas abajo, no qué tan probable es que falle. Alto quiere decir que una falla probablemente costaría vidas; significativo, que no necesariamente costaría vidas pero podría causar grandes pérdidas económicas.",
+  "source": {
+   "name": "Association of State Dam Safety Officials, Dams 101",
+   "url": "https://damsafety.org/dams101",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "hazard potential"
+   ],
+   "es": [
+    "potencial de riesgo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "emergency-action-plan-dam",
+  "term": "Emergency Action Plan (dam)",
+  "term_es": "Plan de Acción de Emergencia (represa)",
+  "expansion": "",
+  "plain": "A formal document that names the emergencies that could happen at a dam and the steps to take to limit the loss of life and property damage. Dam owners and emergency managers use it together.",
+  "plain_es": "Un documento formal que nombra las emergencias que podrían ocurrir en una represa y los pasos que se deben seguir para limitar la pérdida de vidas y los daños a la propiedad. Los dueños de represas y las agencias de manejo de emergencias lo usan juntos.",
+  "source": {
+   "name": "FEMA, Federal Guidelines for Dam Safety: Emergency Action Planning for Dams (FEMA P-64, 2013), page 1",
+   "url": "https://www.fema.gov/sites/default/files/2020-08/fema_dam-safety_emergency-action-planning_P-64.pdf",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "Emergency Action Plan"
+   ],
+   "es": [
+    "Plan de Acción de Emergencia"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "acre-foot",
+  "term": "Acre-foot",
+  "term_es": "Acre-pie",
+  "expansion": "",
+  "plain": "The volume of water that covers one acre of land (43,560 square feet) one foot deep: 325,851 gallons, or 1,233 cubic meters.",
+  "plain_es": "El volumen de agua que cubre un acre de terreno (43,560 pies cuadrados) a un pie de profundidad: 325,851 galones, o 1,233 metros cúbicos.",
+  "source": {
+   "name": "US Geological Survey, Water Science School: Water Science Glossary",
+   "url": "https://www.usgs.gov/special-topics/water-science-school/science/water-science-glossary",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "acre-foot",
+    "acre-feet"
+   ],
+   "es": [
+    "acre-pie",
+    "acres-pie"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "nid",
+  "term": "NID",
+  "expansion": "National Inventory of Dams",
+  "expansion_es": "Inventario Nacional de Represas",
+  "plain": "The US Army Corps of Engineers' inventory of the dams of the United States, with more than 90,000 dams: their height, storage, purposes, hazard potential and condition.",
+  "plain_es": "El inventario de las represas de Estados Unidos del Cuerpo de Ingenieros del Ejército de EE. UU., con más de 90,000 represas: su altura, almacenamiento, usos, potencial de riesgo y condición.",
+  "source": {
+   "name": "US Army Corps of Engineers, National Inventory of Dams",
+   "url": "https://nid.sec.usace.army.mil/",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "National Inventory of Dams"
+   ],
+   "es": [
+    "Inventario Nacional de Represas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "usace",
+  "term": "USACE",
+  "expansion": "US Army Corps of Engineers",
+  "expansion_es": "Cuerpo de Ingenieros del Ejército de EE. UU.",
+  "plain": "The engineering agency of the US Army. It keeps the National Inventory of Dams.",
+  "plain_es": "La agencia de ingeniería del Ejército de EE. UU. Mantiene el Inventario Nacional de Represas.",
+  "source": {
+   "name": "US Army Corps of Engineers, National Inventory of Dams",
+   "url": "https://nid.sec.usace.army.mil/",
+   "checked": "2026-12-10"
+  },
+  "match": {
+   "en": [
+    "USACE",
+    "US Army Corps of Engineers",
+    "Army Corps of Engineers"
+   ],
+   "es": [
+    "Cuerpo de Ingenieros del Ejército"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.dams"
+  ]
+ },
+ {
+  "id": "home-value",
+  "term": "Home value",
+  "term_es": "Valor de la vivienda",
+  "expansion": "",
+  "plain": "In the American Community Survey, the owner's own estimate of how much the property (the house and its lot) would sell for if it were for sale. It is not a sale price or an appraisal, and the survey asks it only about homes that are owned or for sale. The median home value of an area is the middle one: half of the homes are worth more and half are worth less.",
+  "plain_es": "En la Encuesta sobre la Comunidad, el estimado del propio dueño de en cuánto se vendería la propiedad (la casa y su solar) si estuviera a la venta. No es un precio de venta ni una tasación, y la encuesta lo pregunta solo sobre las viviendas que tienen dueño o están a la venta. El valor mediano de la vivienda de un área es el del medio: la mitad de las viviendas valen más y la mitad valen menos.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey and Puerto Rico Community Survey, 2024 Subject Definitions (Value)",
+   "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "median home value",
+    "home value"
+   ],
+   "es": [
+    "valor mediano de la vivienda",
+    "valor de la vivienda"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.median_home_value",
+   "layers.home_tracts"
+  ]
+ },
+ {
+  "id": "year-built",
+  "term": "Year built",
+  "term_es": "Año de construcción",
+  "expansion": "",
+  "plain": "In the American Community Survey, the year a building was first constructed, not the year it was remodeled, added to or converted. The median year built of an area is the middle one: half of the homes were built before it and half after it.",
+  "plain_es": "En la Encuesta sobre la Comunidad, el año en que un edificio se construyó por primera vez, no el año en que se remodeló, se amplió o se convirtió. El año mediano de construcción de un área es el del medio: la mitad de las viviendas se construyeron antes y la mitad después.",
+  "source": {
+   "name": "US Census Bureau, American Community Survey and Puerto Rico Community Survey, 2024 Subject Definitions (Year Structure Built)",
+   "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2024_ACSSubjectDefinitions.pdf",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "median year built",
+    "year built"
+   ],
+   "es": [
+    "año mediano de construcción",
+    "año de construcción"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "housing.median_year_built",
+   "layers.home_tracts"
+  ]
+ },
+ {
+  "id": "table-join",
+  "term": "Table join",
+  "term_es": "Unión de tablas",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "Adding the columns of one table to the rows of another by matching a field that both tables carry, called the key: each barrio's row gains the survey's columns for the same GEOID. A join is exact only when the key names a single row on each side, as a code does and a place name often does not.",
+  "plain_es": "Añadir las columnas de una tabla a las filas de otra al hacer coincidir un campo que las dos tablas tienen, llamado clave: la fila de cada barrio recibe las columnas de la encuesta para el mismo GEOID. Una unión es exacta solo cuando la clave nombra una sola fila en cada lado, como hace un código y como muchas veces no hace el nombre de un lugar.",
+  "source": {
+   "name": "QGIS User Guide, The vector properties dialog: Joins Properties",
+   "url": "https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/vector_properties.html#joins-properties",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "table join",
+    "table joins",
+    "a join",
+    "the join",
+    "join a table",
+    "joined by GEOID",
+    "joined by name",
+    "join by name"
+   ],
+   "es": [
+    "unión de tablas",
+    "uniones de tablas",
+    "una unión",
+    "la unión",
+    "unido por GEOID",
+    "unido por nombre"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "rural-rental-housing",
+  "term": "Rural rental housing",
+  "term_es": "Vivienda de alquiler rural",
+  "expansion": "",
+  "plain": "A USDA Rural Development program (Section 515 of the Housing Act of 1949) that lends money to build or repair rental apartments in rural areas for households with very low, low and moderate incomes.",
+  "plain_es": "Un programa de USDA Desarrollo Rural (Sección 515 de la Ley de Vivienda de 1949) que presta dinero para construir o reparar apartamentos de alquiler en áreas rurales para hogares de ingresos muy bajos, bajos y moderados.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.1 Applicability and purpose (direct multi-family housing loans and grants)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.1",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "rural rental housing",
+    "rural rental projects",
+    "rural rental project",
+    "USDA rural rental loan"
+   ],
+   "es": [
+    "vivienda de alquiler rural",
+    "proyectos de alquiler rural",
+    "proyecto de alquiler rural",
+    "alquiler rural"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "farm-labor-housing",
+  "term": "Farm labor housing",
+  "term_es": "Vivienda para trabajadores agrícolas",
+  "expansion": "",
+  "plain": "Housing for farm workers, on the farm or off it, financed by USDA Rural Development under Sections 514 and 516 of the Housing Act of 1949.",
+  "plain_es": "Vivienda para trabajadores agrícolas, dentro o fuera de la finca, financiada por USDA Desarrollo Rural bajo las Secciones 514 y 516 de la Ley de Vivienda de 1949.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.11 Definitions (Farm labor housing)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.11",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "farm labor housing"
+   ],
+   "es": [
+    "vivienda para trabajadores agrícolas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "usda-rental-assistance",
+  "term": "USDA rental assistance",
+  "term_es": "Asistencia de renta de USDA",
+  "expansion": "",
+  "plain": "The part of the rent that USDA Rural Development pays the owner of a rural rental or farm labor housing project for a low-income tenant: the difference between the approved cost of the unit and what the tenant pays (Section 521 of the Housing Act of 1949). It is tied to the project, not to the tenant.",
+  "plain_es": "La parte de la renta que USDA Desarrollo Rural le paga al dueño de un proyecto de alquiler rural o de vivienda para trabajadores agrícolas por un inquilino de bajos ingresos: la diferencia entre el costo aprobado de la unidad y lo que paga el inquilino (Sección 521 de la Ley de Vivienda de 1949). Va atada al proyecto, no al inquilino.",
+  "source": {
+   "name": "eCFR, 7 CFR 3560.11 Definitions (Rental assistance) and 3560.1 (Section 521 Rental Assistance)",
+   "url": "https://www.ecfr.gov/current/title-7/section-3560.11",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "USDA rental assistance"
+   ],
+   "es": [
+    "asistencia de renta de USDA"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.assisted_housing"
+  ]
+ },
+ {
+  "id": "control-of-institution",
+  "term": "Control of institution",
+  "term_es": "Control de la institución",
+  "expansion": "",
+  "plain": "Who runs a college or university, as IPEDS records it: a public body (public), a private organization that is not run for profit (private nonprofit), or a private business run for profit (private for-profit).",
+  "plain_es": "Quién dirige un colegio o universidad, según lo registra IPEDS: un organismo público (pública), una organización privada que no opera con fines de lucro (privada sin fines de lucro) o un negocio privado que opera con fines de lucro (privada con fines de lucro).",
+  "source": {
+   "name": "Urban Institute, Education Data Portal: IPEDS variable inst_control (Control of institution)",
+   "url": "https://educationdata.urban.org/api/v1/api-variables/?variable=inst_control",
+   "checked": "2026-12-14"
+  },
+  "match": {
+   "en": [
+    "control of institution",
+    "private nonprofit",
+    "private for-profit"
+   ],
+   "es": [
+    "control de la institución",
+    "privada sin fines de lucro",
+    "privadas sin fines de lucro",
+    "privados sin fines de lucro",
+    "privada con fines de lucro",
+    "privadas con fines de lucro",
+    "privados con fines de lucro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.colleges"
+  ]
+ },
+ {
+  "id": "qualified-census-tract",
+  "term": "Qualified Census Tract",
+  "term_es": "Sector censal cualificado",
+  "expansion": "",
+  "plain": "A census tract that HUD names for the federal housing tax credit: at least half of its households have an income below 60% of the area's median, or its poverty rate is at least 25%. A tax credit housing project there earns a larger credit.",
+  "plain_es": "Un sector censal que HUD nombra para el crédito contributivo federal de vivienda: al menos la mitad de sus hogares tiene un ingreso menor del 60% del ingreso mediano del área, o su tasa de pobreza es de al menos 25%. Un proyecto de vivienda con crédito contributivo recibe allí un crédito mayor.",
+  "source": {
+   "name": "HUD, Qualified Census Tracts (eGIS open data, description of the dataset)",
+   "url": "https://hudgis-hud.opendata.arcgis.com/datasets/f55f80843c9a436ba8e578a54cdd8cea_0",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Qualified Census Tract",
+    "Qualified Census Tracts"
+   ],
+   "es": [
+    "sector censal cualificado",
+    "sectores censales cualificados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.qct_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "low-income-community-new-markets-tax-credit",
+  "term": "Low-income community (New Markets Tax Credit)",
+  "term_es": "Comunidad de bajos ingresos (Crédito Contributivo por Nuevos Mercados)",
+  "expansion": "",
+  "plain": "For the New Markets Tax Credit, a census tract with a poverty rate of 20% or more, or a median family income at or below 80% of its area's (the metropolitan area's or Puerto Rico's, whichever is greater; Puerto Rico's outside a metropolitan area). Investments in these tracts can qualify for the credit.",
+  "plain_es": "Para el Crédito Contributivo por Nuevos Mercados, un sector censal con una tasa de pobreza de 20% o más, o con un ingreso familiar mediano igual o menor al 80% del de su área (el del área metropolitana o el de Puerto Rico, el que sea mayor; el de Puerto Rico fuera de un área metropolitana). Las inversiones en estos sectores pueden cualificar para el crédito.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file), citing 26 U.S.C. 45D(e)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "low-income community",
+    "low-income communities",
+    "low-income community tracts"
+   ],
+   "es": [
+    "comunidad de bajos ingresos",
+    "comunidades de bajos ingresos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "severe-distress",
+  "term": "Severe distress",
+  "term_es": "Dificultad severa",
+  "expansion": "",
+  "plain": "A mark the CDFI Fund gives a low-income community tract with a poverty rate above 30%, a median family income at or below 60% of its area's, or an unemployment rate at least 1.5 times the national rate.",
+  "plain_es": "Una marca que el CDFI Fund le da a un sector de comunidad de bajos ingresos con una tasa de pobreza mayor de 30%, un ingreso familiar mediano igual o menor al 60% del de su área, o una tasa de desempleo de al menos 1.5 veces la tasa nacional.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "severe distress"
+   ],
+   "es": [
+    "dificultad severa"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "deep-distress",
+  "term": "Deep distress",
+  "term_es": "Dificultad profunda",
+  "expansion": "",
+  "plain": "A mark the CDFI Fund gives a low-income community tract with a poverty rate above 40%, a median family income at or below 40% of its area's, or an unemployment rate at least 2.5 times the national rate.",
+  "plain_es": "Una marca que el CDFI Fund le da a un sector de comunidad de bajos ingresos con una tasa de pobreza mayor de 40%, un ingreso familiar mediano igual o menor al 40% del de su área, o una tasa de desempleo de al menos 2.5 veces la tasa nacional.",
+  "source": {
+   "name": "CDFI Fund, New Markets Tax Credit 2016-2020 ACS Low-Income Communities and Distress (notes of the file)",
+   "url": "https://www.cdfifund.gov/documents/geographic-reports",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "deep distress"
+   ],
+   "es": [
+    "dificultad profunda"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.nmtc_tracts"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "place",
+  "term": "Place",
+  "term_es": "Lugar",
+  "expansion": "",
+  "plain": "One location drawn as a point on the map, such as a school, a hospital, a dam or a restaurant. Each place has a position and facts about it, such as its name and type. A file of places can be switched on as a map layer.",
+  "plain_es": "Una ubicación que se dibuja como un punto en el mapa, como una escuela, un hospital, una represa o un restaurante. Cada lugar tiene una posición y datos sobre él, como su nombre y su tipo. Un archivo de lugares se puede activar como capa del mapa.",
+  "source": {
+   "name": "Overture Maps Foundation, Places schema reference (places are point representations of real-world facilities, businesses, services or amenities)",
+   "url": "https://docs.overturemaps.org/schema/reference/places/place/",
+   "name_es": "Overture Maps Foundation, referencia del esquema de lugares (los lugares son representaciones en puntos de instalaciones, negocios, servicios o amenidades reales)",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "place",
+    "places"
+   ],
+   "es": [
+    "lugar",
+    "lugares"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.map_page"
+  ]
+ },
+ {
+  "id": "four-year-investment-program-pica",
+  "term": "Four-Year Investment Program (PICA)",
+  "term_es": "Programa de Inversiones de Cuatro Años (PICA)",
+  "expansion": "",
+  "plain": "The capital plan the Puerto Rico Planning Board adopts: the construction and improvement projects that government agencies and public corporations plan for the next four fiscal years, with the money planned for each. It is a plan, not a record of money spent.",
+  "plain_es": "El plan de mejoras capitales que adopta la Junta de Planificación de Puerto Rico: los proyectos de construcción y mejoras que las agencias y corporaciones públicas planifican para los próximos cuatro años fiscales, con el dinero planificado para cada uno. Es un plan, no un registro de dinero gastado.",
+  "source": {
+   "name": "Junta de Planificación — Programa de Inversiones de Cuatro Años (PICA)",
+   "url": "https://jp.pr.gov/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "Four-Year Investment Program",
+    "capital plan"
+   ],
+   "es": [
+    "Programa de Inversiones de Cuatro Años",
+    "plan de mejoras capitales"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.money_munis"
+  ]
+ },
+ {
+  "id": "zip-code-tabulation-area",
+  "term": "ZIP Code Tabulation Area",
+  "term_es": "Área de Tabulación por Código Postal",
+  "expansion": "ZCTA",
+  "expansion_es": "",
+  "plain": "An area the Census Bureau draws from census blocks to stand for a postal ZIP code, so that data by ZIP code can be put on a map. It follows the ZIP code most addresses in each block use, so its edges are approximate, and a ZIP code used only for post office boxes has no area.",
+  "plain_es": "Un área que el Negociado del Censo dibuja con bloques censales para representar un código postal, de modo que los datos por código postal puedan ponerse en un mapa. Sigue el código postal que usa la mayoría de las direcciones de cada bloque, así que sus bordes son aproximados, y un código postal que solo se usa para apartados postales no tiene área.",
+  "source": {
+   "name": "US Census Bureau, ZIP Code Tabulation Areas (ZCTAs)",
+   "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "ZIP Code Tabulation Area",
+    "ZIP Code Tabulation Areas",
+    "ZIP code area",
+    "ZIP code areas"
+   ],
+   "es": [
+    "Área de Tabulación por Código Postal",
+    "áreas de código postal"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ]
+ },
+ {
+  "id": "valid-registration-fema",
+  "term": "Valid registration (FEMA)",
+  "term_es": "Solicitud válida (FEMA)",
+  "expansion": "",
+  "plain": "A household's application for FEMA Individual Assistance that counts in FEMA's figures: the applicant is in a state and county declared for Individual Assistance and registered within the period FEMA set for the disaster.",
+  "plain_es": "La solicitud de un hogar a la Asistencia Individual de FEMA que cuenta en las cifras de FEMA: el solicitante está en un estado y condado declarados para Asistencia Individual y solicitó dentro del periodo que FEMA fijó para el desastre.",
+  "source": {
+   "name": "FEMA, OpenFEMA Dataset: Housing Assistance Program Data - Owners - v2 (data dictionary, field validRegistrations)",
+   "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "valid registrations",
+    "valid registration"
+   ],
+   "es": [
+    "solicitudes válidas",
+    "solicitud válida"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.fema_homes_zip"
+  ],
+  "hold_es": "compliance"
+ },
+ {
+  "id": "vertical-exaggeration",
+  "term": "Vertical exaggeration",
+  "term_es": "Exageración vertical",
+  "expansion": "",
+  "plain": "How many times higher than its true height a 3D view or a profile draws the ground. It makes gentle slopes visible; the heights in the data do not change.",
+  "plain_es": "Cuántas veces más alto que su altura real se dibuja el terreno en una vista 3D o en un perfil. Deja ver las pendientes suaves; las alturas de los datos no cambian.",
+  "source": {
+   "name": "Esri GIS Dictionary, vertical exaggeration",
+   "url": "https://support.esri.com/en-us/gis-dictionary/vertical-exaggeration",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "vertical exaggeration",
+    "terrain exaggeration"
+   ],
+   "es": [
+    "exageración vertical",
+    "exageración del terreno"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "attribute-query",
+  "term": "Attribute query",
+  "term_es": "Consulta por atributos",
+  "expansion": "",
+  "plain": "A request for the places whose values meet one or more conditions, such as a poverty rate above a limit. The map keeps the places that meet them all.",
+  "plain_es": "Petición de los lugares cuyos valores cumplen una o más condiciones, como una tasa de pobreza sobre un límite. El mapa conserva los lugares que las cumplen todas.",
+  "source": {
+   "name": "Esri GIS Dictionary, attribute query",
+   "url": "https://support.esri.com/en-us/gis-dictionary/attribute-query",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "attribute query",
+    "attribute queries"
+   ],
+   "es": [
+    "consulta por atributos",
+    "consultas por atributos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "moving-average",
+  "term": "Moving average",
+  "term_es": "Media móvil",
+  "expansion": "",
+  "plain": "The average of a fixed number of years in a row, worked out again for each year as the group of years moves forward. It smooths out single years and shows changes late.",
+  "plain_es": "El promedio de un número fijo de años seguidos, que se calcula de nuevo para cada año a medida que el grupo de años avanza. Suaviza los años sueltos y muestra los cambios con retraso.",
+  "source": {
+   "name": "NIST/SEMATECH e-Handbook of Statistical Methods, Single Moving Average",
+   "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "moving average",
+    "moving averages"
+   ],
+   "es": [
+    "media móvil",
+    "medias móviles",
+    "promedio móvil"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "small-multiples",
+  "term": "Small multiples",
+  "term_es": "Pequeños múltiplos",
+  "expansion": "",
+  "plain": "Several small maps or charts of the same kind, one beside the other, each with one dataset, one year or one group, so that they can be compared.",
+  "plain_es": "Varios mapas o gráficas pequeños del mismo tipo, uno al lado del otro, cada uno con un conjunto de datos, un año o un grupo, para poder compararlos.",
+  "source": {
+   "name": "UK Government Analysis Function, Data visualisation: charts",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "small multiples",
+    "small multiple"
+   ],
+   "es": [
+    "pequeños múltiplos",
+    "mapas pequeños"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2
+ },
+ {
+  "id": "workflow",
+  "term": "Workflow",
+  "term_es": "Flujo de trabajo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A list of steps that turns data into a result. Each step works with what the step before it gave, so the same list can be run again, checked by someone else, or changed in one place.",
+  "plain_es": "Una lista de pasos que convierte datos en un resultado. Cada paso trabaja con lo que dio el paso anterior, así que la misma lista se puede ejecutar otra vez, la puede revisar otra persona o se puede cambiar en un solo lugar.",
+  "source": {
+   "name": "QGIS User Guide, The model designer (Definition of the workflow)",
+   "url": "https://docs.qgis.org/latest/en/docs/user_manual/processing/modeler.html",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "workflow",
+    "workflows"
+   ],
+   "es": [
+    "flujo de trabajo",
+    "flujos de trabajo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "private-school",
+  "term": "Private school",
+  "term_es": "Escuela privada",
+  "expansion": "",
+  "plain": "A school that is not supported mainly by public funds and that teaches one or more of the grades from kindergarten to 12.",
+  "plain_es": "Una escuela que no se sostiene principalmente con fondos públicos y que enseña uno o más de los grados de kínder a duodécimo.",
+  "source": {
+   "name": "National Center for Education Statistics, Private School Universe Survey",
+   "url": "https://nces.ed.gov/surveys/pss/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "private school",
+    "private schools"
+   ],
+   "es": [
+    "escuela privada",
+    "escuelas privadas"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools"
+  ]
+ },
+ {
+  "id": "funding-year-e-rate",
+  "term": "Funding year (E-Rate)",
+  "term_es": "Año de financiamiento (E-Rate)",
+  "expansion": "",
+  "plain": "The year of the E-Rate program, from July 1 to June 30 of the next year. Funding year 2026 starts on July 1, 2026.",
+  "plain_es": "El año del programa E-Rate, del 1 de julio al 30 de junio del año siguiente. El año de financiamiento 2026 empieza el 1 de julio de 2026.",
+  "source": {
+   "name": "USAC, E-Rate program, Get started",
+   "url": "https://www.usac.org/e-rate/get-started/",
+   "checked": "2026-12-15"
+  },
+  "match": {
+   "en": [
+    "funding year",
+    "funding years"
+   ],
+   "es": [
+    "año de financiamiento",
+    "años de financiamiento"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.private_schools",
+   "e-rate"
+  ]
+ },
+ {
+  "id": "students-per-teacher",
+  "term": "Students per teacher",
+  "term_es": "Estudiantes por maestro",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The students of a school divided by its teachers, with teachers counted as full-time equivalents. It is not the size of a class, because special education teachers and other special teachers count too.",
+  "plain_es": "Los estudiantes de una escuela divididos entre sus maestros, contados como equivalentes a tiempo completo. No es el tamaño de un salón, porque también cuentan los maestros de educación especial y otros maestros especiales.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "students per teacher",
+    "student/teacher ratio"
+   ],
+   "es": [
+    "estudiantes por maestro"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures",
+   "education.sch_ptr"
+  ]
+ },
+ {
+  "id": "full-time-equivalents-teachers",
+  "term": "Full-time equivalents (teachers)",
+  "term_es": "Equivalentes a tiempo completo (maestros)",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A way to count teachers by the time they work: a part-time position counts as its share of a full-time position, so two half-time teachers count as one.",
+  "plain_es": "Una forma de contar maestros según el tiempo que trabajan: un puesto a tiempo parcial cuenta como su parte de un puesto a tiempo completo, así que dos maestros a medio tiempo cuentan como uno.",
+  "source": {
+   "name": "National Center for Education Statistics (NCES), Common Core of Data, Glossary",
+   "url": "https://nces.ed.gov/ccd/commonfiles/glossary.asp",
+   "checked": "2026-12-16"
+  },
+  "match": {
+   "en": [
+    "teachers (full-time equivalents)",
+    "full-time equivalent teachers"
+   ],
+   "es": [
+    "maestros (equivalentes a tiempo completo)",
+    "maestros, contados como equivalentes a tiempo completo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": true,
+  "priority": 2,
+  "see_also": [
+   "layers.school_measures"
   ]
  }
 ]

@@ -42,6 +42,7 @@ from shapely.strtree import STRtree
 
 import exposure
 import housing_series as hs
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "facility_exposure"
@@ -430,7 +431,7 @@ def document(refresh=False, offline=False):
                         "usgs_landslide_map": {"name": "USGS landslide susceptibility map of Puerto Rico (Hughes and Schulz, 2020; GIS layer, 2021), read from the first author's tile copy as landslide.py does", "url": "https://doi.org/10.5066/P990ZP4C", "license": "US federal government data (public domain); the data release states CC0 1.0"},
                         "fx_layers": {"name": "PR Data Observatory facility layers (USGS, OpenStreetMap, HUD, EIA, FAA), the NCES school directory through the Urban Institute's Education Data API, and FHWA HPMS main roads",
                                       "url": "https://observatory.foundationpr.org/dictionary.html", "license": "Each layer keeps its source's terms: US federal sources (USGS, HUD, EIA, FAA, NCES, FHWA); police stations and city halls are OpenStreetMap (ODbL); the Education Data API asks for credit (ODC-By)"}},
-            "notes": {"kind": "overlaid: one published layer laid on another (HANDOFF decision 107)", "flood_area": "FEMA's 1% annual chance flood area (Special Flood Hazard Area), from the observatory's simplified flood layer",
+            "notes": {"kind": "overlaid: one published layer laid on another", "flood_area": "FEMA's 1% annual chance flood area (Special Flood Hazard Area), from the observatory's simplified flood layer",
                       "sea_level_rise": f"NOAA's extent of {SLR_FT} ft of sea level rise above mean higher high water, connected to the ocean; low-lying areas not connected are left out",
                       "landslide": "the USGS susceptibility classes High, Very High and Extremely High under each point (zoom-15 tiles, about 4.5 m); roads read every 20 m; Vieques and Culebra are not in the map",
                       "tested_slr": {k: {"facilities": v[0], "in_the_area": int(v[1])} for k, v in sorted(c_slr.items())},
@@ -451,7 +452,7 @@ def build(refresh=False, check=False):
         bad = 0
         for path, d in files:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            same = old is not None and drop(old) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
+            same = old is not None and drop(header.bare(old)) == drop(json.loads(json.dumps(d, ensure_ascii=False)))
             print(f"  {path.name}: {'matches' if same else 'DIFFERS'}")
             bad += not same
         return 1 if bad else 0

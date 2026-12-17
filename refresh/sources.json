@@ -74,7 +74,7 @@
    "why": "It needs cache/network/census_blocks_ids.json, which only the full build makes (test on 2026-10-15)."
   },
   "economy": {
-   "how": "python economy_series.py (delete the source's cache files first; see the source's note), then python federal_awards.py (federal money by function for the Public spending page), python federal_outlays.py --refresh (federal grants and contracts obligated and paid out), python unused_funds.py --refresh (federal grants that ended with an unpaid balance), python taken_back.py --refresh (federal grant money taken back), python cdbg_dr.py (disaster recovery subawards by municipio), python fema_pa_stage.py --refresh (FEMA Public Assistance by stage and age), python cdbg_regular.py (HUD's yearly CDBG by municipio) and python public_money_need.py (the Disaster funding and need page reads the FEMA series and the two CDBG files)",
+   "how": "python economy_series.py (delete the source's cache files first; see the source's note), then python federal_awards.py (federal money by function for the Public spending page), python federal_outlays.py --refresh (federal grants and contracts obligated and paid out), python unused_funds.py --refresh (federal grants that ended with an unpaid balance), python taken_back.py --refresh (federal grant money taken back), python cdbg_dr.py (disaster recovery subawards by municipio), python fema_pa_stage.py --refresh (FEMA Public Assistance by stage and age), python cdbg_regular.py (HUD's yearly CDBG by municipio) and python public_money_need.py (the Disaster funding and need page reads the FEMA series and the two CDBG files); then python money_layers.py (the Public money per resident map layer reads these files)",
    "runs": [],
    "where": "local"
   },
@@ -323,7 +323,7 @@
    "where": "ci"
   },
   "spending-pica": {
-   "how": "python pica.py --refresh (needs pdftotext from poppler)",
+   "how": "python pica.py --refresh (needs pdftotext from poppler); then python money_layers.py (the Public money per resident map layer reads these files)",
    "runs": [],
    "where": "local",
    "why": "The program is a PDF read with pdftotext, which the clean runner does not have."
@@ -709,6 +709,106 @@
    ],
    "where": "local",
    "why": "The file is large and the page's text quotes its figures: a person reads the new counts before they are published."
+  },
+  "landcover": {
+   "how": "python landcover.py --year <new year> (reads the year's two maps over Puerto Rico; several years can run at once), then add the year to YEARS in landcover.py and run python landcover.py (no network for the years already counted); a new version of the maps means every year is read again",
+   "runs": [],
+   "files": [
+    "landcover_series.json",
+    "landcover_barrio.json",
+    "landcover_surface.json",
+    "landcover_surface.png",
+    "landcover_surface_change.json",
+    "landcover_surface_change.png"
+   ],
+   "where": "local",
+   "why": "Impact Observatory adds a year each January; a person adds it to YEARS after reading the release notes, and reads the build's checks (built area, trees, clouds, cover) before publishing."
+  },
+  "electricity_bill": {
+   "how": "python electricity_orders.py (reads the Energy Bureau's case pages and downloads its new orders; no key; needs pdftotext, and for a scanned order pip install pypdfium2 rapidocr-onnxruntime), then python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
+   "runs": [],
+   "files": [
+    "electricity_bill.json"
+   ],
+   "where": "local",
+   "why": "The factors are read from the PDF of each new order, which can be a scanned image: a person adds the order's reference bill to REFERENCE in electricity_bill.py, which the build must match, before publishing."
+  },
+  "dams": {
+   "how": "python dams.py --refresh",
+   "runs": [
+    "python dams.py --refresh"
+   ],
+   "files": [
+    "dams.geojson"
+   ],
+   "where": "ci"
+  },
+  "assisted_housing": {
+   "how": "python assisted_housing.py --refresh",
+   "runs": [
+    "python assisted_housing.py --refresh"
+   ],
+   "files": [
+    "assisted_housing.geojson"
+   ],
+   "where": "ci"
+  },
+  "colleges": {
+   "how": "python colleges.py --refresh",
+   "runs": [],
+   "files": [
+    "colleges.geojson"
+   ],
+   "where": "local",
+   "why": "The Urban Institute's API often times out, and hangs on a year it does not have yet (HTTP 524 after two minutes on 2026-12-14); a person runs it and reviews the diff."
+  },
+  "closed_schools": {
+   "how": "python closed_schools.py (where cache/facility_exposure holds the school directory of each year from 2010)",
+   "runs": [],
+   "files": [
+    "closed_schools.geojson"
+   ],
+   "where": "local",
+   "why": "On a clean runner it downloads fifteen school years from the Urban Institute's API, which times out (see the unit education)."
+  },
+  "school_measures": {
+   "how": "python school_measures.py --refresh (after facility_exposure.py, whose Public schools layer gives the schools and the points)",
+   "runs": [],
+   "files": [
+    "school_measures.geojson"
+   ],
+   "where": "local",
+   "why": "It must be read for the same year as the Public schools layer, which a person rebuilds, and the Urban Institute's API often times out (see the unit education)."
+  },
+  "private_schools": {
+   "how": "python private_schools.py --refresh (reads USAC, and the Overture places that places_refresh.py --download left in cache/), then python private_schools.py --review (lists the schools with no pin and the nearest names, for a person to add the sure pairs to SAME)",
+   "runs": [],
+   "files": [
+    "private_schools.geojson"
+   ],
+   "where": "local",
+   "why": "The points come from the Overture download of the places unit (about 130 MB), and a person reads the pairs of names that differ."
+  },
+  "program_areas": {
+   "how": "python program_areas.py --refresh",
+   "runs": [
+    "python program_areas.py --refresh"
+   ],
+   "files": [
+    "qct_tracts.geojson",
+    "nmtc_tracts.geojson"
+   ],
+   "where": "ci"
+  },
+  "fema_homes": {
+   "how": "python fema_homes.py --refresh",
+   "runs": [
+    "python fema_homes.py --refresh"
+   ],
+   "files": [
+    "fema_homes_zip.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -777,7 +877,7 @@
    "hot_months": [],
    "unit": "places",
    "review": "human",
-   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh)."
+   "note": "The run stops when a record carries a licence that is not on the list of docs/overture-licences.md. A new release also calls for rebuilding the distance to essentials by hand (unit essentials: python essentials.py --refresh). The points of the private schools come from the same download (unit private_schools)."
   },
   {
    "id": "fema_nfhl",
@@ -1123,6 +1223,29 @@
    "unit": "economy",
    "review": "human",
    "note": "Public money: held for Compliance (decision 21)."
+  },
+  {
+   "id": "openfema_housing_assistance",
+   "name": "OpenFEMA Housing Assistance (owners and renters)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://www.fema.gov/api/open/v2/HousingAssistanceOwners?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages",
+     "https://www.fema.gov/api/open/v2/HousingAssistanceRenters?$filter=state%20eq%20%27PR%27&$top=1&$select=disasterNumber&$inlinecount=allpages"
+    ],
+    "paths": [
+     "metadata.count"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "fema_homes",
+   "review": "human",
+   "note": "The row count for Puerto Rico moves when FEMA adds a disaster or revises one. A person reviews the diff and adds a new large disaster to DISASTERS in fema_homes.py."
   },
   {
    "id": "fac",
@@ -1643,6 +1766,74 @@
    "note": "HUD updates the layer quarterly; a person checks a new quarter (HUD program data)."
   },
   {
+   "id": "hud_multifamily_assisted",
+   "name": "HUD assisted multifamily properties",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0?f=json"
+    ],
+    "paths": [
+     "editingInfo.dataLastEditDate"
+    ]
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "assisted_housing",
+   "review": "human",
+   "note": "HUD updates the layer quarterly; a person checks that a rebuild changed only what HUD changed and that no housing for older adults or people with disabilities is drawn."
+  },
+  {
+   "id": "hud_qct",
+   "name": "HUD Qualified Census Tracts",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/QUALIFIED_CENSUS_TRACTS_2026/FeatureServer/0?f=json"
+    ],
+    "paths": [
+     "editingInfo.dataLastEditDate"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    9,
+    10,
+    11
+   ],
+   "unit": "program_areas",
+   "review": "human",
+   "note": "HUD names the tracts of the next year in the autumn, and has opened a new service for each year: a person checks HUD's eGIS for a newer service and points program_areas.py at it."
+  },
+  {
+   "id": "cdfi_nmtc_lic",
+   "name": "CDFI Fund NMTC low-income communities",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.cdfifund.gov/documents/geographic-reports",
+    "pattern": "NMTC_LIC_Eligibility_Dataset_([A-Za-z0-9_]+)\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "program_areas",
+   "review": "human",
+   "note": "The file's name carries its date. A person reviews the diff: a newer survey moves tracts in and out of the list."
+  },
+  {
+   "id": "usda_rd_multifamily",
+   "name": "USDA Rural Development active rural rental projects",
+   "probe": {
+    "kind": "regex",
+    "url": "https://www.sc.egov.usda.gov/data/MFH_section_515.html",
+    "pattern": "USDA_RD_MFH_Active_Projects-(\\d{4}-\\d{2}-\\d{2})\\.xlsx"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "assisted_housing",
+   "review": "human",
+   "note": "The file's name carries the report date; USDA replaces it about once a month. A person reviews the diff."
+  },
+  {
    "id": "hud_lihtc",
    "name": "HUD LIHTC database (tax credit housing projects)",
    "probe": {
@@ -1703,6 +1894,29 @@
    "unit": "facilities",
    "review": "auto",
    "note": "USAC updates the whole dataset daily, so its date says nothing; the check counts the active public libraries of Puerto Rico."
+  },
+  {
+   "id": "usac_erate_requests",
+   "name": "USAC E-Rate requests (private schools)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://opendata.usac.org/resource/avi8-svp9.json?%24select=max%28funding_year%29%20as%20year%2C%20count%28distinct%20ros_entity_number%29%20as%20n&%24where=ros_physical_state%3D%27PR%27%20AND%20ros_entity_type%3D%27School%27%20AND%20ros_subtype%20like%20%27%25Private%20School%25%27%20AND%20funding_year%20%3E%3D%20%272025%27"
+    ],
+    "paths": [
+     "0.year",
+     "0.n"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "private_schools",
+   "review": "human",
+   "note": "The newest funding year and the private schools that requests from funding year 2025 on name. A new funding year moves the two-year window of private_schools.py."
   },
   {
    "id": "irs_eo_bmf",
@@ -2521,6 +2735,28 @@
    "note": "A new edition once a year (the edition of 2026-10-01 runs to 2025). Rebuild by hand: python birds.py --refresh."
   },
   {
+   "id": "io_lulc",
+   "name": "Impact Observatory 10 m land cover (yearly maps)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.impactobservatory.com/stac-aws/collections/io-10m-annual-lulc/items?bbox=-68.0,17.8,-65.2,18.6&limit=100"
+    ],
+    "paths": [
+     "context.returned"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    1,
+    2
+   ],
+   "unit": "landcover",
+   "review": "human",
+   "code_edit": "landcover.YEARS lists the years built",
+   "note": "The number of maps the STAC catalog lists over Puerto Rico (16 for 2017-2024, two a year); a new year adds two. landcover.py builds only the years in YEARS, so a new year needs that line changed."
+  },
+  {
    "id": "usfws_ecos",
    "name": "USFWS ECOS species with a range in Puerto Rico",
    "probe": {
@@ -2670,9 +2906,77 @@
    "review": "human",
    "note": "Counted by full calendar year of filing: the file that holds all of 2026 arrives early in 2027.",
    "code_edit": "federal_civil.LAST names the last full year"
+  },
+  {
+   "id": "nepr_factors",
+   "name": "Energy Bureau orders on the bill's factors (NEPR-MI-2020-0001)",
+   "probe": {
+    "kind": "calendar",
+    "rule": "quarter"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    6,
+    9,
+    12
+   ],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "The Bureau sets each quarter's factors near the end of the quarter before. Run python electricity_orders.py to read the new order, add its reference bill to REFERENCE in electricity_bill.py, then rebuild."
+  },
+  {
+   "id": "eia_epa",
+   "name": "EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4)",
+   "probe": {
+    "kind": "head",
+    "url": "https://www.eia.gov/electricity/annual/xls/epa_12_04.xlsx",
+    "headers": [
+     "Last-Modified",
+     "Content-Length"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [
+    10,
+    11
+   ],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "A new year each autumn. Rebuild by hand: python electricity_bill.py --refresh."
+  },
+  {
+   "id": "eia_brent",
+   "name": "EIA Brent spot price, monthly",
+   "probe": {
+    "kind": "calendar",
+    "rule": "month"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "electricity_bill",
+   "review": "human",
+   "note": "Rebuilt with the page: python electricity_bill.py --refresh."
+  },
+  {
+   "id": "usace_nid",
+   "name": "USACE National Inventory of Dams",
+   "probe": {
+    "kind": "head",
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+    "headers": [
+     "Content-Length"
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "dams",
+   "review": "human",
+   "note": "The national CSV is about 70 MB: the check reads only its size. A person checks that a rebuild changed only Puerto Rico's dams as the NID shows them."
   }
  ],
  "static": [
+    {"id": "ddec_incentives", "why": "Fixed 2024 evaluation of the 2020 to 2022 tax years. A subsequent evaluation needs a separate review."},
   {
    "id": "usda_agcensus_pr_2012",
    "why": "A past census (2012, with 2007 beside it): the volume does not change."
@@ -2908,6 +3212,10 @@
   {
    "id": "econ_census_2022",
    "why": "One census, for 2022: its table does not change. The 2027 Economic Census will be a new source, added by hand when the Bureau publishes it."
+  },
+  {
+   "id": "nepr_rate_review",
+   "why": "The base rates change only with a rate review. The final order of 2026-04-15 (NEPR-AP-2023-0003) also sets FY2028 (from July 2027): before then, add the GRS and GSS rows of LUMA's FY2028 tariff book to energy_src/electricity_base_rates.csv."
   }
  ]
 }

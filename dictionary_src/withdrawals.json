@@ -1,0 +1,4 @@
+{
+ "about": "The register of withdrawals (docs/withdrawals.md; docs/governance.md, rule 4.9; decision 134, step 7). One entry for each withdrawal of a published file: the day it left the site, the files, the reason (privacy, licence, publisher-request, person-request, retired, error), the role that decided, a public note in English and Spanish, and the pull request. The note never repeats what was withdrawn, and never names a person or who asked. The data contract fails when the ledger (data_ledger.json, removed) has a file with no entry here. The Data governance page lists the entries.",
+ "withdrawals": []
+}

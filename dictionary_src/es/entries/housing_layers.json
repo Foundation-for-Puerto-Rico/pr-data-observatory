@@ -1,0 +1,42 @@
+{
+ "layers.homes_hex": {
+  "name": "Viviendas por km², por hexágono (capa del mapa)",
+  "how_to_read": "Los hexágonos más oscuros tienen más viviendas. Una unidad de vivienda se cuenta esté ocupada o vacante. Encienda sobre ella una capa de riesgos, de calor o de transporte para ver cuántas viviendas quedan dentro o cerca.",
+  "_en": {
+   "name": "8667953f",
+   "how_to_read": "6245468e"
+  }
+ },
+ "layers.household_tracts": {
+  "name": "Personas por hogar, por sector censal (capa del mapa)",
+  "how_to_read": "Elija la medida bajo la capa. Las personas por hogar cambian poco de un sector a otro: en 2020-2024, ocho de cada diez sectores están entre 2.0 y 2.9 personas, y el margen de error usual es de cerca de 0.3, así que los vecinos a menudo difieren por menos que el margen. Haga clic en un sector para leer cada valor con su margen. Las personas que viven solas son menos confiables en 459 de los 920 sectores con valor: léalas como un patrón general, no sector por sector.",
+  "_en": {
+   "name": "5b443a2b",
+   "how_to_read": "a130c030"
+  }
+ },
+ "layers.home_tracts": {
+  "name": "Valor de las viviendas, alquiler y edad de las viviendas, por sector censal (capa del mapa)",
+  "how_to_read": "Elija la medida bajo la capa. El valor de la vivienda es el estimado del propio dueño de en cuánto se vendería la vivienda, no un precio de venta ni una tasación. El alquiler es menos confiable en 330 de los 857 sectores con valor, y 82 sectores no tienen alquiler publicado: léalo como un patrón general. En el año de construcción, los sectores más oscuros tienen viviendas más viejas; la mitad de las viviendas de un sector son más viejas que el año que se muestra y la mitad son más nuevas.",
+  "_en": {
+   "name": "7706b7b3",
+   "how_to_read": "71c82205"
+  }
+ },
+ "layers.income_tracts": {
+  "name": "Ingreso, pobreza y trabajo, por sector censal (capa del mapa)",
+  "how_to_read": "Elija la medida bajo la capa. El ingreso es menos confiable en 331 de los 911 sectores con valor y la pobreza en 320 de 920: lea ambos como patrones generales y revise el margen en la ventana antes de comparar dos sectores. Los residentes que trabajan cuentan a todas las personas de 16 años o más, incluso a las retiradas y a los estudiantes, así que un sector con muchos residentes mayores muestra una proporción baja.",
+  "_en": {
+   "name": "b1a55690",
+   "how_to_read": "ee9f4682"
+  }
+ },
+ "layers.schooling_tracts": {
+  "name": "Adultos con bachillerato universitario, por sector censal (capa del mapa)",
+  "how_to_read": "Los sectores más oscuros tienen una proporción mayor de adultos con un grado universitario. El valor es menos confiable en 350 de los 921 sectores con valor: revise el margen en la ventana antes de comparar dos sectores.",
+  "_en": {
+   "name": "aa3580cf",
+   "how_to_read": "c6eb0d1b"
+  }
+ }
+}

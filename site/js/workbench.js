@@ -5,7 +5,7 @@
 
 // ── Scatter and trend (plan B4) ──────────────────────────────────────────────
 function ecBenchScatter() {
-  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('A scatter plot needs two visible layers.'))} ${esc(vis.length ? T('Add one more.') : T('Add two layers.'))}</div>`; return; }
+  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('A scatter plot needs two datasets by municipio.'))} ${esc(vis.length ? T('Add one more.') : T('Add two datasets.'))}</div>`; return; }
   if (!ecNeedChart('scatter')) return;
   const st = EC.sc = EC.sc || { x: vis[0].id, y: vis[1].id, log: false, size: false };
   if (!vis.find(l => l.id === st.x)) st.x = vis[0].id; if (!vis.find(l => l.id === st.y)) st.y = vis[1].id;
@@ -27,7 +27,7 @@ function ecPad(vals, log) {   // fixed axis bounds from the data, so the fitted 
   return { min: lo >= 0 ? Math.max(0, lo - pad) : lo - pad, max: hi <= 0 ? Math.min(0, hi + pad) : hi + pad };
 }
 function ecBenchTrend() {
-  const vis = ecVisible().filter(l => !EC.V[l.key].static); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a layer with more than one year of data to see its trend.'))}</div>`; return; }
+  const vis = ecVisible().filter(l => !EC.V[l.key].static); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a dataset by municipio with more than one year to see its trend.'))}</div>`; return; }
   if (!ecNeedChart('trend')) return;
   const st = EC.tr = EC.tr || { id: vis[0].id }; if (!vis.find(l => l.id === st.id)) st.id = vis[0].id;
   const L = vis.find(l => l.id === st.id), v = EC.V[L.key], years = v.ys.filter(y => y >= 2010 || v.key.startsWith('fema'));
@@ -68,7 +68,7 @@ function ecTrendKeys(c, ch, years, L) {
 // ── Workbench: correlations, small multiples, two maps compared (plan B4; docs/workbench.md) ──
 const ecLabel = (L) => T(EC.V[L.key].label);
 function ecBenchMatrix() {
-  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Correlations need two visible layers or more.'))}</div>`; return; }
+  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Correlations need two datasets by municipio or more.'))}</div>`; return; }
   const st = EC.mx = EC.mx || { method: 'pearson' }, use = vis.slice(0, 8), M = Core.stats.matrix(use.map(L => EC.eval[L.id].a), EC.PR, st.method);
   const cls = (r) => r == null ? -1 : r < -.5 ? 0 : r < -.1 ? 1 : r <= .1 ? 2 : r <= .5 ? 3 : 4, DIV = Core.palettes.DIVERGING;
   const cell = (i, j) => { if (i === j) return `<td class="num mx-d">—</td>`; const r = M.r[i][j], c = cls(r); return `<td class="num" style="background:${c < 0 ? '#fff' : DIV[c]};color:${c === 0 || c === 4 ? '#fff' : '#2A2E2E'}"><b>${r == null ? '—' : r.toFixed(2)}</b><small>n = ${M.n[i][j]}</small></td>`; };
@@ -83,9 +83,9 @@ function ecClassFill(L, y, a) {   // the colors of one shaded map of layer L in 
   return { fills: a.slice(0, EC.PR).map(x => { const c = Core.classify.classOf(b, x); return c < 0 ? Core.palettes.NOVAL : cols[c]; }), rows: cols.map((c, i) => ({ color: c, label: b.div ? Core.stack.divLabels(E, L, b)[i] : Core.classify.single(b, i) ? E.fmt(L, b.edges[i], true) : T('{from} to {to}', { from: E.fmt(L, b.edges[i], true), to: E.fmt(L, b.edges[i + 1], true) }) })).filter((_, i) => !Core.classify.hidden(b, i)) };
 }
 const ecMiniLegend = (rows) => `<div class="mm-legend">${rows.map(r => `<span><i style="background:${r.color}"></i>${esc(r.label)}</span>`).join('')}<span><i style="background:${Core.palettes.NOVAL}"></i>${esc(T('No data'))}</span></div>`;
-const ecTitles = (L, a) => EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${a[i] == null ? T('No data') : ecFmt(L, a[i])}`);
+const ecTitles = (L, a) => EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${a[i] == null ? ecBlank(L) : ecFmt(L, a[i])}`);
 function ecBenchMultiples() {
-  const vis = ecVisible(); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a layer to see small multiples.'))}</div>`; return; }
+  const vis = ecVisible(); if (!vis.length) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Add a dataset by municipio to see small multiples.'))}</div>`; return; }
   const st = EC.sm = EC.sm || { by: 'year', id: vis[0].id }; if (!vis.find(l => l.id === st.id)) st.id = vis[0].id;
   const L = vis.find(l => l.id === st.id), v = EC.V[L.key], P = ecPaths();
   let maps = [], legend = '', note;
@@ -103,11 +103,11 @@ function ecBenchMultiples() {
   if ($('#smL')) $('#smL').onchange = e => { st.id = +e.target.value; ecBenchMultiples(); };
 }
 function ecBenchSwipe() {
-  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Comparing two maps needs two visible layers.'))} ${esc(vis.length ? T('Add one more.') : T('Add two layers.'))}</div>`; return; }
+  const vis = ecVisible(); if (vis.length < 2) { $('#ebBody').innerHTML = `<div class="empty">${esc(T('Comparing two maps needs two datasets by municipio.'))} ${esc(vis.length ? T('Add one more.') : T('Add two datasets.'))}</div>`; return; }
   const st = EC.sw = EC.sw || { a: vis[0].id, b: vis[1].id, pos: 50 };
   if (!vis.find(l => l.id === st.a)) st.a = vis[0].id; if (!vis.find(l => l.id === st.b) || st.b === st.a) st.b = vis.find(l => l.id !== st.a).id;
   const A = vis.find(l => l.id === st.a), B = vis.find(l => l.id === st.b), ea = EC.eval[A.id], eb = EC.eval[B.id], fa = ecClassFill(A, ea.y, ea.a), fb = ecClassFill(B, eb.y, eb.a), P = ecPaths();
-  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ecLabel(A)} ${ea.a[i] == null ? T('No data') : ecFmt(A, ea.a[i])} · ${ecLabel(B)} ${eb.a[i] == null ? T('No data') : ecFmt(B, eb.a[i])}`);
+  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ecLabel(A)} ${ea.a[i] == null ? ecBlank(A) : ecFmt(A, ea.a[i])} · ${ecLabel(B)} ${eb.a[i] == null ? ecBlank(B) : ecFmt(B, eb.a[i])}`);
   const g = (f) => P.d.map((d, i) => d ? `<path d="${d}" fill="${f.fills[i]}"><title>${esc(titles[i])}</title></path>` : '').join(''), x = P.w * st.pos / 100;
   const opt = (sel) => vis.map(l => `<option value="${l.id}"${l.id === sel ? ' selected' : ''}>${esc(ecLabel(l))}</option>`).join('');
   $('#ebBody').innerHTML = `<div class="eb-tools"><label>${esc(T('Left'))} <select id="swA">${opt(st.a)}</select></label><label>${esc(T('Right'))} <select id="swB">${opt(st.b)}</select></label><span class="note">${esc(T('Drag the slider to move the divider: the left side shows one layer, the right side the other. Each keeps its own classes.'))}</span></div>

@@ -29,15 +29,14 @@
   // ── What comes from the data ──
   async function fill() {
     try {
-      const m = await fetchJson('data/meta.json'), c = m.counts || {}, k = (m.transport || {}).kinds || {};
-      const stops = (k.transit_stop || 0) + (k.bus_stop || 0) + (k.bus_station || 0) + (k.rail_station || 0) + (k.ferry_terminal || 0);
-      el('aboutKpis').innerHTML = kpi(c.municipalities || 78, T('municipalities')) + kpi(c.population_2020, T('residents (2020 Census)')) + kpi(c.tourism_places, T('tourism places')) + kpi((m.network || {}).routes, T('transit routes, all operators')) + kpi(stops, T('stops and stations'));
+      const m = await fetchJson('data/meta.json'), c = m.counts || {};
+      el('aboutKpis').innerHTML = kpi(c.municipalities || 78, T('municipalities'));
       const b = el('aboutBuilt'); if (b) b.innerHTML = Th('Current snapshot: <b>{label}</b>, built {date}.', { label: snapshotLabel(m.label), date: (m.generated_at || '').slice(0, 10) });
       document.querySelectorAll('.snap').forEach(e => { e.textContent = m.label ? snapshotLabel(m.label) : ''; });
     } catch (e) { /* the counts are an extra: the page reads without them */ }
     try {
       const d = await fetchJson('data/dictionary_summary.json');
-      el('aboutKpis').insertAdjacentHTML('beforeend', kpi(d.entries, T('documented datasets, variables and measures')) + kpi(d.data_sources, T('data sources, each with its license')));
+      el('aboutKpis').insertAdjacentHTML('beforeend', kpi(d.entries, T('documented datasets, variables and measures')) + kpi(d.data_sources, T('data sources')));
     } catch (e) { /* optional */ }
     try {
       const cat = await fetchJson('data/catalog.json'), box = el('aboutDomains');

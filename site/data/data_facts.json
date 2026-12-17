@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-09",
+ "changed": "2026-12-16",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -21719,7 +21719,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 1740,
+   "published": 1737,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 1,740 active handlers of hazardous waste in Puerto Rico.",
@@ -21750,7 +21750,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 72,
+   "published": 71,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 72 active handlers of hazardous waste in Mayagüez.",
@@ -21905,7 +21905,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 597,
+   "published": 602,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 597 active regulated facilities inspected in the last five years in Puerto Rico.",
@@ -21967,7 +21967,7 @@
     "rel": 0.1
    },
    "unit": "",
-   "published": 17,
+   "published": 18,
    "ok": true,
    "says": {
     "en": "EPA ECHO, read 2026-12-08: 17 active regulated facilities inspected in the last five years in Mayagüez.",
@@ -22086,26 +22086,26 @@
    "doc": "infrastructure.tri_release_lb",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 2686420,
+   "value": 3900040,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 2686420,
+   "published": 3900040,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 2,686,420 pounds of toxic chemicals released in 2024 by TRI facilities in Puerto Rico.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 2 686 420 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Puerto Rico."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 3,900,040 pounds of toxic chemicals released in 2025 by TRI facilities in Puerto Rico.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 3 900 040 libras de químicos tóxicos emitidas en 2025 por las instalaciones TRI en Puerto Rico."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Puerto Rico",
      "es": "por COUNTY; gramos de dioxinas en libras; Puerto Rico"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "tri_release_lb_72057_2026",
@@ -22117,26 +22117,26 @@
    "doc": "infrastructure.tri_release_lb",
    "place": "Guayama",
    "year": 2026,
-   "value": 919665,
+   "value": 459331,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 919665,
+   "published": 459331,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 919,665 pounds of toxic chemicals released in 2024 by TRI facilities in Guayama.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 919 665 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Guayama."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 459,331 pounds of toxic chemicals released in 2025 by TRI facilities in Guayama.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 459 331 libras de químicos tóxicos emitidas en 2025 por las instalaciones TRI en Guayama."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Guayama",
      "es": "por COUNTY; gramos de dioxinas en libras; Guayama"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "tri_release_lb_72113_2026",
@@ -22148,26 +22148,26 @@
    "doc": "infrastructure.tri_release_lb",
    "place": "Ponce",
    "year": 2026,
-   "value": 575010,
+   "value": 1595005,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 575010,
+   "published": 1595005,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 575,010 pounds of toxic chemicals released in 2024 by TRI facilities in Ponce.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 575 010 libras de químicos tóxicos emitidas en 2024 por las instalaciones TRI en Ponce."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 1,595,005 pounds of toxic chemicals released in 2025 by TRI facilities in Ponce.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 1 595 005 libras de químicos tóxicos emitidas en 2025 por las instalaciones TRI en Ponce."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Ponce",
      "es": "por COUNTY; gramos de dioxinas en libras; Ponce"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "tri_air_lb_pr_2026",
@@ -22179,26 +22179,26 @@
    "doc": "infrastructure.tri_air_lb",
    "place": "Puerto Rico",
    "year": 2026,
-   "value": 1264140,
+   "value": 1744404,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 1264140,
+   "published": 1744404,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 1,264,140 pounds released on site to the air in 2024 by TRI facilities in Puerto Rico.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 1 264 140 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Puerto Rico."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 1,744,404 pounds released on site to the air in 2025 by TRI facilities in Puerto Rico.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 1 744 404 libras emitidas al aire en el lugar en 2025 por las instalaciones TRI en Puerto Rico."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Puerto Rico",
      "es": "por COUNTY; gramos de dioxinas en libras; Puerto Rico"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "tri_air_lb_72057_2026",
@@ -22210,26 +22210,26 @@
    "doc": "infrastructure.tri_air_lb",
    "place": "Guayama",
    "year": 2026,
-   "value": 316292,
+   "value": 181476,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 316292,
+   "published": 181476,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 316,292 pounds released on site to the air in 2024 by TRI facilities in Guayama.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 316 292 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Guayama."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 181,476 pounds released on site to the air in 2025 by TRI facilities in Guayama.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 181 476 libras emitidas al aire en el lugar en 2025 por las instalaciones TRI en Guayama."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Guayama",
      "es": "por COUNTY; gramos de dioxinas en libras; Guayama"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "tri_air_lb_72123_2026",
@@ -22241,26 +22241,26 @@
    "doc": "infrastructure.tri_air_lb",
    "place": "Salinas",
    "year": 2026,
-   "value": 119868,
+   "value": 632986,
    "tol": {
     "abs": 0
    },
    "unit": "lb",
-   "published": 119868,
+   "published": 632986,
    "ok": true,
    "says": {
-    "en": "EPA Toxics Release Inventory, read 2026-12-08: 119,868 pounds released on site to the air in 2024 by TRI facilities in Salinas.",
-    "es": "EPA Toxics Release Inventory, leído el 2026-12-08: 119 868 libras emitidas al aire en el lugar en 2024 por las instalaciones TRI en Salinas."
+    "en": "EPA Toxics Release Inventory, read 2026-12-16: 632,986 pounds released on site to the air in 2025 by TRI facilities in Salinas.",
+    "es": "EPA Toxics Release Inventory, leído el 2026-12-16: 632 986 libras emitidas al aire en el lugar en 2025 por las instalaciones TRI en Salinas."
    },
    "source": {
-    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2024",
-    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2024_PR/csv",
+    "name": "EPA Toxics Release Inventory, Basic Data File, Puerto Rico 2025",
+    "url": "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/2025_PR/csv",
     "where": {
      "en": "by COUNTY; grams of dioxins in pounds; Salinas",
      "es": "por COUNTY; gramos de dioxinas en libras; Salinas"
     }
    },
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   {
    "id": "power_plants_pr_2026",
