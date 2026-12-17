@@ -1,0 +1,124 @@
+{
+ "maps": {
+  "loss": "GFC-2025-v1.13",
+  "land_cover": "Impact Observatory v02"
+ },
+ "lost_2017_land_cover_pct": {
+  "2017": {
+   "trees": 96.6,
+   "range": 1.5,
+   "crops": 0.2,
+   "built": 0.9,
+   "bare": 0.0,
+   "flooded": 0.7,
+   "water": 0.1
+  },
+  "2018": {
+   "trees": 94.8,
+   "range": 2.5,
+   "crops": 0.5,
+   "built": 1.2,
+   "bare": 0.0,
+   "flooded": 0.7,
+   "water": 0.2
+  },
+  "2019": {
+   "trees": 96.3,
+   "range": 1.2,
+   "crops": 0.3,
+   "built": 1.3,
+   "bare": 0.0,
+   "flooded": 0.8,
+   "water": 0.2
+  },
+  "2020": {
+   "trees": 96.9,
+   "range": 0.8,
+   "crops": 0.2,
+   "built": 1.1,
+   "bare": 0.0,
+   "flooded": 0.8,
+   "water": 0.2
+  },
+  "2021": {
+   "trees": 96.9,
+   "range": 0.7,
+   "crops": 0.2,
+   "built": 1.2,
+   "bare": 0.0,
+   "flooded": 0.8,
+   "water": 0.2
+  },
+  "2022": {
+   "trees": 97.0,
+   "range": 0.6,
+   "crops": 0.1,
+   "built": 1.1,
+   "bare": 0.0,
+   "flooded": 0.9,
+   "water": 0.2
+  },
+  "2023": {
+   "trees": 97.0,
+   "range": 0.5,
+   "crops": 0.2,
+   "built": 1.3,
+   "bare": 0.0,
+   "flooded": 0.7,
+   "water": 0.2
+  },
+  "2024": {
+   "trees": 97.5,
+   "range": 0.5,
+   "crops": 0.1,
+   "built": 1.0,
+   "bare": 0.0,
+   "flooded": 0.7,
+   "water": 0.2
+  }
+ },
+ "land_lost_pct": {
+  "trees in both periods": {
+   "ha": 451149,
+   "2001-2016": 1.7,
+   "2017": 11.5,
+   "2018-2025": 0.6
+  },
+  "rangeland in both periods": {
+   "ha": 67947,
+   "2001-2016": 1.7,
+   "2017": 0.1,
+   "2018-2025": 0.3
+  },
+  "built area in both periods": {
+   "ha": 186566,
+   "2001-2016": 1.3,
+   "2017": 0.2,
+   "2018-2025": 0.1
+  },
+  "rangeland to trees": {
+   "ha": 4583,
+   "2001-2016": 4.6,
+   "2017": 0.8,
+   "2018-2025": 0.3
+  },
+  "built area to trees": {
+   "ha": 1153,
+   "2001-2016": 2.9,
+   "2017": 1.6,
+   "2018-2025": 0.1
+  },
+  "trees to rangeland": {
+   "ha": 816,
+   "2001-2016": 3.8,
+   "2017": 1.0,
+   "2018-2025": 16.3
+  },
+  "trees to built area": {
+   "ha": 1761,
+   "2001-2016": 4.6,
+   "2017": 1.7,
+   "2018-2025": 8.3
+  }
+ }
+}
