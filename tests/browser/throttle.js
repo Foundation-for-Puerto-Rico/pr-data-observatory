@@ -8,6 +8,7 @@
 const { connect } = require('./cdp.js');
 const base = process.argv[2] || 'http://127.0.0.1:8041', label = process.argv[3] || '', runs = +(process.argv[4] || 3);
 const PAGES = [
+  { name: 'act60', path: '/act60.html?lang=es', ready: "!!document.querySelector('#jobs figure')" },
   { name: 'map', path: '/index.html?lang=es', ready: "!!document.querySelector('#loader.hide') || (document.querySelector('#loader') && getComputedStyle(document.querySelector('#loader')).display === 'none')" },
   { name: '3d', path: '/3d.html?lang=es', ready: "!!document.querySelector('#loader.hide')" },   // the places start switched off (2026-10-15): nothing to wait for after ready
   { name: 'profile', path: '/profile.html?area=72127&lang=es', ready: "!!document.querySelector('.pf-sec')" },

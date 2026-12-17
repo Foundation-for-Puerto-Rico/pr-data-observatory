@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-16",
+   "modified": "2026-12-17",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -262,6 +262,46 @@
        "downloadURL": "https://observatory.foundationpr.org/data/acs_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 1616546,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#act60",
+     "@type": "dcat:Dataset",
+     "identifier": "act60",
+     "title": {
+      "en": "Act 60 in Puerto Rico",
+      "es": "Ley 60 en Puerto Rico"
+     },
+     "description": {
+      "en": "Act 60 in Puerto Rico. 30 records and 9 fields.",
+      "es": "Ley 60 en Puerto Rico. 30 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/act60.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 12248,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2401,8 +2441,8 @@
       "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
      },
      "description": {
-      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 28 fields.",
-      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 28 campos."
+      "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 29 fields.",
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 29 campos."
      },
      "keyword": {
       "en": [
@@ -2415,8 +2455,8 @@
       ]
      },
      "issued": "2026-12-14",
-     "modified": "2026-12-14",
-     "version": "1",
+     "modified": "2026-12-16",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -2432,7 +2472,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/electricity_bill.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 19605,
+       "byteSize": 20147,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4566,7 +4606,7 @@
       ]
      },
      "issued": "2026-11-13",
-     "modified": "2026-12-16",
+     "modified": "2026-12-17",
      "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
@@ -4609,7 +4649,7 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-12-16",
+     "modified": "2026-12-17",
      "version": "11",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -7263,6 +7303,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#school_measures",
+     "@type": "dcat:Dataset",
+     "identifier": "school_measures",
+     "title": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos"
+     },
+     "description": {
+      "en": "Public schools by a measure (NCES): students, students per teacher, change in five years, points. 862 records and 14 fields.",
+      "es": "Escuelas públicas según una medida (NCES): estudiantes, estudiantes por maestro, cambio en cinco años, puntos. 862 registros y 14 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-16",
+     "modified": "2026-12-16",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-urban_ccd"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/school_measures.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 259226,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#shakemap",
      "@type": "dcat:Dataset",
      "identifier": "shakemap",
@@ -8805,8 +8885,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-16",
-     "version": "22",
+     "modified": "2026-12-17",
+     "version": "23",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10688,6 +10768,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-ddec_incentives",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "DDEC • Performance Evaluation of Economic Incentives (2024)"
+   },
+   "publisherName": "Departamento de Desarrollo Económico y Comercio de Puerto Rico",
+   "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license identified in the report"
+    },
+    "page": "https://docs.pr.gov/files/DDEC/Informe%20Incetivo/21may24%20%20%20Performance%20Evaluation%20of%20Economic%20Incentives-digital%20%20Final.pdf"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "DDEC analysis of tax returns and annual reports."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-drna_anp",
    "@type": "prov:Entity",
    "title": {
@@ -11951,7 +12053,7 @@
     "en": "Puerto Rico Energy Bureau — orders on the factors of the adjustment clauses and riders (case NEPR-MI-2020-0001)"
    },
    "publisherName": "Puerto Rico Energy Bureau (Negociado de Energía de Puerto Rico), on filings by LUMA Energy",
-   "page": "https://energia.pr.gov/en/dockets/?docket=nepr-mi-2020-0001",
+   "page": "https://energia.pr.gov/numero_orden/nerp-mi-2020-0001/",
    "rights": {
     "@type": "dcterms:RightsStatement",
     "label": {
@@ -11962,7 +12064,7 @@
    "provenance": {
     "@type": "dcterms:ProvenanceStatement",
     "label": {
-     "en": "The Energy Bureau sets every factor in its orders; LUMA tabulates them in its table of factors, which bars scripts. The build checks each period against the orders a script can read: every period from May 2023 on but January to March 2024 (a scanned order) is confirmed there. The factors of the other periods (May 2019 to May 2023, and January to March 2024) are compiled by FPR from LUMA's table, because the orders that set them cannot be read by a script; the page marks them \"Compiled by FPR\"."
+     "en": "The Energy Bureau sets every factor in its orders, and every factor here is read from the order that sets it. A check stops the build when a factor does not appear at least twice in the orders."
     }
    }
   },
