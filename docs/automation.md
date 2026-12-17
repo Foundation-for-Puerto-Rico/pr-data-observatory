@@ -229,6 +229,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
 | Impact Observatory 10 m land cover (yearly maps) | every 30 days | Jan, Feb | by hand (local) after a code edit | after a person reviews it |
+| Hansen Global Forest Change (yearly tree cover loss) | every 30 days | Mar, Apr, May | by hand (local) after a code edit | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |
@@ -248,7 +249,7 @@ Some sources are never checked, because they do not change or are not downloaded
 
 ### Settings the checks use
 
-- **`FRESHNESS_CONTACT`** (optional repository variable): an FPR role mailbox, such as a data team address, never a person's. The Bureau of Labor Statistics refuses requests that do not name a contact, so the unemployment and CPI checks fail until it is set.
+- **`FRESHNESS_CONTACT`** (optional repository variable): an FPR role mailbox, such as a data team address, never a person's. The Bureau of Labor Statistics refuses requests that do not name a contact, so the unemployment and CPI checks fail until it is set. It must be the address alone (`name@domain`): the checks send it as the whole User-Agent, because download.bls.gov answers 403 to any other form.
 - **`BOT_APP_ID` and `BOT_APP_PRIVATE_KEY`:** the App of part 1. Without them, rebuilds push their branch and ask for the pull request to be opened by hand.
 
 ### Running it by hand

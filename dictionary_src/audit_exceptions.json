@@ -2,13 +2,6 @@
  "about": "The flags of the data checks (node tests/data_checks.js; decision 122; docs/data-management.md, \"Data checks\") that a person reviewed, each with its reason and what was checked, in English and Spanish. A flag listed here does not stop a change; a new flag does, until it is fixed or added here. periods: \"all\" when the reason holds for every period of the dataset (a rule of the source or of the method), or the periods reviewed (a year, or two years joined by a dash for a change between them). status: \"explained\" (the numbers are as the source gives them, for the reason stated) or \"to_fix\" (a difference from the source that a later change corrects). An entry that no longer matches a flag fails the check until it is removed.",
  "exceptions": [
   {
-   "rule": "adds_up", "key": "ch_species", "periods": "all", "status": "explained", "date": "2026-12-10",
-   "reason": {"en": "A count of species, not of land: one species's critical habitat can cross several municipios, so it counts once in each of them and once in Puerto Rico.",
-              "es": "Un conteo de especies, no de tierra: el hábitat crítico de una especie puede cruzar varios municipios, así que cuenta una vez en cada uno y una vez en Puerto Rico."},
-   "checked": {"en": "critical_habitat_series.json, 2026: 12 species in Puerto Rico; 35 municipios have at least one (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo and Yauco 3 each), which add up to 55.",
-               "es": "critical_habitat_series.json, 2026: 12 especies en Puerto Rico; 35 municipios tienen al menos una (Mayagüez 5; Cayey, Patillas, San Germán, San Lorenzo y Yauco 3 cada uno), que suman 55."}
-  },
-  {
    "rule": "adds_up", "key": "qcew_private_jobs", "periods": "all", "status": "explained", "date": "2026-12-05",
    "reason": {"en": "BLS counts some employers in an area called \"Unknown or undefined, Puerto Rico\": their jobs count in Puerto Rico's value and in no municipio.",
               "es": "El BLS cuenta algunos patronos en un área llamada \"Desconocida o no definida, Puerto Rico\": sus empleos cuentan en el valor de Puerto Rico y en ningún municipio."},
@@ -597,6 +590,159 @@
    "checked": {
     "en": "ASES file for December 2022, read 2026-12-10: the Arecibo row has Platino 9,307 and no Vital figure, in the table and in the data sheet.",
     "es": "Archivo de ASES de diciembre de 2022, leído el 2026-12-10: la fila de Arecibo tiene Platino 9,307 y ninguna cifra de Vital, en la tabla y en la hoja de datos."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_22",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Utilities): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Servicios públicos (utilities)): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. San Juan (72127): 11 establishments with 67 employees in 2017, 12 with 3,314 in 2022. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. San Juan (72127): 11 establecimientos con 67 empleados en 2017, 12 con 3,314 en 2022. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_23",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Construction): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Construcción): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Aguadilla (72005): 14 establishments with 125 employees in 2017, 30 with 659 in 2022; Dorado (72051): 18 with 147, then 31 with 762; Jayuya (72073): 4 with 15, then 9 with 132. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Aguadilla (72005): 14 establecimientos con 125 empleados en 2017, 30 con 659 en 2022; Dorado (72051): 18 con 147, luego 31 con 762; Jayuya (72073): 4 con 15, luego 9 con 132. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_42",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Wholesale trade): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Comercio al por mayor): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Canóvanas (72029): 8 establishments with 60 employees in 2017, 11 with 495 in 2022; Fajardo (72053): 7 with 45, then 13 with 241; Río Grande (72119): 3 with 8, then 8 with 116. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Canóvanas (72029): 8 establecimientos con 60 empleados en 2017, 11 con 495 en 2022; Fajardo (72053): 7 con 45, luego 13 con 241; Río Grande (72119): 3 con 8, luego 8 con 116. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_48_49",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Transportation and warehousing): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Transportación y almacenamiento): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Ceiba (72037): 5 establishments with 47 employees in 2017, 6 with 263 in 2022. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Ceiba (72037): 5 establecimientos con 47 empleados en 2017, 6 con 263 en 2022. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_54",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Professional, scientific, and technical services): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Servicios profesionales, científicos y técnicos): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Cataño (72033): 12 establishments with 31 employees in 2017, 17 with 177 in 2022; Quebradillas (72115): 10 with 32, then 16 with 939; Santa Isabel (72133): 8 with 377, then 11 with 44. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Cataño (72033): 12 establecimientos con 31 empleados en 2017, 17 con 177 en 2022; Quebradillas (72115): 10 con 32, luego 16 con 939; Santa Isabel (72133): 8 con 377, luego 11 con 44. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_55",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Management of companies and enterprises): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Gerencia de compañías y empresas): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Cataño (72033): 4 establishments with 307 employees in 2017, 7 with 1,545 in 2022. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Cataño (72033): 4 establecimientos con 307 empleados en 2017, 7 con 1,545 en 2022. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_56",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Administrative and support and waste management services): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Servicios administrativos, de apoyo y de manejo de desperdicios): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Cidra (72041): 11 establishments with 118 employees in 2017, 21 with 608 in 2022. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Cidra (72041): 11 establecimientos con 118 empleados en 2017, 21 con 608 en 2022. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_61",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Educational services): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Servicios educativos): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. Dorado (72051): 5 establishments with 104 employees in 2017, 4 with 7 in 2022. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. Dorado (72051): 5 establecimientos con 104 empleados en 2017, 4 con 7 en 2022. Igual a lo publicado."
+   }
+  },
+  {
+   "rule": "jumps",
+   "key": "ecn_emp_81",
+   "periods": [
+    "2017-2022"
+   ],
+   "status": "explained",
+   "date": "2026-12-15",
+   "reason": {
+    "en": "Two censuses five years apart, and few establishments in the sector (Other services): one employer that opens, closes, moves or is classified in another industry moves the whole figure. Each census uses the industry classification of its year.",
+    "es": "Dos censos con cinco años de diferencia y pocos establecimientos en el sector (Otros servicios): un patrono que abre, cierra, se muda o se clasifica en otra industria mueve toda la cifra. Cada censo usa la clasificación industrial de su año."
+   },
+   "checked": {
+    "en": "Economic Census of Island Areas, tables IA1700BASIC01 and IA2200BASIC01, read 2026-12-15. San Germán (72125): 19 establishments with 201 employees in 2017, 22 with 40 in 2022; Vieques (72147): 3 with 22, then 11 with 118. The same as published.",
+    "es": "Censo Económico de las Áreas Insulares, tablas IA1700BASIC01 e IA2200BASIC01, leídas el 2026-12-15. San Germán (72125): 19 establecimientos con 201 empleados en 2017, 22 con 40 en 2022; Vieques (72147): 3 con 22, luego 11 con 118. Igual a lo publicado."
    }
   }
  ]

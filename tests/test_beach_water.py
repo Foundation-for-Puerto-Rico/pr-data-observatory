@@ -1,0 +1,94 @@
+"""Beach water sampling points (beach_water.py): the published file and the rules of the build."""
+import json
+import unittest
+from pathlib import Path
+
+import beach_water as B
+
+ROOT = Path(__file__).resolve().parent.parent
+FILE = ROOT / "site" / "data" / "beach_water.geojson"
+HEAD = "OrganizationIdentifier,MonitoringLocationIdentifier,MonitoringLocationName,LatitudeMeasure,LongitudeMeasure,CountyCode\n"
+RHEAD = "MonitoringLocationIdentifier,ActivityStartDate,CharacteristicName,ResultMeasureValue,ResultMeasure/MeasureUnitCode\n"
+
+
+class FakeMunis:
+    name_of = {"72127": "San Juan"}
+
+    def at(self, lon, lat):
+        return "72127"
+
+
+def run(rows, stations=("A", "B")):
+    st = HEAD + "".join(f"PR_BEACH_WQX,{s},Beach {s},18.46,-66.08,127\n" for s in stations)
+    return B.compute(st, RHEAD + "".join(",".join(r) + "\n" for r in rows), FakeMunis())
+
+
+class Rules(unittest.TestCase):
+    def test_counts_and_the_last_sample(self):
+        feats, notes, newest = run([("A", "2025-03-01", "Enterococcus", "10", "cfu/100mL"), ("A", "2025-06-01", "Enterococcus", '"1,200"', "cfu/100mL"),
+                                    ("A", "2024-02-01", "Enterococcus", "70", "cfu/100mL"), ("A", "2025-06-01", "Enterococcus", "31", "cfu/100mL")])
+        p = feats[0]["properties"]
+        self.assertEqual((p["results"], p["first"], p["last"], p["last_value"], p["highest"], p["above"]), (4, "2024-02-01", "2025-06-01", 1200.0, 1200.0, 1))
+        self.assertEqual(newest, "2025-06-01")
+        self.assertEqual(notes["period"], ["2024-01-01", "2025-06-01"])
+        self.assertNotIn("unquantified", p)
+
+    def test_exactly_the_action_value_is_not_above_it(self):
+        feats, _, _ = run([("A", "2025-03-01", "Enterococcus", "70", "cfu/100mL"), ("A", "2025-03-08", "Enterococcus", "71", "cfu/100mL")])
+        self.assertEqual(feats[0]["properties"]["above"], 1)
+
+    def test_a_point_with_only_old_samples_is_left_out_not_carried_forward(self):
+        feats, notes, _ = run([("A", "2025-03-01", "Enterococcus", "10", "cfu/100mL"), ("B", "2017-06-20", "Enterococcus", "5", "cfu/100mL")])
+        self.assertEqual([f["properties"]["wqp"] for f in feats], ["A"])
+        self.assertEqual(notes["left_out"], ["B"])
+
+    def test_a_result_with_no_number_is_never_counted_as_below_the_value(self):
+        feats, _, _ = run([("A", "2025-03-01", "Enterococcus", "", ""), ("A", "2025-03-08", "Enterococcus", "10", "cfu/100mL")])
+        p = feats[0]["properties"]
+        self.assertEqual((p["results"], p["unquantified"], p["above"], p["highest"]), (2, 1, 0, 10.0))
+        feats, _, _ = run([("A", "2025-03-01", "Enterococcus", "", "")])
+        p = feats[0]["properties"]
+        self.assertNotIn("last_value", p)
+        self.assertNotIn("highest", p)
+        self.assertEqual(p["unquantified"], 1)
+
+    def test_other_measures_are_not_read_and_an_unknown_unit_stops_the_build(self):
+        feats, _, _ = run([("A", "2025-03-01", "Enterococcus", "10", "cfu/100mL"), ("A", "2025-03-01", "pH", "8.1", "None")])
+        self.assertEqual(feats[0]["properties"]["results"], 1)
+        with self.assertRaises(SystemExit):
+            run([("A", "2025-03-01", "Enterococcus", "10", "mg/L")])
+
+
+class Published(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.d = json.loads(FILE.read_text(encoding="utf-8"))
+        cls.p = [f["properties"] for f in cls.d["features"]]
+
+    def test_the_file_says_how_old_it_is(self):
+        d = self.d
+        self.assertEqual(d["vintage"], d["as_of"])
+        self.assertEqual(d["vintage"], max(p["last"] for p in self.p), "vintage is the newest sample, not the day of the build")
+        self.assertEqual(d["notes"]["period"][1], d["vintage"])
+        self.assertIn("not a notice", d["notes"]["not_a_notice"])
+        self.assertEqual(d["notes"]["action_value"], 70)
+
+    def test_every_point_has_its_own_dates_and_counts(self):
+        start, end = self.d["notes"]["period"]
+        self.assertGreaterEqual(len(self.p), B.FLOOR)
+        for p in self.p:
+            self.assertTrue(start <= p["first"] <= p["last"] <= end, p["wqp"])
+            self.assertGreaterEqual(p["results"], 1)
+            self.assertLessEqual(p["above"], p["results"])
+            self.assertTrue(p["geoid"].startswith("72"))
+            self.assertNotIn("safe", json.dumps(p).lower())
+        self.assertEqual(self.d["notes"]["results"], sum(p["results"] for p in self.p))
+        self.assertEqual(self.d["notes"]["above"], sum(p["above"] for p in self.p))
+        self.assertEqual(len({p["wqp"] for p in self.p}), len(self.p))
+
+    def test_a_point_left_out_is_not_in_the_file(self):
+        self.assertFalse(set(self.d["notes"]["left_out"]) & {p["wqp"] for p in self.p})
+
+
+if __name__ == "__main__":
+    unittest.main()

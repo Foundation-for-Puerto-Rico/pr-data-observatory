@@ -1205,7 +1205,7 @@
    "acs5"
   ],
   "source_detail": "American Community Survey 5-year estimates; margins as published by the Census Bureau or computed by Foundation for Puerto Rico (FPR) with the Bureau's formulas.",
-  "how_to_read": "In the 2026-10 snapshot, San Juan's poverty rate in the 2020-2024 window is 38.84% ± 1.08 points. Culebra's is 25.74% ± 9.48 points and Maricao's 52.89% ± 7.73 points. San Juan's median household income is $27,992 ± $1,036. In that snapshot 94 of the 669 Analysis tab datasets have margins of error. Census Bureau guidance: a difference between two estimates is statistically significant at the same confidence level when it is larger than the square root of the sum of the two squared margins. Use this rule for two estimates from different places in the same window. It does not apply to two overlapping windows. A municipality compared with Puerto Rico is not an independent comparison, because the island figure includes the municipality, so treat that result as approximate.",
+  "how_to_read": "In the 2026-10 snapshot, San Juan's poverty rate in the 2020-2024 window is 38.84% ± 1.8 points. Culebra's is 25.74% ± 9.48 points and Maricao's 52.89% ± 7.73 points. San Juan's median household income is $27,992 ± $1,36. In that snapshot 94 of the 724 Analysis tab datasets have margins of error. Census Bureau guidance: a difference between two estimates is statistically significant at the same confidence level when it is larger than the square root of the sum of the two squared margins. Use this rule for two estimates from different places in the same window. It does not apply to two overlapping windows. A municipality compared with Puerto Rico is not an independent comparison, because the island figure includes the municipality, so treat that result as approximate.",
   "caveats": [
    "Margins are wide for small municipalities and narrow for large ones.",
    "Rescaled views (per 1,000, index, difference, change, percentile) hide the margin. No margin is calculated for a difference, an index, a change or the affordability figures. A value whose published margin is wide is still marked less reliable in those views (see measures.less_reliable_values).",
@@ -2411,5 +2411,49 @@
    ]
   },
   "added": "2026-10-15"
+ },
+ {
+  "id": "measures.workflow_output",
+  "name": "Workflow result (computed from published data)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs",
+   "system.tools"
+  ],
+  "group": "Relationships between datasets",
+  "kind": "measure",
+  "plain": "A count that a workflow worked out in the visitor's browser from the Observatory's published files, shaded on the map by municipio. It is computed, not published by a source, and it is not a forecast.",
+  "definition": "A workflow (workflows.html) takes a published file of points, optionally keeps some rows, optionally marks the points that lie inside the outlines of an area file (flood zones, protected areas, watersheds, Comunidades Especiales, Opportunity Zone tracts), and counts them by municipio, adding up one column if asked. \"Show on map\" opens the map with each column of that table as a dataset of the 78 municipios, named \"Computed from …\". The address holds the steps (wfo=), not the numbers: the opening browser runs the steps again on the published files. A municipio with no such place has 0, a true count of the file. Puerto Rico is the sum of the municipios; a place that lies in no municipio is left out and the definition on the map says how many.",
+  "unit": "places, or the unit of the column added up",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Counted when the map opens, from the files as published that day"
+  },
+  "method": "site/js/ws_flows.js runs the steps (compute, variables); site/js/flow_map.js adds the columns to the engine. Only the point of each place is tested against an outline (point in polygon). The result is deterministic: the same steps on the same files give the same figures. docs/workspace.md, \"A workflow's result on the map\".",
+  "sources": [
+   "census_tiger"
+  ],
+  "source_detail": "The published files the workflow names; the map's definition of the layer lists them, and a download of the layer carries their sources and licenses.",
+  "how_to_read": "Read it as a count of points inside outlines, made by the Observatory's code from published files. It is not a statistic a source published, and it is not a model's result or a forecast.",
+  "caveats": [
+   "Only the point of each place is tested, not the whole property. The count does not know a building's height, whether it has flooded, or where the people who use it live.",
+   "A place within 5 m of an outline's edge is closer than either file can be trusted; the workflow page names those places.",
+   "The result follows the files: when a file is updated, the same link gives the new count."
+  ],
+  "see_also": [
+   "measures.model_output"
+  ],
+  "where": {
+   "files": [],
+   "view": [
+    {
+     "label": "Workflows: run one, then press Show on map",
+     "href": "workflows.html"
+    }
+   ]
+  },
+  "added": "2026-12-14"
  }
 ]

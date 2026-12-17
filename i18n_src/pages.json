@@ -72,6 +72,15 @@
             "economy.js"
           ]
         },
+        "flowmap": {
+          "scopes": [
+            "flowmap"
+          ],
+          "scripts": [
+            "ws_flows.js",
+            "flow_map.js"
+          ]
+        },
         "scenarios": {
           "scopes": [
             "scenarios"
@@ -574,6 +583,14 @@
         "access"
       ],
       "modules": {
+        "comparebrief": {
+          "scopes": [
+            "comparebrief"
+          ],
+          "scripts": [
+            "compare_brief.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1647,6 +1664,7 @@
       "scopes": [
         "common",
         "workspace_pages",
+        "wsflowmap",
         "workflows",
         "chat"
       ],
@@ -2342,6 +2360,17 @@
       ]
     },
     {
+      "file": "econ_census_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
       "file": "conditions_series.json",
       "paths": [
         "vars[].label",
@@ -2555,6 +2584,33 @@
     },
     {
       "file": "landcover_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "treeloss_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "treeloss_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],

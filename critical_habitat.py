@@ -185,7 +185,7 @@ def assemble(final, proposed):
                         "definition": "The land the US Fish and Wildlife Service designated as critical habitat for a threatened or endangered species under the Endangered Species Act: areas essential to the species' conservation, which may need special management. Land covered by two designations counts once. Measured on the 2020 Census outlines of the barrios (land only); a municipio is the sum of its barrios. Designations at sea count only where they cover land. Critical habitat does not make land a reserve: it limits only actions that need a federal permit or federal money."},
         "ch_land_pct": {"label": "Land in critical habitat (USFWS), % of land", "unit": "%", "d": 1, "type": "rate",
                         "definition": "The share of the area's land that the US Fish and Wildlife Service designated as critical habitat for a threatened or endangered species (the same land as the area in km², over the area of the 2020 Census outlines of its barrios)."},
-        "ch_species": {"label": "Species with critical habitat in the area (USFWS)", "unit": "", "d": 0, "type": "count", "noPerHU": True, "notAdditive": True,
+        "ch_species": {"label": "Species with critical habitat in the area (USFWS)", "unit": "", "d": 0, "type": "level", "notAdditive": True,
                        "definition": "How many threatened or endangered species have critical habitat that covers at least 1 hectare of the area's land. Puerto Rico's figure is the number of species with critical habitat on its land, not the sum of the municipios, since a species can have habitat in several."},
     }
     vals = {

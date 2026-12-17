@@ -38,7 +38,7 @@
   const JOBS_TOTAL = 'qcew_jobs';
   const HOUSING = new Set(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
     'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims']);
-  const LAND = new Set(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+  const LAND = new Set(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'ch_land_km2', 'street_intersections', 'bld_n',
     'fire_n', 'fire_n_12m', 'traffic_main_km']);
 
   function options(v) {
