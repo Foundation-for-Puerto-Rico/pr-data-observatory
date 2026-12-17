@@ -1,7 +1,7 @@
 {
  "built": "2026-12-17",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171146068,
+ "total_bytes": 171146598,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 263,
-  "bytes": 171146068,
+  "bytes": 171146598,
   "records": 11576802,
   "fields": 3253,
   "values": 16189614,
@@ -567,7 +567,7 @@
   {
    "date": "2026-12-17",
    "files": 263,
-   "bytes": 171146068,
+   "bytes": 171146598,
    "records": 11576802,
    "fields": 3253,
    "values": 16189614,
@@ -1646,7 +1646,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 37119,
-   "gzip_bytes": 11064,
+   "gzip_bytes": 11066,
    "loaded_by": [
     {
      "route": "map",
@@ -1681,7 +1681,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-17",
-   "versions": 494,
+   "versions": 495,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2409,8 +2409,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 87360,
-   "gzip_bytes": 22641,
+   "bytes": 87431,
+   "gzip_bytes": 22669,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2427,7 +2427,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-17",
-   "versions": 20,
+   "versions": 21,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2703,8 +2703,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1147311,
-   "gzip_bytes": 98528,
+   "bytes": 1147317,
+   "gzip_bytes": 98535,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2720,8 +2720,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-10",
-   "versions": 16,
+   "last_updated": "2026-12-17",
+   "versions": 17,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2858,8 +2858,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6901411,
-   "gzip_bytes": 1475169,
+   "bytes": 6901611,
+   "gzip_bytes": 1475264,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2878,7 +2878,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 364,
+   "versions": 365,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3294,8 +3294,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 566619,
-   "gzip_bytes": 138543,
+   "bytes": 566748,
+   "gzip_bytes": 138608,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3312,8 +3312,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-16",
-   "versions": 49,
+   "last_updated": "2026-12-17",
+   "versions": 50,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3526,8 +3526,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2386371,
-   "gzip_bytes": 533449,
+   "bytes": 2386442,
+   "gzip_bytes": 533470,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3551,7 +3551,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 277,
+   "versions": 278,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3629,8 +3629,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1569469,
-   "gzip_bytes": 413182,
+   "bytes": 1569516,
+   "gzip_bytes": 413196,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3653,7 +3653,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-17",
-   "versions": 114,
+   "versions": 115,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6263,7 +6263,7 @@
    "file": "infrastructure_barrio.json",
    "title": "Wastewater, air and hazardous waste facilities by barrio, 901 barrios (EPA ECHO)",
    "bytes": 26236,
-   "gzip_bytes": 5679,
+   "gzip_bytes": 5677,
    "loaded_by": [],
    "title_es": "Instalaciones de aguas usadas, aire y desperdicios peligrosos por barrio, 901 barrios (EPA ECHO)",
    "domains": [
@@ -6276,15 +6276,15 @@
    "geography": "barrio",
    "time": "snapshot",
    "datasets": 7,
-   "built": "2026-12-08",
+   "built": "2026-12-16",
    "kind": "data",
    "records": 901,
    "fields": 7,
    "values": 6307,
    "vertices": null,
    "first_published": "2026-11-13",
-   "last_updated": "2026-11-13",
-   "versions": 1,
+   "last_updated": "2026-12-17",
+   "versions": 2,
    "documented_by": 7,
    "review": {
     "status": "none",
@@ -6298,8 +6298,8 @@
   {
    "file": "infrastructure_series.json",
    "title": "Drinking water, wastewater, air, hazardous waste, enforcement and toxic release figures, and power plants, by municipio (EPA ECHO, EPA TRI, EIA-860M)",
-   "bytes": 25244,
-   "gzip_bytes": 7328,
+   "bytes": 25250,
+   "gzip_bytes": 7323,
    "loaded_by": [
     {
      "route": "profile",
@@ -6327,15 +6327,15 @@
     2026,
     2026
    ],
-   "built": "2026-12-08",
+   "built": "2026-12-16",
    "kind": "data",
    "records": 79,
    "fields": 20,
    "values": 1580,
    "vertices": null,
    "first_published": "2026-10-14",
-   "last_updated": "2026-12-08",
-   "versions": 10,
+   "last_updated": "2026-12-17",
+   "versions": 11,
    "documented_by": 20,
    "review": {
     "status": "none",
