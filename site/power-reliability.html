@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Area · Electric service reliability</title>
+<meta name="description" content="How long and how often the power goes out in Puerto Rico, month by month since June 2021, for the whole grid and each of LUMA's 16 districts, from the reports LUMA files every month with the Puerto Rico Energy Bureau.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,arrow_downward,arrow_upward,attractions,bolt,chat_bubble,check,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,gavel,grid_on,grid_view,history,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,open_in_new,park,payments,power_off,price_change,raven,receipt_long,remove,rocket_launch,route,scatter_plot,school,send,show_chart,table_view,thermostat,timer,view_in_ar,visibility_off,warning,water,water_drop,wifi,woman,work&display=block">
+<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/public_money.css?v=3">
+<link rel="stylesheet" href="css/urban_heat.css?v=4">
+<link rel="stylesheet" href="css/power_reliability.css?v=1">
+<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/ws.css?v=3">
+<script src="js/i18n.js?v=72" data-page="power"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">Skip to the content</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
+  <div class="brand"><b>Knowledge Area · Electric service reliability</b><span>How long and how often the power goes out, for the whole grid and each district</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="Views">
+    <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
+    <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
+    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
+    <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
+    <a class="btn" href="learn.html" title="Learn: short lessons about maps and spatial analysis"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">Learn</span></a>
+    <a class="btn" href="about.html" title="About: this initiative, how to use the Observatory, terms"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">About</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="On this page">
+  <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="power"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#now">Now</a><a href="#fiscal">Fiscal year</a><a href="#districts">Districts</a><a href="#where">Where it starts</a><a href="#missing">What is left out</a><a href="#method">Method</a><a href="#sources">Sources</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">Knowledge Area · Energy</div>
+    <h1>Electric service reliability: how long and how often the power goes out</h1>
+    <p class="lede">LUMA, which runs Puerto Rico's grid, reports to the Energy Bureau every month how many minutes the average customer was without power (SAIDI) and how many times the power went out (SAIFI), for the whole grid and for each of its 16 districts. Its reports start in June 2021, when it took over the grid from the Puerto Rico Electric Power Authority (PREPA). <span id="prRange" data-t="skip"></span></p>
+    <div id="prNow" aria-live="polite"></div>
+    <p class="pm-p" id="prNowRead" data-t="skip"></p>
+    <div class="note caution"><b>Read with care.</b> These are LUMA's figures for transmission and distribution. They leave out the outages caused by a lack of generation (load shedding, when the power plants cannot meet demand), the days of major events and catastrophes such as hurricanes. Those are many of the outages people remember, so the real time without power is longer than these figures: section 4 shows how much longer in 2025.</div>
+  </section>
+
+  <section class="block" id="fiscal">
+    <h2><span class="ms-icon" aria-hidden="true">show_chart</span>1 · The fiscal year, month by month</h2>
+    <p class="pm-p">Puerto Rico's fiscal year (FY) runs from July to June and is named by the year it ends: FY 2026 is July 2025 to June 2026. Each line adds up the months from July: where a line ends is the year's total. The darkest line is the current fiscal year.</p>
+    <div class="pr-toggle" id="prMetric" role="group" aria-label="Measure"><button type="button" data-m="saidi" aria-pressed="true">Hours without power</button><button type="button" data-m="saifi" aria-pressed="false">Interruptions</button></div>
+    <div class="card pm-chart" id="prFiscal" data-t="skip"></div>
+    <p class="pm-small" id="prFiscalRead" data-t="skip"></p>
+  </section>
+
+  <section class="block" id="districts">
+    <h2><span class="ms-icon" aria-hidden="true">table_view</span>2 · LUMA's 16 districts</h2>
+    <p class="pm-p">LUMA divides the grid into districts named after a town; a district serves its town and the ones around it, and LUMA publishes no map of them. The table is the last 12 months; select a column heading to sort, or a district to see it month by month below. 'East' marks the three districts of FPR's Eastern Region baseline.</p>
+    <div class="card pm-tablebox" id="prDistricts"></div>
+    <p class="pm-small" id="prDistrictsRead" data-t="skip"></p>
+    <div id="prOne"><div class="pm-controls"><label>District <select id="prSel"></select></label></div>
+    <div class="card pm-chart" id="prOneChart" data-t="skip"></div></div>
+  </section>
+
+  <section class="block" id="where">
+    <h2><span class="ms-icon" aria-hidden="true">power_off</span>3 · Where the outages start</h2>
+    <p class="pm-p">Each bar is a fiscal year's hours without power per customer, split by where the outage started: in distribution, the lines that run along the streets to homes and businesses, or in transmission and substations, the high-voltage network that carries power across the island.</p>
+    <div class="card pm-chart" id="prWhere" data-t="skip"></div>
+    <p class="pm-small" id="prWhereRead" data-t="skip"></p>
+  </section>
+
+  <section class="block" id="missing">
+    <h2><span class="ms-icon" aria-hidden="true">visibility_off</span>4 · What LUMA's monthly figures leave out</h2>
+    <p class="pm-p">Every year the utility also reports its reliability to the US Energy Information Administration (EIA), counted with the national standard (IEEE 1366), with and without the days of major events, and including the outages caused by a lack of generation. The three bars are the same year, 2025, counted three ways.</p>
+    <div class="card pm-chart" id="prMissing" data-t="skip"></div>
+    <p class="pm-small" id="prMissingRead" data-t="skip"></p>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
+    <div class="note"><b>The measures.</b> SAIDI is the total minutes customers were without power in a month divided by the number of customers: the minutes the average customer was without power. SAIFI is the number of times customers lost power divided by the number of customers: how many outages the average customer had. Their ratio, CAIDI, is how long an outage lasted on average. The page shows SAIDI in hours (minutes divided by 60).</div>
+    <div class="note"><b>What is counted.</b> LUMA's transmission and distribution (T&amp;D) measures: outages that started in its lines and substations, normalized as LUMA reports them, without major event days, catastrophic events or outages caused by a lack of generation. LUMA began reporting the figures that include them in March 2026, and its workbook has no values for them yet.</div>
+    <div class="note"><b>The fiscal year.</b> A fiscal year (FY) runs from July to June and is named by the year it ends: FY 2026 is July 2025 to June 2026. The current year is compared with the same months of the earlier years.</div>
+    <div class="note"><b>What the page does not do.</b> It does not show outages by municipio or street, the causes of each outage, or the years before June 2021, when PREPA ran the grid and reported by region with another method. LUMA's districts are not municipios. FPR's Eastern Region baseline (2025) showed these measures from the Energy Bureau's dashboard; this page uses the filings themselves, which are updated every month.</div>
+    <div class="note"><b>The Energy page.</b> Section 4 of the Energy page shows the same monthly figures next to where Puerto Rico's electricity comes from and what it costs. This page goes further into the fiscal years, the districts and what the figures leave out. <a href="energy.html#reliability">Go to the Energy page</a></div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>Sources and licenses</h2>
+    <div class="note"><b>LUMA Energy, filed with the Puerto Rico Energy Bureau.</b> Case NEPR-MI-2019-0007, where LUMA files its performance metrics every month: its master workbook (Resumen Métricas Máster), sheet T&amp;D, the newest one on the docket. Public regulatory filings; the Bureau states no terms of use. <a href="https://energia.pr.gov/en/dockets/?docket=nepr-mi-2019-0007" target="_blank" rel="noopener">The docket</a></div>
+    <div class="note"><b>US Energy Information Administration (EIA).</b> Form EIA-861, 2025, reliability of Puerto Rico's utility (section 4). US Government data, public domain.</div>
+    <div class="note"><b>Data and method.</b> The data file is data/energy.json (energy_series.py), the same file as the Energy page, rebuilt when LUMA files a new month. The method is in the script's header in the project repository.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Electric service reliability, PR Data Observatory, Snapshot 2026-12 (draft). Data: LUMA Energy, monthly performance metrics filed with the Puerto Rico Energy Bureau, case NEPR-MI-2019-0007; US Energy Information Administration, Form EIA-861.</div>
+  </section>
+</main>
+<div class="pr-tip" id="prTip" hidden data-t="skip"></div>
+<script src="js/core/knowledge.js?v=54"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/common.js?v=23"></script>
+<script src="js/power_reliability_page.js?v=1"></script>
+<script src="js/chatboot.js?v=117"></script>
+</body>
+</html>

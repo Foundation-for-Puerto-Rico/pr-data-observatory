@@ -26,6 +26,7 @@
     { id: 'reservoirs', label: { en: 'Reservoirs', es: 'Embalses' }, icon: 'water', page: 'reservoirs.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
     { id: 'broadband', label: { en: 'Broadband gaps', es: 'Dónde falta banda ancha' }, icon: 'wifi', page: 'broadband.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
     { id: 'energy', label: { en: 'Energy', es: 'Energía' }, icon: 'bolt', page: 'energy.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure.energy' },
+    { id: 'power', label: { en: 'Electric service reliability', es: 'Confiabilidad eléctrica' }, icon: 'bolt', page: 'power-reliability.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'infrastructure.energy' },
     { id: 'oppzones', label: { en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0' }, icon: 'work', page: 'opportunity-zones.html', status: 'published', ai: true, updated: '2026-11', domain: 'economy' },
     { id: 'tlinks', label: { en: 'Connections between municipios', es: 'Conexiones entre municipios' }, icon: 'commute', page: 'transit-links.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
     { id: 'treach', label: { en: 'Transit, barrio by barrio', es: 'Transporte colectivo, barrio por barrio' }, icon: 'directions_bus', page: 'transit-reach.html', status: 'published', review: true, ai: true, reviewer: ['leadership', 'compliance'], updated: '2026-11', domain: 'infrastructure' },
@@ -75,7 +76,7 @@
   }
 
   // Load the menu and footer after first paint.
-  const ITEMS_V = 36, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 37, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';

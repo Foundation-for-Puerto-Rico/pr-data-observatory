@@ -181,6 +181,13 @@
       "datasets": ["energy", "power_plants", "power_lines"], "related": ["broadband", "reservoirs"], "reviewer": []
     },
     {
+      "id": "power", "label": { "en": "Electric service reliability", "es": "Confiabilidad eléctrica" }, "icon": "bolt", "page": "power-reliability.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Electric service reliability", "es": "Confiabilidad del servicio eléctrico" },
+      "kind": "analysis", "domains": ["infrastructure.energy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "How long and how often the power goes out in Puerto Rico, month by month since June 2021: each fiscal year against the ones before, LUMA's 16 districts, where outages start and what LUMA's monthly figures leave out, from the reports LUMA files with the Energy Bureau.", "es": "Cuánto tiempo y cuántas veces se va la luz en Puerto Rico, mes a mes desde junio de 2021: cada año fiscal frente a los anteriores, los 16 distritos de LUMA, dónde empiezan las interrupciones y lo que las cifras mensuales de LUMA dejan fuera, con los informes que LUMA presenta al Negociado de Energía." },
+      "datasets": ["energy"], "related": ["energy"], "reviewer": []
+    },
+    {
       "id": "oppzones", "label": { "en": "Opportunity Zones 2.0", "es": "Zonas de Oportunidad 2.0" }, "icon": "work", "page": "opportunity-zones.html", "status": "published", "ai": true,
       "title": { "en": "Opportunity Zones 2.0 in Puerto Rico", "es": "Zonas de Oportunidad 2.0 en Puerto Rico" },
       "kind": "analysis", "domains": ["economy", "communities", "public-money"], "audience": "public", "updated": "2026-11", "cite": "#sources",
