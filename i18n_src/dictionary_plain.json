@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-09, 19 rows are 'candidate', 50 'checked', 44 'blocked', 80 'live' and 0 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-09, 19 filas están en \"Candidato\", 50 en \"Verificado\", 44 en \"Bloqueado\", 80 en \"En vivo\" y 0 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-14, 26 rows are 'candidate', 47 'checked', 49 'blocked', 84 'live' and 1 'building'.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-14, 26 filas están en \"Candidato\", 47 en \"Verificado\", 49 en \"Bloqueado\", 84 en \"En vivo\" y 1 en \"En construcción\"."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -1305,8 +1305,8 @@
   "es": "Un conteo dividido entre la cantidad de viviendas del municipio y multiplicado por 1,000. Muestra qué tan común es algo en relación con las viviendas que hay, para que un municipio no parezca alto solo porque tiene más viviendas."
  },
  "measures.less_reliable_values": {
-  "en": "A value is marked less reliable when it is a survey estimate whose margin of error is large next to the estimate, or a rate or share built on fewer than ten counted. On a shaded map the municipality is hatched, a symbol gets a dashed outline, and the value in a pop-up or table is in italics. The mark says how much to trust a number, not whether it is right.",
-  "es": "Un valor se marca como menos confiable cuando es un estimado de encuesta con un margen de error grande en comparación con el estimado, o una tasa o proporción basada en menos de diez casos contados. En un mapa sombreado el municipio aparece rayado, un símbolo lleva un contorno de línea discontinua y el valor en una ventana emergente o una tabla aparece en cursiva. La marca indica cuánto confiar en una cifra, no si es correcta."
+  "en": "A value is marked less reliable when it is a survey estimate whose margin of error is large next to the estimate, a survey share of exactly 100% with no margin, or a rate or share built on fewer than ten counted. On a shaded map the municipality is hatched, a symbol gets a dashed outline, and the value in a pop-up or table is in italics. The mark says how much to trust a number, not whether it is right.",
+  "es": "Un valor se marca como menos confiable cuando es un estimado de encuesta con un margen de error grande en comparación con el estimado, una proporción de encuesta de exactamente 100% sin margen de error, o una tasa o proporción basada en menos de diez casos contados. En un mapa sombreado el municipio aparece rayado, un símbolo lleva un contorno de línea discontinua y el valor en una ventana emergente o una tabla aparece en cursiva. La marca indica cuánto confiar en una cifra, no si es correcta."
  },
  "methods.hexagon_counts": {
   "en": "The Map layers tab can draw the tourism places that pass its filters as hexagons instead of pins. Every hexagon covers the same area, so the number in it also says how crowded the place is. Three more shading choices count the places that pass the filters in each municipality.",
@@ -2225,8 +2225,8 @@
   "es": "El mapa 2D muestra a Puerto Rico sobre un mapa base de OpenStreetMap. Un panel lateral tiene ocho pestañas: Resumen, Capas, Catálogo, Municipio, Posiciones, Transporte, Economía e Info. Una barra superior lleva a la vista 3D, a la página de Vivienda y al diccionario de datos."
  },
  "layers.about_tab": {
-  "en": "The About tab explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that Foundation for Puerto Rico (FPR) developed the observatory as a tool for public use and benefit. It also shows seven headline counts.",
-  "es": "La pestaña Info explica qué es el Observatorio de Datos de PR, para quién es, cómo empezar y cómo citarlo. Indica que Foundation for Puerto Rico (FPR) desarrolló el observatorio como una herramienta para uso y beneficio público. También muestra siete cifras principales."
+  "en": "The About page explains what the PR Data Observatory is, who it is for, how to start and how to cite it. It says that the observatory is an initiative of Foundation for Puerto Rico (FPR) and a tool for public use and benefit. It also shows three headline counts.",
+  "es": "La página Info explica qué es el Observatorio de Datos de PR, para quién es, cómo empezar y cómo citarlo. Indica que el observatorio es una iniciativa de Foundation for Puerto Rico (FPR) y una herramienta para el uso y beneficio del público. También muestra tres cifras principales."
  },
  "layers.help_buttons": {
   "en": "A round '?' button beside a layer, a tile or a chart opens a small box with a short explanation of what it shows and where it comes from.",
@@ -4655,5 +4655,545 @@
  "methods.std_documentation": {
   "en": "No file is published without a record of where it came from. Each one names its sources and their license, its areas and its period, and how often it is updated. Every field in it has an entry in this dictionary.",
   "es": "No se publica ningún archivo sin un registro de su origen. Cada uno nombra sus fuentes y la licencia de estas, sus áreas y su período, y cada cuánto se actualiza. Cada campo tiene una ficha en este diccionario."
+ },
+ "classes.naics_qcew": {
+  "en": "Which edition of the list “Industry sectors (NAICS) in the QCEW” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Sectores de industria (NAICS) en el QCEW» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.naics_econ_census": {
+  "en": "Which edition of the list “Industry sectors (NAICS) in the Economic Census of Island Areas” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Sectores de industria (NAICS) en el Censo Económico de las Áreas Insulares» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.soc_major_groups": {
+  "en": "Which edition of the list “Occupation major groups (SOC)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos principales de ocupaciones (SOC)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.usaspending_award_types": {
+  "en": "Which edition of the list “Federal award types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de adjudicación federal» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.assistance_listings": {
+  "en": "Which edition of the list “Federal assistance listings (CFDA numbers)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Listados de asistencia federal (números CFDA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fac_compliance_requirements": {
+  "en": "Which edition of the list “Single audit compliance requirements (A to P)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Requisitos de cumplimiento de la auditoría única (A a P)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fema_pa_categories": {
+  "en": "Which edition of the list “FEMA Public Assistance damage categories (A to G, Z)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Categorías de daños de Asistencia Pública de FEMA (A a G, Z)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fema_incident_types": {
+  "en": "Which edition of the list “Disaster incident types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de incidente de desastre» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.spending_functions": {
+  "en": "Which edition of the list “Spending functions (FPR)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Funciones del gasto (FPR)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.ogp_stages_funds": {
+  "en": "Which edition of the list “Budget stages and funds (OGP)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Etapas y fondos del presupuesto (OGP)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.type1_crimes": {
+  "en": "Which edition of the list “Type I crimes” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Delitos Tipo I» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.cpi_groups": {
+  "en": "Which edition of the list “Consumer price index expenditure groups” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de gasto del índice de precios al consumidor» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.ntee_groups": {
+  "en": "Which edition of the list “Nonprofit activity groups (NTEE)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de actividad de las organizaciones sin fines de lucro (NTEE)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nature_of_suit": {
+  "en": "Which edition of the list “Federal civil case groups (nature of suit)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de casos civiles federales (naturaleza de la demanda)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.visitor_segments": {
+  "en": "Which edition of the list “Visitor segments (FPR visitor economy model)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Segmentos de visitantes (modelo de economía del visitante de FPR)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.prtc_regions": {
+  "en": "Which edition of the list “Tourism regions (PRTC)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Regiones turísticas (CTPR)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.prtc_lodging_types": {
+  "en": "Which edition of the list “Endorsed lodging types (PRTC)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de alojamiento endosado (CTPR)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.air_origin_regions": {
+  "en": "Which edition of the list “Air traffic origin regions” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Regiones de origen del tráfico aéreo» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.hmda_codes": {
+  "en": "Which edition of the list “Mortgage action and purpose codes (HMDA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Códigos de acción y propósito de hipotecas (HMDA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.icd10_rankable": {
+  "en": "Which edition of the list “Causes of death (NCHS rankable causes, ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Causas de muerte (causas clasificables del NCHS, CIE-10)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.icd10_overdose_alcohol": {
+  "en": "Which edition of the list “Overdose and alcohol-induced deaths (ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Muertes por sobredosis e inducidas por alcohol (CIE-10)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.vsrr_drug_classes": {
+  "en": "Which edition of the list “Drugs on overdose death certificates (ICD-10 T codes)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Drogas en los certificados de muerte por sobredosis (códigos T de la CIE-10)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.icd10_heart_stroke": {
+  "en": "Which edition of the list “Heart disease and stroke (ICD-10)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Enfermedad del corazón y derrame cerebral (CIE-10)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.cancer_sites": {
+  "en": "Which edition of the list “Cancer sites (State Cancer Profiles)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Localizaciones del cáncer (State Cancer Profiles)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.brfss_groups": {
+  "en": "Which edition of the list “BRFSS break-out groups (sex, age, income, education)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de desglose del BRFSS (sexo, edad, ingreso, educación)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.brfss_indicators": {
+  "en": "Which edition of the list “BRFSS and CDI health indicators” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Indicadores de salud del BRFSS y del CDI» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.hpsa_types": {
+  "en": "Which edition of the list “Health professional shortage areas: disciplines and types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Áreas de escasez de profesionales de la salud: disciplinas y tipos» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.hrsa_site_locations": {
+  "en": "Which edition of the list “Health center site locations” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Ubicaciones de los centros de salud» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.cms_provider_types": {
+  "en": "Which edition of the list “Medicare provider types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de proveedores de Medicare» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nucc_groups": {
+  "en": "Which edition of the list “Provider types (NUCC taxonomy)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de proveedores (taxonomía NUCC)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.samhsa_care_types": {
+  "en": "Which edition of the list “Behavioral health care types (SAMHSA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de servicios de salud conductual (SAMHSA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.ases_plans": {
+  "en": "Which edition of the list “Government health plans (Vital, Platino)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Planes de salud del gobierno (Vital, Platino)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.medicare_status": {
+  "en": "Which edition of the list “Medicare enrollment kinds” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de inscripción en Medicare» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.cip_fields_levels": {
+  "en": "Which edition of the list “Degree fields (CIP) and award levels (IPEDS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Campos de estudio (CIP) y niveles de grado (IPEDS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.ccd_school_status": {
+  "en": "Which edition of the list “School status codes (CCD)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Códigos de estado de las escuelas (CCD)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.grade_spans": {
+  "en": "Which edition of the list “School grade spans” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grados que ofrece cada escuela» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.crece_levels": {
+  "en": "Which edition of the list “META-PR / CRECE performance levels and subjects” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Niveles de ejecución y materias de las pruebas CRECE» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.edfacts_subjects": {
+  "en": "Which edition of the list “Assessment subjects (EDFacts)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Materias evaluadas (EDFacts)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.crdc_groups": {
+  "en": "Which edition of the list “Civil Rights Data Collection groups” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de la Recopilación de Datos de Derechos Civiles» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.acs_age_groups": {
+  "en": "Which edition of the list “Age groups (ACS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de edad (ACS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.acs_table_classes": {
+  "en": "Which edition of the list “ACS table categories (income, commute, housing, language, insurance)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Categorías de las tablas de la ACS (ingreso, viaje al trabajo, vivienda, idioma, seguro)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.pep_age_groups": {
+  "en": "Which edition of the list “Age groups (Population Estimates)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de edad (Estimados de Población)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.labor_groups": {
+  "en": "Which edition of the list “Labor force age and children groups (ACS B23001)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de edad e hijos de la fuerza laboral (ACS B23001)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.svi_themes": {
+  "en": "Which edition of the list “Social Vulnerability Index themes” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Temas del Índice de Vulnerabilidad Social» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.cre_risk_groups": {
+  "en": "Which edition of the list “Community Resilience Estimates risk groups” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Grupos de riesgo de las Estimaciones de Resiliencia Comunitaria» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.chas_problems": {
+  "en": "Which edition of the list “Severe housing problems (CHAS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Problemas severos de vivienda (CHAS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.comunidades_types": {
+  "en": "Which edition of the list “Comunidades Especiales types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de Comunidades Especiales» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.oz_designation": {
+  "en": "Which edition of the list “Opportunity Zone kinds (rural or not)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de Zona de Oportunidad (rural o no)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fema_flood_zones": {
+  "en": "Which edition of the list “Flood zones (FEMA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Zonas de inundación (FEMA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.saffir_simpson": {
+  "en": "Which edition of the list “Saffir-Simpson hurricane wind scale” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Escala de vientos de huracán Saffir-Simpson» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.hurdat2_status": {
+  "en": "Which edition of the list “Storm status codes (HURDAT2)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Códigos de estado de las tormentas (HURDAT2)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.slosh_categories": {
+  "en": "Which edition of the list “Storm surge by hurricane category (SLOSH)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Marejada ciclónica por categoría de huracán (SLOSH)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.slr_scenarios": {
+  "en": "Which edition of the list “Sea level rise scenarios (NOAA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Escenarios de aumento del nivel del mar (NOAA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.landslide_susceptibility": {
+  "en": "Which edition of the list “Landslide susceptibility classes (USGS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases de susceptibilidad a deslizamientos (USGS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.drought_categories": {
+  "en": "Which edition of the list “Drought categories D0 to D4 (US Drought Monitor)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Categorías de sequía D0 a D4 (Monitor de Sequía de EE. UU.)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nri_hazards": {
+  "en": "Which edition of the list “Hazard types (National Risk Index)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de peligro (Índice Nacional de Riesgo)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.storm_event_types": {
+  "en": "Which edition of the list “Storm event types (NOAA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de eventos de tormenta (NOAA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.magnitude_types": {
+  "en": "Which edition of the list “Earthquake magnitude types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de magnitud de los terremotos» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.mmi_intensity": {
+  "en": "Which edition of the list “Shaking intensity (Modified Mercalli)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Intensidad del movimiento (Mercalli Modificada)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nws_flood_categories": {
+  "en": "Which edition of the list “River flood categories (NWS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Categorías de inundación de ríos (NWS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fire_confidence": {
+  "en": "Which edition of the list “Fire detection confidence (VIIRS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Confianza de detección de fuegos (VIIRS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.put2015": {
+  "en": "Which edition of the list “Land-use plan classes and groups (PUT 2015)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases y grupos del Plan de Uso de Terrenos (PUT 2015)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.io_land_cover": {
+  "en": "Which edition of the list “Land cover classes (Impact Observatory, 9 classes)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases de cobertura del terreno (Impact Observatory, 9 clases)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.padus_codes": {
+  "en": "Which edition of the list “Protected-area designations, GAP status and access (PAD-US)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Designaciones, estado GAP y acceso de las áreas protegidas (PAD-US)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.drna_designations": {
+  "en": "Which edition of the list “Local protected-area designations (DRNA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Designaciones locales de áreas protegidas (DRNA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.soil_orders": {
+  "en": "Which edition of the list “Soil orders (US Soil Taxonomy)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Órdenes de suelo (Taxonomía de Suelos de EE. UU.)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.soil_interpretations": {
+  "en": "Which edition of the list “Soil interpretations (farmland, dwellings, flooding, drainage)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Interpretaciones de suelos (tierra agrícola, viviendas, inundación, drenaje)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.geology_units": {
+  "en": "Which edition of the list “Young deposits (USGS geology)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Depósitos recientes (geología del USGS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nwi_wetlands": {
+  "en": "Which edition of the list “Wetland types (NWI)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de humedales (NWI)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.esa_status": {
+  "en": "Which edition of the list “Endangered Species Act status and taxon groups” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Estado bajo la Ley de Especies en Peligro y grupos taxonómicos» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.huc_codes": {
+  "en": "Which edition of the list “Hydrologic units (HUC8, HUC12)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Unidades hidrológicas (HUC8, HUC12)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.stream_order": {
+  "en": "Which edition of the list “Stream order (Strahler)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Orden de los ríos (Strahler)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.epa_classes": {
+  "en": "Which edition of the list “EPA regulatory classes (RCRA, Clean Air Act, NPDES, nonattainment)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases regulatorias de la EPA (RCRA, Ley de Aire Limpio, NPDES, no cumplimiento)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.mtfcc": {
+  "en": "Which edition of the list “Street feature classes (MTFCC)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases de vías (MTFCC)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.eia_technologies": {
+  "en": "Which edition of the list “Power plant technologies (EIA-860M)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tecnologías de las plantas eléctricas (EIA-860M)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.luma_fuels": {
+  "en": "Which edition of the list “Generation fuels (LUMA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Combustibles de generación (LUMA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.rate_classes": {
+  "en": "Which edition of the list “Electric rate schedules (GRS, GSS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tarifas eléctricas (GRS, GSS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fcc_technologies": {
+  "en": "Which edition of the list “Broadband technologies and service tiers (FCC, BEAD)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tecnologías de banda ancha y niveles de servicio (FCC, BEAD)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nbi_codes": {
+  "en": "Which edition of the list “Bridge condition, owner and status codes (NBI)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Códigos de condición, dueño y estado de los puentes (NBI)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.hpms_functional_class": {
+  "en": "Which edition of the list “Road functional classes (HPMS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases funcionales de las carreteras (HPMS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.fars_codes": {
+  "en": "Which edition of the list “Crash person and vehicle types (FARS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de persona y vehículo en los choques (FARS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nid_codes": {
+  "en": "Which edition of the list “Dam purpose, owner, condition and hazard (NID)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Propósito, dueño, condición y peligro de las represas (NID)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.faa_site_types": {
+  "en": "Which edition of the list “Airport site types, use and ownership (FAA)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos, uso y dueño de los aeropuertos (FAA)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.ev_levels": {
+  "en": "Which edition of the list “EV charger levels (AFDC)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Niveles de cargadores eléctricos (AFDC)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.gtfs_route_types": {
+  "en": "Which edition of the list “Transit route types (GTFS)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de ruta de transporte (GTFS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.transport_kinds": {
+  "en": "Which edition of the list “Stop and station kinds” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de paradas y estaciones» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.osm_road_classes": {
+  "en": "Which edition of the list “Road classes (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Clases de vías (OpenStreetMap)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.gazetteer_kinds": {
+  "en": "Which edition of the list “Place-name kinds” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de nombres de lugares» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.police_townhall_types": {
+  "en": "Which edition of the list “Police station and town hall types (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de cuarteles de policía y alcaldías (OpenStreetMap)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.power_voltage": {
+  "en": "Which edition of the list “Transmission line voltage (OpenStreetMap)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Voltaje de las líneas de transmisión (OpenStreetMap)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.publico_types": {
+  "en": "Which edition of the list “Público route and link types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de rutas y enlaces de públicos» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.nrhp_types": {
+  "en": "Which edition of the list “Historic resource types (National Register)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de recursos históricos (Registro Nacional)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.library_types": {
+  "en": "Which edition of the list “Library types (E-Rate)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de bibliotecas (E-Rate)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.building_sources": {
+  "en": "Which edition of the list “Building footprint sources (Overture)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Fuentes de las huellas de edificios (Overture)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.overture_places": {
+  "en": "Which edition of the list “Place categories (Overture Maps) and the observatory's tourism types” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Categorías de lugares (Overture Maps) y tipos turísticos del observatorio» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.essentials_kinds": {
+  "en": "Which edition of the list “Essential service kinds (supermarket, pharmacy, bank and more)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de servicios esenciales (supermercado, farmacia, banco y más)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "classes.gii_framework": {
+  "en": "Which edition of the list “Global Innovation Index pillars and indicators” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Pilares e indicadores del Índice Mundial de Innovación» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "compare.residents": {
+  "en": "How the sources that measure residents differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden residentes y cuál usa el observatorio para qué."
+ },
+ "compare.housing_units": {
+  "en": "How the sources that measure housing units and vacancy differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden viviendas y desocupación y cuál usa el observatorio para qué."
+ },
+ "compare.jobs": {
+  "en": "How the sources that measure jobs and work differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden empleos y trabajo y cuál usa el observatorio para qué."
+ },
+ "compare.income": {
+  "en": "How the sources that measure income differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden ingreso y cuál usa el observatorio para qué."
+ },
+ "compare.prices": {
+  "en": "How the sources that measure prices differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden precios y cuál usa el observatorio para qué."
+ },
+ "compare.expected_inflation": {
+  "en": "How the sources that measure expected inflation differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden inflación esperada y cuál usa el observatorio para qué."
+ },
+ "compare.deaths": {
+  "en": "How the sources that measure deaths differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden muertes y cuál usa el observatorio para qué."
+ },
+ "compare.health_plans": {
+  "en": "How the sources that measure health plans differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden planes de salud y cuál usa el observatorio para qué."
+ },
+ "compare.air_passengers": {
+  "en": "How the sources that measure air passengers differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden pasajeros aéreos y cuál usa el observatorio para qué."
+ },
+ "compare.official_lists_osm": {
+  "en": "How the sources that measure official lists and OpenStreetMap differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden listas oficiales y OpenStreetMap y cuál usa el observatorio para qué."
+ },
+ "compare.buildings_roads": {
+  "en": "How the sources that measure buildings, shops and roads differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden edificios, comercios y carreteras y cuál usa el observatorio para qué."
+ },
+ "compare.schools": {
+  "en": "How the sources that measure schools and colleges differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden escuelas y universidades y cuál usa el observatorio para qué."
+ },
+ "compare.protected_areas": {
+  "en": "How the sources that measure protected areas differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden áreas protegidas y cuál usa el observatorio para qué."
+ },
+ "compare.electricity": {
+  "en": "How the sources that measure electricity differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden electricidad y cuál usa el observatorio para qué."
+ },
+ "compare.transit": {
+  "en": "How the sources that measure transit differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden transporte colectivo y cuál usa el observatorio para qué."
+ },
+ "compare.property_tax": {
+  "en": "How the sources that measure property tax differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden contribución sobre la propiedad y cuál usa el observatorio para qué."
+ },
+ "compare.coastal_flooding": {
+  "en": "How the sources that measure flooding from the sea differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden inundación desde el mar y cuál usa el observatorio para qué."
+ },
+ "compare.risk": {
+  "en": "How the sources that measure risk and vulnerability differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden riesgo y vulnerabilidad y cuál usa el observatorio para qué."
+ },
+ "compare.earthquakes": {
+  "en": "How the sources that measure earthquakes differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden terremotos y cuál usa el observatorio para qué."
+ },
+ "compare.boundaries": {
+  "en": "How the sources that measure boundaries differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden límites y cuál usa el observatorio para qué."
+ },
+ "compare.gii_education": {
+  "en": "How the sources that measure education series of the innovation index differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden series de educación del índice de innovación y cuál usa el observatorio para qué."
+ },
+ "infrastructure.air_travel": {
+  "en": "How many passengers, seats and flights, and how much freight and mail, moved on non-stop flights into and out of Puerto Rico, by airport and month since 1990 and by route and year.",
+  "es": "Cuántos pasajeros, asientos y vuelos, y cuánta carga y correo, se movieron en vuelos sin escala hacia y desde Puerto Rico, por aeropuerto y mes desde 1990 y por ruta y año."
+ },
+ "economy.visitor_air": {
+  "en": "Passengers who landed at each Puerto Rico airport each month since 2014, by the airport their last flight left from, as kept in FPR's visitor economy model.",
+  "es": "Pasajeros que aterrizaron en cada aeropuerto de Puerto Rico cada mes desde 2014, según el aeropuerto de donde salió su último vuelo, como los guarda el modelo de economía del visitante de FPR."
+ },
+ "economy.visitor_economy": {
+  "en": "FPR's estimates of how many visitors come to Puerto Rico, how many nights they stay, what they spend and how many jobs that spending supports, by type of lodging and by tourism region.",
+  "es": "Estimados de FPR de cuántos visitantes llegan a Puerto Rico, cuántas noches se quedan, cuánto gastan y cuántos empleos sostiene ese gasto, por tipo de alojamiento y por región turística."
+ },
+ "economy.visitor_lodging": {
+  "en": "The hotels, inns and other lodging the Puerto Rico Tourism Company endorses, with their type, municipio and rooms, and FPR's own list of lodging without that endorsement, by municipio.",
+  "es": "Los hoteles, paradores y otras hospederías que endosa la Compañía de Turismo de Puerto Rico, con su tipo, municipio y habitaciones, y la lista de FPR de hospederías sin ese endoso, por municipio."
+ },
+ "economy.tourism_supply": {
+  "en": "How many attractions, places to eat, places to stay and visitor services Puerto Rico has in Overture's open map data, by type, municipio and tourism region, how many have a website, phone or social account, and how the counts change with each release.",
+  "es": "Cuántos atractivos, lugares para comer, hospederías y servicios al visitante tiene Puerto Rico en los datos abiertos de Overture, por tipo, municipio y región turística, cuántos tienen página web, teléfono o red social, y cómo cambian los conteos con cada versión."
+ },
+ "environment.birds": {
+  "en": "How many bird records, species and checklists birdwatchers sent to eBird over five years, by municipio and by calendar month, and the birds of Puerto Rico that federal law protects.",
+  "es": "Cuántos registros de aves, especies y listas de cotejo enviaron los observadores a eBird en cinco años, por municipio y por mes del año, y las aves de Puerto Rico que protege la ley federal."
+ },
+ "health.conditions_survey": {
+  "en": "The share of adults in Puerto Rico who report each of 15 conditions and risk factors, such as high blood pressure, diabetes, obesity and smoking, each year since 2011, beside the median US state.",
+  "es": "La parte de los adultos en Puerto Rico que informa cada una de 15 condiciones y factores de riesgo, como presión alta, diabetes, obesidad y fumar, cada año desde 2011, junto al estado mediano de Estados Unidos."
+ },
+ "health.cancer_types": {
+  "en": "How often each of 19 types of cancer, and all cancers together, is found and causes death in Puerto Rico, by sex, beside the United States.",
+  "es": "Con qué frecuencia se detecta y causa muerte cada uno de 19 tipos de cáncer, y todos juntos, en Puerto Rico, por sexo, junto a Estados Unidos."
+ },
+ "health.substance_use": {
+  "en": "Drug overdose deaths in Puerto Rico over each 12 months since 2015, by drug, and the share of adults and high school students who drink, vape or smoke, beside the United States.",
+  "es": "Muertes por sobredosis de drogas en Puerto Rico en cada periodo de 12 meses desde 2015, por droga, y la parte de los adultos y estudiantes de escuela superior que bebe, vapea o fuma, junto a Estados Unidos."
+ },
+ "environment.urban_heat": {
+  "en": "How hot the ground gets on summer mornings and nights and how green each barrio is, beside the share of its residents who are older, below the poverty level, without a vehicle or living alone, and the drive to a hospital.",
+  "es": "Cuánto se calienta la superficie en las mañanas y noches de verano y cuán verde es cada barrio, junto a la parte de sus residentes que son mayores, viven bajo el nivel de pobreza, no tienen vehículo o viven solos, y el viaje en auto a un hospital."
+ },
+ "environment.upstream": {
+  "en": "For each reservoir and river gauge, the land whose rain runs to it, and the residents, homes, buildings, wastewater plants and protected land on that land.",
+  "es": "Para cada embalse y medidor de río, el terreno cuya lluvia corre hacia él, y los residentes, viviendas, edificios, plantas de aguas residuales y terreno protegido que hay en ese terreno."
+ },
+ "infrastructure.electricity_bill": {
+  "en": "Each charge of the electricity bill since May 2019, the base rates of homes and small businesses, what customers pay on average each year, and the price of oil.",
+  "es": "Cada cargo de la factura de la luz desde mayo de 2019, las tarifas base de hogares y negocios pequeños, lo que pagan en promedio los clientes cada año y el precio del petróleo."
+ },
+ "transit.reach_by_barrio": {
+  "en": "Which of the 901 barrios have a transit stop with a current timetable, which have only service without one, and which have nothing in the published lists, with the residents and households without a vehicle in each.",
+  "es": "Cuáles de los 901 barrios tienen una parada con horario vigente, cuáles solo tienen servicio sin horario y cuáles no tienen nada en las listas publicadas, con los residentes y los hogares sin vehículo de cada uno."
+ },
+ "transit.reach_15": {
+  "en": "The stops, trips and walking links that the 15-minute page uses to show how far public transit goes from a point of the San Juan metro area on a weekday at 5:00 p.m.",
+  "es": "Las paradas, los viajes y los enlaces a pie que la página de 15 minutos usa para mostrar hasta dónde llega el transporte público desde un punto del área metropolitana de San Juan un día laborable a las 5:00 p. m."
+ },
+ "hazards.landslides_maria_model": {
+  "en": "The landslides mapped in each barrio after Hurricane María, beside its slope, rain and soil, and how many a statistical model would expect from those conditions.",
+  "es": "Los deslizamientos trazados en cada barrio tras el huracán María, junto a su pendiente, lluvia y suelo, y cuántos esperaría un modelo estadístico según esas condiciones."
+ },
+ "facility_exposure.point_flags": {
+  "en": "Which of the public facilities on the map stand in FEMA's flood area, in NOAA's 3 ft sea level rise area or on land highly susceptible to landslides. The map shows it when you click a facility.",
+  "es": "Cuáles de las instalaciones públicas del mapa están en el área inundable de FEMA, en el área de aumento del nivel del mar de 3 pies de NOAA o en terreno muy susceptible a deslizamientos. El mapa lo muestra al hacer clic en una instalación."
+ },
+ "economy.act60": {
+  "en": "Jobs, pay and taxes at export firms, plus investor decrees, donors and donations.",
+  "es": "Empleos, salarios y contribuciones de empresas exportadoras, decretos de inversionistas, donantes y donativos."
  }
 }

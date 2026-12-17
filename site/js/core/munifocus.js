@@ -93,14 +93,15 @@
     return o;
   }
   const indicator = (t) => { const [k, n] = String(t).split('~'); return KEY.test(k) && (n == null || NORM.test(n)) ? { key: k, norm: n || null } : null; };
-  /** opts: { valid: the GEOIDs that exist, has(key): whether a dataset exists, offers(key, norm): whether it offers a rescaling }. What does not read is left out. */
+  /** opts: { valid: the GEOIDs that exist, has(key): whether a dataset exists, offers(key, norm): whether it offers a rescaling }. What does not read is left out;
+      the indicators left out are named in `unknown`, so the page can say so. `given`: the address has an i= part, even an empty one (every row removed). */
   function readCompare(hash, opts = {}) {
-    const o = pairs(hash), has = opts.has || (() => true), offers = opts.offers || (() => true), rows = [];
-    (o.i ? o.i.split(',') : []).forEach(t => { const r = indicator(t); if (!r || !has(r.key) || rows.length >= 40) return; if (r.norm && !offers(r.key, r.norm)) r.norm = null; if (!rows.some(x => x.key === r.key && x.norm === r.norm)) rows.push(r); });
+    const o = pairs(hash), has = opts.has || (() => true), offers = opts.offers || (() => true), rows = [], unknown = [];
+    (o.i ? o.i.split(',') : []).forEach(t => { const r = indicator(t); if (!r || !has(r.key)) { if (t) unknown.push(String(t).slice(0, 80)); return; } if (rows.length >= 40) return; if (r.norm && !offers(r.key, r.norm)) r.norm = null; if (!rows.some(x => x.key === r.key && x.norm === r.norm)) rows.push(r); });
     const mi = o.mi ? indicator(o.mi) : null, y = /^\d{4}$/.test(o.y || '') ? +o.y : null, m = set((o.m || '').split(','), opts.valid);
     const pp = /^\d,\d$/.test(o.pp || '') ? o.pp.split(',').map(Number) : null;
     return {
-      m, rows, map: mi && has(mi.key) ? { key: mi.key, norm: mi.norm && offers(mi.key, mi.norm) ? mi.norm : null } : null, year: y,
+      m, rows, given: 'i' in o, unknown, map: mi && has(mi.key) ? { key: mi.key, norm: mi.norm && offers(mi.key, mi.norm) ? mi.norm : null } : null, year: y,
       topic: o.t && /^[a-z0-9_-]{1,60}$/i.test(o.t) ? o.t : null, bm: o.bm && /^[a-z]{1,20}$/.test(o.bm) ? o.bm : null, same: o.ss === '1', diff: o.d === '1',
       pair: pp && pp[0] !== pp[1] && pp.every(p => p < m.length) ? pp : null,
     };
@@ -110,6 +111,7 @@
     const out = [];
     if (s.m && s.m.length) out.push('m=' + s.m.join(','));
     if (s.rows && s.rows.length) out.push('i=' + s.rows.map(token).join(','));
+    else if (s.given) out.push('i=');   // the person removed every row; an address with no i= at all is an older link, which opens with the overview
     if (s.map) out.push('mi=' + token(s.map));
     if (s.year != null) out.push('y=' + s.year);
     if (s.topic) out.push('t=' + s.topic);

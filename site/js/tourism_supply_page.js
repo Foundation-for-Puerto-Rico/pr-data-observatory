@@ -109,6 +109,7 @@
   const key = (c) => `<i class="${CAT_CLASS[c]}"></i>`;
   fetchJson('data/tourism_supply.json').then((d) => {
     D = d; fromLink(); filters(); mapLinks(); ring(); types(); read(); table(); regions(); stay(); signs(); levels(); typePresence(); shapeTable(); shapeRegions();
+    lib({ src: 'js/tourism_supply_change.js?v=1' }).then(() => root.TourismSupplyChange.start({ box: $('#tsChange'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 8 change over time
     lib({ src: 'js/tourism_supply_east.js?v=1' }).then(() => root.TourismSupplyEast.start({ D, box: $('#tsEast'), tr, fmt, esc: esc_, cats: CATS, catName, catClass: CAT_CLASS }));   // 7 the Eastern Region baseline
     fetchJson('data/municipios.geojson').then((g) => { PROJ = projectGeo(g); loadMap(g); mapControls(); map(); presenceControls(); presenceMap(); shapeControls(); shapeMap(); }, (e) => fail($('#tsMap'), e));
   }, (e) => fail($('#tsRing'), e));
@@ -120,24 +121,22 @@
     const munis = rows(M, ['name', 1]).filter(r => !f.region || r.region === f.region);
     const N = tallyCube(D, { ...f, cats: CATS, type: '' });   // the places of the area in each category, ticked or not
     const opt = (v, l, on) => `<option value="${esc_(v)}"${on ? ' selected' : ''}>${esc_(l)}</option>`;
-    const changed = f.region || f.muni || f.type || f.cats.length < CATS.length || S.view !== 'pins';
+    const changed = f.region || f.muni || f.type || f.cats.length < CATS.length;
     const at = doc.activeElement && (doc.activeElement.id || (doc.activeElement.dataset || {}).c);
     $('#tsFilters').innerHTML = `<label>${esc_(tr('Tourism region'))} <select id="tsFRegion">${opt('', tr('All regions'), !f.region)}${regs.map(g => opt(g, g, g === f.region)).join('')}</select></label>
       <label>${esc_(tr('Municipio'))} <select id="tsFMuni">${opt('', tr('All municipios'), !f.muni)}${munis.map(r => opt(r.id, r.name, r.id === f.muni)).join('')}</select></label>
       <label>${esc_(tr('Type'))} <select id="tsFType">${opt('', tr('All types'), !f.type)}${CATS.filter(c => f.cats.includes(c)).map(c => `<optgroup label="${esc_(catName(c))}">${D.types.filter(t => t.category === c).map(t => opt(t.type, tr(t.type), t.type === f.type)).join('')}</optgroup>`).join('')}</select></label>
-      <label>${esc_(tr('Show as'))} <select id="tsFView"${MAP ? '' : ' disabled'}>${[['pins', 'Pins'], ['hex2', 'Hexagons of 2 km²'], ['hex10', 'Hexagons of 10 km²']].map(([v, l]) => opt(v, tr(l), v === S.view)).join('')}</select></label>
       <div class="ts-chips" role="group" aria-label="${esc_(tr('Category'))}">${CATS.map(c => `<button type="button" class="ts-chip" aria-pressed="${f.cats.includes(c)}" data-c="${c}">${key(c)}${esc_(catName(c))} <b>${fmt(N.cats[c])}</b></button>`).join('')}</div>
       ${changed ? `<button type="button" class="pm-btn" id="tsFReset">${esc_(tr('Reset filters'))}</button>` : ''}`;
     $('#tsFRegion').onchange = (e) => { f.region = e.target.value; if (f.muni && f.region && M.region[M.ids.indexOf(f.muni)] !== f.region) f.muni = ''; apply(); };
     $('#tsFMuni').onchange = (e) => { f.muni = e.target.value; apply(); };
     $('#tsFType').onchange = (e) => { f.type = e.target.value; apply(); };
-    $('#tsFView').onchange = (e) => { S.view = e.target.value; apply(); };
     $('#tsFilters').querySelectorAll('.ts-chip').forEach(b => { b.onclick = () => {
       const c = b.dataset.c; f.cats = CATS.filter(k => (k === c) !== f.cats.includes(k));
       if (f.type && !f.cats.includes((D.types.find(t => t.type === f.type) || {}).category)) f.type = '';
       apply();
     }; });
-    if ($('#tsFReset')) $('#tsFReset').onclick = () => { S.f = { cats: CATS.slice(), type: '', region: '', muni: '' }; S.view = 'pins'; apply(); };
+    if ($('#tsFReset')) $('#tsFReset').onclick = () => { S.f = { cats: CATS.slice(), type: '', region: '', muni: '' }; apply(); };
     const back = at && (doc.getElementById(at) || $(`#tsFilters [data-c="${at}"]`));
     if (back) back.focus();
   }
@@ -192,10 +191,12 @@
   const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
   const LIBS = [
     { href: CDN + 'leaflet/1.9.4/leaflet.min.css', integrity: 'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb' },
-    { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
     { src: CDN + 'leaflet/1.9.4/leaflet.min.js', integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO' },
+    { src: 'js/tourism_supply_map.js?v=3' }, { src: 'js/tourism_supply_list.js?v=2' },
+  ];
+  const GROUPS = [   // only when the groups are chosen
+    { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
     { src: CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.min.js', integrity: 'sha384-SIh+qcEBNMda8tT+rx66aCBuWtVYMVzRABqhK4eeQh4pjDHoRdVx8nYU4LQ5eGzI' },
-    { src: 'js/tourism_supply_map.js?v=2' }, { src: 'js/tourism_supply_list.js?v=2' },
   ];
   const lib = (l) => new Promise((ok, no) => {
     const e = doc.createElement(l.href ? 'link' : 'script');
@@ -208,7 +209,7 @@
     const box = $('#tsPins');
     Promise.all([LIBS.reduce((q, l) => q.then(() => lib(l)), Promise.resolve()), fetchJson('data/tourism_places.json')]).then(([, P]) => {
       PINS = P;
-      MAP = root.TourismSupplyMap.start({ box, legend: $('#tsPinLegend'), P, D, geo, tr, th: root.Th || tr, fmt, esc: esc_, catClass: CAT_CLASS, catName, pick: pickPins, quintiles, classOf });
+      MAP = root.TourismSupplyMap.start({ box, legend: $('#tsPinLegend'), bar: $('#tsViews'), onView: (v) => { S.view = v; apply(); }, P, D, geo, tr, th: root.Th || tr, fmt, esc: esc_, catClass: CAT_CLASS, catName, pick: pickPins, quintiles, classOf, groups: () => Promise.all(GROUPS.map(lib)) });
       apply();
       // the list behind each number (js/tourism_supply_list.js): a slice, a bar or a row opens the places it counts
       const L = root.TourismSupplyList.start({ P, D, tr, fmt, esc: esc_, cats: CATS, catClass: CAT_CLASS, catName, pick: pickPins, tally: (f) => tallyCube(D, f), notice: P.sources.overture.notice,

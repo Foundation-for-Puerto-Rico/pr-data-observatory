@@ -35,6 +35,7 @@ from datetime import date
 from pathlib import Path
 
 import numpy as np
+import header
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -374,7 +375,7 @@ def build(check=False):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
             strip = lambda x: {**x, "built": None, "as_of": None}   # noqa: E731
-            same = old is not None and strip(old) == strip(json.loads(json.dumps(d)))
+            same = old is not None and strip(header.bare(old)) == strip(json.loads(json.dumps(d)))
             log(f"  {path.name}: {'matches' if same else 'DIFFERS'}")
             status |= 0 if same else 1
             continue

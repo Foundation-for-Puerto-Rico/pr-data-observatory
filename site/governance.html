@@ -11,12 +11,12 @@
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=account_tree,arrow_back,chat_bubble,close,dark_mode,delete,explore,grid_view,info,light_mode,lightbulb,map,menu_book,open_in_new,pending,school,search,send&display=block">
-<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="css/twin.css?v=71">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <style>.gv-tbl th[scope=row] { width: 30%; min-width: 150px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--ws-ink); vertical-align: top; } .gv-tbl td { font-size: 14px; line-height: 1.55; color: var(--ws-ink-2); vertical-align: top; } .gv-lic { border: 1px solid var(--ws-line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--ws-surface); } .gv-lic > summary { cursor: pointer; font-size: 14.5px; color: var(--ws-ink); } .gv-lic .gv-n { color: var(--ws-ink-2); font-size: 13px; margin-left: 4px; } .gv-lic .gv-open { font-size: 12px; font-weight: 700; border: 1px solid var(--ws-line-2); border-radius: 10px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; } .gv-lic p { font-size: 14px; line-height: 1.55; } .gv-credit { display: block; margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; } @media (max-width: 640px) { .tbl-wrap table.gv-tbl { min-width: 0; } .gv-tbl th[scope=row] { width: 36%; min-width: 0; } }</style>
-<script src="js/i18n.js?v=5" data-page="governance"></script>
+<script src="js/i18n.js?v=6" data-page="governance"></script>
 </head>
 <body class="research ws-page">
 <a class="skip" href="#main">Skip to the content</a>
@@ -27,7 +27,7 @@
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
     <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
-    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="data.html" title="Data: datasets, map layers and places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
     <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
     <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
     <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
@@ -116,9 +116,23 @@
       <li>Anyone can report a wrong figure from the link on every map pop-up and Knowledge page. Reports are public.</li>
       <li>A person compares the figure with its source and answers. A wrong figure is fixed, and the correction joins the public list.</li>
     </ul>
+    <h3>Access, credentials and continuity</h3>
+    <ul class="about-list">
+      <li>A change to the data contract, the source register, the licenses, the privacy rules or this policy needs the approval of a person other than its author.</li>
+      <li>Every key or account that an update uses is on a register with the role that keeps it and the day it runs out. The register never holds the key itself.</li>
+      <li>The updates that run on a person's computer are written down step by step, so that another person can run them.</li>
+    </ul>
+    <h3>Withdrawal and retention</h3>
+    <ul class="about-list">
+      <li>A file leaves the site only by a recorded decision, with its day and reason. The list of files withdrawn is below, in "Where the rules stand".</li>
+      <li>Published data that should not be, such as personal data, is taken off the site within one working day of the report. A request to remove something is answered within ten working days.</li>
+      <li>Every published version is kept. Each quarter a dated copy of all the published data is made that can be cited.</li>
+    </ul>
     <h3>Review of this policy</h3>
     <ul class="about-list">
-      <li>FPR reviews this policy at least once a year, and whenever a rule changes. Each version has a number and a date.</li>
+      <li>FPR reviews this policy at least once a year, and whenever a rule changes. Each version has a number and a date. The next yearly review is due by 11 December 2027.</li>
+      <li>Every open review has an owner and a target date. The Data management page shows how long each one has been open.</li>
+      <li>Each quarter a governance review goes over the open reviews, the sources that state no license, the spot checks, the corrections and the keys about to run out.</li>
     </ul>
   </section>
 
@@ -158,6 +172,7 @@
       <li><a href="data-management.html#standards">Each standard and its result</a>, with the files that differ and the reason stated for each.</li>
       <li><a href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md" target="_blank" rel="noopener">The standards in one guide</a>, with the program that checks each one and the outside standard it follows.</li>
       <li><a href="data/dcat.jsonld">The catalog in DCAT</a>: each published file of figures or map layers with its dates, its version, where to download it and the sources it was made from, in the format that other catalogs read.</li>
+      <li><a href="data/datapackage.json">The schemas of the files, as a Data Package</a>: the columns of each published file with their type, meaning and unit, in a format that data programs read.</li>
     </ul>
   </section>
 
@@ -170,12 +185,16 @@
       <li>A program cannot compare some pages of terms: most of them refuse programs or show their text only in a browser. The daily comparison leaves them out, and a person reads them when their check runs out.</li>
       <li>The daily comparison began on 12 December 2026, from what each page said that day. It does not show a change made between a source's last check and that day.</li>
       <li>FPR has not adopted a position on the use of the sources that state no license.</li>
-      <li>Some data standards are counted and not yet required: the field each one needs is not in every file.</li>
       <li>No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it.</li>
       <li>The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government.</li>
-      <li>An administrator of the repository can merge a change with no second person's approval, also a change to sources and licenses. Other contributors need one approval.</li>
-      <li>There is no written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something.</li>
-      <li>The open reviews have no owner and no target date.</li>
+      <li>The second approval is not enforced: an administrator of the repository can merge a change with none, also a change to sources and licenses. Other contributors need one approval.</li>
+      <li>For most keys the register does not yet record the day they run out.</li>
+      <li>FPR has not named a backup person for the updates that run on a person's computer.</li>
+      <li>The downloaded source files are kept on one computer, not in a place FPR backs up.</li>
+      <li>FPR has not confirmed the times for taking data down and answering a request to remove something.</li>
+      <li>The quarterly copy of the data has no persistent identifier, such as a DOI.</li>
+      <li>The owners and target dates of the open reviews are defaults that FPR has not confirmed.</li>
+      <li>FPR has not named the person who does the monthly spot check.</li>
       <li>The Terms &amp; Conditions are a draft for legal review.</li>
     </ul>
   </section>
@@ -196,8 +215,8 @@
 </main>
 
 <script>I18N.apply();</script>
-<script src="js/common.js?v=23"></script>
-<script src="js/governance_page.js?v=5"></script>
-<script src="js/chatboot.js?v=96"></script>
+<script src="js/common.js?v=27"></script>
+<script src="js/governance_page.js?v=6"></script>
+<script src="js/chatboot.js?v=113"></script>
 </body>
 </html>

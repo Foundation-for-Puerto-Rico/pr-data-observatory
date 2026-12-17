@@ -629,7 +629,7 @@ def main(argv=None):
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
             for x in (old, d):
                 if x:
-                    x.pop("built", None), x.pop("as_of", None), (x.get("versions") or {}).get(V_REB, {}).pop("built", None)
+                    x.pop("built", None), x.pop("source_ids", None), x.pop("as_of", None), (x.get("versions") or {}).get(V_REB, {}).pop("built", None)
             if old != d:
                 log(f"{path.name}: not current (run python wcrp_rvi.py)")
                 same = False

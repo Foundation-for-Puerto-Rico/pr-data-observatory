@@ -17,7 +17,7 @@ const SBS_R = 600 / 500;   // the circles' radii, from the map's pixels at the i
 // one map: the dataset alone, its legend (the block the map's legend shows for it alone, core/stack.js) and the value of the place picked out
 function sbsCell(M, k, P, sel, tabs) {
   const ev = EC.eval[M.id], small = isMobile(), name = T(EC.V[M.key].label);
-  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ev.a[i] == null ? T('No data') : ecFmt(M, ev.a[i])}`);
+  const titles = EC.NM.slice(0, EC.PR).map((n, i) => `${n}: ${ev.a[i] == null ? ecBlank(M) : ecFmt(M, ev.a[i])}`);
   const o = { label: T('Map of {name}', { name }), titles, strong: sel != null ? new Set([sel]) : null, cls: 'mm sbs-svg', id: 'sbs' + k, thin: small };
   let fills = [];
   if (M.mode === 'fill') { fills = E.fillColors([M], EC.eval); o.hatch = new Set(E.flagged([M], EC.eval)); }   // a less reliable value is hatched over its color, as on the map
@@ -26,7 +26,7 @@ function sbsCell(M, k, P, sel, tabs) {
     o.circles = E.symbols(M, ev, small).rows.filter(r => EC.centroids[r.i]).map(r => { const [x, y] = Core.minimap.point(P, EC.centroids[r.i][0], EC.centroids[r.i][1]); return { i: r.i, x, y, r: r.r * SBS_R, fill: r.fill, dash: !!rel[r.i], opacity: M.opacity }; });
   }
   const legend = Core.stack.blocks(E, [M], EC.eval, small)[0] || '';
-  const val = sel != null ? `<div class="sbs-val"><b>${esc(EC.NM[sel])}</b>: ${esc(ev.a[sel] == null ? T('No data') : ecFmt(M, ev.a[sel]))}</div>` : '';
+  const val = sel != null ? `<div class="sbs-val"><b>${esc(EC.NM[sel])}</b>: ${esc(ev.a[sel] == null ? ecBlank(M) : ecFmt(M, ev.a[sel]))}</div>` : '';
   const hide = tabs && k !== EC.sideTab, c = EC.sideCond[M.id] || '', pr = ev.a[EC.PR], reg = !!ecRegion(), rv = reg ? sbsRegionValue(M) : null;
   const cond = `<label class="sbs-cond">${esc(T('Condition'))} <select id="sbsCond${k}" data-cond="${M.id}" aria-label="${esc(T('Condition on {name}', { name }))}"><option value="">${esc(T('None'))}</option>${SBS_CONDS.filter(x => reg || !sbsRegional(x)).map(x => `<option value="${x}"${x === c ? ' selected' : ''}${((x === 'gt' || x === 'lt') && pr == null) || (sbsRegional(x) && rv == null) ? ' disabled' : ''}>${esc(sbsCondLabel(M, x))}</option>`).join('')}</select></label>`;
   return `<figure class="sbs-cell${c ? ' has-cond' : ''}" id="sbsCell${k}"${M.mode === 'fill' ? '' : ' data-sym'}${tabs ? ` role="tabpanel" aria-labelledby="sbsTab${k}"` : ''}${hide ? ' hidden' : ''}>${cond}${Core.minimap.svg(P, fills, o)}<figcaption>${val}${legend}</figcaption></figure>`;
@@ -148,7 +148,7 @@ function ecSideDraw() {
   if (!EC.sideCond) EC.sideCond = {};
   if (EC.sideSwLink) { const codes = EC.sideSwLink.split('.'); vis.forEach((M, k) => { if (SBS_CONDS.includes(codes[k])) EC.sideCond[M.id] = codes[k]; }); EC.sideSwLink = null; }   // a link's conditions (sw=), by the maps' order
   if (EC.regions && !ecRegion()) for (const id of Object.keys(EC.sideCond)) if (sbsRegional(EC.sideCond[id])) delete EC.sideCond[id];   // the region was taken off: its conditions go with it
-  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=7']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
+  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=9']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
   const had = box.contains(document.activeElement) ? document.activeElement.id : null;
   box.innerHTML = `<div class="sbs-head"><h2 id="sbsTitle"><span class="ms-icon" aria-hidden="true">grid_view</span>${esc(T('Side by side'))}</h2>`
     + `<label class="sbs-place">${esc(T('Place'))} <select id="sbsPlace"><option value="">${esc(T('Choose a municipality…'))}</option>${EC.NM.slice(0, EC.PR).map((n, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`

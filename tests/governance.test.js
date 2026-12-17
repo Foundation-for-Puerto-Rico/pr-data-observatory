@@ -278,6 +278,7 @@ test('the section links to each standard, to the one guide and to the catalog in
   assert.ok(sec.includes('<a href="data-management.html#standards">Each standard and its result</a>'));
   assert.ok(sec.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/blob/main/docs/data-standards.md"'));
   assert.ok(sec.includes('<a href="data/dcat.jsonld">The catalog in DCAT</a>'));
+  assert.ok(sec.includes('<a href="data/datapackage.json">The schemas of the files, as a Data Package</a>'));
   assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'data-standards.md')) && fs.existsSync(path.join(ROOT, 'site', 'data', 'dcat.jsonld')));
   assert.ok(read('site/data-management.html').includes('id="standards"'), 'the link has a target');
 });
@@ -285,11 +286,10 @@ test('the section links to each standard, to the one guide and to the catalog in
 test('the gaps say what is still missing of the standards and the catalog, and no longer what is done', () => {
   const html = read('site/governance.html'), gaps = html.slice(html.indexOf('id="gaps"'), html.indexOf('id="related"'));
   assert.ok(!html.includes('the catalog is not in a format that other catalogs read'));
-  assert.ok(gaps.includes('Some data standards are counted and not yet required'));
   assert.ok(gaps.includes('No program checks a new file against one rule for small numbers.'));
   assert.ok(gaps.includes('gives a link for contact and no e-mail address, so it does not meet DCAT-US'));
   const ds = JSON.parse(read('site/data/data_standards.json'));
-  assert.ok(ds.rules.some(r => !r.checked), 'when every standard is required, take the first of these gaps off the page');
+  assert.strictEqual(gaps.includes('Some data standards are counted and not yet required'), ds.rules.some(r => !r.checked), 'the gap is on the page only while a standard is counted');
 });
 
 test('every text of the standards section has its Spanish', () => {
@@ -299,4 +299,19 @@ test('every text of the standards section has its Spanish', () => {
   assert.strictEqual(keys.length, 6);
   assert.ok(es['A required standard stops a proposed change when a file breaks it, until the file is fixed or its reason is stated. A counted standard is measured and stops nothing until every file has the field it needs.']);
   for (const k of keys) { assert.ok(es[k] && es[k] !== k, k); for (const v of k.match(/\{\w+\}/g) || []) assert.ok(es[k].includes(v), `${k}: ${v}`); }
+});
+
+test('the withdrawn files: none, or each one with its day, reason, files, note and change (rule 4.9)', () => {
+  const g = JSON.parse(read('site/data/dictionary_summary.json')).governance;
+  const none = Object.fromEntries(G.registerRows({ ...g, withdrawals: [] }, new Date(2026, 11, 14)).map(r => [r.id, r]));
+  assert.strictEqual(text(none.withdrawals.html), 'No published file has been withdrawn.');
+  const w = [{ date: '2027-02-01', files: ['a.json', 'b<x>.json'], reason: 'person-request', note: { en: 'Removed on request.', es: 'Retirado a solicitud.' },
+    change: 'https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/1' }];
+  const row = Object.fromEntries(G.registerRows({ ...g, withdrawals: w }, new Date(2027, 1, 2)).map(r => [r.id, r])).withdrawals;
+  assert.strictEqual(text(row.html), '1 withdrawal.2027-02-01 · Request of a person · a.json, b&lt;x>.json. Removed on request. The change');
+  assert.ok(row.html.includes('href="https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/1"'));
+  const es = Object.fromEntries(load('es').registerRows({ ...g, withdrawals: w }, new Date(2027, 1, 2)).map(r => [r.id, r])).withdrawals;
+  assert.ok(es.html.includes('Retirado a solicitud.'), 'the note in the reader\'s language');
+  const before = G.registerRows({ ...g, withdrawals: undefined }, new Date(2026, 11, 14));
+  assert.ok(![...before].some(r => r.id === 'withdrawals'), 'a summary without the list draws no row');
 });

@@ -247,7 +247,7 @@ def build():
     return {"version": 1, "built": date.today().isoformat(),
             "about": "What the WCRP page's Social Capital map needs that no other published file holds: the residents each per-1,000 rate divides by, the Comunidades Especiales "
                      "of each municipio, and the community-asset flags of the WCRP Social Capital Mapping list matched to those polygons. Arrays follow geo.ids (the last is Puerto Rico). "
-                     "Built by wcrp_social.py; WCRP-derived; published with the 'In review' marker (HANDOFF decision 51).",
+                     "Built by wcrp_social.py; WCRP-derived; published with the 'In review' marker.",
             "geo": {"ids": ids, "names": names},
             "population": {"year": int(year), "basis": (pv.get("basis") or {}).get(year, ""), "ref": "US Census Bureau, Population Estimates (housing_series.json)", "values": pv["years"][year]},
             "comunidades": {"ref": "Junta de Planificación, Comunidades Especiales, 2006 delimitation and inventory (comunidades.geojson)", "polygons": polygons, "housing_units": units},
@@ -271,7 +271,7 @@ def main(argv=None):
         old = load(OUT) if OUT.exists() else None
         for x in (old, doc):
             if x:
-                x.pop("built", None)
+                x.pop("built", None), x.pop("source_ids", None)
         ok = old == doc
         log("wcrp_social: current" if ok else "wcrp_social: rebuild needed (python wcrp_social.py)")
         return 0 if ok else 1

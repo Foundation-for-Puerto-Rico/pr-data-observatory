@@ -59,7 +59,7 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. The contract stops a record of Census areas that does not state 2020 as the year of its boundaries (geography.boundary_year); standard 2 of the standards check counts it. tests/test_conversions.py checks the list of conversions and the published weights: the tract and barrio weights of the crosswalk, the municipio weights of the legislative districts and the regions add up to 1 for each area, and every area has a link. The rules are in docs/geography.md.",
+  "method": "geo.py builds the crosswalk from the 2020 census blocks and writes nothing unless the blocks add up to the Census Bureau's residents and housing units for every municipio, census tract, block group and county subdivision. python contract.py checks the place codes of each file that declares them against the crosswalk: more than 1% unmatched stops the build. When a source gives only the name of a municipio, muni_names.municipio_id() turns it into the code. place_codes.py puts the code beside the name in every file that names municipios (geoid in a record, the last property of a map feature, a list geoids beside a list of names, a last column in rows), and every script that writes one of those files calls it. The contract stops a record of Census areas that does not state 2020 as the year of its boundaries (geography.boundary_year); standard 2 of the standards check counts it. tests/test_conversions.py checks the list of conversions and the published weights: the tract and barrio weights of the crosswalk, the municipio weights of the legislative districts and the regions add up to 1 for each area, and every area has a link. The rules are in docs/geography.md.",
   "sources": [
    "census_decennial",
    "census_tiger",
@@ -68,7 +68,7 @@
   "source_detail": "US Census Bureau, 2020 Census blocks and area codes (GEOIDs); the observatory's geography crosswalk (geo.py, docs/geography.md).",
   "how_to_read": "Use the code to join the observatory's files with your own data. Keep it as text, as the files do.",
   "caveats": [
-   "Some older files name the municipio in each row instead of giving its code. The data contract matches the name, or its form without accents, to the code.",
+   "A few lists keep a name that is not a municipio: the transit operators (a municipal system carries its town's name) and LUMA's operating districts, which cover several municipios each.",
    "Sources on the 2010 areas are not converted. American Community Survey windows that end in 2020 or earlier use the 2010 census tracts and block groups, and the small-area files do not read them.",
    "Regions are the Tourism Company's seven tourism regions. Other groupings, such as legislative districts and the Eastern Region, are identified by their own numbers or by a list of municipios."
   ],
@@ -81,7 +81,21 @@
    "methods.std_overview"
   ],
   "where": {
-   "files": []
+   "files": [
+    "air_travel.json:geoid",
+    "comunidades.geojson:geoid",
+    "earthquakes.geojson:g",
+    "housing.json:geoid",
+    "landslides_maria.json:geoids",
+    "landuse.geojson:geoid",
+    "municipalities.json:geoid",
+    "operators.json:geoid",
+    "places.json:geoid",
+    "reach15.json:geoids",
+    "transport.json:geoid",
+    "wcrp.geojson:geoid",
+    "wcrp_poligonos.geojson:geoid"
+   ]
   },
   "added": "2026-12-11"
  },
@@ -219,7 +233,7 @@
   "group": "Data standards",
   "kind": "method",
   "plain": "A blank is not a zero. A value can be blank because the source has no figure, because the source withholds it to protect privacy, or because it does not apply. A zero means that none were counted.",
-  "definition": "A missing value is stored as null (a blank), never as zero. The Census Bureau fills empty survey cells with negative codes; the build turns them into blanks. Some publishers withhold small figures so that no single employer can be identified (the Bureau of Labor Statistics does in its jobs by industry); those cells stay blank. A survey estimate whose 90% margin of error is more than 30% of the estimate is marked less reliable wherever it is shown. Figures that the observatory estimates are labeled as estimates.",
+  "definition": "A missing value is stored as null (a blank), never as zero. The Census Bureau fills empty survey cells with negative codes; the build turns them into blanks. Some publishers withhold small figures so that no single employer can be identified (the Bureau of Labor Statistics does in its jobs by industry); those cells stay blank. A survey estimate whose 90% margin of error is more than 30% of the estimate is marked less reliable wherever it is shown. Figures that the observatory estimates are labeled as estimates. Every blank, and every value of a special kind, takes one status from a single list, matched to the SDMX code list for observation status (version 2.3) where a code exists: withheld by the source (Q), does not apply (M), outside the source's area (L), too few observations (L), missing with no reason given (O), estimated (E), provisional (P), less reliable (U), partial (R), and at the limit or beyond, which has no SDMX code.",
   "unit": "Rule (no unit)",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -227,17 +241,17 @@
    "timeline": "static",
    "frequency": "Applies to every published file"
   },
-  "method": "acs_small.py turns every Census Bureau code at or below -222222222 into null, and a negative margin into null (docs/geography.md). A series gives the engine its 90% margins and says whether its source withholds small cells; the engine then labels less reliable values (docs/adding-data.md, section 6). Data check 4 (tests/data_checks.js) requires every value to be a number or a blank, and check 1 is not applied where the source withholds small figures.",
+  "method": "acs_small.py turns every Census Bureau code at or below -222222222 into null, and a negative margin into null (docs/geography.md). A series gives the engine its 90% margins and says whether its source withholds small cells; the engine then labels less reliable values (docs/adding-data.md, section 6). Data check 4 (tests/data_checks.js) requires every value to be a number or a blank, and check 1 is not applied where the source withholds small figures. The list of statuses is dictionary_src/value_status.json; each reason a series gives for its blanks is tied to a status there, and the standards check (node tests/data_standards.js --check) fails on a reason that has none. The Data management page shows the list and how many series take each status. A map shows the reason a series gives for a blank, or \"No data\" when it gives none; a file saved from a page leaves the cell empty and names, in its block of sources, the status of each kind of blank cell and what it means, in the same words.",
   "sources": [
    "acs5",
    "bls_qcew",
    "fpr_twin"
   ],
-  "source_detail": "US Census Bureau, American Community Survey 5-year estimates (codes for empty values, margins of error at 90% confidence); BLS QCEW (withheld figures); PR Data Observatory, docs/geography.md and docs/data-management.md.",
+  "source_detail": "US Census Bureau, American Community Survey 5-year estimates (codes for empty values, margins of error at 90% confidence); BLS QCEW (withheld figures); PR Data Observatory, docs/geography.md and docs/data-management.md. SDMX Global Registry, code list CL_OBS_STATUS version 2.3 (read 2026-12-14).",
   "how_to_read": "Do not read a blank as zero. A total over a column with blanks is short; the observatory leaves out the figure of a group of municipios when one of them has no value.",
   "caveats": [
-   "Two distance fields hold a number that is not a distance. In the distances from a place to its nearest transit stop, 99,999 meters means beyond the search limit. The distance from a block to its nearest stop is capped: 9,999 means 9,999 meters or more.",
-   "The reason a value is blank is recorded in different fields for different sources, and not every blank says why."
+   "A blank can be a limit rather than a missing figure. The distances from a place to its nearest transit stop and from a block to its nearest scheduled stop are blank beyond the search limit (more than 1,000 m on foot, or 9,999 m or more in a straight line); the data contract says so for each field.",
+   "Not every series says why its blanks are blank. A blank with no stated reason has the status Missing; the Data management page counts them."
   ],
   "see_also": [
    "measures.margin_of_error",

@@ -9,6 +9,7 @@ A new Overture release changes the places and nothing else, so this runs the pla
   meta.json             the place counts, the access summary, the Overture release and the day of its download (`places`); the label and the date
                         of the last full build stay, as with every other refresh unit
   tourism_supply.json, tourism_places.json   the Knowledge Area page "Tourism supply" (tourism_supply.py)
+  tourism_change.json   the release's counts by municipio and type, added to those of the earlier releases (tourism_change.py)
 
 Every other file stays as the last build or its own refresh wrote it. The stops, the operators and the roads are read from site/data as published
 (the nightly transit refresh keeps them current), the flood zones, protected areas, outlines, barrios and land-use plan from cache/ (downloaded when
@@ -30,6 +31,8 @@ import sys
 from collections import Counter
 from datetime import date
 from pathlib import Path
+
+import place_codes
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache"
@@ -57,6 +60,7 @@ def load(name):
 
 
 def dump(name, data):
+    data = place_codes.apply(name, data)   # the Census code beside each municipio name (place_codes.FILES)
     (OUT / name).write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  wrote {name}")
 
@@ -125,6 +129,10 @@ In data/places.json the field "source" names the contributor of each record.
 The full texts are in this folder: CDLA-Permissive-2.0.txt, Apache-2.0.txt and
 CC0-1.0.txt. Foursquare's notice is in FOURSQUARE-NOTICE.txt.
 
+One more file, data/private_schools.geojson, takes from these records only the
+point of each private school. Its fields "by" and "lic" name the contributor
+and the licence of the record.
+
 WHAT FOUNDATION FOR PUERTO RICO CHANGED
 
 - It kept only the records inside a box around Puerto Rico that fit its four
@@ -179,6 +187,10 @@ En data/places.json, el campo "source" nombra al contribuyente de cada
 registro. Los textos completos están en esta carpeta, en inglés, su idioma
 oficial: CDLA-Permissive-2.0.txt, Apache-2.0.txt y CC0-1.0.txt. El aviso de
 Foursquare está en FOURSQUARE-NOTICE.txt.
+
+Otro archivo, data/private_schools.geojson, toma de estos registros solo el
+punto de cada escuela privada. Sus campos "by" y "lic" nombran al
+contribuyente y la licencia del registro.
 
 QUÉ CAMBIÓ FOUNDATION FOR PUERTO RICO
 
@@ -356,6 +368,8 @@ def build(source=SOURCE, write=True, release=None, accessed=None):
     dump("meta.json", meta)
     write_notice(meta["places"])
     tourism_supply.build()
+    import tourism_change
+    tourism_change.record(release, accessed, len(raw["features"]), places)   # the dated count of this release, beside the earlier ones (decision 131, step 7)
     return {"places": rows, "stats": stats, "barrios": barrios, "meta": meta, "access": cols}
 
 

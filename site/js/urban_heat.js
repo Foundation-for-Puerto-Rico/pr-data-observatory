@@ -33,6 +33,9 @@
   const moeV = (k, i) => (D.moe[k] ? D.moe[k][i] : null);
   /** The rule of core/reliability.js: a margin of error above 30% of the estimate, or any margin on an estimate of zero. */
   const unreliable = (v, m) => v != null && m != null && m > 0 && (v === 0 || m / Math.abs(v) > 0.3);
+  /** Its isWhole: a share of exactly 100% has no margin, and is not a sure value. */
+  const whole = (v, m, kind) => kind === 'p' && v === 100 && !(m > 0);
+  const why = (v, m, kind) => whole(v, m, kind) ? T('exactly 100%, with no margin of error') : T('margin of error above 30% of the estimate');
   const inMuni = (i) => !S.m || D.geo.muni[i] === S.m;
 
   function median(xs) { const s = xs.slice().sort((a, b) => a - b), h = s.length >> 1; return s.length ? (s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2) : null; }
@@ -64,8 +67,8 @@
     s += `<text transform="translate(14,${(Tp + H - B) / 2}) rotate(-90)" text-anchor="middle" class="axis">${esc(T(pl))}</text>`;
     const back = all.filter(i => !(S.m && inMuni(i))), front = S.m ? all.filter(inMuni) : [];
     const dot = (i, on) => {
-      const v = landV(S.l, i), w = peopleV(S.p, i), weak = unreliable(w, moeV(S.p, i));
-      const lab = T('{name} ({muni}): {land}; {people}', { name: D.geo.names[i], muni: D.geo.muni_names[D.geo.muni[i]], land: show(lk, v, ld), people: show(pk, w, pd) }) + (weak ? ' · ' + T('margin of error above 30% of the estimate') : '');
+      const v = landV(S.l, i), w = peopleV(S.p, i), weak = unreliable(w, moeV(S.p, i)) || whole(w, moeV(S.p, i), pk);
+      const lab = T('{name} ({muni}): {land}; {people}', { name: D.geo.names[i], muni: D.geo.muni_names[D.geo.muni[i]], land: show(lk, v, ld), people: show(pk, w, pd) }) + (weak ? ' · ' + why(w, moeV(S.p, i), pk) : '');
       return `<circle cx="${X(v).toFixed(1)}" cy="${Y(w).toFixed(1)}" r="${on ? 5.5 : 3.2}" fill="${weak ? '#fff' : on ? '#C8102E' : (S.m ? '#c9ced8' : '#205D7B')}" fill-opacity="${on || !S.m ? 0.85 : 0.6}" stroke="${on ? '#7a0a1c' : (S.m ? '#aab1bd' : '#205D7B')}" stroke-width="${weak ? 1.2 : 0.6}"><title>${esc(lab)}</title></circle>`;
     };
     back.forEach(i => { s += dot(i, false); }); front.forEach(i => { s += dot(i, true); });
@@ -95,9 +98,9 @@
     const v = val(k, i);
     if (k === 'name' || k === 'muni') return `<td>${esc(v)}</td>`;
     if (k === 'pop') return `<td class="num">${esc(fmt(v))}</td>`;
-    const d = def(LAND, k) || def(PEOPLE, k), m = moeV(k, i), weak = unreliable(v, m);
+    const d = def(LAND, k) || def(PEOPLE, k), m = moeV(k, i), weak = unreliable(v, m) || whole(v, m, d[2]);
     const txt = v == null ? '—' : fmt(v, d[3]) + (m != null && v != null ? ` ± ${fmt(m, d[3])}` : '');
-    return `<td class="num${weak ? ' weak' : ''}"${weak ? ` title="${esc(T('margin of error above 30% of the estimate'))}"` : ''}>${esc(txt)}</td>`;
+    return `<td class="num${weak ? ' weak' : ''}"${weak ? ` title="${esc(why(v, m, d[2]))}"` : ''}>${esc(txt)}</td>`;
   }
   function drawTable() {
     const [key, dir] = S.sort, rows = D.geo.ids.map((_, i) => i).filter(inMuni).sort((a, b) => {
@@ -109,7 +112,7 @@
     const head = COLS.map(([k, l]) => `<th scope="col"${['name', 'muni'].includes(k) ? '' : ' class="num"'} aria-sort="${k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" data-k="${k}">${esc(T(l))}</button></th>`).join('');
     const body = rows.map(i => `<tr>${COLS.map(([k]) => cell(k, i)).join('')}</tr>`).join('');
     $('#uhTable').innerHTML = `<table class="pm-table uh-table"><caption class="sr-only">${esc(T('Barrios: surface heat, greenness and residents, side by side'))}</caption><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
-    $('#uhCount').textContent = T('{n} barrios. Values in italics have a margin of error above 30% of the estimate; ± is the margin of error at 90% confidence.', { n: fmt(rows.length) });
+    $('#uhCount').textContent = T('{n} barrios. Values in italics have a margin of error above 30% of the estimate, or are exactly 100% with no margin; ± is the margin of error at 90% confidence.', { n: fmt(rows.length) });
   }
 
   // ── The grid of rank correlations across all barrios (from the data file) ──
@@ -154,5 +157,5 @@
     $('#uhCsv').addEventListener('click', csv);
     drawGrid(); render();
   }
-  root.UrbanHeat = { spearman, median, unreliable };   // for tests/urban_heat.test.js
+  root.UrbanHeat = { spearman, median, unreliable, whole };   // for tests/urban_heat.test.js
 })(typeof window !== 'undefined' ? window : globalThis);

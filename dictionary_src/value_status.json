@@ -1,0 +1,105 @@
+{
+ "about": "The one list of value statuses (decision 135, step 6; docs/data-standards.md, rule 8). A status says why a value is blank, or what kind of value it is. Each one is matched to the SDMX code list for observation status where a code exists. blank_reasons ties each reason a series gives for its blanks (its noValue) to a status; node tests/data_standards.js --check fails on a reason that is not here.",
+ "sdmx": {
+  "list": "SDMX:CL_OBS_STATUS(2.3)",
+  "name": "Code list for Observation Status",
+  "url": "https://registry.sdmx.org/ws/public/sdmxapi/rest/codelist/SDMX/CL_OBS_STATUS/latest?format=sdmx-json",
+  "confidentiality": "SDMX:CL_CONF_STATUS(1.4)",
+  "read": "2026-12-14"
+ },
+ "statuses": [
+  {
+   "id": "withheld",
+   "sdmx": "Q",
+   "sdmx_conf": "A",
+   "blank": true,
+   "name": {"en": "Withheld by the source", "es": "Retenido por la fuente"},
+   "means": {"en": "The source has the figure but does not publish it, so that no person, employer or farm can be identified: usually a small count.", "es": "La fuente tiene la cifra pero no la publica, para que no se pueda identificar a una persona, un patrono o una finca: casi siempre es un conteo pequeño."}
+  },
+  {
+   "id": "not_applicable",
+   "sdmx": "M",
+   "blank": true,
+   "name": {"en": "Does not apply", "es": "No aplica"},
+   "means": {"en": "The figure cannot exist for this place: there is nothing to measure, or the source measures it at another level.", "es": "La cifra no puede existir para este lugar: no hay nada que medir, o la fuente la mide en otro nivel."}
+  },
+  {
+   "id": "not_covered",
+   "sdmx": "L",
+   "blank": true,
+   "name": {"en": "Outside the source's area", "es": "Fuera del área de la fuente"},
+   "means": {"en": "The place exists but the source did not cover it, for example a map of the main island only.", "es": "El lugar existe, pero la fuente no lo cubrió; por ejemplo, un mapa solo de la isla grande."}
+  },
+  {
+   "id": "too_few_observations",
+   "sdmx": "L",
+   "blank": true,
+   "name": {"en": "Too few observations", "es": "Muy pocas observaciones"},
+   "means": {"en": "The source looked but saw too little to give a figure, for example too few satellite views without clouds.", "es": "La fuente observó, pero vio muy poco para dar una cifra; por ejemplo, muy pocas vistas de satélite sin nubes."}
+  },
+  {
+   "id": "missing",
+   "sdmx": "O",
+   "blank": true,
+   "name": {"en": "Missing", "es": "Falta"},
+   "means": {"en": "There is no figure, and the source gives no reason.", "es": "No hay cifra, y la fuente no da la razón."}
+  },
+  {
+   "id": "estimated",
+   "sdmx": "E",
+   "blank": false,
+   "name": {"en": "Estimated", "es": "Estimado"},
+   "means": {"en": "The value is worked out from other figures or from a model, not counted directly.", "es": "El valor se calcula a partir de otras cifras o de un modelo; no se contó directamente."}
+  },
+  {
+   "id": "provisional",
+   "sdmx": "P",
+   "blank": false,
+   "name": {"en": "Provisional", "es": "Provisional"},
+   "means": {"en": "The source expects to revise the value.", "es": "La fuente espera revisar el valor."}
+  },
+  {
+   "id": "low_reliability",
+   "sdmx": "U",
+   "blank": false,
+   "name": {"en": "Less reliable", "es": "Menos confiable"},
+   "means": {"en": "The value exists but is uncertain: for a survey estimate, its 90% margin of error is more than 30% of the estimate.", "es": "El valor existe, pero es incierto: en un estimado de encuesta, su margen de error al 90% es más del 30% del estimado."}
+  },
+  {
+   "id": "partial",
+   "sdmx": "R",
+   "blank": false,
+   "name": {"en": "Partial", "es": "Parcial"},
+   "means": {"en": "The value leaves out part of what it names, for example an island total that lacks some municipios.", "es": "El valor deja fuera parte de lo que nombra; por ejemplo, un total de la isla al que le faltan algunos municipios."}
+  },
+  {
+   "id": "capped",
+   "sdmx": null,
+   "blank": false,
+   "name": {"en": "At the limit or beyond", "es": "En el límite o más allá"},
+   "means": {"en": "The value is a limit: the true figure is that much or more, for example a distance beyond the search limit. SDMX has no code for it.", "es": "El valor es un límite: la cifra real es esa o mayor; por ejemplo, una distancia más allá del límite de búsqueda. SDMX no tiene un código para esto."}
+  }
+ ],
+ "blank_reasons": {
+  "Fewer than 10 deaths": "withheld",
+  "Fewer than 20 deaths": "withheld",
+  "CMS left out the count (1 to 10 opioid claims)": "withheld",
+  "CMS left out the count (1 to 10 long-acting claims)": "withheld",
+  "CMS left out the count (1 to 10)": "withheld",
+  "Withheld by USDA": "withheld",
+  "No area shortage designation": "not_applicable",
+  "No road path to a general hospital (an island the roads do not reach, or no road within 2 km)": "not_applicable",
+  "No residents within a 400 m walk of a current stop": "not_applicable",
+  "Ranked among barrios only: shown by barrio": "not_applicable",
+  "Not mapped: the USGS susceptibility map covers the main island only": "not_covered",
+  "Too few cloud-free Landsat views": "too_few_observations",
+  "Too few cloud-free Sentinel-2 views": "too_few_observations",
+  "Too few cloud-free ECOSTRESS night views": "too_few_observations"
+ },
+ "series_marks": {
+  "tag:estimate": "estimated",
+  "tag:near real time": "provisional",
+  "moe": "low_reliability",
+  "prPartial": "partial"
+ }
+}

@@ -88,6 +88,14 @@ report is headed "Source terms".
   only remembers which changes and failures were already announced: a changed page or a page that starts failing notifies once.
 - **The clock.** The report lists the checks of terms that have run out or run out within 60 days. The contract fails once a check is
   older than 12 months, so these are the ones to read first.
+
+### Credentials: the day each one runs out
+
+The same run reads the register of credentials (`dictionary_src/credentials.json`; `docs/governance.md`, rule 4.8). A key or token that runs
+out within 30 days, or has run out, is listed under "Credentials", once for each day it runs out. Renew it as its guide says, set the new value
+in the GitHub secret, and record the new day in the register. A credential that runs out stops only the refresh that uses it.
+
+The rebuilds that run on a person's computer, and what that computer needs, are in `docs/local-rebuilds.md`.
 - **Time.** The watch stops after 8 minutes and starts the next day with the pages it checked longest ago.
 
 What a person does when a terms page changed, or a check runs out:
@@ -135,6 +143,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | BLS consumer prices (CPI) | every 30 days | Jan | by hand (local) | after a person reviews it |
 | USAspending federal awards | every 30 days | Nov | by hand (local) | after a person reviews it |
 | OpenFEMA assistance | every 30 days | — | by hand (local) | after a person reviews it |
+| OpenFEMA Housing Assistance (owners and renters) | every 30 days | Sep, Oct, Nov | automatic | after a person reviews it |
 | Federal Audit Clearinghouse single audits | every 30 days | — | by hand (local) | after a person reviews it |
 | CDFI Fund New Markets Tax Credit public data release | every 30 days | Jul, Aug | by hand (local) | after a person reviews it |
 | Police Type I crimes (December reports) | every 30 days | Jan, Feb, Mar | by hand (local) | after a person reviews it |
@@ -163,9 +172,14 @@ A source is checked daily during the months a release is expected, and otherwise
 | BTS ferry census (NCFO) | every 30 days | — | automatic after a code edit | after a person reviews it |
 | WCRP Risk and Vulnerability Indicators (ArcGIS, PlanningCDBG) | every 30 days | — | by hand (local) | after a person reviews it |
 | HUD public housing developments | every 7 days | — | automatic | after a person reviews it |
+| HUD assisted multifamily properties | every 7 days | — | automatic | after a person reviews it |
+| HUD Qualified Census Tracts | every 30 days | Sep, Oct, Nov | automatic | after a person reviews it |
+| CDFI Fund NMTC low-income communities | every 30 days | — | automatic | after a person reviews it |
+| USDA Rural Development active rural rental projects | every 30 days | — | automatic | after a person reviews it |
 | HUD LIHTC database (tax credit housing projects) | every 7 days | — | automatic | after a person reviews it |
 | USGS structures (fire and EMS stations) | every 30 days | — | automatic | when the checks pass |
 | USAC E-Rate entities (libraries) | every 7 days | — | automatic | when the checks pass |
+| USAC E-Rate requests (private schools) | every 30 days | Mar, Apr, May | by hand (local) | after a person reviews it |
 | IRS exempt organizations (EO BMF, Puerto Rico) | every 14 days | — | automatic | when the checks pass |
 | EPA Toxics Release Inventory (Puerto Rico file) | every 30 days | Jul, Aug, Sep, Oct | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |
 | EPA Facility Registry Service (RMP and NPL) | every 30 days | — | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |
@@ -214,6 +228,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | Puerto Rico Tourism Company room inventory (through FPR's VEP model) | with the VEP model | — | automatic | after a person reviews it |
 | BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
+| Impact Observatory 10 m land cover (yearly maps) | every 30 days | Jan, Feb | by hand (local) after a code edit | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |
@@ -223,6 +238,10 @@ A source is checked daily during the months a release is expected, and otherwise
 | Comptroller municipal statistics (workbook Banco Central Municipios) | every 90 days | — | by hand (local) | after a person reviews it |
 | Department of Education school profile: CRECE results by municipio | every 90 days | — | by hand (local) | after a person reviews it |
 | Federal Judicial Center Integrated Database: civil cases | every 90 days | Jan, Feb, Mar | by hand (local) after a code edit | after a person reviews it |
+| Energy Bureau orders on the bill's factors (NEPR-MI-2020-0001) | every 30 days | Mar, Jun, Sep, Dec | by hand (local) | after a person reviews it |
+| EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4) | every 30 days | Oct, Nov | by hand (local) | after a person reviews it |
+| EIA Brent spot price, monthly | every 30 days | — | by hand (local) | after a person reviews it |
+| USACE National Inventory of Dams | every 30 days | — | automatic | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

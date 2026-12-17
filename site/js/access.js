@@ -5,26 +5,28 @@
 // ── Access of tourism places to transport (access.py; docs/visitor-transport-access-2026-10.md) ──
 // place_access.json holds one value per place, in the order of places.json: ts_m (meters, straight line, to the nearest stop with a current timetable),
 // ts_calls (weekday departures at the busiest such stop within 400 m; 0 = none) and ts_we (1 = Saturday, 2 = Sunday service at those stops),
-// and the same three by walking along mapped roads: tw_m (99,999 past walk_bound_m), tw_calls, tw_we, with tw_straight listing the places that have no
+// and the same three by walking along mapped roads: tw_m, tw_calls, tw_we, with a blank ts_m or tw_m meaning more than walk_bound_m (status "capped",
+// docs/data-standards.md, rule 8: read here as Infinity, so it is never near and its class is the far one), with tw_straight listing the places that have no
 // mapped road within 150 m and keep their straight-line values (walknet.py). The classes use walking when the file has it. Everything is schedule-based:
 // no real-time data, and públicos, taxis and ride-hailing are in no timetable. The road map has no footpaths, so a walk is an estimate.
 const ACCESS = { near: 400, far: 800, frequent: 20, bound: 1000 };
 // places_privacy.py: a withheld place (a home, a holiday rental, housing, an address, a care service) has no name or point; it is counted, never drawn or listed
 const placeDrawn = p => p.lat != null && p.lng != null && !p.withheld;
 const fetchAccess = () => fetchJson('data/place_access.json').catch(() => null);
+const beyond = (v) => v == null ? Infinity : v;   // a blank distance is beyond the limit (status "capped"), never 0
 function attachAccess(places, access, meta) {   // joins the columns to the places; null (and the old "any mapped stop" badge) when the two files do not belong together
   const ok = access && access.n === places.length && (!meta || !meta.generated_at || access.built === meta.generated_at);
   if (access && !ok) console.warn('place_access.json does not match places.json; the access profile is not shown.');
   if (!ok) return null;
-  places.forEach((p, i) => { p.ts_m = access.ts_m[i]; p.ts_calls = access.ts_calls[i]; p.ts_we = access.ts_we[i]; });
+  places.forEach((p, i) => { p.ts_m = beyond(access.ts_m[i]); p.ts_calls = access.ts_calls[i]; p.ts_we = access.ts_we[i]; });
   if (Array.isArray(access.tw_m) && access.tw_m.length === places.length) {   // walking along mapped roads (an older file has none: the straight line stays)
-    places.forEach((p, i) => { p.tw_m = access.tw_m[i]; p.tw_calls = access.tw_calls[i]; p.tw_we = access.tw_we[i]; });
+    places.forEach((p, i) => { p.tw_m = beyond(access.tw_m[i]); p.tw_calls = access.tw_calls[i]; p.tw_we = access.tw_we[i]; });
     (access.tw_straight || []).forEach(i => { if (places[i]) places[i].tw_straight = true; });
     if (access.walk_bound_m) ACCESS.bound = access.walk_bound_m;
   }
   return access;
 }
-const distText = (m) => m < 1000 ? m + ' m' : (m / 1000).toFixed(1) + ' km';
+const distText = (m) => !isFinite(m) ? '> ' + distText(ACCESS.bound) : m < 1000 ? m + ' m' : (m / 1000).toFixed(1) + ' km';
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const walkM = p => p.tw_m ?? p.ts_m;   // the distance the classes and shares use: walking when published, else the straight line
 const walkCalls = p => p.tw_m != null ? p.tw_calls : p.ts_calls;

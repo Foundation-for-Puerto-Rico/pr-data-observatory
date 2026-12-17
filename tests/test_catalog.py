@@ -171,7 +171,7 @@ class PublishedCatalog(unittest.TestCase):
 
     def test_the_spanish_words_are_those_of_the_spanish_summaries(self):
         words = load(DATA / "catalog_es.json")["words_es"]
-        have = {e["id"]: e["plain_es"] for e in self.dict["entries"] if e.get("plain_es")}
+        have = {e["id"]: e["plain_es"] for e in self.dict["entries"] if e.get("plain_es") and not e["id"].startswith(("classes.", "compare."))}   # the lists of classes are not in the index
         self.assertEqual(set(words), {i for i, t in have.items() if catalog.es_words(t)})
         self.assertIn("pobreza", words["housing.poverty_pct"].split(), "a Spanish page finds the poverty rate by its Spanish summary")
 
@@ -226,10 +226,11 @@ class PublishedCatalog(unittest.TestCase):
 
     def test_index_rows_are_the_dictionary_entries(self):
         fields, rows = self.cat["index"]["fields"], self.cat["index"]["rows"]
-        self.assertEqual(len(rows), len(self.dict["entries"]))
+        listed = [e for e in self.dict["entries"] if not e["id"].startswith(("classes.", "compare."))]   # the lists of classes and the subjects (comparisons.py) (classifications.py) describe codes, not datasets: the index leaves them out
+        self.assertEqual(len(rows), len(listed))
         ids = [r[fields.index("id")] for r in rows]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(set(ids), {e["id"] for e in self.dict["entries"]})
+        self.assertEqual(set(ids), {e["id"] for e in listed})
         self.assertTrue(all(len(r) == len(fields) for r in rows))
 
     def test_ways_onto_the_map_point_at_things_that_exist(self):
@@ -237,7 +238,7 @@ class PublishedCatalog(unittest.TestCase):
         adapters = (ROOT / "site" / "js" / "core" / "adapters.js").read_text(encoding="utf-8")
         layer_keys = set(re.findall(r"(\w+): '(?:ly\w+|walkRings)'", app))
         series = set()
-        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "heart_stroke_series.json", "deaths_cause_series.json", "substance_deaths_series.json", "opioid_prescribing_series.json", "turnout_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "agriculture_series.json", "conditions_series.json", "landslide_series.json", "critical_habitat_series.json", "wcrp_rvi_barrio.json"):
+        for f in ("housing_series.json", "economy_series.json", "health_series.json", "population_series.json", "commuting_series.json", "svi_series.json", "facility_exposure_series.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "essentials_series.json", "cutoff_series.json", "jobs_reach_series.json", "netmig_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "heart_stroke_series.json", "deaths_cause_series.json", "substance_deaths_series.json", "opioid_prescribing_series.json", "turnout_series.json", "education_series.json", "labor_sex_series.json", "nightlights_series.json", "broadband_series.json", "energy_series.json", "traffic_series.json", "crashes_series.json", "heat_series.json", "vegetation_series.json", "buildings_series.json", "fires_series.json", "landcover_series.json", "night_heat_series.json", "climb_series.json", "slope_series.json", "medicare_series.json", "care_series.json", "bridges_series.json", "infrastructure_series.json", "environment_series.json", "hazard_series.json", "gateway_series.json", "facility_series.json", "community_series.json", "nonprofit_series.json", "agriculture_series.json", "conditions_series.json", "landslide_series.json", "critical_habitat_series.json", "wcrp_rvi_barrio.json"):
             series |= {v["key"] for v in load(DATA / f)["vars"]}
         series |= {f"exp_{k}_{m}" for k in load(DATA / "exposure_municipio.json")["vars"] for m in ("pop", "hu")}   # the exposure series: datasets the layer engine builds from exposure_municipio.json (site/js/core/adapters.js)
         snap = set(re.findall(r"^    \{ key: '(\w+)'", adapters[adapters.index("const SNAPSHOT_FIELDS"):adapters.index("const SNAPSHOT_SOURCES")], re.M))   # one-period datasets from municipalities.json
@@ -305,8 +306,8 @@ class PublishedCatalog(unittest.TestCase):
         whole catalog 100-200 KB; since the index left it, the first read has a budget of its own, so that growing past it is a decision (docs/performance.md)."""
         raw = (DATA / "catalog.json").read_bytes()
         self.assertNotIn(b'"index"', raw, "the index of the dictionary is read on first use, from catalog_index.json")
-        self.assertLessEqual(len(raw), 36 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB; 34 KB until 2026-12-10, when tourism supply (#155) and critical habitat (#154) took it to 34,968 bytes
-        self.assertLessEqual(len(gzip.compress(raw, 6)), 10.5 * 1024)   # 10 KB until 2026-12-09, when the legislative districts file (decision 127) took it to 10.0 KB
+        self.assertLessEqual(len(raw), 37 * 1024)   # 32 KB until 2026-12-02, when the 15-minute reach page and its file took it to 32.1 KB; 34 KB until 2026-12-10, when tourism supply (#155) and critical habitat (#154) took it to 34,968 bytes; 36 KB until 2026-12-16, when the count of rows live in part for each domain of the wanted-data list (#228) took it to 36,896 bytes
+        self.assertLessEqual(len(gzip.compress(raw, 6)), 11 * 1024)   # 10 KB until 2026-12-09, when the legislative districts file (decision 127) took it to 10.0 KB; 10.5 KB until 2026-12-14, when the land cover files (decision 91, step B) took it to 10.5 KB; the electricity bill page (#168) and the wishlist reconciliation (#228) added to it the same day
 
     def test_the_files_read_on_first_use_stay_inside_their_budget(self):
         """The index (182 KB, 28 KB compressed on 2026-10-18; it grows by about 225 bytes, 35 compressed, for each dictionary entry) and the Spanish words (117 KB, 30 KB
@@ -314,8 +315,8 @@ class PublishedCatalog(unittest.TestCase):
         room for about two hundred more entries. On 2026-11-16 the index reached 256 KB raw (42.7 KB compressed) with the public schools layer (decision 107,
         step 3), so its raw budget is 288 KB; what a visitor downloads is the compressed size. On 2026-11-18 the Spanish words reached 40.1 KB compressed with the
         degrees entries (decision 107, step 7), so their compressed budget is 44 KB. On 2026-11-30 the index reached 48.1 KB compressed with the 25 agriculture entries
-        (docs/agriculture.md), so its compressed budget is 52 KB. On 2026-12-01 the index reached 293 KB raw (49.1 KB compressed) with the 16 deaths by cause entries (decision 114, step 3), so its raw budget is 320 KB. On 2026-12-04 the Spanish words reached 160.3 KB raw (41.0 KB compressed) with the election turnout entries (decision 119), so their raw budget is 176 KB. Both load on first use of the catalog's search, not with the map. On 2026-12-09 the index reached 52.2 KB compressed with the government health plan entries (docs/health-plan.md), so its compressed budget is 56 KB."""
-        for name, raw_kb, gz_kb in (("catalog_index.json", 320, 56), ("catalog_es.json", 176, 44)):
+        (docs/agriculture.md), so its compressed budget is 52 KB. On 2026-12-01 the index reached 293 KB raw (49.1 KB compressed) with the 16 deaths by cause entries (decision 114, step 3), so its raw budget is 320 KB. On 2026-12-04 the Spanish words reached 160.3 KB raw (41.0 KB compressed) with the election turnout entries (decision 119), so their raw budget is 176 KB. Both load on first use of the catalog's search, not with the map. On 2026-12-09 the index reached 52.2 KB compressed with the government health plan entries (docs/health-plan.md), so its compressed budget is 56 KB. On 2026-12-14 the index reached 320.1 KB raw (54.6 KB compressed) with the land cover entries (decision 91, step B), so its raw budget is 352 KB. On 2026-12-15 the index reached 57.0 KB compressed with the 18 entries of the files that had none (dictionary_src/entries/knowledge_files.json), so its compressed budget is 60 KB."""
+        for name, raw_kb, gz_kb in (("catalog_index.json", 352, 60), ("catalog_es.json", 176, 44)):
             raw = (DATA / name).read_bytes()
             self.assertLessEqual(len(raw), raw_kb * 1024, name)
             self.assertLessEqual(len(gzip.compress(raw, 6)), gz_kb * 1024, name)

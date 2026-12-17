@@ -27,6 +27,7 @@ import requests
 
 import environment_series as es
 import housing_series as hs
+import place_codes
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "earthquakes"
@@ -122,7 +123,7 @@ def dump(d):
 
 
 def build(refresh=False, check=False):
-    doc = assemble(years_rows(refresh=refresh, offline=check))
+    doc = place_codes.apply(OUT.name, assemble(years_rows(refresh=refresh, offline=check)))   # the Census code beside each municipio name (place_codes.py)
     if check:
         old = json.loads(OUT.read_text(encoding="utf-8"))
         old.pop("built", None)

@@ -44,6 +44,8 @@ LEVELS = {
 PROBE = 4 * 1024           # bytes read at each step of the search: a row is far shorter, and the read doubles when it is not
 SPAN = 32 * 1024           # the search stops when its window is this small and reads on from there
 READ = 64 * 1024           # the largest block read when streaming rows (reads start at PROBE and double)
+CONTROLLED = -555555555              # the code of a margin the Census Bureau does not print because it fixes the estimate to its own figure ("*****"): it says the margin may be treated as zero
+FIXED_TOTALS = {"B15002_001"}        # the totals housing_series.fixed_total treats that way: adults 25 and over
 NULL_AT_OR_BELOW = -222222222        # the Census Bureau's codes for "not computable", "no sample", "open-ended median" and the like
 CELL_RE = re.compile(r"^([A-Z0-9]+)_([EM])(\d+)$")
 FIRST_VINTAGE = 2021               # the first 5-year vintage published as table-based files (2019 and 2020 answer 404); earlier windows are per-sequence files this reader does not read
@@ -212,6 +214,21 @@ def margin(v):
     return int(x) if x == int(x) else x
 
 
+def check_fixed_total(cell, est, moe, where=""):
+    """Stops the reading when a total of FIXED_TOTALS has an estimate and no margin for a reason other than the code CONTROLLED. The caches keep None for every
+    negative code, so this is the only place where a fixed total can be told from a margin that is missing. est and moe are the file's own text."""
+    if cell in FIXED_TOTALS and estimate(est) is not None and margin(moe) is None and printed(moe) != CONTROLLED:
+        raise ValueError(f"{where} {cell}: the margin is {moe!r}, not the code of a total the Census Bureau fixes ({CONTROLLED}); it can't be treated as zero")
+
+
+def printed(v):
+    """The number in a cell as printed, a code included; None when there is none."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_rows(columns, lines, level):
     """{geoid: {"B25077_001": [estimate, margin]}} from data lines."""
     digits = LEVELS[level][1]
@@ -230,6 +247,8 @@ def parse_rows(columns, lines, level):
         f = line.decode("utf-8").split("|")
         if len(f) != len(columns):
             raise ValueError(f"a row has {len(f)} values, the header {len(columns)}")
+        for e, m, cid in cells:
+            check_fixed_total(cid, f[e], f[m] if m is not None else None, f[0])
         out[f[0][-digits:]] = {cid: [estimate(f[e]), margin(f[m]) if m is not None else None] for e, m, cid in cells}
     return out
 

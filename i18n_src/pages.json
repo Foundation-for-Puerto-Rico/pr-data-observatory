@@ -143,6 +143,15 @@
             "facilities.js"
           ]
         },
+        "points": {
+          "scopes": [
+            "points"
+          ],
+          "scripts": [
+            "core/area.js",
+            "points.js"
+          ]
+        },
         "catalog": {
           "scopes": [
             "catalog"
@@ -198,6 +207,14 @@
           ],
           "scripts": [
             "terrain.js"
+          ]
+        },
+        "landcover": {
+          "scopes": [
+            "landcover"
+          ],
+          "scripts": [
+            "landcover.js"
           ]
         },
         "glossary": {
@@ -546,6 +563,7 @@
         "core/datasets.js",
         "core/munifocus.js",
         "core/compare.js",
+        "core/panel.js",
         "compare.js",
         "chatboot.js"
       ],
@@ -742,6 +760,214 @@
           "scripts": [
             "core/glossary.js"
           ]
+        },
+        "kit": {
+          "scopes": [
+            "learn_kit"
+          ],
+          "scripts": [
+            "learn_kit.js"
+          ]
+        },
+        "shapes": {
+          "scopes": [
+            "learn_do_shapes"
+          ],
+          "scripts": [
+            "learn_do_shapes.js"
+          ]
+        },
+        "attributes": {
+          "scopes": [
+            "learn_do_attributes"
+          ],
+          "scripts": [
+            "learn_do_attributes.js"
+          ]
+        },
+        "relations": {
+          "scopes": [
+            "learn_do_relations"
+          ],
+          "scripts": [
+            "learn_do_relations.js"
+          ]
+        },
+        "classes": {
+          "scopes": [
+            "learn_do_classes"
+          ],
+          "scripts": [
+            "learn_do_classes.js"
+          ]
+        },
+        "rates": {
+          "scopes": [
+            "learn_do_rates"
+          ],
+          "scripts": [
+            "learn_do_rates.js"
+          ]
+        },
+        "sure": {
+          "scopes": [
+            "learn_do_sure"
+          ],
+          "scripts": [
+            "learn_do_sure.js"
+          ]
+        },
+        "stack": {
+          "scopes": [
+            "learn_do_stack"
+          ],
+          "scripts": [
+            "learn_do_stack.js"
+          ]
+        },
+        "pair": {
+          "scopes": [
+            "learn_do_pair"
+          ],
+          "scripts": [
+            "learn_do_pair.js"
+          ]
+        },
+        "relief": {
+          "scopes": [
+            "learn_do_relief"
+          ],
+          "scripts": [
+            "learn_do_relief.js"
+          ]
+        },
+        "count": {
+          "scopes": [
+            "learn_do_count"
+          ],
+          "scripts": [
+            "learn_do_count.js"
+          ]
+        },
+        "overlay": {
+          "scopes": [
+            "learn_do_overlay"
+          ],
+          "scripts": [
+            "learn_do_overlay.js"
+          ]
+        },
+        "near": {
+          "scopes": [
+            "learn_do_near"
+          ],
+          "scripts": [
+            "learn_do_near.js"
+          ]
+        },
+        "network": {
+          "scopes": [
+            "learn_do_network"
+          ],
+          "scripts": [
+            "learn_do_network.js"
+          ]
+        },
+        "between": {
+          "scopes": [
+            "learn_do_between"
+          ],
+          "scripts": [
+            "learn_do_between.js"
+          ]
+        },
+        "concentrate": {
+          "scopes": [
+            "learn_do_concentrate"
+          ],
+          "scripts": [
+            "learn_do_concentrate.js"
+          ]
+        },
+        "conditions": {
+          "scopes": [
+            "learn_do_conditions"
+          ],
+          "scripts": [
+            "learn_do_conditions.js"
+          ]
+        },
+        "regions": {
+          "scopes": [
+            "learn_do_regions"
+          ],
+          "scripts": [
+            "learn_do_regions.js"
+          ]
+        },
+        "years": {
+          "scopes": [
+            "learn_do_years"
+          ],
+          "scripts": [
+            "learn_do_years.js"
+          ]
+        },
+        "areasize": {
+          "scopes": [
+            "learn_do_areasize"
+          ],
+          "scripts": [
+            "learn_do_areasize.js"
+          ]
+        },
+        "cause": {
+          "scopes": [
+            "learn_do_cause"
+          ],
+          "scripts": [
+            "learn_do_cause.js"
+          ]
+        },
+        "leftout": {
+          "scopes": [
+            "learn_do_leftout"
+          ],
+          "scripts": [
+            "learn_do_leftout.js"
+          ]
+        },
+        "source": {
+          "scopes": [
+            "learn_do_source"
+          ],
+          "scripts": [
+            "learn_do_source.js"
+          ]
+        },
+        "owndata": {
+          "scopes": [
+            "learn_do_owndata"
+          ],
+          "scripts": [
+            "learn_do_owndata.js"
+          ]
+        },
+        "qgis": {
+          "scopes": [
+            "learn_do_qgis"
+          ],
+          "scripts": [
+            "learn_do_qgis.js"
+          ]
+        },
+        "workflow": {
+          "scopes": [
+            "learn_do_workflow"
+          ],
+          "scripts": [
+            "learn_do_workflow.js"
+          ]
         }
       }
     },
@@ -887,6 +1113,33 @@
         "common.js",
         "core/knowledge.js",
         "landslides.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "act60": {
+      "file": "act60.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "act60",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
         "chatboot.js"
       ],
       "pick": [
@@ -1366,6 +1619,7 @@
       "scopes": [
         "common",
         "workspace_pages",
+        "workflows",
         "chat"
       ],
       "scripts": [
@@ -1374,7 +1628,8 @@
         "chatboot.js"
       ],
       "pick": [
-        "chat"
+        "chat",
+        "workspace_pages"
       ],
       "modules": {
         "glossary": {
@@ -1630,6 +1885,34 @@
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "electricitybill": {
+      "file": "electricity-bill.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "electricity_bill",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "electricity_bill_page.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2217,6 +2500,33 @@
     },
     {
       "file": "slope_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "landcover_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],

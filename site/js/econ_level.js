@@ -16,8 +16,9 @@ const EconLevel = (() => {
     const manual = L.classes === 'manual' ? Core.classify.parseBreaks(L.breaks, 5) : null, fifths = !manual && EC.V[L.key].fifths && s.meta.norm !== 'pctile';
     // a WCRP vulnerability index is drawn by its ranks, the fifths of the index (0-20 is rank 1 ... above 80 is rank 5), whatever the class method, unless a person types limits
     const b = Core.classify.make(pool, fifths ? { method: 'manual', k: 5, edges: [20, 40, 60, 80] } : { method: manual ? 'manual' : L.classes === 'manual' ? 'quantile' : L.classes, k: 5, edges: manual });
-    const weak = s.values.map((v, i) => v != null && s.moe && s.moe[i] != null && Core.reliability.isUnreliable(v, s.moe[i]));
-    return { s, by, b, cols: E.ramp(L), weak, fifths };
+    const R = Core.reliability, has = (f) => s.values.map((v, i) => !!s.moe && v != null && f(v, s.moe[i]));   // a percentile carries no margins (s.moe is null): nothing to mark
+    const wide = has(R.isUnreliable), whole = has((v, m) => R.isWhole(v, m, EC.V[L.key].unit)), weak = wide.map((x, i) => x || whole[i]), bare = has((v, m) => !(m > 0)).map((x, i) => x && !whole[i]);
+    return { s, by, b, cols: E.ramp(L), weak, wide, whole, bare, fifths };
   }
   const label = (s, i, f) => { const n = s.names && s.names[i]; return n ? (I18N.lang === 'es' ? n.es : n.en) : (f && f.properties.barrio) || s.ids[i]; };   // a barrio file without names: the outline's
   const RANKS = [TK('1 · Low'), TK('2 · Medium-low'), TK('3 · Medium'), TK('4 · Medium-high'), TK('5 · High')];   // the WCRP ranks: fifths of the index
@@ -36,7 +37,7 @@ const EconLevel = (() => {
       const v = c.s.values[i], m = c.s.moe && c.s.moe[i];
       const why = v == null && c.s.flags.why && c.s.flags.why[i];   // an empty barrio for its own reason (no residents) before the dataset's (not mapped)
       if (c.fifths) return `<b>${esc(label(c.s, i, f))}</b> · ${esc(f.properties.municipality || '')}<br>${v == null ? esc(T(why || 'No data')) : esc(T('Rank {rank} · index {value} of 100', { rank: T(RANKS[rankOf(v)]), value: fmt(v, 2) }))}`;
-      return `<b>${esc(label(c.s, i, f))}</b> · ${esc(f.properties.municipality || '')}<br>${why ? esc(T(why)) : v == null && st.nv ? esc(T(st.nv)) : esc(fmtV(c, v))}${m != null && c.s.meta.norm !== 'pctile' ? ` ± ${esc(fmtV(c, m))}` : ''}${c.weak[i] ? `<br><i>${esc(T('less reliable: the margin of error is above 30% of the estimate'))}</i>` : ''}`;
+      return `<b>${esc(label(c.s, i, f))}</b> · ${esc(f.properties.municipality || '')}<br>${why ? esc(T(why)) : v == null && st.nv ? esc(T(st.nv)) : esc(fmtV(c, v))}${m != null && c.s.meta.norm !== 'pctile' ? ` ± ${esc(fmtV(c, m))}` : ''}${c.weak[i] ? `<br><i>${esc(c.whole[i] ? T('less reliable: a share of exactly 100%, with no margin of error') : T('less reliable: the margin of error is above 30% of the estimate'))}</i>` : c.bare[i] ? `<br>${esc(T('no margin of error'))}` : ''}`;
     }, { sticky: true }) });
     map.getPane('econfill').style.pointerEvents = 'auto';   // the barrios answer hover with their own value; a click still reaches the map (bubbling)
     st.layer.setStyle(f => ({ color: '#fff', weight: .4, fillColor: colorOf(f.properties.geoid), fillOpacity: L.opacity }));
@@ -60,7 +61,7 @@ const EconLevel = (() => {
       + [...whyN].map(([w, k]) => `<div class="row"><span class="sw" style="background:${Core.palettes.NOVAL}"></span>${esc(T(w))}<small>${k}</small></div>`).join('')
       + `<div class="note">${esc(T('WCRP Risk and Vulnerability Indicators: each rank is a fifth of the barrios, 5 the most vulnerable. A rank compares barrios with each other; it is not a measure of need.'))} <a href="wcrp.html">${esc(T('How the index is built'))}</a></div></div>`;
     const lab = i => Core.classify.single(r.b, i) ? fmtV(r, r.b.edges[i]) : T('{from} to {to}', { from: fmtV(r, r.b.edges[i]), to: fmtV(r, r.b.edges[i + 1]) });   // a class of one value is named by it ("0.00%"); an empty one that ties leave is not shown
-    const weak = r.weak.filter(Boolean).length, asPub = (L.norm !== 'value' && L.norm !== 'pctile') || L.real;   // the barrio values are as published: no rescaling, no inflation adjustment
+    const [wide, whole, bare] = [r.wide, r.whole, r.bare].map(x => x.filter(Boolean).length), asPub = (L.norm !== 'value' && L.norm !== 'pctile') || L.real;   // the barrio values are as published: no rescaling, no inflation adjustment
     const y = r.s.meta.period, title = E.title({ ...L, norm: r.s.meta.norm, real: false }, y);
     // the period the barrio map shows, from the barrio series itself (acs_barrio.json starts later than the municipal series): a survey's five-year window named by its years, a snapshot,
     // or a year of a dataset that brings its own yearly barrio file (FCC broadband, night lights: no survey, no margin of error)
@@ -70,7 +71,9 @@ const EconLevel = (() => {
       + r.cols.map((c, i) => Core.classify.hidden(r.b, i) ? '' : `<div class="row"><span class="sw" style="background:${c}"></span>${esc(lab(i))}<small>${n[i]}</small></div>`).join('')
       + (nod ? `<div class="row"><span class="sw" style="background:${Core.palettes.NOVAL}"></span>${esc(v.noValue ? T(v.noValue) : T('No data'))}<small>${nod}</small></div>` : '')
       + [...whyN].map(([w, k]) => `<div class="row"><span class="sw" style="background:${Core.palettes.NOVAL}"></span>${esc(T(w))}<small>${k}</small></div>`).join('')
-      + (weak ? `<div class="row rel"><span class="sw hatch"></span>${esc(T('less reliable (margin of error above 30%)'))}<small>${weak}</small></div>` : '')
+      + (wide ? `<div class="row rel"><span class="sw hatch"></span>${esc(T('less reliable (margin of error above 30%)'))}<small>${wide}</small></div>` : '')
+      + (whole ? `<div class="row rel"><span class="sw hatch"></span>${esc(T('less reliable (exactly 100%, with no margin of error)'))}<small>${whole}</small></div>` : '')
+      + (bare ? `<div class="el-note">${esc(Core.reliability.bareNote(bare))}</div>` : '')
       + `<div class="note">${esc(win ? T('901 barrios, American Community Survey 5-year estimates. Hover a barrio for its value and margin of error. The workbench and the table still show the municipalities.') : T('901 barrios. Hover a barrio for its value. The workbench and the table still show the municipalities.'))}${!win && src.length ? ' ' + esc(T('Source: {source}', { source: src.join('; ') })) + '.' : ''}${!win && v.tag === 'estimate' ? ' ' + esc(T('The barrio values are estimates: the dataset\'s window says how they are made.')) : ''}${v.caution ? ' ' + esc(T(v.caution)) : ''}${asPub ? ' ' + esc(T('At the barrio level a value is shown as published or as a percentile.')) : ''}</div></div>`;
   }
   return { draw, legend, ensure };

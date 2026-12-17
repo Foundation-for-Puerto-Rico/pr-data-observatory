@@ -52,6 +52,7 @@
     E.out = (L) => norm.describe(E.V[L.key], L.norm);
     E.calc = (L, y, base = E.base) => norm.compute(E.V[L.key], L, y, E.ctx(base));
     E.fmt = (L, x, short) => format.value(E.V[L.key], E.out(L), x, short);
+    E.blanks = (keys) => [...new Set([].concat(keys).map(k => (E.V[k] || {}).noValue).filter(Boolean))];   // the reasons of these series for a blank, in English: a saved file names what they mean (js/download.js `blank`)
     E.missing = (L, i) => { const v = E.V[L.key]; return v && v.noValue && i !== E.geo.pr ? T(v.noValue) : null; };   // what an empty place means when the dataset says so (a shortage area: "No area shortage designation"); Puerto Rico is empty for another reason
     E.pool = (L, current) => {   // the values the classes are cut from: every year at once when the classes are held fixed, else the year shown; a layer of the grid
       const v = E.V[L.key], ys = L.fixed && !v.static ? v.ys : [current], out = [], inside = L.within && E.within && E.within.id === L.within ? E.within.idx : null;   // cut within a region: its municipios only
@@ -102,6 +103,13 @@
       return k === 'us_fiscal' ? T('federal fiscal year {year}', { year: lab }) : k === 'pr_fiscal' ? T('Puerto Rico fiscal year {year}', { year: lab }) : k === 'school' ? T('school year {year}', { year: lab }) : lab;
     };
     E.period = named;
+    /** What a dataset counts (jobs, residents, housing units), in the page's language: from series_counts.json, which the page sets on E.counted
+        when the legend first shows two layers (data standards, rule 12). Null until then, or when the dataset is not a count of something. */
+    E.counted = null;
+    E.counts = (key) => {
+      const c = E.counted, id = c && c.series && c.series[key], w = id && c.counted[id];
+      return w ? { id, name: w[lang()] || w.en } : null;
+    };
     /** The kind of period of a dataset, in words. */
     E.periodKind = (v) => {
       const t = v && v.time; if (!t) return '';

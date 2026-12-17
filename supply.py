@@ -24,6 +24,7 @@ import sys
 from datetime import date
 from pathlib import Path
 from statistics import median
+import header
 
 DATA = Path(__file__).resolve().parent / "site" / "data"
 DAYS = {"wk": ("trips.json", "weekday (typical Wednesday service)"), "sa": ("trips_sa.json", "Saturday"), "su": ("trips_su.json", "Sunday")}
@@ -137,7 +138,7 @@ def apply(data=DATA, today=None, write=True):
         old = json.loads(p.read_text(encoding="utf-8"))
     except FileNotFoundError:
         old = None
-    same = old is not None and {k: v for k, v in old.items() if k != "built"} == json.loads(json.dumps({k: v for k, v in doc.items() if k != "built"}))
+    same = old is not None and {k: v for k, v in header.bare(old).items() if k != "built"} == json.loads(json.dumps({k: v for k, v in doc.items() if k != "built"}))
     wk = doc["days"].get("wk", {})
     print(f"  supply: {len(wk.get('patterns', []))} weekday stop patterns, {len(wk.get('routes', []))} routes, {len(wk.get('stops', {}))} stops with departures"
           f"{'' if not wk.get('trips_without_stop_ids') else f'; {wk['trips_without_stop_ids']} trips without stop ids'}"

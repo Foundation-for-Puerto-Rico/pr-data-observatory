@@ -320,15 +320,17 @@ class Row(unittest.TestCase):
                 self.assertIn(c, pp.TRANSIT_CLASSES)
                 self.assertEqual((c < 800, c <= 800, c <= 400), (m < 800, m <= 800, near), (m, near))
             d = pp.coarse_distance(m)
-            self.assertIn(d, pp.DISTANCE_CLASSES + (99999,))
-            self.assertEqual((d <= 400, d <= 800, d <= 1000), (m <= 400, m <= 800, m <= 1000), m)
+            self.assertIn(d, pp.DISTANCE_CLASSES + (None,))   # None: beyond the walk bound, published as a blank (status "capped")
+            far = float("inf") if d is None else d
+            self.assertEqual((far <= 400, far <= 800, far <= 1000), (m <= 400, m <= 800, m <= 1000), m)
+        self.assertIsNone(pp.coarse_distance(None), "a blank stays blank")
         for n in range(0, 60):
             self.assertEqual((pp.coarse_calls(n) > 0, pp.coarse_calls(n) >= 20), (n > 0, n >= 20), n)
         rows = [{"withheld": "residence"}, {}, {"withheld": "address"}]
-        doc = {"cap_m": 99999, "walk_bound_m": 1000, "n": 3, "ts_m": [1500, 120, 650], "ts_calls": [0, 30, 12], "ts_we": [0, 3, 1],
+        doc = {"walk_bound_m": 1000, "n": 3, "ts_m": [1500, 120, 650], "ts_calls": [0, 30, 12], "ts_we": [0, 3, 1],
                "tw_m": [1500, 140, 900], "tw_calls": [0, 30, 12], "tw_we": [0, 3, 1], "tw_straight": [0]}
         pp.coarsen_columns(doc, rows)
-        self.assertEqual((doc["ts_m"], doc["tw_m"], doc["ts_calls"], doc["ts_we"]), ([99999, 120, 800], [99999, 140, 1000], [0, 30, 1], [0, 3, 1]))   # row 0 has no road nearby: its walk is the straight line
+        self.assertEqual((doc["ts_m"], doc["tw_m"], doc["ts_calls"], doc["ts_we"]), ([None, 120, 800], [None, 140, 1000], [0, 30, 1], [0, 3, 1]))   # row 0 has no road nearby: its walk is the straight line
         self.assertEqual(pp.column_problems(doc, rows), [])
         r = pp.public_row({**self.FULL, "withheld": "residence", "transit_m": 333, "transit_400m": True})
         self.assertEqual(r["transit_m"], 400)
@@ -426,10 +428,13 @@ class Published(unittest.TestCase):
 REGISTERS = ["site/data/" + f for f in ("gazetteer.json", "barrios.geojson", "comunidades.geojson", "public_housing.geojson", "housing.json", "municipios.geojson",
              "protected.geojson", "transport.json", "libraries.geojson", "historic_places.geojson", "town_halls.geojson", "fire_stations.geojson",
              "police_stations.geojson", "wcrp.geojson", "operators.json", "transit_routes.geojson", "geo/crosswalk.json",
-             "lihtc.geojson", "publicos.geojson", "visitor_lodging.json")] + ["wcrp_comunidades.csv"]
+             "lihtc.geojson", "publicos.geojson", "visitor_lodging.json",
+             "assisted_housing.geojson", "dams.geojson")] + ["wcrp_comunidades.csv"]
 # lihtc: HUD's register of tax credit housing; its care homes are never drawn (test_facilities). publicos: the route names of the público register name
 # the barrios and neighborhoods a route serves. visitor_lodging: the Tourism Company's inventory of endorsed lodging, which are public businesses
 # (both added 2026-12-11, with Overture release 2026-11-18.0).
+# assisted_housing: the HUD and USDA lists of assisted rental developments. dams: the National Inventory of Dams. Both added 2026-12-16: 11 withheld
+# listings have the name of one of these (10 developments and 1 dam, read one by one); none is the name of a person or of a private home.
 
 
 def ngrams(words, wanted, firsts, longest):
@@ -444,7 +449,22 @@ def ngrams(words, wanted, firsts, longest):
     return out
 
 
-@unittest.skipUnless(CACHE.exists(), "the Overture cache (cache/overture_pr_places.geojson) is not here")
+def cache_release():
+    """The Overture release of the local cache (its .state file), or None."""
+    try:
+        return json.loads(CACHE.with_name(CACHE.name + ".state").read_text(encoding="utf-8")).get("last_release")
+    except (OSError, ValueError):
+        return None
+
+
+def published_release():
+    """The Overture release the site publishes (tourism_supply.json)."""
+    return json.loads((ROOT / "site" / "data" / "tourism_supply.json").read_text(encoding="utf-8"))["sources"]["overture"]["release"]
+
+
+# The names are read from the cache: an older release than the published one reads today's drawn names against yesterday's withheld ones and fails on
+# names that are no longer withheld. Refresh the cache (places_refresh.py) to run it.
+@unittest.skipUnless(CACHE.exists() and cache_release() == published_release(), "the Overture cache (cache/overture_pr_places.geojson) is not here, or is not the published release")
 class HiddenNames(unittest.TestCase):
     """No tracked text file may hold the name of a withheld place: code, docs, tests, places_review.json, HANDOFF and the generated files refer to a
     withheld place by its Overture id only. The names come from the full rows of the cache, read and decided as build.py does."""
