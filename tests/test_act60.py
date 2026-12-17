@@ -28,7 +28,12 @@ class Act60(unittest.TestCase):
             self.assertIn(f"{by_measure['Corporate income tax']/by_measure['Total fiscal benefits including corporate tax']:.5%}", self.page)
 
     def test_summary_and_method_are_separate(self):
-        intro = self.page.split('<h1>')[1].split('</section>')[0]
+        annual = self.page.split('id="approvals"')[1].split('</table>')[0]
+        self.assertEqual(annual.count('<th scope="row">'), 7)
+        for total in ('0','1,413','1,724','1,015','1,244','1,452','874'):
+            self.assertIn(f'<strong>{total}</strong>', annual)
+        self.assertIn('Jan–Jul', annual)
+        intro = self.page.split('id="jobs">')[1].split('</section>')[0]
         self.assertIn('22,192', intro)
         self.assertIn('$47,248', intro)
         self.assertIn('$1.05 billion', intro)
@@ -39,7 +44,7 @@ class Act60(unittest.TestCase):
 
     def test_housing_context(self):
         housing = json.loads((SITE / 'data/housing_series.json').read_text('utf8'))
-        metrics = {v['key']: v['years']['2022'] for v in housing['vars']
+        metrics = {v['key']: v['years']['2024'] for v in housing['vars']
                    if v['key'] in ('max_affordable_loan', 'median_home_value')}
         table = self.page.split('id="housing-comparison"')[1].split('</table>')[0]
         self.assertEqual(table.count('<th scope="row">'), 78)

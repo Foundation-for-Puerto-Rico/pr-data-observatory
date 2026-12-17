@@ -18,7 +18,8 @@ sources = {
     'DDEC 2026-001': 'https://docs.pr.gov/files/DDEC/Aviso%20Pu%CC%81blico/Carta%20Circular%20DDEC%20N%C3%9AM.%202026-001%20%28OIN%29%20Donaciones%20IRI%20-%201.12.26.pdf',
     '38-2026': 'https://www.lexjuris.com/lexlex/Leyes2026/lexl2026038.htm',
     '60-2019': 'https://www.lexjuris.com/lexlex/Leyes2019/lexl2019060.htm',
-    'DDEC FY 2026': 'https://senado.pr.gov/document_vault/informes_agencia/DDEC---Informe-Anual-de-Incentivos-2026---Ley-60-2019.pdf#page=8',
+    'DDEC 2023–24': 'https://senado.pr.gov/document_vault/informes_agencia/DDEC---Informe-Anual-de-Incentivos-Ley-60-AF-2023--2024.pdf',
+    'DDEC FY 2026': 'https://senado.pr.gov/document_vault/informes_agencia/DDEC---Informe-Anual-de-Incentivos-2026---Ley-60-2019.pdf',
 }
 es = {}
 parts = []
@@ -70,8 +71,8 @@ head = head.replace('Prices in Puerto Rico and the United States, a five-year pr
 desc = head.split('name="description" content="')[1].split('"')[0]
 head = head.replace(desc, tr('Jobs, pay, taxes, property purchases and donations under Acts 20, 22 and 60 in Puerto Rico.',
                              'Empleos, salarios, contribuciones, compras de propiedades y donativos bajo las leyes 20, 22 y 60 en Puerto Rico.'))
-head = head.replace('inflation.css?v=4', 'act60.css?v=2').replace('"inflation"', '"act60"')
-head = head.replace('i18n.js?v=76', 'i18n.js?v=78')
+head = head.replace('inflation.css?v=4', 'act60.css?v=3').replace('"inflation"', '"act60"')
+head = head.replace('i18n.js?v=76', 'i18n.js?v=79')
 parts.append(head)
 for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','Employment and wages','Empleo y salarios'),
                             ('tax','Taxes','Contribuciones'),('people','Investor profile','Perfil de los inversionistas'),
@@ -81,11 +82,32 @@ for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','Employmen
 parts.append('</nav><main class="page act"><div class="note caution review-note" role="note" data-ka-note></div>')
 parts.append('<section class="hero" id="headline"><div class="eyebrow">' + tr('Puerto Rico · Acts 20 and 22', 'Puerto Rico · Leyes 20 y 22') + '</div>')
 parts.append('<h1>' + tr('Act 60 in Puerto Rico', 'Ley 60 en Puerto Rico') + '</h1>')
+# DDEC FY 2026, Annex A, figures A-1 and A-2, approved series only.
+approvals = [(2020,0,0),(2021,204,1209),(2022,746,978),(2023,483,532),
+             (2024,667,577),(2025,1065,387),(2026,507,367)]
+assert tuple(map(sum,zip(*(row[1:] for row in approvals)))) == (3672,4050)
+paragraph('In 2025, Puerto Rico approved 1,452 new decrees across two Act 60 programs. Export services accounted for 1,065 approvals, the highest annual count since 2020. Individual investors accounted for 387.',
+          'En 2025, Puerto Rico aprobó 1,452 decretos nuevos entre dos programas de la Ley 60. La exportación de servicios alcanzó su cifra anual más alta desde 2020 con 1,065 aprobaciones. Los inversionistas individuales recibieron 387.')
+parts.append('<h2>'+tr('New decrees approved by calendar year','Decretos nuevos aprobados por año natural')+'</h2>')
+parts.append('<table id="approvals"><thead><tr>'+''.join('<th scope="col">'+label+'</th>' for label in
+             [tr('Year','Año'),tr('Export services','Exportación de servicios'),tr('Individual investors','Inversionistas individuales'),'Total'])+'</tr></thead><tbody>')
+for year, export, investor in approvals:
+    period = '<br>'+tr('Jan–Jul','Ene–jul') if year == 2026 else ''
+    parts.append(f'<tr><th scope="row">{year}{period}</th>')
+    for count in (export, investor):
+        parts.append(f'<td>{count:,}<i aria-hidden="true" style="width:{count/1250:.2%}"></i></td>')
+    parts.append(f'<td><strong>{export+investor:,}</strong></td></tr>')
+parts.append('</tbody></table>')
+cite('DDEC FY 2026|16','DDEC FY 2026|17')
+paragraph('Both columns use the same scale. The 2020 zero covers the Incentives Portal only. Earlier systems still had pending cases. The 2026 figures cover January through July.',
+          'Las barras de ambas columnas usan la misma escala. El cero de 2020 corresponde al Portal de Incentivos. Ese año aún había trámites pendientes en sistemas anteriores. Las cifras de 2026 cubren enero a julio.', 'DDEC 2023–24|33','DDEC 2023–24|34','DDEC FY 2026|16')
+paragraph('The Department of Economic Development and Commerce (DDEC) counts approvals, including applications filed in earlier years. Recipients must still accept their decrees. The active count also reflects revocations and withdrawals.',
+          'El Departamento de Desarrollo Económico y Comercio (DDEC) cuenta las aprobaciones, incluidas las de solicitudes de años anteriores. Tras la aprobación, el beneficiario debe aceptar el decreto. Las revocaciones y renuncias también afectan el total vigente.', 'DDEC FY 2026|11','DDEC 2023–24|35')
+section('jobs', 'Employment and pay at export firms', 'Empleo y salarios en las empresas exportadoras')
 paragraph('In 2022, firms in Puerto Rico’s export services program reported 22,192 direct jobs at an average annual salary of $47,248. Estimated payroll totaled $1.05 billion.',
           'En 2022, las empresas acogidas al incentivo de exportación de servicios reportaron 22,192 empleos directos en Puerto Rico, con un salario anual promedio de $47,248 y una nómina estimada de $1,049 millones.', 'DDEC|18', 'GAO')
 paragraph('The former Act 20 covers export businesses. The former Act 22 covers individual investors. Some investors own participating firms, so the employment figures for the two programs overlap.',
           'La antigua Ley 20 cubre a las empresas exportadoras y la antigua Ley 22 a los inversionistas individuales. Algunos inversionistas son dueños de empresas acogidas al incentivo de exportación, por lo que ambos programas comparten parte del empleo reportado.', 'DDEC|19')
-section('jobs', 'Employment and pay at export firms', 'Empleo y salarios en las empresas exportadoras')
 paragraph('Between 2020 and 2022, the number of participating firms in the DDEC study rose from 1,605 to 2,725. Direct employment nearly doubled, while average annual pay rose by $4,307.',
           'Entre 2020 y 2022, el número de empresas participantes en el estudio del Departamento de Desarrollo Económico y Comercio (DDEC) pasó de 1,605 a 2,725. El empleo directo casi se duplicó y el salario anual promedio aumentó $4,307.', 'DDEC|18')
 parts.append('<div class="plots">')
@@ -150,6 +172,9 @@ paragraph('By December 2022, 500 beneficiaries had reported buying property sinc
           'Para diciembre de 2022, 500 beneficiarios habían informado compras de propiedades desde 2020. Por separado, el Centro de Periodismo Investigativo (CPI) vinculó 301 transacciones con 276 compradores o entidades por nombre. Los conteos pueden coincidir y hubo compras comerciales. Falta identificar cuántas viviendas distintas se compraron.', 'CPI 2022')
 paragraph('In the CPI sample, 46.9% of purchases fell between $25,000 and $499,000.',
           'En la muestra del CPI, el 46.9% de las compras correspondió a propiedades de entre $25,000 y $499,000.', 'CPI 2022')
+parts.append('<h3>'+tr('Property values reported by individual investors','Valor de las propiedades que declararon los inversionistas')+'</h3>')
+paragraph('For tax year 2024, Act 22 investors reported $8.14 billion in property across 2,858 cleaned records. The 2023 report covered 3,662 records and $12.61 billion. The reporting population changed. These totals measure declared property value and cannot establish how many homes investors bought or how prices changed.',
+          'En el año contributivo 2024, los inversionistas de la Ley 22 declararon propiedades por $8,140 millones en 2,858 registros depurados. En 2023, el DDEC contabilizó $12,610 millones en 3,662 registros. La cobertura varió entre años. El valor declarado de las propiedades no permite calcular cuántas viviendas compraron los inversionistas ni cómo cambiaron los precios.', 'DDEC 2023–24|82','DDEC 2023–24|85')
 parts.append('<details id="scenario"><summary>'+tr('FPR’s 0.3% housing inventory scenario', 'El escenario de FPR del 0.3% del inventario de viviendas')+'</summary>')
 paragraph('FPR extrapolated from incomplete filings. Its scenario assumed roughly 2,200 purchases below $250,000 and another 3,500 above that price. The authors estimated a share of about 0.3% of all housing units. These are assumptions about unobserved purchases. They cannot tell us the share of sales in a neighborhood in a given year.',
           'FPR hizo una proyección a partir de informes incompletos. Su escenario supuso unas 2,200 compras por debajo de $250,000 y otras 3,500 por encima. Los autores estimaron que representarían cerca del 0.3% del inventario de viviendas. El escenario incluye compras sin verificar y no permite calcular la proporción de ventas en un barrio durante un año.', 'FPR 2023|33')
@@ -159,12 +184,14 @@ paragraph('FPR highlights Dorado, Condado, Palmas del Mar, Guaynabo, Isla Verde 
           'FPR destaca Dorado, Condado, Palmas del Mar, Guaynabo, Isla Verde y el Viejo San Juan. Los autores prevén un efecto limitado en Puerto Rico en conjunto, aunque los precios podrían subir en zonas específicas. Los funcionarios municipales que entrevistó la GAO difirieron sobre la competencia por viviendas. Ninguna de las dos fuentes mide cuánto cambiaron los precios por la Ley 60.', 'FPR 2023|33','FPR 2023|34','GAO')
 parts.append('<h3>'+tr('Home values and household borrowing capacity', 'Valor de la vivienda y capacidad de financiamiento')+'</h3>')
 housing = json.loads((site / 'data/housing_series.json').read_text('utf8'))
-metrics = {v['key']: dict(zip(housing['geo']['names'], v['years']['2022'], strict=True))
-           for v in housing['vars'] if v['key'] in ('max_affordable_loan', 'median_home_value')}
+metrics = {v['key']: dict(zip(housing['geo']['names'], v['years']['2024'], strict=True))
+           for v in housing['vars'] if v['key'] in ('max_affordable_loan', 'median_home_value', 'median_gross_rent')}
 loans, values = metrics['max_affordable_loan'], metrics['median_home_value']
 gap = values['Puerto Rico'] - loans['Puerto Rico']
-paragraph(f'In Puerto Rico, median home value exceeded estimated borrowing capacity for a median-income household by ${gap:,.0f}. The five municipalities below include the areas FPR identified. These figures describe the broader housing market across each municipality.',
-          f'En Puerto Rico, el valor mediano de la vivienda superó por ${gap:,.0f} el préstamo estimado al alcance de un hogar con el ingreso mediano. La gráfica presenta los cinco municipios que incluyen las zonas identificadas por FPR. Las cifras describen el mercado de vivienda de cada municipio en su conjunto.')
+rents = metrics['median_gross_rent']
+rent_label = tr('Median monthly gross rent','Alquiler bruto mensual mediano')
+paragraph(f'In 2020–2024, median monthly gross rent in Puerto Rico was ${rents["Puerto Rico"]:,.0f}. Median home value exceeded estimated borrowing capacity for a median-income household by ${gap:,.0f}. The five municipalities below include the areas FPR identified. These figures describe the broader housing market across each municipality.',
+          f'En el periodo 2020–2024, el alquiler bruto mensual mediano en Puerto Rico fue de ${rents["Puerto Rico"]:,.0f}. El valor mediano de la vivienda superó por ${gap:,.0f} el préstamo estimado al alcance de un hogar con el ingreso mediano. La gráfica presenta los cinco municipios que incluyen las zonas identificadas por FPR. Las cifras describen el mercado de vivienda de cada municipio en su conjunto.')
 loan_label = tr('Estimated loan capacity','Préstamo estimado al alcance del hogar')
 value_label = tr('Median home value','Valor mediano de la vivienda')
 parts.append('<div class="loan-key"><span>'+loan_label+'</span><span>'+value_label+'</span></div>')
@@ -172,21 +199,21 @@ parts.append('<div class="loan-plot">')
 for name in ('Puerto Rico','Carolina','Dorado','Guaynabo','Humacao','San Juan'):
     parts.append(f'<div class="loan-row"><b>{name}</b><div>')
     for amount, label in [(loans[name], loan_label), (values[name], value_label)]:
-        assert 0 <= amount <= 200000
-        parts.append(f'<div class="loan-line"><i aria-hidden="true" style="width:{amount/200000:.3%}"></i>'
+        assert 0 <= amount <= 250000
+        parts.append(f'<div class="loan-line"><i aria-hidden="true" style="width:{amount/250000:.3%}"></i>'
                      f'<span class="loan-label">{label}</span><span>${amount:,.0f}</span></div>')
     parts.append('</div></div>')
 parts.append('</div>')
-paragraph('2018–2022 American Community Survey, tables B19013 and B25077. Bars run from $0 to $200,000. Owners estimated their home values. The loan model uses a 30-year term at 5%, reserving 30% of income for housing and about 78% of that budget for principal and interest. It excludes a down payment. Sampling uncertainty is not shown.',
-          'Encuesta sobre la Comunidad de 2018 a 2022, tablas B19013 y B25077. Las barras van de $0 a $200,000. Los dueños estimaron el valor de sus viviendas. El modelo usa un préstamo a 30 años al 5%, con el 30% del ingreso para vivienda y cerca del 78% de ese presupuesto para principal e intereses. Excluye el pronto. No se muestran los márgenes de error.')
+paragraph('2020–2024 American Community Survey, tables B19013, B25064 and B25077. Bars run from $0 to $250,000. Owners estimated their home values. The loan model uses a 30-year term at 5%, reserving 30% of income for housing and about 78% of that budget for principal and interest. It excludes a down payment. Sampling uncertainty is not shown.',
+          'Encuesta sobre la Comunidad de 2020 a 2024, tablas B19013, B25064 y B25077. Las barras van de $0 a $250,000. Los dueños estimaron el valor de sus viviendas. El modelo usa un préstamo a 30 años al 5%, con el 30% del ingreso para vivienda y cerca del 78% de ese presupuesto para principal e intereses. Excluye el pronto. No se muestran los márgenes de error.')
 parts.append('<div class="refs"><a href="housing.html#afford">'+tr('Housing study and method','Estudio de vivienda y método')+
              '</a> · <a href="data/housing_series.json">'+tr('Municipal data (JSON)','Datos municipales (JSON)')+'</a></div>')
 parts.append('<details><summary>'+tr('Housing figures for all 78 municipalities','Datos de vivienda de los 78 municipios')+'</summary>')
 parts.append('<div class="scroll" tabindex="0"><table id="housing-comparison"><thead><tr><th scope="col">'+
-             tr('Municipality','Municipio')+f'</th><th scope="col">{loan_label}</th><th scope="col">{value_label}</th></tr></thead><tbody>')
+             tr('Municipality','Municipio')+f'</th><th scope="col">{loan_label}</th><th scope="col">{value_label}</th><th scope="col">{rent_label}</th></tr></thead><tbody>')
 for name in housing['geo']['names']:
     if name != 'Puerto Rico':
-        parts.append(f'<tr><th scope="row">{escape(name)}</th><td>${loans[name]:,.0f}</td><td>${values[name]:,.0f}</td></tr>')
+        parts.append(f'<tr><th scope="row">{escape(name)}</th><td>${loans[name]:,.0f}</td><td>${values[name]:,.0f}</td><td>${rents[name]:,.0f}</td></tr>')
 parts.append('</tbody></table></div></details>')
 parts.append('<details><summary>'+tr('Geographic scope of the estimates', 'Alcance geográfico de los estimados')+'</summary>')
 paragraph('A share of Puerto Rico’s housing stock and a share of annual neighborhood sales measure different things. The latter requires verified purchases by beneficiaries and all residential sales in the same place and year. The published figures do not provide that breakdown.',
@@ -223,7 +250,7 @@ for en, spanish, body, translation, refs in [
     parts.append('</details>')
 section('sources','Data and sources','Datos y fuentes')
 paragraph('Foundation for Puerto Rico · PR Data Observatory · Act 60, December 2026. Employment and fiscal charts use DDEC’s 2024 evaluation of 2020–2022. The FY 2026 report tracks applications and defers economic results. No margins of error are supplied for these tables.',
-          'Foundation for Puerto Rico · Observatorio de Datos de Puerto Rico · Ley 60, diciembre de 2026. Las gráficas de empleo y contribuciones usan la evaluación de 2024 del DDEC para 2020–2022. El informe fiscal de 2026 presenta solicitudes y deja los resultados económicos para después. Las tablas no indican márgenes de error.', 'DDEC','DDEC FY 2026')
+          'Foundation for Puerto Rico · Observatorio de Datos de Puerto Rico · Ley 60, diciembre de 2026. Las gráficas de empleo y contribuciones usan la evaluación de 2024 del DDEC para 2020–2022. El informe fiscal de 2026 presenta solicitudes y deja los resultados económicos para después. Las tablas no indican márgenes de error.', 'DDEC','DDEC FY 2026|8')
 parts.append('<details><summary>'+tr('DDEC indicators by year','Indicadores del DDEC por año')+'</summary>')
 labels = [
     ('Export decree holders','Titulares de decretos de exportación'), ('Direct jobs','Empleos directos'),
