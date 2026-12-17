@@ -186,16 +186,24 @@ def probe(src, http, today=None, last=None):
     if kind == "walk":
         # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing.
         # "urls" lists more than one address for a period (EIA moves a month from xls/ to archive/xls/ when the next comes out): it exists if any answers.
-        period = last if last and len(last) == len(p["start"]) and last > p["start"] else p["start"]
-        newest = None
-        for _ in range(24):
-            if not any(exists(http, fill(u, period, today), p.get("ok")) for u in (p.get("urls") or [p["url"]])):
-                break
-            newest, period = period, step(period, p["step"])
-        else:
+        # When the newest period seen is missing now (the Census Bureau showed a 2021-2025 file for a while in December 2026, then closed it), the walk
+        # starts again from the schedule's start, and the answer goes back: the report shows it as a change for a person to read.
+        urls = p.get("urls") or [p["url"]]
+
+        def walk(period):
+            newest = None
+            for _ in range(24):
+                if not any(exists(http, fill(u, period, today), p.get("ok")) for u in urls):
+                    return newest
+                newest, period = period, step(period, p["step"])
             raise ProbeError(f"24 periods in a row exist after {p['start']}: the check cannot tell the newest; look at the source")
+
+        from_last = bool(last and len(last) == len(p["start"]) and last > p["start"])
+        newest = walk(last if from_last else p["start"])
+        if newest is None and from_last:
+            newest = walk(p["start"])
         if newest is None:
-            raise ProbeError(f"even {p['start']} is missing: the address may have moved ({answered(http, fill((p.get('urls') or [p['url']])[0], p['start'], today))})")
+            raise ProbeError(f"even {p['start']} is missing: the address may have moved ({answered(http, fill(urls[0], p['start'], today))})")
         return newest
     if kind == "json":
         vals = []
