@@ -231,6 +231,69 @@
   }
  },
  {
+  "id": "energy.reliability_page",
+  "name": "Electric service reliability (Knowledge Area data)",
+  "domain": "infrastructure.energy",
+  "domains": [
+   "infrastructure.energy"
+  ],
+  "group": "Electric service reliability page",
+  "kind": "table",
+  "value_type": "level",
+  "unit": "minutes and interruptions per customer, by month",
+  "added": "2026-12-14",
+  "plain": "The figures of the Electric service reliability page: how long and how often the power goes out in Puerto Rico, month by month since June 2021, for the whole grid and each of LUMA's 16 districts, by fiscal year, by where the outage started, and against the utility's report to EIA for 2025.",
+  "definition": "The reliability block (saidi) of energy.json, the same file as the Energy page: months; td, the monthly SAIDI of transmission and distribution (minutes without power per customer) for the whole grid, with its dist (distribution) and trans (transmission and substations) parts; saifi, interruptions per customer; districts and saifi_districts, the same two measures for each of LUMA's 16 technical districts; and eia861_2025, the utility's 2025 figures reported to EIA with and without major event days. The page adds the months into fiscal years (July to June), the last 12 months and CAIDI (SAIDI divided by SAIFI, the length of an average outage).",
+  "geography": "Puerto Rico; LUMA's 16 technical districts",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2021,
+   "last": 2026,
+   "frequency": "Monthly; rebuilt when LUMA files a new month with the Energy Bureau (python energy_series.py --refresh)."
+  },
+  "method": "energy_series.py reads LUMA's monthly metrics workbook (Resumen Métricas Máster, case NEPR-MI-2019-0007, sheet T&D), the newest on the Energy Bureau's docket. The page (power_reliability_page.js) does the fiscal-year and 12-month sums in the browser; docs/analysis/power-reliability-2026-12/make_page.py writes its text.",
+  "sources": [
+   "luma_bureau",
+   "eia_861m"
+  ],
+  "source_detail": "LUMA metrics workbook (sheet T&D); EIA-861 2025, reliability of Puerto Rico's utility",
+  "how_to_read": "Open the Knowledge Area page Electric service reliability (power-reliability.html). SAIDI is shown in hours (minutes divided by 60). A fiscal year (FY, año fiscal, AF) runs from July to June and is named by the year it ends.",
+  "caveats": [
+   "LUMA's monthly figures count outages in transmission and distribution only: outages from a lack of generation, major event days and catastrophic events such as hurricanes are not in them, so the real time without power is longer.",
+   "LUMA's districts are not municipios, and LUMA publishes no map of them.",
+   "Before June 2021 PREPA ran the grid and reported with another method; those years are not here."
+  ],
+  "see_also": [
+   "energy.page"
+  ],
+  "where": {
+   "files": [
+    "energy.json:*"
+   ],
+   "view": [
+    {
+     "label": "Knowledge Area: Electric service reliability",
+     "href": "power-reliability.html"
+    }
+   ]
+  },
+  "ask": {
+   "en": [
+    "power outages",
+    "electric service reliability",
+    "how often the power goes out",
+    "saifi",
+    "caidi"
+   ],
+   "es": [
+    "apagones",
+    "confiabilidad electrica",
+    "cuantas veces se va la luz",
+    "interrupciones del servicio electrico"
+   ]
+  }
+ },
+ {
   "id": "energy.en_batteries",
   "name": "Home and business batteries (installations)",
   "domain": "infrastructure.energy",
