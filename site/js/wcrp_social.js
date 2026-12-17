@@ -10,7 +10,7 @@
 const Social = (() => {
   const TK = (t) => t;   // translated where it is shown, with T()
   const PTS = {   // the 2D map's facility layers (facilities.js): same files, colors and pop-up
-    libraries: { file: 'libraries.geojson', color: '#0F7B6C', label: TK('Public libraries'), source: TK('USAC, E-Rate Supplemental Entity Information (updated {date})') },
+    libraries: { file: 'libraries.geojson', color: '#0F7B6C', label: TK('Public libraries'), source: TK('USAC, E-Rate Supplemental Entity Information (updated {date}); location: Overture Maps Foundation') },
     fire: { file: 'fire_stations.geojson', color: '#C62828', label: TK('Fire and EMS stations'), source: TK('USGS, National Structures Dataset (loaded up to {date})') },
     police: { file: 'police_stations.geojson', color: '#1F3A93', label: TK('Police stations'), source: TK('© OpenStreetMap contributors, ODbL (data of {date})') },
     pubhousing: { file: 'public_housing.geojson', color: '#6A3D9A', label: TK('Public housing developments'), source: TK('HUD, Public Housing Developments (date of coverage {date})') },
@@ -187,7 +187,7 @@ const Social = (() => {
     const R0 = rows(0);
     const head = [T('Municipio'), ...R0.filter(r => !r.wcrpOnly).flatMap(r => [`${r.label} (${r.src})`, `${r.label}: ${T('per 1,000 residents')}`]), T('Comunidades Especiales in the WCRP list'), ...A.flags.map(f => T(FLAG[f])), T('Residents ({year} estimate)', { year: D.population.year })];
     const out = names.map((n, i) => { const R = rows(i).filter(r => !r.wcrpOnly); return [i === names.length - 1 ? T('Puerto Rico') : n, ...R.flatMap(r => [r.n, r.rate == null ? null : +r.rate.toFixed(3)]), A.listed[i], ...A.flags.map(f => A.yes[f][i]), D.population.values[i]]; });
-    const note = [T('Sources: HUD, USGS, OpenStreetMap contributors (ODbL), USAC, NPS, CMS, HRSA, SAMHSA, EPA ECHO, DRNA (protected natural areas, 2024), USGS PAD-US, Junta de Planificación (2006), Census Bureau; community assets: WCRP Social Capital Mapping list (PRDOH and FPR, date not stated, about 2019–2021). In review.')];
+    const note = [T('Sources: HUD, USGS, OpenStreetMap contributors (ODbL), USAC, Overture Maps Foundation, NPS, CMS, HRSA, SAMHSA, EPA ECHO, DRNA (protected natural areas, 2024), USGS PAD-US, Junta de Planificación (2006), Census Bureau; community assets: WCRP Social Capital Mapping list (PRDOH and FPR, date not stated, about 2019–2021). In review.')];
     saveFile({ name: 'pr_municipios_wcrp_social_capital.csv', rows: [head, ...out], from: ['wcrp_social.json', ...FILES], note: note[0] });
   }
 

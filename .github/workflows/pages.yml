@@ -50,6 +50,15 @@ jobs:
           python-version: "3.11"   # the managed function's runtime (site/staticwebapp.config.json)
       - name: Bundle the connector's data and check it
         run: bash connector/bundle_data.sh
+      # Install the connector's packages here instead of letting the deploy action build them. Oryx builds on a newer
+      # Debian than the Functions host it deploys to, so pip picked wheels (cryptography's manylinux_2_34) that need a
+      # newer glibc than the host has; the function then failed to load and /api/mcp answered 500 to every request,
+      # GET included. manylinux2014 wheels run on glibc 2.17 and later, so they load on any Functions host.
+      - name: Install the connector's packages for the Functions host
+        run: |
+          python -m pip install --quiet --upgrade --target connector/.python_packages/lib/site-packages \
+            --platform manylinux2014_x86_64 --implementation cp --python-version 3.11 --abi cp311 \
+            --only-binary=:all: -r connector/requirements.txt
       # Large layers are served from Blob Storage, not from the Static Web App, which holds at most 500 MB for each
       # environment (docs/azure.md, phase 2). They stay in the repository. Each redirect to blob.core.windows.net in
       # site/staticwebapp.config.json names one: this step uploads it gzip-compressed, then leaves it out of the upload.
@@ -92,3 +101,4 @@ jobs:
           app_location: site
           api_location: connector
           skip_app_build: true
+          skip_api_build: true   # the packages are already in connector/.python_packages (step above)

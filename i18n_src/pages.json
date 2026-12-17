@@ -157,6 +157,7 @@
             "points"
           ],
           "scripts": [
+            "core/area.js",
             "points.js"
           ]
         },
@@ -1129,6 +1130,33 @@
         "common.js",
         "core/knowledge.js",
         "landslides.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "act60": {
+      "file": "act60.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "act60",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
         "chatboot.js"
       ],
       "pick": [

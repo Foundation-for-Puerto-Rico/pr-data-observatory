@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PR Data Observatory · Foundation for Puerto Rico</title>
-<meta name="description" content="A free, open model of Puerto Rico: public data from many fields on one map and one timeline, for all 78 municipalities. Developed by Foundation for Puerto Rico as a tool for public use and benefit.">
+<meta name="description" content="A living, open model of Puerto Rico: a central hub of data and insights to support research, policy and decision-making, for all 78 municipalities. An initiative of Foundation for Puerto Rico.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://observatory.foundationpr.org/">
 <meta property="og:site_name" content="Foundation for Puerto Rico">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PR Data Observatory · Foundation for Puerto Rico">
-<meta property="og:description" content="A free, open model of Puerto Rico: public data from many fields on one map and one timeline, for all 78 municipalities. Developed by Foundation for Puerto Rico as a tool for public use and benefit.">
+<meta property="og:description" content="A living, open model of Puerto Rico: a central hub of data and insights to support research, policy and decision-making, for all 78 municipalities. An initiative of Foundation for Puerto Rico.">
 <meta property="og:url" content="https://observatory.foundationpr.org/">
 <meta property="og:image" content="https://observatory.foundationpr.org/img/fpr-logo.png">
 <meta name="twitter:card" content="summary">
@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="css/twin.css?v=71">
 <link rel="stylesheet" href="css/economy.css?v=42">
 <link rel="stylesheet" href="css/chat.css?v=5">
-<link rel="stylesheet" href="css/ws.css?v=5">
-<script src="js/i18n.js?v=122" data-page="map"></script>
+<link rel="stylesheet" href="css/ws.css?v=7">
+<script src="js/i18n.js?v=123" data-page="map"></script>
 </head>
 <body class="ws-map">
 <noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500;position:relative;z-index:3000">This map needs JavaScript. The Housing page lists its tables without it.</div></noscript>
@@ -97,7 +97,8 @@
   <section class="tab-page" id="tab-layers" role="tabpanel" aria-labelledby="s-layers">
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">map</span>Reference</h2>
     <div class="ctrl"><label for="basemap">Base map</label><select id="basemap" aria-describedby="basemapDesc" disabled><optgroup label="OpenStreetMap maps" data-group="osm"><option value="positron" selected>Light (Positron)</option><option value="liberty">Detailed (Liberty)</option><option value="bright">Colorful (Bright)</option><option value="dark">Dark</option><option value="fiord">Dark blue (Fiord)</option></optgroup><optgroup label="USGS maps" data-group="usgs"><option value="imagery">Aerial imagery</option><option value="topo">Topographic</option><option value="relief">Shaded relief</option></optgroup><option value="none">No base map</option></select><p class="note" id="basemapDesc">A light map style that keeps the data in front: soft colors, few labels.</p> <button type="button" class="btn osmi-btn" id="osmInspect" aria-pressed="false" aria-describedby="osmInspectNote" data-no-glossary disabled><span class="ms-icon" aria-hidden="true">info</span>Inspect map</button><p class="note" id="osmInspectNote">Available once the base map has loaded.</p></div>
-    <div class="ctrl"><label for="regionFilter">Region</label><select id="regionFilter" aria-describedby="regionFilterNote" disabled><option value="">All of Puerto Rico</option></select><p class="note" id="regionFilterNote">Frame the map on a group of municipios or a legislative district: the Eastern Region of FPR's strategic vision, a tourism region, or a senatorial or representative district. The data layers stay whole.</p></div>
+    <div class="ctrl"><label for="regionFilter">Region</label><select id="regionFilter" aria-describedby="regionFilterNote" disabled><option value="">All of Puerto Rico</option></select><p class="note" id="regionFilterNote">Frame the map on an area: the Eastern Region of FPR's strategic vision, a tourism region, a senatorial or representative district, or one municipality. Then you can count only the places inside it.</p>
+      <label class="ws-switch" id="regionCountRow" hidden><input type="checkbox" id="regionCount"><span></span>Count only this area</label></div>
     <div class="layer nocount">
       <label><input type="checkbox" id="lyMuni"><span class="sw line" style="background:#205D7B"></span><span class="ly-name">Municipal boundaries <small class="src">Census 2020</small></span></label>
       <button type="button" class="help-btn" data-help="muni" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
@@ -189,6 +190,10 @@
     <div class="layer">
       <label><input type="checkbox" id="lyColleges"><span class="sw pin" style="background:#009E73"></span><span class="ly-name">Colleges and universities <small class="src" translate="no">NCES IPEDS</small></span></label>
       <button type="button" class="help-btn" data-help="fac_colleges" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lySchoolMeasures"><span class="sw pin" style="background:#D1495B"></span><span class="ly-name">Public schools by a measure <small class="src" translate="no">NCES</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_schoolmeasures" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
     <div class="layer">
       <label><input type="checkbox" id="lyClosedSchools"><span class="sw pin" style="background:#6D4C41"></span><span class="ly-name">Public schools closed since 2010 <small class="src" translate="no">NCES</small></span></label>
@@ -633,16 +638,16 @@
 <script src="js/core/legend.js?v=3"></script>
 <script src="js/core/stack.js?v=25"></script>
 <script src="js/core/activelayers.js?v=15"></script>
-<script src="js/core/viewstate.js?v=44"></script>
+<script src="js/core/viewstate.js?v=45"></script>
 <script src="js/access.js?v=10"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/plan.js?v=10"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/app.js?v=169"></script>
+<script src="js/app.js?v=172"></script>
 <script src="js/network.js?v=21"></script>
 <script src="js/econ_shell.js?v=79"></script>
-<script src="js/chatboot.js?v=111"></script>
+<script src="js/chatboot.js?v=113"></script>
 <script src="js/catalog.js?v=18"></script>
-<script src="js/ws_map.js?v=14"></script>
+<script src="js/ws_map.js?v=16"></script>
 </body>
 </html>

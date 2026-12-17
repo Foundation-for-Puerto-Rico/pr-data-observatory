@@ -37,9 +37,11 @@ the data. When a series changes some other way, such as a rebuild run by hand, `
 
 ## Result (2026-12-07)
 
-37 of 78 municipios are first at something on 180 measures; the other 41 hold places 2nd to 11th. More firsts would need more
+37 of 78 municipios are first at something on 179 measures (180 until 2026-12-16); the other 41 hold places 2nd to 11th. More firsts would need more
 measures of distinction with full coverage: the industry job counts by NAICS sector (QCEW) are suppressed in about half the municipios and
 are skipped, as are `economy.tourism_jobs`, `economy.accommodation_jobs`, `economy.food_service_jobs`, `economy.jobs_naics_31_33`, `economy.jobs_naics_11`, `economy.jobs_naics_23`, `economy.jobs_naics_42`, `economy.jobs_naics_48_49`, `economy.jobs_naics_51`, `economy.jobs_naics_52`, `economy.jobs_naics_54`, `economy.jobs_naics_56`, `economy.jobs_naics_61`, `economy.jobs_naics_62`, `economy.jobs_naics_71`, `economy.jobs_naics_81`, `energy.en_ami_pct`, `providers.prov_dentists`, `providers.prov_other_physicians`, `agriculture.ag_harvested`, `agriculture.ag_sales_crops`, `economy.industry_hhi`, `providers.prov_psychiatrists`, `providers.prov_np_pa`.
+
+The road distance to a library left the list on 2026-12-16. It now uses only the libraries whose place is known (`docs/library-points.md`), so a first place would say where the directories are complete, not where libraries are near. No municipio's card used it.
 
 ## Map
 
@@ -96,7 +98,6 @@ map reads in both themes): solid for a first place, pale for a best place. Each 
 | `energy` | `en_batteries` | per 1,000 residents | highest | home and business batteries for its population | 2026 |
 | `environment` | `wetland_pct` | as published | highest | share of land in wetlands | 1983 |
 | `environment` | `mangrove_km2` | as published | highest | most mangroves | 1983 |
-| `essentials` | `ess_library_km` | as published | lowest | shortest road distance to a library | 2026 |
 | `essentials` | `ess_pharmacy_km` | as published | lowest | shortest road distance to a pharmacy | 2026 |
 | `facility` | `libraries` | per 1,000 residents | highest | public libraries for its population | 2026 |
 | `facility` | `fire_stations` | per 1,000 residents | highest | fire and EMS stations for its population | 2026 |

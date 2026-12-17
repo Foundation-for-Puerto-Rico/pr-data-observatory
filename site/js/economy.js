@@ -565,7 +565,7 @@ function ecScenarioLib() {   // the scripts and their Spanish (I18N.load): the v
 }
 function ecFlowLib() {   // a workflow's result on the map: the workflow code, the file that adds its result to the engine, and their Spanish
   if (EC.flOk) return Promise.resolve();
-  return EC.flP || (EC.flP = allIn([I18N.load('flowmap'), ecScripts(['js/ws_flows.js?v=3', 'js/flow_map.js?v=1'])]).then(() => { EC.flOk = true; }, e => { EC.flP = null; throw e; }));
+  return EC.flP || (EC.flP = allIn([I18N.load('flowmap'), ecScripts(['js/ws_flows.js?v=4', 'js/flow_map.js?v=1'])]).then(() => { EC.flOk = true; }, e => { EC.flP = null; throw e; }));
 }
 function ecBenchScenarios() {
   const body = $('#ebBody');
