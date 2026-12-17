@@ -27,6 +27,16 @@ class Act60(unittest.TestCase):
             self.assertLessEqual(by_measure['Reporting donors'], by_measure['Decrees'])
             self.assertIn(f"{by_measure['Corporate income tax']/by_measure['Total fiscal benefits including corporate tax']:.5%}", self.page)
 
+    def test_summary_and_method_are_separate(self):
+        intro = self.page.split('<h1>')[1].split('</section>')[0]
+        self.assertIn('22,192', intro)
+        self.assertIn('$47,248', intro)
+        self.assertIn('$1.05 billion', intro)
+        self.assertIn('<details id="employment-method">', self.page)
+        spanish = (SITE / 'i18n/es.act60.js').read_text('utf8')
+        self.assertIn('$1,049 millones', spanish)
+        self.assertNotIn('Queda por determinar', spanish)
+
     def test_housing_context(self):
         housing = json.loads((SITE / 'data/housing_series.json').read_text('utf8'))
         metrics = {v['key']: v['years']['2022'] for v in housing['vars']
