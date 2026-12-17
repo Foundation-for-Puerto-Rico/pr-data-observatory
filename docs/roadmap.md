@@ -73,7 +73,8 @@ Much of this can be mapped (to a municipio, a barrio, a community or a point) an
 
 ### Where it stands
 
-- Nothing in the repository extracts content from plans yet. Close relatives that already exist:
+- **The precedent: the Act 60 Knowledge Area** (`act60.html`, pull request 292). Its data come from reports, not from a public dataset: DDEC's 2024 performance evaluation of the incentives, DDEC's 2026 annual report and a GAO report. `site/data/act60.json` holds one row per figure, with its program, year, measure, value and unit, and with `source` (the report's address down to the page, `#page=18`), `source_locator` (the figure or table, for example "Fig 17"), `evidence` and `verification_note`. The brief (`docs/analysis/act60/README.md`, built by `make_page.py`) links every number to its page and shows the arithmetic checks against the report's own totals. `tests/test_act60.py` keeps it. **Area 2 follows this pattern:** a figure or item taken from a report carries the report as its source, the exact page and table, and a note on how it was checked.
+- Nothing in the repository yet extracts items (actions, projects, unfunded needs) from plans in bulk. Close relatives that already exist:
   - The Planning Board's four-year capital program by municipio (`pica.py`, `spending_pica.json`; `docs/spending.md`): planned public investment, from a published table.
   - The WCRP Knowledge Area (`docs/wcrp.md`): the vulnerability index and the Social Capital map of the Whole Community Resilience Planning program, a HUD CDBG-DR program. Its files' license reviews stay open until PRDOH confirms re-use.
   - FPR's own studies turned into live pages ("FPR Research in Data", `housing.html`).
@@ -95,7 +96,7 @@ Much of this can be mapped (to a municipio, a barrio, a community or a point) an
   - status as the plan states it (`proposed`, `prioritized`, `funded`, `in_progress`, `done`, `unknown`) and the date of that statement;
   - cost estimate, funding sought and funding source, as text and as a number in dollars of the plan's year (data standard 6);
   - timeframe, lead agency or partner, hazard or topic, and the observatory domains it belongs to;
-  - **the citation:** the plan, the page or section, and a short quote; every item must point back to where it is written;
+  - **the citation:** the plan, the page or section, and a short quote, in the same fields Act 60 uses (`source` with `#page=`, `source_locator`, `verification_note`); every item must point back to where it is written;
   - how it was extracted (`manual` or `ai_assisted`), who reviewed it and when.
 - **A builder:** `plans.py` checks the register and the items and writes `site/data/plan_items.json` (and a GeoJSON for items with a point). It joins items to places through the crosswalk (`docs/geography.md`).
 - **Extraction helpers** live outside the build (`tools/plans/`): they read a PDF or query the RAG index and write a draft items file. **A draft is never published as is.** A person checks each item against its page before the item's `reviewed` field is set; `plans.py` refuses items without it.
@@ -112,7 +113,7 @@ Much of this can be mapped (to a municipio, a barrio, a community or a point) an
 | AP-5 | **Pilot extraction and review.** Extract the pilot plans, review every item against its page, and build `plan_items.json`. | open (after AP-2 to AP-4) | |
 | AP-6 | **Map layer and municipio panel.** A "Planned actions" layer and a "What is planned here" section, both linking each item to its page in the plan. | open (after AP-5) | `docs/adding-data.md` section 6, `site/js/core/layers.js`, `site/js/core/panel.js` |
 | AP-7 | **Knowledge Area "Plans and studies".** The list of plans, items by place, status and funding gaps, and a comparison across plans for one place. | open (after AP-5) | `docs/knowledge-areas.md` |
-| AP-8 | **Study data that is not published as a dataset.** For a table inside a report: extract it as a series with the report as its source, a dictionary entry that says it comes from a study (with its method and limits), and a check of a few values against the report. | open | `docs/adding-data.md`, data standard 12 (`docs/data-standards.md`, section 11) |
+| AP-8 | **Study data that is not published as a dataset.** For a table inside a report: extract it as a series with the report as its source, a dictionary entry that says it comes from a study (with its method and limits), and a check of a few values against the report. | open | The Act 60 pattern (`site/data/act60.json`, `docs/analysis/act60/`, `tests/test_act60.py`); `docs/adding-data.md`; data standard 12 (`docs/data-standards.md`, section 11) |
 | AP-9 | **Keep plans current.** A plan has versions and amendments. Record the version in the register, let the freshness check watch each plan's page (area 3), and show the date of each item's statement. | open | `freshness.py`, `refresh/sources.json` |
 
 ### Done when
@@ -199,4 +200,4 @@ Make it easy and consistent to build good interactive charts and maps in the Kno
 
 ## Change log
 
-- 2026-12-17: first version, with the four areas set by the project lead.
+- 2026-12-17: first version, with the four areas set by the project lead. Same day: the Act 60 Knowledge Area added as the pattern for area 2.
