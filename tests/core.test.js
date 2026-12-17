@@ -533,13 +533,13 @@ const FAIR_SWITCH = {
     '54', '55', '56', '61', '62', '71', '72', '81'].map(n => 'jobs_naics_' + n)].map(k => [k, 'shareJobs'])),
   ...Object.fromEntries(['households', 'vacant_units', 'seasonal_units', 'other_vacant_units', 'census_vacant_units', 'fema_ia_households', 'ph_units', 'lihtc_units', 'lihtc_li_units',
     'chas_severe_hh', 'en_bill250_n', 'nfip_policies', 'nfip_claims'].map(k => [k, 'perHU'])),
-  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'street_intersections', 'bld_n',
+  ...Object.fromEntries(['ag_farms', 'ag_land', 'ag_harvested', 'ag_pasture', 'quakes_m25', 'quakes_m4', 'landslides_maria', 'wetland_km2', 'mangrove_km2', 'ch_land_km2', 'street_intersections', 'bld_n',
     'fire_n', 'fire_n_12m', 'traffic_main_km'].map(k => [k, 'perkm2'])),
 };
 test('fair denominators (decision 132, step 3): exactly the reviewed counts start elsewhere than per 1,000 residents, and the share of the whole is right', async () => {
   const datasets = core('datasets'), X = engine.create();
   await datasets.load(X, (p) => Promise.resolve(readData(p.replace(/^data\//, ''))), readData('municipalities.json'), 2026);
-  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 69);
+  assert.strictEqual(Object.keys(FAIR_SWITCH).length, 70);
   const old = (v) => v.denom ? 'shareArea' : v.residents ? 'perkm2' : v.type === 'count' ? 'per1000' : v.type === 'total$' ? 'perCapita' : 'value', moved = {};
   for (const v of Object.values(X.V)) { const n = normalize.defaultNorm(v, 'fill'); if (n !== old(v)) moved[v.key] = n; assert.ok(normalize.options(v).some(o => o[0] === n), `${v.key}: starts with a view it offers`); }
   assert.deepStrictEqual(moved, FAIR_SWITCH);
@@ -1377,7 +1377,7 @@ test('the Economy tab and the area profiles load the datasets of js/core/dataset
   assert.match(src('profile.js'), /Core\.datasets\.fetchFiles\(getJson, FIRST\)/, 'the profile fetches the files of its first field first (tests/profile_first.test.js)');
   assert.match(src('profile.js'), /Core\.datasets\.apply\(X, \{ \.\.\.P\.docs, \.\.\.rest\.docs \}, P\.muni, P\.year\)/, 'then every file, in the order of datasets.js');
   const ds = src('core/datasets.js'), applyBody = ds.slice(ds.indexOf('function apply('), ds.indexOf('async function load('));
-  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
+  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
   for (const f of datasets.FILES) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'data', f.file)), f.file);
 });
 test('dictionary: the numbers it gives for the Economy tab (datasets, yearly series, one-year datasets, groups, margins of error) are the tab\'s', () => {

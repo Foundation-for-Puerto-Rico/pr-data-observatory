@@ -45,11 +45,11 @@ Las capas van en el orden de la guía. El tema de la guía está en la primera c
 | Propiedad del Fideicomiso de Conservación, Propiedades Parques Nacionales, Refugios de Vida Silvestre FWS, Departamento de Recursos Naturales | Ya está | `protected.geojson` (inventario DRNA/PACAT 2024 con áreas privadas y municipales; PAD-US para los refugios del USFWS y el Servicio Forestal). |
 | Experimentales agrícolas | Bloqueado | Terrenos de la UPR; sin fuente abierta. Fila `jp-mipr-layers`. |
 | Mamíferos, Peces, Reptiles, Invertebrados, Pájaros | Ya está (aves) / en curso | Aves: `birds.json` (GBIF, eBird, ECOS). Las otras clases esperan la fila `gbif` (en construcción). Los puntos de especies sensibles no se dibujan. |
-| Manantiales, Ríos y quebradas, Lagos, lagunas y embalses, Canal de riego | Ya está | `streams.geojson` y `catchments.geojson` (USGS NHDPlus HR), `reservoirs.geojson`. Los manantiales del NHD quedan como candidatos (fila `nhd-springs`). |
+| Manantiales, Ríos y quebradas, Lagos, lagunas y embalses, Canal de riego | Ya está | `streams.geojson` y `catchments.geojson` (USGS NHDPlus HR), `reservoirs.geojson`. Manantiales: probados el 2026-12-15, el NHD tiene solo 1 en Puerto Rico y el GNIS solo 2 con nombre; ninguna fuente federal alcanza para una capa. Los de MiPR son de la JP, sin licencia (filas `nhd-springs` y `jp-mipr-layers`). |
 | Pozos agua potable JCA, Pozo AAA | Fuera de alcance | Ubicación de fuentes de agua potable: infraestructura crítica. El observatorio publica pozos de observación del USGS (`groundwater.geojson`). |
 | Sumideros | Bloqueado / candidato | Capa de la JP sin licencia. Fila `karst-sinkholes` (buscar una fuente del USGS). |
 | Humedales | Ya está | USFWS NWI (`environment_series.json`). |
-| Acuífero | Candidato | Fila `usgs-aquifers` (acuíferos principales del USGS, que incluyen Puerto Rico; sin probar). |
+| Acuífero | Probado | Fila `usgs-aquifers`. Probado el 2026-12-15: el USGS tiene dos acuíferos de Puerto Rico (calizas de la costa norte y costa sur), sin restricciones de uso, a escala 1:2,500,000. Falta abrir el archivo y confirmar que trae los polígonos de Puerto Rico. |
 | Cuencas hidrográficas | Ya está | `watersheds.geojson` (USGS WBD). |
 | Coquí llanero, Hábitat crítico, Hábitat monensis | **Añadir (grupo A)** | USFWS, hábitat crítico final: coquí llanero, boa e iguana de Mona y nueve especies más. |
 | Cuevas, Sistema de cuevas río Camuy | Fuera de alcance / ya está | La ubicación de cuevas se protege (fauna y arqueología). El Parque de las Cavernas está en Áreas protegidas. |

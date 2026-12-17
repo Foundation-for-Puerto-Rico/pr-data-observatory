@@ -7445,6 +7445,126 @@
    "note": "The corners (west, south, east, north), size and periods of landcover_surface_change.png, the classes with the hectares each gained (became_ha) and lost (was_ha), and the pairs of old and new class with their color. Built by landcover.py."
   },
   {
+   "id": "treeloss_series",
+   "file": "treeloss_series.json",
+   "title": {
+    "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
+    "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2001,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "hansen_gfc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "1 dataset for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2001: the pixels that lost their tree cover in the year as a share of the pixels with tree cover in 2000 (canopy of 30% or more). Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_barrio",
+   "file": "treeloss_barrio.json",
+   "title": {
+    "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+    "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m)"
+   },
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2001,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "hansen_gfc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "The dataset of treeloss_series.json for the 901 barrios, in the order of geo.ids (the crosswalk's). A barrio with less than 25 hectares of tree cover in 2000 has no value (noValueWhy). Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_surface_png",
+   "file": "treeloss_surface.png",
+   "title": {
+    "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change)",
+    "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "hansen_gfc"
+   ],
+   "tier": "medium",
+   "note": "An indexed PNG with one color per year from 2001, transparent elsewhere; the color says the year most of the cell's loss happened. One cell per pixel. Mona, Monito and Desecheo are left out of the image. Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_surface",
+   "file": "treeloss_surface.json",
+   "title": {
+    "en": "Tree cover loss image: its corners, size, years and periods",
+    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "hansen_gfc"
+   ],
+   "tier": "small",
+   "note": "The corners (west, south, east, north), size and pixel size of treeloss_surface.png, its years (color and pixels drawn) and the legend's periods with the share of the tree cover of 2000 lost in each. Built by treeloss.py."
+  },
+  {
    "id": "inflation",
    "file": "inflation.json",
    "title": {

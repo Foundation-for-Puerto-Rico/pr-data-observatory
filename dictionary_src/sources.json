@@ -5571,6 +5571,39 @@
    "en": "Impact Observatory's deep-learning model, trained on hand-labeled Sentinel-2 scenes, run on every year of ESA's Sentinel-2 images by Impact Observatory with Microsoft (Planetary Computer) and Esri. The observatory reads the published yearly maps and counts their pixels; it does not change a class."
   }
  },
+ "hansen_gfc": {
+  "id": "hansen_gfc",
+  "kind": "data",
+  "name": "University of Maryland — Hansen Global Forest Change 2000-2025, version 1.13",
+  "publisher": "University of Maryland, with Google, USGS and NASA",
+  "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+  "more_links": [
+   {
+    "label": "The map on the University of Maryland's site",
+    "url": "https://glad.earthengine.app/view/global-forest-change"
+   },
+   {
+    "label": "Hansen et al. 2013, High-Resolution Global Maps of 21st-Century Forest Cover Change, Science 342: 850-853",
+    "url": "https://doi.org/10.1126/science.1244693"
+   }
+  ],
+  "licence": "CC BY 4.0; credit Source: Hansen/UMD/Google/USGS/NASA",
+  "licence_class": "open",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Source: Hansen/UMD/Google/USGS/NASA",
+  "access": "GeoTIFFs of 10 by 10 degrees in a public Google Cloud Storage bucket, no account. Puerto Rico is in tile 20N_070W; only its rows are read, by one HTTP range request per layer (lossyear, treecover2000, datamask).",
+  "cadence": "Yearly: each release adds one year and has a new version number and address.",
+  "used_for": "The share of the tree cover of 2000 that each municipio and barrio lost in each year since 2001 (treeloss_series.json, treeloss_barrio.json), and the Tree cover loss layer of the 2D map (treeloss_surface.png).",
+  "terms_note": "The publisher says the maps are a relative indicator of trends and that counts of pixels must not be used as a definitive estimate of area; the observatory shows shares. Years before 2011 have not been made again with the newer method, so they are not fully comparable with later ones. Loss is the loss of the tree cover by any cause, not deforestation.",
+  "verified": {
+   "date": "2026-12-16",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The University of Maryland's model, run on Landsat images of every year, marks the pixels of about 30 m that went from forest to not forest and the year it was detected. The observatory counts those with canopy cover of 30% or more in 2000 by barrio; it does not change a pixel."
+  }
+ },
  "nepr_factors": {
   "id": "nepr_factors",
   "kind": "data",

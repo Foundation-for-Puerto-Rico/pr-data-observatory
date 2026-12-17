@@ -76,15 +76,31 @@ const lccDark = () => (typeof bmH !== 'undefined' && bmH ? ['dark', 'fiord', 'im
 let lccWasDark = false;
 /** Cells on a side of a drawn square at a zoom: 1 where a cell covers about a screen pixel or more. */
 const lccBlock = (zoom) => (zoom >= 11 ? 1 : zoom >= 10 ? 3 : 5);
-/** Per square of `k` cells, the pair (index of meta.pairs + 1, 0 = none) most of its changed cells have, among the pairs `show` lets through. */
+/** Per square of `k` cells, the pair (index of meta.pairs + 1, 0 = none) most of its changed cells have, among the pairs `show` lets through; `part` is the share of its cells with one. */
 function lccBlocks({ W, H, idx }, k, n, show) {
-  const bw = Math.ceil(W / k), bh = Math.ceil(H / k), out = new Uint8Array(bw * bh), cnt = new Uint16Array(n + 1);
+  const bw = Math.ceil(W / k), bh = Math.ceil(H / k), out = new Uint8Array(bw * bh), part = new Float32Array(bw * bh), cnt = new Uint16Array(n + 1);
   for (let r = 0; r < bh; r++) for (let c = 0; c < bw; c++) {
-    let best = 0; cnt.fill(0);
-    for (let y = r * k; y < Math.min(H, (r + 1) * k); y++) for (let x = c * k; x < Math.min(W, (c + 1) * k); x++) { const v = idx[y * W + x]; if (v && show(v) && ++cnt[v] > cnt[best]) best = v; }
-    out[r * bw + c] = best;
+    let best = 0, some = 0; cnt.fill(0);
+    for (let y = r * k; y < Math.min(H, (r + 1) * k); y++) for (let x = c * k; x < Math.min(W, (c + 1) * k); x++) { const v = idx[y * W + x]; if (v && show(v)) { some++; if (++cnt[v] > cnt[best]) best = v; } }
+    out[r * bw + c] = best; part[r * bw + c] = some / (k * k);
   }
-  return { W: bw, H: bh, idx: out, k };
+  return { W: bw, H: bh, idx: out, part, k };
+}
+/** The squares `d` of `k` cells as a picture, each in the color rgb[its value - 1], fainter where fewer of its cells have one when `faint`: calls cb(url, its corners). */
+function lccImage(d, k, [w, s, e, n], pix, rgb, cb, faint = false) {
+  const cv = document.createElement('canvas'); cv.width = d.W; cv.height = d.H;
+  const cx = cv.getContext('2d'), im = cx.createImageData(d.W, d.H);
+  for (let i = 0, p = 0; i < d.idx.length; i++, p += 4) { const v = d.idx[i]; if (v) { const c = rgb[v - 1]; im.data[p] = c[0]; im.data[p + 1] = c[1]; im.data[p + 2] = c[2]; im.data[p + 3] = faint ? Math.round(255 * Math.max(0.12, d.part[i])) : 255; } }
+  cx.putImageData(im, 0, 0);
+  // the last square of each row and column can reach past the picture: the corners move out by the same amount
+  const my = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)), yn = my(n), ys = yn - (yn - my(s)) * d.H * k / pix.H;
+  cv.toBlob(b => cb(URL.createObjectURL(b), [[(2 * Math.atan(Math.exp(ys)) - Math.PI / 2) * 180 / Math.PI, w], [n, w + (e - w) * d.W * k / pix.W]]));
+}
+/** The value drawn at a point: of the cell, or of the square of `k` cells there (0 = none). */
+function lccValue(d, [w, s, e, n], pix, ll) {
+  const my = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360));
+  const c = Math.floor((ll.lng - w) / (e - w) * pix.W / d.k), r = Math.floor((my(n) - my(ll.lat)) / (my(n) - my(s)) * pix.H / d.k);
+  return c >= 0 && c < d.W && r >= 0 && r < d.H ? d.idx[r * d.W + c] : 0;
 }
 async function landcoverChangeOn() {
   await (lccP || (lccP = (async () => {
@@ -97,18 +113,12 @@ async function landcoverChangeOn() {
 }
 function landcoverChangeOff() { if (lccLayer) map.removeLayer(lccLayer); }
 function landcoverChangePaint() {
-  const k = lccStep = lccBlock(map.getZoom()), P = lccMeta.pairs, byKey = new Map(lccMeta.classes.map(c => [c.key, c])), [w, s, e] = lccMeta.bounds;
+  const k = lccStep = lccBlock(map.getZoom()), P = lccMeta.pairs, byKey = new Map(lccMeta.classes.map(c => [c.key, c]));
   const d = lccDrawn = lccBlocks(lccPix, k, P.length, v => !lccHidden.has(P[v - 1].to));
-  const cv = document.createElement('canvas'); cv.width = d.W; cv.height = d.H;
-  const cx = cv.getContext('2d'), im = cx.createImageData(d.W, d.H), dark = lccWasDark = lccDark(), col = (c) => (dark ? c.color_dark : c.color), rgb = P.map(p => lcHex(col(byKey.get(p.to))));
-  for (let i = 0, p = 0; i < d.idx.length; i++, p += 4) { const v = d.idx[i]; if (v) { const c = rgb[v - 1]; im.data[p] = c[0]; im.data[p + 1] = c[1]; im.data[p + 2] = c[2]; im.data[p + 3] = 255; } }
-  cx.putImageData(im, 0, 0);
-  cv.toBlob(b => {
-    if (d !== lccDrawn) return;                                      // a later paint replaced this one
-    const old = lccUrl; lccUrl = URL.createObjectURL(b);
-    // the last square of each row and column can reach past the picture: the corners move out by the same amount
-    const my = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)), n = lccMeta.bounds[3], yn = my(n), ys = yn - (yn - my(s)) * d.H * k / lccPix.H;
-    const box = [[(2 * Math.atan(Math.exp(ys)) - Math.PI / 2) * 180 / Math.PI, w], [n, w + (e - w) * d.W * k / lccPix.W]];
+  const dark = lccWasDark = lccDark(), col = (c) => (dark ? c.color_dark : c.color), rgb = P.map(p => lcHex(col(byKey.get(p.to))));
+  lccImage(d, k, lccMeta.bounds, lccPix, rgb, (url, box) => {
+    if (d !== lccDrawn) { URL.revokeObjectURL(url); return; }        // a later paint replaced this one
+    const old = lccUrl; lccUrl = url;
     if (!lccLayer) lccLayer = L.imageOverlay(lccUrl, box, { pane: 'landcoverchange', className: 'lcc-img', interactive: false, attribution: T('Land cover: Impact Observatory, Microsoft and Esri (CC BY 4.0)') });
     else { lccLayer.setUrl(lccUrl); lccLayer.setBounds(box); }
     if (old) URL.revokeObjectURL(old);
@@ -118,15 +128,13 @@ function landcoverChangePaint() {
   const el = $('#landcoverChangeLegend');
   el.innerHTML = `<div class="legend-title">${esc(T('Land that became, {a} to {b}', { a: lccSpan(lccMeta.first), b: lccSpan(lccMeta.last) }))} <small>${esc(T('untick to hide'))}</small></div>`
     + lccMeta.classes.map(row).join('')
-    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('A cell counts only if it held one class in all three years of each period; {p}% of the land changed this way. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and part of the new trees may be regrowth after Hurricane María (2017).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))} ${esc(T('Changes between trees and built area are the least certain: many are homes among trees that the maps read one way and then the other.'))}</div>`;
+    + `<div class="note">${k > 1 ? esc(T('Squares of {m} m are drawn larger than the land that changed; zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('A cell counts only if it held one class in all three years of each period; {p}% of the land changed this way. Another {u}% of the cells had no steady class and are not judged. The maps are about 75% accurate on average, and almost none of the new trees stand where Hurricane María took tree cover in 2017 (see Tree cover loss).', { p: fmt(lccMeta.changed_pct, 1), u: fmt(lccMeta.unsettled_pct, 0) }))} ${esc(T('Changes between trees and built area are the least certain: many are homes among trees that the maps read one way and then the other.'))}</div>`;
   el.querySelectorAll('[data-lcc]').forEach(b => { b.onchange = () => { if (b.checked) lccHidden.delete(b.dataset.lcc); else lccHidden.add(b.dataset.lcc); landcoverChangePaint(); }; });
 }
 /** The old and new class under a point, for the map's pop-up: of the cell, or of most changed cells of the square drawn there. */
 function landcoverChangeAt(ll) {
   if (!lccDrawn) return [];
-  const [w, s, e, n] = lccMeta.bounds, my = (la) => Math.log(Math.tan(Math.PI / 4 + la * Math.PI / 360)), { W, H, idx, k } = lccDrawn;
-  const c = Math.floor((ll.lng - w) / (e - w) * lccPix.W / k), r = Math.floor((my(n) - my(ll.lat)) / (my(n) - my(s)) * lccPix.H / k);
-  const v = c >= 0 && c < W && r >= 0 && r < H ? idx[r * W + c] : 0;
+  const k = lccDrawn.k, v = lccValue(lccDrawn, lccMeta.bounds, lccPix, ll);
   if (!v) return [];
   const p = lccMeta.pairs[v - 1], name = (key) => T(lccMeta.classes.find(x => x.key === key).en);
   return [`<div class="pop-sec"><b>${esc(T('Land cover change'))}</b>: ${esc(T('{a} in {p}, {b} in {q}', { a: name(p.from), p: lccSpan(lccMeta.first), b: name(p.to), q: lccSpan(lccMeta.last) }))}<br><small>${esc(k > 1 ? T('Most common change in the {m} m square under the point.', { m: fmt(k * 60, 0) }) : T('Most common class of the 60 m cell under the point, the same in all three years of each period.'))}</small></div>`];
@@ -135,4 +143,44 @@ function landcoverChangeAt(ll) {
 function landcoverChangeBase() { if (lccLayer && map.hasLayer(lccLayer) && lccDark() !== lccWasDark) landcoverChangePaint(); }
 window.landcoverChangeBase = landcoverChangeBase;
 window.landcoverChangeOn = landcoverChangeOn; window.landcoverChangeOff = landcoverChangeOff; window.landcoverChangeAt = landcoverChangeAt;
-if (typeof module === 'object' && module.exports) module.exports = { lcIndex, lccBlock, lccBlocks };
+/* Tree cover loss (docs/tree-cover-loss.md): the 60 m cells where at least half of the land lost its tree cover, from Hansen Global Forest Change (treeloss.py). The
+   picture has one color per year; the page draws the color of the year's period and the pop-up gives the year. */
+map.createPane('treeloss'); map.getPane('treeloss').style.zIndex = 351;
+let tlMeta = null, tlPix = null, tlP = null, tlLayer = null, tlUrl = null, tlDrawn = null;
+const tlHidden = new Set(), tlSpan = (p) => (p.from === p.to ? String(p.from) : p.from + '–' + p.to);
+const tlPeriod = (meta, v) => meta.periods.findIndex(p => p.from <= meta.years[v - 1].year && meta.years[v - 1].year <= p.to);
+async function treeLossOn() {
+  await (tlP || (tlP = (async () => {
+    tlMeta = await getJson('data/treeloss_surface.json', T('tree cover loss'));
+    const img = new Image(); img.src = 'data/' + tlMeta.image; await img.decode();
+    tlPix = lcIndex(img, tlMeta.years);
+    map.on('zoomend', () => { if (tlLayer && map.hasLayer(tlLayer) && lccBlock(map.getZoom()) !== tlDrawn.k) treeLossPaint(); });
+  })().catch(e => { tlP = null; throw e; })));
+  if ($('#lyTreeLoss').checked) treeLossPaint();
+}
+function treeLossOff() { if (tlLayer) map.removeLayer(tlLayer); }
+function treeLossPaint() {
+  const per = tlMeta.years.map((y, i) => tlPeriod(tlMeta, i + 1)), k = lccBlock(map.getZoom());
+  const d = tlDrawn = lccBlocks(tlPix, k, per.length, v => !tlHidden.has(per[v - 1]));
+  lccImage(d, k, tlMeta.bounds, tlPix, per.map(i => lcHex(tlMeta.periods[i].color)), (url, box) => {
+    if (d !== tlDrawn) { URL.revokeObjectURL(url); return; }
+    const old = tlUrl; tlUrl = url;
+    if (!tlLayer) tlLayer = L.imageOverlay(url, box, { pane: 'treeloss', className: 'lcc-img', interactive: false, attribution: T('Tree cover loss: Hansen/UMD/Google/USGS/NASA (CC BY 4.0)') });
+    else { tlLayer.setUrl(url); tlLayer.setBounds(box); }
+    if (old) URL.revokeObjectURL(old);
+    if ($('#lyTreeLoss').checked) tlLayer.addTo(map);
+  }, true);
+  const name = (p) => (p.from === 2017 ? T('{y}, the year of Hurricane María', { y: 2017 }) : tlSpan(p)), el = $('#treeLossLegend');
+  el.innerHTML = `<div class="legend-title">${esc(T('Tree cover lost in'))} <small>${esc(T('untick to hide'))}</small></div>`
+    + tlMeta.periods.map((p, i) => `<label class="row lu-cls"><input type="checkbox" data-tl="${i}"${tlHidden.has(i) ? '' : ' checked'}><span class="sw" style="background:${p.color}"></span>${esc(name(p))} <small>${fmt(p.lost_pct, 1)}%</small></label>`).join('')
+    + `<div class="note">${k > 1 ? esc(T('In squares of {m} m: the stronger the color, the more of the square lost its tree cover. Zoom in to see each 60 m cell.', { m: fmt(k * 60, 0) })) + ' ' : ''}${esc(T('Cells of about 60 m where at least half of the land lost its tree cover. The percentages are of the tree cover of 2000 ({p}% of the land).', { p: fmt(tlMeta.tree_cover_2000_pct, 0) }))} ${esc(T('Damage by a hurricane, fire and clearing all count, even where the trees grew back: it is not deforestation. In the land cover maps, land hit in 2017 still reads as trees. Years before 2011 were made with an older method.'))}</div>`;
+  el.querySelectorAll('[data-tl]').forEach(b => { b.onchange = () => { const i = Number(b.dataset.tl); if (b.checked) tlHidden.delete(i); else tlHidden.add(i); treeLossPaint(); }; });
+}
+/** The year under a point, for the map's pop-up. */
+function treeLossAt(ll) {
+  const v = tlDrawn ? lccValue(tlDrawn, tlMeta.bounds, tlPix, ll) : 0;
+  if (!v) return [];
+  return [`<div class="pop-sec"><b>${esc(T('Tree cover loss'))}</b>: ${esc(T('in {y}', { y: tlMeta.years[v - 1].year }))}<br><small>${esc(tlDrawn.k > 1 ? T('Most common year of the loss in the {m} m square under the point.', { m: fmt(tlDrawn.k * 60, 0) }) : T('The year most of the loss in this 60 m cell was detected. The trees may have grown back.'))}</small></div>`];
+}
+window.treeLossOn = treeLossOn; window.treeLossOff = treeLossOff; window.treeLossAt = treeLossAt;
+if (typeof module === 'object' && module.exports) module.exports = { lcIndex, lccBlock, lccBlocks, lccValue, tlPeriod };

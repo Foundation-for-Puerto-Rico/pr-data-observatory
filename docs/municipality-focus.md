@@ -73,6 +73,14 @@ Unknown ids, unknown datasets and rescalings a dataset does not offer are left o
 
 **On a phone** two municipalities show at a time, with a selector for which two; the comparison keeps all of them.
 
+### The brief (14 December 2026)
+
+The **Brief** button turns the comparison into a page to print, save as a PDF or send as a link (`js/compare_brief.js`). Its address is the comparison's with `brief=1`, so the link gives the same municipalities, indicators and year.
+
+It holds, in this order: the municipalities and the period; the table as it is on the page; for each row with a value in two or more municipalities, which has the highest and which the lowest; every cell without a value, with its reason; how to read the periods (a five-year estimate, a single date, a rescaled row); and the source and license of every indicator, from the same file the downloads use (`data/credits.json`).
+
+It adds no figure and no score. "Highest" and "lowest" restate a row, and the page says a larger number is not always the better one (`Core.compare.brief`). A missing value is listed with its reason and is never a zero. The brief is in the page's language; a link opens the same brief in the other one. When printed, only the brief is on the paper. Its code and its Spanish are fetched on first use (the button, or a link with `brief=1`), so the comparison page loads no heavier than before.
+
 ## What it does not do
 
 - The comparison maps show the base map, the boundary and the shaded indicator. They do not draw the main map's point and line layers (schools, stops, flood zones).
