@@ -59,6 +59,7 @@ from shapely.prepared import prep
 import housing_series as hs
 import roads
 import xlsx_read
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "transit_links"
@@ -558,7 +559,7 @@ def along_links(links):
         gm = to_m(g)
         near = [blocks[int(i)] for i in bt.query(gm, predicate="dwithin", distance=ALONG_M)]
         pair["along_res"] = sum(b[2] for b in near)
-        pair["along_far"] = sum(b[2] for b in near if b[3] > ALONG_STOP_M)
+        pair["along_far"] = sum(b[2] for b in near if b[3] is None or b[3] > ALONG_STOP_M)   # blank: 9,999 m or more (status "capped")
     out = {"residents": {"source": "2020 Census blocks (population_blocks.json)", "near_m": ALONG_M, "far_m": ALONG_STOP_M,
                          "rule": "Residents of the 2020 Census blocks whose point is within 1 km of the connection's line; along_far, those of them beyond 400 m in a straight line of a scheduled stop. Connections share roads, so the counts must not be added up."}}
     path = OUT / "bridges.geojson"
@@ -785,7 +786,7 @@ def build(refresh=False, check=False):
     for path, d in ((OUT_JSON, doc), (OUT_LINKS, layer), (OUT_PUBLICOS, pub_layer), (OUT_TT, tt_layer)):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python transit_links.py")
                 status = 1
             else:

@@ -36,6 +36,7 @@ from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
 
 import access
+import place_codes
 
 DATA = Path(__file__).resolve().parent / "site" / "data"
 OUT = "reach15.json"
@@ -135,16 +136,16 @@ def build(data_dir=DATA, as_of=None):
                 foot.append([min(i, j), max(i, j), round(d * DETOUR / WALK_MS)])
     foot.sort()
 
-    return {"as_of": as_of.isoformat(), "start": f"{START // 3600:02d}:{START // 60 % 60:02d}", "minutes": MINUTES,
+    return place_codes.apply(OUT, {"as_of": as_of.isoformat(), "start": f"{START // 3600:02d}:{START // 60 % 60:02d}", "minutes": MINUTES,
             "day": "typical weekday (the Wednesday of each feed, or its first weekday)",
             "operators": [[o, names.get(o, o), n] for o, n in sorted(per_op.items(), key=lambda kv: (kv[0] != "ati", -kv[1], kv[0]))],
             "trips": len(trip_ids), "stops": stops, "connections": conns, "footpaths": foot,
-            "systems": metro_systems(ops["operators"], current, per_op), "area": metro_area(data_dir)}
+            "systems": metro_systems(ops["operators"], current, per_op), "area": metro_area(data_dir)})   # with the code of each municipio (place_codes.py)
 
 
 def same(a, b):
     """The same timetable and area, whatever the day it was picked on."""
-    strip = lambda d: {k: v for k, v in d.items() if k != "as_of"}
+    strip = lambda d: {k: v for k, v in d.items() if k not in ("as_of", "built", "source_ids")}   # built and source_ids: the header (header.py)
     return strip(a) == strip(json.loads(json.dumps(b)))
 
 

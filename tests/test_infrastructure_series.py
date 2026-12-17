@@ -4,6 +4,7 @@ import re
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -11,6 +12,86 @@ import infrastructure_series as inf  # noqa: E402
 
 DATA = ROOT / "site" / "data"
 BANNED = re.compile(r"(?i)\bname\b|plant name|entity|pwsname|address|phone|email|contact")   # "Nameplate Capacity" is a capacity, not a name
+
+
+TRI_HEADER = ["1. YEAR", "2. TRIFD", "4. FACILITY NAME", "8. ST", "12. LATITUDE", "13. LONGITUDE", "50. UNIT OF MEASURE", "51. 5.1 - FUGITIVE AIR", "52. 5.2 - STACK AIR",
+              "54. 5.4 - UNDERGROUND", "106. 6.2 - TOTAL TRANSFER", "107. TOTAL RELEASES"]   # the layout until 2026-12
+TRI_HEADER_NOW = TRI_HEADER[:6] + ["49. CSC", "51. UNIT OF MEASURE", "52. 5.1 - FUGITIVE AIR", "53. 5.2 - STACK AIR", "55. 5.4 - UNDERGROUND", "107. 6.2 - TOTAL TRANSFER", "108. TOTAL RELEASES"]
+
+
+class TriFile(unittest.TestCase):
+    """EPA numbers the columns of the TRI file, and the numbers move when it adds one. Made-up facilities; no network."""
+    ROWS = [["2025", "A1", "X", "PR", "18.4", "-66.1", "Pounds", "1", "2", "90", "80", "10"],
+            ["2025", "A1", "X", "PR", "18.4", "-66.1", "Grams", "", "1000", "90", "80", "1000"],
+            ["2025", "B2", "Y", "PR", "18.0", "-66.6", "Pounds", "0", "", "90", "80", ""]]
+
+    def text(self, header, rows):
+        return "\n".join(",".join(r) for r in [header] + rows) + "\n"
+
+    def now(self):
+        return [r[:6] + ["NO"] + r[6:] for r in self.ROWS]
+
+    def test_the_old_and_the_new_layout_give_the_same_rows(self):
+        old, new = inf.tri_facilities(self.text(TRI_HEADER, self.ROWS)), inf.tri_facilities(self.text(TRI_HEADER_NOW, self.now()))
+        self.assertEqual(old, new)
+        self.assertEqual(new, [{"trifd": "A1", "lon": -66.1, "lat": 18.4, "total_lb": 12.205, "air_lb": 5.205, "chemicals": 2},
+                               {"trifd": "B2", "lon": -66.6, "lat": 18.0, "total_lb": 0.0, "air_lb": 0.0, "chemicals": 1}])
+
+    def test_only_the_leading_number_is_left_out(self):
+        c = inf.tri_columns(TRI_HEADER_NOW)
+        self.assertEqual((c["fugitive"], c["stack"], c["total"]), ("52. 5.1 - FUGITIVE AIR", "53. 5.2 - STACK AIR", "108. TOTAL RELEASES"))
+
+    def test_a_missing_column_stops_the_build_and_is_named(self):
+        for gone, name in (("51. UNIT OF MEASURE", "UNIT OF MEASURE"), ("108. TOTAL RELEASES", "TOTAL RELEASES"), ("1. YEAR", "YEAR")):
+            with self.assertRaisesRegex(SystemExit, f"no column named \\['{name}'\\]"):
+                inf.tri_columns([h for h in TRI_HEADER_NOW if h != gone])
+        with self.assertRaisesRegex(SystemExit, "no column named"):
+            inf.tri_facilities("<html>service unavailable</html>\n")
+        with self.assertRaisesRegex(SystemExit, "no column named"):
+            inf.tri_facilities("")
+
+    def test_two_columns_with_the_same_name_stop_the_build(self):
+        with self.assertRaisesRegex(SystemExit, "more than one column"):
+            inf.tri_columns(TRI_HEADER_NOW + ["128. TOTAL RELEASES"])
+
+    def test_a_file_cut_short_stops_the_build(self):
+        with self.assertRaisesRegex(SystemExit, "not complete"):
+            inf.tri_facilities(self.text(TRI_HEADER_NOW, self.now())[:-12])
+
+    def test_another_unit_or_state_stops_the_build(self):
+        for i, v in ((3, "VI"), (7, "Tons")):
+            rows = self.now()
+            rows[1][i] = v
+            with self.assertRaises(SystemExit):
+                inf.tri_facilities(self.text(TRI_HEADER_NOW, rows))
+
+
+class Asking(unittest.TestCase):
+    """A source that refuses for now is not a source that is gone. No network: requests.get is replaced."""
+    def ask(self, *codes):
+        answers = []
+        for c in codes:
+            r = inf.requests.Response()
+            r.status_code = c
+            answers.append(r)
+        with mock.patch.object(inf.requests, "get", side_effect=answers) as g, mock.patch.object(inf.time, "sleep") as z, mock.patch.object(inf, "log"):
+            try:
+                return inf.get("https://example.org/x"), g.call_count, [c.args[0] for c in z.call_args_list]
+            except SystemExit as e:
+                return str(e), g.call_count, [c.args[0] for c in z.call_args_list]
+
+    def test_a_missing_address_is_not_asked_again(self):
+        self.assertEqual(self.ask(404), (None, 1, []))
+
+    def test_a_refusal_waits_before_the_next_try(self):
+        r, n, waits = self.ask(429, 503, 200)
+        self.assertEqual((r.status_code, n, waits), (200, 3, list(inf.WAITS[:2])))
+
+    def test_a_lasting_refusal_says_it_is_temporary(self):
+        msg, n, waits = self.ask(429, 429, 429, 429)
+        self.assertEqual((n, waits), (4, list(inf.WAITS)))
+        self.assertIn("too many requests", msg)
+        self.assertRegex(self.ask(500, 500, 500, 500)[0], "failed: 500")
 
 
 class Kept(unittest.TestCase):
@@ -241,7 +322,7 @@ class ByBarrio(unittest.TestCase):
         text = (ROOT / "site" / "data" / "infrastructure_barrio.json").read_text(encoding="utf-8")
         for word in ("FacName", "FacLat", "FacLong", "SourceID", "FacStreet"):
             self.assertNotIn(word, text)
-        self.assertEqual(set(self.b), {"built", "level", "geo", "vars", "notes"})
+        self.assertEqual(set(self.b), {"built", "source_ids", "level", "geo", "vars", "notes"})
 
 
 if __name__ == "__main__":

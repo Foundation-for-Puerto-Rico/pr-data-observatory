@@ -8,6 +8,7 @@
 const { connect } = require('./cdp.js');
 const base = process.argv[2] || 'http://127.0.0.1:8041', label = process.argv[3] || '', runs = +(process.argv[4] || 3);
 const PAGES = [
+  { name: 'act60', path: '/act60.html?lang=es', ready: "!!document.querySelector('#jobs figure')" },
   { name: 'map', path: '/index.html?lang=es', ready: "!!document.querySelector('#loader.hide') || (document.querySelector('#loader') && getComputedStyle(document.querySelector('#loader')).display === 'none')" },
   { name: '3d', path: '/3d.html?lang=es', ready: "!!document.querySelector('#loader.hide')" },   // the places start switched off (2026-10-15): nothing to wait for after ready
   { name: 'profile', path: '/profile.html?area=72127&lang=es', ready: "!!document.querySelector('.pf-sec')" },
@@ -28,6 +29,7 @@ const PAGES = [
   { name: 'landslides', path: '/landslides-maria.html?lang=es', ready: "!!document.querySelector('#lsCards .ls-card') && !!document.querySelector('#lsSlope circle')" },   // the cards and the slope chart are drawn (landslides.js)
   { name: 'inflation', path: '/inflation.html?lang=es', ready: "!!document.querySelector('#inMain path') && !!document.querySelector('#inYearTable tbody tr')" },   // the headline chart and the table of years
   { name: 'tourismsupply', path: '/tourism-supply.html?lang=es', ready: "document.querySelectorAll('#tsMap path').length === 78 && !!document.querySelector('#tsTable tbody tr') && !!document.querySelector('#tsTypes svg rect')" },   // the municipio map, its table and the types chart are drawn (tourism_supply_page.js)
+  { name: 'electricitybill', path: '/electricity-bill.html?lang=es', ready: "!!document.querySelector('#ebBill tbody tr') && !!document.querySelector('#ebHistory svg rect') && !!document.querySelector('#ebAvgTable tbody tr')" },   // the calculator, the chart of charges and the table of years are drawn (electricity_bill_page.js)
   { name: 'birds', path: '/birds.html?lang=es', ready: "document.querySelectorAll('#brMap path').length === 78 && !!document.querySelector('#brTable tbody tr') && !!document.querySelector('#brMonths svg rect')" },   // the municipio map, its table and the month chart are drawn (birds_page.js)
   { name: 'dictionary', path: '/dictionary.html?lang=es', ready: "!!document.querySelector('#snapshotLabel') && document.querySelector('#snapshotLabel').textContent !== '—'" },
   { name: 'datamgmt', path: '/data-management.html?lang=es', ready: "performance.getEntriesByName('ready').length > 0" },   // the table, the growth chart and the counts are drawn (datamgmt.js)

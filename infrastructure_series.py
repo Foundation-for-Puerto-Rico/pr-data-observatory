@@ -43,7 +43,9 @@ import csv
 import io
 import json
 import os
+import re
 import sys
+import time
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
@@ -52,6 +54,7 @@ import requests
 
 import housing_series as hs
 import xlsx_lite
+import header
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "infrastructure"
@@ -85,8 +88,8 @@ ECHO_ALL = "https://echodata.epa.gov/echo/echo_rest_services."
 ALL_COLS = {"19": "FacLat", "20": "FacLong", "43": "FacInspectionCount", "56": "FacFormalActionCount", "83": "FacFIPSCode"}   # ECHO column ids (echo_rest_services.metadata); RegistryID, EPA's number of the facility, comes with every download
 ALL_KEEP = ["RegistryID"] + list(ALL_COLS.values())
 TRI_URL = "https://data.epa.gov/efservice/downloads/tri/mv_tri_basic_download/{y}_PR/csv"   # the file conditions.py reads for its count of facilities
-TRI_COLS = {"year": "1. YEAR", "trifd": "2. TRIFD", "st": "8. ST", "lat": "12. LATITUDE", "lon": "13. LONGITUDE", "unit": "50. UNIT OF MEASURE", "fugitive": "51. 5.1 - FUGITIVE AIR",
-            "stack": "52. 5.2 - STACK AIR", "total": "107. TOTAL RELEASES"}
+TRI_COLS = {"year": "YEAR", "trifd": "TRIFD", "st": "ST", "lat": "LATITUDE", "lon": "LONGITUDE", "unit": "UNIT OF MEASURE", "fugitive": "5.1 - FUGITIVE AIR",
+            "stack": "5.2 - STACK AIR", "total": "TOTAL RELEASES"}   # without the number EPA puts before each name ("51. UNIT OF MEASURE"): it moves when EPA adds a column, as in 2026-12 ("49. CSC", chemical of special concern)
 TRI_KEEP = ["trifd", "lon", "lat", "total_lb", "air_lb", "chemicals"]
 LB_PER_GRAM = 0.00220462   # dioxins are reported in grams
 EIA = "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{year}.xlsx"
@@ -118,17 +121,26 @@ SOURCES = {
 }
 
 
+WAITS = (30, 60, 120)   # seconds before the second, third and fourth try: ECHO refuses a computer that asks too much (429: 300 requests an hour, 1,500 a day), and asking again at once only prolongs it
+
+
 def get(url, **kw):
-    for attempt in range(4):
+    """The answer; None when the address does not exist (404, or a redirect). A refusal for too many requests, a server error or a dropped connection is tried again after a wait."""
+    for attempt in range(len(WAITS) + 1):
+        wait = WAITS[attempt] if attempt < len(WAITS) else None
         try:
             r = requests.get(url, headers=UA, timeout=(30, 300), **kw)
             if r.status_code in (301, 302, 404):
                 return None
+            if r.status_code == 429 and wait is None:
+                raise SystemExit(f"infrastructure_series: {url} refuses this computer for now (429, too many requests): the source is working, run again in an hour")
             r.raise_for_status()
             return r
         except requests.RequestException as e:
-            if attempt == 3:
+            if wait is None:
                 raise SystemExit(f"infrastructure_series: {url} failed: {e}")
+            log(f"  {url.split('?')[0]}: {type(e).__name__}, trying again in {wait} s")
+            time.sleep(wait)
 
 
 # ── Water ────────────────────────────────────────────────────────────────────
@@ -148,7 +160,7 @@ def water_rows(refresh=False, offline=False):
     rows = [{c: x[c] for c in ECHO_COLS.values()} for x in rd]   # the system's name (always in the download) is dropped here
     CACHE.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rows, separators=(",", ":")), encoding="utf-8")
-    log(f"  ECHO community water systems: {len(rows)}")
+    log(f"  ECHO community water systems: {len(rows)} systems")
     return rows
 
 
@@ -249,6 +261,38 @@ def regulated_rows(refresh=False, offline=False):
 
 # ── Toxic chemical releases ──────────────────────────────────────────────────
 
+def tri_columns(header):
+    """{our key: the file's own column, with its number}. The columns are matched by name, not by number; stops when one is missing or appears twice."""
+    cols = {k: [h for h in header or [] if re.sub(r"^\s*\d+\.\s+", "", h or "").strip() == n] for k, n in TRI_COLS.items()}
+    missing, twice = [TRI_COLS[k] for k, h in cols.items() if not h], [h for h in cols.values() if len(h) > 1]
+    if missing:
+        raise SystemExit(f"infrastructure_series: the TRI file has no column named {missing} (with any number before the name); it starts with {(header or [])[:3]}")
+    if twice:
+        raise SystemExit(f"infrastructure_series: the TRI file has more than one column with the same name: {twice}")
+    return {k: h[0] for k, h in cols.items()}
+
+
+def tri_facilities(text):
+    """One row per facility of a TRI Basic Data File, with its pounds released in total and to the air."""
+    rd = csv.DictReader(io.StringIO(text))
+    c = tri_columns(rd.fieldnames)
+    num = lambda v: float(v) if v.strip() else 0.0
+    fac = {}
+    for x in rd:   # one row per facility and chemical; only the columns of TRI_COLS are read, so the facility's name never reaches the cache
+        if None in x or None in x.values():
+            raise SystemExit(f"infrastructure_series: line {rd.line_num} of the TRI file does not have the header's number of columns: the download is not complete")
+        if x[c["st"]] != "PR":
+            raise SystemExit("infrastructure_series: the TRI file for Puerto Rico holds a facility in another state")
+        if x[c["unit"]] not in ("Pounds", "Grams"):
+            raise SystemExit(f"infrastructure_series: a TRI row is in {x[c['unit']]!r}, not pounds or grams")
+        k = LB_PER_GRAM if x[c["unit"]] == "Grams" else 1.0
+        f = fac.setdefault(x[c["trifd"]], {"trifd": x[c["trifd"]], "lon": float(x[c["lon"]]), "lat": float(x[c["lat"]]), "total_lb": 0.0, "air_lb": 0.0, "chemicals": 0})
+        f["total_lb"] += num(x[c["total"]]) * k
+        f["air_lb"] += (num(x[c["fugitive"]]) + num(x[c["stack"]])) * k
+        f["chemicals"] += 1
+    return sorted(({**f, "total_lb": round(f["total_lb"], 3), "air_lb": round(f["air_lb"], 3)} for f in fac.values()), key=lambda f: f["trifd"])
+
+
 def tri_rows(refresh=False, offline=False):
     """{"year": the newest reporting year EPA has published for Puerto Rico, "rows": one row per facility with its pounds released in total and to the air}."""
     path = CACHE / "tri_releases.pr.json"
@@ -259,25 +303,9 @@ def tri_rows(refresh=False, offline=False):
     this = date.today().year
     for y in range(this, this - 4, -1):
         r = get(TRI_URL.format(y=y))
-        if r is None or not r.text.startswith("1. YEAR"):
+        if r is None:   # 404: EPA has not published that year
             continue
-        rd = csv.DictReader(io.StringIO(r.content.decode("utf-8-sig", errors="replace")))
-        missing = [c for c in TRI_COLS.values() if c not in (rd.fieldnames or [])]
-        if missing:
-            raise SystemExit(f"infrastructure_series: the TRI file has no column {missing}")
-        num = lambda v: float(v) if (v or "").strip() else 0.0
-        fac = {}
-        for x in rd:   # one row per facility and chemical; only the columns of TRI_COLS are read, so the facility's name never reaches the cache
-            if x[TRI_COLS["st"]] != "PR":
-                raise SystemExit("infrastructure_series: the TRI file for Puerto Rico holds a facility in another state")
-            k = LB_PER_GRAM if x[TRI_COLS["unit"]] == "Grams" else 1.0
-            if x[TRI_COLS["unit"]] not in ("Pounds", "Grams"):
-                raise SystemExit(f"infrastructure_series: a TRI row is in {x[TRI_COLS['unit']]!r}, not pounds or grams")
-            f = fac.setdefault(x[TRI_COLS["trifd"]], {"trifd": x[TRI_COLS["trifd"]], "lon": float(x[TRI_COLS["lon"]]), "lat": float(x[TRI_COLS["lat"]]), "total_lb": 0.0, "air_lb": 0.0, "chemicals": 0})
-            f["total_lb"] += num(x[TRI_COLS["total"]]) * k
-            f["air_lb"] += (num(x[TRI_COLS["fugitive"]]) + num(x[TRI_COLS["stack"]])) * k
-            f["chemicals"] += 1
-        d = {"fetched": date.today().isoformat(), "year": y, "rows": sorted(({**f, "total_lb": round(f["total_lb"], 3), "air_lb": round(f["air_lb"], 3)} for f in fac.values()), key=lambda f: f["trifd"])}
+        d = {"fetched": date.today().isoformat(), "year": y, "rows": tri_facilities(r.content.decode("utf-8-sig", errors="replace"))}
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(d, separators=(",", ":")), encoding="utf-8")
         log(f"  TRI releases, reporting year {y}: {len(d['rows'])} facilities")
@@ -699,7 +727,7 @@ def build(refresh=False, check=False):
     for path, d in ((OUT, snap), (OUT_BR, br), (OUT_BARRIO, barrio(snap, offline=check))):
         if check:
             old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
-            if old is None or {**old, "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
+            if old is None or {**header.bare(old), "built": None} != {**json.loads(json.dumps(d, ensure_ascii=False)), "built": None}:
                 print(f"{path.name} is not what the cache gives: run python infrastructure_series.py")
                 status = 1
             else:

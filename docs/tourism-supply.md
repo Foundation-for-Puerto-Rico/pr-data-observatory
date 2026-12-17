@@ -1,4 +1,4 @@
-# Tourism supply (decision 131, steps 1 to 6, with the map of the places)
+# Tourism supply (decision 131, steps 1 to 7, with the map of the places)
 
 The Knowledge Area page `tourism-supply.html`: the inventory of tourism places of Puerto Rico, counted by category, type, municipio and tourism region, with the Tourism Company's endorsed lodging and its rooms beside it. It is the first step of carrying FPR's VIEWPR application over to open data. VIEWPR was built on the Google Places API, whose terms do not allow its data to be stored, analysed by area or published; this page takes the same questions to Overture Maps. No figure here comes from Google, and the two inventories are not compared.
 
@@ -49,12 +49,17 @@ The supply density by hexagon is a view of the page's own map of section 1 (hexa
 
 ## The map of the places and the filters
 
-Section 1 opens with a map of the places, one pin each, in the color of its category. A tourism region, a municipio, the categories and one type can be chosen; the map, the ring of the four categories and the bars of the types follow the choice. The places can also be shown counted in hexagons of 2 or 10 km² (`core/hexbin.js`, the main map's grid), in five classes of about the same size.
+Section 1 opens with a map of the places, one pin each, in the color of its category. A tourism region, a municipio, the categories and one type can be chosen; the map, the ring of the four categories and the bars of the types follow the choice. The buttons over the map choose how the places are drawn:
+
+- **Pins** (the default): every place on its own, in small circles on one canvas that grow with the zoom. They are drawn in a fixed mixed order, so where pins cover each other the colors on top show in the proportion of the categories. When several places share one point (1,870 places at 563 points), the popup lists all of those on the map.
+- **Grouped pins:** pins that are close together become one circle with their count (Leaflet.markercluster).
+- **Heat map:** the places per km², by kernel density. Each place is spread over the 2 km around it (quartic kernel, cells of 250 m), so the surface adds up to the places drawn. Colors run on the square root of the density, up to the highest value of the choice; the key gives the value at the middle and the end. On a dark background the ramp is reversed, so the fullest areas stand out in both themes. Near the coast part of a place's spread falls on the sea, so the density there reads a little low.
+- **Hexagons** of 2 or 10 km² (`core/hexbin.js`, the main map's grid), in five classes of about the same size.
 
 - **The counts** come from `type_counts` in `tourism_supply.json`: for each municipio, the places of each type, in the order of `types`. Every figure of the ring and the bars is a sum of those numbers, so it includes the withheld places and always agrees with the rest of the page.
 - **The pins** come from `tourism_places.json`: the counted places that the map may draw (24,824 of the 25,643), as columns: the name as listed, the type, the municipio, the point to five decimals, the signs of digital presence as one number (1 a website, 2 a telephone, 4 a social account, added), and the contributor of the listing (`source`, a position in `contributors`, which pairs each contributor with the license of its records, as `meta.json` holds them). Everything in it is already in `places.json`; it is the part the page needs, about a seventh of the weight. It holds no withheld place, no Overture id and no contact detail.
-- **What is counted and not drawn.** Under the map the page writes the places of the choice and, when some have no pin, how many: the private homes, holiday rentals of an entire home, and care and shelter services (`places_privacy.py`). The hexagons count the pins only, and their legend says "places drawn".
-- **Loading.** Leaflet, its marker clusters, `js/tourism_supply_map.js`, the base map and `tourism_places.json` load after the page has drawn its figures (the route's `deferred` and `later` lists in `dictionary_src/routes.json`), so the first load stays light. The filters work from the first moment, on the counts.
+- **What is counted and not drawn.** Under the map the page writes the places of the choice and, when some have no pin, how many: the private homes, holiday rentals of an entire home, and care and shelter services (`places_privacy.py`). The hexagons and the heat map count the pins only, and their legends say "places drawn".
+- **Loading.** Leaflet, `js/tourism_supply_map.js`, the base map and `tourism_places.json` load after the page has drawn its figures (the route's `deferred` and `later` lists in `dictionary_src/routes.json`), so the first load stays light. The marker clusters (8 KB) load the first time the grouped pins are chosen. The filters work from the first moment, on the counts.
 
 `tourism_supply.py --check` also fails when the types of a municipio do not add up to its places and categories, when a pin is not a counted place of its municipio and type, when the places of a municipio with no pin are not its withheld places, or when a place has no contributor with a license.
 
@@ -88,6 +93,18 @@ Section 7 is one table for the Eastern Region of FPR's Eastern Region Strategic 
 - **The page opens on an area from its link**: `tourism-supply.html?m=<municipio code>` or `?r=<tourism region name>`; the Eastern Region goes to `#east`. Without one, or with a code the file does not know, the page opens on Puerto Rico as before.
 - **Links into the maps** under the map of section 1 follow the municipio or region chosen.
 - **The chat** ("Ask the observatory"): a question on tourism places or tourism supply (topic `tourism_supply` in `ask.js`), or any answer that shows the tourism places, offers a button to the page (`chat.js`). Tourism jobs and other topics do not.
+
+## Change over time (step 7)
+
+Section 8 shows how the tourism supply changes from one Overture release to the next. Overture keeps only its last two releases online, so each release is counted as it comes and the counts are kept; the downloads are not.
+
+- **The history** is `site/data/tourism_change.json` (`tourism_change.py`): for each release kept, its name, the day of its download, the listings in Puerto Rico's box, and the counted places of each municipio by type, on the page's one basis (confidence of 0.50 or more, places of worship left out, withheld places counted). Counts only.
+- **One set of rules.** Every release is classified, de-duplicated, cleared of what is not tourism and placed in its municipio by the same code as the newest one (`build.py`, `places_privacy.py`), so the releases compare. The newest release must equal `tourism_supply.json` type by type (`tourism_change.py --check`, run by the publishing workflow).
+- **It starts with three releases**: 2026-09-23.1 (the download of 2026-10-01), 2026-10-21.0 (downloaded 2026-12-13, the last day it was still online beside the newest) and 2026-11-18.0. Counted by today's rules, September gives 24,210 places; the page published 24,209 for it at the time, before the review file changed.
+- **Each refresh adds its release**: `places_refresh.py` calls `tourism_change.record` after it writes the supply files. A type that appears for the first time becomes a new column, 0 in the earlier releases.
+- **To add a release by hand** from a download and its `.state` file: `python tourism_change.py --add FILE`.
+- **What a change means.** A change between releases can come from Overture's sources (a contributor added, dropped or matched differently) as well as from places opening or closing. The page says so above the tables.
+- **Loading.** `js/tourism_supply_change.js` and `tourism_change.json` load after the page's figures (the route's `deferred` and `later` lists); its Spanish is part of the first load, so the route's script budget went from 42 to 43 KB (42.6 used).
 
 ## What is published
 

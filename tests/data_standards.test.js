@@ -135,7 +135,7 @@ test('review: a stated reason explains, a star stands for any file, a reviewed i
   const res = DS.results({ R, files: 10, series: 0 }, rev);
   const f = res.rules.find(r => r.id === 'formats');
   assert.deepStrictEqual(f.exceptions[f.exceptions.length - 1], { reason: null, items: ['c.json'] }, 'a file with no stated reason is listed last, without a reason');
-  assert.ok(res.rules.find(r => r.id === 'comparability').open, 'a standard that is only counted says what is missing');
+  assert.ok(DS.RULES.every(r => r.checked || r.open), 'a standard that is only counted says what is missing');
 });
 
 test('the page section: the state of each standard and the summary', () => {
@@ -209,4 +209,98 @@ test('levels: every variable names its levels from the one list, the Census leve
   }
   for (const l of V.levels) assert.ok(l.name.en && l.name.es && l.definition.en && l.definition.es, `${l.id}: a name and a definition in both languages`);
   assert.deepStrictEqual(dict.entries.find(e => e.id === 'methods.std_places').values && Object.keys(dict.entries.find(e => e.id === 'methods.std_places').values), order, 'the entry on places lists the levels');
+});
+
+// Step 5, second part: a file keyed by municipio names counts as coded when each value carries its code (municipalities.json).
+test('places: an object keyed by names with the code inside each value is coded, not a fault', () => {
+  const keyed = Object.fromEntries(TOWNS.map((t, i) => [t, { pop: i, geoid: CODES[i] }]));
+  const x = DS.inspect(keyed, GEO);
+  assert.deepStrictEqual(DS.placeFaults(x), []);
+  assert.ok(x.coded >= 1, 'it is counted as a file with codes');
+  const bare = Object.fromEntries(TOWNS.map((t, i) => [t, { pop: i }]));
+  assert.deepStrictEqual(parts(DS.placeFaults(DS.inspect(bare, GEO))), ['the file (keys)']);
+});
+
+test('rule 8: one list of statuses matched to SDMX, and every reason for a blank tied to a status (decision 135, step 6)', () => {
+  const fs = require('node:fs'), p = require('node:path');
+  const vs = JSON.parse(fs.readFileSync(p.join(__dirname, '..', 'dictionary_src', 'value_status.json'), 'utf8'));
+  const SDMX = new Set(['A', 'B', 'D', 'E', 'F', 'G', 'I', 'K', 'W', 'O', 'M', 'P', 'S', 'L', 'H', 'Q', 'J', 'N', 'U', 'V', '_U', 'X', 'R']);   // CL_OBS_STATUS 2.3
+  const ids = new Set(vs.statuses.map(s => s.id));
+  assert.strictEqual(ids.size, vs.statuses.length, 'ids are unique');
+  for (const s of vs.statuses) {
+    assert.ok(s.sdmx === null || SDMX.has(s.sdmx), `${s.id}: ${s.sdmx} is an SDMX code`);
+    assert.ok(s.name.en && s.name.es && s.means.en && s.means.es, `${s.id}: named and explained in both languages`);
+  }
+  for (const [r, id] of Object.entries(vs.blank_reasons)) assert.ok(ids.has(id) && vs.statuses.find(s => s.id === id).blank, `${r} -> ${id}, a status for a blank`);
+  for (const id of Object.values(vs.series_marks)) assert.ok(ids.has(id) && !vs.statuses.find(s => s.id === id).blank, `${id} marks a value, not a blank`);
+  assert.ok(ids.has('missing'), 'a blank with no reason has a status');
+  const DS = require('./data_standards.js');
+  const list = [{ key: 'a', noValue: 'Withheld by USDA', years: { 2022: [1, null] } }, { key: 'b', years: { 2022: [null] } }, { key: 'c', tag: 'estimate', years: { 2022: [1] } }, { key: 'd', noValue: 'Something new', years: { 2022: [2] } }];
+  const c = DS.statusCount(list, vs), n = (id) => c.statuses.find(s => s.id === id).series;
+  assert.deepStrictEqual([c.of, c.said, n('withheld'), n('missing'), n('estimated')], [2, 1, 1, 1, 1]);
+  assert.deepStrictEqual(c.unknown, ['Something new'], 'a reason with no status is found');
+  const out = JSON.parse(fs.readFileSync(p.join(__dirname, '..', 'site', 'data', 'data_standards.json'), 'utf8'));
+  const b = out.rules.find(r => r.id === 'missing').blanks;
+  assert.ok(b && b.of >= b.said && b.statuses.length === vs.statuses.length, 'the page file carries the statuses');
+});
+
+test('rule 8, step 6b: a file says what its blanks mean, and no file holds the old distance codes', () => {
+  const fs = require('node:fs'), p = require('node:path'), root = p.join(__dirname, '..');
+  const vs = JSON.parse(fs.readFileSync(p.join(root, 'dictionary_src', 'value_status.json'), 'utf8'));
+  const DS = require('./data_standards.js');
+  const c = DS.statusCount([], vs, [{ file: 'a.json', value_status: { x: { blank: 'capped' }, y: { blank: 'capped' } } }, { file: 'b.json', value_status: { z: { blank: 'capped' } } }]);
+  assert.strictEqual(c.statuses.find(s => s.id === 'capped').files, 2, 'files are counted once each');
+  const acc = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'place_access.json'), 'utf8'));
+  assert.ok(!('cap_m' in acc) && !acc.ts_m.concat(acc.tw_m).some(v => v != null && v >= 99999), 'place_access.json holds blanks, not 99,999');
+  const blocks = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'population_blocks.json'), 'utf8'));
+  assert.ok(!blocks.some(b => b.slice(3).some(v => v != null && v >= 9999)), 'population_blocks.json holds blanks, not 9,999');
+  const recs = JSON.parse(fs.readFileSync(p.join(root, 'dictionary_src', 'datasets.json'), 'utf8')).datasets;
+  for (const f of ['place_access.json', 'population_blocks.json']) assert.ok(Object.values(recs.find(r => r.file === f).value_status).every(v => v.blank === 'capped'), f);
+});
+
+test('rule 9, step 7: the register of lists of classes is checked against the repository', () => {
+  const fs = require('node:fs'), p = require('node:path'), os = require('node:os'), root = p.join(__dirname, '..');
+  const out = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'data_standards.json'), 'utf8'));
+  const r = out.rules.find(x => x.id === 'classes');
+  assert.ok(r.checked && r.of >= 90, 'every list is counted');
+  assert.ok(r.exceptions.every(g => g.reason && g.reason.en && g.reason.es), 'a list with no revision has a stated reason in both languages');
+  // a broken record shows each fault
+  const tmp = fs.mkdtempSync(p.join(os.tmpdir(), 'cls-'));
+  for (const d of ['dictionary_src', p.join('site', 'data')]) fs.mkdirSync(p.join(tmp, d), { recursive: true });
+  fs.writeFileSync(p.join(tmp, 'dictionary_src', 'classifications.json'), JSON.stringify({ lists: [{ id: 'x', sources: ['no_such_source'], revision: 'R1', revision_from: { file: 'a.txt', text: 'R1' }, uses: [{ file: 'f.json', fields: ['here', 'gone'] }, { file: 'nofile.json', fields: [] }], crosswalk: 'none.csv', entry: 'no.entry' }] }));
+  fs.writeFileSync(p.join(tmp, 'a.txt'), 'edition R2');
+  fs.writeFileSync(p.join(tmp, 'site', 'data', 'f.json'), '{"here": 1}');
+  const DS = require('./data_standards.js');
+  const f = DS.classFaults(tmp, { ok: { id: 'ok' } }, new Map(), {})[0].faults.map(x => x.part);
+  assert.deepStrictEqual(f.sort(), ['crosswalk', 'entry', 'field f.json gone', 'file nofile.json', 'revision_from', 'source no_such_source'].sort());
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('rule 12: every subject that two or more sources measure says how they differ, and each fault is named', () => {
+  const fs = require('node:fs'), p = require('node:path'), os = require('node:os'), root = p.join(__dirname, '..');
+  const out = JSON.parse(fs.readFileSync(p.join(root, 'site', 'data', 'data_standards.json'), 'utf8'));
+  const r = out.rules.find(x => x.id === 'comparability');
+  assert.ok(r.checked && r.unit === 'subjects' && r.of >= 20 && r.met === r.of, 'every subject of the register meets the standard');
+  const tmp = fs.mkdtempSync(p.join(os.tmpdir(), 'cmp-'));
+  fs.mkdirSync(p.join(tmp, 'dictionary_src'), { recursive: true });
+  fs.writeFileSync(p.join(tmp, 'dictionary_src', 'comparisons.json'), JSON.stringify({ subjects: [
+    { id: 'x', sources: ['ok', 'no_lineage', 'gone'], differs: { en: '' }, entries: ['a.one', 'a.other', 'a.missing'] },
+    { id: 'y', sources: ['ok'], differs: { en: 'Differs.' }, entries: [] }] }));
+  const sources = { ok: { id: 'ok', lineage: 'From A.' }, no_lineage: { id: 'no_lineage' } };
+  const byId = new Map([['a.one', { id: 'a.one', sources: ['ok'], see_also: [] }], ['a.other', { id: 'a.other', sources: ['elsewhere'] }], ['compare.x', { id: 'compare.x' }]]);
+  const [x, y] = require('./data_standards.js').compareFaults(tmp, sources, byId, {});
+  assert.deepStrictEqual(x.faults.map(f => f.part).sort(), ['differs', 'entry a.missing', 'entry a.other', 'lineage no_lineage', 'link a.one', 'link a.other', 'source gone'].sort());
+  assert.deepStrictEqual(y.faults.map(f => f.part).sort(), ['entry', 'sources'], 'one source is not a comparison, and its entry is missing');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('standard 11: a file says when it was built and its sources, and source_ids are those of its contract record', () => {
+  const rec = { sources: ['acs5', 'osm'] }, parts = (doc) => DS.headerFaults(doc, rec).map(f => f.part);
+  assert.deepStrictEqual(parts({ built: '2026-12-15', source_ids: ['acs5', 'osm'] }), []);
+  assert.deepStrictEqual(parts({ built: '2026-12-15', sources: { acs: {} } }), []);
+  assert.deepStrictEqual(parts({ built: '2026-12-15', source: 'ACS' }), []);
+  assert.deepStrictEqual(parts({ built: '2026-12-15', source: [0, 1] }), ['sources'], 'a list is a column of the table');
+  assert.deepStrictEqual(parts({ built: '2026-12-15', source_ids: ['acs5'] }), ['source_ids'], 'a source the contract gained or lost');
+  assert.deepStrictEqual(parts({ vars: [] }), ['built', 'sources']);
+  assert.deepStrictEqual(parts([{ a: 1 }]), ['(list)']);
 });

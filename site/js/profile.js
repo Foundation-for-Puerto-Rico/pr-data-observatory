@@ -5,7 +5,10 @@
    The page is drawn twice (docs/performance.md): first with the files of its first field (Housing) and of the similar municipios, then, once the other files of
    js/core/datasets.js have arrived, with every dataset. tests/profile_first.test.js checks that the first field is the same both times. */
 
-const P = { E: Core.engine.create(), rows: [], area: null, complete: false };
+const P = { E: Core.engine.create(), rows: [], area: null, complete: false, y: null, off: 0 };   // y: the year the page was opened for (?y=2019, the year of the map or the comparison it came from), or null for each dataset's latest
+/** The year in the address, or null: four digits, nothing else. A year no dataset has gives a page that says so; it is never moved to another year. */
+const yearAsked = () => { const y = new URLSearchParams(location.search).get('y') || ''; return /^(19|20)\d\d$/.test(y) ? +y : null; };
+const yq = () => (P.y == null ? '' : '&y=' + P.y);
 const getJson = (path) => fetchJson(path);
 const FIRST = ['econ', 'hous', 'popu', 'commuting', 'netmig', 'expo', 'facilities', 'conditions'];   // names in Core.datasets.FILES
 const LEFT_OUT = ['wcrp'];   // barrio values only (WCRP vulnerability ranks), so no municipio has one: the profile does not fetch them
@@ -35,7 +38,7 @@ const draw = () => { const r = P.reg ? ProfRegion.render(P.reg, regionCtx()) : r
 /** The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6): a municipio, a tourism region or the Eastern Region. */
 const tourism = () => window.ProfTourism && ProfTourism.show($('#pTourism'), P.reg ? { reg: P.reg } : { id: geoidOf(P.area), name: E().geo.names[P.area] }, { T, Tn, fmt, esc, lang: I18N.lang === 'es' ? 'es' : 'en' });
 const dnameOf = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
-const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, lang: I18N.lang === 'es' ? 'es' : 'en' });
+const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, year: P.y, yearNote, yearMenu, lang: I18N.lang === 'es' ? 'es' : 'en' });
 
 const E = () => P.E;
 const pr = () => P.E.geo.pr;
@@ -55,9 +58,10 @@ const UNREPORTED_GAP = /^muni_/;
 
 /** One row of a dataset for place i, or null when the place has no value and the dataset gives no meaning to an empty place. */
 function rowOf(v, i) {
-  const X = E(), L0 = { key: v.key, norm: 'value' }; let raw = X.values(v.key, {}); if (!raw) return null;
+  const X = E(), L0 = { key: v.key, norm: 'value' }; let raw = X.values(v.key, P.y == null ? {} : { year: P.y }); if (!raw) return null;
+  if (P.y != null && raw.year !== P.y) return { off: true, v };   // a year was asked for and this dataset has no figure for it: counted in the note, never shown with another year's value
   const miss = raw.values[i] == null ? X.missing(L0, i) : null;
-  if (raw.values[i] == null && !miss && !v.static && UNREPORTED_GAP.test(v.key)) {   // a series where an empty year means the municipio did not report it: the latest year this place has a value, and the row says that year
+  if (P.y == null && raw.values[i] == null && !miss && !v.static && UNREPORTED_GAP.test(v.key)) {   // a series where an empty year means the municipio did not report it: the latest year this place has a value, and the row says that year
     for (const y of v.ys.filter(y => y < raw.year).reverse()) { const a = X.values(v.key, { year: y }); if (a && a.year === y && a.values[i] != null) { raw = a; break; } }
   }
   const val = raw.values[i];
@@ -84,15 +88,16 @@ function render(i) {
   $('#pTitle').textContent = name;
   $('#pLede').textContent = T('{region} · {pop} residents (Census 2020) · {area} km² of land · code {geoid}', { region: m.region || '', pop: fmt(m.population_2020 || 0), area: fmt(m.land_km2 || 0), geoid: geoidOf(i) });
   $('#pMap').href = 'index.html#' + encodeURIComponent(name);
-  $('#pCmp').hidden = false; $('#pCmp').href = 'compare.html' + location.search.replace(/[?&](area|region)=[^&]*/g, '').replace(/^&/, '?') + '#m=' + geoidOf(i);   // this municipality first; the comparison asks for the second (docs/municipality-focus.md)
+  $('#pCmp').hidden = false; $('#pCmp').href = 'compare.html' + location.search.replace(/[?&](area|region|y)=[^&]*/g, '').replace(/^&/, '?') + '#m=' + geoidOf(i) + yq();   // this municipality first, in the year of this page; the comparison asks for the second (docs/municipality-focus.md)
   $('#pArea').value = String(i); P.reg = null;
   const strong = new Set([i]), fills = X.geo.names.slice(0, pr()).map((_, k) => k === i ? '#205D7B' : peers.list.some(p => p.i === k) ? '#8FCAE8' : '#E6E6E6');
   P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, pr()), 600);
   $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { label: T('Map of Puerto Rico with {name} and its five similar municipios marked', { name }), strong, titles: X.geo.names.slice(0, pr()) })
     + `<div class="mm-legend"><span><i style="background:#205D7B"></i>${esc(name)}</span><span><i style="background:#8FCAE8"></i>${esc(T('Similar municipios'))}</span></div>`;
-  $('#pPeers').innerHTML = `<h2>${esc(T('Similar municipios'))}</h2>${peers.list.length ? `<ol>${peers.list.map(p => `<li><a href="profile.html?area=${geoidOf(p.i)}">${esc(X.geo.names[p.i])}</a></li>`).join('')}</ol>` : `<p class="note">${esc(T('Not available: the population figures did not load.'))}</p>`}<p class="note">${esc(T('The five municipios nearest to {name} in population and in residents per km² ({year}): both on a log scale, put on z-scores across the 78 municipios, and compared by straight-line distance. Similar in size and density, not in every way.', { name, year: peers.year || '' }))}</p>`;
+  $('#pPeers').innerHTML = `<h2>${esc(T('Similar municipios'))}</h2>${peers.list.length ? `<ol>${peers.list.map(p => `<li><a href="profile.html?area=${geoidOf(p.i)}${yq()}">${esc(X.geo.names[p.i])}</a></li>`).join('')}</ol>` : `<p class="note">${esc(T('Not available: the population figures did not load.'))}</p>`}<p class="note">${esc(T('The five municipios nearest to {name} in population and in residents per km² ({year}): both on a log scale, put on z-scores across the 78 municipios, and compared by straight-line distance. Similar in size and density, not in every way.', { name, year: peers.year || '' }))}</p>`;
   // rows, grouped by field and then by the dataset's group
-  P.rows = X.list().map(v => rowOf(v, i)).filter(Boolean);
+  const made = X.list().map(v => rowOf(v, i)).filter(Boolean);
+  P.rows = made.filter(r => !r.off); P.off = made.length - P.rows.length; yearMenu();
   const byDom = new Map(); P.rows.forEach(r => { if (!byDom.has(r.dom)) byDom.set(r.dom, []); byDom.get(r.dom).push(r); });
   const all = [...P.domains.map(d => d.id).filter(id => byDom.has(id)), ...[...byDom.keys()].filter(k => !P.domains.some(d => d.id === k))], order = P.complete ? all : all.slice(0, 1);   // before the other files arrive: the first field
   const dname = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
@@ -108,11 +113,27 @@ function render(i) {
       ${[...groups].map(([g, rs]) => `<tbody><tr class="pf-g"><th colspan="6" scope="colgroup">${esc(T(g))}</th></tr>${rs.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
   }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
   $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
-  const left = X.list().length - P.rows.length;
+  const left = X.list().length - made.length;
   if (!P.complete) { $('#pNote').textContent = P.notice || ''; return; }   // the rest of the note counts every dataset
-  $('#pNote').textContent = [P.notice || '', T('Rank 1 is the highest value among the municipios that have one; it says where {name} stands, not whether that is good. The rank, Puerto Rico\'s value and the trend use the same measure as a shaded map: counts per 1,000 residents, dollar totals per resident, shares as they are.', { name }),
+  $('#pNote').textContent = [P.notice || '', yearNote(), T('Rank 1 is the highest value among the municipios that have one; it says where {name} stands, not whether that is good. The rank, Puerto Rico\'s value and the trend use the same measure as a shaded map: counts per 1,000 residents, dollar totals per resident, shares as they are.', { name }),
     left ? Tn(left, '{n} dataset has no value for this municipio and is left out.', '{n} datasets have no value for this municipio and are left out.') : '',
     P.failed.length ? T('Some data did not load, so some datasets are missing. Reload the page to try again.') : ''].filter(Boolean).join(' ');
+}
+
+/** What the page says about its year, first in the note: the year asked for and how many datasets have no figure for it. With no year, nothing. */
+function yearNote() {
+  if (P.y == null) return '';
+  return T('Year {year}: each figure is the one its source gives for {year}, and the rank and Puerto Rico\'s value are of that year too.', { year: P.y }) + ' '
+    + (P.off ? Tn(P.off, '{n} dataset has no figure for {year} and is left out; choose "Latest available" to see it.', '{n} datasets have no figure for {year} and are left out; choose "Latest available" to see them.', { n: P.off, year: P.y }) : '');
+}
+/** The Period menu: "Latest available" and every year a dataset has. Choosing one rewrites the address (y=) and draws the page again. */
+function yearMenu() {
+  const sel = $('#pYear'); if (!sel) return;
+  const ys = [...new Set(E().list().flatMap(v => v.ys || []))].sort((a, b) => b - a);
+  if (P.y != null && !ys.includes(P.y)) ys.unshift(P.y);
+  sel.innerHTML = `<option value="">${esc(T('Latest available'))}</option>` + ys.map(y => `<option value="${y}">${y}</option>`).join('');
+  sel.value = P.y == null ? '' : String(P.y);
+  sel.onchange = () => { P.y = sel.value ? +sel.value : null; const u = new URL(location.href); if (P.y == null) u.searchParams.delete('y'); else u.searchParams.set('y', P.y); history.replaceState(null, '', u); draw(); };
 }
 
 function csv() {
@@ -120,7 +141,7 @@ function csv() {
   const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), T('Value'), T('Margin of error'), T('Compared as'), T('Compared value'), T('Rank among the 78'), T('Puerto Rico')];
   const dn = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
   const rows = P.rows.map(r => [dn(r.dom), T(r.v.group), T(r.v.label), r.chip, r.val, r.moe, X.normLabel(r.L), r.cmp, r.rk ? r.rk.rank : null, r.prv]);
-  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)) });
+  saveFile({ name: `pr_profile_${geoidOf(i)}_${norm(name).replace(/\W+/g, '_')}${P.y == null ? '' : '_' + P.y}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
 }
 
 async function profInit() {
@@ -132,6 +153,7 @@ async function profInit() {
   $('#pArea').innerHTML = (P.regions.length ? `<optgroup label="${esc(T('Regions'))}">${P.regions.map(regOpt).join('')}</optgroup>` : '') +
     (P.districts.length ? `<optgroup label="${esc(T('Senatorial districts'))}">${P.districts.filter(d => d.kind === 'senate').map(dOpt).join('')}</optgroup><optgroup label="${esc(T('Representative districts'))}">${P.districts.filter(d => d.kind === 'house').map(dOpt).join('')}</optgroup>` : '') +
     `<optgroup label="${esc(T('Municipalities'))}">${names.map((n, i) => ({ n, i })).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => `<option value="${o.i}">${esc(o.n)}</option>`).join('')}</optgroup>`;
+  P.y = yearAsked();
   const want = new URLSearchParams(location.search).get('area') || '', at = X.geo.ids.indexOf(want);
   const i = at >= 0 && at < pr() ? at : X.placeIndex('San Juan');
   if (want && at < 0) P.notice = T('There is no municipio with the code {code}; showing San Juan.', { code: want });   // render() puts it first in the note under the title

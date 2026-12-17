@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PR Data Observatory · Foundation for Puerto Rico</title>
-<meta name="description" content="A free, open model of Puerto Rico: public data from many fields on one map and one timeline, for all 78 municipalities. Developed by Foundation for Puerto Rico as a tool for public use and benefit.">
+<meta name="description" content="A living, open model of Puerto Rico: a central hub of data and insights to support research, policy and decision-making, for all 78 municipalities. An initiative of Foundation for Puerto Rico.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://observatory.foundationpr.org/">
 <meta property="og:site_name" content="Foundation for Puerto Rico">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PR Data Observatory · Foundation for Puerto Rico">
-<meta property="og:description" content="A free, open model of Puerto Rico: public data from many fields on one map and one timeline, for all 78 municipalities. Developed by Foundation for Puerto Rico as a tool for public use and benefit.">
+<meta property="og:description" content="A living, open model of Puerto Rico: a central hub of data and insights to support research, policy and decision-making, for all 78 municipalities. An initiative of Foundation for Puerto Rico.">
 <meta property="og:url" content="https://observatory.foundationpr.org/">
 <meta property="og:image" content="https://observatory.foundationpr.org/img/fpr-logo.png">
 <meta name="twitter:card" content="summary">
@@ -18,13 +18,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" integrity="sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,add,add_location_alt,agriculture,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,build,calendar_month,cancel,chat_bubble,check_circle,chevron_left,chevron_right,church,close,commute,construction,content_copy,dark_mode,delete,directions_boat,directions_bus,directions_car,diversity_3,download,drag_indicator,draw,earthquake,ev_station,expand_less,expand_more,explore,filter_alt,flight,flood,folder_open,forest,foundation,gavel,grid_view,groups,health_and_safety,help,hexagon,hiking,holiday_village,home,home_work,hotel,hourglass_bottom,house,image,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,landslide,layers,light_mode,lightbulb,link,local_bar,local_cafe,local_hospital,local_taxi,location_city,luggage,map,medication,menu,menu_book,monitor_heart,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,payments,pets,place,play_arrow,pool,price_change,public,raven,redo,remove,restart_alt,restaurant,rocket_launch,rotate_left,rotate_right,route,sailing,save,schedule,school,search,send,settings,shield,storefront,straighten,subway,swap_vert,table_view,terrain,theater_comedy,thermostat,timer,tour,train,transfer_within_a_station,travel_explore,tune,undo,upload,verified,view_in_ar,visibility,visibility_off,warning,water,waves,wifi,wine_bar,woman,work&display=block" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,add,add_location_alt,agriculture,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,build,calendar_month,cancel,chat_bubble,check_circle,chevron_left,chevron_right,church,close,commute,construction,content_copy,dark_mode,delete,directions_boat,directions_bus,directions_car,download,drag_indicator,draw,earthquake,ev_station,expand_less,expand_more,explore,filter_alt,flight,flood,folder_open,forest,foundation,gavel,grid_view,groups,health_and_safety,help,hexagon,hiking,holiday_village,home,home_work,hotel,hourglass_bottom,house,image,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,landslide,layers,light_mode,lightbulb,link,local_bar,local_cafe,local_hospital,local_taxi,location_city,luggage,map,medication,menu,menu_book,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,payments,pets,place,play_arrow,pool,public,raven,redo,remove,restart_alt,restaurant,rotate_left,rotate_right,route,sailing,save,schedule,school,search,send,settings,shield,storefront,straighten,subway,swap_vert,table_view,terrain,theater_comedy,timer,tour,train,transfer_within_a_station,travel_explore,tune,undo,upload,verified,view_in_ar,visibility,visibility_off,warning,water,waves,wifi,wine_bar,work&display=block"></noscript>
-<link rel="stylesheet" href="css/twin.css?v=70">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,add,add_location_alt,agriculture,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,build,calendar_month,cancel,chat_bubble,check_circle,chevron_left,chevron_right,church,close,commute,construction,content_copy,dark_mode,delete,directions_boat,directions_bus,directions_car,diversity_3,download,drag_indicator,draw,earthquake,ev_station,expand_less,expand_more,explore,filter_alt,flight,flood,folder_open,forest,foundation,gavel,grid_view,groups,health_and_safety,help,hexagon,hiking,holiday_village,home,home_work,hotel,hourglass_bottom,house,image,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,landslide,layers,light_mode,lightbulb,link,local_bar,local_cafe,local_hospital,local_taxi,location_city,luggage,map,medication,menu,menu_book,monitor_heart,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,payments,pets,place,play_arrow,pool,price_change,public,raven,receipt_long,redo,remove,restart_alt,restaurant,rocket_launch,rotate_left,rotate_right,route,sailing,save,schedule,school,search,send,settings,shield,storefront,straighten,subway,swap_vert,table_view,terrain,theater_comedy,thermostat,timer,tour,train,transfer_within_a_station,travel_explore,tune,undo,upload,verified,view_in_ar,visibility,visibility_off,warning,water,water_damage,waves,wifi,wine_bar,woman,work&display=block" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,add,add_location_alt,agriculture,airlines,arrow_back,arrow_downward,arrow_upward,attractions,bakery_dining,bar_chart,beach_access,bed,bolt,build,calendar_month,cancel,chat_bubble,check_circle,chevron_left,chevron_right,church,close,commute,construction,content_copy,dark_mode,delete,directions_boat,directions_bus,directions_car,download,drag_indicator,draw,earthquake,ev_station,expand_less,expand_more,explore,filter_alt,flight,flood,folder_open,forest,foundation,gavel,grid_view,groups,health_and_safety,help,hexagon,hiking,holiday_village,home,home_work,hotel,hourglass_bottom,house,image,info,keyboard,keyboard_arrow_down,keyboard_arrow_up,landscape,landslide,layers,light_mode,lightbulb,link,local_bar,local_cafe,local_hospital,local_taxi,location_city,luggage,map,medication,menu,menu_book,museum,my_location,night_shelter,nightlife,open_in_new,palette,park,pause,payments,pets,place,play_arrow,pool,public,raven,receipt_long,redo,remove,restart_alt,restaurant,rotate_left,rotate_right,route,sailing,save,schedule,school,search,send,settings,shield,storefront,straighten,subway,swap_vert,table_view,terrain,theater_comedy,timer,tour,train,transfer_within_a_station,travel_explore,tune,undo,upload,verified,view_in_ar,visibility,visibility_off,warning,water,waves,wifi,wine_bar,work&display=block"></noscript>
+<link rel="stylesheet" href="css/twin.css?v=71">
 <link rel="stylesheet" href="css/economy.css?v=42">
 <link rel="stylesheet" href="css/chat.css?v=5">
-<link rel="stylesheet" href="css/ws.css?v=3">
-<script src="js/i18n.js?v=120" data-page="map"></script>
+<link rel="stylesheet" href="css/ws.css?v=7">
+<script src="js/i18n.js?v=123" data-page="map"></script>
 </head>
 <body class="ws-map">
 <noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500;position:relative;z-index:3000">This map needs JavaScript. The Housing page lists its tables without it.</div></noscript>
@@ -45,7 +45,7 @@
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" aria-current="page" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
     <a class="btn" href="explore.html" title="Map Gallery: ready-made maps, topics and your saved maps"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">Map Gallery</span></a>
-    <a class="btn" href="data.html" title="Data: every dataset, map layer and set of places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
+    <a class="btn" href="data.html" title="Data: datasets, map layers and places"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">Data</span></a>
     <a class="btn" href="workflows.html" title="Workflows: steps that turn data into a result on the map"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">Workflows</span></a>
     <a class="btn" href="knowledge.html" title="Knowledge: FPR studies, analyses and tools"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">Knowledge</span></a>
     <a class="btn" href="dictionary.html" title="Data Dictionary: meanings, sources, licenses, how to cite"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">Data Dictionary</span></a>
@@ -97,7 +97,8 @@
   <section class="tab-page" id="tab-layers" role="tabpanel" aria-labelledby="s-layers">
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">map</span>Reference</h2>
     <div class="ctrl"><label for="basemap">Base map</label><select id="basemap" aria-describedby="basemapDesc" disabled><optgroup label="OpenStreetMap maps" data-group="osm"><option value="positron" selected>Light (Positron)</option><option value="liberty">Detailed (Liberty)</option><option value="bright">Colorful (Bright)</option><option value="dark">Dark</option><option value="fiord">Dark blue (Fiord)</option></optgroup><optgroup label="USGS maps" data-group="usgs"><option value="imagery">Aerial imagery</option><option value="topo">Topographic</option><option value="relief">Shaded relief</option></optgroup><option value="none">No base map</option></select><p class="note" id="basemapDesc">A light map style that keeps the data in front: soft colors, few labels.</p> <button type="button" class="btn osmi-btn" id="osmInspect" aria-pressed="false" aria-describedby="osmInspectNote" data-no-glossary disabled><span class="ms-icon" aria-hidden="true">info</span>Inspect map</button><p class="note" id="osmInspectNote">Available once the base map has loaded.</p></div>
-    <div class="ctrl"><label for="regionFilter">Region</label><select id="regionFilter" aria-describedby="regionFilterNote" disabled><option value="">All of Puerto Rico</option></select><p class="note" id="regionFilterNote">Frame the map on a group of municipios or a legislative district: the Eastern Region of FPR's strategic vision, a tourism region, or a senatorial or representative district. The data layers stay whole.</p></div>
+    <div class="ctrl"><label for="regionFilter">Region</label><select id="regionFilter" aria-describedby="regionFilterNote" disabled><option value="">All of Puerto Rico</option></select><p class="note" id="regionFilterNote">Frame the map on an area: the Eastern Region of FPR's strategic vision, a tourism region, a senatorial or representative district, or one municipality. Then you can count only the places inside it.</p>
+      <label class="ws-switch" id="regionCountRow" hidden><input type="checkbox" id="regionCount"><span></span>Count only this area</label></div>
     <div class="layer nocount">
       <label><input type="checkbox" id="lyMuni"><span class="sw line" style="background:#205D7B"></span><span class="ly-name">Municipal boundaries <small class="src">Census 2020</small></span></label>
       <button type="button" class="help-btn" data-help="muni" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
@@ -117,8 +118,16 @@
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">work</span>Economy</h2>
     <div class="layer">
+      <label><input type="checkbox" id="lyTractIncome"><span class="sw" style="background:linear-gradient(90deg,#edf8e9,#74c476,#006d2c)"></span><span class="ly-name">Income, poverty and work (census tracts) <small class="src">Census ACS</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_tractincome" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
       <label><input type="checkbox" id="lyOz"><span class="sw" style="background:linear-gradient(90deg,#5e3c99 50%,#e66101 50%)"></span><span class="ly-name">Opportunity Zones 2.0 <small class="src">US Treasury</small></span></label>
       <button type="button" class="help-btn" data-help="fac_oz" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyNmtcTracts"><span class="sw" style="background:linear-gradient(90deg,#fed98e 33%,#fe9929 33% 66%,#993404 66%)"></span><span class="ly-name">Low-income community tracts (New Markets Tax Credit) <small class="src" translate="no">CDFI Fund</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_nmtctracts" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">account_balance</span>Public money</h2>
@@ -126,8 +135,24 @@
       <label><input type="checkbox" id="lyDistricts"><span class="sw" style="background:linear-gradient(90deg,#E69F00 25%,#56B4E9 25% 50%,#009E73 50% 75%,#0072B2 75%);opacity:.75;outline:1px solid #1d2433"></span><span class="ly-name">Legislative districts <small class="src">Census, House, Senate</small></span></label>
       <button type="button" class="help-btn" data-help="fac_districts" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyMuniMoney"><span class="sw" style="background:linear-gradient(90deg,#feedde,#fd8d3c,#a63603)"></span><span class="ly-name">Public money per resident (municipios) <small class="src">Planning Board, USAspending, OpenFEMA</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_munimoney" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">home_work</span>Housing</h2>
+    <div class="layer">
+      <label><input type="checkbox" id="lyHomes"><span class="sw" style="background:linear-gradient(90deg,#eff3ff,#6baed6,#08519c)"></span><span class="ly-name">Homes per km² (hexagons) <small class="src">Census 2020</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_homes" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyHhSize"><span class="sw" style="background:linear-gradient(90deg,#f2f0f7,#9e9ac8,#54278f)"></span><span class="ly-name">Persons per household (census tracts) <small class="src">Census ACS</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_hhsize" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyTractHome"><span class="sw" style="background:linear-gradient(90deg,#eff3ff,#6baed6,#08519c)"></span><span class="ly-name">Home value, rent and age of homes (census tracts) <small class="src">Census ACS</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_tracthome" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
     <div class="layer">
       <label><input type="checkbox" id="lyPubHousing"><span class="sw pin" style="background:#6A3D9A"></span><span class="ly-name">Public housing developments <small class="src" translate="no">HUD</small></span></label>
       <button type="button" class="help-btn" data-help="fac_pubhousing" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
@@ -136,6 +161,18 @@
       <label><input type="checkbox" id="lyLihtc"><span class="sw pin" style="background:#AD1457"></span><span class="ly-name">Tax credit housing projects <small class="src" translate="no">HUD LIHTC</small></span></label>
       <button type="button" class="help-btn" data-help="fac_lihtc" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyAssisted"><span class="sw pin" style="background:#0072B2"></span><span class="ly-name">Assisted rental housing <small class="src" translate="no">HUD, USDA</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_assisted" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyQct"><span class="sw" style="background:#00796B"></span><span class="ly-name">Qualified Census Tracts <small class="src" translate="no">HUD</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_qct" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyFemaHomes"><span class="sw" style="background:linear-gradient(90deg,#fee5d9,#fb6a4a,#a50f15)"></span><span class="ly-name">Homes FEMA inspected after disasters (ZIP codes) <small class="src" translate="no">OpenFEMA</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_femahomes" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">school</span>Education</h2>
     <div class="layer">
@@ -143,8 +180,28 @@
       <button type="button" class="help-btn" data-help="fac_libraries" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
     <div class="layer">
+      <label><input type="checkbox" id="lyTractSchool"><span class="sw" style="background:linear-gradient(90deg,#edf8fb,#8c96c6,#810f7c)"></span><span class="ly-name">Adults with a bachelor's degree (census tracts) <small class="src">Census ACS</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_tractschool" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
       <label><input type="checkbox" id="lySchools"><span class="sw pin" style="background:#E65100"></span><span class="ly-name">Public schools <small class="src" translate="no">NCES</small></span></label>
       <button type="button" class="help-btn" data-help="fac_schools" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyColleges"><span class="sw pin" style="background:#009E73"></span><span class="ly-name">Colleges and universities <small class="src" translate="no">NCES IPEDS</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_colleges" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lySchoolMeasures"><span class="sw pin" style="background:#D1495B"></span><span class="ly-name">Public schools by a measure <small class="src" translate="no">NCES</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_schoolmeasures" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyClosedSchools"><span class="sw pin" style="background:#6D4C41"></span><span class="ly-name">Public schools closed since 2010 <small class="src" translate="no">NCES</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_closedschools" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyPrivateSchools"><span class="sw pin" style="background:#6A1B9A"></span><span class="ly-name">Private schools in the E-Rate program <small class="src" translate="no">USAC</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_privateschools" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
 
     <h2 class="sec"><span class="ms-icon" aria-hidden="true" style="font-size:14px">forest</span>Environment and climate</h2>
@@ -156,6 +213,10 @@
     <div class="layer">
       <label><input type="checkbox" id="lyReservoirs"><span class="sw pin" style="background:#1565C0"></span><span class="ly-name">Reservoir levels <small class="src" translate="no">USGS</small></span></label>
       <button type="button" class="help-btn" data-help="fac_reservoirs" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyDams"><span class="sw pin" style="background:#b2182b"></span><span class="ly-name">Dams <small class="src" translate="no">USACE NID</small></span></label>
+      <button type="button" class="help-btn" data-help="fac_dams" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
     <div class="layer">
       <label><input type="checkbox" id="lyRivers"><span class="sw pin" style="background:#00838F"></span><span class="ly-name">River flow <small class="src" translate="no">USGS</small></span></label>
@@ -215,6 +276,16 @@
       <button type="button" class="help-btn" data-help="soil" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
     </div>
     <div class="legend-box" id="soilLegend" style="display:none"></div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyLandcover"><span class="sw" style="background:linear-gradient(90deg,#47560F,#C2D85E,#E08A00,#5C5F5F)"></span><span class="ly-name">Land cover <small class="src" translate="no">Impact Observatory</small></span></label>
+      <button type="button" class="help-btn" data-help="landcover" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="legend-box" id="landcoverLegend" style="display:none"></div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyLandcoverChange"><span class="sw" style="background:linear-gradient(90deg,#C2D85E 50%,#5C5F5F 50%)"></span><span class="ly-name">Land cover change <small class="src" translate="no">Impact Observatory</small></span></label>
+      <button type="button" class="help-btn" data-help="landchange" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="legend-box" id="landcoverChangeLegend" style="display:none"></div>
     <div class="layer">
       <label><input type="checkbox" id="lySlope"><span class="sw" style="background:linear-gradient(90deg,#F7F4EA,#C9A05A,#3E2410)"></span><span class="ly-name">Slope <small class="src" translate="no">USGS 3DEP</small></span></label>
       <button type="button" class="help-btn" data-help="slope" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
@@ -447,6 +518,8 @@
     </ul>
     <h2 class="sec mt-h">Terrain and water</h2>
     <ul class="mt-list">
+      <li class="mt-item"><button type="button" class="mt-tool" data-mt="l:lyLandcover"><span class="ms-icon" aria-hidden="true">forest</span>Land cover</button><p class="mt-desc">Trees, grass, crops, built area and water, from a 10 m satellite map.</p></li>
+      <li class="mt-item"><button type="button" class="mt-tool" data-mt="l:lyLandcoverChange"><span class="ms-icon" aria-hidden="true">compare</span>Land cover change</button><p class="mt-desc">Land that changed class between 2017–2019 and 2022–2024.</p></li>
       <li class="mt-item"><button type="button" class="mt-tool" data-mt="l:lySlope"><span class="ms-icon" aria-hidden="true">landscape</span>Slope</button><p class="mt-desc">How steep the ground is. Its slider shows only the ground at or above a slope.</p></li>
       <li class="mt-item"><button type="button" class="mt-tool" data-mt="l:lyContours"><span class="ms-icon" aria-hidden="true">terrain</span>Contour lines</button><p class="mt-desc">Lines of equal height every 10 to 100 m, following the zoom.</p></li>
       <li class="mt-item"><button type="button" class="mt-tool" data-mt="l:lyWatersheds"><span class="ms-icon" aria-hidden="true">waves</span>Watersheds and streams</button><p class="mt-desc">The drainage areas and streams of the USGS network.</p></li>
@@ -557,24 +630,24 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js" integrity="sha384-SIh+qcEBNMda8tT+rx66aCBuWtVYMVzRABqhK4eeQh4pjDHoRdVx8nYU4LQ5eGzI" crossorigin="anonymous"></script>
 <script src="js/icons.js?v=5"></script>
-<script src="js/common.js?v=23"></script>
-<script src="js/core/text.js?v=1"></script>
+<script src="js/common.js?v=27"></script>
+<script src="js/core/text.js?v=2"></script>
 <script src="js/core/palettes.js?v=4"></script>
 <script src="js/core/stats.js?v=4"></script>
 <script src="js/core/classify.js?v=2"></script>
 <script src="js/core/legend.js?v=3"></script>
-<script src="js/core/stack.js?v=24"></script>
+<script src="js/core/stack.js?v=25"></script>
 <script src="js/core/activelayers.js?v=15"></script>
-<script src="js/core/viewstate.js?v=34"></script>
-<script src="js/access.js?v=9"></script>
+<script src="js/core/viewstate.js?v=45"></script>
+<script src="js/access.js?v=10"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/plan.js?v=10"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/app.js?v=153"></script>
-<script src="js/network.js?v=19"></script>
-<script src="js/econ_shell.js?v=72"></script>
-<script src="js/chatboot.js?v=96"></script>
-<script src="js/catalog.js?v=17"></script>
-<script src="js/ws_map.js?v=11"></script>
+<script src="js/app.js?v=170"></script>
+<script src="js/network.js?v=21"></script>
+<script src="js/econ_shell.js?v=78"></script>
+<script src="js/chatboot.js?v=113"></script>
+<script src="js/catalog.js?v=18"></script>
+<script src="js/ws_map.js?v=16"></script>
 </body>
 </html>

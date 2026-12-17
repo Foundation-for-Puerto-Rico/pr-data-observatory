@@ -25,7 +25,7 @@ else DataStandards.start = function () {
   const LANG = I18N.lang, pick = (o) => o ? (o[LANG] || o.en) : '';
   const COUNT = {
     files: (a, b) => T('{a} of {b} files', { a, b }), series: (a, b) => T('{a} of {b} series', { a, b }),
-    records: (a, b) => T('{a} of {b} file records', { a, b }), sources: (a, b) => T('{a} of {b} source records', { a, b }),
+    records: (a, b) => T('{a} of {b} file records', { a, b }), sources: (a, b) => T('{a} of {b} source records', { a, b }), lists: (a, b) => T('{a} of {b} lists of classes', { a, b }), subjects: (a, b) => T('{a} of {b} subjects that more than one source measures', { a, b }),
   };
   const chip = (cls, icon, label) => `<span class="dm-st ${cls}"><span class="ms-icon" aria-hidden="true">${icon}</span>${esc(label)}</span>`;
   const fail = (e) => { $('#dsRules').innerHTML = `<tbody><tr><td>${esc(T('The data standards could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</td></tr></tbody>`; };
@@ -35,9 +35,20 @@ else DataStandards.start = function () {
     if (s === 'counted') return (count || esc(T('None registered'))) + `<br><small>${esc(T('Counted, not yet required'))}</small>`;
     return count + `<br><small>${esc(s === 'new' ? T('Some have no stated reason yet') : Tn(DataStandards.broken(r), '{n} with a stated reason', '{n} with a stated reason'))}</small>`;
   }
+  /** Rule 8: the series with blanks, how many say why, and the list of statuses with their SDMX code (decision 135, step 6). */
+  function statusBlock(b) {
+    if (!b) return '';
+    const row = (x) => `<li><b>${esc(pick(x.name))}</b> (${esc(x.sdmx ? T('SDMX code {c}', { c: x.sdmx }) : T('no SDMX code'))}): ${esc(pick(x.means))} ${esc([x.series ? Tn(x.series, '{n} series', '{n} series') : '', x.files ? Tn(x.files, '{n} file', '{n} files') : ''].filter(Boolean).join(', ') || T('No series on the map yet.'))}</li>`;
+    return `<p class="ds-why">${esc(T('Of the {a} series with blanks, {b} say why. Each blank, and each value of a special kind, takes one status from this list:', { a: fmt(b.of), b: fmt(b.said) }))}</p>`
+      + `<details class="ds-items" id="value-status"><summary>${esc(Tn(b.statuses.length, '{n} status', '{n} statuses'))}</summary><ul class="ds-status">${b.statuses.map(row).join('')}</ul></details>`;
+  }
   function whyCell(r) {
     if (!r.checked) return esc(pick(r.open)) || '—';
-    const many = (n) => r.unit === 'series' ? Tn(n, '{n} series', '{n} series') : Tn(n, '{n} file', '{n} files');
+    if (r.blanks) return statusBlock(r.blanks) + whyList(r);
+    return whyList(r);
+  }
+  function whyList(r) {
+    const many = (n) => r.unit === 'series' ? Tn(n, '{n} series', '{n} series') : r.unit === 'lists' ? Tn(n, '{n} list', '{n} lists') : r.unit === 'subjects' ? Tn(n, '{n} subject', '{n} subjects') : Tn(n, '{n} file', '{n} files');
     return (r.exceptions || []).map(g => `<p class="ds-why">${esc(g.reason ? pick(g.reason) : T('No reason stated yet.'))}</p><details class="ds-items"><summary>${esc(many(g.items.length))}</summary><p>${g.items.map(esc).join(', ')}</p></details>`).join('') || '—';
   }
   function render(ds) {

@@ -38,6 +38,7 @@ button { font-family: inherit; }
 .topbar .brand { display: flex; flex-direction: column; line-height: 1.1; }
 .topbar .brand b { font-weight: 700; font-size: 15px; letter-spacing: .01em; }
 .topbar .brand span { font-size: 11px; color: var(--color-text-muted); }
+.topbar .brand span span { display: inline !important; max-width: none; overflow: visible; font-size: inherit; color: inherit; }   /* a glossary word in the subtitle stays in the sentence: the rules for the subtitle (here and in ws.css) are written for "span", and a marked word is a span inside it */
 .topbar .spacer { flex: 1; }
 .topbar .snapshot { font-size: 12px; color: var(--color-text-muted); display: flex; align-items: center; gap: 6px; }
 .topbar .snapshot b { color: var(--color-text); font-weight: 500; }
@@ -542,6 +543,7 @@ kbd { font: 11px ui-monospace, Consolas, monospace; background: var(--color-bg);
 
 /* ── Land use: classes on the map, and the analysis panel (js/landuse_view.js) ── */
 .legend-box label.lu-cls { cursor: pointer; }
+.lcc-img { image-rendering: pixelated; }   /* land cover change: each cell keeps its edges and its color */
 .legend-box label.lu-cls input { margin: 0; accent-color: var(--color-primary); }
 .legend-box .legend-title small { font-weight: 400; color: var(--color-text-muted); margin-left: 4px; }
 .lu-open { margin: 4px 0 2px; }

@@ -97,6 +97,41 @@
       "datasets": ["landslides_maria", "landslide_barrio", "soils", "rain_gauges"], "related": ["urbanheat"], "reviewer": []
     },
     {
+      "id": "act60",
+      "label": {
+        "en": "Act 60",
+        "es": "Ley 60"
+      },
+      "icon": "account_balance",
+      "page": "act60.html",
+      "status": "published",
+      "review": true,
+      "ai": true,
+      "title": {
+        "en": "Act 60 in Puerto Rico",
+        "es": "Ley 60 en Puerto Rico"
+      },
+      "kind": "analysis",
+      "domains": [
+        "economy"
+      ],
+      "audience": "public",
+      "updated": "2026-12",
+      "cite": "#sources",
+      "summary": {
+        "en": "Trace jobs, wages, taxes, home purchases and donations under the former Acts 20 and 22.",
+        "es": "Explore los empleos, salarios, contribuciones, compras de propiedades y donativos bajo las antiguas leyes 20 y 22."
+      },
+      "datasets": [
+        "act60"
+      ],
+      "related": [
+        "housing",
+        "inflation"
+      ],
+      "reviewer": []
+    },
+    {
       "id": "inflation", "label": { "en": "Inflation", "es": "Inflación" }, "icon": "price_change", "page": "inflation.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Inflation in Puerto Rico and the United States", "es": "La inflación en Puerto Rico y en Estados Unidos" },
       "kind": "analysis", "domains": ["economy"], "audience": "public", "updated": "2026-11", "cite": "#sources",
@@ -207,6 +242,13 @@
       "kind": "analysis", "domains": ["communities", "public-money"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "The civil cases filed each year since 1988 in the U.S. District Court for the District of Puerto Rico, by type of case and by the basis on which the federal court hears them, counted from the Federal Judicial Center's database. Counts for Puerto Rico as a whole, with no names; a case filed is a claim made, not a claim proved.", "es": "Los casos civiles presentados cada año desde 1988 en el Tribunal de Distrito de los Estados Unidos para el Distrito de Puerto Rico, por tipo de caso y por la base sobre la cual el tribunal federal los atiende, contados de la base de datos del Federal Judicial Center. Conteos para todo Puerto Rico, sin nombres; un caso presentado es una reclamación hecha, no una reclamación probada." },
       "datasets": ["federal_civil"], "related": [], "reviewer": ["compliance"]
+    },
+    {
+      "id": "electricbill", "label": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" }, "icon": "receipt_long", "page": "electricity-bill.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "What we pay for electricity", "es": "¿Qué pagamos por la luz?" },
+      "kind": "analysis", "domains": ["infrastructure.energy", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The electricity bill of Puerto Rico taken apart: what each charge pays for, each charge month by month since May 2019, what homes and businesses pay on average since 2015 beside the United States, and what moves the price (fuel, purchased power, the rate review, pensions and the old debt), with a bill calculator. From the Energy Bureau's orders, the tariff books and EIA.", "es": "La factura de luz de Puerto Rico parte por parte: para qué es cada cargo, cada cargo mes a mes desde mayo de 2019, cuánto pagan en promedio los hogares y los negocios desde 2015 frente a Estados Unidos, y qué mueve el precio (el combustible, la compra de energía, la revisión tarifaria, las pensiones y la deuda vieja), con una calculadora de la factura. De las órdenes del Negociado de Energía, los libros de tarifas y la EIA." },
+      "datasets": ["electricity_bill"], "related": ["energy", "inflation"], "reviewer": []
     }
   ]
 }

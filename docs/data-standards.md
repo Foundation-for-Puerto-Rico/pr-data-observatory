@@ -13,6 +13,7 @@ Where a reader of the site sees the standards:
   (`docs/data-management.md`, section 14).
 - **Data dictionary**, group "Data standards": each standard explained for a reader of the figures (`dictionary_src/entries/data_standards.json`).
 - **The catalog**: `site/data/dcat.jsonld`, the published files in the format other catalogs read (section 12).
+- **The schemas of the files**: `site/data/datapackage.json`, the columns of each file in the Data Package standard (section 12).
 
 How strongly each rule is kept, in the words this guide uses:
 
@@ -27,7 +28,7 @@ How strongly each rule is kept, in the words this guide uses:
 | What | Rule | Kept by |
 |---|---|---|
 | A place | Its Census GEOID, as text: `72` for Puerto Rico, 5 digits for a municipio, 10 for a barrio, 11 for a census tract, 12 for a block group. A code holds the code of the area it sits in. Data are joined by code, never by name. | **required**: standard 1 (`tests/data_standards.js`); the build stops when more than 1% of a file's area codes have no match (`contract.py`, `UNMATCHED_FAIL`) |
-| A municipio named by a source | The name becomes a code with `muni_names.municipio_id()`. | written (`docs/adding-data.md`) |
+| A municipio named by a source | The name becomes a code with `muni_names.municipio_id()`. A published file that names municipios keeps the name and carries the code beside it: `place_codes.py` adds it, and every script that writes such a file calls it before writing. | **required**: standard 1 (`tests/test_place_codes.py`; `python place_codes.py --check`) |
 | A published file | One record in the data contract, `dictionary_src/datasets.json`. Its `id` is lower-case letters, digits and underscores, and is unique. | **required** (`contract.py`, `validate_datasets`) |
 | A domain | Lower-case letters, digits and hyphens, with dots between levels (`economy.visitor-economy`). | **required** (`contract.py`, `ID_RE`) |
 | A source | One record in `dictionary_src/sources.json`. An older id points to its record through `_aliases`. | **required** (`contract.py`, `validate_sources`) |
@@ -90,7 +91,8 @@ For estimates from a sample survey, which here means the American Community Surv
 | Rule | Kept by |
 |---|---|
 | An estimate keeps the margin of error its publisher gives, at 90% confidence, in a field of its own. | written (`docs/engine.md`, `docs/small-area.md`) |
-| An estimate is marked **less reliable** when its margin is above 30% of its value, or when the estimate is zero and has a margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate is marked **less reliable** when its margin is above 30% of its value, when the estimate is zero and has a margin, or when it is a share of exactly 100% with no margin. For a change between two years, either year can set the mark. | **required** (`site/js/core/reliability.js`, `MOE_SHARE` and `isWhole`; `tests/core.test.js` compares the marks with a count made apart from the page) |
+| An estimate with no margin for another reason is not marked, and the legend says how many there are. | **required** (`site/js/core/reliability.js`, `bare`; `tests/core.test.js`) |
 | The mark shows wherever the figure does: hatching on a shaded map, a dashed outline on a symbol, a row in the legend with its count, italics and a note in pop-ups and tables, and text for screen readers. | **required** (`tests/core.test.js`, `tests/browser/expected.json`) |
 | The margin of a sum is the square root of the sum of the squared margins. The margin of a share uses the Census Bureau's formula for a proportion. Margins are never added or averaged. | **required** (`small_area.py`, `housing_series.py`, `commuting.py`; `tests/test_small_area.py`) |
 | A series worked out from two others carries no margin, and its card says so. | written (`docs/adding-data.md`) |
@@ -106,6 +108,36 @@ for sums and proportions).
 - A blank can mean three things: the source has no figure, the source withholds it, or it does not apply. A zero means that none were
   counted.
 - A figure the Observatory estimates is labeled an estimate.
+- **One list of statuses** (`dictionary_src/value_status.json`; decision 135, step 6). Every blank, and every value of a special kind, takes
+  one status, matched to the SDMX code list for observation status (`CL_OBS_STATUS`, version 2.3, SDMX Global Registry) where a code exists:
+
+  | Status | SDMX | Means |
+  |---|---|---|
+  | `withheld` | Q (confidentiality A) | the source has the figure but does not publish it, usually a small count |
+  | `not_applicable` | M | the figure cannot exist for this place, or the source measures it at another level |
+  | `not_covered` | L | the source did not cover the place |
+  | `too_few_observations` | L | the source looked but saw too little, for example too few cloud-free satellite views |
+  | `missing` | O | no figure and no reason given |
+  | `estimated` | E | worked out from other figures or a model |
+  | `provisional` | P | the source expects to revise it |
+  | `low_reliability` | U | uncertain: a 90% margin of error over 30% of the estimate |
+  | `partial` | R | leaves out part of what it names, for example an island total lacking some municipios |
+  | `capped` | none | a limit: the true figure is that much or more |
+
+- A series that has blanks says why in its `noValue`, and `blank_reasons` in the list ties that reason to a status. **required**: the
+  standards check fails on a reason with no status. A blank with no reason takes `missing`. The series marks `tag: "estimate"`, `tag: "near
+  real time"`, `moe` and `prPartial` take `estimated`, `provisional`, `low_reliability` and `partial` (`series_marks`). The Data management
+  page shows the list and how many series take each status.
+- A file says what a blank in one of its fields means in its contract record: `value_status`, a field mapped to `{"blank": status, ...}`
+  (`dictionary_src/datasets.json`; `contract.py` fails on a status that is not in the list). Step 6b (2026-12-14) used it for the two files that
+  held a number as a code: in `place_access.json` a blank `ts_m` or `tw_m` is more than 1,000 m (it was 99,999), and in `population_blocks.json` a
+  blank straight-line distance is 9,999 m or more and a blank walk is more than 1,000 m (both were 9,999). The pages read such a blank as beyond the
+  limit (`Infinity` in the browser), so every count and class stays as it was.
+- The pages and the saved files say it in the same words (step 6c, 2026-12-14). A map, a pop-up or a side-by-side map shows the reason the
+  series gives for a blank (such as "Fewer than 10 deaths"), or "No data" when it gives none (`Core.text.blank`). A saved file leaves the cell
+  empty, and its block has one "Blank cells" row for each field or reason it holds: the field or reason, the name of its status and what the
+  status means, in the visitor's language, from `dictionary_src/value_status.json` through `site/data/credits.json` (`site/js/download.js`). A JSON file
+  carries the same in `credits.blank`.
 
 ## 7. Small numbers
 
@@ -159,7 +191,10 @@ Outside standard: the Consumer Price Index for All Urban Consumers (CPI-U) of th
 - **Files a page saves.** A table or a list saved from a page carries, inside the file, the credit and license of its sources
   (`site/js/download.js`; `docs/governance.md`, rule 4.1). Its name begins with `pr_` or names its page; the files of the registers begin
   with `pr_observatory_`. written.
-- **What a file says about itself** (when it was built, its sources, at its top): **counted**, standard 11.
+- **What a file says about itself.** At its top, when it was built (`built`) and its sources: `sources` (names, links and licenses),
+  `source` (a sentence) or `source_ids` (the ids of `dictionary_src/sources.json` that its contract record lists). `header.py` adds the
+  one a builder leaves out; `registry.py` runs it on every rebuild. A snapshot also states the date its source was read (section 3).
+  Five files cannot take a header, four lists and one table keyed by municipio; each is a stated exception. **required**: standard 11.
 
 Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
 
@@ -183,7 +218,8 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   - `secondary`: the file that was read is a copy or a compilation that another body made (a research institute's portal, a project's
     copy of a federal list, a study that repeats census figures). The lineage names the publisher of record.
   - No authority is stated for a source that joins its own figures with those of others (OpenStreetMap, Overture, the World Bank's
-    indicators), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
+    indicators and governance indicators, the Global Innovation Index, the IMF's World Economic Outlook, FPR's checks of the transit
+    apps), or whose figures a second body printed (the CRIM fiscal plan). The lineage says which is which.
 - A source record can state its **lineage**: the path the figure took from the body that collected it to the file that was read, which
   other source of the register reports the same subject, and which one the observatory uses for what. Every sentence of a lineage
   restates what the source's record, a guide or a dictionary entry already says. It is written in English.
@@ -191,10 +227,17 @@ Outside standards: JSON, IETF RFC 8259; GeoJSON, IETF RFC 7946.
   in the catalog (section 12).
 - Public money that several sources report belongs to a group that names its authoritative source. Only that source is added up
   (`docs/spending.md`, "Rules for adding up"; `spending.py`, `DEDUP_GROUPS`). **required** (`tests/test_spending.py`).
-- How many source records state one or the other: **counted**, standard 12.
+- Every source of figures (kind `data` or `document`) states an authority, or a lineage that says it joins the figures of others.
+  Map software states no figures. **required** since 2026-12-15 (`tests/test_data_standards_guide.py`).
+- Each subject of the table below: **required**, standard 12 (`tests/data_standards.js`, `compareFaults`).
 
 **Subjects that more than one source reports.** Every source named in this table has a lineage. **required**
-(`tests/test_data_standards_guide.py`).
+(`tests/test_data_standards_guide.py`). The table is the register `dictionary_src/comparisons.json`, which also gives the Spanish and names
+the dictionary entries that hold each subject's figures. `python comparisons.py` writes one dictionary entry for each subject (`compare.<id>`,
+group "Comparing sources"), whose "how to read it" is the third column; each entry the register names links back to it (`dictionary.py`).
+A new source that measures one of these subjects, or a new subject, goes into the register first; this table repeats it
+(`tests/test_comparisons.py`). The Data page's search leaves these entries out: it finds datasets. On the map, the legend says when the
+layers on it count different things, such as jobs where the work is done beside employed residents (`docs/engine.md`, "What a layer counts").
 
 | Subject | Sources | What to know |
 |---|---|---|
@@ -268,10 +311,47 @@ What the catalog does not say:
 - **An e-mail address.** DCAT-US 3.0, the metadata standard of the United States federal government, requires a contact with a name and
   an e-mail address that is monitored (https://resources.data.gov/standards/catalog/dcat-us-3/, read on 2026-12-13). The catalog gives a
   link instead, so it follows DCAT 3 and is not a DCAT-US file. Which address answers for the datasets is a decision of FPR.
-- **The variables of each file.** They are in the data dictionary. The catalog describes files, not fields.
+- **The variables of each file.** They are in the data dictionary and in the Data Package below. The catalog describes files, not fields.
+
+**The schemas of the files.** `site/data/datapackage.json` describes the columns of the same files in the Data Package standard, version 2
+(https://datapackage.org/standard/data-package/, read on 2026-12-15). `datapackage.py` builds it and `registry.py` writes and checks it, like
+the catalog. Nothing in it is written by hand: names, meanings and units come from the data dictionary, and each type from the values in the file.
+
+| Kind of file | What it gets |
+|---|---|
+| A table: a list of records, or a member of the file that is one | A tabular resource: `type`, `dialect` (the member that holds the records) and `schema`, a Table Schema. One resource for each member |
+| GeoJSON, series by area and year, and `municipalities.json` | The same column descriptions in `observatory:records`, which also says where the records are. The standard does not count these files as tables, and it allows extra properties |
+| A file of another shape (nested tables, columns stored as lists) and images | Its title, size and sources, and the addresses of its dictionary entries |
+
+- A column with no entry of its own in the dictionary has its name and type and no description.
+- A key is stated (`primaryKey`) when the contract names it and its values are unique, and a link to the municipios or barrios
+  (`observatory:joins`) when every value is one of theirs.
+- A blank is JSON `null`. What it means is in the dictionary entry of the column (section 6).
+- The tables that a page builds and saves as CSV have no schema: their columns depend on what the visitor chose and on the language. Each
+  carries its sources and the meaning of its blanks inside the file (section 9).
 
 Not done: the pages do not describe their datasets in schema.org terms, which is what dataset search engines read. That is step 9 of the
 standards plan, and it waits for the project lead's decision (c) in that plan.
+
+## 13a. Lists of classes
+
+A list of classes is a set of codes a source sorts things into: industry sectors (NAICS), causes of death (ICD-10), flood zones, land uses,
+land cover, school levels, road classes. `dictionary_src/classifications.json` registers every list the published data use (99 on
+2026-12-14), each with its sources (ids of `dictionary_src/sources.json`), its revision or edition as the source states it, the file of the repository
+where that is written and the words that say it (`revision_from`), the published files and fields that hold it, how the observatory groups
+it when it does (`recoded`), and the table that moves one revision or grouping to another (`crosswalk`).
+
+- `node tests/data_standards.js --check` fails when a source is not in the register of sources, when the words of `revision_from` are not
+  in that file, when a file the list names is not published or holds no such field, or when a crosswalk or a dictionary entry it names
+  does not exist. A list with no revision breaks standard 9 unless `dictionary_src/standards_exceptions.json` gives the reason. Two reasons are stated
+  today: the source publishes its codes with its data and names no edition of them (the list is the one in the release the file was read
+  from, whose date the file states), or the observatory groups the codes into its own list in the script that builds the file.
+- `python classifications.py` writes one dictionary entry of kind "category" for each list (`classes.<id>`, group "Lists of classes"),
+  and their Spanish names; `--check` fails when they are not current.
+- A new list goes into the register in the same pull request as the file that uses it.
+- Where a source changes the edition of its codes within a series, the observatory either recodes the years to one edition through a
+  table, or says in the series' dictionary entry which years use which edition. The QCEW industry series do the second (NAICS 2012, 2017
+  and 2022 by year).
 
 ## 13. The twelve measured standards
 
@@ -288,10 +368,10 @@ runs on every pull request. The results are on the Data management page; what ea
 | 6 | Dollar figures say which dollars | required | 8 |
 | 7 | Each figure has a value type | required | 4 |
 | 8 | Missing values are blank, not a code | required | 6 |
-| 9 | Lists of classes name their revision | counted | (none registered yet) |
+| 9 | Lists of classes name their revision | required | 13a |
 | 10 | Files use standard formats | required | 2 and 9 |
-| 11 | Files describe themselves | counted | 9 |
-| 12 | Sources say which one to rely on | counted | 11 |
+| 11 | Files describe themselves | required | 9 |
+| 12 | Sources say how they differ | required | 11 |
 
 A file that differs from a required standard for a sound reason is listed with that reason, in both languages, in
 `dictionary_src/standards_exceptions.json`. The Data management page shows it.

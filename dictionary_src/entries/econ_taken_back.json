@@ -21,12 +21,11 @@
   },
   "method": "taken_back.py asks USAspending.gov's transaction search for every transaction on grants (award types 02 to 05) with place of performance Puerto Rico, quarter by quarter from federal fiscal year 2019. A reduction matched by an equal increase on another grant of the same listing and agency within 31 days is a move and is left out. For each grant the transactions of one day are added, and the net reduction is the highest cumulative level reached in the period, counted from where the grant stood when the period began, minus the final level. Grants with a net reduction under $1,000 are left out. A grant that carries several listings is placed under the one with most money.",
   "how_to_read": "Read the number of grants next to the dollars: one large grant can put a program near the top. The latest fiscal years can still change, because a grant lowered this year can be raised again.",
-  "cautions": [
+  "caveats": [
    "A net reduction is not proof that money was lost or that anyone did something wrong: it can be money left unused when a grant closed, a recapture, a program the federal government ended early, or a correction. The data do not say which.",
    "Programs paid by actual cost (Medicaid and others), highway projects and disaster programs are kept apart: their reductions are part of how they work. Never add them to the other programs.",
    "Never add these figures to the grants that ended with a balance not paid out: the grants overlap and the years differ.",
-   "The agency is the federal agency that awarded the grant, not the body in Puerto Rico that received it. No recipient is in the file.",
-   "Federal grant content: its Compliance review is open (HANDOFF decisions 21 and 110)."
+   "The agency is the federal agency that awarded the grant, not the body in Puerto Rico that received it. No recipient is in the file."
   ],
   "sources": [
    "usaspending"

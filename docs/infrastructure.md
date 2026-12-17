@@ -93,15 +93,16 @@ The `wastewater` row of `wanted.json`. `infrastructure_series.py` searches ECHO'
 
 ## Toxic chemical releases (EPA TRI, added 2026-11-12)
 
-`infrastructure_series.py` reads the TRI Basic Data File for Puerto Rico that `conditions.py` already reads for its count of facilities (`epa_tri`), and adds the amounts. Two datasets in `infrastructure_series.json`, group "Toxic chemical releases", reporting year 2024:
+`infrastructure_series.py` reads the TRI Basic Data File for Puerto Rico that `conditions.py` already reads for its count of facilities (`epa_tri`), and adds the amounts. Two datasets in `infrastructure_series.json`, group "Toxic chemical releases", reporting year 2025 (EPA published it in December 2026):
 
 | Dataset | What it holds | Puerto Rico |
 |---|---|---|
-| `tri_release_lb` | pounds released on site and off site, summed by municipio | 2,686,420 |
-| `tri_air_lb` | of those, pounds released on site to the air (stack and fugitive) | 1,264,140 |
+| `tri_release_lb` | pounds released on site and off site, summed by municipio | 3,900,040 |
+| `tri_air_lb` | of those, pounds released on site to the air (stack and fugitive) | 1,744,404 |
 
+- **Columns are matched by name.** EPA writes a number before each column's name, and the numbers move when it adds a column: in December 2026 it added "49. CSC" (chemical of special concern) and every later number went up by one. `tri_columns` leaves the number out, and stops the build when a column is missing, appears twice or a row is cut short.
 - **No name, no point.** The script reads only the columns of `TRI_COLS`; the facility's name never reaches the cache.
-- **One facility can be the whole figure.** 18 of the 43 municipalities with a reporting facility have only one, and one facility reported 32.6% of the island's total. TRI is public for each facility by name, so nothing confidential is shown; the entries say so.
+- **One facility can be the whole figure.** 16 of the 42 municipalities with a reporting facility have only one, and one facility reported 40.9% of the island's total. TRI is public for each facility by name, so nothing confidential is shown; the entries say so.
 - **How to read it.** Pounds of different chemicals are added together: amount, not toxicity or risk. EPA's RSEI scores weigh toxicity and are a possible later addition.
 - **Refresh.** The `epa_tri` probe of `refresh/sources.json` belongs to the `conditions` unit. A new reporting year reaches these two datasets with the next infrastructure rebuild.
 - **One rebuild.** The other values of the file came out identical to the published ones.

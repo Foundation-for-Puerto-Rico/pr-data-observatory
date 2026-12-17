@@ -21,7 +21,7 @@
   },
   "method": "cdbg_regular.py reads the entitlement grant numbers from USAspending.gov's award search and asks its API (spending_by_geography) for each final federal fiscal year: the entitlement grants by municipio and for Puerto Rico, the state program's subawards by municipio and for Puerto Rico, and the state grant for Puerto Rico. The disaster grants (CDBG-DR, CDBG-MIT, in spending_cdbgdr.json) and the COVID grants (CDBG-CV) are left out.",
   "how_to_read": "Each municipio gets either an entitlement grant or state program subawards (Trujillo Alto had both in different years). Compare municipios per resident over the same years, and read the latest year with care: subawards often arrive a year or more after the grant.",
-  "cautions": [
+  "caveats": [
    "The prime grants are already inside the federal money by function (spending_federal.json): never add the two.",
    "Only first-tier subawards reported under the federal transparency law (FFATA) are placed; the state program money the Department keeps for administration or has not passed on is not placed.",
    "Obligated money is not money spent."

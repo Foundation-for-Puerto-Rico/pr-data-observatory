@@ -86,7 +86,8 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
   `site/data/credits.json`, which `governance.py` builds from the source register and the data contract. A script that saves a file another
   way, or does not say where its data come from, fails the tests (`tests/download.test.js`). Three kinds of file are saved as they are: the
   visitor's own work (saved maps, scenarios, drawn areas), the map image, which draws the map's credit line itself, and a published data
-  file saved whole.
+  file saved whole. When the data say why a cell is blank, the same block names the status and what it means (rows "Blank cells"; data
+  standards, rule 8): a published file whose contract record gives its fields a status, or a reason a series gives for its blanks.
 - **The 12-month clock.** The link and terms of every data source are checked again at least every 12 months, and the text of every license
   of the register of licenses is read again as often. The build fails when a check has run out, and warns from 60 days before
   (`source_terms.py`, `contract.py`). From 13 December 2026 a check records what the reading of the terms found: the license as the
@@ -167,6 +168,36 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - **Continuity.** The rebuilds that run on a person's computer are written down, with what the computer needs and where the downloads are kept
   (`docs/local-rebuilds.md`), so that a backup person can run them. The technical custodian keeps the credentials and renews them.
 
+### 4.9 Withdrawal, incidents and retention
+
+- **Withdrawal.** A published file leaves the site only through a pull request, decided by the data steward, and with an entry in the register
+  of withdrawals (`dictionary_src/withdrawals.json`): the day, the files, the reason, the role that decided and a public note that never
+  repeats what was withdrawn or names who asked. The data contract fails when the ledger records a removed file with no entry. The Data
+  governance page lists the entries. A wrong figure is corrected (rule 4.5), not withdrawn.
+- **Incidents.** Published data that should not be (personal data, a place that rule 4.2 counts and does not draw, a suppressed count, data
+  whose terms do not allow publication) is taken off the site within one working day of the report, without repeating it in public.
+  Rewriting the repository's history to erase it is decided by the data owner with the legal reviewer.
+- **Requests to remove something**, from a publisher or a person, are answered within ten working days, through a private contact.
+- **Retention.** Every published version stays in the repository's history. Each quarter the Snapshot workflow makes a dated snapshot of
+  the published data, `data-YYYY-qN`, as a GitHub release that can be cited (`python snapshot.py`). A snapshot is never changed, except under
+  the privacy procedure.
+- The procedures, step by step: `docs/withdrawals.md`. The times are targets of this policy, which FPR confirms when it adopts it.
+
+### 4.10 Reviews and their rhythm
+
+- **Every open review has an owner and a target date.** In the data contract (`dictionary_src/datasets.json`) each open review states the
+  day it opened (`opened`), the role that owns it (`owner`: the compliance reviewer for federal grant content, the legal reviewer for a
+  license, the data steward for personal data, or the data owner) and its target date (`due`, 90 days after it opened unless the owner sets
+  another). The contract fails on an open review without them, and warns once the target date has passed. The Data management page shows
+  how long each review has been open, its owner and its target date.
+- **A quarterly governance review.** On the second day of each quarter, the Governance review workflow opens an issue with the agenda
+  (`python governance.py --agenda`): the open reviews by age, the sources that state no license, the monthly spot checks, the corrections,
+  withdrawals, new files, new sources and changes to this policy since the last quarter, the credentials that run out within 90 days and the
+  day of the yearly review. The data owner, the data steward and the reviewers hold it. Its decisions go to FPR's decision log, and the issue
+  is closed when it is held.
+- **The monthly spot check** is done by the independent reviewer (section 3), who did not build the figures checked. The record of each month
+  names the role, never the person (`dictionary_src/spot_checks/`).
+
 ## 5. Registers and checks
 
 | Register | File | What it holds |
@@ -179,6 +210,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Ledger | `dictionary_src/data_ledger.json` | First published, last updated and versions of every file |
 | Inventory | `site/data/registry.json` (generated) | Every published file with its size, counts, dates and review: what the Data management page shows |
 | Catalog in DCAT | `site/data/dcat.jsonld` (generated) | The inventory in the format other catalogs read (W3C DCAT 3): each published file of figures or map layers with its dates, version, download address and sources (`docs/data-standards.md`, section 12) |
+| Schemas of the files | `site/data/datapackage.json` (generated) | The columns of each published file of figures or map layers, with type, meaning and unit, in the Data Package standard (`docs/data-standards.md`, section 12) |
 | Data dictionary | `dictionary_src/entries/` | The definition, method, cautions and sources of every variable |
 | Glossary | `dictionary_src/glossary.json` | Every technical term with its definition and source |
 | Explained exceptions | `dictionary_src/audit_exceptions.json` | Every flag the consistency rules raise, with its reason |
@@ -186,6 +218,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 | Corrections | `dictionary_src/corrections.json` | Every correction of a published figure |
 | Wanted data | `site/data/wanted.json` | Sources considered, and why each is live, blocked or waiting |
 | Freshness | `refresh/sources.json` | When each source is checked for new data and who approves its refresh; for the rebuilds that run on a person's computer, the command (`docs/local-rebuilds.md`) |
+| Withdrawals | `dictionary_src/withdrawals.json` | Every published file that left the site: the day, the reason, the role that decided, a public note and the change (rule 4.9). The ledger's `removed` list must match it |
 | Credentials | `dictionary_src/credentials.json` | Every key, token or account a workflow or a build uses: the role that keeps it, the day it runs out and its guide; never its value (rule 4.8) |
 
 The Tests workflow runs on every pull request: the Python and Node tests, the data contract (with the 12-month clock on source terms), the
@@ -195,7 +228,8 @@ nothing else changed: the contract warns 60 days before, and the daily issue "Da
 
 ## 6. Review of this policy
 
-- FPR reviews this policy at least once a year, and whenever a rule changes.
+- FPR reviews this policy at least once a year, and whenever a rule changes. The next yearly review is due by 11 December 2027
+  (`POLICY["review_by"]` in `governance.py`); the contract warns 60 days before.
 - Each version has a number and a date. The earlier versions stay in the repository's history.
 - A change to this policy enters like any other change, and the data owner approves it.
 
@@ -209,10 +243,9 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | A published data file saved whole, from the Data management page or the data dictionary, does not carry the license and credit of its sources inside. A file a page makes from the data does (rule 4.1). | 2 |
 | FPR has not stated a license for its own figures and text. The source register says "FPR work; no license stated". The code is under the MIT License (`LICENSE`), which does not cover the data. | 2 |
 | For 61 of the 154 data sources the last check recorded that the link works, and no more. Those checks count until they run out (the first on 3 October 2027); the reading that replaces each one says what the terms state (rule 4.1). | 3 |
-| A program cannot compare 18 of the 84 terms pages: 7 servers refuse programs, 6 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
+| A program cannot compare 19 of the 85 terms pages: 7 servers refuse programs, 7 pages show their text only in a browser, 2 servers have a certificate a program cannot verify, 1 file gives no size, 1 address is gone and 1 page changes between readings. A person reads them when their check runs out. Five sources name no terms page at all. | 3 |
 | The references of the terms pages were taken on 12 December 2026, not on the day each source was last checked: a page that changed between the two days is not reported. | 3 |
-| 25 data sources state no license; 56 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
-| Some of the twelve measured data standards are counted and not yet required: the field each one needs is not in every file (`docs/data-management.md`, section 14). | Decision 135 |
+| 28 data sources state no license; 59 published files hold data from at least one of them. They are on record by kind of publisher, with what each publisher states (rule 4.1). FPR has not adopted a position on their use: it is a decision of FPR, with its legal counsel and Finance and Compliance, for each kind of publisher. | 4 |
 | No program checks a new file against one rule for small numbers. Each dataset applies the rule of its publisher or its own floor, and its own tests keep it (`docs/data-standards.md`, section 7). | Decision 135 |
 | The catalog in DCAT gives a link for contact and no e-mail address, so it does not meet DCAT-US, the metadata standard of the United States federal government. Which address answers for the datasets is a decision of FPR. | FPR |
 | The pages do not describe their datasets in schema.org terms, which dataset search engines read. | Decision 135, step 9 |
@@ -221,8 +254,10 @@ These are the gaps of version 0.1. Each one is a step of the governance plan (de
 | For 6 of the 8 credentials the register does not record the day they run out: the service's own page shows it, and a person records it there. | 6 |
 | FPR has not named a backup person for the rebuilds that run on a person's computer. | FPR |
 | The raw downloads are kept on the project lead's computer, not in a place FPR backs up. Where FPR keeps them, and for how long, is a decision of FPR: it needs a check that each source's terms allow keeping a copy. | FPR |
-| No written procedure for taking data down, for a privacy or license incident, or for a publisher's request to remove something. | 7 |
-| The open reviews have no owner and no target date, and there is no review calendar. | 8 |
+| The times of rule 4.9 (one working day for an incident, ten for a request) are targets that FPR has not confirmed, and no private address for requests to remove something is named apart from the contact of the Terms & Conditions. | FPR |
+| The quarterly snapshot is a GitHub release with no persistent identifier (such as a DOI). Whether to register one is a decision of FPR. | FPR |
+| The owners and target dates of the open reviews are the defaults of rule 4.10: FPR has not confirmed them, and has not named the people who hold each role. | FPR |
+| FPR has not named the independent reviewer of the monthly spot check. No month has been reviewed yet. | FPR |
 | The Terms & Conditions are a draft for legal review. | FPR |
 
 The counts are those of `python governance.py` and `python source_terms.py` on 2026-12-12.

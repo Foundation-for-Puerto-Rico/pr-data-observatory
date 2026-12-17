@@ -166,7 +166,7 @@ const Plan = {
     const lat0 = Math.min(...pts.map(p => p[0])) - .0045, lat1 = Math.max(...pts.map(p => p[0])) + .0045, lng0 = Math.min(...pts.map(p => p[1])) - .006, lng1 = Math.max(...pts.map(p => p[1])) + .006;
     const closeTo = nearLine(pts), near = (lat, lng, d) => lat >= lat0 && lat <= lat1 && lng >= lng0 && lng <= lng1 && closeTo(lat, lng, d);
     let pop = 0, popNew = 0;
-    if (ctx.blocks) for (const b of ctx.blocks) if (near(b[1], b[0], 400)) { pop += b[2]; if (b[3] > 400) popNew += b[2]; }
+    if (ctx.blocks) for (const b of ctx.blocks) if (near(b[1], b[0], 400)) { pop += b[2]; if (b[3] == null || b[3] > 400) popNew += b[2]; }   // a blank is 9,999 m or more (status "capped")
     let places = 0, lodging = 0;
     if (ctx.places) for (const p of ctx.places) { if (p.confidence < .5 || p.type === 'Places of Worship') continue; if (near(p.lat, p.lng, 400)) { places++; if (p.category === 'ACCOMMODATIONS') lodging++; } }
     const sched = (ctx.transport || []).filter(f => f.source === 'ati_gtfs' || f.source === 'muni_gtfs');

@@ -89,7 +89,7 @@ test('render() fills each tab group and, on the page of an area that is not publ
       // the header (Knowledge plan PR 2): Knowledge › its topic on the map, then the "All areas" menu, where the page's own area is current
       assert.match(g.innerHTML, /^<a class="ka-home" href="knowledge\.html"/, `${a.id}: the header starts with the way to the Knowledge home`);
       assert.match(g.innerHTML, new RegExp(`<a class="ka-topic" href="index\\.html#topic=${(a.domain || '').split('.')[0]}"`), `${a.id}: its topic on the map`);
-      assert.match(g.innerHTML, /<details class="ka-menu" data-t="skip" data-ka-menu="[a-z_]+"><summary>All areas<\/summary><div class="ka-menu-panel"><\/div><\/details>/, `${a.id}: the menu's panel fills when it is opened (knowledge_more.js)`);
+      assert.match(g.innerHTML, /<details class="ka-menu" data-t="skip" data-ka-menu="[a-z_][a-z0-9_]*"><summary>All areas<\/summary><div class="ka-menu-panel"><\/div><\/details>/, `${a.id}: the menu's panel fills when it is opened (knowledge_more.js)`);
       assert.doesNotMatch(g.innerHTML, /class="ka-tab/, `${a.id}: no strip of tabs any more`);
       const panel = KF.menu(a.id);
       if (a.status !== 'hidden') assert.match(panel, new RegExp(`<a href="${a.page}" aria-current="page">`), a.id);
@@ -145,7 +145,7 @@ test('the pages: one notice box on each published page with a notice, written by
     if (boxes.length) assert.ok(/icon_names=([a-z0-9_,]+)/.exec(html)[1].split(',').includes('warning'), `${a.page}: the icon font has the notice's icon`);
   }
   for (const f of fs.readdirSync(SITE).filter(f => f.endsWith('.html'))) assert.doesNotMatch(read(f), /In review:<\/b>|En revisión:<\/b>/, `${f}: the notice's words live in core/knowledge.js only`);
-  assert.deepStrictEqual(K.AREAS.filter(a => a.ai).map(a => a.id), ['routes', 'gii', 'women', 'moneycycle', 'publicmoney', 'publicspending', 'unusedfunds', 'ssi', 'urbanheat', 'landslides', 'inflation', 'visitoreconomy', 'healthconditions', 'substanceuse', 'reservoirs', 'broadband', 'energy', 'oppzones', 'tlinks', 'treach', 'reach', 'airtravel', 'firstat', 'birds', 'tourismsupply', 'fedcivil'], 'the areas drafted with AI help (Route analysis, GII, Women in the labor force, FEMA disaster funding and need, Urban heat) keep their disclosure');
+  assert.deepStrictEqual(K.AREAS.filter(a => a.ai).map(a => a.id), ['routes', 'gii', 'women', 'moneycycle', 'publicmoney', 'publicspending', 'unusedfunds', 'ssi', 'urbanheat', 'landslides', 'act60', 'inflation', 'visitoreconomy', 'healthconditions', 'substanceuse', 'reservoirs', 'broadband', 'energy', 'oppzones', 'tlinks', 'treach', 'reach', 'airtravel', 'firstat', 'birds', 'tourismsupply', 'fedcivil', 'electricbill'], 'the areas drafted with AI help (Route analysis, GII, Women in the labor force, FEMA disaster funding and need, Urban heat) keep their disclosure');
 });
 
 test('the registry: unique ids, a known status, a name in both languages, and a page that draws its tabs from the registry', () => {

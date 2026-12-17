@@ -23,6 +23,7 @@ const decode = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&g
 const allIds = new Set(LY.rows().map(r => r.id));
 // the controls of the Layers tab that change a layer but are not one: each is listed with the row it belongs to (land-use classes carry data-lu and no id)
 const NOT_LAYERS = { '2d': { worship: 'lyPlaces' }, '3d': {} };
+const OF_MENUS = new Set(['regionCount']);   // a switch of the Region menu, not of a layer: "Count only this area" (docs/regions.md)
 const attr = (tag, a) => { const m = new RegExp(`\\s${a}="([^"]*)"`).exec(tag); return m ? m[1] : null; };   // an attribute of a tag, in any order
 
 // a page's menu as written: [{ title, icon, tokens: ['h:<subheading>' | row id], chunk }]
@@ -78,7 +79,7 @@ for (const view of ['2d', '3d']) {
     const got = parse(view), want = expected(view);
     want.forEach((g, k) => {
       assert.deepStrictEqual(got[k].tokens, g.tokens, `${g.id}: rows`);
-      got[k].switches.forEach(id => assert.ok(id && (allIds.has(id) || NOT_LAYERS[view][id]), `${g.id}: the switch ${id} is in js/core/layers.js (or a control of a row, NOT_LAYERS)`));
+      got[k].switches.forEach(id => assert.ok(id && (OF_MENUS.has(id) || allIds.has(id) || NOT_LAYERS[view][id]), `${g.id}: the switch ${id} is in js/core/layers.js (or a control of a row, NOT_LAYERS)`));
       Object.entries(NOT_LAYERS[view]).filter(([id]) => got[k].switches.has(id)).forEach(([id, row]) => assert.ok(g.tokens.includes(row), `${id} is a control of ${row}, in its group`));
       got[k].filters.forEach(lu => assert.ok(lu && g.tokens.includes('lyLanduse'), `${g.id}: a checkbox with no id is a land-use class (data-lu) of the land use row`));
       if (!g.rows.length) assert.match(got[k].chunk, /<p class="note" data-elsewhere>/, `${g.id}: a group with no layer in this view says where they are`);
@@ -139,7 +140,7 @@ test('the data groups are the same, in the same order, in both views; the visito
 
 test('the l= keys of the 2D map are the published ones, and the registry keys match them', () => {
   const app = read('site/js/app.js'), LAYER_KEYS = eval('(' + app.match(/const LAYER_KEYS = (\{[^}]*\});/)[1] + ')');
-  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'watersheds', 'comunidades', 'wcrp', 'oz', 'habitat', 'subbarrios', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'shaking', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer', 'districts', 'birds'], 'links to the map keep working');
+  assert.deepStrictEqual(Object.keys(LAYER_KEYS), ['surfheat', 'places', 'flood', 'slr', 'routes', 'stops', 'hubs', 'taxi', 'prot', 'landuse', 'soil', 'slide', 'slope', 'contours', 'landcover', 'landchange', 'watersheds', 'comunidades', 'wcrp', 'oz', 'habitat', 'dams', 'subbarrios', 'pubhousing', 'lihtc', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'fire', 'police', 'libraries', 'schools', 'historic', 'townhalls', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'shaking', 'barrios', 'muni', 'rings', 'now', 'gaps', 'xfer', 'districts', 'birds', 'homes', 'hhsize', 'tracthome', 'tractincome', 'tractschool', 'assisted', 'colleges', 'closedschools', 'qct', 'nmtctracts', 'munimoney', 'femahomes', 'privateschools', 'schoolmeasures'], 'links to the map keep working');
   LY.rows().filter(r => r.key).forEach(r => assert.strictEqual(LAYER_KEYS[r.key], r.id, r.key));
   LY.rows().filter(r => r.views.includes('2d') && /^ly|^walkRings$/.test(r.id)).forEach(r => assert.ok(r.key, `${r.id}: a 2D layer has its l= key`));
 });
@@ -176,7 +177,7 @@ test('"Also show on the map" holds the whole list of the layers the Economy tab 
 
 test('one view only: the 3D scene, the 3D columns and the vehicle replay, and the 2D shading, each with the reason it cannot be drawn in the other view', () => {
   const one = LY.oneView(), docs = read('docs/layers.md');
-  assert.deepStrictEqual(one.map(r => [r.id, r.views.join()]), [['lyTerrain', '3d'], ['lyBuildings', '3d'], ['lyCols', '3d'], ['lyWatersheds', '2d'], ['lyBirds', '2d'], ['lySlope', '2d'], ['lyContours', '2d'], ['lyTrips', '3d']]);
+  assert.deepStrictEqual(one.map(r => [r.id, r.views.join()]), [['lyTerrain', '3d'], ['lyBuildings', '3d'], ['lyCols', '3d'], ['lyWatersheds', '2d'], ['lyBirds', '2d'], ['lyLandcover', '2d'], ['lyLandcoverChange', '2d'], ['lySlope', '2d'], ['lyContours', '2d'], ['lyTrips', '3d']]);
   one.forEach(r => { assert.ok(typeof r.why === 'string' && r.why.length > 30, `${r.id}: why`); assert.ok(docs.includes(r.en), `${r.id}: docs/layers.md names it`); });
   LY.rows().filter(r => r.views.length === 2).forEach(r => assert.ok(!r.why, `${r.id} is in both views: no reason to give`));
   for (const view of ['2d', '3d']) assert.ok(!read(PAGES[view].file).includes('data-elsewhere'), `${view}: every group has its layers in this view, so no note says they are elsewhere`);

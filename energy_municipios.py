@@ -26,6 +26,7 @@ import acs_small
 import facilities as fac
 import housing_series as hs
 import energy_series as es
+import header
 
 ROOT = Path(__file__).resolve().parent
 OUT = hs.OUT / "energy_series.json"
@@ -178,7 +179,7 @@ def build(refresh=False, check=False):
             "notes": {"base": "Occupied housing units that pay for electricity separately (B25132_003); the share is B25132_009 over it."}}
     texts = {OUT: json.dumps(out, ensure_ascii=False, separators=(",", ":")), OUT_B: json.dumps(bout, ensure_ascii=False, separators=(",", ":"))}
     if check:
-        bad = [p.name for p, t in texts.items() if not p.exists() or p.read_text(encoding="utf-8") != t]
+        bad = [p.name for p, t in texts.items() if not p.exists() or not header.same_text(p.read_text(encoding="utf-8"), t)]
         log(f"energy_series.json and energy_barrio.json {'are' if not bad else 'are NOT'} what the cache gives {bad or ''}")
         return 1 if bad else 0
     for p, t in texts.items():
