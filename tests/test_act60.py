@@ -27,6 +27,23 @@ class Act60(unittest.TestCase):
             self.assertLessEqual(by_measure['Reporting donors'], by_measure['Decrees'])
             self.assertIn(f"{by_measure['Corporate income tax']/by_measure['Total fiscal benefits including corporate tax']:.5%}", self.page)
 
+    def test_housing_context(self):
+        housing = json.loads((SITE / 'data/housing_series.json').read_text('utf8'))
+        metrics = {v['key']: v['years']['2022'] for v in housing['vars']
+                   if v['key'] in ('max_affordable_loan', 'median_home_value')}
+        table = self.page.split('id="housing-comparison"')[1].split('</table>')[0]
+        self.assertEqual(table.count('<th scope="row">'), 78)
+        for i, name in enumerate(housing['geo']['names']):
+            loan, value = metrics['max_affordable_loan'][i], metrics['median_home_value'][i]
+            if name == 'Puerto Rico':
+                self.assertIn(f'by ${value-loan:,.0f}', self.page)
+            else:
+                self.assertIn(f'{name}</th><td>${loan:,.0f}</td><td>${value:,.0f}</td>', table)
+        self.assertEqual(self.page.count('class="loan-row"'), 6)
+        self.assertIn('state_of_housing.pdf#page=33', self.page)
+        self.assertIn('2019-Summary-results.pdf#page=12', self.page)
+        self.assertIn('scenario assumed', self.page)
+
     def test_charts_and_references(self):
         charts = re.findall(r'<figure>(.*?)</figure>', self.page, re.S)
         self.assertEqual(len(charts), 6)

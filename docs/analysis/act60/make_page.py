@@ -7,6 +7,8 @@ site = Path('site')
 data = json.loads((site / 'data/act60.json').read_text('utf8'))
 rows = data['rows']
 sources = {
+    'FPR 2023': 'https://foundationforpuertorico.org/wp-content/uploads/2023/05/state_of_housing.pdf',
+    'Estudios Técnicos 2019': 'https://www.estudiostecnicos.com/projects/act2022update2019/2019-Summary-results.pdf',
     'DDEC': rows[0]['source'].split('#')[0],
     'GAO': 'https://www.gao.gov/assets/890/883325.pdf',
     'CPI 2022': 'https://periodismoinvestigativo.com/en/2022/12/a-nightmare-for-puerto-ricans-to-find-a-home-while-others-accumulate-properties/',
@@ -68,7 +70,8 @@ head = head.replace('Prices in Puerto Rico and the United States, a five-year pr
 desc = head.split('name="description" content="')[1].split('"')[0]
 head = head.replace(desc, tr('Jobs, pay, taxes, property purchases and donations under Acts 20, 22 and 60 in Puerto Rico.',
                              'Empleos, salarios, contribuciones, compras de propiedades y donativos bajo las leyes 20, 22 y 60 en Puerto Rico.'))
-head = head.replace('inflation.css?v=4', 'act60.css?v=1').replace('"inflation"', '"act60"')
+head = head.replace('inflation.css?v=4', 'act60.css?v=2').replace('"inflation"', '"act60"')
+head = head.replace('i18n.js?v=76', 'i18n.js?v=77')
 parts.append(head)
 for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','Jobs and pay','Empleos y paga'),
                             ('tax','Taxes','Contribuciones'),('people','Who moved?','¿Quién se mudó?'),
@@ -92,6 +95,15 @@ chart('Implied direct payroll','Estimated annual payroll','Nómina anual estimad
 parts.append('</div>')
 paragraph('Estimated payroll multiplies direct jobs by average pay in each year. The average cannot tell us the median salary or how much went to workers who already lived here. DDEC also estimated 51,826 indirect jobs in 2022. These are modeled separately.',
           'Para estimar la nómina multiplicamos los empleos directos por el salario promedio de cada año. El promedio no revela la mediana ni cuánto recibieron quienes ya vivían aquí. El DDEC también estimó por separado 51,826 empleos indirectos en 2022 mediante un modelo.', 'DDEC|18')
+parts.append('<details id="jobs2019"><summary>'+tr('Why did the 2019 study count 36,222 jobs?',
+             '¿Por qué el estudio de 2019 contó 36,222 empleos?')+'</summary>')
+paragraph('Estudios Técnicos counted 8,257 direct jobs in eligible export activities. Its broader model included indirect and induced jobs, reaching 17,918 for eligible activities and 18,304 for other activities at participating firms. Comparing their sum with direct jobs in 2022 would mix different measures.',
+          'Estudios Técnicos contó 8,257 empleos directos en actividades de exportación elegibles. Al incluir empleos indirectos e inducidos, estimó 17,918 en actividades elegibles y 18,304 en otras actividades de las empresas participantes. Comparar la suma con los empleos directos de 2022 mezclaría medidas distintas.',
+          'Estudios Técnicos 2019|9', 'Estudios Técnicos 2019|12', 'DDEC|18')
+paragraph('FPR’s housing study suggests tracking hiring and wages by beneficiary. Its five-job statement cannot be applied to every decree. DDEC specifies that the individual investor program has no job creation requirement.',
+          'El estudio de vivienda de FPR propone seguir las contrataciones y los salarios por beneficiario. El requisito de cinco empleos que menciona no aplica a todos los decretos. El DDEC aclara que el programa de inversionistas individuales no exige crear empleos.',
+          'FPR 2023|33', 'FPR 2023|34', 'DDEC|19')
+parts.append('</details>')
 section('tax','How much did the 4% rate bring in?', '¿Cuánto se recaudó con la tasa del 4%?')
 parts.append('<div class="plots"><div>')
 paragraph('DDEC reports corporate income tax for participating exporters. Its table does not isolate cash collected at exactly 4%. The 2022 total of $418.3 million in estimated fiscal benefits already includes the corporate tax, plus personal, sales, municipal and property taxes.',
@@ -120,11 +132,63 @@ paragraph('Among the 2021 investors whose prior state GAO could identify, 57% ca
           'Entre los inversionistas de 2021 cuyo estado de procedencia pudo identificar la GAO, el 57% vino de California, Florida, Nueva York o Texas. Cerca del 17% de los beneficiarios promedió al menos $1 millón de ingreso bruto ajustado en los cinco años anteriores a la mudanza.', 'GAO')
 paragraph('How many returned? These records do not separate returning residents from first arrivals. We would need prior residence histories and ownership shares to count both returnees and exporters already owned by Puerto Rico residents.',
           '¿Cuántos regresaron? Estos datos no distinguen a quienes regresaron de quienes llegaron por primera vez. Para contar a ambos grupos y a las empresas que ya pertenecían a residentes de Puerto Rico hacen falta historiales de residencia y porcentajes de participación.', 'GAO','DDEC|20')
-section('homes','How many homes changed hands?', '¿Cuántas viviendas cambiaron de dueño?')
+section('homes','What does Act 60 mean for housing affordability?', '¿Cómo afecta la Ley 60 al acceso a la vivienda?')
+paragraph('Foundation for Puerto Rico (FPR) identified 150 reported property purchases in two price ranges in its 2023 study. A purchase price alone cannot tell us whether a local household could afford the home.',
+          'En su estudio de 2023, Foundation for Puerto Rico (FPR) identificó 150 compras informadas en dos rangos de precio. El precio por sí solo no indica si una familia del lugar podía pagar la vivienda.', 'FPR 2023|33')
+parts.append('<div class="price-bands">')
+for count, band in [(70, tr('Below $120,000','Menos de $120,000')), (80, '$120,000 – $250,000')]:
+    parts.append(f'<div><strong>{count}</strong><span>{band}</span></div>')
+parts.append('</div>')
+parts.append('<details><summary>'+tr('Why show counts instead of percentages?', '¿Por qué mostramos cantidades en vez de porcentajes?')+'</summary>')
+paragraph('FPR lists 13.3% and 15% alongside these counts but gives only an approximate number of buyers. One buyer may make several purchases. We cannot verify the total number of transactions behind the percentages.',
+          'FPR cita 13.3% y 15% junto a estas cantidades, pero solo aproxima el número de compradores. Una persona puede hacer varias compras. No podemos verificar el total de transacciones que se usó para calcular los porcentajes.', 'FPR 2023|33')
+parts.append('</details>')
+parts.append('<h3>'+tr('How many distinct homes changed hands?', '¿Cuántas viviendas distintas cambiaron de dueño?')+'</h3>')
 paragraph('By December 2022, 500 beneficiaries had reported buying property since 2020. Separately, the Centro de Periodismo Investigativo (CPI) matched 301 transactions to 276 buyers or entities by name. The two counts can overlap and some purchases were commercial. The number of distinct homes remains unknown.',
           'Para diciembre de 2022, 500 beneficiarios habían informado compras de propiedades desde 2020. Por separado, el Centro de Periodismo Investigativo (CPI) vinculó 301 transacciones con 276 compradores o entidades por nombre. Los conteos pueden coincidir y hubo compras comerciales. Falta identificar cuántas viviendas distintas se compraron.', 'CPI 2022')
 paragraph('In the CPI sample, 46.9% of purchases fell between $25,000 and $499,000. To measure pressure on prices we would compare similar neighborhoods and track repeat sales, rents and available homes.',
           'En la muestra del CPI, el 46.9% de las compras estuvo entre $25,000 y $499,000. Para medir la presión sobre los precios compararíamos barrios similares y seguiríamos las reventas, los alquileres y las viviendas disponibles.', 'CPI 2022')
+parts.append('<details id="scenario"><summary>'+tr('What does the study’s 0.3% estimate mean?', '¿Qué significa el estimado de 0.3% del estudio?')+'</summary>')
+paragraph('FPR extrapolated from incomplete filings. Its scenario assumed roughly 2,200 purchases below $250,000 and another 3,500 above that price. The authors estimated a share of about 0.3% of all housing units. These are assumptions about unobserved purchases. They cannot tell us the share of sales in a neighborhood in a given year.',
+          'FPR hizo una proyección a partir de informes incompletos. Su escenario supuso unas 2,200 compras por debajo de $250,000 y otras 3,500 por encima. Los autores estimaron que representarían cerca del 0.3% del inventario de viviendas. El escenario incluye compras sin verificar y no permite calcular la proporción de ventas en un barrio durante un año.', 'FPR 2023|33')
+parts.append('</details>')
+parts.append('<h3>'+tr('Where could local demand matter most?', '¿Dónde podría pesar más la demanda local?')+'</h3>')
+paragraph('FPR highlights Dorado, Condado, Palmas del Mar, Guaynabo, Isla Verde and Old San Juan. The authors expect a limited islandwide effect but allow for local price pressure. Municipal officials interviewed by GAO disagreed about the competition for homes. Neither source measures how much prices changed because of Act 60.',
+          'FPR destaca Dorado, Condado, Palmas del Mar, Guaynabo, Isla Verde y el Viejo San Juan. Los autores prevén un efecto limitado en Puerto Rico en conjunto, aunque los precios podrían subir en zonas específicas. Los funcionarios municipales que entrevistó la GAO difirieron sobre la competencia por viviendas. Ninguna de las dos fuentes mide cuánto cambiaron los precios por la Ley 60.', 'FPR 2023|33','FPR 2023|34','GAO')
+parts.append('<h3>'+tr('How far could a typical household’s income go?', '¿Para cuánto alcanzaba el ingreso de un hogar típico?')+'</h3>')
+housing = json.loads((site / 'data/housing_series.json').read_text('utf8'))
+metrics = {v['key']: dict(zip(housing['geo']['names'], v['years']['2022'], strict=True))
+           for v in housing['vars'] if v['key'] in ('max_affordable_loan', 'median_home_value')}
+loans, values = metrics['max_affordable_loan'], metrics['median_home_value']
+gap = values['Puerto Rico'] - loans['Puerto Rico']
+paragraph(f'Across Puerto Rico, the median home value exceeded the loan a median-income household could carry by ${gap:,.0f}. Compare the five municipalities covering the places FPR named. These estimates cover entire municipalities, so they cannot isolate Act 60.',
+          f'En Puerto Rico, la mediana del valor de la vivienda superaba por ${gap:,.0f} el préstamo que podía pagar un hogar con el ingreso mediano. Compare los cinco municipios donde se ubican los lugares que menciona FPR. Estos estimados abarcan municipios completos y no permiten aislar el efecto de la Ley 60.')
+loan_label = tr('Estimated loan capacity','Préstamo estimado al alcance del hogar')
+value_label = tr('Median home value','Valor mediano de la vivienda')
+parts.append('<div class="loan-key"><span>'+loan_label+'</span><span>'+value_label+'</span></div>')
+parts.append('<div class="loan-plot">')
+for name in ('Puerto Rico','Carolina','Dorado','Guaynabo','Humacao','San Juan'):
+    parts.append(f'<div class="loan-row"><b>{name}</b><div>')
+    for amount, label in [(loans[name], loan_label), (values[name], value_label)]:
+        assert 0 <= amount <= 200000
+        parts.append(f'<div class="loan-line"><i aria-hidden="true" style="width:{amount/200000:.3%}"></i>'
+                     f'<span class="loan-label">{label}</span><span>${amount:,.0f}</span></div>')
+    parts.append('</div></div>')
+parts.append('</div>')
+paragraph('2018–2022 American Community Survey, tables B19013 and B25077. Bars run from $0 to $200,000. Owners estimated their home values. The loan model uses a 30-year term at 5%, reserving 30% of income for housing and about 78% of that budget for principal and interest. It excludes a down payment. Sampling uncertainty is not shown.',
+          'Encuesta sobre la Comunidad de 2018 a 2022, tablas B19013 y B25077. Las barras van de $0 a $200,000. Los dueños estimaron el valor de sus viviendas. El modelo usa un préstamo a 30 años al 5%, con el 30% del ingreso para vivienda y cerca del 78% de ese presupuesto para principal e intereses. Excluye el pronto. No se muestran los márgenes de error.')
+parts.append('<div class="refs"><a href="housing.html#afford">'+tr('Housing study and method','Estudio de vivienda y método')+
+             '</a> · <a href="data/housing_series.json">'+tr('Municipal data (JSON)','Datos municipales (JSON)')+'</a></div>')
+parts.append('<details><summary>'+tr('Compare all 78 municipalities','Comparar los 78 municipios')+'</summary>')
+parts.append('<div class="scroll" tabindex="0"><table id="housing-comparison"><thead><tr><th scope="col">'+
+             tr('Municipality','Municipio')+f'</th><th scope="col">{loan_label}</th><th scope="col">{value_label}</th></tr></thead><tbody>')
+for name in housing['geo']['names']:
+    if name != 'Puerto Rico':
+        parts.append(f'<tr><th scope="row">{escape(name)}</th><td>${loans[name]:,.0f}</td><td>${values[name]:,.0f}</td></tr>')
+parts.append('</tbody></table></div></details>')
+parts.append('<h3>'+tr('What would settle the local question?', '¿Qué falta para medir el efecto local?')+'</h3>')
+paragraph('Match deeds to investor reports, separate residential sales from commercial transactions and count resales once per sale. For each neighborhood and year, divide verified investor home purchases by all home sales. Compare cash purchases, rents, short-term rentals and available homes with similar areas before and after the purchases.',
+          'Proponemos cotejar las escrituras con los informes de inversionistas, separar las ventas residenciales de las comerciales y contar cada venta una vez. Para cada barrio y año, dividiríamos las compras residenciales verificadas de inversionistas entre todas las ventas de viviendas. Compararíamos compras en efectivo, alquileres, alojamientos a corto plazo y viviendas disponibles con zonas similares antes y después de las compras.')
 section('giving','How much reached nonprofits?', '¿Cuánto recibieron las organizaciones sin fines de lucro?')
 parts.append('<div class="plots">')
 chart('Reporting donors','Investors reporting donations','Inversionistas que informaron donativos')
@@ -155,9 +219,9 @@ for en, spanish, body, translation, refs in [
     paragraph(body,translation,*refs)
     parts.append('</details>')
 section('sources','Data and sources','Datos y fuentes')
-paragraph('Foundation for Puerto Rico · PR Data Observatory · Act 60, December 2026. Charts use DDEC’s 2024 evaluation of 2020–2022. The FY 2026 report tracks applications and defers economic results. No margins of error are supplied for these tables.',
-          'Foundation for Puerto Rico · Observatorio de Datos de Puerto Rico · Ley 60, diciembre de 2026. Las gráficas usan la evaluación de 2024 del DDEC para 2020–2022. El informe fiscal de 2026 presenta solicitudes y deja los resultados económicos para después. Las tablas no indican márgenes de error.', 'DDEC','DDEC FY 2026')
-parts.append('<details><summary>'+tr('Inspect all 30 observations','Consultar las 30 observaciones')+'</summary>')
+paragraph('Foundation for Puerto Rico · PR Data Observatory · Act 60, December 2026. Employment and fiscal charts use DDEC’s 2024 evaluation of 2020–2022. The FY 2026 report tracks applications and defers economic results. No margins of error are supplied for these tables.',
+          'Foundation for Puerto Rico · Observatorio de Datos de Puerto Rico · Ley 60, diciembre de 2026. Las gráficas de empleo y contribuciones usan la evaluación de 2024 del DDEC para 2020–2022. El informe fiscal de 2026 presenta solicitudes y deja los resultados económicos para después. Las tablas no indican márgenes de error.', 'DDEC','DDEC FY 2026')
+parts.append('<details><summary>'+tr('Inspect the 30 DDEC observations','Consultar las 30 observaciones del DDEC')+'</summary>')
 labels = [
     ('Export decree holders','Titulares de decretos de exportación'), ('Direct jobs','Empleos directos'),
     ('Average annual pay','Salario anual promedio'), ('Estimated indirect jobs','Empleos indirectos estimados'),
@@ -180,7 +244,7 @@ for measure, label in zip(measures, labels, strict=True):
         parts.append(f'<td>{unit}{r["value"]:,}</td>')
     parts.append('</tr>')
 parts.append('</tbody></table></div></details>')
-parts.append('<p><a href="data/act60.json">'+tr('Open all 30 observations and references (JSON)','Abrir las 30 observaciones y referencias (JSON)')+'</a></p>')
+parts.append('<p><a href="data/act60.json">'+tr('Open the 30 DDEC observations and references (JSON)','Abrir las 30 observaciones del DDEC y referencias (JSON)')+'</a></p>')
 parts.append('</section></main>')
 parts.append('<script src="js/core/knowledge.js' + shell.split('<script src="js/core/knowledge.js')[1].replace('<script src="js/inflation.js?v=3"></script>',''))
 (site/'act60.html').write_text('\n'.join(parts), encoding='utf8', newline='\n')
