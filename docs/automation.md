@@ -2,6 +2,8 @@
 
 How the observatory keeps its data current without a person running builds (the policy is `docs/governance.md`, section 4.4). Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
 
+Open work on automated updates (items AU-1 to AU-9) is in `docs/roadmap.md`, area 3.
+
 ## 1. The bot: a GitHub App
 
 `main` takes changes only through pull requests, and a pull request can merge only when its **checks** pass (the ruleset on `main`). The workflows' built-in token cannot open pull requests in the Foundation-for-Puerto-Rico organization: the organization does not allow it. So the scheduled jobs act as a **GitHub App** that belongs to FPR:
