@@ -4489,7 +4489,7 @@
    "es": "HMDA (FFIEC y CFPB)"
   },
   "credit": "Source: Federal Financial Institutions Examination Council and Consumer Financial Protection Bureau, Home Mortgage Disclosure Act data, Puerto Rico, 2018-2025",
-  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only municipio counts and sums, and publishes no amount or denial share for a municipio-year under 10 loans or decided applications.",
+  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only counts and sums, by municipio (credit.py) and by 2020 census tract for 2022-2025 together (hmda_tracts.py, the home loans map layer). It publishes no amount or denial share for a municipio-year under 10 loans or decided applications, and nothing for a tract under 10.",
   "terms_note": "The HMDA site is an official website of the CFPB. The CFPB's legal notices, read on 2026-12-12, say that information the CFPB creates is in the public domain and may be reproduced without its permission, and ask users to consider citing the Bureau as the source.",
   "verified": {
    "date": "2026-12-12",
