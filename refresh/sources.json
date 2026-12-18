@@ -420,12 +420,14 @@
    "where": "ci"
   },
   "credit": {
-   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold)",
+   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold); then python hmda_tracts.py (the home loans by census tract map layer reads the same HMDA cache)",
    "runs": [
-    "python credit.py --refresh"
+    "python credit.py --refresh",
+    "python hmda_tracts.py"
    ],
    "files": [
-    "credit_series.json"
+    "credit_series.json",
+    "hmda_tracts.geojson"
    ],
    "where": "ci"
   },

@@ -429,3 +429,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Economic Census sectors with tree cover loss (2026-12-17).** With both on main, the compare page's scripts reach 162.3 KB (budget 162 KB, now 164 KB: the dataset list of `js/core/datasets.js` holds both files) and the Data management page's data 44.4 KB (budget 44 KB, now 46 KB: `data_checks.json` counts 724 series).
 
 **CRECE test results by municipio (decision 136, D6, 2026-12-17).** One more published file (`crece_munis.geojson`) and its open license review: the Data management page's data stays within its 46 KB budget. The layer itself (253 KB, 67 KB compressed) loads only when it is switched on.
+
+**Home loans by census tract (decision 136, H8, 2026-12-18).** One more published file (`hmda_tracts.geojson`, 1.2 MB, 0.27 MB compressed, the outlines of `tract_layers.geojson`). It loads only when the layer is switched on, in the 2D map and the 3D view (the 3D route's `on_use`).
