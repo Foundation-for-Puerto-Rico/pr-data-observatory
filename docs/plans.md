@@ -73,9 +73,16 @@ The published file (`site/data/plan_items.json`) flattens this into one record p
 - **Costs are uneven.** The municipal plan gives a cost for 54 of 61 items (about $208.0 million in 2021 dollars, including 8 items it reports as done); the state plan gives none; the recovery plan gives one for 32 of its 40 economic actions (about $6.3 billion in 2018 dollars, counting the lower end of one range).
 - **Plans repeat themselves.** The municipal plan lists the same storm drain study for Barriadas González and Lomas de Santa Marta twice (P-7 and PE-20, $2,210,000 each). The items keep both, as printed; a total of the plan counts it twice, and a page should say so.
 
+## Decisions
+
+On 2026-12-18 the project lead approved the recommended options (roadmap AP-1):
+
+1. The item schema as built ("One item" above).
+2. Unreviewed items are published with `reviewed=false`, and the file and any page that shows them say so. A person's review sets `review.status` item by item.
+3. The next plans are the other municipal hazard mitigation plans, in the same format as Trujillo Alto's. The WCRP community plans follow once PRDOH confirms re-use.
+
 ## Next steps (roadmap area 2)
 
-- **AP-1 decisions for the project lead:** approve the schema above (or change it); decide whether unreviewed items may be published with a label, as here, or kept out until reviewed; and pick the next plans.
 - **Review the 143 items** (AP-5) and set `review.status`.
 - **A "Planned actions" map layer and a "What is planned here" section of the municipio panel** (AP-6), from `plan_items.json`: counts by municipio, the items of a barrio at its centroid, each linked to its page.
 - **A Knowledge Area "Plans and studies"** (AP-7): the list of plans, items by place, status and funding gaps.
