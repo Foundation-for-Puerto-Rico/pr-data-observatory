@@ -1,0 +1,93 @@
+{
+ "about": "The register of plans and studies that the observatory takes items from (roadmap area 2, docs/plans.md). One record per document. An item in plans_src/items/<id>.json must name a plan of this register. plans.py checks both and writes site/data/plan_items.json.",
+ "kinds": {
+  "hazard_mitigation": {"en": "Hazard mitigation plan", "es": "Plan de mitigación de peligros"},
+  "community_resilience": {"en": "Community resilience plan", "es": "Plan de resiliencia comunitaria"},
+  "economic_development": {"en": "Economic development plan", "es": "Plan de desarrollo económico"},
+  "land_use": {"en": "Land use plan", "es": "Plan de uso de terrenos"},
+  "recovery": {"en": "Recovery plan", "es": "Plan de recuperación"},
+  "action_plan": {"en": "Action plan for a grant", "es": "Plan de acción de una subvención"},
+  "study": {"en": "Study or report", "es": "Estudio o informe"}
+ },
+ "plans": [
+  {
+   "id": "trujillo_alto_hmp_2021",
+   "title": "Municipio de Trujillo Alto: Plan de Mitigación contra Peligros Naturales (2021)",
+   "short": {"en": "Trujillo Alto hazard mitigation plan, 2021", "es": "Plan de mitigación de Trujillo Alto, 2021"},
+   "publisher": "Municipio de Trujillo Alto, with the Puerto Rico Planning Board (Junta de Planificación)",
+   "kind": "hazard_mitigation",
+   "language": "es",
+   "date": "2021",
+   "version": "2021 update, approved by FEMA (cover says 2021). Valid five years from approval.",
+   "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf",
+   "landing": "https://jp.pr.gov/",
+   "pages": 457,
+   "page_offset": 1,
+   "page_offset_note": "The printed page number is the PDF page minus 1. Citations use the PDF page (#page=).",
+   "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+   "covers": {"level": "municipio", "geoids": ["72139"]},
+   "sections_used": "Chapter 6, section 6.5, Tables 70 to 75 (Plan de Acción de Mitigación), PDF pages 246 to 267.",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public plan that the municipality adopted and that the Planning Board publishes on the Government of Puerto Rico's document site.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the figures of the action plan with a link to each page, not the document. The plan's committee table (names and e-mail addresses of officials) is not taken."
+   },
+   "credit": "Municipio de Trujillo Alto, Plan de Mitigación contra Peligros Naturales (2021), Tables 70 to 75."
+  },
+  {
+   "id": "pr_state_hmp_2021",
+   "title": "2021 Puerto Rico State Natural Hazard Mitigation Plan (PRSNHMP)",
+   "short": {"en": "Puerto Rico state hazard mitigation plan, 2021", "es": "Plan estatal de mitigación de peligros naturales, 2021"},
+   "publisher": "Puerto Rico Emergency Management Bureau (NMEAD) and the Central Office for Recovery, Reconstruction and Resiliency (COR3)",
+   "kind": "hazard_mitigation",
+   "language": "en",
+   "date": "2021-08",
+   "version": "2021 update. FEMA approval letter dated August 20, 2021 (the plan's list of planning steps, PDF page 64).",
+   "url": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf",
+   "landing": "https://docs.pr.gov/",
+   "pages": 589,
+   "page_offset": 44,
+   "page_offset_note": "The printed page number is the PDF page minus 44 in chapter 6. Citations use the PDF page (#page=).",
+   "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+   "covers": {"level": "island", "geoids": ["72"]},
+   "sections_used": "Chapter 6, Table 6-3 (2021 PRSNHMP Mitigation Strategies Prioritization), PDF pages 378 to 388; the note on actions marked (*) on PDF page 388.",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public plan of the Government of Puerto Rico, required by FEMA, published on the Government's document site.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the fields of Table 6-3 with a link to each page."
+   },
+   "credit": "Puerto Rico Emergency Management Bureau and COR3, 2021 Puerto Rico State Natural Hazard Mitigation Plan, Table 6-3."
+  },
+  {
+   "id": "pr_recovery_plan_2018",
+   "title": "Transformation and Innovation in the Wake of Devastation: An Economic and Disaster Recovery Plan for Puerto Rico (2018)",
+   "short": {"en": "Economic and disaster recovery plan, 2018", "es": "Plan de recuperación económica y de desastres, 2018"},
+   "publisher": "Government of Puerto Rico, Central Office for Recovery, Reconstruction and Resiliency (COR3), submitted to the U.S. Congress",
+   "kind": "economic_development",
+   "language": "en",
+   "date": "2018-08-08",
+   "version": "Congressional submission of August 8, 2018 (section 21210 of the Bipartisan Budget Act of 2018). Only the 40 courses of action of the Economic sector (ECN) are taken in this pilot.",
+   "url": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf",
+   "url_note": "COR3's own address for the submission (cor3.pr/assets/documents/pr-transformation-innovation-plan-congressional-submission-080818.pdf) answered 404 on 2026-12-18. The address used is the copy that the Puerto Rico Science, Technology and Research Trust publishes; its sha256 is recorded.",
+   "landing": "https://www.preventionweb.net/go/60397",
+   "pages": 531,
+   "page_offset": null,
+   "page_offset_note": "Printed page numbers are in the page footers (for example | 366 | DETAILED ACTIONS on PDF page 385). Citations use the PDF page (#page=).",
+   "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+   "covers": {"level": "island", "geoids": ["72"]},
+   "sections_used": "Detailed actions of the Economic sector, ECN 1 to ECN 40 (first appearance of each in the PDF).",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public report of the Government of Puerto Rico to the U.S. Congress.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the cost and funder fields of each course of action with a link to its page."
+   },
+   "credit": "Government of Puerto Rico (COR3), Transformation and Innovation in the Wake of Devastation: An Economic and Disaster Recovery Plan for Puerto Rico, August 2018, Economic sector courses of action."
+  }
+ ]
+}

@@ -9470,6 +9470,55 @@
    "review": [],
    "tier": "small",
    "note": "DDEC 2024 figures 17–22. Jobs associated with participating firms. Indirect jobs and fiscal benefits are estimates. Payroll equals direct jobs times mean annual pay."
+  },
+  {
+   "id": "plan_items",
+   "file": "plan_items.json",
+   "title": {
+    "en": "What published plans say they will do (pilot)",
+    "es": "Lo que dicen los planes publicados que van a hacer (piloto)"
+   },
+   "domains": [
+    "hazards",
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "municipio_ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "trujillo_alto_hmp_2021",
+    "pr_state_hmp_2021",
+    "pr_recovery_plan_2018"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [
+    {
+     "type": "compliance",
+     "status": "open",
+     "opened": "2026-12-18",
+     "owner": "compliance-reviewer",
+     "due": "2027-03-18",
+     "fields": [
+      "items.funding_as_stated",
+      "items.funding_programs",
+      "vocab.programs"
+     ],
+     "note": "The plans name HUD CDBG-DR and CDBG-MIT and FEMA programs as possible funding sources of their items. This is what the plans state, not FPR grant work, but it names federal grant programs: Finance and Compliance review the wording before the items appear on a page or in external communication (adding-data.md, 'Federal grant work').",
+     "summary": {
+      "en": "Plan items name federal grant programs as possible funding sources; wording to be reviewed before a page shows them.",
+      "es": "Las partidas de los planes nombran programas de subvenciones federales como posibles fuentes de fondos; la redacción se revisa antes de mostrarlas en una página."
+     }
+    }
+   ],
+   "note": "Roadmap area 2 pilot (docs/plans.md). One record per action, project or program of three public plans, as each plan states it: status and its date, priority, estimated cost in dollars of the plan's year, funding sought, lead, places (municipio and barrio GEOIDs; island-wide items have none) and the page, table and a short quote where the plan says it. Drafted with AI assistance; every quote and cost was found on its page by tools/plans/verify.py; items carry reviewed=false until a person reads them against the page. Costs of different plans are never added. Built by plans.py."
   }
  ]
 }

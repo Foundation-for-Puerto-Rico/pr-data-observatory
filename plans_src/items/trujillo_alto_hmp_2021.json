@@ -1,0 +1,5501 @@
+{
+ "plan": "trujillo_alto_hmp_2021",
+ "about": "Items of the action plan (Tables 70 to 75). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "trujillo_alto_hmp_2021:P-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-1",
+   "type": "action",
+   "title": {
+    "es": "Inventario del sistema pluvial municipal",
+    "en": "Inventory of the municipal storm drain system",
+    "translated": "en"
+   },
+   "text": "Mejorar la capacidad del sistema pluvial a nivel municipal mediante un inventario del sistema pluvial del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 230000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$230,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Rural/CDBG-DR",
+    "programs": [
+     "cdbg_dr",
+     "rural_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 70, P-1",
+    "quote": "Mejorar la capacidad del sistema pluvial a nivel municipal mediante un inventario del sistema pluvial del municipio.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-2",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-2",
+   "type": "project",
+   "title": {
+    "es": "Diseño de un refugio para eventos de peligro",
+    "en": "Design of a shelter for hazard events",
+    "translated": "en"
+   },
+   "text": "Tener un lugar seguro a la ciudadanía para cualquier evento mencionado por medio de diseñar un refugio para casos de eventos de peligro.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 11040000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$11,040,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos CDBG-DR",
+    "programs": [
+     "cdbg_dr"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 70, P-2",
+    "quote": "Tener un lugar seguro a la ciudadanía para cualquier evento mencionado por medio de diseñar un refugio para casos de eventos de peligro.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-3",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-3",
+   "type": "program",
+   "title": {
+    "es": "Programa de limpieza del alcantarillado pluvial (Obras Públicas)",
+    "en": "Storm drain cleaning program (Public Works)",
+    "translated": "en"
+   },
+   "text": "Mejorar la capacidad del sistema pluvial a nivel municipal, por medio del desarrollar un programa de limpieza de alcantarillado pluvial en el Departamento de Obras Pública. (Manual de Operaciones, Adiestramiento al Personal y Adquisición de equipo)",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 7730000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$7,730,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 70, P-3",
+    "quote": "Mejorar la capacidad del sistema pluvial a nivel municipal, por medio del desarrollar un programa de limpieza de alcantarillado pluvial en el Departamento de Obras Pública. (Manual de Operaciones, Adiestramiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-4",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-4",
+   "type": "program",
+   "title": {
+    "es": "Inventario y mejoras de casas de madera",
+    "en": "Inventory and repair of wooden houses",
+    "translated": "en"
+   },
+   "text": "Conocer el estado de las casas de madera para conocer cuan seguras son las residencias por medio de un inventario de residencias de madera. Mejorar la condición de las estructuras y ayudas para vivienda segura. Se proveyeron fondos a los propietarios para que hicieran mejoras para resistir el peligro de vientos fuertes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado. Se destinaron fondos para los arreglos pertinentes.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5520000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$5,520,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Completado",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Servicios a la Comunidad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 70, P-4",
+    "quote": "Conocer el estado de las casas de madera para conocer cuan seguras son las residencias por medio de un inventario de residencias de madera. Mejorar la condición de las estructuras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-5",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-5",
+   "type": "project",
+   "title": {
+    "es": "Manejo de escorrentía en la comunidad Sabana",
+    "en": "Runoff drainage in the Sabana community",
+    "translated": "en"
+   },
+   "text": "Reducir daños por inundación en la comunidad Sabana mediante maximizar la capacidad de la infraestructura civil para el recogido y distribución de aguas de escorrentía.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 780000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$780,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sabana"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 70, P-5",
+    "quote": "Reducir daños por inundación en la comunidad Sabana mediante maximizar la capacidad de la infraestructura civil para el recogido y distribución de aguas de escorrentía.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-6",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-6",
+   "type": "program",
+   "title": {
+    "es": "Hogar seguro en la comunidad Mundo Tropical",
+    "en": "Safe homes in the Mundo Tropical community",
+    "translated": "en"
+   },
+   "text": "Hacer hogar seguro a residencias de la comunidad Mundo Tropical mediante un plan para identificar estructuras afectadas y mejoras estructurales. Los fondos se destinaron a mejoras estructurales para resistir los distintos peligros que afectan al municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado. Se dieron fondos para tres (3) casas",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos locales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Completado",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Servicios a la Comunidad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Mundo Tropical"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=247",
+    "page": 247,
+    "page_end": 247,
+    "printed_page": "246",
+    "source_locator": "Tabla 70, P-6",
+    "quote": "Hacer hogar seguro a residencias de la comunidad Mundo Tropical mediante un plan para identificar estructuras afectadas y mejoras estructurales. Los fondos se destinaron a mejoras estructurales para resistir los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-7",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-7",
+   "type": "action",
+   "title": {
+    "es": "Estudios del alcantarillado pluvial en Barriadas González y Lomas de Santa Marta",
+    "en": "Storm drain studies in Barriadas González and Lomas de Santa Marta",
+    "translated": "en"
+   },
+   "text": "Evitar daños materiales debido a las inundaciones en las Barriadas González I, II y III y la Urb. Lomas de Santa Marta mediante la realización de estudios para evaluar la necesidad de mejoras al sistema de alcantarillado pluvial.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Rural/CDBG-DR",
+    "programs": [
+     "cdbg_dr",
+     "rural_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Barriadas González I, II y III",
+    "Urb. Lomas de Santa Marta"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=247",
+    "page": 247,
+    "page_end": 248,
+    "printed_page": "246",
+    "source_locator": "Tabla 70, P-7",
+    "quote": "Evitar daños materiales debido a las inundaciones en las Barriadas González I, II y III y la Urb. Lomas de Santa Marta mediante la realización de estudios para evaluar la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-8",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-8",
+   "type": "project",
+   "title": {
+    "es": "Camiones cisterna y rutas para escasez de agua",
+    "en": "Water tanker trucks and routes for water shortages",
+    "translated": "en"
+   },
+   "text": "Comprar camiones cisterna y establecer rutas en las cuales se estará atendiendo la necesidad en caso de un evento de escasez de agua. Delimitar las áreas urbanas y facilidades críticas para establecer la prioridad que estos tienen ante otras áreas del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 170000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$170,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=249",
+    "page": 249,
+    "page_end": 249,
+    "printed_page": "248",
+    "source_locator": "Tabla 70, P-8",
+    "quote": "Comprar camiones cisterna y establecer rutas en las cuales se estará atendiendo la necesidad en caso de un evento de escasez de agua. Delimitar las áreas urbanas y facilidades críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-9",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-9",
+   "type": "action",
+   "title": {
+    "es": "Inventario de estructuras vacantes y abandonadas del área urbana",
+    "en": "Inventory of vacant and abandoned buildings in the urban area",
+    "translated": "en"
+   },
+   "text": "El propósito del proyecto es crear un inventario de todas las estructuras vacantes y abandonadas en el área urbana del Municipio de Trujillo Alto. Con este inventario se propone incentivar el desarrollo de estas propiedades, o marcarlas para demolición o rehabilitación. El descenso poblacional de Puerto Rico luego de los huracanes Irma y María significa que el Municipio cuenta con un inventario de propiedades vacantes o abandonadas con las que tiene que lidiar.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "dropped",
+    "as_stated": "No se trabajará, no fue aprobado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2000000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=250",
+    "page": 250,
+    "page_end": 250,
+    "printed_page": "249",
+    "source_locator": "Tabla 70, P-9",
+    "quote": "El propósito del proyecto es crear un inventario de todas las estructuras vacantes y abandonadas en el área urbana del Municipio de Trujillo Alto. Con este inventario se propone incentivar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:P-10",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "P-10",
+   "type": "project",
+   "title": {
+    "es": "Espacio abierto en Kennedy Hills contra inundaciones de la quebrada Negrito",
+    "en": "Open space in Kennedy Hills against flooding from Quebrada Negrito",
+    "translated": "en"
+   },
+   "text": "Propiedad de Kennedy Hills, BO. Quebrada Negrito para uso como espacios abiertos para prevenir los efectos y mitigar el peligro de inundaciones provenientes de la quebrada Negrito.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "funded",
+    "as_stated": "Proyecto aprobado por FEMA para Espacio Abierto, actualmente el Municipio está evaluando como implementar el uso para mitigar el riesgo del peligro de inundación de la quebrada Negrito.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "approved",
+    "benefit_as_stated": "Se crea una zona de amortiguamiento entre propiedades y áreas de riesgo."
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213967653",
+     "name": "Quebrada Negrito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Kennedy Hills"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=250",
+    "page": 250,
+    "page_end": 250,
+    "printed_page": "249",
+    "source_locator": "Tabla 70, P-10",
+    "quote": "BO. Quebrada Negrito para uso como espacios abiertos para prevenir los efectos y mitigar el peligro de inundaciones provenientes de la quebrada Negrito.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PP-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PP-1",
+   "type": "project",
+   "title": {
+    "es": "Reubicación de familias en los márgenes de la quebrada, Betania/Las Cruces",
+    "en": "Relocation of families on the stream banks, Betania/Las Cruces",
+    "translated": "en"
+   },
+   "text": "Lograr que familias de la comunidad Betania/Las Cruces tengan hogares seguros mediante la reubicación a los residentes que viven en los márgenes de la quebrada y demoler las estructuras para abrir los márgenes de las mismas. Primera Fase: Desarrollo de un Plan Estratégico para ejecutar un Plan de Acción relacionado a las comunidades.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 22070000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$22,070,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos CDBG-DR",
+    "programs": [
+     "cdbg_dr"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Betania/Las Cruces"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=251",
+    "page": 251,
+    "page_end": 251,
+    "printed_page": "250",
+    "source_locator": "Tabla 71, PP-1",
+    "quote": "Lograr que familias de la comunidad Betania/Las Cruces tengan hogares seguros mediante la reubicación a los residentes que viven en los márgenes de la quebrada y demoler las estructuras para",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PP-2",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PP-2",
+   "type": "project",
+   "title": {
+    "es": "Estabilización de terreno y desagüe en Round Hill",
+    "en": "Slope stabilization and drainage in Round Hill",
+    "translated": "en"
+   },
+   "text": "Los residentes de la Comunidad Round Hill, en especial aquellos cerca de la intersección de las calles Orquídea y Alelí, están preocupados por la posibilidad de deslizamientos ocurriendo en el área ya que hay estructuras que están comenzando a colapsar. Este proyecto busca estabilizar el terreno por medio de corregir el sistema de desagüe que cruza la intersección de las calles Orquídea y Alelí.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 247000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$247,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Round Hill"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=251",
+    "page": 251,
+    "page_end": 251,
+    "printed_page": "250",
+    "source_locator": "Tabla 71, PP-2",
+    "quote": "Los residentes de la Comunidad Round Hill, en especial aquellos cerca de la intersección de las calles Orquídea y Alelí, están preocupados por la posibilidad de deslizamientos ocurriendo en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PRN-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PRN-1",
+   "type": "project",
+   "title": {
+    "es": "Restaurar la quebrada Los Guanos/Variante",
+    "en": "Restore the Los Guanos/Variante stream",
+    "translated": "en"
+   },
+   "text": "Devolver la quebrada Los Guanos/Variante a su estado natural para evitar inundaciones en puntos bajos.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 8830000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$8,830,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal (Departamento Municipal de Obras Públicas), JCA, AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 72, PRN-1",
+    "quote": "Devolver la quebrada Los Guanos/Variante a su estado natural para evitar inundaciones en puntos bajos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PRN-2",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PRN-2",
+   "type": "project",
+   "title": {
+    "es": "Restaurar la quebrada Blasina y reubicar viviendas sobre ella",
+    "en": "Restore the Blasina stream and relocate homes built over it",
+    "translated": "en"
+   },
+   "text": "Devolver a la Quebrada Blasina a un estado similar al original mediante la limpieza y restauración de la quebrada y la relocalización de los residentes que tienen viviendas sobre la quebrada, demoler las estructuras y abrir los márgenes.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 8830000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$8,830,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos EPA",
+    "programs": [
+     "epa"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 72, PRN-2",
+    "quote": "Devolver a la Quebrada Blasina a un estado similar al original mediante la limpieza y restauración de la quebrada y la relocalización de los residentes que tienen viviendas sobre la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PRN-3",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PRN-3",
+   "type": "project",
+   "title": {
+    "es": "Estabilización de terreno detrás de un condominio en Saint Just",
+    "en": "Slope stabilization behind a condominium in Saint Just",
+    "translated": "en"
+   },
+   "text": "La comunidad de Saint Just tiene una corriente de agua que está causando problemas estructurales para el condominio Plaza del Parque, un edificio de apartamentos de 40 unidades, poniendo en riesgo la estabilidad de la estructura y la vida de 40 familias. El proyecto busca implementar un sistema de estabilización de terreno mediante vegetación, geotextiles y/o muros de contención de concreto en el área detrás del condominio. Estos refuerzos ayudaran a prevenir la erosión del terreno que eventualmente culminara con un deslizamiento. Lluvias de temporada también han causado deslizamientos en áreas cercanas, por lo que el proyecto también ayudara a comunidades aledañas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 190000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$190,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Saint Just"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 72, PRN-3",
+    "quote": "La comunidad de Saint Just tiene una corriente de agua que está causando problemas estructurales para el condominio Plaza del Parque, un edificio de apartamentos de 40 unidades, poniendo en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-1",
+   "type": "project",
+   "title": {
+    "es": "Parrillas, encintados y cunetones en El Hoyo II",
+    "en": "Grates, curbs and gutters in El Hoyo II",
+    "translated": "en"
+   },
+   "text": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la comunidad del Hoyo II mediante obras civiles de parrillas, encintados y cunetones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se está evaluando para someter en el Plan de Vivienda.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 70000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos CDBG-DR/ City Rev.",
+    "programs": [
+     "cdbg_dr",
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Hoyo II"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 73, PE-1",
+    "quote": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la comunidad del Hoyo II mediante obras civiles de parrillas, encintados y cunetones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-2",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-2",
+   "type": "project",
+   "title": {
+    "es": "Parrillas, encintados y cunetones en Terrazas de Cupey",
+    "en": "Grates, curbs and gutters in Terrazas de Cupey",
+    "translated": "en"
+   },
+   "text": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la urbanización Terrazas de Cupey mediante obras civiles de parrillas, encintados y cunetones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Bajo evaluación con COR-3.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1110000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,110,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404/CDBG-DR",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Terrazas de Cupey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 73, PE-2",
+    "quote": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la urbanización Terrazas de Cupey mediante obras civiles de parrillas, encintados y cunetones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-3",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-3",
+   "type": "project",
+   "title": {
+    "es": "Reconstruir el puente de Rincón Español",
+    "en": "Rebuild the Rincón Español bridge",
+    "translated": "en"
+   },
+   "text": "Reconstruir el puente de la comunidad Rincón Español para permitir acceso durante eventos de lluvias intensas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se someterá para evaluación de ACT.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$560,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "ACT"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Rincón Español"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 73, PE-3",
+    "quote": "Reconstruir el puente de la comunidad Rincón Español para permitir acceso durante eventos de lluvias intensas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-4",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-4",
+   "type": "project",
+   "title": {
+    "es": "Limpieza de la quebrada Rohena y gaviones en Antigua Vía",
+    "en": "Clean the Rohena stream and build gabions in Antigua Vía",
+    "translated": "en"
+   },
+   "text": "Limpieza de la quebrada Rohena y construcción de gaviones como medidas de mitigación durante inundaciones. Reducir la posibilidad de daños materiales en la comunidad Antigua Vía a causa de inundaciones y deslizamientos",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 11040000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$11,040,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Antigua Vía"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 73, PE-4",
+    "quote": "Limpieza de la quebrada Rohena y construcción de gaviones como medidas de mitigación durante inundaciones. Reducir la posibilidad de daños materiales en la comunidad Antigua Vía a causa de inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-5",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-5",
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado sanitario en la comunidad La PRRA",
+    "en": "Sanitary sewer in the La PRRA community",
+    "translated": "en"
+   },
+   "text": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la comunidad la PRRA mientras la construcción y conexión de alcantarillado sanitario para evitar las conexiones ilegales de pozos sépticos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5520000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$5,520,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "La PRRA"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 73, PE-5",
+    "quote": "Reducir la posibilidad de daños materiales a causa de inundaciones urbanas en la comunidad la PRRA mientras la construcción y conexión de alcantarillado sanitario para evitar las conexiones ilegales de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-6",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-6",
+   "type": "project",
+   "title": {
+    "es": "Gaviones contra deslizamientos en González II",
+    "en": "Gabions against landslides in González II",
+    "translated": "en"
+   },
+   "text": "Reducir la posibilidad de daños por deslizamientos en la comunidad González II mediante la identificación de estructuras propensas a derrumbe y la construcción de gaviones en la quebrada en la calle Majagua.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Evaluación del área.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5520000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$5,520,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "González II"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 73, PE-6",
+    "quote": "Reducir la posibilidad de daños por deslizamientos en la comunidad González II mediante la identificación de estructuras propensas a derrumbe y la construcción de gaviones en la quebrada en la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-7",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-7",
+   "type": "project",
+   "title": {
+    "es": "Gaviones en la calle Majagua, Villas de Caney",
+    "en": "Gabions on Majagua Street, Villas de Caney",
+    "translated": "en"
+   },
+   "text": "Proveer hogar seguro a los residentes de la calle Majagua de la comunidad Villas de Caney mediante la identificación de estructuras propensas a derrumbe y la construcción de gaviones en la quebrada en la calle Majagua.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 280000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$280,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Villas de Caney"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-7",
+    "quote": "Proveer hogar seguro a los residentes de la calle Majagua de la comunidad Villas de Caney mediante la identificación de estructuras propensas a derrumbe y la construcción de gaviones en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-8",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-8",
+   "type": "project",
+   "title": {
+    "es": "Gaviones en Villa Platanal",
+    "en": "Gabions in Villa Platanal",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamientos en la comunidad Villa Platanal mediante la construcción de gaviones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "En diseño.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1110000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,110,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Villa Platanal"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-8",
+    "quote": "Reducir perdidas por deslizamientos en la comunidad Villa Platanal mediante la construcción de gaviones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-9",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-9",
+   "type": "project",
+   "title": {
+    "es": "Muro en la calle Gardenia, Round Hill",
+    "en": "Retaining wall on Gardenia Street, Round Hill",
+    "translated": "en"
+   },
+   "text": "Eliminar cualquier amenaza de derrumbe en la urbanización Round Hill mediante la construcción de un muro en la calle Gardenia. Estabilización del terreno y mejoras al drenaje.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023-2024",
+    "start": 2023,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Round Hill"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-9",
+    "quote": "Eliminar cualquier amenaza de derrumbe en la urbanización Round Hill mediante la construcción de un muro en la calle Gardenia. Estabilización del terreno y mejoras al drenaje.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-10",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-10",
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial y muro en Round Hill",
+    "en": "Storm drains and a wall in Round Hill",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por inundaciones en la urbanización Round Hill mediante mejoras a la capacidad del alcantarillado pluvial y construcción de muro en la calle.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 890000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$890,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023-2024",
+    "start": 2023,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Round Hill"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-10",
+    "quote": "Reducir perdidas por inundaciones en la urbanización Round Hill mediante mejoras a la capacidad del alcantarillado pluvial y construcción de muro en la calle.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-11",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-11",
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado sanitario y pozos sépticos en Betania/Las Cruces",
+    "en": "Sanitary sewer and septic tanks in Betania/Las Cruces",
+    "translated": "en"
+   },
+   "text": "Evitar las inundaciones urbanas y fluido de aguas sucias en la comunidad Betania/Las Cruces mediante la limpieza de alcantarillados y pozos sépticos, la instalación de un sistema de alcantarillado sanitario y disminuir el filtrado de los pozos sépticos mediante la construcción y reconstrucción de pozos existentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5520000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$5,520,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Betania/Las Cruces"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-11",
+    "quote": "Evitar las inundaciones urbanas y fluido de aguas sucias en la comunidad Betania/Las Cruces mediante la limpieza de alcantarillados y pozos sépticos, la instalación de un sistema de alcantarillado sanitario",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-12",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-12",
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en la quebrada, Terrazas de Cupey",
+    "en": "Retaining wall in the stream, Terrazas de Cupey",
+    "translated": "en"
+   },
+   "text": "Reducir daños por deslizamientos en la comunidad Terrazas de Cupey mediante mejoras a un muro de contención dentro de la quebrada para la estabilización del terreno.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 10000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$10,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Terrazas de Cupey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 73, PE-12",
+    "quote": "Reducir daños por deslizamientos en la comunidad Terrazas de Cupey mediante mejoras a un muro de contención dentro de la quebrada para la estabilización del terreno.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-13",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-13",
+   "type": "project",
+   "title": {
+    "es": "Acceso y puente en las parcelas Carraízo",
+    "en": "Access and bridge for the Carraízo parcels",
+    "translated": "en"
+   },
+   "text": "Mejorar el acceso a la residencia de la comunidad parcelas Carraízo dentro del cauce de la quebrada mediante estabilización y nivelación del terreno y elevación y fortalecimiento del puente que da acceso.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 70000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019-2020",
+    "start": 2019,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Parcelas Carraízo"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PE-13",
+    "quote": "Mejorar el acceso a la residencia de la comunidad parcelas Carraízo dentro del cauce de la quebrada mediante estabilización y nivelación del terreno y elevación y fortalecimiento del puente que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-14",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-14",
+   "type": "project",
+   "title": {
+    "es": "Muro contra deslizamientos en Haciendas de Carraízo",
+    "en": "Wall against landslides in Haciendas de Carraízo",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamientos en la urbanización Haciendas de Carraízo mediante la construcción de un muro para evitar deslizamiento de la parte alta de la montaña. Excavación y relleno.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 110000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$110,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023-2024",
+    "start": 2023,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Haciendas de Carraízo"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PE-14",
+    "quote": "Reducir perdidas por deslizamientos en la urbanización Haciendas de Carraízo mediante la construcción de un muro para evitar deslizamiento de la parte alta de la montaña. Excavación y relleno.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-15",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-15",
+   "type": "project",
+   "title": {
+    "es": "Nuevo acceso en lugar del puente de los Andinos, Betania/Las Cruces",
+    "en": "New access to replace the Los Andinos bridge, Betania/Las Cruces",
+    "translated": "en"
+   },
+   "text": "Lograr acceso seguro a los residentes de la comunidad Betania/Las Cruces mediante la adquisición de terrenos para sustituir el acceso del puente de los Andinos y permitir la comunicación del sector El Gandul.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 340000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$340,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Betania/Las Cruces",
+    "El Gandul"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PE-15",
+    "quote": "Lograr acceso seguro a los residentes de la comunidad Betania/Las Cruces mediante la adquisición de terrenos para sustituir el acceso del puente de los Andinos y permitir la comunicación del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-16",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-16",
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial y muro en la calle Alelí, Round Hill",
+    "en": "Storm drains and a wall on Alelí Street, Round Hill",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en la comunidad Round Hill mediante mejoras a la capacidad del alcantarillado pluvial y construcción de un muro en la calle Alelí.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 890000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$890,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Round Hill"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PE-16",
+    "quote": "Reducir perdidas por deslizamiento en la comunidad Round Hill mediante mejoras a la capacidad del alcantarillado pluvial y construcción de un muro en la calle Alelí.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-17",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-17",
+   "type": "project",
+   "title": {
+    "es": "Parrillas, encintados y cunetones en Hoyo II",
+    "en": "Grates, curbs and gutters in Hoyo II",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por inundaciones en la comunidad Hoyo II mediante obras civiles de parrillas, encintados y cunetones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se está evaluando para someter en el Plan de Vivienda.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 90000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$90,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Hoyo II"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PE-17",
+    "quote": "Reducir perdidas por inundaciones en la comunidad Hoyo II mediante obras civiles de parrillas, encintados y cunetones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-18",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-18",
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial en El Hoyo II",
+    "en": "Storm drain system in El Hoyo II",
+    "translated": "en"
+   },
+   "text": "Evitar daños materiales a los residentes de la comunidad El Hoyo II a causa de inundaciones mediante la construcción de un sistema pluvial.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2650000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,650,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal, AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "El Hoyo II"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 73, PE-18",
+    "quote": "Evitar daños materiales a los residentes de la comunidad El Hoyo II a causa de inundaciones mediante la construcción de un sistema pluvial.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-19",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-19",
+   "type": "project",
+   "title": {
+    "es": "Mejoras al alcantarillado pluvial en Terrazas de Cupey",
+    "en": "Storm drain upgrades in Terrazas de Cupey",
+    "translated": "en"
+   },
+   "text": "Reducir los daños a la propiedad que pueden provocar las inundaciones en la urbanización Terrazas de Cupey mediante mejoras al sistema de alcantarillado pluvial.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Bajo evaluación con COR3",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$560,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal (Oficina de Desarrollo Comunal), AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Terrazas de Cupey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 73, PE-19",
+    "quote": "Reducir los daños a la propiedad que pueden provocar las inundaciones en la urbanización Terrazas de Cupey mediante mejoras al sistema de alcantarillado pluvial.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-20",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-20",
+   "type": "action",
+   "title": {
+    "es": "Estudios del alcantarillado pluvial en Barriadas González y Lomas de Santa Marta",
+    "en": "Storm drain studies in Barriadas González and Lomas de Santa Marta",
+    "translated": "en"
+   },
+   "text": "Evitar daños materiales debido a las inundaciones en las Barriadas González I, II y III y la Urb. Lomas de Santa Marta mediante la realización de estudios para evaluar la necesidad de mejoras al sistema de alcantarillado pluvial.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Barriadas González I, II y III",
+    "Urb. Lomas de Santa Marta"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 73, PE-20",
+    "quote": "Evitar daños materiales debido a las inundaciones en las Barriadas González I, II y III y la Urb. Lomas de Santa Marta mediante la realización de estudios para evaluar la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-21",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-21",
+   "type": "project",
+   "title": {
+    "es": "Mejoras estructurales al puente sobre la quebrada Rohena",
+    "en": "Structural repairs to the bridge over the Rohena stream",
+    "translated": "en"
+   },
+   "text": "Reducir la posibilidad de daños materiales a causa de las inundaciones y proveer accesibilidad a través del puente sobre la Quebrada Rohena mediante mejoras estructurales al puente.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023-2024",
+    "start": 2023,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "ACT"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 73, PE-21",
+    "quote": "Reducir la posibilidad de daños materiales a causa de las inundaciones y proveer accesibilidad a través del puente sobre la Quebrada Rohena mediante mejoras estructurales al puente.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-22",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-22",
+   "type": "project",
+   "title": {
+    "es": "Elevar el puente entre la PR-852 y la PR-181 en Quebrada Negrito",
+    "en": "Raise the bridge between PR-852 and PR-181 in Quebrada Negrito",
+    "translated": "en"
+   },
+   "text": "Proveer seguridad y accesibilidad a los vehículos que utilizan el puente que conecta la Carretera Estatal PR-852 con la PR-181, cercano a la Escuela Juan José Osuna y el Head Start del Barrio Quebrada Negrito, ya que el mismo se inunda con frecuencia. Esto requiere mejoras estructurales y levantar el puente.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1660000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,660,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "ACT"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213967653",
+     "name": "Quebrada Negrito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 73, PE-22",
+    "quote": "Proveer seguridad y accesibilidad a los vehículos que utilizan el puente que conecta la Carretera Estatal PR-852 con la PR-181, cercano a la Escuela Juan José Osuna y el Head",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-23",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-23",
+   "type": "project",
+   "title": {
+    "es": "Elevar el puente de la PR-175 sobre la quebrada Colorada",
+    "en": "Raise the PR-175 bridge over the Colorada stream",
+    "translated": "en"
+   },
+   "text": "Proveer seguridad y accesibilidad a través del puente sobre la Quebrada Colorada, el cual se inunda, mediante levantar el puente de la carretera estatal PR-175 sobre la quebrada Colorada.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019-2021",
+    "start": 2019,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "ACT"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 73, PE-23",
+    "quote": "Proveer seguridad y accesibilidad a través del puente sobre la Quebrada Colorada, el cual se inunda, mediante levantar el puente de la carretera estatal PR-175 sobre la quebrada Colorada.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-24",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-24",
+   "type": "project",
+   "title": {
+    "es": "Reconstruir gaviones y reubicar familias en Villa Platanal",
+    "en": "Rebuild gabions and relocate families in Villa Platanal",
+    "translated": "en"
+   },
+   "text": "Evitar daños materiales y a las personas del sector Villa Platanal debido a la propensidad a deslizamientos e inundaciones, mediante la reconstrucción de los muros de gaviones existentes y la relocalización de las familias a terrenos que sean seguros para evitar pérdidas humanas y materiales.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "En diseño",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2210000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,210,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal, DTOP, DV"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Villa Platanal"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 73, PE-24",
+    "quote": "Evitar daños materiales y a las personas del sector Villa Platanal debido a la propensidad a deslizamientos e inundaciones, mediante la reconstrucción de los muros de gaviones existentes y la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-25",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-25",
+   "type": "project",
+   "title": {
+    "es": "Muro contra desprendimiento de rocas cerca de González II",
+    "en": "Wall against rockfall near González II",
+    "translated": "en"
+   },
+   "text": "Evitar daños materiales debido a los desprendimientos de rocas cercano a la comunidad González II mediante la construcción de un muro.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Bajo proceso de evaluación de área.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$560,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal, DTOP"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "González II"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 73, PE-25",
+    "quote": "Evitar daños materiales debido a los desprendimientos de rocas cercano a la comunidad González II mediante la construcción de un muro.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-26",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-26",
+   "type": "project",
+   "title": {
+    "es": "Nuevo puente Los Martínez en Saint Just",
+    "en": "New Los Martínez bridge in Saint Just",
+    "translated": "en"
+   },
+   "text": "Hacer del Puente Los Martinez en el camino Los Martinez en el barrio Saint Just uno transitable, seguro y accesible aún en eventos de lluvia mediante un rediseño y construcción de un puente nuevo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$560,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213974670",
+     "name": "St. Just",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 73, PE-26",
+    "quote": "Hacer del Puente Los Martinez en el camino Los Martinez en el barrio Saint Just uno transitable, seguro y accesible aún en eventos de lluvia mediante un rediseño y construcción",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-27",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-27",
+   "type": "project",
+   "title": {
+    "es": "Nuevo puente del sector Betania/Los Andino en Saint Just",
+    "en": "New bridge for the Betania/Los Andino sector in Saint Just",
+    "translated": "en"
+   },
+   "text": "Hacer del puente Sector Betania /Los Andino en el barrio Saint Just uno transitable, seguro y accesible aún en eventos de lluvia mediante el rediseño y construcción de un nuevo puente.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$560,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213974670",
+     "name": "St. Just",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Betania/Los Andino"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 73, PE-27",
+    "quote": "Hacer del puente Sector Betania /Los Andino en el barrio Saint Just uno transitable, seguro y accesible aún en eventos de lluvia mediante el rediseño y construcción de un nuevo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-28",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-28",
+   "type": "project",
+   "title": {
+    "es": "Reforzar el puente del sector La Lomita",
+    "en": "Strengthen the La Lomita sector bridge",
+    "translated": "en"
+   },
+   "text": "Hacer del puente Sector La Lomita uno transitable, seguro y accesible aún en eventos de lluvia mediante el refuerzo del puente de acceso y hacer un inventario de residencias con potencial de derrumbe e inundaciones en la calle principal.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1000000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "ACT"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "La Lomita"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 73, PE-28",
+    "quote": "Hacer del puente Sector La Lomita uno transitable, seguro y accesible aún en eventos de lluvia mediante el refuerzo del puente de acceso y hacer un inventario de residencias con",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-29",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-29",
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial y carretera en Lomas de Santa Marta",
+    "en": "Storm drains and road in Lomas de Santa Marta",
+    "translated": "en"
+   },
+   "text": "Mejorar la capacidad del alcantarillado pluvial y mejoras de la carretera en la comunidad Lomas de Santa Marta, mediante un estudio para evaluar la necesidad de mejoras al sistema de alcantarillado pluvial y la construcción de las mejoras necesarias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia del plan anterior, no completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 120000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$120,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Lomas de Santa Marta"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 73, PE-29",
+    "quote": "Mejorar la capacidad del alcantarillado pluvial y mejoras de la carretera en la comunidad Lomas de Santa Marta, mediante un estudio para evaluar la necesidad de mejoras al sistema de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-30",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-30",
+   "type": "project",
+   "title": {
+    "es": "Control de inundaciones del río Grande de Loíza en Encantada Riverwalk",
+    "en": "Flood control along the Río Grande de Loíza at Encantada Riverwalk",
+    "translated": "en"
+   },
+   "text": "La comunidad Encantada Riverwalk ha sido expuesta a problemas de inundación dado al problema de drenaje causado por estar cerca del río Grande de Loíza. El periodo de lluvias que acompaño al huracán María causo que el río desbordara hacia dentro de la comunidad, causando daños severos a sobre 40 propiedades con el nivel de agua llegando a los 4 pies en el interior de las estructuras. Estas inundaciones obstruyeron el acceso al área de la comunidad y pusieron en peligro el bienestar del área residencial entera. Este proyecto busca implementar controles a las inundaciones a causa de alza en el nivel del río por medio de muros de contención, refuerzo de diques y manejo de aguas de escorrentía para proteger a la comunidad Encantada Riverwalk de problemas de inundación en causa de lluvias altas o desbordamiento del río. De no hacerse nada, la comunidad continuara a tener problemas de inundación, lo que puede llevar a la erosión de las orillas del río y deslizamientos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 271320,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$271,320.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Encantada Riverwalk"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=260",
+    "page": 260,
+    "page_end": 260,
+    "printed_page": "259",
+    "source_locator": "Tabla 73, PE-30",
+    "quote": "La comunidad Encantada Riverwalk ha sido expuesta a problemas de inundación dado al problema de drenaje causado por estar cerca del río Grande de Loíza. El periodo de lluvias que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-31",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-31",
+   "type": "project",
+   "title": {
+    "es": "Nuevo puente Andinos en Saint Just",
+    "en": "New Andinos bridge in Saint Just",
+    "translated": "en"
+   },
+   "text": "El puente Andinos en el barrio Saint Just es el único punto de acceso para una comunidad de alrededor de 20 familias. Los residentes de esta comunidad están preocupados por los problemas de inundación recurrente que ocurren cuando se crece el agua debajo del puente. De ocurrir más daños por inundación al puente la comunidad se quedará sin vías de acceso. Este proyecto busca construir un puente al lado del puente los Andinos existente. Una vez que se complete el puente, se demolerá el puente existente. Luego del huracán María, el puente existente ha perdido 2 pies de su altura original, al igual que estabilidad. El puente de concreto nuevo tendrá vayas de seguridad, 2 carriles, y se encontrará sobre el nivel de inundación.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 275000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$275,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos HMGP (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213974670",
+     "name": "St. Just",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=261",
+    "page": 261,
+    "page_end": 261,
+    "printed_page": "260",
+    "source_locator": "Tabla 73, PE-31",
+    "quote": "El puente Andinos en el barrio Saint Just es el único punto de acceso para una comunidad de alrededor de 20 familias. Los residentes de esta comunidad están preocupados por",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-32",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-32",
+   "type": "project",
+   "title": {
+    "es": "Mayor capacidad del alcantarillado pluvial en Terrazas de Cupey",
+    "en": "Larger storm drains in Terrazas de Cupey",
+    "translated": "en"
+   },
+   "text": "La comunidad Terrazas de Cupey ha tenido problemas de inundación causados por problemas de drenaje en los sistemas de alcantarillado pluvial y manejo de aguas de escorrentía. El desborde de aguas contaminadas también presenta un efecto insalubre. Inspecciones de las tuberías ha indicado que estas no están tapadas, por lo que se entiende que el incrementar el diámetro y capacidad ayudaría a resolver los problemas existentes. Sobre 20 propiedades quedan afectadas por el problema de inundación recurrente.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 541250,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$541,250.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Terrazas de Cupey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=262",
+    "page": 262,
+    "page_end": 262,
+    "printed_page": "261",
+    "source_locator": "Tabla 73, PE-32",
+    "quote": "La comunidad Terrazas de Cupey ha tenido problemas de inundación causados por problemas de drenaje en los sistemas de alcantarillado pluvial y manejo de aguas de escorrentía. El desborde de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-33",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-33",
+   "type": "project",
+   "title": {
+    "es": "Control de erosión en la Quebrada Grande y el río Grande de Loíza (Encantada)",
+    "en": "Erosion control on Quebrada Grande and the Río Grande de Loíza (Encantada)",
+    "translated": "en"
+   },
+   "text": "El propósito del proyecto es implementar controles de inundación a causa del desbordamiento de cuerpos de agua y control de deslizamiento en las áreas de la Quebrada Grande y su intersección con el río Grande de Loíza. Hay varias comunidades en Encantada que se verían afectadas por este proyecto. Los residentes de estas comunidades están preocupados por la erosión causada por el flujo de aguas que puede propiciar deslizamientos en el área. Se propone reforzar las orillas del rio y la construcción de muros de retención. El proyecto se extiende alrededor de 2.5 kilómetros y se propone implementarlo en ambos lados de la quebrada.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2278096,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,278,096.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Encantada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=262",
+    "page": 262,
+    "page_end": 262,
+    "printed_page": "261",
+    "source_locator": "Tabla 73, PE-33",
+    "quote": "El propósito del proyecto es implementar controles de inundación a causa del desbordamiento de cuerpos de agua y control de deslizamiento en las áreas de la Quebrada Grande y su",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-34",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-34",
+   "type": "project",
+   "title": {
+    "es": "Represa secundaria río abajo de la represa Carraízo",
+    "en": "Secondary weir downstream of the Carraízo dam",
+    "translated": "en"
+   },
+   "text": "El proyecto consiste en la construcción de una represa secundaria río abajo de la represa Carraízo para reducir la velocidad del flujo de agua en caso de eventos de lluvia extremo. Se implementará una represa de forma WIER V que ayudará a reducir la velocidad del flujo de agua, mitigará los efectos de inundación río abajo y reducirá los efectos de la erosión.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 80000000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$80,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos 404 (FEMA)",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "262",
+    "source_locator": "Tabla 73, PE-34",
+    "quote": "El proyecto consiste en la construcción de una represa secundaria río abajo de la represa Carraízo para reducir la velocidad del flujo de agua en caso de eventos de lluvia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-35",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-35",
+   "type": "project",
+   "title": {
+    "es": "Desagüe pluvial en la Urb. Pacífica, Encantada",
+    "en": "Storm drainage in Urb. Pacífica, Encantada",
+    "translated": "en"
+   },
+   "text": "Mejoras al desagüe pluvial en la Urb. Pacífica, Urb. Encantada, para prevenir las condiciones que pueden llevar a un deslizamiento u otro movimiento de masa.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se mitiga el problema de deslizamiento en esta área, al igual que proteger la vida y propiedad de los habitantes y el acceso en caso de un evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Urb. Pacífica",
+    "Urb. Encantada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "262",
+    "source_locator": "Tabla 73, PE-35",
+    "quote": "Urb. Encantada, para prevenir las condiciones que pueden llevar a un deslizamiento u otro movimiento de masa.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-36",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-36",
+   "type": "project",
+   "title": {
+    "es": "Puente y desagües en la Ave. Vía del Lago, Encantada",
+    "en": "Bridge and drains on Vía del Lago Avenue, Encantada",
+    "translated": "en"
+   },
+   "text": "Mejoras al puente y desagües, Ave. Vía del Lago, Urbanización Encantada, para prevenir los efectos del peligro de inundación en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se mitiga el problema de inundaciones en esta área, al igual que proteger la vida y propiedad de los habitantes y el acceso en caso de un evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Urbanización Encantada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "262",
+    "source_locator": "Tabla 73, PE-36",
+    "quote": "Mejoras al puente y desagües, Ave. Vía del Lago, Urbanización Encantada, para prevenir los efectos del peligro de inundación en el área.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-37",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-37",
+   "type": "project",
+   "title": {
+    "es": "Desagüe de áreas recreativas, Urb. Encantada",
+    "en": "Drainage of recreation areas, Urb. Encantada",
+    "translated": "en"
+   },
+   "text": "Mejoras al desagüe de las áreas recreativas y estacionamiento de las canchas de tenis, Urb. Encantada, para mitigar los daños del peligro de inundación en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se mitiga el problema de inundaciones en esta área, al igual que proteger la vida y propiedad de los habitantes y el acceso en caso de un evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Urb. Encantada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=264",
+    "page": 264,
+    "page_end": 264,
+    "printed_page": "263",
+    "source_locator": "Tabla 73, PE-37",
+    "quote": "Mejoras al desagüe de las áreas recreativas y estacionamiento de las canchas de tenis, Urb. Encantada, para mitigar los daños del peligro de inundación en el área.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-38",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-38",
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones en Bosque del Lago, Encantada",
+    "en": "Gabion wall in Bosque del Lago, Encantada",
+    "translated": "en"
+   },
+   "text": "Mejoras a muro de gaviones, Urb. Bosque del lago, Urb. Encantada, para prevenir el desprendimiento de tierra y el peligro de deslizamiento.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos City Rev.",
+    "programs": [
+     "cdbg_dr_city_revitalization"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se mitiga el problema de deslizamiento en esta área, al igual que proteger la vida y propiedad de los habitantes y el acceso en caso de un evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación (Municipio)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Urb. Bosque del Lago",
+    "Urb. Encantada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=264",
+    "page": 264,
+    "page_end": 264,
+    "printed_page": "263",
+    "source_locator": "Tabla 73, PE-38",
+    "quote": "Mejoras a muro de gaviones, Urb. Bosque del lago, Urb. Encantada, para prevenir el desprendimiento de tierra y el peligro de deslizamiento.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-39",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-39",
+   "type": "project",
+   "title": {
+    "es": "Mitigar deslizamientos en el Camino Talanco",
+    "en": "Landslide mitigation on Camino Talanco",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en el Camino Talanco. Se evaluará la forma más eficaz de prevenir perdidas en el área, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 300000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$300,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Camino Talanco"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=264",
+    "page": 264,
+    "page_end": 264,
+    "printed_page": "263",
+    "source_locator": "Tabla 73, PE-39",
+    "quote": "Reducir perdidas por deslizamiento en el Camino Talanco. Se evaluará la forma más eficaz de prevenir perdidas en el área, y se construirán las mejoras pertinentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-40",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-40",
+   "type": "project",
+   "title": {
+    "es": "Corrección de erosión en el sector Culebra",
+    "en": "Erosion repair in the Culebra sector",
+    "translated": "en"
+   },
+   "text": "Corrección de erosión en el Sector Culebra, km 2.2, para prevenir y mitigar los efectos del peligro de deslizamiento. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 35000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$35,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sector Culebra"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "264",
+    "source_locator": "Tabla 73, PE-40",
+    "quote": "Corrección de erosión en el Sector Culebra, km 2.2, para prevenir y mitigar los efectos del peligro de deslizamiento. Se evaluará la forma más costo-efectiva de llevar a cabo la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-41",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-41",
+   "type": "project",
+   "title": {
+    "es": "Mitigar deslizamientos en la comunidad Villa Soñada",
+    "en": "Landslide mitigation in the Villa Soñada community",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en Comunidad Villa Soñada, PR-851, km. 3.1. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 60000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$60,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Villa Soñada"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "264",
+    "source_locator": "Tabla 73, PE-41",
+    "quote": "Reducir perdidas por deslizamiento en Comunidad Villa Soñada, PR-851, km. 3.1. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-42",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-42",
+   "type": "project",
+   "title": {
+    "es": "Mitigar deslizamientos en la comunidad Flora Flores, Carraízo",
+    "en": "Landslide mitigation in the Flora Flores community, Carraízo",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en Comunidad Flora Flores, PR-176 km 11, Bo. Carraízo. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 60000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$60,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213914376",
+     "name": "Carraízo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Flora Flores"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "264",
+    "source_locator": "Tabla 73, PE-42",
+    "quote": "Reducir perdidas por deslizamiento en Comunidad Flora Flores, PR-176 km 11, Bo. Carraízo. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-43",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-43",
+   "type": "project",
+   "title": {
+    "es": "Mitigar deslizamientos en la comunidad Francisco Rivera, Carraízo",
+    "en": "Landslide mitigation in the Francisco Rivera community, Carraízo",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en Comunidad Francisco Rivera, PR-175 km 11.8, Bo. Carraízo. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 200000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$200,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213914376",
+     "name": "Carraízo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Francisco Rivera"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "264",
+    "source_locator": "Tabla 73, PE-43",
+    "quote": "Reducir perdidas por deslizamiento en Comunidad Francisco Rivera, PR-175 km 11.8, Bo. Carraízo. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:PE-44",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "PE-44",
+   "type": "project",
+   "title": {
+    "es": "Mitigar deslizamientos en la comunidad Fruto Alemán, Quebrada Negrito",
+    "en": "Landslide mitigation in the Fruto Alemán community, Quebrada Negrito",
+    "translated": "en"
+   },
+   "text": "Reducir perdidas por deslizamiento en Comunidad Fruto Alemán, PR-181 km 56.9, Bo. Quebrada Negrito. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las mejoras pertinentes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 75000,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$75,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213967653",
+     "name": "Quebrada Negrito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Fruto Alemán"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=266",
+    "page": 266,
+    "page_end": 266,
+    "printed_page": "265",
+    "source_locator": "Tabla 73, PE-44",
+    "quote": "Reducir perdidas por deslizamiento en Comunidad Fruto Alemán, PR-181 km 56.9, Bo. Quebrada Negrito. Se evaluará la forma más costo-efectiva de llevar a cabo la mitigación, y se construirán las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:SE-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "SE-1",
+   "type": "project",
+   "title": {
+    "es": "Sirenas de alerta de inundaciones a lo largo del río Grande de Loíza",
+    "en": "Flood warning sirens along the Río Grande de Loíza",
+    "translated": "en"
+   },
+   "text": "Compra e instalación de sistema de alerta (sirenas) en lugares susceptibles a inundaciones, especialmente en zonas a lo largo del Río Grande de Loíza. Localización de sirenas: -(1 sensor) Bo. -Bo. Antigua Vía: Sector el Hoyo II (30 Familias afectadas) -(2 sensores) Bo. Saint Just: Urb. Interamericana, Calle 15 (15 familias afectadas), Sector Betania (25 familias afectadas) -(3 sensores) Carr.8860 hasta Int. 181: Villa Trujillo, Hacienda de Trujillo, Matienzo, Vista del Río, Hacienda del Lago, Chales Sevillanos (6,000 familias afectadas)",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos CDBG-DR/ FEMA",
+    "programs": [
+     "cdbg_dr",
+     "fema"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se provee alerta a los ciudadanos en caso de inundaciones repentinas, protegiendo la vida y proveyendo tiempo para poder mitigar los efectos de la inundación."
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Oficina de Desarrollo Comunal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213974670",
+     "name": "St. Just",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sector el Hoyo II",
+    "Urb. Interamericana",
+    "Sector Betania",
+    "Villa Trujillo",
+    "Hacienda de Trujillo",
+    "Matienzo",
+    "Vista del Río",
+    "Hacienda del Lago",
+    "Chales Sevillanos",
+    "Antigua Vía"
+   ],
+   "place_note": "The plan calls Antigua Vía a barrio; it is not one of the Census barrios, so the item is placed in the municipio.",
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=266",
+    "page": 266,
+    "page_end": 266,
+    "printed_page": "265",
+    "source_locator": "Tabla 74, SE-1",
+    "quote": "Compra e instalación de sistema de alerta (sirenas) en lugares susceptibles a inundaciones, especialmente en zonas a lo largo del Río Grande de Loíza. Localización de sirenas: -(1 sensor) Bo.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "trujillo_alto_hmp_2021:EPC-1",
+   "plan": "trujillo_alto_hmp_2021",
+   "code": "EPC-1",
+   "type": "program",
+   "title": {
+    "es": "Campaña sobre disposición de desperdicios sólidos y centro de depósito comunitario",
+    "en": "Campaign on solid waste disposal and a community drop-off center",
+    "translated": "en"
+   },
+   "text": "Concientizar a la ciudadanía sobre la importancia de disponer de desperdicios sólidos adecuadamente, así como su planificación, particularmente, dada la importancia de la inclusión de un Centro de depósito comunitarios permanentes como parte de las instalaciones críticas/activos del municipio.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Estrategia nueva.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales (Municipio), EPA/ DRNA",
+    "programs": [
+     "dnrea",
+     "epa",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Promover la eliminación e impacto negativo de los desperdicios sólidos y escombros en el municipio, sobre todo luego de un desastre natural."
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Gobierno Municipal, DRNA/EPA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72139",
+     "name": "Trujillo Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=267",
+    "page": 267,
+    "page_end": 267,
+    "printed_page": "266",
+    "source_locator": "Tabla 75, EPC-1",
+    "quote": "Concientizar a la ciudadanía sobre la importancia de disponer de desperdicios sólidos adecuadamente, así como su planificación, particularmente, dada la importancia de la inclusión de un Centro de depósito comunitarios",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_trujillo_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table cells read with pdfplumber; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "16b428375bc4a538010562c9e150f549916bdcb248599e3adaf814f24633a038",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
