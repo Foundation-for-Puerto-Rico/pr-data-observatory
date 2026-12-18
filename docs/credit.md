@@ -26,7 +26,7 @@ Both sources are read with no key:
 
 ## Rules
 
-- **HMDA rows describe single borrowers** (income, age, race, sex). Only municipio counts and sums are published. A municipio-year with fewer than 10 loans has no amount, and one with fewer than 10 decided applications has no denial share (`MIN_LOANS`). Census tracts are not published.
+- **HMDA rows describe single borrowers** (income, age, race, sex). Only counts and sums are published. A municipio-year with fewer than 10 loans has no amount, and one with fewer than 10 decided applications has no denial share (`MIN_LOANS`). Since 2026-12-18 the same rows are also counted by census tract for 2022-2025 together, with nothing under 10, as the map layer Home loans (census tracts) (decision 136, H8; `hmda_tracts.py`, `docs/hmda-tracts.md`).
 - **Loans bought from another lender** (HMDA action 6) are left out: they are not new lending and would count a loan twice.
 - **A decided application** is one that was made (1), approved but not taken (2) or denied (3). Withdrawn and incomplete applications are not decisions.
 - **Rows with no municipio** count in Puerto Rico's figure only (62 in 2025).

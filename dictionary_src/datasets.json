@@ -9281,6 +9281,41 @@
    ]
   },
   {
+   "id": "hmda_tracts",
+   "file": "hmda_tracts.geojson",
+   "title": {
+    "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+    "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa"
+   },
+   "domains": [
+    "housing",
+    "economy"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "period",
+    "first": 2022,
+    "last": 2025
+   },
+   "sources": [
+    "hmda",
+    "acs5",
+    "census_cartographic",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "One polygon per census tract with an outline (939): g (tract GEOID), m (municipio), hh (households, ACS 2020-2024, from tract_layers.geojson) and, for the HMDA years 2022 to 2025 together (the years whose rows carry 2020 tracts): n (home loans made; loans bought from another lender left out), np (of them, loans to buy a home), ln and pu (the same a year per 1,000 households), am (average amount of a loan made, US dollars, to $1,000) and dn (share of decided applications denied, %). Nothing under 10 (decision 107; the decision log's H8): n, ln and am are null under 10 loans made, np and pu under 10 home purchase loans, dn under 10 decided applications. Loans whose tract has no outline (water tracts, 96 in 2022-2025) or no tract (132) are counted in notes only, so the tracts and the notes add up to credit_series.json's Puerto Rico loans made. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer tractloans). Built by hmda_tracts.py; docs/hmda-tracts.md."
+  },
+  {
    "id": "closed_schools",
    "file": "closed_schools.geojson",
    "title": {
