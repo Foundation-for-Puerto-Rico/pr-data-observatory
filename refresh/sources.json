@@ -1020,7 +1020,7 @@
    "unit": "housing",
    "review": "human",
    "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page",
-   "note": "Checked on the Census API's list of datasets (200 once a 5-year window is out, 404 before), which the Census Bureau opens the same day as the summary files. Since 2026-12-13 the runner's HEAD on the www2.census.gov summary file answered as missing even for 2024, which a browser still opens, and an unreleased window's file there answers 401, not 404."
+   "note": "Checked on the Census API's list of datasets (200 once a 5-year window is out, 404 before), which the Census Bureau opens the same day as the summary files. From 2026-12-13 to 2026-12-17 the check failed because it had recorded 2026 as the newest window and walked forward from there; a walk whose newest period is gone now starts again from 'start'. An unreleased window's summary file on www2.census.gov answers 401, not 404."
   },
   {
    "id": "census_pep",
