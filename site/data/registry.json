@@ -1,7 +1,7 @@
 {
  "built": "2026-12-18",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 173934994,
+ "total_bytes": 173935180,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 272,
-  "bytes": 173934994,
+  "bytes": 173935180,
   "records": 11828425,
   "fields": 3363,
   "values": 16457118,
@@ -568,6 +568,15 @@
    "date": "2026-12-17",
    "files": 272,
    "bytes": 173934994,
+   "records": 11828425,
+   "fields": 3363,
+   "values": 16457118,
+   "items": 1522
+  },
+  {
+   "date": "2026-12-18",
+   "files": 272,
+   "bytes": 173935180,
    "records": 11828425,
    "fields": 3363,
    "values": 16457118,
@@ -1713,7 +1722,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 37803,
-   "gzip_bytes": 11223,
+   "gzip_bytes": 11229,
    "loaded_by": [
     {
      "route": "map",
@@ -1747,8 +1756,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-17",
-   "versions": 512,
+   "last_updated": "2026-12-18",
+   "versions": 513,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2528,8 +2537,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 89026,
-   "gzip_bytes": 23061,
+   "bytes": 89028,
+   "gzip_bytes": 23063,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2545,8 +2554,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-17",
-   "versions": 25,
+   "last_updated": "2026-12-18",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2977,8 +2986,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7191135,
-   "gzip_bytes": 1499882,
+   "bytes": 7191215,
+   "gzip_bytes": 1499971,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2996,8 +3005,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-17",
-   "versions": 378,
+   "last_updated": "2026-12-18",
+   "versions": 379,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3413,8 +3422,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 569385,
-   "gzip_bytes": 139377,
+   "bytes": 569414,
+   "gzip_bytes": 139386,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3431,8 +3440,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 51,
+   "last_updated": "2026-12-18",
+   "versions": 52,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3587,8 +3596,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 904805,
-   "gzip_bytes": 247076,
+   "bytes": 904845,
+   "gzip_bytes": 247102,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3605,8 +3614,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 173,
+   "last_updated": "2026-12-18",
+   "versions": 174,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3645,8 +3654,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2444513,
-   "gzip_bytes": 540105,
+   "bytes": 2444609,
+   "gzip_bytes": 540151,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3669,8 +3678,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 287,
+   "last_updated": "2026-12-18",
+   "versions": 288,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3680,8 +3689,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 529248,
-   "gzip_bytes": 144384,
+   "bytes": 529163,
+   "gzip_bytes": 144391,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3703,8 +3712,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 143,
+   "last_updated": "2026-12-18",
+   "versions": 144,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3748,8 +3757,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1639794,
-   "gzip_bytes": 420729,
+   "bytes": 1639819,
+   "gzip_bytes": 420737,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3771,8 +3780,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 125,
+   "last_updated": "2026-12-18",
+   "versions": 126,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7253,7 +7262,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4809,
+   "gzip_bytes": 4808,
    "loaded_by": [
     {
      "route": "map",
@@ -7294,8 +7303,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 22,
+   "last_updated": "2026-12-18",
+   "versions": 23,
    "documented_by": 24,
    "review": {
     "status": "none",
@@ -7364,8 +7373,8 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 166666,
-   "gzip_bytes": 23198,
+   "bytes": 166665,
+   "gzip_bytes": 23194,
    "loaded_by": [
     {
      "route": "map",
@@ -7409,8 +7418,8 @@
    "values": 7418,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 20,
+   "last_updated": "2026-12-18",
+   "versions": 21,
    "documented_by": 95,
    "review": {
     "status": "unstated",

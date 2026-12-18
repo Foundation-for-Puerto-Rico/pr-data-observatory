@@ -694,8 +694,8 @@
     "domains": ["infrastructure.mobility"],
     "group": "Ride-hailing",
     "kind": "variable",
-    "plain": "Whether Uber's own Puerto Rico cities page names the municipality, as Foundation for Puerto Rico (FPR) recorded it on 2026-10-01. It is a yes/no listing, not coverage: it does not show that a driver is nearby.",
-    "definition": "True when the municipality's name appears in the list of Puerto Rico cities on Uber's cities page on the date FPR checked it, 2026-10-01; false when it does not. The list is stored in transport.py; the observatory does not read Uber's page by itself.",
+    "plain": "Whether Uber's own Puerto Rico cities page names the municipality, as Foundation for Puerto Rico (FPR) recorded it on 2026-12-17. It is a yes/no listing, not coverage: it does not show that a driver is nearby.",
+    "definition": "True when the municipality's name appears in the list of Puerto Rico cities on Uber's cities page on the date FPR checked it, 2026-12-17; false when it does not. The list is stored in transport.py; the observatory does not read Uber's page by itself.",
     "unit": "yes/no",
     "value_type": "flag",
     "geography": "78 municipalities",
@@ -703,20 +703,20 @@
       "timeline": "snapshot",
       "first": 2026,
       "last": 2026,
-      "frequency": "Recorded on 2026-10-01; changes only when the list in transport.py is updated."
+      "frequency": "Recorded on 2026-12-17 (first on 2026-10-01); changes only when the list in transport.py is updated."
     },
     "method": "The list is fixed in the code: transport.py holds the municipality names Uber showed on its Puerto Rico cities page and the check date (UBER_CHECKED). A municipality is true when its name is in the list.",
     "sources": [
       "uber"
     ],
-    "source_detail": "Uber cities page for Puerto Rico (uber.com/global/en/r/united-states/puerto-rico/cities/), checked 2026-10-01",
+    "source_detail": "Uber cities page for Puerto Rico (uber.com/global/en/r/united-states/puerto-rico/cities/), checked 2026-12-17",
     "values": {
-      "true": "Listed: the municipality's name was on Uber's Puerto Rico cities page when checked on 2026-10-01 (57 municipalities).",
-      "false": "Not listed: the name was not on that page on 2026-10-01 (21 municipalities: Adjuntas, Aibonito, Barranquitas, Ciales, Comerío, Culebra, Florida, Jayuya, Las Marías, Maricao, Maunabo, Moca, Morovis, Naranjito, Orocovis, Patillas, Sabana Grande, San Sebastián, Utuado, Vieques, Villalba)."
+      "true": "Listed: the municipality's name was on Uber's Puerto Rico cities page when checked on 2026-12-17 (58 municipalities).",
+      "false": "Not listed: the name was not on that page on 2026-12-17 (20 municipalities: Adjuntas, Aibonito, Barranquitas, Ciales, Comerío, Culebra, Florida, Jayuya, Las Marías, Maricao, Moca, Morovis, Naranjito, Orocovis, Patillas, Sabana Grande, San Sebastián, Utuado, Vieques, Villalba)."
     },
     "how_to_read": "True means only that Uber names the municipality. It does not measure the area served, wait times, price or whether drivers are available. The observatory holds no Uber coverage area or driver data. False means the municipality was not named on that page, not that service is impossible.",
     "caveats": [
-      "One page on one date. Uber can change its list without notice, and the observatory does not update it between builds. It was not re-checked after 2026-10-01.",
+      "One page on one date. Uber can change its list without notice, and the observatory does not update it between builds. It was checked on 2026-10-01 and again on 2026-12-17, when Maunabo was added.",
       "Uber's page says its service reaches beyond the places it lists, so a municipality that is not listed may still have Uber service.",
       "The source is a company's public web page, and the observatory records only a yes/no per municipality. Check Uber's terms before reusing the list.",
       "The map shades listed municipalities in one color and the others in gray; the legend repeats that this is a listing, not measured coverage."

@@ -31,13 +31,13 @@ OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
 UA = "pr-digital-twin/1.0 (Foundation for Puerto Rico)"
 WALK_M = 400  # quarter mile: the standard walk-access distance to a transit stop
 
-# Municipalities Uber lists on https://www.uber.com/global/en/r/united-states/puerto-rico/cities/ (checked 2026-10-01).
-UBER_CHECKED = "2026-10-01"
+# Municipalities Uber lists on https://www.uber.com/global/en/r/united-states/puerto-rico/cities/ (checked 2026-12-17: 58 municipalities, counted by the municipality in each place link's address).
+UBER_CHECKED = "2026-12-17"
 UBER_LISTED = [
     "Aguada", "Aguadilla", "Aguas Buenas", "Añasco", "Arecibo", "Arroyo", "Barceloneta", "Bayamón", "Cabo Rojo", "Caguas",
     "Camuy", "Canóvanas", "Carolina", "Cataño", "Cayey", "Ceiba", "Cidra", "Coamo", "Corozal", "Dorado", "Fajardo",
     "Guánica", "Guayama", "Guayanilla", "Guaynabo", "Gurabo", "Hatillo", "Hormigueros", "Humacao", "Isabela", "Juana Díaz",
-    "Juncos", "Lajas", "Lares", "Las Piedras", "Loíza", "Luquillo", "Manatí", "Mayagüez", "Naguabo", "Peñuelas", "Ponce",
+    "Juncos", "Lajas", "Lares", "Las Piedras", "Loíza", "Luquillo", "Manatí", "Maunabo", "Mayagüez", "Naguabo", "Peñuelas", "Ponce",
     "Quebradillas", "Rincón", "Río Grande", "Salinas", "San Germán", "San Juan", "San Lorenzo", "Santa Isabel", "Toa Alta",
     "Toa Baja", "Trujillo Alto", "Vega Alta", "Vega Baja", "Yabucoa", "Yauco",
 ]
