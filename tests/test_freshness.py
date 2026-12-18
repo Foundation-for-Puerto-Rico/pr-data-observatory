@@ -101,6 +101,17 @@ class Due(unittest.TestCase):
 class Probes(unittest.TestCase):
     T = date(2026, 10, 15)
 
+    def test_act60_inventory(self):
+        src = BY['ddec_incentives']
+        def check(body, day=self.T):
+            return F.probe(src, FakeHttp({src['probe']['url']: FakeResp(text=body)}), day)
+        page = "<a href='/DDEC-Incentivos-2026.pdf'>"
+        self.assertIn('DDEC-Incentivos-2026.pdf', check(page))
+        self.assertNotEqual(check(page), check(page + "<a href='/DDEC-Incentivos-2025.pdf'>"))
+        self.assertNotEqual(check(page), check(page, date(2027, 1, 1)))
+        with self.assertRaises(F.ProbeError):
+            check('error')
+
     def test_periods(self):
         self.assertEqual([F.step("2026-11", "month"), F.step("2026-12", "month"), F.step("2025", "year")], ["2026-12", "2027-01", "2026"])
         self.assertEqual(F.fill("https://x/{month}_generator{y}.xlsx", "2026-09"), "https://x/september_generator2026.xlsx")

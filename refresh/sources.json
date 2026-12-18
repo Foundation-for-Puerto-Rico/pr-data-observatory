@@ -1,6 +1,12 @@
 {
  "_about": "When each data source is checked for a new release and how it is rebuilt (docs/automation.md, part 2). freshness.py reads it. probe: the cheap check (no data download). every_days: how often; hot_months: months when a release is expected, checked daily then. unit: what rebuilds it (units). review: 'auto' lets GitHub merge the rebuild's pull request when its checks pass; 'human' waits for a person. code_edit: a new period also needs a code change before the rebuild picks it up.",
  "units": {
+  "act60": {
+   "where": "local",
+   "runs": [],
+   "how": "Check https://senado.pr.gov/informes-agencias and DDEC, Hacienda, GAO, CPI and ACS releases. Follow docs/analysis/act60/review.md and run python docs/analysis/act60/make_page.py",
+   "why": "Compare tax years and reporting populations before adding results."
+  },
   "transit": {
    "how": "refresh-transit.yml (nightly)",
    "runs": [],
@@ -836,6 +842,23 @@
   }
  },
  "sources": [
+  {
+   "id": "ddec_incentives",
+   "name": "Act 60 annual reports and quarterly evidence review",
+   "probe": {
+    "kind": "regex",
+    "url": "https://senado.pr.gov/informes-agencias",
+    "pattern": "(?i)[^/'\"<>]*DDEC[^/'\"<>]*(?:incentiv|ley[-_ ]*60)[^/'\"<>]*\\.pdf",
+    "quarterly_inventory": true
+   },
+   "every_days": 7,
+   "hot_months": [
+    9,
+    10
+   ],
+   "unit": "act60",
+   "review": "human"
+  },
   {
    "id": "ati_gtfs",
    "name": "ATI GTFS feed",
@@ -3023,7 +3046,6 @@
   }
  ],
  "static": [
-    {"id": "ddec_incentives", "why": "Fixed 2024 evaluation of the 2020 to 2022 tax years. A subsequent evaluation needs a separate review."},
   {
    "id": "usda_agcensus_pr_2012",
    "why": "A past census (2012, with 2007 beside it): the volume does not change."
