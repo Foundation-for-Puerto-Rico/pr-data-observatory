@@ -49,6 +49,7 @@ STATUSES = {
 }
 PRIORITIES = {
     "high": {"en": "High", "es": "Alta"},
+    "medium_high": {"en": "Medium to high", "es": "Moderada a alta"},
     "medium": {"en": "Medium", "es": "Moderada"},
     "low": {"en": "Low", "es": "Baja"},
     "unknown": {"en": "Not stated", "es": "No indicada"},
@@ -59,6 +60,11 @@ HAZARDS = {
     "drought": {"en": "Drought", "es": "Sequía"},
     "wind": {"en": "Strong winds", "es": "Vientos fuertes"},
     "earthquake": {"en": "Earthquakes", "es": "Terremotos"},
+    "tsunami": {"en": "Tsunami", "es": "Tsunami"},
+    "storm_surge": {"en": "Storm surge", "es": "Marejada ciclónica"},
+    "sea_level_rise": {"en": "Sea level rise", "es": "Aumento en el nivel del mar"},
+    "coastal_erosion": {"en": "Coastal erosion", "es": "Erosión costera"},
+    "fire": {"en": "Fires", "es": "Incendios"},
     "all": {"en": "All hazards", "es": "Todos los peligros"},
     "other": {"en": "Other", "es": "Otro"},
 }
@@ -71,6 +77,8 @@ PROGRAMS = {
     "fema_nfip": "National Flood Insurance Program",
     "fema_pa": "FEMA Public Assistance",
     "fema_pdm": "FEMA pre-disaster mitigation funds",
+    "fema_bric": "FEMA Building Resilient Infrastructure and Communities (BRIC)",
+    "fema_fma": "FEMA Flood Mitigation Assistance",
     "fema": "FEMA, program not named",
     "usace": "U.S. Army Corps of Engineers",
     "epa": "U.S. Environmental Protection Agency",
@@ -78,6 +86,7 @@ PROGRAMS = {
     "usfws": "U.S. Fish and Wildlife Service",
     "usda": "U.S. Department of Agriculture",
     "usda_rural_development": "USDA Rural Development",
+    "usda_nrcs": "USDA Natural Resources Conservation Service (NRCS)",
     "eda": "U.S. Economic Development Administration",
     "dol": "U.S. Department of Labor",
     "sba": "U.S. Small Business Administration",
@@ -97,7 +106,8 @@ PROGRAMS = {
     "nmtc": "New Markets Tax Credits",
 }
 SECURED = {"approved", "not_stated"}
-PRIVATE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\b787\)?[\s.-]?\d{3}[\s.-]?\d{4}\b|\bsolar n[úu]mero\b", re.I)
+PRIVATE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\b787\)?[\s.-]?\d{3}[\s.-]?\d{4}\b|\bsolar n[úu]mero\b"
+                     r"|residencia del? (?:la )?(?:familia|sr|sra|srta)\b|\b(?:sr|sra|srta)\.\s+[A-ZÁÉÍÓÚÑ]", re.I)
 MAX_QUOTE_WORDS = 60
 
 
@@ -174,6 +184,8 @@ def check(reg, items):
             if fund.get("secured") not in SECURED:
                 errs.append(f"{iid}: funding.secured must be one of {sorted(SECURED)}")
             cost = it.get("cost", {})
+            if cost.get("kind") not in (None, "estimate", "sum_of_parts", "unit_cost"):
+                errs.append(f"{iid}: cost.kind must be estimate, sum_of_parts (parts of one action, added) or unit_cost (no total)")
             if cost.get("usd") is not None:
                 if not isinstance(cost["usd"], int) or cost["usd"] < 0 or not cost.get("dollars_of") or not cost.get("as_stated"):
                     errs.append(f"{iid}: a cost needs whole dollars, dollars_of and as_stated")
@@ -222,6 +234,10 @@ def publish(reg, items):
     for p in reg["plans"]:
         its = items[p["id"]]
         costs = [i["cost"]["usd"] for i in its if i["cost"].get("usd") is not None]
+        by_year = {}
+        for i in its:
+            if i["cost"].get("usd") is not None:
+                by_year.setdefault(i["cost"]["dollars_of"], []).append(i["cost"]["usd"])
         plans.append({
             "id": p["id"], "title": p["title"], "short": p["short"], "publisher": p["publisher"],
             "kind": p["kind"], "kind_name": reg["kinds"][p["kind"]], "language": p["language"],
@@ -229,21 +245,24 @@ def publish(reg, items):
             "licence_class": p["terms"]["licence_class"], "terms": p["terms"]["stated"], "credit": p["credit"],
             "items": len(its),
             "items_with_cost": len(costs),
-            # one plan, one year of dollars: the sum is the plan's own estimate of what its costed items need
-            "cost_usd_sum": sum(costs) if costs else None,
-            "dollars_of": next((i["cost"]["dollars_of"] for i in its if i["cost"].get("dollars_of")), None),
+            # Costs are added only within one plan and one year of dollars: a plan that states costs in dollars
+            # of several years (Naguabo: 2015, 2020 and 2021) has one sum per year and no total.
+            "cost_by_year": [{"dollars_of": y, "items": len(v), "usd_sum": sum(v)} for y, v in sorted(by_year.items())],
+            "cost_usd_sum": sum(costs) if costs and len(by_year) == 1 else None,
+            "dollars_of": next(iter(by_year)) if len(by_year) == 1 else None,
             "reviewed": sum(1 for i in its if i["review"]["status"] == "reviewed"),
         })
         for it in its:
             row = {
-                "id": it["id"], "plan": p["id"], "code": it["code"], "type": it["type"],
+                "id": it["id"], "plan": p["id"], "code": it["code"], "printed_code": it.get("printed_code"), "type": it["type"],
                 "title_es": it["title"]["es"], "title_en": it["title"]["en"], "translated": it["title"].get("translated"),
                 "text": it["text"], "lang": it["lang"], "category": it.get("category"),
                 "hazards": it.get("hazards", []), "domains": it["domains"],
                 "priority": it["priority"]["value"], "priority_as_stated": it["priority"].get("as_stated"),
                 "status": it["status"]["value"], "status_as_stated": it["status"].get("as_stated"), "status_as_of": it["status"]["as_of"],
                 "cost_usd": it["cost"].get("usd"), "cost_usd_high": it["cost"].get("usd_high"),
-                "cost_dollars_of": it["cost"].get("dollars_of"), "cost_as_stated": it["cost"].get("as_stated"),
+                "cost_dollars_of": it["cost"].get("dollars_of"), "cost_kind": it["cost"].get("kind"),
+                "cost_as_stated": it["cost"].get("as_stated"),
                 "funding_as_stated": it["funding"].get("sources_as_stated"), "funding_programs": it["funding"].get("programs", []),
                 "funding_secured": it["funding"]["secured"], "benefit_as_stated": it["funding"].get("benefit_as_stated"),
                 "timeframe": it["timeframe"].get("as_stated"), "start_year": it["timeframe"].get("start"), "end_year": it["timeframe"].get("end"),

@@ -39,7 +39,10 @@ w("# What plans say they will do: a pilot")
 w("")
 w(f"PR Data Observatory | Roadmap area 2 pilot | built {DOC['built']} | [Download the items](../../../site/data/plan_items.json) | [Guide](../../plans.md)")
 w("")
-w("> **Resumen en español.** Este piloto toma tres planes públicos y pone en la base de datos lo que cada uno dice que va a hacer: "
+NUM_ES = {3: "tres", 4: "cuatro", 5: "cinco", 6: "seis", 7: "siete", 8: "ocho", 9: "nueve", 10: "diez"}
+NUM_EN = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+N = len(DOC["plans"])
+w(f"> **Resumen en español.** Este piloto toma {NUM_ES.get(N, N)} planes públicos y pone en la base de datos lo que cada uno dice que va a hacer: "
   f"{len(DOC['items'])} acciones, proyectos y programas, cada uno con su costo estimado, los fondos que se buscan, quién lo dirige, "
   "dónde y en qué estado estaba, y el enlace a la página del plan donde lo dice. Un programa encontró cada cita y cada costo en su página. "
   "Las partidas se redactaron con ayuda de IA y una persona todavía no las ha revisado contra la página. Los costos de planes distintos no se suman.")
@@ -48,14 +51,56 @@ w("**Drafted with AI assistance, not yet reviewed by a person.** Every quote and
   "(`tools/plans/verify.py`). A person still has to read each item against its page. Each item is what the plan intended on the plan's date, not what happened since. "
   "Costs are the plans' own estimates in dollars of each plan's year: they are never added across plans.")
 w("")
-w("## The three plans")
+w(f"## The {NUM_EN.get(N, N)} plans")
 w("")
 w("| Plan | Date | Items | Items with a cost | Cost of those items, as estimated |")
 w("|---|---|---:|---:|---:|")
 for p in DOC["plans"]:
-    cost = f"{usd(p['cost_usd_sum'])} ({p['dollars_of']} dollars)" if p["cost_usd_sum"] else "the plan gives no costs"
+    if p["cost_usd_sum"]:
+        cost = f"{usd(p['cost_usd_sum'])} ({p['dollars_of']} dollars)"
+    elif p.get("cost_by_year"):   # costs in dollars of several years: one sum per year, no total
+        cost = "; ".join(f"{usd(y['usd_sum'])} in {y['dollars_of']} dollars ({y['items']} item{'s' if y['items'] != 1 else ''})" for y in p["cost_by_year"])
+    else:
+        cost = "the plan gives no costs"
     w(f"| [{p['short']['en']}]({p['url']}) | {p['date']} | {p['items']} | {p['items_with_cost']} | {cost} |")
 w("")
+
+# --- The municipal hazard mitigation plans side by side
+MUNI = [p for p in DOC["plans"] if p["kind"] == "hazard_mitigation" and p["covers"]["level"] == "municipio"]
+if len(MUNI) > 1:
+    w(f"## {NUM_EN.get(len(MUNI), len(MUNI)).capitalize()} municipal hazard mitigation plans side by side")
+    w("")
+    w("The municipal plans share one table layout (chapter 6, \"Plan de Acción de Mitigación\"), so one reader takes them all "
+      "(`tools/plans/hmp_tables.py`). Each plan reports the state of its actions on its own date; the words differ from plan to plan, "
+      "and the common status below is a reading of those words. Costs are each plan's own estimates and are not added across plans.")
+    w("")
+    order = ("proposed", "under_evaluation", "prioritized", "in_progress", "funded", "done", "dropped", "unknown")
+    w("| Plan | Items | " + " | ".join(V["statuses"][s]["en"] for s in order) + " | Items in a named barrio |")
+    w("|---|---:|" + "---:|" * len(order) + "---:|")
+    for p in MUNI:
+        rs = items(p["id"])
+        counts = [sum(1 for r in rs if r["status"] == s) for s in order]
+        w(f"| {p['short']['en']} | {len(rs)} | " + " | ".join(str(c) if c else "" for c in counts)
+          + f" | {sum(1 for r in rs if r['barrio_geoids'])} |")
+    w("")
+    w("Hazards the actions address (an action can address several):")
+    w("")
+    hz = sorted({h for p in MUNI for r in items(p["id"]) for h in r["hazards"]})
+    w("| Plan | " + " | ".join(V["hazards"][h]["en"] for h in hz) + " |")
+    w("|---|" + "---:|" * len(hz))
+    for p in MUNI:
+        rs = items(p["id"])
+        w(f"| {p['short']['en']} | " + " | ".join(str(sum(1 for r in rs if h in r["hazards"])) or "" for h in hz) + " |")
+    w("")
+    w("The ten largest cost estimates of the municipal plans, each in dollars of the year its plan states:")
+    w("")
+    w("| Plan | Item | Status | Cost, as estimated | Where it says so |")
+    w("|---|---|---|---:|---|")
+    big = sorted((r for p in MUNI for r in items(p["id"]) if r["cost_usd"]), key=lambda r: -r["cost_usd"])[:10]
+    for r in big:
+        w(f"| {PLANS[r['plan']]['short']['en']} | {r['title_en']} | {V['statuses'][r['status']]['en']} | "
+          f"{usd(r['cost_usd'])} ({r['cost_dollars_of']}) | {link(r)} |")
+    w("")
 
 # --- Trujillo Alto
 pid = "trujillo_alto_hmp_2021"

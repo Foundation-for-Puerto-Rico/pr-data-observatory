@@ -88,6 +88,188 @@
     "republish_note": "The observatory republishes short quotes and the cost and funder fields of each course of action with a link to its page."
    },
    "credit": "Government of Puerto Rico (COR3), Transformation and Innovation in the Wake of Devastation: An Economic and Disaster Recovery Plan for Puerto Rico, August 2018, Economic sector courses of action."
+  },
+  {
+   "id": "aguadilla_hmp_2024",
+   "title": "Municipio de Aguadilla: Plan de Mitigación contra Peligros Naturales (2024)",
+   "short": {"en": "Aguadilla hazard mitigation plan, 2024", "es": "Plan de mitigación de Aguadilla, 2024"},
+   "publisher": "Municipio de Aguadilla, with the Puerto Rico Planning Board (Junta de Planificación)",
+   "kind": "hazard_mitigation",
+   "language": "es",
+   "date": "2024",
+   "version": "2024 update (cover says 2024), in the Planning Board's folder of approved plans updated by the municipalities. The status column is 'al 2023'.",
+   "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Agll-ApprovedHMP.pdf",
+   "landing": "https://jp.pr.gov/",
+   "pages": 564,
+   "page_offset": 2,
+   "page_offset_note": "The printed page number is the PDF page minus 2. Citations use the PDF page (#page=).",
+   "sha256": "eacbf3cbe8065a12ccba3ee0e7512782163edd5d0ed105b8f45582eb6f4bc6a8",
+   "covers": {"level": "municipio", "geoids": ["72005"]},
+   "sections_used": "Chapter 6, Tables 81 to 86 (Plan de Acción de Mitigación), PDF pages 323 to 350.",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public plan that the municipality adopted and that the Planning Board publishes on the Government of Puerto Rico's document site.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the figures of the action plan with a link to each page, not the document. The plan's committee and contact tables (names, e-mail addresses and telephone numbers of officials) are not taken."
+   },
+   "credit": "Municipio de Aguadilla, Plan de Mitigación contra Peligros Naturales (2024), Tables 81 to 86.",
+   "extract": {
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "pages": [323, 350],
+    "municipio": "72005",
+    "municipio_name": "Aguadilla",
+    "status_as_of": "2023",
+    "dollars_of": "2023",
+    "tables": {
+     "P": [
+      "Tabla 81",
+      "Prevención"
+     ],
+     "PP": [
+      "Tabla 82",
+      "Protección de la propiedad"
+     ],
+     "PRN": [
+      "Tabla 83",
+      "Protección de los recursos naturales"
+     ],
+     "PE": [
+      "Tabla 84",
+      "Proyectos estructurales"
+     ],
+     "SE": [
+      "Tabla 85",
+      "Servicios de emergencia"
+     ],
+     "ECP": [
+      "Tabla 86",
+      "Educación y concientización pública"
+     ]
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021",
+   "title": "Municipio de Naguabo: Plan de Mitigación contra Peligros Naturales (2021)",
+   "short": {"en": "Naguabo hazard mitigation plan, 2021", "es": "Plan de mitigación de Naguabo, 2021"},
+   "publisher": "Municipio de Naguabo, with the Puerto Rico Planning Board (Junta de Planificación)",
+   "kind": "hazard_mitigation",
+   "language": "es",
+   "date": "2021",
+   "version": "2021 update (cover says 2021), in the Planning Board's folder of approved plans updated by the municipalities.",
+   "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf",
+   "landing": "https://jp.pr.gov/",
+   "pages": 632,
+   "page_offset": 2,
+   "page_offset_note": "The printed page number is the PDF page minus 2. Citations use the PDF page (#page=).",
+   "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+   "covers": {"level": "municipio", "geoids": ["72103"]},
+   "sections_used": "Chapter 6, Tables 69 to 74 (Plan de Acción de Mitigación), PDF pages 340 to 380.",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public plan that the municipality adopted and that the Planning Board publishes on the Government of Puerto Rico's document site.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the figures of the action plan with a link to each page, not the document. The plan's committee and contact tables (names, e-mail addresses and telephone numbers of officials) are not taken."
+   },
+   "credit": "Municipio de Naguabo, Plan de Mitigación contra Peligros Naturales (2021), Tables 69 to 74.",
+   "extract": {
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "pages": [340, 380],
+    "municipio": "72103",
+    "municipio_name": "Naguabo",
+    "status_as_of": "2021",
+    "tables": {
+     "P": [
+      "Tabla 69",
+      "Prevención"
+     ],
+     "PP": [
+      "Tabla 70",
+      "Protección de la propiedad"
+     ],
+     "PRN": [
+      "Tabla 71",
+      "Protección de los recursos naturales"
+     ],
+     "PE": [
+      "Tabla 72",
+      "Proyectos estructurales"
+     ],
+     "SE": [
+      "Tabla 73",
+      "Servicios de emergencia"
+     ],
+     "ECP": [
+      "Tabla 74",
+      "Educación y concientización pública"
+     ],
+     "EPC": [
+      "Tabla 74",
+      "Educación y concientización pública"
+     ]
+    }
+   }
+  },
+  {
+   "id": "guaynabo_hmp_2022",
+   "title": "Municipio de Guaynabo: Plan de Mitigación contra Peligros Naturales (2022)",
+   "short": {"en": "Guaynabo hazard mitigation plan, 2022", "es": "Plan de mitigación de Guaynabo, 2022"},
+   "publisher": "Municipio de Guaynabo, with the Puerto Rico Planning Board (Junta de Planificación)",
+   "kind": "hazard_mitigation",
+   "language": "es",
+   "date": "2022",
+   "version": "2022 update (cover says 2022), in the Planning Board's folder of approved plans updated by the municipalities.",
+   "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf",
+   "landing": "https://jp.pr.gov/",
+   "pages": 652,
+   "page_offset": 1,
+   "page_offset_note": "The printed page number is the PDF page minus 1. Citations use the PDF page (#page=).",
+   "sha256": "624df36058c2602f4d74a0ce79293727ad6cd75f939977b7a36c58428f92a210",
+   "covers": {"level": "municipio", "geoids": ["72061"]},
+   "sections_used": "Chapter 6, Tables 75 to 80 (Plan de Acción de Mitigación), PDF pages 356 to 397.",
+   "terms": {
+    "licence_class": "unstated",
+    "stated": "The document states no license or terms of reuse. It is a public plan that the municipality adopted and that the Planning Board publishes on the Government of Puerto Rico's document site.",
+    "read_on": "2026-12-18",
+    "republish": "items",
+    "republish_note": "The observatory republishes short quotes and the figures of the action plan with a link to each page, not the document. The plan's committee and contact tables (names, e-mail addresses and telephone numbers of officials) are not taken."
+   },
+   "credit": "Municipio de Guaynabo, Plan de Mitigación contra Peligros Naturales (2022), Tables 75 to 80.",
+   "extract": {
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "pages": [356, 397],
+    "municipio": "72061",
+    "municipio_name": "Guaynabo",
+    "status_as_of": "2022",
+    "tables": {
+     "P": [
+      "Tabla 75",
+      "Prevención"
+     ],
+     "PP": [
+      "Tabla 76",
+      "Protección de la propiedad"
+     ],
+     "PRN": [
+      "Tabla 77",
+      "Protección de los recursos naturales"
+     ],
+     "PE": [
+      "Tabla 78",
+      "Proyectos estructurales"
+     ],
+     "SE": [
+      "Tabla 79",
+      "Servicios de emergencia"
+     ],
+     "ECP": [
+      "Tabla 80",
+      "Educación y concientización pública"
+     ]
+    }
+   }
   }
  ]
 }

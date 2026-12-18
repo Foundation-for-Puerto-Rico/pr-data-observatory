@@ -6533,8 +6533,8 @@
       "es": "Lo que dicen los planes publicados que van a hacer (piloto)"
      },
      "description": {
-      "en": "What published plans say they will do (pilot). 146 records and 66 fields.",
-      "es": "Lo que dicen los planes publicados que van a hacer (piloto). 146 registros y 66 campos."
+      "en": "What published plans say they will do (pilot). 350 records and 69 fields.",
+      "es": "Lo que dicen los planes publicados que van a hacer (piloto). 350 registros y 69 campos."
      },
      "keyword": {
       "en": [
@@ -6548,13 +6548,16 @@
      },
      "issued": "2026-12-17",
      "modified": "2026-12-17",
-     "version": "1",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-trujillo_alto_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-aguadilla_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-naguabo_hmp_2021",
       "https://observatory.foundationpr.org/dictionary.html#src-pr_state_hmp_2021",
       "https://observatory.foundationpr.org/dictionary.html#src-pr_recovery_plan_2018"
      ],
@@ -6563,7 +6566,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 273273,
+       "byteSize": 692664,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10492,6 +10495,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-aguadilla_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Aguadilla • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Aguadilla and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Agll-ApprovedHMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-ases_beneficiarios",
    "@type": "prov:Entity",
    "title": {
@@ -12052,6 +12077,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Guaynabo • Plan de Mitigación contra Peligros Naturales (2022)"
+   },
+   "publisherName": "Municipio de Guaynabo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
    "@type": "prov:Entity",
    "title": {
@@ -12429,6 +12476,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "Each municipality's own feed, downloaded from the National RTAP portal; the feed addresses are found through the Transitland Atlas registry."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-naguabo_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Naguabo • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Naguabo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
     }
    }
   },

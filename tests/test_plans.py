@@ -80,10 +80,13 @@ class PlanItems(unittest.TestCase):
 
     def test_costs_are_summed_only_within_a_plan(self):
         for p in self.doc["plans"]:
-            costs = [r["cost_usd"] for r in self.doc["items"] if r["plan"] == p["id"] and r["cost_usd"] is not None]
-            self.assertEqual(p["cost_usd_sum"], sum(costs) if costs else None)
-            years = {r["cost_dollars_of"] for r in self.doc["items"] if r["plan"] == p["id"] and r["cost_usd"] is not None}
-            self.assertLessEqual(len(years), 1, f"{p['id']}: costs in dollars of more than one year")
+            rows = [r for r in self.doc["items"] if r["plan"] == p["id"] and r["cost_usd"] is not None]
+            years = {r["cost_dollars_of"] for r in rows}
+            for y in p["cost_by_year"]:
+                self.assertEqual(y["usd_sum"], sum(r["cost_usd"] for r in rows if r["cost_dollars_of"] == y["dollars_of"]))
+            self.assertEqual([y["dollars_of"] for y in p["cost_by_year"]], sorted(years))
+            # a total only when all the plan's costs are in dollars of one year
+            self.assertEqual(p["cost_usd_sum"], sum(r["cost_usd"] for r in rows) if len(years) == 1 else None, p["id"])
         self.assertNotIn("cost_usd_sum", self.doc, "never add costs of different plans")
 
     def test_known_figures(self):
@@ -100,6 +103,29 @@ class PlanItems(unittest.TestCase):
         self.assertEqual((e["cost_usd"], e["page"]), (1800000000, 386))
         e = rows["pr_recovery_plan_2018:ECN-10"]     # a range: $200 million to $300 million
         self.assertEqual((e["cost_usd"], e["cost_usd_high"]), (200000000, 300000000))
+
+    def test_known_figures_of_the_municipal_plans(self):
+        """Items of the plans read with tools/plans/hmp_tables.py, checked by hand on their page."""
+        rows = {r["id"]: r for r in self.doc["items"]}
+        a = rows["aguadilla_hmp_2024:PE-6"]          # PDF page 333, Tabla 84: Río Culebrinas, USACE
+        self.assertEqual((a["cost_usd"], a["page"]), (24404000, 333))
+        self.assertIn("usace", a["funding_programs"])
+        a = rows["aguadilla_hmp_2024:PE-11"]         # two parts of one action, added: $1,772,334.12 + $7,089,336.49
+        self.assertEqual((a["cost_usd"], a["cost_kind"]), (8861670, "sum_of_parts"))
+        a = rows["aguadilla_hmp_2024:P-3"]           # $500 to $1,500 per structure: no total
+        self.assertEqual((a["cost_usd"], a["cost_kind"]), (None, "unit_cost"))
+        n = rows["naguabo_hmp_2021:PE-3"]            # 'Costo a 2015 $9,363.00': dollars of 2015
+        self.assertEqual((n["cost_usd"], n["cost_dollars_of"]), (9363, 2015))
+        n = rows["naguabo_hmp_2021:PE-11"]           # printed as PP-11 in the table of structural projects
+        self.assertEqual((n["printed_code"], n["cost_usd"], n["cost_dollars_of"]), ("PP-11", 1200000, 2020))
+        g = rows["guaynabo_hmp_2022:PP-33"]          # PDF page 367: Pueblo Viejo, $90,000,000
+        self.assertEqual((g["cost_usd"], g["page"]), (90000000, 367))
+        self.assertIn("7206165073", g["barrio_geoids"])   # Pueblo Viejo
+
+    def test_no_names_of_residents(self):
+        blob = json.dumps(self.doc, ensure_ascii=False)
+        self.assertIsNone(re.search(r"(?i)\b(?:sr|sra|srta)\.\s+[a-záéíóúñ]", blob))
+        self.assertIsNone(re.search(r"(?i)residencia del? (?:la )?(?:familia|sr|sra)\b", blob))
 
     def test_no_private_lot_or_house_number(self):
         blob = json.dumps(self.doc, ensure_ascii=False)

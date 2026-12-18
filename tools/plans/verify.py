@@ -26,8 +26,14 @@ import common  # noqa: E402
 
 
 def page_texts(pdf_file, pdf, n):
-    """Several readings of PDF page n: pdfplumber's, poppler's in layout and in raw order."""
-    out = [pdf.pages[n - 1].extract_text() or ""]
+    """Several readings of PDF page n: pdfplumber's (with and without the small raised footnote marks),
+    poppler's in layout and in raw order."""
+    page = pdf.pages[n - 1]
+    out = [page.extract_text() or ""]
+    sizes = sorted(c["size"] for c in page.chars)
+    if sizes:
+        floor = 0.75 * sizes[len(sizes) // 2]
+        out.append(page.filter(lambda o: o.get("object_type") != "char" or o["size"] >= floor).extract_text() or "")
     for mode in (["-layout"], ["-raw"]):
         r = subprocess.run(["pdftotext", *mode, "-f", str(n), "-l", str(n), str(pdf_file), "-"],
                            capture_output=True, text=True)

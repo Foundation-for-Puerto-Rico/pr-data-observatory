@@ -9527,6 +9527,9 @@
    },
    "sources": [
     "trujillo_alto_hmp_2021",
+    "aguadilla_hmp_2024",
+    "guaynabo_hmp_2022",
+    "naguabo_hmp_2021",
     "pr_state_hmp_2021",
     "pr_recovery_plan_2018"
    ],
@@ -9553,7 +9556,7 @@
      }
     }
    ],
-   "note": "Roadmap area 2 pilot (docs/plans.md). One record per action, project or program of three public plans, as each plan states it: status and its date, priority, estimated cost in dollars of the plan's year, funding sought, lead, places (municipio and barrio GEOIDs; island-wide items have none) and the page, table and a short quote where the plan says it. Drafted with AI assistance; every quote and cost was found on its page by tools/plans/verify.py; items carry reviewed=false until a person reads them against the page. Costs of different plans are never added. Built by plans.py."
+   "note": "Roadmap area 2 pilot (docs/plans.md). One record per action, project or program of public plans (six in December 2026: four municipal hazard mitigation plans, the state hazard mitigation plan and the 2018 recovery plan), as each plan states it: status and its date, priority, estimated cost in dollars of the plan's year, funding sought, lead, places (municipio and barrio GEOIDs; island-wide items have none) and the page, table and a short quote where the plan says it. Drafted with AI assistance; every quote and cost was found on its page by tools/plans/verify.py; items carry reviewed=false until a person reads them against the page. Costs of different plans are never added. Built by plans.py."
   }
  ]
 }

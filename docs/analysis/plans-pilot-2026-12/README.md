@@ -2,17 +2,55 @@
 
 PR Data Observatory | Roadmap area 2 pilot | built 2026-12-18 | [Download the items](../../../site/data/plan_items.json) | [Guide](../../plans.md)
 
-> **Resumen en español.** Este piloto toma tres planes públicos y pone en la base de datos lo que cada uno dice que va a hacer: 143 acciones, proyectos y programas, cada uno con su costo estimado, los fondos que se buscan, quién lo dirige, dónde y en qué estado estaba, y el enlace a la página del plan donde lo dice. Un programa encontró cada cita y cada costo en su página. Las partidas se redactaron con ayuda de IA y una persona todavía no las ha revisado contra la página. Los costos de planes distintos no se suman.
+> **Resumen en español.** Este piloto toma seis planes públicos y pone en la base de datos lo que cada uno dice que va a hacer: 344 acciones, proyectos y programas, cada uno con su costo estimado, los fondos que se buscan, quién lo dirige, dónde y en qué estado estaba, y el enlace a la página del plan donde lo dice. Un programa encontró cada cita y cada costo en su página. Las partidas se redactaron con ayuda de IA y una persona todavía no las ha revisado contra la página. Los costos de planes distintos no se suman.
 
 **Drafted with AI assistance, not yet reviewed by a person.** Every quote and every stated cost below was found on its cited page by a program (`tools/plans/verify.py`). A person still has to read each item against its page. Each item is what the plan intended on the plan's date, not what happened since. Costs are the plans' own estimates in dollars of each plan's year: they are never added across plans.
 
-## The three plans
+## The six plans
 
 | Plan | Date | Items | Items with a cost | Cost of those items, as estimated |
 |---|---|---:|---:|---:|
 | [Trujillo Alto hazard mitigation plan, 2021](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf) | 2021 | 61 | 54 | $208.00 million (2021 dollars) |
 | [Puerto Rico state hazard mitigation plan, 2021](https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf) | 2021-08 | 42 | 0 | the plan gives no costs |
 | [Economic and disaster recovery plan, 2018](https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf) | 2018-08-08 | 40 | 32 | $6.3 billion (2018 dollars) |
+| [Aguadilla hazard mitigation plan, 2024](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Agll-ApprovedHMP.pdf) | 2024 | 50 | 32 | $109.95 million (2023 dollars) |
+| [Naguabo hazard mitigation plan, 2021](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf) | 2021 | 46 | 17 | $336,567 in 2015 dollars (11 items); $5.42 million in 2020 dollars (5 items); $5.20 million in 2021 dollars (1 item) |
+| [Guaynabo hazard mitigation plan, 2022](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf) | 2022 | 105 | 82 | $802.92 million (2022 dollars) |
+
+## Four municipal hazard mitigation plans side by side
+
+The municipal plans share one table layout (chapter 6, "Plan de Acción de Mitigación"), so one reader takes them all (`tools/plans/hmp_tables.py`). Each plan reports the state of its actions on its own date; the words differ from plan to plan, and the common status below is a reading of those words. Costs are each plan's own estimates and are not added across plans.
+
+| Plan | Items | Proposed | Under evaluation | Prioritized | In progress | Funding approved | Done (as the plan states) | Dropped | Not stated | Items in a named barrio |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trujillo Alto hazard mitigation plan, 2021 | 61 | 36 | 13 |  | 2 | 1 | 8 | 1 |  | 9 |
+| Aguadilla hazard mitigation plan, 2024 | 50 | 23 | 4 |  | 19 | 1 | 1 |  | 2 | 20 |
+| Naguabo hazard mitigation plan, 2021 | 46 | 11 | 7 |  | 10 |  | 2 | 2 | 14 | 7 |
+| Guaynabo hazard mitigation plan, 2022 | 105 | 37 | 30 | 13 | 16 |  |  |  | 9 | 65 |
+
+Hazards the actions address (an action can address several):
+
+| Plan | All hazards | Coastal erosion | Drought | Earthquakes | Fires | Flooding | Landslides | Other | Sea level rise | Storm surge | Tsunami | Strong winds |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trujillo Alto hazard mitigation plan, 2021 | 4 | 0 | 1 | 0 | 0 | 35 | 23 | 0 | 0 | 0 | 0 | 1 |
+| Aguadilla hazard mitigation plan, 2024 | 9 | 2 | 0 | 4 | 1 | 32 | 4 | 0 | 3 | 1 | 6 | 2 |
+| Naguabo hazard mitigation plan, 2021 | 12 | 4 | 0 | 2 | 0 | 24 | 3 | 1 | 0 | 2 | 4 | 3 |
+| Guaynabo hazard mitigation plan, 2022 | 14 | 0 | 1 | 26 | 3 | 32 | 31 | 0 | 3 | 7 | 3 | 32 |
+
+The ten largest cost estimates of the municipal plans, each in dollars of the year its plan states:
+
+| Plan | Item | Status | Cost, as estimated | Where it says so |
+|---|---|---|---:|---|
+| Guaynabo hazard mitigation plan, 2022 | Coastal relocation, breakwater and wall in Pueblo Viejo | Under evaluation | $90.00 million (2022) | [Tabla 76, PP-33](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=367) |
+| Trujillo Alto hazard mitigation plan, 2021 | Secondary weir downstream of the Carraízo dam | Proposed | $80.00 million (2021) | [Tabla 73, PE-34](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf#page=263) |
+| Guaynabo hazard mitigation plan, 2022 | Relocation, maintenance and outreach in eleven barrios | Under evaluation | $80.00 million (2022) | [Tabla 76, PP-35](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=368) |
+| Guaynabo hazard mitigation plan, 2022 | Relocate families from the coastal zone of Pueblo Viejo | In progress | $50.00 million (2022) | [Tabla 76, PP-17](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=363) |
+| Guaynabo hazard mitigation plan, 2022 | Bring structures in the traditional town center up to code | Under evaluation | $50.00 million (2022) | [Tabla 76, PP-28](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=365) |
+| Guaynabo hazard mitigation plan, 2022 | Strengthen structures in Santa Rosa III | Under evaluation | $35.00 million (2022) | [Tabla 78, PE-18](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=379) |
+| Guaynabo hazard mitigation plan, 2022 | Strengthen structures in Camarones (PR-835) | Under evaluation | $35.00 million (2022) | [Tabla 78, PE-19](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=379) |
+| Guaynabo hazard mitigation plan, 2022 | Strengthen and rebuild homes in Pueblo Viejo | Not stated | $30.25 million (2022) | [Tabla 76, PP-3](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=360) |
+| Aguadilla hazard mitigation plan, 2024 | Connector from Calle Burns to PR-110 | Not stated | $30.00 million (2023) | [Tabla 84, PE-1](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Agll-ApprovedHMP.pdf#page=331) |
+| Guaynabo hazard mitigation plan, 2022 | Elevate more than 200 properties in Pueblo Viejo | In progress | $30.00 million (2022) | [Tabla 76, PP-18](https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf#page=363) |
 
 ## Trujillo Alto: 61 mitigation actions and projects
 
