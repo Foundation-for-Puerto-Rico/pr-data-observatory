@@ -1,27 +1,27 @@
 {
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 172701223,
+ "total_bytes": 173934994,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.165,
+ "used_fraction": 0.166,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 271,
-  "bytes": 172701223,
-  "records": 11827486,
-  "fields": 3354,
-  "values": 16449106,
-  "items": 1521,
-  "vertices": 4681339,
-  "counted_files": 226,
-  "documenting_items": 1070,
+  "files": 272,
+  "bytes": 173934994,
+  "records": 11828425,
+  "fields": 3363,
+  "values": 16457118,
+  "items": 1522,
+  "vertices": 4731853,
+  "counted_files": 227,
+  "documenting_items": 1071,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-17"
+  "last_updated": "2026-12-18"
  },
  "history": [
   {
@@ -566,12 +566,12 @@
   },
   {
    "date": "2026-12-17",
-   "files": 271,
-   "bytes": 172701223,
-   "records": 11827486,
-   "fields": 3354,
-   "values": 16449106,
-   "items": 1521
+   "files": 272,
+   "bytes": 173934994,
+   "records": 11828425,
+   "fields": 3363,
+   "values": 16457118,
+   "items": 1522
   }
  ],
  "domain_names": {
@@ -1712,8 +1712,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 37753,
-   "gzip_bytes": 11205,
+   "bytes": 37803,
+   "gzip_bytes": 11223,
    "loaded_by": [
     {
      "route": "map",
@@ -1748,7 +1748,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-17",
-   "versions": 510,
+   "versions": 512,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1772,8 +1772,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 37063,
-   "gzip_bytes": 9038,
+   "bytes": 37084,
+   "gzip_bytes": 9043,
    "loaded_by": [
     {
      "route": "profile",
@@ -1796,7 +1796,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-17",
-   "versions": 61,
+   "versions": 62,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1836,8 +1836,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 354479,
-   "gzip_bytes": 60288,
+   "bytes": 354684,
+   "gzip_bytes": 60315,
    "loaded_by": [
     {
      "route": "data",
@@ -1853,7 +1853,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1399,
+   "items": 1400,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1861,7 +1861,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 154,
+   "versions": 155,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2528,8 +2528,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 88951,
-   "gzip_bytes": 23048,
+   "bytes": 89026,
+   "gzip_bytes": 23061,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2546,7 +2546,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-17",
-   "versions": 24,
+   "versions": 25,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2851,7 +2851,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 22010,
-   "gzip_bytes": 6809,
+   "gzip_bytes": 6810,
    "loaded_by": [
     {
      "route": "governance",
@@ -2877,7 +2877,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-17",
-   "versions": 31,
+   "versions": 33,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2977,8 +2977,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7185843,
-   "gzip_bytes": 1498523,
+   "bytes": 7191135,
+   "gzip_bytes": 1499882,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2988,8 +2988,8 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
-   "items": 1521,
+   "built": "2026-12-18",
+   "items": 1522,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2997,7 +2997,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 376,
+   "versions": 378,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3355,8 +3355,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 321709,
-   "gzip_bytes": 61534,
+   "bytes": 325602,
+   "gzip_bytes": 62635,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -3366,15 +3366,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 91,
+   "items": 92,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-16",
-   "versions": 28,
+   "last_updated": "2026-12-17",
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3384,8 +3384,8 @@
   {
    "file": "dictionary_detail_housing_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Housing domain, read when one is opened",
-   "bytes": 31637,
-   "gzip_bytes": 8580,
+   "bytes": 32251,
+   "gzip_bytes": 8798,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Vivienda, que se lee al abrir una",
    "domains": [
@@ -3395,15 +3395,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 74,
+   "items": 75,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-14",
-   "versions": 12,
+   "last_updated": "2026-12-17",
+   "versions": 13,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3645,8 +3645,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2443400,
-   "gzip_bytes": 539823,
+   "bytes": 2444513,
+   "gzip_bytes": 540105,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3661,8 +3661,8 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
-   "items": 1521,
+   "built": "2026-12-18",
+   "items": 1522,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3670,7 +3670,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 286,
+   "versions": 287,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3680,8 +3680,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 528922,
-   "gzip_bytes": 144295,
+   "bytes": 529248,
+   "gzip_bytes": 144384,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3696,7 +3696,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3704,7 +3704,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-17",
-   "versions": 142,
+   "versions": 143,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3715,7 +3715,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1538,
-   "gzip_bytes": 594,
+   "gzip_bytes": 593,
    "loaded_by": [
     {
      "route": "governance",
@@ -3730,7 +3730,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3738,7 +3738,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 211,
+   "versions": 212,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3748,8 +3748,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1638373,
-   "gzip_bytes": 420141,
+   "bytes": 1639794,
+   "gzip_bytes": 420729,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3764,7 +3764,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3772,7 +3772,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-17",
-   "versions": 124,
+   "versions": 125,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6185,6 +6185,38 @@
    }
   },
   {
+   "file": "hmda_tracts.geojson",
+   "title": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+   "bytes": 1220606,
+   "gzip_bytes": 269738,
+   "loaded_by": [],
+   "title_es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa",
+   "domains": [
+    "housing",
+    "economy"
+   ],
+   "licence_class": "open",
+   "tier": "medium",
+   "geography": "polygon",
+   "time": "period",
+   "kind": "data",
+   "records": 939,
+   "fields": 9,
+   "values": 8012,
+   "vertices": 50514,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "tractloans"
+   }
+  },
+  {
    "file": "housing.json",
    "title": "State of Housing study tables as published (FPR 2023)",
    "bytes": 2238,
@@ -7221,7 +7253,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4810,
+   "gzip_bytes": 4809,
    "loaded_by": [
     {
      "route": "map",
@@ -7917,7 +7949,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 98558,
-   "gzip_bytes": 18698,
+   "gzip_bytes": 18699,
    "loaded_by": [
     {
      "route": "map",
@@ -7932,7 +7964,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "data",
    "records": 484,
    "fields": 38,
@@ -10603,7 +10635,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25801,
+   "gzip_bytes": 25800,
    "loaded_by": [
     {
      "route": "treach",
@@ -10618,15 +10650,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-17",
-   "versions": 23,
+   "last_updated": "2026-12-18",
+   "versions": 24,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11428,8 +11460,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 252046,
-   "gzip_bytes": 74033,
+   "bytes": 252201,
+   "gzip_bytes": 74094,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11447,7 +11479,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 96,
+   "versions": 97,
    "documented_by": 3,
    "review": {
     "status": "none",

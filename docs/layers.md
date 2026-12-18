@@ -27,6 +27,8 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 
 **Public money per resident (decision 136, P4, 2026-12-15).** Public money gained Dinero público por residente (municipios) (`munimoney`) after the legislative districts: one switch with a menu of four measures, off by default, in both views (docs/money-layers.md).
 
+**Home loans by census tract (decision 136, H8, 2026-12-18).** Housing gained Préstamos hipotecarios (sectores censales) (HMDA; `tractloans`, docs/hmda-tracts.md) after the home value, rent and age of homes: the 939 tracts shaded by home loans made, home purchase loans, the average amount or the denial share, 2022-2025 together, nothing under 10, off by default, in both views.
+
 **CRECE test results by municipio (decision 136, D6, 2026-12-17).** Education gained Resultados de pruebas por municipio (CRECE) (Departamento de Educación; `crece`, docs/crece-layer.md) after the private schools: the 78 municipios shaded by the share of students proficient on CRECE in 2024-25, with a menu for the subject, off by default, in both views.
 
 **Public schools by a measure (decision 136, D4, 2026-12-16).** Education gained Escuelas públicas según una medida (NCES CCD; `schoolmeasures`, docs/school-measures.md) before the closed public schools: points, off by default, in both views. Its points are colored by a measure chosen under the layer (`sized.measures` in `core/facilities.js`: `prop`, `title`, `breaks`, `colors`, `labels`, `none`), as the hexagon grid chooses its shading; a point with no value is gray.

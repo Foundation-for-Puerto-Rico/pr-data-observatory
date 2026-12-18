@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-17",
+   "modified": "2026-12-18",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -4522,6 +4522,51 @@
        "downloadURL": "https://observatory.foundationpr.org/data/historic_places.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 61519,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#hmda_tracts",
+     "@type": "dcat:Dataset",
+     "identifier": "hmda_tracts",
+     "title": {
+      "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+      "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa"
+     },
+     "description": {
+      "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer. 939 records and 9 fields.",
+      "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa. 939 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Economy"
+      ],
+      "es": [
+       "Vivienda",
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hmda",
+      "https://observatory.foundationpr.org/dictionary.html#src-acs5",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_cartographic",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/hmda_tracts.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 1220606,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9054,8 +9099,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-17",
-     "version": "23",
+     "modified": "2026-12-18",
+     "version": "24",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
