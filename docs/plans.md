@@ -80,4 +80,4 @@ The published file (`site/data/plan_items.json`) flattens this into one record p
 - **A "Planned actions" map layer and a "What is planned here" section of the municipio panel** (AP-6), from `plan_items.json`: counts by municipio, the items of a barrio at its centroid, each linked to its page.
 - **A Knowledge Area "Plans and studies"** (AP-7): the list of plans, items by place, status and funding gaps.
 - **More plans:** the other municipal hazard mitigation plans the Planning Board publishes (same table format as Trujillo Alto for most of them), the CDBG-MIT action plan, and the WCRP community plans once PRDOH confirms re-use.
-- **Watch the plans for new versions** (AP-9): add each plan's address to `refresh/sources.json` so the freshness check reports a changed PDF.
+- **Watch the plans for new versions** (AP-9): the three plans are listed as static sources in `refresh/sources.json` today. A new version of a plan is a new source and a new extraction; a check of each plan's page would report one.
