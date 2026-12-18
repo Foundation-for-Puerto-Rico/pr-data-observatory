@@ -1,0 +1,60 @@
+[
+  {
+    "id": "layers.hmda_tracts",
+    "name": "Home loans by census tract (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84); loans a year per 1,000 households, US dollars, percent of decided applications",
+    "added": "2026-12-18",
+    "domain": "housing",
+    "domains": [
+      "housing",
+      "economy"
+    ],
+    "group": "Housing layers",
+    "plain": "A map layer that shades each census tract by the home loans that lenders reported under the Home Mortgage Disclosure Act (HMDA) in 2022 to 2025 together. A menu picks the measure: loans made a year per 1,000 households, loans to buy a home a year per 1,000 households, the average amount of a loan, or the share of applications denied.",
+    "definition": "hmda_tracts.geojson: one polygon per 2020 census tract with land (939) with g (GEOID), m (municipio), hh (households, ACS 2020-2024), n (home loans made in 2022-2025; loans bought from another lender left out), np (of them, loans to buy a home), ln (n a year per 1,000 households), pu (np a year per 1,000 households), am (average amount of a loan made, US dollars, rounded to $1,000) and dn (share of decided applications denied, %). Nothing under 10: n, ln and am are null under 10 loans made, np and pu under 10 home purchase loans, dn under 10 decided applications. notes.island gives the four measures for all the tracts together.",
+    "geography": "Census tracts (2020), 939 with land",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2022,
+      "last": 2025,
+      "frequency": "Rebuilt with the credit refresh when HMDA publishes a year (each spring): the newest four years together."
+    },
+    "method": "hmda_tracts.py reads the HMDA rows of credit.py's cache for the newest four years (the Data Browser's file for Puerto Rico, and the rows that name a Puerto Rico municipio but no state), leaves out loans bought from another lender (action 6), and counts by the census tract of each row: loans made (action 1), loans to buy a home (purpose 1), their amounts, decided applications (actions 1, 2 and 3) and denials (action 3). It divides by the households of tract_layers.geojson and four years. It downloads nothing. The years start in 2022 because the rows of 2018-2021 carry 2010 census tracts, and about one loan in six of those names a tract that no longer exists. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "hmda",
+      "acs5",
+      "census_cartographic"
+    ],
+    "source_detail": "Federal Financial Institutions Examination Council and Consumer Financial Protection Bureau, Home Mortgage Disclosure Act data, Puerto Rico, 2022-2025 (Data Browser); households: US Census Bureau, American Community Survey 5-year estimates 2020-2024; outlines of the 2020 census tracts.",
+    "how_to_read": "Darker tracts have more of the measure picked. In 2022-2025 lenders made 56,532 home loans in Puerto Rico's tracts: 10.9 a year per 1,000 households, 9.4 of them to buy a home. The average loan was $179,000, and 20.3% of decided applications were denied. By municipio, loans a year per 1,000 households were highest in Gurabo, Dorado and Fajardo, and lowest in Maricao, Villalba and Adjuntas. Click a tract for its four figures beside Puerto Rico's.",
+    "caveats": [
+      "Four years together (2022 to 2025): one year leaves too many tracts with too few loans to read, and before 2022 the rows carry 2010 census tracts.",
+      "Counts and sums only, and nothing under 10. A tract with fewer than 10 loans made shows no figure for its loans (74 tracts), and one with fewer than 10 decided applications has no denial share (43): the figures could describe a few borrowers.",
+      "Small lenders below HMDA's reporting thresholds, and most cooperativas, are not in it, so the counts are less than all home lending.",
+      "A loan counts in the tract the lender reported. 96 loans name a tract that is only water and 132 name no tract: they are in Puerto Rico's total of credit_series.json, not on the map.",
+      "Loan amounts are the midpoint of each loan's $10,000 band in the public file. Dollars of each year, not adjusted for inflation.",
+      "A denial share does not say why: income, debts, credit and the home all count.",
+      "Households are survey estimates (ACS 2020-2024) with a margin of error, so a small tract's rate can move a lot."
+    ],
+    "see_also": [
+      "credit.hmda_loans",
+      "credit.hmda_purchase_loans",
+      "credit.hmda_loan_amount",
+      "credit.hmda_denial_pct",
+      "layers.home_tracts"
+    ],
+    "where": {
+      "files": [
+        "hmda_tracts.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Housing",
+          "href": "index.html#l=tractloans"
+        }
+      ]
+    }
+  }
+]

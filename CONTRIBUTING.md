@@ -2,6 +2,8 @@
 
 Estas reglas aplican a todas las personas con acceso al repo. Son pocas a propósito. Las reglas sobre los datos (fuentes y licencias, privacidad, calidad, correcciones) están en `docs/governance.md`.
 
+**¿Qué trabajar?** El plan de desarrollo, `docs/roadmap.md`, lista el trabajo pendiente por área, con un código para cada renglón. Para tomar uno, abre un PR en borrador cuyo título empiece con el código (por ejemplo `DX-4: ...`) y marca el renglón "in progress" en el mismo PR.
+
 ## Reglas
 
 1. **Todo cambio a `main` entra por pull request.** Nadie hace push directo a `main`. GitHub lo bloquea con una regla del repo (ruleset), incluso para administradores.

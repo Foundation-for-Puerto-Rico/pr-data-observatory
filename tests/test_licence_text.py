@@ -15,7 +15,7 @@ DATA = ROOT / "site" / "data"
 
 # the key a data file uses for a source -> the id of the contract record that describes the same thing
 CONTRACT = {
-    "economy_series.json": {"qcew": "bls_qcew", "laus": "bls_laus", "acs": "acs5", "usaspending": "usaspending", "openfema": "openfema", "pep": "census_pep", "cpi": "bls_cpi", "overture": "overture", "ppr": "ppr_type1", "fac": "fac", "nmtc": "nmtc", "crim": "crim_tipos", "fomb_crim": "fomb_crim_plan", "ases": "ases_beneficiarios", "ocpr": "ocpr_informes", "ecn": "econ_census_2022", "ocprstat": "ocpr_estadisticas", "crece": "dde_perfil_escolar"},
+    "economy_series.json": {"qcew": "bls_qcew", "laus": "bls_laus", "acs": "acs5", "usaspending": "usaspending", "openfema": "openfema", "pep": "census_pep", "cpi": "bls_cpi", "overture": "overture", "ppr": "ppr_type1", "fac": "fac", "nmtc": "nmtc", "crim": "crim_tipos", "fomb_crim": "fomb_crim_plan", "ases": "ases_beneficiarios", "ocpr": "ocpr_informes", "ecn": "econ_census_2022", "ecn17": "econ_census_2017", "ocprstat": "ocpr_estadisticas", "crece": "dde_perfil_escolar"},
     "housing_series.json": {"pep": "census_pep", "census": "census_decennial", "acs": "acs5", "fema": "openfema", "derived": "fpr_method"},
     "health_series.json": {"hrsa_sites": "hrsa_sites", "hrsa_hpsa": "hrsa_hpsa"},
     "care_series.json": {"cms_provider_data": "cms_provider_data", "hrsa_sites": "hrsa_sites", "osm": "osm", "census_tiger": "census_tiger"},
@@ -31,6 +31,7 @@ CONTRACT = {
     "facility_series.json": {"hud_public_housing": "hud_public_housing", "hud_lihtc": "hud_lihtc", "usgs_structures": "usgs_structures", "osm": "osm", "usac_erate": "usac_erate"},
     "nonprofit_series.json": {"irs_eo_bmf": "irs_eo_bmf", "census_zcta_county": "census_zcta_county"},
     "agriculture_series.json": {"usda_agcensus_pr": "usda_agcensus_pr", "usda_agcensus_pr_2012": "usda_agcensus_pr_2012"},
+    "econ_census_series.json": {"ecn": "econ_census_2022", "ecn17": "econ_census_2017"},
     "conditions_series.json": {k: k for k in ("epa_tri", "epa_frs", "epa_attains", "epa_greenbook", "epa_lmop", "hud_chas", "census_tiger_lines", "cms_provider_data", "hhs_hospital_capacity", "osm", "census_tiger")},
     "landslide_series.json": {"usgs_landslide_map": "usgs_landslide_map", "census_tiger": "census_tiger"},
     "heat_series.json": {"usgs_landsat_c2_st": "usgs_landsat_c2_st", "census_tiger": "census_tiger"},

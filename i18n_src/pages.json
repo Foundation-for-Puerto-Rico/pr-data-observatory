@@ -1351,6 +1351,34 @@
         }
       }
     },
+    "power": {
+      "file": "power-reliability.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "power",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "power_reliability_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "unusedfunds": {
       "file": "unused-funds.html",
       "scopes": [
@@ -2322,6 +2350,17 @@
     },
     {
       "file": "agriculture_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "econ_census_series.json",
       "paths": [
         "vars[].label",
         "vars[].group",

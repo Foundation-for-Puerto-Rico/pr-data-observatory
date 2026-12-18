@@ -1,0 +1,155 @@
+"""Beach water sampling points — site/data/beach_water.geojson.
+
+Puerto Rico's beach monitoring program (Programa de Monitoría de Playas y Notificación Pública, begun by the
+Junta de Calidad Ambiental and now at the Department of Natural and Environmental Resources, DRNA) samples
+the water of bathing beaches for enterococci, the bacteria the program uses to judge the water. It reports
+the results to EPA's Water Quality Exchange, and the Water Quality Portal (USGS and EPA) serves them, with no
+key and no login, as organization PR_BEACH_WQX:
+
+  https://www.waterqualitydata.us/data/Station/search?organization=PR_BEACH_WQX&mimeType=csv&zip=no
+  https://www.waterqualitydata.us/data/Result/search?organization=PR_BEACH_WQX&characteristicName=Enterococcus&mimeType=csv&zip=no&dataProfile=narrowResult
+
+One point for each sampling point that has a result in the period: the last two calendar years that the
+portal holds. For each: how many results, the first and the last sample date, the last result, the highest,
+and how many were above the program's Beach Action Value, 70 colonies per 100 mL
+(https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica).
+
+What this file is not (docs/beach-water.md):
+
+- It is not a notice. The program's notices are DRNA's; this file is a record of past samples. A point with
+  few results above the value, or with none, is not a beach that is safe today: water changes within hours,
+  above all after rain, and the newest sample here can be months old. ``vintage`` is the date of the newest
+  sample in the file and every point carries its own ``last``.
+- A sampling point with no result in the period is left out and counted in ``notes.left_out``; nothing is
+  carried forward from older years.
+- A result with no number (reported only as below or above what the laboratory can count) is counted in
+  ``unquantified`` and never as below the value.
+
+    python beach_water.py            build from the cache (downloads when missing)
+    python beach_water.py --refresh  download again
+    python beach_water.py --check    compare the published file with the cache; writes nothing
+"""
+import csv
+import io
+import json
+import sys
+from datetime import date
+
+import facilities as fac
+import housing_series as hs
+
+ROOT = hs.OUT.parent.parent
+CACHE = ROOT / "cache" / "beachwater"
+OUT = hs.OUT / "beach_water.geojson"
+WQP = "https://www.waterqualitydata.us/data/{what}/search"
+ORG = "PR_BEACH_WQX"
+PAGE = "https://www.waterqualitydata.us/"
+BAV = 70          # colonies per 100 mL: the program's Beach Action Value for enterococci
+BAV_URL = "https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica"
+YEARS_KEPT = 2    # calendar years, counted back from the year of the newest sample
+FLOOR = 20        # 35 sampling points had a result in 2024-2025
+UNITS = {"cfu/100mL", "#/100mL", "MPN/100mL"}   # all are counts per 100 mL
+log = hs.log
+
+
+def fetch(what, **params):
+    r = fac.get(WQP.format(what=what), params={"organization": ORG, "mimeType": "csv", "zip": "no", **params})
+    text = r.content.decode("utf-8-sig", errors="replace")
+    if "MonitoringLocationIdentifier" not in text.split("\n", 1)[0]:
+        raise SystemExit(f"beach_water: the Water Quality Portal did not return a table for {what}")
+    return text
+
+
+def cached(name, get, refresh, check):
+    path = CACHE / name
+    if path.exists() and not refresh:
+        return path.read_text(encoding="utf-8")
+    if check:
+        raise FileNotFoundError(name)
+    text = get()
+    CACHE.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="")
+    return text
+
+
+def number(s):
+    """A result as a number, or None when the laboratory reported no number."""
+    s = (s or "").replace(",", "").strip()
+    try:
+        return float(s) if s else None
+    except ValueError:
+        return None
+
+
+def compute(stations, results, M):
+    st = {r["MonitoringLocationIdentifier"]: r for r in csv.DictReader(io.StringIO(stations))}
+    rows = [r for r in csv.DictReader(io.StringIO(results)) if r["CharacteristicName"] == "Enterococcus" and r["ActivityStartDate"]]
+    if not rows:
+        raise SystemExit("beach_water: no enterococci results")
+    newest = max(r["ActivityStartDate"] for r in rows)
+    first_year = int(newest[:4]) - YEARS_KEPT + 1
+    start = f"{first_year}-01-01"
+    by, older = {}, set()
+    for r in rows:
+        k = r["MonitoringLocationIdentifier"]
+        if r["ActivityStartDate"] < start:
+            older.add(k)
+            continue
+        unit = r["ResultMeasure/MeasureUnitCode"]
+        if number(r["ResultMeasureValue"]) is not None and unit not in UNITS:
+            raise SystemExit(f"beach_water: a result in a unit the build does not know: {unit!r}")
+        by.setdefault(k, []).append((r["ActivityStartDate"], number(r["ResultMeasureValue"])))
+    feats, left_out = [], sorted(older - set(by))
+    for k, rs in by.items():
+        s = st.get(k)
+        if s is None:
+            raise SystemExit(f"beach_water: results for a sampling point that is not in the list of points: {k}")
+        lon, lat = float(s["LongitudeMeasure"]), float(s["LatitudeMeasure"])
+        geoid = M.at(lon, lat)
+        if geoid is None:
+            raise SystemExit(f"beach_water: {k} is in no municipio")
+        if s["CountyCode"] and "72" + s["CountyCode"] != geoid:
+            log(f"beach_water: {k} is in {geoid} by its point and in 72{s['CountyCode']} by the source's code; the point is used")
+        rs.sort()
+        vals = [v for _, v in rs if v is not None]
+        last_day = rs[-1][0]
+        last_vals = [v for d, v in rs if d == last_day and v is not None]
+        name = " ".join(s["MonitoringLocationName"].split())
+        feats.append(fac.feature(lon, lat, name, "Beach water sampling point", geoid, M, wqp=k, results=len(rs), first=rs[0][0], last=last_day,
+                                 last_value=max(last_vals) if last_vals else None, highest=max(vals) if vals else None,
+                                 above=sum(1 for v in vals if v > BAV), unquantified=len(rs) - len(vals) or None))
+    feats.sort(key=lambda f: f["properties"]["wqp"])
+    p = [f["properties"] for f in feats]
+    notes = {"points": len(p), "municipios": len({x["geoid"] for x in p}), "results": sum(x["results"] for x in p), "above": sum(x["above"] for x in p),
+             "period": [start, newest], "years": sorted({int(start[:4]), int(newest[:4])}), "action_value": BAV, "action_value_unit": "colonies per 100 mL", "action_value_source": BAV_URL,
+             "left_out": left_out,
+             "not_a_notice": "A record of past samples, not a notice about the water today. The newest sample is of the date in 'vintage'."}
+    return feats, notes, newest
+
+
+def build(refresh=False, check=False):
+    try:
+        stations = cached("stations.csv", lambda: fetch("Station"), refresh, check)
+        results = cached("enterococcus.csv", lambda: fetch("Result", characteristicName="Enterococcus", dataProfile="narrowResult"), refresh, check)
+    except FileNotFoundError as e:
+        log(f"beach_water --check: {e} is not in the cache")
+        return 1
+    feats, notes, newest = compute(stations, results, fac.Munis())
+    if len(feats) < FLOOR:
+        raise SystemExit(f"beach_water: only {len(feats)} sampling points with a result (at least {FLOOR} expected); not written")
+    body = {"type": "FeatureCollection", "source": "wqp_pr_beach", "vintage": newest, "as_of": newest, "notes": notes, "features": feats}
+    if check:
+        old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+        same = old is not None and {**old, "built": None} == {**json.loads(json.dumps(body, ensure_ascii=False)), "built": None}
+        log(f"{OUT.name} {'is' if same else 'is NOT'} what the cache gives")
+        return 0 if same else 1
+    OUT.write_text(json.dumps({**body, "built": date.today().isoformat()}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    log(f"wrote {OUT.name}: {notes['points']} sampling points in {notes['municipios']} municipios, {notes['results']:,} results from {notes['period'][0]} to {notes['period'][1]}, "
+        f"{notes['above']} above {BAV}; left out {len(notes['left_out'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))

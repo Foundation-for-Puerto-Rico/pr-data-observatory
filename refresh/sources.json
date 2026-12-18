@@ -420,12 +420,14 @@
    "where": "ci"
   },
   "credit": {
-   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold)",
+   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold); then python hmda_tracts.py (the home loans by census tract map layer reads the same HMDA cache)",
    "runs": [
-    "python credit.py --refresh"
+    "python credit.py --refresh",
+    "python hmda_tracts.py"
    ],
    "files": [
-    "credit_series.json"
+    "credit_series.json",
+    "hmda_tracts.geojson"
    ],
    "where": "ci"
   },
@@ -696,7 +698,7 @@
    "why": "The Comptroller replaces one workbook about once a year and can move its columns. The build stops if a heading is missing; a person reads what changed before publishing."
   },
   "crece": {
-   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py)",
+   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py); then python crece_layers.py (the CRECE test results map layer reads the series)",
    "runs": [],
    "where": "local",
    "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
@@ -3027,7 +3029,7 @@
   },
   {
    "id": "usda_agcensus_pr",
-   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh."
+   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh. The crops by region (ag_regions.py) read the same volume."
   },
   {
    "id": "un_wpp",
@@ -3258,8 +3260,16 @@
    "why": "One census, for 2022: its table does not change. The 2027 Economic Census will be a new source, added by hand when the Bureau publishes it."
   },
   {
+   "id": "econ_census_2017",
+   "why": "A past census, for 2017: its table does not change."
+  },
+  {
    "id": "nepr_rate_review",
    "why": "The base rates change only with a rate review. The final order of 2026-04-15 (NEPR-AP-2023-0003) also sets FY2028 (from July 2027): before then, add the GRS and GSS rows of LUMA's FY2028 tariff book to energy_src/electricity_base_rates.csv."
+  },
+  {
+   "id": "wqp_pr_beach",
+   "why": "Rebuilt by hand, not on the clock: on 2026-12-14 the Water Quality Portal held no beach sample later than 2025-12-16, so a scheduled rebuild would find nothing. Check every quarter: python beach_water.py --refresh."
   }
  ]
 }

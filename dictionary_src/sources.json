@@ -2068,6 +2068,7 @@
   "ases": "ases_beneficiarios",
   "ocpr": "ocpr_informes",
   "ecn": "econ_census_2022",
+  "ecn17": "econ_census_2017",
   "ocprstat": "ocpr_estadisticas",
   "crece": "dde_perfil_escolar"
  },
@@ -4488,7 +4489,7 @@
    "es": "HMDA (FFIEC y CFPB)"
   },
   "credit": "Source: Federal Financial Institutions Examination Council and Consumer Financial Protection Bureau, Home Mortgage Disclosure Act data, Puerto Rico, 2018-2025",
-  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only municipio counts and sums, and publishes no amount or denial share for a municipio-year under 10 loans or decided applications.",
+  "access": "The Data Browser API, no key: ffiec.cfpb.gov/v2/data-browser-api/view/csv?states=PR&years=<year> gives one row for each application (about 10 MB a year). The rows carry the applicant's income, age, race and sex: the build keeps only counts and sums, by municipio (credit.py) and by 2020 census tract for 2022-2025 together (hmda_tracts.py, the home loans map layer). It publishes no amount or denial share for a municipio-year under 10 loans or decided applications, and nothing for a tract under 10.",
   "terms_note": "The HMDA site is an official website of the CFPB. The CFPB's legal notices, read on 2026-12-12, say that information the CFPB creates is in the public domain and may be reproduced without its permission, and ask users to consider citing the Bureau as the source.",
   "verified": {
    "date": "2026-12-12",
@@ -4568,7 +4569,7 @@
   "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/",
   "more_links": [
    {
-    "label": "The whole volume as text (the build reads Table 88 from it)",
+    "label": "The whole volume as text (the build reads Table 88 and Tables 44 to 78 from it)",
     "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt"
    }
   ],
@@ -4576,10 +4577,10 @@
   "licence_class": "open",
   "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
   "credit": "Source: USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico Island and Regional Data, Table 88",
-  "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios.",
+  "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios; and the first block of Tables 44 to 78, one crop each, for Puerto Rico and the eight agricultural regions.",
   "cadence": "The census is taken every five years; the 2022 volume was issued in July 2024. The observatory keeps the 2022 figures until the next census is published.",
-  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json).",
-  "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Crop acreage and production are published by agricultural region, not by municipio.",
+  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json). Farms, cuerdas and harvest of 34 crops for Puerto Rico and its eight agricultural regions, 2018 and 2022 (ag_regions.json).",
+  "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Crop acreage and production are published by agricultural region, not by municipio; the observatory keeps them by region (ag_regions.json) and never divides them among municipios.",
   "verified": {
    "date": "2026-11-25",
    "status": "link-works"
@@ -5405,7 +5406,7 @@
   "kind": "data",
   "name": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)",
   "publisher": "U.S. Census Bureau",
-  "url": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+  "url": "https://www.census.gov/data/tables/2022/econ/economic-census/puerto-rico.html",
   "more_links": [
    {
     "label": "The table on data.census.gov (with its notes)",
@@ -5424,12 +5425,12 @@
   },
   "licence_url": "https://www.census.gov/about/policies/citation.html",
   "credit": "Source: U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
-  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79. The Census API serves the same table but needs a key and is not used.",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.9 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and stops if it does not find all 79, and the rows of the 18 sectors where the Bureau publishes one. The Census API serves the same table but needs a key and is not used.",
   "cadence": "Every five years, for years ending in 2 and 7. The next census is for 2027.",
-  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll).",
-  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise). Nothing identifies a business.",
+  "used_for": "Establishments with employees, their sales, employees and payroll by municipio in 2022 (economy_series.json, keys ecn_establishments, ecn_receipts, ecn_employees, ecn_payroll), and the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
+  "terms_note": "The Bureau protects single businesses by adding statistical noise to the dollar and employee figures, and flags how much (G under 2%, H 2% to under 5%, J 5% or more). The observatory publishes the figures as the Bureau does and keeps the flags (economy_series.json, extras.ecn_noise; for the sectors, the municipios with the high flag are listed in econ_census_series.json, notes.high_noise). Nothing identifies a business.",
   "verified": {
-   "date": "2026-12-09",
+   "date": "2026-12-14",
    "status": "link-works-licence-stated"
   },
   "authority": "authoritative",
@@ -5500,7 +5501,7 @@
   "credit": "Source: Departamento de Educación de Puerto Rico, Perfil Escolar, Pruebas estandarizadas (CRECE), school year 2024-25, read 2026-12-09",
   "access": "The page 'Pruebas estandarizadas' draws its map and charts from requests that need no key and no login. The build makes eight (four subjects: the municipios, and the island's students by level), with a pause between them. It takes a year only when the island's rows carry the four CRECE levels, and stops unless it finds all 78 municipios.",
   "cadence": "One school year at a time. On 2026-12-09 the site held CRECE for 2024-25 only; the Department's report gives 2025-26 for the island and regions.",
-  "used_for": "Share of public school students proficient or above on CRECE by municipio, in Spanish, math, English and science (economy_series.json, keys crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct).",
+  "used_for": "Share of public school students proficient or above on CRECE by municipio, in Spanish, math, English and science (economy_series.json, keys crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct). The CRECE test results by municipio map layer (crece_munis.geojson).",
   "terms_note": "The school profile site states no reuse terms. The observatory reads only the share for all students by municipio and subject, publishes it with credit to the Department of Education, and holds no figure about a student or a school. An open license review asks FPR to confirm with the Department that republishing the shares is acceptable. The site also gives shares by municipio for small groups of students (in foster care, homeless, children of military parents); those are not read.",
   "verified": {
    "date": "2026-12-09",
@@ -5871,6 +5872,88 @@
   "authority": "authoritative",
   "lineage": {
    "en": "DDEC analysis of tax returns and annual reports."
+  }
+ },
+ "econ_census_2017": {
+  "id": "econ_census_2017",
+  "kind": "data",
+  "name": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)",
+  "publisher": "U.S. Census Bureau",
+  "url": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
+  "more_links": [
+   {
+    "label": "The table on data.census.gov (with its notes)",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01"
+   },
+   {
+    "label": "The file the build reads",
+    "url": "https://www2.census.gov/programs-surveys/economic-census/data/2017/sector00/IA1700BASIC01.zip"
+   }
+  ],
+  "licence": "Public domain (U.S. Government work)",
+  "licence_class": "open",
+  "short": {
+   "en": "2017 Economic Census of Island Areas",
+   "es": "Censo Económico de las Áreas Insulares de 2017"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+  "access": "One zipped, pipe-delimited file on the Bureau's file server, no key, no login (0.8 MB). The build takes the row 'Total for all sectors' of each of the 78 municipios and of Puerto Rico and the rows of the 18 sectors where the Bureau publishes one.",
+  "cadence": "A past census, for 2017: its table does not change.",
+  "used_for": "The 2017 figures of establishments with employees, their sales, employees and payroll by municipio (economy_series.json), and of the establishments, employees and sales of each of the 18 sectors (econ_census_series.json).",
+  "terms_note": "The Bureau adds statistical noise to the dollar and employee figures and flags how much (G low, H medium, J high). Where a figure did not meet its publication standards (flag S: high sampling variability, poor response quality or other concerns about quality) the table gives no sales or payroll and replaces the number of employees with a letter for a range; the observatory leaves those cells empty and does not turn the range into a number. Nothing identifies a business.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
+  }
+ },
+ "wqp_pr_beach": {
+  "id": "wqp_pr_beach",
+  "kind": "data",
+  "name": "Puerto Rico beach monitoring program — enterococci results in the Water Quality Portal (organization PR_BEACH_WQX)",
+  "publisher": "Programa de Monitoría de Playas y Notificación Pública (Junta de Calidad Ambiental, now at the Departamento de Recursos Naturales y Ambientales); served by the Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency",
+  "url": "https://www.waterqualitydata.us/",
+  "more_links": [
+   {
+    "label": "The sampling points the build reads (CSV)",
+    "url": "https://www.waterqualitydata.us/data/Station/search?organization=PR_BEACH_WQX&mimeType=csv&zip=no"
+   },
+   {
+    "label": "What the Water Quality Portal is",
+    "url": "https://www.waterqualitydata.us/wqp_description/"
+   },
+   {
+    "label": "The program and its Beach Action Value (Instituto de Estadísticas de Puerto Rico, inventory of statistics)",
+    "url": "https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica"
+   },
+   {
+    "label": "DRNA, beach monitoring program (current notices)",
+    "url": "https://www.drna.pr.gov/programas-y-proyectos/monitoria-de-playas/programa-de-monitoria-de-playas/"
+   }
+  ],
+  "licence": "No license stated. The portal says organizations submit data to EPA's Water Quality Exchange in order to make their data publicly accessible",
+  "licence_class": "unstated",
+  "licence_url": "https://www.waterqualitydata.us/wqp_description/",
+  "short": {
+   "en": "Puerto Rico beach program, Water Quality Portal",
+   "es": "Programa de playas de Puerto Rico, Water Quality Portal"
+  },
+  "credit": "Source: Puerto Rico beach monitoring program (JCA/DRNA), results reported to EPA's Water Quality Exchange, through the Water Quality Portal (USGS and EPA)",
+  "access": "Two CSV requests to www.waterqualitydata.us with organization=PR_BEACH_WQX, no key and no login: Station/search (49 sampling points) and Result/search with characteristicName=Enterococcus and dataProfile=narrowResult (14,049 results from 2008-01-08 to 2025-12-16 on 2026-12-14). EPA's BEACON system (beacon.epa.gov) did not answer a plain request on 2026-12-14 and is not used; no way around was tried.",
+  "cadence": "The program samples through the year and reports to EPA afterwards. On 2026-12-14 the portal held no sample later than 2025-12-16. Rebuilt by hand: python beach_water.py --refresh.",
+  "used_for": "Beach water sampling points (beach_water.geojson): the enterococci results of the last two calendar years in the portal, by sampling point, and how many were above 70 colonies per 100 mL.",
+  "terms_note": "Neither the portal nor DRNA states a license for these results (checked 2026-12-14). The records are water samples at public beaches: no person, address or business. The file is a record of past samples and must not be shown as a notice about the water today.",
+  "verified": {
+   "date": "2026-12-14",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "Puerto Rico's beach monitoring program takes the samples and reports the results under the organization PR_BEACH_WQX. The Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency serves them as the program submitted them, and the observatory reads them there. The program is the publisher of record."
   }
  }
 }
