@@ -123,6 +123,7 @@ A source is checked daily during the months a release is expected, and otherwise
 <!-- schedule:start (python freshness.py --doc) -->
 | Source | Checked | Daily in | Rebuilt | Merged |
 |---|---|---|---|---|
+| Act 60 annual reports and quarterly evidence review | every 7 days | Sep, Oct | by hand (local) | after a person reviews it |
 | ATI GTFS feed | daily | — | nightly transit job | when the checks pass |
 | Municipal GTFS feeds (registry) | daily | — | nightly transit job | when the checks pass |
 | FTA National Transit Database list | every 30 days | — | nightly transit job after a code edit | after a person reviews it |

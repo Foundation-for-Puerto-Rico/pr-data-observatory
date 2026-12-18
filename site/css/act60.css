@@ -45,3 +45,13 @@
 #approvals td:nth-child(3) i { background: #cc8739; }
 #approvals tbody tr:last-child { border-top: 2px dashed currentColor; }
 @media (max-width: 560px) { #approvals thead { font-size: 12px; } #approvals tbody { font-size: 14px; } }
+
+.act .paired { table-layout: fixed; margin-top: 22px; }
+.act .paired caption { font-size: 1.1em; font-weight: 700; text-align: left; }
+.act .paired th:first-child { width: 44%; text-align: left; overflow-wrap: anywhere; }
+.act .paired td i { display: block; margin: 4px 0 0 auto; height: 7px; background: var(--color-primary-strong); }
+.act .paired td:last-child i { background: #168578; }
+@media (max-width: 540px) {
+  .act .paired td, .act .paired th { padding: 8px 2px; font-size: 13px; }
+  .act .paired th:first-child { width: 40%; }
+}

@@ -12,6 +12,28 @@ class Act60(unittest.TestCase):
         self.data = json.loads((SITE / 'data/act60.json').read_text('utf8'))
         self.page = (SITE / 'act60.html').read_text('utf8')
 
+    def test_annual_filings(self):
+        anchors = ('jobs', 'pay', 'homes', 'people', 'ownership', 'tax', 'giving', 'impact')
+        for i, anchor in enumerate(anchors, 1):
+            self.assertIn(f'<section id="{anchor}"><h2>{i} · ', self.page)
+        tables = re.findall(r'<table class="paired">(.*?)</table>', self.page, re.S)
+        self.assertEqual(len(tables), 6)
+        def values(table):
+            return [[float(x.replace(',', '')) for x in re.findall(r'<td>[$]?([0-9,.]+)<i', row)]
+                    for row in table.split('</tr>')[1:-1]]
+        firms, eligible, other, total = values(tables[0])
+        self.assertEqual(firms, [2381, 2309])
+        self.assertEqual(total, [27650, 20937])
+        for table in tables[:2]:
+            first, second, combined = values(table)[-3:]
+            for a, b, c in zip(first, second, combined, strict=True):
+                self.assertAlmostEqual(a+b, c)
+        self.assertEqual(values(tables[4]), [[34.2, 33.5], [2734, 2365]])
+        self.assertIn('$67.7 million', self.page)
+        self.assertIn('$176.2 million', self.page)
+        for page in (74, 75, 77, 78, 79, 81, 82, 84, 85, 86, 87):
+            self.assertIn(f'2024.pdf#page={page}', self.page)
+
     def test_provenance_and_payroll(self):
         for year in self.data['years']:
             rows = [r for r in self.data['rows'] if r['year'] == year]
