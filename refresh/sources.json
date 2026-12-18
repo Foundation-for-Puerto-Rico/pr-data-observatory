@@ -420,12 +420,14 @@
    "where": "ci"
   },
   "credit": {
-   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold)",
+   "how": "python credit.py --refresh (downloads the Summary of Deposits again and any HMDA year the cache does not hold); then python hmda_tracts.py (the home loans by census tract map layer reads the same HMDA cache)",
    "runs": [
-    "python credit.py --refresh"
+    "python credit.py --refresh",
+    "python hmda_tracts.py"
    ],
    "files": [
-    "credit_series.json"
+    "credit_series.json",
+    "hmda_tracts.geojson"
    ],
    "where": "ci"
   },
@@ -696,7 +698,7 @@
    "why": "The Comptroller replaces one workbook about once a year and can move its columns. The build stops if a heading is missing; a person reads what changed before publishing."
   },
   "crece": {
-   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py)",
+   "how": "python economy_series.py --crece --refresh (after adding the new year to YEARS in crece_results.py); then python crece_layers.py (the CRECE test results map layer reads the series)",
    "runs": [],
    "where": "local",
    "why": "A new school year is added by hand: a person checks that the site holds it for the 78 municipios and that the island agrees with the Department's report."
@@ -723,6 +725,18 @@
    ],
    "where": "local",
    "why": "Impact Observatory adds a year each January; a person adds it to YEARS after reading the release notes, and reads the build's checks (built area, trees, clouds, cover) before publishing."
+  },
+  "treeloss": {
+   "how": "set VERSION and LAST in treeloss.py to the new release, then python treeloss.py (downloads about 14 MB) and python treeloss.py --landcover (needs the cache of landcover.py)",
+   "runs": [],
+   "files": [
+    "treeloss_series.json",
+    "treeloss_barrio.json",
+    "treeloss_surface.json",
+    "treeloss_surface.png"
+   ],
+   "where": "local",
+   "why": "Each release has a new address and can change earlier years; a person reads the release notes and the build's checks before publishing."
   },
   "electricity_bill": {
    "how": "python electricity_orders.py (reads the Energy Bureau's case pages and downloads its new orders; no key; needs pdftotext, and for a scanned order pip install pypdfium2 rapidocr-onnxruntime), then python electricity_bill.py --refresh (five EIA Excel files and the Brent file, about 120 KB; no key), python docs/analysis/electricity-bill-2026-12/make_page.py and python i18n.py",
@@ -995,7 +1009,7 @@
    "name": "Census ACS 5-year",
    "probe": {
     "kind": "walk",
-    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/{y}/table-based-SF/data/5YRData/acsdt5y{y}-b25077.dat",
+    "url": "https://api.census.gov/data/{y}/acs/acs5.json",
     "start": "2024",
     "step": "year"
    },
@@ -1007,7 +1021,8 @@
    ],
    "unit": "housing",
    "review": "human",
-   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page"
+   "code_edit": "small_area.VINTAGES and housing.LATEST name the years; women_labor.WINDOWS names its windows that share no year (the next is 2029); ssi_gap.VINTAGE names the window of the SSI page",
+   "note": "Checked on the Census API's list of datasets (200 once a 5-year window is out, 404 before), which the Census Bureau opens the same day as the summary files. Since 2026-12-13 the runner's HEAD on the www2.census.gov summary file answered as missing even for 2024, which a browser still opens, and an unreleased window's file there answers 401, not 404."
   },
   {
    "id": "census_pep",
@@ -1517,7 +1532,10 @@
    "name": "EIA power plants (860M): counts by municipio and the Power plants layer",
    "probe": {
     "kind": "walk",
-    "url": "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+    "urls": [
+     "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{y}.xlsx",
+     "https://www.eia.gov/electricity/data/eia860m/archive/xls/{month}_generator{y}.xlsx"
+    ],
     "start": "2026-08",
     "step": "month",
     "ok": "spreadsheet"
@@ -1526,7 +1544,7 @@
    "hot_months": [],
    "unit": "infrastructure",
    "review": "auto",
-   "note": "A month not yet published answers 503, not 404."
+   "note": "A month not yet published answers 503, not 404. Only the newest month stays under xls/; EIA moves the older ones to archive/xls/, so both are tried."
   },
   {
    "id": "fhwa_nbi",
@@ -2766,6 +2784,25 @@
    "note": "The number of maps the STAC catalog lists over Puerto Rico (16 for 2017-2024, two a year); a new year adds two. landcover.py builds only the years in YEARS, so a new year needs that line changed."
   },
   {
+   "id": "hansen_gfc",
+   "name": "Hansen Global Forest Change (yearly tree cover loss)",
+   "probe": {
+    "kind": "regex",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen?prefix=GFC-&delimiter=/",
+    "pattern": "GFC-(\\d{4})-v"
+   },
+   "every_days": 30,
+   "hot_months": [
+    3,
+    4,
+    5
+   ],
+   "unit": "treeloss",
+   "review": "human",
+   "code_edit": "treeloss.VERSION and treeloss.LAST name the release",
+   "note": "The newest release in the publisher's public bucket (2025 is version 1.13). A new one adds a year and can change earlier ones."
+  },
+  {
    "id": "usfws_ecos",
    "name": "USFWS ECOS species with a range in Puerto Rico",
    "probe": {
@@ -2992,7 +3029,7 @@
   },
   {
    "id": "usda_agcensus_pr",
-   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh."
+   "why": "The Census of Agriculture is taken every five years; the 2022 volume was issued in July 2024 and does not change. Rebuild by hand when the 2027 census is published: python agriculture.py --refresh. The crops by region (ag_regions.py) read the same volume."
   },
   {
    "id": "un_wpp",
@@ -3223,8 +3260,16 @@
    "why": "One census, for 2022: its table does not change. The 2027 Economic Census will be a new source, added by hand when the Bureau publishes it."
   },
   {
+   "id": "econ_census_2017",
+   "why": "A past census, for 2017: its table does not change."
+  },
+  {
    "id": "nepr_rate_review",
    "why": "The base rates change only with a rate review. The final order of 2026-04-15 (NEPR-AP-2023-0003) also sets FY2028 (from July 2027): before then, add the GRS and GSS rows of LUMA's FY2028 tariff book to energy_src/electricity_base_rates.csv."
+  },
+  {
+   "id": "wqp_pr_beach",
+   "why": "Rebuilt by hand, not on the clock: on 2026-12-14 the Water Quality Portal held no beach sample later than 2025-12-16, so a scheduled rebuild would find nothing. Check every quarter: python beach_water.py --refresh."
   }
  ]
 }

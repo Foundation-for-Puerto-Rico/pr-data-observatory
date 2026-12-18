@@ -2,6 +2,8 @@
 
 How the observatory keeps its data current without a person running builds (the policy is `docs/governance.md`, section 4.4). Part 1 is the bot that publishes; part 2 is when each source is checked and rebuilt.
 
+Open work on automated updates (items AU-1 to AU-9) is in `docs/roadmap.md`, area 3.
+
 ## 1. The bot: a GitHub App
 
 `main` takes changes only through pull requests, and a pull request can merge only when its **checks** pass (the ruleset on `main`). The workflows' built-in token cannot open pull requests in the Foundation-for-Puerto-Rico organization: the organization does not allow it. So the scheduled jobs act as a **GitHub App** that belongs to FPR:
@@ -229,6 +231,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | BTS T-100 Segment (All Carriers) | every 30 days | — | by hand (local) | after a person reviews it |
 | eBird Observation Dataset through GBIF | every 30 days | Sep, Oct, Nov | by hand (local) | after a person reviews it |
 | Impact Observatory 10 m land cover (yearly maps) | every 30 days | Jan, Feb | by hand (local) after a code edit | after a person reviews it |
+| Hansen Global Forest Change (yearly tree cover loss) | every 30 days | Mar, Apr, May | by hand (local) after a code edit | after a person reviews it |
 | USFWS ECOS species with a range in Puerto Rico | every 30 days | — | by hand (local) | after a person reviews it |
 | GBIF bird records of Puerto Rico (licences) | every 30 days | — | by hand (local) | after a person reviews it |
 | USFWS critical habitat (final designations) | every 30 days | — | automatic | after a person reviews it |

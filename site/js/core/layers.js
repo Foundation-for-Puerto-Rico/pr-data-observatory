@@ -49,6 +49,7 @@
       { id: 'lyHomes', domain: 'housing', key: 'homes', en: 'Homes per km² (hexagons)', es: 'Viviendas por km² (hexágonos)', src: CENSUS, views: B },   // decision 136, H1: the hexagon grid's housing units, as a switch of its own
       { id: 'lyHhSize', domain: 'housing', also: ['population'], key: 'hhsize', en: 'Persons per household (census tracts)', es: 'Personas por hogar (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H2 (tract_layers.py)
       { id: 'lyTractHome', domain: 'housing', key: 'tracthome', en: 'Home value, rent and age of homes (census tracts)', es: 'Valor de las viviendas, alquiler y edad de las viviendas (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, H4 and H5 (tract_layers.py)
+      { id: 'lyTractLoans', domain: 'housing', also: ['economy'], key: 'tractloans', en: 'Home loans (census tracts)', es: 'Préstamos hipotecarios (sectores censales)', src: 'HMDA', views: B },   // hmda_tracts.py (decision 136, H8)
       { id: 'lyPubHousing', domain: 'housing', also: ['communities'], key: 'pubhousing', en: 'Public housing developments', es: 'Residenciales públicos', src: 'HUD', views: B },
       { id: 'lyLihtc', domain: 'housing', also: ['public-money'], key: 'lihtc', en: 'Tax credit housing projects', es: 'Proyectos de vivienda con crédito contributivo', src: 'HUD LIHTC', views: B },
       { id: 'lyAssisted', domain: 'housing', also: ['public-money'], key: 'assisted', en: 'Assisted rental housing', es: 'Vivienda de alquiler con asistencia', src: 'HUD, USDA', views: B },   // assisted_housing.py (decision 136)
@@ -63,6 +64,7 @@
       { id: 'lySchoolMeasures', domain: 'education', key: 'schoolmeasures', en: 'Public schools by a measure', es: 'Escuelas públicas según una medida', src: 'NCES', views: B },   // school_measures.py (decision 136, D4)
       { id: 'lyClosedSchools', domain: 'education', key: 'closedschools', en: 'Public schools closed since 2010', es: 'Escuelas públicas cerradas desde 2010', src: 'NCES', views: B },   // closed_schools.py (decision 136)
       { id: 'lyPrivateSchools', domain: 'education', key: 'privateschools', en: 'Private schools in the E-Rate program', es: 'Escuelas privadas en el programa E-Rate', src: 'USAC', views: B },   // private_schools.py (decision 136, D3)
+      { id: 'lyCrece', domain: 'education', key: 'crece', en: 'Test results by municipio (CRECE)', es: 'Resultados de pruebas por municipio (CRECE)', src: { en: 'PR Department of Education', es: 'Departamento de Educación de PR' }, views: B },   // crece_layers.py (decision 136, D6)
     ] },
     { id: 'environment', en: 'Environment and climate', es: 'Ambiente y clima', icon: 'forest', rows: [
       { id: 'lySurfHeat', domain: 'environment', also: ['health', 'hazards'], key: 'surfheat', en: 'Surface heat, summer mornings and nights', es: 'Calor de la superficie, mañanas y noches de verano', src: 'USGS Landsat', views: B },   // the 60 m image of heat.py (decision 88)
@@ -81,6 +83,7 @@
       { id: 'lySoil', domain: 'environment.land', also: ['hazards'], key: 'soil', en: 'Soils', es: 'Suelos', src: 'USDA NRCS SSURGO', views: B },
       { id: 'lyLandcover', domain: 'environment.land', also: ['environment'], key: 'landcover', en: 'Land cover', es: 'Cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first: the 3D view has no land cover layer yet' },
       { id: 'lyLandcoverChange', domain: 'environment.land', also: ['environment'], key: 'landchange', en: 'Land cover change', es: 'Cambio en la cobertura del suelo', src: 'Impact Observatory', views: D2, why: 'a preview on the 2D map first, like the land cover layer' },
+      { id: 'lyTreeLoss', domain: 'environment.land', also: ['environment', 'hazards'], key: 'treeloss', en: 'Tree cover loss', es: 'Pérdida de cobertura arbórea', src: 'Hansen/UMD', views: D2, why: 'a preview on the 2D map first, like the land cover layer' },
       { id: 'lySlope', domain: 'environment.land', also: ['hazards'], key: 'slope', en: 'Slope', es: 'Pendiente', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
       { id: 'lyContours', domain: 'environment.land', key: 'contours', en: 'Contour lines', es: 'Curvas de nivel', src: 'USGS 3DEP', views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },
     ] },

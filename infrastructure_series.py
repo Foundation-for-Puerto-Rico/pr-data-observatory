@@ -92,7 +92,8 @@ TRI_COLS = {"year": "YEAR", "trifd": "TRIFD", "st": "ST", "lat": "LATITUDE", "lo
             "stack": "5.2 - STACK AIR", "total": "TOTAL RELEASES"}   # without the number EPA puts before each name ("51. UNIT OF MEASURE"): it moves when EPA adds a column, as in 2026-12 ("49. CSC", chemical of special concern)
 TRI_KEEP = ["trifd", "lon", "lat", "total_lb", "air_lb", "chemicals"]
 LB_PER_GRAM = 0.00220462   # dioxins are reported in grams
-EIA = "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{year}.xlsx"
+EIA = "https://www.eia.gov/electricity/data/eia860m/xls/{month}_generator{year}.xlsx"           # the newest month only
+EIA_ARCHIVE = "https://www.eia.gov/electricity/data/eia860m/archive/xls/{month}_generator{year}.xlsx"   # EIA moves each older month here
 EIA_KEEP = ["Plant ID", "Technology", "Nameplate Capacity (MW)", "Latitude", "Longitude", "Status"]
 RENEWABLE = {"Solar Photovoltaic", "Conventional Hydroelectric", "Onshore Wind Turbine", "Landfill Gas"}
 NBI = "https://www.fhwa.dot.gov/bridge/nbi/{y}/delimited/PR{yy}.txt"
@@ -119,6 +120,25 @@ SOURCES = {
     "fhwa_nbi": {"name": "FHWA — National Bridge Inventory", "url": "https://www.fhwa.dot.gov/bridge/nbi/ascii.cfm", "license": "US federal government data (public domain)",
                  "note": "Every highway bridge of Puerto Rico each year, with its condition. The observatory publishes counts for each municipality."},
 }
+
+
+def eia_860m(month, year):
+    """One month's EIA-860M workbook, or None when it is not out (EIA answers 503 for a month not yet published, at either address): the newest month is
+    under xls/, the older ones under archive/xls/."""
+    for tpl in (EIA, EIA_ARCHIVE):
+        url = tpl.format(month=month, year=year)
+        for attempt in range(4):
+            try:
+                r = requests.get(url, headers=UA, timeout=(30, 300))
+                break
+            except requests.RequestException as e:
+                if attempt == 3:
+                    raise SystemExit(f"infrastructure_series: {url} failed: {e}")
+        if r.status_code == 200 and r.content[:2] == b"PK":
+            return r
+        if r.status_code not in (200, 301, 302, 404, 503):
+            raise SystemExit(f"infrastructure_series: {url} answered HTTP {r.status_code}")
+    return None
 
 
 WAITS = (30, 60, 120)   # seconds before the second, third and fourth try: ECHO refuses a computer that asks too much (429: 300 requests an hour, 1,500 a day), and asking again at once only prolongs it
@@ -327,8 +347,8 @@ def power_rows(refresh=False, offline=False):
     t = date.today()
     for back in range(0, 8):
         y, m = (t.year * 12 + t.month - 1 - back) // 12, (t.year * 12 + t.month - 1 - back) % 12
-        r = get(EIA.format(month=months[m], year=y))
-        if r is not None and r.content[:2] == b"PK":
+        r = eia_860m(months[m], y)
+        if r is not None:
             break
     else:
         raise SystemExit("infrastructure_series: no EIA-860M file of the last eight months answered")

@@ -100,17 +100,17 @@
   const PROTECTED = new Set(('acercan adjusts adulta adultas alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches berrios bimbas bonito boquern botija ' +
     'botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe caridad carlos carola carolinas ' +
     'casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cierra cifra codificacion colina colleagues collective ' +
-    'combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas cresta critically cuales ' +
-    'cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desserts divida diving dorados ejecuciones escobar especially essentially estacionales ' +
-    'estacionar estadio estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran garage generativa generative gentle gravel grazes guaonica guayabo guayabos ' +
-    'guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall landuse lanes ' +
-    'latas leading leaking legislature liability lijas lindas lineal linear listan listar llanos llegan llenar llenas llevar lucero lylibraries maestria maestrias maneja manejada manzanas mapper ' +
-    'maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano ' +
-    'padilla pagada pagadas pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas ' +
-    'personales pezuela piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify quemando quemaos ' +
-    'recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers router sabalos seguida segura senala shading sharing sports ' +
-    'stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina ' +
-    'vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo writes writing yaguez').split(' '));
+    'combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas crecen crecer cresta ' +
+    'critically cuales cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desserts divida diving dorados ejecuciones escobar especially ' +
+    'essentially estacionales estacionar estadio estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran garage generativa generative gentle gravel grazes guaonica ' +
+    'guayabo guayabos guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes islanders jaguas juntas juntos landfall ' +
+    'landing landuse lanes latas leaking legislature liability lijas lindas lineal linear listan listar llanos llegan llenar llenas llevar lucero lylibraries maestria maestrias maneja manejada ' +
+    'manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestras naranjo negron neighbourhood numera nutricion nutritional obrera ' +
+    'occupation oceano padilla pagada pagadas pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos pastor patrimonial pavimentado pavimentar ' +
+    'penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polluters ponche portales prados preciso precisos principles propia proyectados puerca puerco puestas qualifies qualify ' +
+    'quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers router sabalos scopes seguida segura senala ' +
+    'shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden toledo topics transbordar transfiere transformation transforms transportan ' +
+    'traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo vuelto writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
@@ -151,6 +151,7 @@
     ['home_age', 'casas viejas|viviendas viejas|casas antiguas|viviendas antiguas|edificios viejos|ano de construccion|antiguedad de las viviendas|edad de las casas', 'older homes|old homes|old houses|old buildings|year built|age of homes|housing age', 'median_year_built', ''],
     ['severe_burden', 'carga severa|carga extrema|mas de la mitad del ingreso en alquiler|mitad del ingreso', 'severe rent burden|severely cost burdened|severely burdened|half of their income', 'renter_severe_burden_pct', ''],
     ['household_size', 'tamano de los hogares|tamano del hogar|tamano promedio del hogar|personas por hogar|miembros por hogar', 'household size|people per household|persons per household', 'avg_household_size', ''],
+    ['home_loans', 'prestamos hipotecarios|prestamos de vivienda|prestamos para comprar casa|prestamos para vivienda|hmda|prestamos denegados', 'home loans|mortgage loans|home lending|hmda|denied loans|loan denials', 'hmda_loans|hmda_purchase_loans|hmda_denial_pct', 'lyTractLoans'],   // hmda_tracts.py (decision 136, H8)
     ['mortgage', 'hipoteca*', 'mortgage*', 'median_owner_costs_mortgage|owner_cost_burden_pct', ''],
     ['public_housing', 'residencial|residenciales|caserio|caserios|vivienda publica|viviendas publicas|vivienda de interes social|proyectos de vivienda', 'public housing|housing projects|housing project', 'ph_units|ph_devs', 'lyPubHousing'],
     ['tax_credit_housing', 'credito contributivo de vivienda|creditos contributivos de vivienda|vivienda con credito contributivo|lihtc', 'low-income housing tax credit*|tax credit housing|lihtc', 'lihtc_li_units|lihtc_units|lihtc_projects', 'lyLihtc'],
@@ -231,6 +232,7 @@
     ['universities', 'recintos|upr|universidad de puerto rico|instituciones postsecundarias', 'postsecondary|higher education institutions', 'he_inst|he_enroll', ''],
     ['dropout', 'desercion escolar|abandono escolar|desertores|no terminaron la escuela|sin cuarto ano|sin diploma', 'dropout*|drop out|high school dropouts', 'acs_no_hs_pct', '', { proxy: { es: 'no hay tasas de deserción escolar; muestro los adultos de 25 años o más sin diploma de escuela superior', en: 'there are no dropout rates; adults 25 and over without a high school diploma stand in' } }],
     ['private_schools', 'colegios|colegio privado|colegios privados|escuela privada|escuelas privadas', 'private school|private schools', '', 'lyPrivateSchools'],   // private_schools.py (decision 136, D3)
+    ['test_results', 'resultados de pruebas|pruebas estandarizadas|pruebas crece|resultados crece|estudiantes proficientes|proficiencia', 'test results|test scores|standardized tests|crece results|students proficient|proficiency', '', 'lyCrece'],   // crece_layers.py (decision 136, D6)
     ['libraries', 'biblioteca|bibliotecas', 'library|libraries', 'libraries', 'lyLibraries'],
     // safety
     ['crime', 'crimen|criminalidad|delito*|delincuencia|inseguridad|seguridad|seguridad publica|que tan seguro|violencia|robos|robo|asaltos|criminal*', 'crime|crimes|criminality|safety|public safety|how safe|violence|robbery|robberies', 'crime_type1|crime_violent|crime_property|crime_murders', '', {}],

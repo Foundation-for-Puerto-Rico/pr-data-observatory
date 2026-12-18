@@ -85,8 +85,8 @@ def fetch(refresh=False):
     t = date.today()
     for back in range(0, 8):
         y, m = divmod(t.year * 12 + t.month - 1 - back, 12)
-        r = ins.get(ins.EIA.format(month=MONTHS[m], year=y))
-        if r is not None and r.content[:2] == b"PK":
+        r = ins.eia_860m(MONTHS[m], y)
+        if r is not None:
             break
     else:
         raise SystemExit("power_plants: no EIA-860M file of the last eight months answered")

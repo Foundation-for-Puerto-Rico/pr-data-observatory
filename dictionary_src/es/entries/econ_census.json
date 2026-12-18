@@ -1,34 +1,466 @@
 {
  "economy.ecn_establishments": {
-  "name": "Establecimientos de negocios con empleados (Censo Económico 2022)",
-  "how_to_read": "Puerto Rico tenía 48,253 establecimientos con empleados en 2022. San Juan tenía 11,594, casi uno de cada cuatro; Bayamón 3,068, Guaynabo 2,543 y Caguas 2,497. Culebra tenía 56 y Maricao 25. Divida entre los residentes para comparar municipios de distinto tamaño.",
+  "name": "Establecimientos de negocios con empleados (Censo Económico)",
+  "how_to_read": "Puerto Rico tenía 48,253 establecimientos con empleados en 2022. San Juan tenía 11,594, casi uno de cada cuatro; Bayamón 3,068, Guaynabo 2,543 y Caguas 2,497. Culebra tenía 56 y Maricao 25. Divida entre los residentes para comparar municipios de distinto tamaño. En 2017: Puerto Rico 42,559, San Juan 10,345.",
   "_en": {
-   "name": "7fbca37a",
-   "how_to_read": "adef19ef"
+   "name": "ec925739",
+   "how_to_read": "2fed2e9b"
   }
  },
  "economy.ecn_receipts": {
-  "name": "Ventas, envíos o ingresos de los negocios (Censo Económico 2022)",
-  "how_to_read": "Los negocios de Puerto Rico informaron $247.0 mil millones en ventas, envíos o ingresos en 2022. San Juan tuvo $51.2 mil millones. Barceloneta ($31.9 mil millones), Guaynabo ($22.0 mil millones) y Juncos ($20.7 mil millones) le siguen: unas pocas fábricas grandes envían productos que valen mucho más de lo que sugiere el tamaño del pueblo. Maunabo tuvo $33 millones.",
+  "name": "Ventas, envíos o ingresos de los negocios (Censo Económico)",
+  "how_to_read": "Los negocios de Puerto Rico informaron $247.0 mil millones en ventas, envíos o ingresos en 2022. San Juan tuvo $51.2 mil millones. Barceloneta ($31.9 mil millones), Guaynabo ($22.0 mil millones) y Juncos ($20.7 mil millones) le siguen: unas pocas fábricas grandes envían productos que valen mucho más de lo que sugiere el tamaño del pueblo. Maunabo tuvo $33 millones. En 2017: Puerto Rico $188.6 mil millones, San Juan $34.1 mil millones. Las cifras de 2017 de Juncos y Maricao no se publicaron; no muestran valor, lo que no es cero.",
   "_en": {
-   "name": "8391ab5d",
-   "how_to_read": "f53e3fab"
+   "name": "edffd8ea",
+   "how_to_read": "826d2a74"
   }
  },
  "economy.ecn_employees": {
-  "name": "Empleados de los negocios (Censo Económico 2022)",
-  "how_to_read": "Los negocios de Puerto Rico tenían 707,566 empleados en marzo de 2022. San Juan tenía 182,562, cerca de uno de cada cuatro; Guaynabo 51,356, Bayamón 42,164 y Caguas 39,743. Culebra tenía 311. Las personas se cuentan donde trabajan, así que un municipio con muchos empleos puede tener pocos residentes que trabajan, y al revés.",
+  "name": "Empleados de los negocios (Censo Económico)",
+  "how_to_read": "Los negocios de Puerto Rico tenían 707,566 empleados en marzo de 2022. San Juan tenía 182,562, cerca de uno de cada cuatro; Guaynabo 51,356, Bayamón 42,164 y Caguas 39,743. Culebra tenía 311. Las personas se cuentan donde trabajan, así que un municipio con muchos empleos puede tener pocos residentes que trabajan, y al revés. En 2017: Puerto Rico 651,719, San Juan 175,768. Las cifras de 2017 de Juncos y Maricao no se publicaron; no muestran valor, lo que no es cero.",
   "_en": {
-   "name": "e0f5a669",
-   "how_to_read": "3d2b471d"
+   "name": "720dd41f",
+   "how_to_read": "c941fee6"
   }
  },
  "economy.ecn_payroll": {
-  "name": "Nómina anual de los negocios (Censo Económico 2022)",
-  "how_to_read": "Los negocios de Puerto Rico pagaron $21.4 mil millones en nómina en 2022, cerca de $30,300 por empleado. San Juan tuvo $6.76 mil millones, Guaynabo $1.94 mil millones, Caguas $1.16 mil millones y Bayamón $1.13 mil millones. Culebra tuvo $6.0 millones. Divida entre los empleados para comparar la paga entre municipios.",
+  "name": "Nómina anual de los negocios (Censo Económico)",
+  "how_to_read": "Los negocios de Puerto Rico pagaron $21.4 mil millones en nómina en 2022, cerca de $30,300 por empleado. San Juan tuvo $6.76 mil millones, Guaynabo $1.94 mil millones, Caguas $1.16 mil millones y Bayamón $1.13 mil millones. Culebra tuvo $6.0 millones. Divida entre los empleados para comparar la paga entre municipios. En 2017: Puerto Rico $16.5 mil millones, San Juan $5.2 mil millones. Las cifras de 2017 de Juncos y Maricao no se publicaron; no muestran valor, lo que no es cero.",
   "_en": {
-   "name": "37cbfba2",
-   "how_to_read": "72c26fe5"
+   "name": "f3bfec7b",
+   "how_to_read": "1ab3d702"
+  }
+ },
+ "econ_census.ecn_estab_21": {
+  "name": "Establecimientos: Minería y extracción de canteras (Censo Económico)",
+  "how_to_read": "Puerto Rico: 39 en 2017 y 38 en 2022. En 2022 los más altos son San Juan (3), Ponce (3) y Guaynabo (3). 3 de los 78 municipios tienen cifra para 2022 y 2 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "9114bf79",
+   "how_to_read": "901c060f"
+  }
+ },
+ "econ_census.ecn_emp_21": {
+  "name": "Empleados: Minería y extracción de canteras (Censo Económico)",
+  "how_to_read": "Puerto Rico: 482 en 2017 y 622 en 2022. En 2022 los más altos son Guaynabo (73), Ponce (28) y San Juan (14). 3 de los 78 municipios tienen cifra para 2022 y 1 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "f670a003",
+   "how_to_read": "dd5d1a02"
+  }
+ },
+ "econ_census.ecn_sales_21": {
+  "name": "Ventas: Minería y extracción de canteras (Censo Económico)",
+  "how_to_read": "Puerto Rico: $42.8 millones en 2017 y $99.7 millones en 2022. En 2022 los más altos son Guaynabo ($32.6 millones), Ponce ($3.0 millones) y San Juan ($1.2 millones). 3 de los 78 municipios tienen cifra para 2022 y 1 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "351a250f",
+   "how_to_read": "ad919905"
+  }
+ },
+ "econ_census.ecn_estab_22": {
+  "name": "Establecimientos: Servicios públicos (energía, agua, gas) (Censo Económico)",
+  "how_to_read": "Puerto Rico: 34 en 2017 y 50 en 2022. En 2022 los más altos son San Juan (12), Caguas (4) y Yauco (3). 5 de los 78 municipios tienen cifra para 2022 y 1 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "520b916c",
+   "how_to_read": "5302a174"
+  }
+ },
+ "econ_census.ecn_emp_22": {
+  "name": "Empleados: Servicios públicos (energía, agua, gas) (Censo Económico)",
+  "how_to_read": "Puerto Rico: 350 en 2017 y 3,740 en 2022. En 2022 los más altos son San Juan (3,314), Caguas (107) y Bayamón (10). 5 de los 78 municipios tienen cifra para 2022 y 1 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "6b010f7e",
+   "how_to_read": "5d640efa"
+  }
+ },
+ "econ_census.ecn_sales_22": {
+  "name": "Ventas: Servicios públicos (energía, agua, gas) (Censo Económico)",
+  "how_to_read": "Puerto Rico: $626.6 millones en 2017 y $4.6 mil millones en 2022. En 2022 los más altos son San Juan ($4.1 mil millones), Caguas ($11.9 millones) y Bayamón ($6.1 millones). 5 de los 78 municipios tienen cifra para 2022 y 1 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "74a3cf10",
+   "how_to_read": "cfd0b335"
+  }
+ },
+ "econ_census.ecn_estab_23": {
+  "name": "Establecimientos: Construcción (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,703 en 2017 y 2,635 en 2022. En 2022 los más altos son San Juan (448), Bayamón (152) y Guaynabo (140). 74 de los 78 municipios tienen cifra para 2022 y 72 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "670692f8",
+   "how_to_read": "85d232f2"
+  }
+ },
+ "econ_census.ecn_emp_23": {
+  "name": "Empleados: Construcción (Censo Económico)",
+  "how_to_read": "Puerto Rico: 20,215 en 2017 y 31,730 en 2022. En 2022 los más altos son San Juan (7,765), Guaynabo (3,416) y Ponce (1,599). 74 de los 78 municipios tienen cifra para 2022 y 70 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "b5e70581",
+   "how_to_read": "fe0750a8"
+  }
+ },
+ "econ_census.ecn_sales_23": {
+  "name": "Ventas: Construcción (Censo Económico)",
+  "how_to_read": "Puerto Rico: $2.4 mil millones en 2017 y $5.1 mil millones en 2022. En 2022 los más altos son San Juan ($1.7 mil millones), Guaynabo ($685.9 millones) y Ponce ($210.4 millones). 74 de los 78 municipios tienen cifra para 2022 y 70 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "8c0389fc",
+   "how_to_read": "5b8d5c44"
+  }
+ },
+ "econ_census.ecn_estab_31_33": {
+  "name": "Establecimientos: Manufactura (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,739 en 2017 y 1,980 en 2022. En 2022 los más altos son San Juan (224), Bayamón (149) y Caguas (114). 73 de los 78 municipios tienen cifra para 2022 y 73 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "1228db72",
+   "how_to_read": "926ef1da"
+  }
+ },
+ "econ_census.ecn_emp_31_33": {
+  "name": "Empleados: Manufactura (Censo Económico)",
+  "how_to_read": "Puerto Rico: 77,005 en 2017 y 82,580 en 2022. En 2022 los más altos son Juncos (4,367), San Juan (4,203) y Carolina (3,399). 73 de los 78 municipios tienen cifra para 2022 y 59 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "cad858c0",
+   "how_to_read": "a193bda3"
+  }
+ },
+ "econ_census.ecn_sales_31_33": {
+  "name": "Ventas: Manufactura (Censo Económico)",
+  "how_to_read": "Puerto Rico: $85.3 mil millones en 2017 y $107.5 mil millones en 2022. En 2022 los más altos son Barceloneta ($31.2 mil millones), Juncos ($20.3 mil millones) y Carolina ($10.3 mil millones). 73 de los 78 municipios tienen cifra para 2022 y 59 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "025ff4f6",
+   "how_to_read": "987ea850"
+  }
+ },
+ "econ_census.ecn_estab_42": {
+  "name": "Establecimientos: Comercio al por mayor (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,958 en 2017 y 2,145 en 2022. En 2022 los más altos son San Juan (564), Guaynabo (201) y Bayamón (192). 62 de los 78 municipios tienen cifra para 2022 y 61 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "2905df2a",
+   "how_to_read": "a410e0ec"
+  }
+ },
+ "econ_census.ecn_emp_42": {
+  "name": "Empleados: Comercio al por mayor (Censo Económico)",
+  "how_to_read": "Puerto Rico: 31,255 en 2017 y 32,739 en 2022. En 2022 los más altos son San Juan (6,363), Bayamón (5,308) y Guaynabo (4,561). 62 de los 78 municipios tienen cifra para 2022 y 56 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "43647284",
+   "how_to_read": "731bd2d7"
+  }
+ },
+ "econ_census.ecn_sales_42": {
+  "name": "Ventas: Comercio al por mayor (Censo Económico)",
+  "how_to_read": "Puerto Rico: $19.1 mil millones en 2017 y $27.5 mil millones en 2022. En 2022 los más altos son Guaynabo ($5.5 mil millones), San Juan ($5.4 mil millones) y Bayamón ($4.3 mil millones). 62 de los 78 municipios tienen cifra para 2022 y 56 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "261fa42c",
+   "how_to_read": "8e739eb7"
+  }
+ },
+ "econ_census.ecn_estab_44_45": {
+  "name": "Establecimientos: Comercio al por menor (Censo Económico)",
+  "how_to_read": "Puerto Rico: 9,364 en 2017 y 10,004 en 2022. En 2022 los más altos son San Juan (1,584), Bayamón (708) y Caguas (555). Los 78 municipios tienen cifra en ambos años.",
+  "_en": {
+   "name": "91f9c012",
+   "how_to_read": "3297dac2"
+  }
+ },
+ "econ_census.ecn_emp_44_45": {
+  "name": "Empleados: Comercio al por menor (Censo Económico)",
+  "how_to_read": "Puerto Rico: 132,033 en 2017 y 134,763 en 2022. En 2022 los más altos son San Juan (23,391), Bayamón (10,964) y Caguas (9,482). Los 78 municipios tienen cifra en ambos años.",
+  "_en": {
+   "name": "5192ff22",
+   "how_to_read": "894ff475"
+  }
+ },
+ "econ_census.ecn_sales_44_45": {
+  "name": "Ventas: Comercio al por menor (Censo Económico)",
+  "how_to_read": "Puerto Rico: $25.5 mil millones en 2017 y $34.4 mil millones en 2022. En 2022 los más altos son San Juan ($7.4 mil millones), Bayamón ($3.2 mil millones) y Caguas ($2.7 mil millones). Los 78 municipios tienen cifra en ambos años. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "db666237",
+   "how_to_read": "408de4a7"
+  }
+ },
+ "econ_census.ecn_estab_48_49": {
+  "name": "Establecimientos: Transportación y almacenamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: 982 en 2017 y 1,117 en 2022. En 2022 los más altos son San Juan (179), Carolina (117) y Bayamón (95). 66 de los 78 municipios tienen cifra para 2022 y 60 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "3c2096ec",
+   "how_to_read": "a485bcb0"
+  }
+ },
+ "econ_census.ecn_emp_48_49": {
+  "name": "Empleados: Transportación y almacenamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: 15,626 en 2017 y 18,601 en 2022. En 2022 los más altos son Carolina (4,187), San Juan (3,574) y Guaynabo (2,379). 66 de los 78 municipios tienen cifra para 2022 y 55 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "d5107cc2",
+   "how_to_read": "94a005e2"
+  }
+ },
+ "econ_census.ecn_sales_48_49": {
+  "name": "Ventas: Transportación y almacenamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: $2.3 mil millones en 2017 y $4.9 mil millones en 2022. En 2022 los más altos son Carolina ($1.5 mil millones), San Juan ($1.2 mil millones) y Guaynabo ($612.5 millones). 66 de los 78 municipios tienen cifra para 2022 y 55 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "71ea5872",
+   "how_to_read": "9241c749"
+  }
+ },
+ "econ_census.ecn_estab_51": {
+  "name": "Establecimientos: Información (Censo Económico)",
+  "how_to_read": "Puerto Rico: 868 en 2017 y 771 en 2022. En 2022 los más altos son San Juan (247), Guaynabo (66) y Caguas (60). 42 de los 78 municipios tienen cifra para 2022 y 41 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "646bb786",
+   "how_to_read": "87b22061"
+  }
+ },
+ "econ_census.ecn_emp_51": {
+  "name": "Empleados: Información (Censo Económico)",
+  "how_to_read": "Puerto Rico: 19,872 en 2017 y 18,305 en 2022. En 2022 los más altos son San Juan (6,968), Guaynabo (5,500) y Caguas (1,708). 42 de los 78 municipios tienen cifra para 2022 y 35 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "192048e0",
+   "how_to_read": "7accbb64"
+  }
+ },
+ "econ_census.ecn_sales_51": {
+  "name": "Ventas: Información (Censo Económico)",
+  "how_to_read": "Puerto Rico: $14.7 mil millones en 2017 y $7.3 mil millones en 2022. En 2022 los más altos son San Juan ($2.6 mil millones), Guaynabo ($2.2 mil millones) y Humacao ($1.2 mil millones). 42 de los 78 municipios tienen cifra para 2022 y 35 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "84e0e450",
+   "how_to_read": "f3c86334"
+  }
+ },
+ "econ_census.ecn_estab_52": {
+  "name": "Establecimientos: Finanzas y seguros (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,785 en 2017 y 1,903 en 2022. En 2022 los más altos son San Juan (768), Guaynabo (160) y Caguas (86). 63 de los 78 municipios tienen cifra para 2022 y 65 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "dce23e82",
+   "how_to_read": "c4e2075a"
+  }
+ },
+ "econ_census.ecn_emp_52": {
+  "name": "Empleados: Finanzas y seguros (Censo Económico)",
+  "how_to_read": "Puerto Rico: 31,928 en 2017 y 37,505 en 2022. En 2022 los más altos son San Juan (23,865), Guaynabo (3,657) y Caguas (818). 63 de los 78 municipios tienen cifra para 2022 y 63 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "f48b6b8d",
+   "how_to_read": "deecfa43"
+  }
+ },
+ "econ_census.ecn_sales_52": {
+  "name": "Ventas: Finanzas y seguros (Censo Económico)",
+  "how_to_read": "Puerto Rico: $14.4 mil millones en 2017 y $19.4 mil millones en 2022. En 2022 los más altos son San Juan ($13.3 mil millones), Guaynabo ($3.3 mil millones) y Caguas ($448.3 millones). 63 de los 78 municipios tienen cifra para 2022 y 63 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "c78c2c2d",
+   "how_to_read": "17c44cff"
+  }
+ },
+ "econ_census.ecn_estab_53": {
+  "name": "Establecimientos: Bienes raíces, alquiler y arrendamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,672 en 2017 y 1,832 en 2022. En 2022 los más altos son San Juan (540), Guaynabo (118) y Bayamón (104). 68 de los 78 municipios tienen cifra para 2022 y 63 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "fcba0f80",
+   "how_to_read": "7e55868a"
+  }
+ },
+ "econ_census.ecn_emp_53": {
+  "name": "Empleados: Bienes raíces, alquiler y arrendamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: 13,101 en 2017 y 12,208 en 2022. En 2022 los más altos son San Juan (3,858), Ponce (1,327) y Carolina (1,002). 68 de los 78 municipios tienen cifra para 2022 y 58 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "d3ee9416",
+   "how_to_read": "e880fa33"
+  }
+ },
+ "econ_census.ecn_sales_53": {
+  "name": "Ventas: Bienes raíces, alquiler y arrendamiento (Censo Económico)",
+  "how_to_read": "Puerto Rico: $1.6 mil millones en 2017 y $2.3 mil millones en 2022. En 2022 los más altos son San Juan ($789.4 millones), Aguadilla ($278.2 millones) y Carolina ($273.1 millones). 68 de los 78 municipios tienen cifra para 2022 y 58 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "831ebdf8",
+   "how_to_read": "03c63e9a"
+  }
+ },
+ "econ_census.ecn_estab_54": {
+  "name": "Establecimientos: Servicios profesionales, científicos y técnicos (Censo Económico)",
+  "how_to_read": "Puerto Rico: 4,490 en 2017 y 5,785 en 2022. En 2022 los más altos son San Juan (2,618), Guaynabo (445) y Caguas (224). 73 de los 78 municipios tienen cifra para 2022 y 71 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "4f674fed",
+   "how_to_read": "4ad6fbc2"
+  }
+ },
+ "econ_census.ecn_emp_54": {
+  "name": "Empleados: Servicios profesionales, científicos y técnicos (Censo Económico)",
+  "how_to_read": "Puerto Rico: 34,559 en 2017 y 39,525 en 2022. En 2022 los más altos son San Juan (18,241), Guaynabo (5,769) y Caguas (2,325). 73 de los 78 municipios tienen cifra para 2022 y 70 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "827483c5",
+   "how_to_read": "707d0c85"
+  }
+ },
+ "econ_census.ecn_sales_54": {
+  "name": "Ventas: Servicios profesionales, científicos y técnicos (Censo Económico)",
+  "how_to_read": "Puerto Rico: $4.5 mil millones en 2017 y $7.5 mil millones en 2022. En 2022 los más altos son San Juan ($4.0 mil millones), Guaynabo ($1.3 mil millones) y Caguas ($368.9 millones). 73 de los 78 municipios tienen cifra para 2022 y 70 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "8818d763",
+   "how_to_read": "6dab3ace"
+  }
+ },
+ "econ_census.ecn_estab_55": {
+  "name": "Establecimientos: Gerencia de compañías (Censo Económico)",
+  "how_to_read": "Puerto Rico: 108 en 2017 y 122 en 2022. En 2022 los más altos son San Juan (51), Caguas (22) y Guaynabo (12). 7 de los 78 municipios tienen cifra para 2022 y 7 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "ac2e9821",
+   "how_to_read": "ee51f9b7"
+  }
+ },
+ "econ_census.ecn_emp_55": {
+  "name": "Empleados: Gerencia de compañías (Censo Económico)",
+  "how_to_read": "Puerto Rico: 6,709 en 2017 y 7,493 en 2022. En 2022 los más altos son San Juan (4,643), Cataño (1,545) y Caguas (514). 7 de los 78 municipios tienen cifra para 2022 y 5 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "bcf6b327",
+   "how_to_read": "f6eadd4d"
+  }
+ },
+ "econ_census.ecn_sales_55": {
+  "name": "Ventas: Gerencia de compañías (Censo Económico)",
+  "how_to_read": "Puerto Rico: $1.0 mil millones en 2017 y $1.9 mil millones en 2022. En 2022 los más altos son San Juan ($1.6 mil millones), Caguas ($127.5 millones) y Guaynabo ($78.7 millones). 7 de los 78 municipios tienen cifra para 2022 y 5 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "96cee3cd",
+   "how_to_read": "ca173aca"
+  }
+ },
+ "econ_census.ecn_estab_56": {
+  "name": "Establecimientos: Servicios administrativos, de apoyo y de manejo de desperdicios (Censo Económico)",
+  "how_to_read": "Puerto Rico: 1,884 en 2017 y 2,047 en 2022. En 2022 los más altos son San Juan (592), Guaynabo (157) y Bayamón (142). 68 de los 78 municipios tienen cifra para 2022 y 61 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "2715a2e3",
+   "how_to_read": "eb0b316a"
+  }
+ },
+ "econ_census.ecn_emp_56": {
+  "name": "Empleados: Servicios administrativos, de apoyo y de manejo de desperdicios (Censo Económico)",
+  "how_to_read": "Puerto Rico: 74,461 en 2017 y 83,437 en 2022. En 2022 los más altos son San Juan (27,457), Guaynabo (9,565) y Carolina (8,253). 68 de los 78 municipios tienen cifra para 2022 y 59 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "ee7bce4f",
+   "how_to_read": "dedbc838"
+  }
+ },
+ "econ_census.ecn_sales_56": {
+  "name": "Ventas: Servicios administrativos, de apoyo y de manejo de desperdicios (Censo Económico)",
+  "how_to_read": "Puerto Rico: $3.2 mil millones en 2017 y $4.3 mil millones en 2022. En 2022 los más altos son San Juan ($1.4 mil millones), Guaynabo ($424.8 millones) y Carolina ($228.8 millones). 68 de los 78 municipios tienen cifra para 2022 y 59 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "824565b5",
+   "how_to_read": "10886b40"
+  }
+ },
+ "econ_census.ecn_estab_61": {
+  "name": "Establecimientos: Servicios educativos (Censo Económico)",
+  "how_to_read": "Puerto Rico: 482 en 2017 y 534 en 2022. En 2022 los más altos son San Juan (163), Bayamón (40) y Guaynabo (35). 32 de los 78 municipios tienen cifra para 2022 y 30 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "94b3eaa8",
+   "how_to_read": "afb7a840"
+  }
+ },
+ "econ_census.ecn_emp_61": {
+  "name": "Empleados: Servicios educativos (Censo Económico)",
+  "how_to_read": "Puerto Rico: 9,443 en 2017 y 9,170 en 2022. En 2022 los más altos son San Juan (2,581), Caguas (984) y Bayamón (790). 32 de los 78 municipios tienen cifra para 2022 y 27 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "1e252a2e",
+   "how_to_read": "91b4a4ab"
+  }
+ },
+ "econ_census.ecn_sales_61": {
+  "name": "Ventas: Servicios educativos (Censo Económico)",
+  "how_to_read": "Puerto Rico: $418.3 millones en 2017 y $578.5 millones en 2022. En 2022 los más altos son San Juan ($199.6 millones), Caguas ($75.6 millones) y Bayamón ($46.9 millones). 32 de los 78 municipios tienen cifra para 2022 y 27 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "25e2f54c",
+   "how_to_read": "7d6a857a"
+  }
+ },
+ "econ_census.ecn_estab_62": {
+  "name": "Establecimientos: Cuidado de la salud y asistencia social (Censo Económico)",
+  "how_to_read": "Puerto Rico: 7,738 en 2017 y 8,237 en 2022. En 2022 los más altos son San Juan (1,583), Bayamón (603) y Ponce (528). 77 de los 78 municipios tienen cifra para 2022 y 77 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "133b66c3",
+   "how_to_read": "34636720"
+  }
+ },
+ "econ_census.ecn_emp_62": {
+  "name": "Empleados: Cuidado de la salud y asistencia social (Censo Económico)",
+  "how_to_read": "Puerto Rico: 84,933 en 2017 y 92,744 en 2022. En 2022 los más altos son San Juan (19,965), Ponce (7,167) y Bayamón (6,363). 77 de los 78 municipios tienen cifra para 2022 y 77 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "30eba57c",
+   "how_to_read": "64bdd764"
+  }
+ },
+ "econ_census.ecn_sales_62": {
+  "name": "Ventas: Cuidado de la salud y asistencia social (Censo Económico)",
+  "how_to_read": "Puerto Rico: $7.9 mil millones en 2017 y $10.7 mil millones en 2022. En 2022 los más altos son San Juan ($2.7 mil millones), Ponce ($898.6 millones) y Bayamón ($725.5 millones). 77 de los 78 municipios tienen cifra para 2022 y 77 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "60eee280",
+   "how_to_read": "b27340d3"
+  }
+ },
+ "econ_census.ecn_estab_71": {
+  "name": "Establecimientos: Artes, entretenimiento y recreación (Censo Económico)",
+  "how_to_read": "Puerto Rico: 458 en 2017 y 506 en 2022. En 2022 los más altos son San Juan (150), Guaynabo (36) y Caguas (28). 38 de los 78 municipios tienen cifra para 2022 y 36 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "b835940b",
+   "how_to_read": "c0fde3ff"
+  }
+ },
+ "econ_census.ecn_emp_71": {
+  "name": "Empleados: Artes, entretenimiento y recreación (Censo Económico)",
+  "how_to_read": "Puerto Rico: 3,811 en 2017 y 4,319 en 2022. En 2022 los más altos son San Juan (1,303), Carolina (375) y Canóvanas (327). 38 de los 78 municipios tienen cifra para 2022 y 33 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "864aca4d",
+   "how_to_read": "1bd5123f"
+  }
+ },
+ "econ_census.ecn_sales_71": {
+  "name": "Ventas: Artes, entretenimiento y recreación (Censo Económico)",
+  "how_to_read": "Puerto Rico: $299.6 millones en 2017 y $1.3 mil millones en 2022. En 2022 los más altos son San Juan ($880.4 millones), Ponce ($49.5 millones) y Fajardo ($48.0 millones). 38 de los 78 municipios tienen cifra para 2022 y 33 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "31e12dfe",
+   "how_to_read": "79b46d50"
+  }
+ },
+ "econ_census.ecn_estab_72": {
+  "name": "Establecimientos: Alojamiento y servicios de comida (Censo Económico)",
+  "how_to_read": "Puerto Rico: 4,758 en 2017 y 5,744 en 2022. En 2022 los más altos son San Juan (1,178), Bayamón (322) y Carolina (286). Los 78 municipios tienen cifra en ambos años.",
+  "_en": {
+   "name": "2a6eddc1",
+   "how_to_read": "8bd9fe6b"
+  }
+ },
+ "econ_census.ecn_emp_72": {
+  "name": "Empleados: Alojamiento y servicios de comida (Censo Económico)",
+  "how_to_read": "Puerto Rico: 82,815 en 2017 y 83,920 en 2022. En 2022 los más altos son San Juan (20,862), Carolina (5,726) y Bayamón (4,833). Los 78 municipios tienen cifra en ambos años.",
+  "_en": {
+   "name": "497f2ded",
+   "how_to_read": "2bfad0ef"
+  }
+ },
+ "econ_census.ecn_sales_72": {
+  "name": "Ventas: Alojamiento y servicios de comida (Censo Económico)",
+  "how_to_read": "Puerto Rico: $4.3 mil millones en 2017 y $5.8 mil millones en 2022. En 2022 los más altos son San Juan ($1.7 mil millones), Carolina ($453.4 millones) y Bayamón ($349.4 millones). Los 78 municipios tienen cifra en ambos años. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "99a6a4b8",
+   "how_to_read": "ee22c696"
+  }
+ },
+ "econ_census.ecn_estab_81": {
+  "name": "Establecimientos: Otros servicios (excepto administración pública) (Censo Económico)",
+  "how_to_read": "Puerto Rico: 2,497 en 2017 y 2,803 en 2022. En 2022 los más altos son San Juan (690), Bayamón (197) y Ponce (161). 74 de los 78 municipios tienen cifra para 2022 y 72 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "cd1ca5fa",
+   "how_to_read": "9aa70b1e"
+  }
+ },
+ "econ_census.ecn_emp_81": {
+  "name": "Empleados: Otros servicios (excepto administración pública) (Censo Económico)",
+  "how_to_read": "Puerto Rico: 13,125 en 2017 y 14,165 en 2022. En 2022 los más altos son San Juan (4,196), Bayamón (1,095) y Guaynabo (931). 74 de los 78 municipios tienen cifra para 2022 y 72 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna.",
+  "_en": {
+   "name": "91db3d86",
+   "how_to_read": "19fbf14b"
+  }
+ },
+ "econ_census.ecn_sales_81": {
+  "name": "Ventas: Otros servicios (excepto administración pública) (Censo Económico)",
+  "how_to_read": "Puerto Rico: $1.1 mil millones en 2017 y $1.7 mil millones en 2022. En 2022 los más altos son San Juan ($694.6 millones), Bayamón ($126.1 millones) y Guaynabo ($110.1 millones). 74 de los 78 municipios tienen cifra para 2022 y 72 para 2017; los demás no muestran valor, lo que no es cero: el Negociado del Censo no publicó ninguna. Dólares de cada año censal, sin ajustar por inflación.",
+  "_en": {
+   "name": "e9d01689",
+   "how_to_read": "0af7510f"
   }
  }
 }

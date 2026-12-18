@@ -1670,6 +1670,7 @@
     "ases_beneficiarios",
     "ocpr_informes",
     "econ_census_2022",
+    "econ_census_2017",
     "ocpr_estadisticas",
     "dde_perfil_escolar"
    ],
@@ -7444,6 +7445,126 @@
    "note": "The corners (west, south, east, north), size and periods of landcover_surface_change.png, the classes with the hectares each gained (became_ha) and lost (was_ha), and the pairs of old and new class with their color. Built by landcover.py."
   },
   {
+   "id": "treeloss_series",
+   "file": "treeloss_series.json",
+   "title": {
+    "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
+    "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2001,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "hansen_gfc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "1 dataset for the 78 municipios and Puerto Rico (the key list ends with 72), one value a year from 2001: the pixels that lost their tree cover in the year as a share of the pixels with tree cover in 2000 (canopy of 30% or more). Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_barrio",
+   "file": "treeloss_barrio.json",
+   "title": {
+    "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+    "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m)"
+   },
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "period",
+    "first": 2001,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "hansen_gfc",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "The dataset of treeloss_series.json for the 901 barrios, in the order of geo.ids (the crosswalk's). A barrio with less than 25 hectares of tree cover in 2000 has no value (noValueWhy). Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_surface_png",
+   "file": "treeloss_surface.png",
+   "title": {
+    "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change)",
+    "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "hansen_gfc"
+   ],
+   "tier": "medium",
+   "note": "An indexed PNG with one color per year from 2001, transparent elsewhere; the color says the year most of the cell's loss happened. One cell per pixel. Mona, Monito and Desecheo are left out of the image. Built by treeloss.py."
+  },
+  {
+   "id": "treeloss_surface",
+   "file": "treeloss_surface.json",
+   "title": {
+    "en": "Tree cover loss image: its corners, size, years and periods",
+    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+   },
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "hansen_gfc"
+   ],
+   "tier": "small",
+   "note": "The corners (west, south, east, north), size and pixel size of treeloss_surface.png, its years (color and pixels drawn) and the legend's periods with the share of the tree cover of 2000 lost in each. Built by treeloss.py."
+  },
+  {
    "id": "inflation",
    "file": "inflation.json",
    "title": {
@@ -9113,6 +9234,88 @@
    "review": []
   },
   {
+   "id": "crece_munis",
+   "file": "crece_munis.geojson",
+   "title": {
+    "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer",
+    "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "dde_perfil_escolar"
+   ],
+   "licence_class": "unstated",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "One polygon per municipio (78): g (GEOID), m (municipio) and the percent of public school students at proficient or above on CRECE in the school year 2024-25 (stored as 2025), all tested grades together: sp (Spanish), ma (math), en (English), sc (science). The same shares as the crece_* series of economy_series.json; notes.island_pct gives Puerto Rico's share and notes.above_island how many municipios are above it. Outlines of municipios.geojson to 4 decimals: for drawing only. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer crece). Built by crece_layers.py; docs/crece-layer.md.",
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "opened": "2026-12-17",
+     "owner": "legal-reviewer",
+     "due": "2027-03-10",
+     "fields": [
+      "features"
+     ],
+     "note": "The same CRECE shares as economy_series.json (crece_spanish_pct, crece_math_pct, crece_english_pct, crece_science_pct), joined to the municipios' outlines; this file follows that open license review: the Department of Education's school profile site states no reuse terms.",
+     "summary": {
+      "en": "license review of the CRECE results by municipio (no reuse terms stated); follows the review of economy_series.json",
+      "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización); sigue la revisión de economy_series.json"
+     }
+    }
+   ]
+  },
+  {
+   "id": "hmda_tracts",
+   "file": "hmda_tracts.geojson",
+   "title": {
+    "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+    "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa"
+   },
+   "domains": [
+    "housing",
+    "economy"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:g",
+    "boundary_year": 2020,
+    "joins_to": "tract"
+   },
+   "time": {
+    "type": "period",
+    "first": 2022,
+    "last": 2025
+   },
+   "sources": [
+    "hmda",
+    "acs5",
+    "census_cartographic",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "medium",
+   "published": "2026-12",
+   "review": [],
+   "note": "One polygon per census tract with an outline (939): g (tract GEOID), m (municipio), hh (households, ACS 2020-2024, from tract_layers.geojson) and, for the HMDA years 2022 to 2025 together (the years whose rows carry 2020 tracts): n (home loans made; loans bought from another lender left out), np (of them, loans to buy a home), ln and pu (the same a year per 1,000 households), am (average amount of a loan made, US dollars, to $1,000) and dn (share of decided applications denied, %). Nothing under 10 (decision 107; the decision log's H8): n, ln and am are null under 10 loans made, np and pu under 10 home purchase loans, dn under 10 decided applications. Loans whose tract has no outline (water tracts, 96 in 2022-2025) or no tract (132) are counted in notes only, so the tracts and the notes add up to credit_series.json's Puerto Rico loans made. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer tractloans). Built by hmda_tracts.py; docs/hmda-tracts.md."
+  },
+  {
    "id": "closed_schools",
    "file": "closed_schools.geojson",
    "title": {
@@ -9143,6 +9346,101 @@
    "published": "2026-12",
    "note": "One point per public school that the NCES directory lists as open in at least one school year from 2010-11 and does not list as open in 2024-25 (650), at the last point the directory gave it: name as NCES writes it, municipio, geoid, last (the last year it was open; 2016 is school year 2016-17), students and grades in that year, nces (its NCES id) and now (y when a school open in 2024-25 stands within 100 m: 48). A school that changed its NCES id appears as closed. No address or contact fields. Built by closed_schools.py from the directory cache of facility_exposure.py; docs/closed-schools.md.",
    "review": []
+  },
+  {
+   "id": "ag_regions",
+   "file": "ag_regions.json",
+   "title": {
+    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+   },
+   "domains": [
+    "economy.agriculture"
+   ],
+   "geography": {
+    "level": "none",
+    "key": null
+   },
+   "time": {
+    "type": "point",
+    "first": 2018,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "usda_agcensus_pr"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Tables 44 to 78 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
+  },
+  {
+   "id": "econ_census_series",
+   "file": "econ_census_series.json",
+   "title": {
+    "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "point",
+    "first": 2017,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "econ_census_2022",
+    "econ_census_2017"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Three figures (establishments with paid employees, their employees, their sales) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "review": []
+  },
+  {
+   "id": "beach_water",
+   "file": "beach_water.geojson",
+   "title": {
+    "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+    "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2025,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "wqp_pr_beach"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
   },
   {
    "id": "private_schools",

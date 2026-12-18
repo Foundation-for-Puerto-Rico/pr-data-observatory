@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-17",
+   "modified": "2026-12-18",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -302,6 +302,45 @@
        "downloadURL": "https://observatory.foundationpr.org/data/act60.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 12248,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#ag_regions",
+     "@type": "dcat:Dataset",
+     "identifier": "ag_regions",
+     "title": {
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+     },
+     "description": {
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture). 209 records and 15 fields.",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA). 209 registros y 15 campos."
+     },
+     "keyword": {
+      "en": [
+       "Agriculture"
+      ],
+      "es": [
+       "Agricultura"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usda_agcensus_pr"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/ag_regions.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 22087,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -647,6 +686,48 @@
        "downloadURL": "https://observatory.foundationpr.org/data/barrios.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 1094159,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_water",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_water",
+     "title": {
+      "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+      "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos"
+     },
+     "description": {
+      "en": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points. 35 records and 11 fields.",
+      "es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos. 35 registros y 11 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-wqp_pr_beach"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_water.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 12584,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -1806,6 +1887,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#crece_munis",
+     "@type": "dcat:Dataset",
+     "identifier": "crece_munis",
+     "title": {
+      "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer",
+      "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa"
+     },
+     "description": {
+      "en": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer. 78 records and 6 fields.",
+      "es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa. 78 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-dde_perfil_escolar"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/crece_munis.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 258819,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#credit_series",
      "@type": "dcat:Dataset",
      "identifier": "credit_series",
@@ -2314,6 +2435,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_series",
+     "@type": "dcat:Dataset",
+     "identifier": "econ_census_series",
+     "title": {
+      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+     },
+     "description": {
+      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 54 fields.",
+      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 54 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2017",
+      "endDate": "2022"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/econ_census_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 111956,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#economy_series",
      "@type": "dcat:Dataset",
      "identifier": "economy_series",
@@ -2346,8 +2512,8 @@
       ]
      },
      "issued": "2026-10-05",
-     "modified": "2026-12-11",
-     "version": "21",
+     "modified": "2026-12-17",
+     "version": "22",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2373,6 +2539,7 @@
       "https://observatory.foundationpr.org/dictionary.html#src-ases_beneficiarios",
       "https://observatory.foundationpr.org/dictionary.html#src-ocpr_informes",
       "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017",
       "https://observatory.foundationpr.org/dictionary.html#src-ocpr_estadisticas",
       "https://observatory.foundationpr.org/dictionary.html#src-dde_perfil_escolar"
      ],
@@ -2381,7 +2548,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/economy_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 932598,
+       "byteSize": 939165,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4360,6 +4527,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#hmda_tracts",
+     "@type": "dcat:Dataset",
+     "identifier": "hmda_tracts",
+     "title": {
+      "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+      "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa"
+     },
+     "description": {
+      "en": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer. 939 records and 9 fields.",
+      "es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa. 939 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Housing",
+       "Economy"
+      ],
+      "es": [
+       "Vivienda",
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hmda",
+      "https://observatory.foundationpr.org/dictionary.html#src-acs5",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_cartographic",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/hmda_tracts.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 1220606,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#housing",
      "@type": "dcat:Dataset",
      "identifier": "housing",
@@ -5497,7 +5709,7 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-17",
+     "modified": "2026-12-18",
      "version": "21",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
@@ -8887,8 +9099,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-17",
-     "version": "23",
+     "modified": "2026-12-18",
+     "version": "24",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9035,6 +9247,182 @@
        "downloadURL": "https://observatory.foundationpr.org/data/transport.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 1561501,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_barrio",
+     "title": {
+      "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m)"
+     },
+     "description": {
+      "en": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m). 20,600 records and 1 fields.",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m). 20,600 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2001",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 119385,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_series",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_series",
+     "title": {
+      "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)"
+     },
+     "description": {
+      "en": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m). 1,975 records and 1 fields.",
+      "es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m). 1,975 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2001",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 14453,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_surface",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_surface",
+     "title": {
+      "en": "Tree cover loss image: its corners, size, years and periods",
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+     },
+     "description": {
+      "en": "Tree cover loss image: its corners, size, years and periods. 1 records and 12 fields.",
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos. 1 registros y 12 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_surface.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 2302,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_surface_png",
+     "@type": "dcat:Dataset",
+     "identifier": "treeloss_surface_png",
+     "title": {
+      "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change)",
+      "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change)"
+     },
+     "description": {
+      "en": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change). 227,628 records and 1 fields.",
+      "es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change). 227,628 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas"
+      ],
+      "es": [
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-17",
+     "modified": "2026-12-17",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/treeloss_surface.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 175258,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10836,13 +11224,35 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "U.S. Census Bureau — 2017 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA1700BASIC01)"
+   },
+   "publisherName": "U.S. Census Bureau",
+   "page": "https://www.census.gov/data/tables/2017/econ/economic-census/puerto-rico.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain (U.S. Government work)"
+    },
+    "page": "https://www.census.gov/about/policies/citation.html"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The Census Bureau's census of businesses with paid employees: employees in the pay period that includes March 12, 2017, by the municipio where the establishment is. Farms, government and businesses with no employees are not in it. The QCEW also counts jobs where the work is done, every year; the two are separate collections."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
    "@type": "prov:Entity",
    "title": {
     "en": "U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01)"
    },
    "publisherName": "U.S. Census Bureau",
-   "page": "https://www.census.gov/programs-surveys/economic-census/year/2022/economic-census-2022/data/island-areas.html",
+   "page": "https://www.census.gov/data/tables/2022/econ/economic-census/puerto-rico.html",
    "rights": {
     "@type": "dcterms:RightsStatement",
     "label": {
@@ -11594,6 +12004,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The Cornell Lab of Ornithology's eBird Observation Dataset, which the Lab sends to GBIF once a year. The observatory reads GBIF's copy, under CC BY 4.0, and not the eBird API or the eBird Basic Dataset, which have their own non-commercial terms."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "University of Maryland — Hansen Global Forest Change 2000-2025, version 1.13"
+   },
+   "publisherName": "University of Maryland, with Google, USGS and NASA",
+   "page": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC BY 4.0; credit Source: Hansen/UMD/Google/USGS/NASA"
+    },
+    "page": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The University of Maryland's model, run on Landsat images of every year, marks the pixels of about 30 m that went from forest to not forest and the year it was detected. The observatory counts those with canopy cover of 30% or more in 2000 by barrio; it does not change a pixel."
     }
    }
   },
@@ -13291,6 +13723,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The Global Innovation Index database joins indicators that many other bodies publish. The observatory reads from it the values of other economies in 10 indicators, to place Puerto Rico's updated values among them."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wqp_pr_beach",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Puerto Rico beach monitoring program — enterococci results in the Water Quality Portal (organization PR_BEACH_WQX)"
+   },
+   "publisherName": "Programa de Monitoría de Playas y Notificación Pública (Junta de Calidad Ambiental, now at the Departamento de Recursos Naturales y Ambientales); served by the Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency",
+   "page": "https://www.waterqualitydata.us/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated. The portal says organizations submit data to EPA's Water Quality Exchange in order to make their data publicly accessible"
+    },
+    "page": "https://www.waterqualitydata.us/wqp_description/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "Puerto Rico's beach monitoring program takes the samples and reports the results under the organization PR_BEACH_WQX. The Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency serves them as the program submitted them, and the observatory reads them there. The program is the publisher of record."
     }
    }
   }

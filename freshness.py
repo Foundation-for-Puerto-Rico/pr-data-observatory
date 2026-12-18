@@ -154,6 +154,16 @@ def exists(http, url, ok):
     return True
 
 
+def answered(http, url):
+    """What the server said for an address, for the message of a failed check: the status, and where a redirect ended."""
+    try:
+        r = http.request("HEAD", url)
+    except ProbeError as e:
+        return str(e)
+    end = getattr(r, "url", url) or url
+    return f"HEAD {url} answered {r.status_code}" + (f" at {end}" if end != url else "")
+
+
 def probe(src, http, today=None, last=None):
     """The fingerprint of a source's latest release, as a string. `last` is the fingerprint of the previous run (a walk starts from it)."""
     p, today = src["probe"], today or date.today()
@@ -174,17 +184,26 @@ def probe(src, http, today=None, last=None):
             out.append(m.group(1))
         return " | ".join(out)
     if kind == "walk":
-        # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing
-        period = last if last and len(last) == len(p["start"]) and last > p["start"] else p["start"]
-        newest = None
-        for _ in range(24):
-            if not exists(http, fill(p["url"], period, today), p.get("ok")):
-                break
-            newest, period = period, step(period, p["step"])
-        else:
+        # forward from the newest period seen so far (or the period the observatory held when the schedule was written), until one is missing.
+        # "urls" lists more than one address for a period (EIA moves a month from xls/ to archive/xls/ when the next comes out): it exists if any answers.
+        # When the newest period seen is missing now (the Census Bureau showed a 2021-2025 file for a while in December 2026, then closed it), the walk
+        # starts again from the schedule's start, and the answer goes back: the report shows it as a change for a person to read.
+        urls = p.get("urls") or [p["url"]]
+
+        def walk(period):
+            newest = None
+            for _ in range(24):
+                if not any(exists(http, fill(u, period, today), p.get("ok")) for u in urls):
+                    return newest
+                newest, period = period, step(period, p["step"])
             raise ProbeError(f"24 periods in a row exist after {p['start']}: the check cannot tell the newest; look at the source")
+
+        from_last = bool(last and len(last) == len(p["start"]) and last > p["start"])
+        newest = walk(last if from_last else p["start"])
+        if newest is None and from_last:
+            newest = walk(p["start"])
         if newest is None:
-            raise ProbeError(f"even {p['start']} is missing: the address may have moved")
+            raise ProbeError(f"even {p['start']} is missing: the address may have moved ({answered(http, fill(urls[0], p['start'], today))})")
         return newest
     if kind == "json":
         vals = []

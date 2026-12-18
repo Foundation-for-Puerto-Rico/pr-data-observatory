@@ -1,27 +1,27 @@
 {
- "built": "2026-12-17",
+ "built": "2026-12-18",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 171161881,
+ "total_bytes": 173935180,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.163,
+ "used_fraction": 0.166,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 263,
-  "bytes": 171161881,
-  "records": 11576802,
-  "fields": 3253,
-  "values": 16189614,
-  "items": 1461,
-  "vertices": 4668171,
-  "counted_files": 218,
-  "documenting_items": 1010,
+  "files": 272,
+  "bytes": 173935180,
+  "records": 11828425,
+  "fields": 3363,
+  "values": 16457118,
+  "items": 1522,
+  "vertices": 4731853,
+  "counted_files": 227,
+  "documenting_items": 1071,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-17"
+  "last_updated": "2026-12-18"
  },
  "history": [
   {
@@ -566,12 +566,21 @@
   },
   {
    "date": "2026-12-17",
-   "files": 263,
-   "bytes": 171161881,
-   "records": 11576802,
-   "fields": 3253,
-   "values": 16189614,
-   "items": 1461
+   "files": 272,
+   "bytes": 173934994,
+   "records": 11828425,
+   "fields": 3363,
+   "values": 16457118,
+   "items": 1522
+  },
+  {
+   "date": "2026-12-18",
+   "files": 272,
+   "bytes": 173935180,
+   "records": 11828425,
+   "fields": 3363,
+   "values": 16457118,
+   "items": 1522
   }
  ],
  "domain_names": {
@@ -873,6 +882,35 @@
    }
   },
   {
+   "file": "ag_regions.json",
+   "title": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
+   "bytes": 22087,
+   "gzip_bytes": 6229,
+   "loaded_by": [],
+   "title_es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)",
+   "domains": [
+    "economy.agriculture"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "none",
+   "time": "point",
+   "built": "2026-12-14",
+   "kind": "data",
+   "records": 209,
+   "fields": 15,
+   "values": 2203,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "agriculture_series.json",
    "title": "Farms, land in farms, sales and farm operators by municipio (USDA 2022 Census of Agriculture)",
    "bytes": 37323,
@@ -1170,6 +1208,44 @@
       "id": "muni_gtfs",
       "en": "municipal GTFS feeds",
       "es": "GTFS municipales"
+     }
+    ]
+   }
+  },
+  {
+   "file": "beach_water.geojson",
+   "title": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
+   "bytes": 12584,
+   "gzip_bytes": 2257,
+   "loaded_by": [],
+   "title_es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos",
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "point",
+   "time": "period",
+   "kind": "data",
+   "records": 35,
+   "fields": 11,
+   "values": 385,
+   "vertices": 35,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "unstated",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "wqp_pr_beach",
+      "en": "Puerto Rico beach program, Water Quality Portal",
+      "es": "Programa de playas de Puerto Rico, Water Quality Portal"
      }
     ]
    }
@@ -1645,8 +1721,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 37119,
-   "gzip_bytes": 11072,
+   "bytes": 37803,
+   "gzip_bytes": 11229,
    "loaded_by": [
     {
      "route": "map",
@@ -1680,8 +1756,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-17",
-   "versions": 501,
+   "last_updated": "2026-12-18",
+   "versions": 513,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1705,8 +1781,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 35458,
-   "gzip_bytes": 8791,
+   "bytes": 37084,
+   "gzip_bytes": 9043,
    "loaded_by": [
     {
      "route": "profile",
@@ -1729,7 +1805,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-17",
-   "versions": 57,
+   "versions": 62,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1739,8 +1815,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 175514,
-   "gzip_bytes": 45118,
+   "bytes": 175468,
+   "gzip_bytes": 45117,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1751,7 +1827,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1183,
+   "items": 1181,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1759,7 +1835,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 122,
+   "versions": 124,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1769,8 +1845,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 340274,
-   "gzip_bytes": 58943,
+   "bytes": 354684,
+   "gzip_bytes": 60315,
    "loaded_by": [
     {
      "route": "data",
@@ -1786,7 +1862,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1339,
+   "items": 1400,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1794,7 +1870,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 150,
+   "versions": 155,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2363,6 +2439,58 @@
    }
   },
   {
+   "file": "crece_munis.geojson",
+   "title": "CRECE test results by municipio: students proficient in Spanish, math, English and science, 2024-25, map layer",
+   "bytes": 258819,
+   "gzip_bytes": 67069,
+   "loaded_by": [],
+   "title_es": "Resultados de las pruebas CRECE por municipio: estudiantes proficientes en español, matemáticas, inglés y ciencias, 2024-25, capa del mapa",
+   "domains": [
+    "education"
+   ],
+   "licence_class": "unstated",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 78,
+   "fields": 6,
+   "values": 468,
+   "vertices": 13133,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "open",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "dde_perfil_escolar",
+      "en": "Puerto Rico Department of Education school profile (CRECE)",
+      "es": "Perfil Escolar del Departamento de Educación de Puerto Rico (CRECE)"
+     }
+    ],
+    "open": [
+     {
+      "type": "licence",
+      "summary": {
+       "en": "license review of the CRECE results by municipio (no reuse terms stated); follows the review of economy_series.json",
+       "es": "revisión de licencia de los resultados de CRECE por municipio (no se indican términos de reutilización); sigue la revisión de economy_series.json"
+      },
+      "opened": "2026-12-17",
+      "owner": "legal-reviewer",
+      "due": "2027-03-10"
+     }
+    ]
+   },
+   "map": {
+    "l": "crece"
+   }
+  },
+  {
    "file": "credit_series.json",
    "title": "Insured bank offices and deposits (2000-2026) and home loans made and denied (2018-2025), by municipio and year (FDIC Summary of Deposits; HMDA)",
    "bytes": 47080,
@@ -2409,8 +2537,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 87433,
-   "gzip_bytes": 22671,
+   "bytes": 89028,
+   "gzip_bytes": 23063,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2426,8 +2554,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-17",
-   "versions": 22,
+   "last_updated": "2026-12-18",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2666,8 +2794,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 175592,
-   "gzip_bytes": 35775,
+   "bytes": 189347,
+   "gzip_bytes": 37427,
    "loaded_by": [
     {
      "route": "governance",
@@ -2693,7 +2821,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-17",
-   "versions": 29,
+   "versions": 31,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2703,8 +2831,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1147317,
-   "gzip_bytes": 98535,
+   "bytes": 1283177,
+   "gzip_bytes": 104763,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2721,7 +2849,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-17",
-   "versions": 17,
+   "versions": 18,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2731,8 +2859,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 21916,
-   "gzip_bytes": 6798,
+   "bytes": 22010,
+   "gzip_bytes": 6810,
    "loaded_by": [
     {
      "route": "governance",
@@ -2757,8 +2885,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-16",
-   "versions": 28,
+   "last_updated": "2026-12-17",
+   "versions": 33,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2858,8 +2986,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 6906682,
-   "gzip_bytes": 1476961,
+   "bytes": 7191215,
+   "gzip_bytes": 1499971,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2869,16 +2997,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
-   "items": 1461,
+   "built": "2026-12-18",
+   "items": 1522,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-17",
-   "versions": 369,
+   "last_updated": "2026-12-18",
+   "versions": 379,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2946,8 +3074,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 924709,
-   "gzip_bytes": 177187,
+   "bytes": 1117988,
+   "gzip_bytes": 185746,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -2957,15 +3085,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 278,
+   "items": 333,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-16",
-   "versions": 50,
+   "last_updated": "2026-12-17",
+   "versions": 51,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2975,8 +3103,8 @@
   {
    "file": "dictionary_detail_economy_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Economy domain, read when one is opened",
-   "bytes": 115488,
-   "gzip_bytes": 24580,
+   "bytes": 135357,
+   "gzip_bytes": 26980,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Economía, que se lee al abrir una",
    "domains": [
@@ -2986,42 +3114,13 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 196,
+   "items": 251,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-16",
-   "versions": 22,
-   "documented_by": 0,
-   "review": {
-    "status": "none",
-    "flags": []
-   }
-  },
-  {
-   "file": "dictionary_detail_education.json",
-   "title": "Data dictionary page: the full entries of the Education domain, read when one is opened",
-   "bytes": 101079,
-   "gzip_bytes": 18569,
-   "loaded_by": [],
-   "title_es": "Página del diccionario de datos: las entradas completas del dominio Educación, que se leen al abrir una",
-   "domains": [
-    "system.docs"
-   ],
-   "licence_class": "own",
-   "tier": "medium",
-   "geography": "none",
-   "time": "snapshot",
-   "items": 40,
-   "kind": "documentation",
-   "records": null,
-   "fields": null,
-   "values": null,
-   "vertices": null,
-   "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
    "versions": 23,
    "documented_by": 0,
@@ -3031,10 +3130,39 @@
    }
   },
   {
+   "file": "dictionary_detail_education.json",
+   "title": "Data dictionary page: the full entries of the Education domain, read when one is opened",
+   "bytes": 103874,
+   "gzip_bytes": 19417,
+   "loaded_by": [],
+   "title_es": "Página del diccionario de datos: las entradas completas del dominio Educación, que se leen al abrir una",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "medium",
+   "geography": "none",
+   "time": "snapshot",
+   "items": 41,
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-10-18",
+   "last_updated": "2026-12-17",
+   "versions": 24,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "dictionary_detail_education_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Education domain, read when one is opened",
-   "bytes": 5175,
-   "gzip_bytes": 1877,
+   "bytes": 5870,
+   "gzip_bytes": 2076,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Educación, que se lee al abrir una",
    "domains": [
@@ -3044,15 +3172,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 12,
+   "items": 13,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-16",
-   "versions": 6,
+   "last_updated": "2026-12-17",
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3062,8 +3190,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 321932,
-   "gzip_bytes": 64080,
+   "bytes": 330286,
+   "gzip_bytes": 66600,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3073,7 +3201,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 124,
+   "items": 127,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3081,7 +3209,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-17",
-   "versions": 41,
+   "versions": 43,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3091,8 +3219,8 @@
   {
    "file": "dictionary_detail_environment_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Environment and climate domain, read when one is opened",
-   "bytes": 22918,
-   "gzip_bytes": 6031,
+   "bytes": 23388,
+   "gzip_bytes": 6226,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Ambiente y clima, que se lee al abrir una",
    "domains": [
@@ -3102,7 +3230,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 80,
+   "items": 81,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3110,7 +3238,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-17",
-   "versions": 21,
+   "versions": 22,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3236,8 +3364,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 321709,
-   "gzip_bytes": 61534,
+   "bytes": 325602,
+   "gzip_bytes": 62635,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -3247,15 +3375,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 91,
+   "items": 92,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-16",
-   "versions": 28,
+   "last_updated": "2026-12-17",
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3265,8 +3393,8 @@
   {
    "file": "dictionary_detail_housing_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Housing domain, read when one is opened",
-   "bytes": 31637,
-   "gzip_bytes": 8580,
+   "bytes": 32251,
+   "gzip_bytes": 8798,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Vivienda, que se lee al abrir una",
    "domains": [
@@ -3276,15 +3404,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 74,
+   "items": 75,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-14",
-   "versions": 12,
+   "last_updated": "2026-12-17",
+   "versions": 13,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3294,8 +3422,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 566777,
-   "gzip_bytes": 138617,
+   "bytes": 569414,
+   "gzip_bytes": 139386,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3305,15 +3433,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 243,
+   "items": 244,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 51,
+   "last_updated": "2026-12-18",
+   "versions": 52,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3468,8 +3596,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 903972,
-   "gzip_bytes": 246886,
+   "bytes": 904845,
+   "gzip_bytes": 247102,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3486,8 +3614,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 168,
+   "last_updated": "2026-12-18",
+   "versions": 174,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3526,8 +3654,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2388204,
-   "gzip_bytes": 533990,
+   "bytes": 2444609,
+   "gzip_bytes": 540151,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3542,16 +3670,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
-   "items": 1461,
+   "built": "2026-12-18",
+   "items": 1522,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 282,
+   "last_updated": "2026-12-18",
+   "versions": 288,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3561,8 +3689,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 514656,
-   "gzip_bytes": 142510,
+   "bytes": 529163,
+   "gzip_bytes": 144391,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3577,15 +3705,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 140,
+   "last_updated": "2026-12-18",
+   "versions": 144,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3596,7 +3724,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1538,
-   "gzip_bytes": 592,
+   "gzip_bytes": 593,
    "loaded_by": [
     {
      "route": "governance",
@@ -3611,7 +3739,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3619,7 +3747,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 207,
+   "versions": 212,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3629,8 +3757,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1571174,
-   "gzip_bytes": 413777,
+   "bytes": 1639819,
+   "gzip_bytes": 420737,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3645,15 +3773,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 119,
+   "last_updated": "2026-12-18",
+   "versions": 126,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3736,10 +3864,48 @@
    }
   },
   {
+   "file": "econ_census_series.json",
+   "title": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+   "bytes": 111956,
+   "gzip_bytes": 19449,
+   "loaded_by": [],
+   "title_es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)",
+   "domains": [
+    "economy"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "point",
+   "datasets": 54,
+   "years": [
+    2017,
+    2022
+   ],
+   "built": "2026-12-14",
+   "kind": "data",
+   "records": 158,
+   "fields": 54,
+   "values": 5793,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 54,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "ecn_emp_72",
+    "n": 54
+   }
+  },
+  {
    "file": "economy_series.json",
    "title": "Economy, public-money and public-safety variables by year, 78 municipalities (BLS, Census, USAspending, FEMA, Federal Audit Clearinghouse, CDFI Fund, CRIM, ASES, Comptroller, Police)",
-   "bytes": 932598,
-   "gzip_bytes": 321020,
+   "bytes": 939165,
+   "gzip_bytes": 322443,
    "loaded_by": [
     {
      "route": "profile",
@@ -3773,11 +3939,11 @@
    "kind": "data",
    "records": 3948,
    "fields": 142,
-   "values": 116930,
+   "values": 117240,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-11",
-   "versions": 21,
+   "last_updated": "2026-12-17",
+   "versions": 22,
    "documented_by": 124,
    "review": {
     "status": "open",
@@ -3970,6 +4136,10 @@
     {
      "route": "energy",
      "when": "first"
+    },
+    {
+     "route": "power",
+     "when": "first"
     }
    ],
    "title_es": "Energía en Puerto Rico (datos del Área de conocimiento)",
@@ -3991,7 +4161,7 @@
    "first_published": "2026-11-14",
    "last_updated": "2026-12-14",
    "versions": 5,
-   "documented_by": 1,
+   "documented_by": 2,
    "review": {
     "status": "unstated",
     "flags": [
@@ -5248,7 +5418,7 @@
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
    "bytes": 249784,
-   "gzip_bytes": 85842,
+   "gzip_bytes": 85845,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5264,8 +5434,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-16",
-   "versions": 136,
+   "last_updated": "2026-12-17",
+   "versions": 137,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5276,7 +5446,7 @@
    "file": "glossary_defs_es.json",
    "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
    "bytes": 270412,
-   "gzip_bytes": 95213,
+   "gzip_bytes": 95216,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
@@ -5292,8 +5462,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-16",
-   "versions": 136,
+   "last_updated": "2026-12-17",
+   "versions": 137,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5508,6 +5678,10 @@
     },
     {
      "route": "datamgmt",
+     "when": "later"
+    },
+    {
+     "route": "power",
      "when": "later"
     }
    ],
@@ -6017,6 +6191,38 @@
    },
    "map": {
     "l": "historic"
+   }
+  },
+  {
+   "file": "hmda_tracts.geojson",
+   "title": "Home loans made and denied by census tract, 2022-2025 together (HMDA), map layer",
+   "bytes": 1220606,
+   "gzip_bytes": 269738,
+   "loaded_by": [],
+   "title_es": "Préstamos hipotecarios otorgados y denegados por sector censal, 2022-2025 en conjunto (HMDA), capa del mapa",
+   "domains": [
+    "housing",
+    "economy"
+   ],
+   "licence_class": "open",
+   "tier": "medium",
+   "geography": "polygon",
+   "time": "period",
+   "kind": "data",
+   "records": 939,
+   "fields": 9,
+   "values": 8012,
+   "vertices": 50514,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "tractloans"
    }
   },
   {
@@ -6930,8 +7136,8 @@
   {
    "file": "licences.json",
    "title": "Licenses and reuse of the sources with conditions",
-   "bytes": 50894,
-   "gzip_bytes": 14519,
+   "bytes": 51534,
+   "gzip_bytes": 14739,
    "loaded_by": [
     {
      "route": "governance",
@@ -6952,8 +7158,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-16",
-   "versions": 5,
+   "last_updated": "2026-12-17",
+   "versions": 7,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7056,7 +7262,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4807,
+   "gzip_bytes": 4808,
    "loaded_by": [
     {
      "route": "map",
@@ -7097,7 +7303,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-17",
+   "last_updated": "2026-12-18",
    "versions": 23,
    "documented_by": 24,
    "review": {
@@ -7212,7 +7418,7 @@
    "values": 7418,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-17",
+   "last_updated": "2026-12-18",
    "versions": 21,
    "documented_by": 95,
    "review": {
@@ -7752,7 +7958,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 98558,
-   "gzip_bytes": 18698,
+   "gzip_bytes": 18699,
    "loaded_by": [
     {
      "route": "map",
@@ -7767,7 +7973,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "data",
    "records": 484,
    "fields": 38,
@@ -8914,8 +9120,8 @@
   {
    "file": "series_counts.json",
    "title": "What each series of the map counts",
-   "bytes": 14157,
-   "gzip_bytes": 3568,
+   "bytes": 15201,
+   "gzip_bytes": 3704,
    "loaded_by": [],
    "title_es": "Qué cuenta cada serie del mapa",
    "domains": [
@@ -8931,8 +9137,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-15",
-   "last_updated": "2026-12-15",
-   "versions": 1,
+   "last_updated": "2026-12-17",
+   "versions": 2,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -10438,7 +10644,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25801,
+   "gzip_bytes": 25800,
    "loaded_by": [
     {
      "route": "treach",
@@ -10453,15 +10659,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-17",
-   "versions": 23,
+   "last_updated": "2026-12-18",
+   "versions": 24,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10592,6 +10798,152 @@
       "es": "GTFS municipales"
      }
     ]
+   }
+  },
+  {
+   "file": "treeloss_barrio.json",
+   "title": "Tree cover lost each year since 2001, by barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+   "bytes": 119385,
+   "gzip_bytes": 29484,
+   "loaded_by": [],
+   "title_es": "Cobertura arbórea perdida cada año desde 2001, por barrio, 901 barrios (Hansen Global Forest Change, 30 m)",
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "barrio",
+   "time": "period",
+   "datasets": 1,
+   "years": [
+    2001,
+    2025
+   ],
+   "built": "2026-12-16",
+   "kind": "data",
+   "records": 20600,
+   "fields": 1,
+   "values": 20600,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "tcl_year_pct",
+    "n": 1
+   }
+  },
+  {
+   "file": "treeloss_series.json",
+   "title": "Tree cover lost each year since 2001, by municipio (Hansen Global Forest Change, 30 m)",
+   "bytes": 14453,
+   "gzip_bytes": 4965,
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
+   "title_es": "Cobertura arbórea perdida cada año desde 2001, por municipio (Hansen Global Forest Change, 30 m)",
+   "domains": [
+    "environment.land",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "period",
+   "datasets": 1,
+   "years": [
+    2001,
+    2025
+   ],
+   "built": "2026-12-16",
+   "kind": "data",
+   "records": 1975,
+   "fields": 1,
+   "values": 1975,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "tcl_year_pct",
+    "n": 1
+   }
+  },
+  {
+   "file": "treeloss_surface.json",
+   "title": "Tree cover loss image: its corners, size, years and periods",
+   "bytes": 2302,
+   "gzip_bytes": 851,
+   "loaded_by": [],
+   "title_es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos",
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "built": "2026-12-16",
+   "kind": "data",
+   "records": 1,
+   "fields": 12,
+   "values": 130,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "treeloss"
+   }
+  },
+  {
+   "file": "treeloss_surface.png",
+   "title": "Tree cover loss image: the 60 m cells where at least half of the land lost its tree cover, by year, as one Web Mercator picture (Hansen Global Forest Change)",
+   "bytes": 175258,
+   "gzip_bytes": 174058,
+   "loaded_by": [],
+   "title_es": "Imagen de la pérdida de cobertura arbórea: las celdas de 60 m donde al menos la mitad del terreno perdió su cobertura arbórea, por año, en una sola imagen Web Mercator (Hansen Global Forest Change)",
+   "domains": [
+    "environment.land"
+   ],
+   "licence_class": "open",
+   "tier": "medium",
+   "geography": "raster",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 227628,
+   "fields": 1,
+   "values": 227628,
+   "vertices": null,
+   "first_published": "2026-12-17",
+   "last_updated": "2026-12-17",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "treeloss"
    }
   },
   {
@@ -11117,8 +11469,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 250150,
-   "gzip_bytes": 73296,
+   "bytes": 252201,
+   "gzip_bytes": 74094,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11136,7 +11488,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-17",
-   "versions": 93,
+   "versions": 97,
    "documented_by": 3,
    "review": {
     "status": "none",

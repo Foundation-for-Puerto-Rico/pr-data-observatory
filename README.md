@@ -4,6 +4,8 @@ A living, open model of Puerto Rico: a central hub that collects, curates and sh
 
 The fields ("domains") are defined in `dictionary_src/domains.json` and grow as data are added; `docs/domains.md` lists the current set.
 
+**What comes next.** `docs/roadmap.md` is the development plan: data expansion, plans and studies as a source, data governance (standards, harmonization and automated updates) and interactive visualizations in the Knowledge Areas. Each item says where it stands, where to start and when it is done, so any developer can pick one up.
+
 **About "HANDOFF decision N".** This README, the guides in `docs/` and comments in the code cite numbered decisions in `HANDOFF.md`. That file is Foundation for Puerto Rico's internal decision log and is not part of this repository. What each decision changed is described where it is cited and in the guides in `docs/`.
 
 # Observatorio de Datos de PR (PR Data Observatory)
@@ -11,6 +13,8 @@ The fields ("domains") are defined in `dictionary_src/domains.json` and grow as 
 Un modelo abierto y gratuito de Puerto Rico. Reúne información pública de muchos campos en un mismo mapa y una misma línea de tiempo, para que pueda compararla y combinarla: el alquiler frente al ingreso, las zonas inundables frente a dónde vive la gente, el acceso a transporte frente a los empleos y cómo ha cambiado cada cosa. Creado por Foundation for Puerto Rico como herramienta para el uso y beneficio del público. Solo datos abiertos y públicos. El sitio no necesita claves de API ni cuentas; la compilación usa una cuenta gratuita de NASA Earthdata, para las luces nocturnas, guardada solo como secreto de GitHub (decisión 75 de HANDOFF; nueve fuentes no declaran licencia: el diccionario dice cuáles). No se publican datos personales a sabiendas; los lugares incluyen el nombre, la dirección y el sitio web de cada negocio tal como los publica Overture Maps, y hay una revisión abierta de esos campos (`HANDOFF.md`, decisión 19).
 
 **Sobre "decisión N de HANDOFF".** Este README, las guías en `docs/` y los comentarios del código citan decisiones numeradas de `HANDOFF.md`. Ese archivo es la bitácora interna de decisiones de Foundation for Puerto Rico y no forma parte de este repositorio. Lo que cambió cada decisión se describe donde se cita y en las guías de `docs/`.
+
+**Lo que viene.** `docs/roadmap.md` es el plan de desarrollo: expansión de datos, planes y estudios como fuente, gobernanza de datos (estandarización, armonización y actualización automatizada) y visualizaciones interactivas en las Áreas de conocimiento. Cada renglón dice en qué está, por dónde empezar y cuándo está terminado, para que cualquier developer pueda tomarlo.
 
 **What it holds today** (it grows as data are added): tourism places (Overture Maps) · FEMA flood zones · NOAA sea level rise scenarios (live) · USGS protected areas · 2020 Census municipalities and population · mobility (ATI transit routes and stops, OpenStreetMap stops, stations, terminals, taxi stands, EV charging, FAA airports, Uber service listing) · per-municipality exposure and access analytics.
 
@@ -356,4 +360,4 @@ The `site/` folder is a complete static site with no build step. For a WordPress
 
 ## Phase 2 candidates
 
-The datasets listed in `site/data/wanted.json` (hazard and risk, infrastructure, tourism demand, buildings, recovery money), zoning (Calificación), storm surge zones, visitor flows, and the Google Places signals from VIEWPR once the compliance review settles how they may be shown.
+The development plan, with every pending item, is `docs/roadmap.md`. The datasets listed in `site/data/wanted.json` (hazard and risk, infrastructure, tourism demand, buildings, recovery money), zoning (Calificación), storm surge zones, visitor flows, and the Google Places signals from VIEWPR once the compliance review settles how they may be shown.

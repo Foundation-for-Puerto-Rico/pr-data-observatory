@@ -133,6 +133,22 @@ class Probes(unittest.TestCase):
         p = {"probe": {"kind": "walk", "url": "https://e/{month}_generator{y}.xlsx", "start": "2026-08", "step": "month", "ok": "spreadsheet"}}
         self.assertEqual(F.probe(p, h, self.T), "2026-08")
 
+    def test_walk_starts_again_when_the_newest_period_seen_is_gone(self):
+        # the acs5 check from 2026-12-13: it had seen 2025, which then answered 404, while 2024 still answered 200
+        h = FakeHttp({"https://x/2024.dat": FakeResp(200)})
+        p = {"probe": {"kind": "walk", "url": "https://x/{y}.dat", "start": "2024", "step": "year"}}
+        self.assertEqual(F.probe(p, h, self.T, last="2025"), "2024")
+        with self.assertRaisesRegex(F.ProbeError, "answered 404"):
+            F.probe(p, FakeHttp({}), self.T, last="2025")
+
+    def test_walk_tries_every_address_of_a_period(self):
+        # EIA keeps only the newest month under xls/ and moves the older ones to archive/xls/ (the check failed from 2026-11-24 on that)
+        xl = {"Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+        h = FakeHttp({"https://e/archive/august_generator2026.xlsx": FakeResp(200, xl), "https://e/archive/september_generator2026.xlsx": FakeResp(200, xl),
+                      "https://e/xls/october_generator2026.xlsx": FakeResp(200, xl), "https://e/xls/november_generator2026.xlsx": FakeResp(503, {"Content-Type": "text/html"})})
+        p = {"probe": {"kind": "walk", "urls": ["https://e/xls/{month}_generator{y}.xlsx", "https://e/archive/{month}_generator{y}.xlsx"], "start": "2026-08", "step": "month", "ok": "spreadsheet"}}
+        self.assertEqual(F.probe(p, h, self.T), "2026-10")
+
     def test_json_head_range_regex_calendar(self):
         h = FakeHttp({"https://j": FakeResp(200, js={"a": [{"b": 7}]}), "https://h": FakeResp(200, {"ETag": "x1", "Content-Length": "9"}),
                       "https://r": FakeResp(206, {"Content-Range": "bytes 0-0/14139704"}), "https://p": FakeResp(200, text="DelitosTipoI-2024-12 DelitosTipoI-2025-12")})
