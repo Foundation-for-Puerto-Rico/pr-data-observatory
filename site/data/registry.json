@@ -1,7 +1,7 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-19",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 174566021,
+ "total_bytes": 174511115,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,16 +12,16 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 273,
-  "bytes": 174566021,
-  "records": 11830635,
+  "bytes": 174511115,
+  "records": 11830631,
   "fields": 3370,
-  "values": 16472588,
+  "values": 16472571,
   "items": 1523,
-  "vertices": 4747323,
+  "vertices": 4745168,
   "counted_files": 228,
   "documenting_items": 1072,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-18"
+  "last_updated": "2026-12-19"
  },
  "history": [
   {
@@ -580,6 +580,15 @@
    "records": 11830635,
    "fields": 3370,
    "values": 16472588,
+   "items": 1523
+  },
+  {
+   "date": "2026-12-19",
+   "files": 273,
+   "bytes": 174511115,
+   "records": 11830631,
+   "fields": 3370,
+   "values": 16472571,
    "items": 1523
   }
  ],
@@ -7295,7 +7304,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4808,
+   "gzip_bytes": 4810,
    "loaded_by": [
     {
      "route": "map",
@@ -7990,8 +7999,8 @@
   {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 98558,
-   "gzip_bytes": 18699,
+   "bytes": 98557,
+   "gzip_bytes": 18703,
    "loaded_by": [
     {
      "route": "map",
@@ -8006,15 +8015,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 484,
    "fields": 38,
    "values": 3500,
    "vertices": 362,
    "first_published": "2026-10-02",
-   "last_updated": "2026-12-15",
-   "versions": 12,
+   "last_updated": "2026-12-19",
+   "versions": 13,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -8858,8 +8867,8 @@
   {
    "file": "reach15.json",
    "title": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
-   "bytes": 65103,
-   "gzip_bytes": 21483,
+   "bytes": 65051,
+   "gzip_bytes": 21467,
    "loaded_by": [
     {
      "route": "reach",
@@ -8874,15 +8883,15 @@
    "tier": "small",
    "geography": "point",
    "time": "snapshot",
-   "built": "2026-12-14",
+   "built": "2026-12-19",
    "kind": "data",
-   "records": 3073,
+   "records": 3069,
    "fields": 9,
-   "values": 9839,
+   "values": 9827,
    "vertices": 919,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-14",
-   "versions": 2,
+   "last_updated": "2026-12-19",
+   "versions": 3,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -10677,7 +10686,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25800,
+   "gzip_bytes": 25793,
    "loaded_by": [
     {
      "route": "treach",
@@ -10692,15 +10701,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-18",
-   "versions": 24,
+   "last_updated": "2026-12-19",
+   "versions": 25,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10719,8 +10728,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 721962,
-   "gzip_bytes": 147858,
+   "bytes": 708599,
+   "gzip_bytes": 145743,
    "loaded_by": [
     {
      "route": "3d",
@@ -10738,11 +10747,11 @@
    "kind": "data",
    "records": 169,
    "fields": 17,
-   "values": 2313,
-   "vertices": 31398,
+   "values": 2308,
+   "vertices": 30761,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 20,
+   "last_updated": "2026-12-19",
+   "versions": 21,
    "documented_by": 14,
    "review": {
     "status": "unstated",
@@ -10761,8 +10770,8 @@
   {
    "file": "transit_supply.json",
    "title": "Transit supply: scheduled service by stop pattern, route and stop, hour by hour",
-   "bytes": 874685,
-   "gzip_bytes": 81189,
+   "bytes": 874691,
+   "gzip_bytes": 81179,
    "loaded_by": [],
    "title_es": "Oferta de transporte colectivo: servicio programado por patrón de paradas, ruta y parada, hora por hora",
    "domains": [
@@ -10772,15 +10781,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 5362,
    "fields": 44,
    "values": 167972,
    "vertices": null,
    "first_published": "2026-10-09",
-   "last_updated": "2026-12-15",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10800,7 +10809,7 @@
    "file": "transport.json",
    "title": "Transit stops, stations, taxi stands, EV charging",
    "bytes": 1561501,
-   "gzip_bytes": 129874,
+   "gzip_bytes": 129869,
    "loaded_by": [],
    "title_es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos",
    "domains": [
@@ -10816,8 +10825,8 @@
    "values": 58764,
    "vertices": 4486,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 11,
+   "last_updated": "2026-12-19",
+   "versions": 12,
    "documented_by": 21,
    "review": {
     "status": "unstated",
@@ -10982,8 +10991,8 @@
   {
    "file": "trips.json",
    "title": "Transit timetables (weekday)",
-   "bytes": 1515650,
-   "gzip_bytes": 288322,
+   "bytes": 1494727,
+   "gzip_bytes": 282573,
    "loaded_by": [
     {
      "route": "3d",
@@ -10998,15 +11007,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 3562,
    "fields": 8,
    "values": 177132,
-   "vertices": 20780,
+   "vertices": 20021,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 10,
+   "last_updated": "2026-12-19",
+   "versions": 11,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11025,8 +11034,8 @@
   {
    "file": "trips_sa.json",
    "title": "Transit timetables (Saturday)",
-   "bytes": 803011,
-   "gzip_bytes": 144428,
+   "bytes": 782438,
+   "gzip_bytes": 138537,
    "loaded_by": [],
    "title_es": "Horarios de transporte (sábado)",
    "domains": [
@@ -11036,15 +11045,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 1741,
    "fields": 8,
    "values": 103184,
-   "vertices": 9615,
+   "vertices": 8856,
    "first_published": "2026-10-02",
-   "last_updated": "2026-11-24",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
