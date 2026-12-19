@@ -140,8 +140,8 @@
       "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS)"
      },
      "description": {
-      "en": "Housing, income, work, age and household variables by five-year window, 901 barrios (Census ACS). 3,604 records and 80 fields.",
-      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS). 3,604 registros y 80 campos."
+      "en": "Housing, income, work, age and household variables by five-year window, 901 barrios (Census ACS). 3,604 records and 90 fields.",
+      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS). 3,604 registros y 90 campos."
      },
      "keyword": {
       "en": [
@@ -156,8 +156,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-11-14",
-     "version": "4",
+     "modified": "2026-12-19",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -171,7 +171,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/acs_barrio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1491016,
+       "byteSize": 1677829,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -230,8 +230,8 @@
       "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS)"
      },
      "description": {
-      "en": "Housing, income, work, age and household variables by five-year window, 981 census tracts (Census ACS). 3,924 records and 80 fields.",
-      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS). 3,924 registros y 80 campos."
+      "en": "Housing, income, work, age and household variables by five-year window, 981 census tracts (Census ACS). 3,924 records and 90 fields.",
+      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS). 3,924 registros y 90 campos."
      },
      "keyword": {
       "en": [
@@ -246,8 +246,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-11-14",
-     "version": "4",
+     "modified": "2026-12-19",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -261,7 +261,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/acs_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1616546,
+       "byteSize": 1825140,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6870,8 +6870,8 @@
       "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS)"
      },
      "description": {
-      "en": "Population, age groups, households, veterans, disability, health insurance and schooling by five-year window, 78 municipalities (Census ACS). 316 records and 60 fields.",
-      "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS). 316 registros y 60 campos."
+      "en": "Population, age groups, households, veterans, disability, health insurance and schooling by five-year window, 78 municipalities (Census ACS). 316 records and 74 fields.",
+      "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS). 316 registros y 74 campos."
      },
      "keyword": {
       "en": [
@@ -6886,8 +6886,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-12-16",
-     "version": "5",
+     "modified": "2026-12-19",
+     "version": "6",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -6905,7 +6905,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/population_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 115934,
+       "byteSize": 141827,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9173,8 +9173,8 @@
       ]
      },
      "issued": "2026-12-14",
-     "modified": "2026-12-15",
-     "version": "3",
+     "modified": "2026-12-19",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9357,7 +9357,7 @@
      },
      "issued": "2026-11-24",
      "modified": "2026-12-19",
-     "version": "25",
+     "version": "26",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",

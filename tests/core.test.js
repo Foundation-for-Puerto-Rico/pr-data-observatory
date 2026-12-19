@@ -1669,7 +1669,7 @@ test('population series and the levels below the municipio, on the real files', 
   const X = realEngine(), pop = readData('population_series.json');
   adapters.seriesFile(X, pop, { dict: 'population.', group: 'Population · ' });
   const mine = X.list().filter(v => v.family === 'population');
-  assert.strictEqual(mine.length, 30);   // 10, the shares of seven age groups and the counts of nine since 2026-10-18; English ability, nutrition assistance and poverty by age since 2026-11-14
+  assert.strictEqual(mine.length, 37);   // 10, the shares of seven age groups and the counts of nine since 2026-10-18; English ability, nutrition assistance and poverty by age since 2026-11-14; graduate degrees, private school and five race and ethnicity shares since 2026-12-19 (DX-4)
   assert.deepStrictEqual(mine.filter(v => v.residents).map(v => v.key), ['acs_population'], 'only the count of residents starts as density');
   assert.ok(mine.every(v => v.time && v.time.type === 'window' && v.moe && v.dictId === 'population.' + v.key && v.years[pop.years[0]].length === 79));
   assert.deepStrictEqual(X.V.acs_population.years[pop.years.at(-1)].at(-1), pop.vars.find(v => v.key === 'acs_population').years[pop.years.at(-1)].at(-1), 'Puerto Rico is last');
