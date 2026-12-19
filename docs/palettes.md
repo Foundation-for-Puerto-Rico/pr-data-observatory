@@ -16,6 +16,8 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 | `RAMPS.sunset` | `#F3E79B #FAC484 #EB7F86 #B95E9A #5C53A5` | the Colors menu | as above: yellow to purple |
 | `RAMPS.pinkteal` | `#F9C6DA #DBA1CE #A68BC6 #4F93B5 #0E7C86` | the Colors menu | as above: pink to turquoise |
 | `RAMPS.yelblue` | `#F7FEAE #B7E6A5 #46AEA0 #089099 #045275` | the Colors menu | as above: yellow to blue |
+| `RAMPS.greenred` | `#B7DD8F #F5CB52 #EE9A49 #D7301F #8C1010` | the Colors menu (since 19 Dec 2026) | green to red, for a layer where low is good and high is bad; lightness still falls class by class, so the order reads without telling red from green |
+| `RAMPS.redgreen` | `#FAC0AE #EFBB48 #86B44A #3C8A39 #164F1E` | the Colors menu (since 19 Dec 2026) | red to green, for a layer where high is good; built the same way |
 | `DIVERGING` | `#B82415 #FF8270 #F2F2F2 #8FCAE8 #205D7B` | scales around a center: index, difference from Puerto Rico, change, location quotient; below in red, above in blue | red 700 and 300, off-white, blue 200 and 700 |
 | `DIVERGING_PUOR` | `#5E3C99 #B2ABD2 #F7F7F7 #FDB863 #E66101` | the same scales when the layer's color is purple (`diverging(ramp)`): below in purple, above in orange; the Home and work view uses it so the red road lines stay readable over the shading (decision 123) | ColorBrewer PuOr, five classes |
 | `BIVARIATE` | 3 × 3 grid from `#e8e8e8` through teal and purple to `#3b4994` | two shaded layers together | the common teal and purple bivariate scheme (not a brand color) |
@@ -47,6 +49,8 @@ python docs/analysis/palettes-2026-10/colour_vision.py        # prints the table
 | ramp green | 6.8 | 6.9 | 6.8 | **4.4** | classes 2 and 3 (tritan: lightest class against no-value gray) |
 | ramp gold | 6.0 | 5.8 | **4.7** | 5.1 | classes 2 and 3 |
 | ramp red | 9.9 | 8.0 | 8.2 | 9.9 | classes 2 and 3 |
+| ramp greenred | 16.7 | 8.7 | 8.3 | 11.8 | classes 4 and 5 |
+| ramp redgreen | 16.6 | 5.8 | 10.7 | 5.1 | classes 3 and 4 |
 | ramp gray | **1.5** | **1.5** | **1.5** | **1.5** | lightest class against the no-value gray |
 | diverging | 20.0 | 16.2 | 19.5 | 24.2 | classes 3 and 4 |
 | diverging purple-orange | 23.0 | 21.7 | 15.8 | 17.1 | classes 4 and 5 |

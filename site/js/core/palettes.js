@@ -1,7 +1,7 @@
 /* PR Data Observatory core: palettes. Every color a data layer uses is defined here, once, so a map, a legend and a chart agree. docs/palettes.md says where each comes from
    and how it was tested for color-vision deficiency.
 
-   Core.palettes.RAMPS      sequential, five classes, light to dark: blue, green, gold, red, gray, and five gradients (teal, purple, sunset, pinkteal, yelblue)
+   Core.palettes.RAMPS      sequential, five classes, light to dark: blue, green, gold, red, gray, and seven gradients (teal, purple, sunset, pinkteal, yelblue, greenred, redgreen)
    Core.palettes.DIVERGING  five classes around a center: below (red) to above (blue)
    Core.palettes.diverging(ramp)  the diverging scale a layer draws: purple to orange when its color is purple (ColorBrewer PuOr; under red road lines), else DIVERGING
    Core.palettes.BIVARIATE  3 x 3 grid, [class of B][class of A], for two layers shaded together
@@ -26,9 +26,12 @@
     sunset: ['#F3E79B', '#FAC484', '#EB7F86', '#B95E9A', '#5C53A5'],
     pinkteal: ['#F9C6DA', '#DBA1CE', '#A68BC6', '#4F93B5', '#0E7C86'],
     yelblue: ['#F7FEAE', '#B7E6A5', '#46AEA0', '#089099', '#045275'],
+    // Green to red and red to green (2026-12-19, Francis): for layers where one end is good and the other bad. Lightness still rises with the value, so the order reads without telling red from green.
+    greenred: ['#B7DD8F', '#F5CB52', '#EE9A49', '#D7301F', '#8C1010'],
+    redgreen: ['#FAC0AE', '#EFBB48', '#86B44A', '#3C8A39', '#164F1E'],
   };
   const RAMP_ORDER = ['blue', 'green', 'gold', 'red', 'gray'];   // the ramp a new shaded layer takes, in turn
-  const RAMP_MENU = RAMP_ORDER.concat(['teal', 'purple', 'sunset', 'pinkteal', 'yelblue']);   // the Colors menu
+  const RAMP_MENU = RAMP_ORDER.concat(['teal', 'purple', 'sunset', 'pinkteal', 'yelblue', 'greenred', 'redgreen']);   // the Colors menu
   const DIVERGING = ['#B82415', '#FF8270', '#F2F2F2', '#8FCAE8', '#205D7B'];
   const DIVERGING_PUOR = ['#5E3C99', '#B2ABD2', '#F7F7F7', '#FDB863', '#E66101'];   // ColorBrewer PuOr, below in purple, above in orange (decision 123: Home and work)
   const diverging = (ramp) => (ramp === 'purple' ? DIVERGING_PUOR : DIVERGING);
