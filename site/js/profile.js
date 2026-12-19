@@ -11,7 +11,7 @@ const yearAsked = () => { const y = new URLSearchParams(location.search).get('y'
 const yq = () => (P.y == null ? '' : '&y=' + P.y);
 const getJson = (path) => fetchJson(path);
 const FIRST = ['econ', 'hous', 'popu', 'commuting', 'netmig', 'expo', 'facilities', 'conditions'];   // names in Core.datasets.FILES
-const LEFT_OUT = ['wcrp'];   // barrio values only (WCRP vulnerability ranks), so no municipio has one: the profile does not fetch them
+const LEFT_OUT = ['wcrp', 'pepage'];   // wcrp: barrio values only (WCRP vulnerability ranks), so no municipio has one; pepage: the yearly age estimates (pep_age.py) would add 37 KB to the profile's first load for a field the survey's age groups already fill: the profile does not fetch them
 
 async function profLoad() {
   const [meta, muni, fc, catalog, doms, first] = await Promise.all([...['data/meta.json', 'data/municipalities.json', 'data/municipios.geojson', 'data/catalog.json', 'data/catalog_domains.json'].map(getJson), Core.datasets.fetchFiles(getJson, FIRST)]);

@@ -9629,6 +9629,37 @@
    "published": "2026-12",
    "note": "63 turbines in 5 projects on 2026-12-19 (128.5 MW): project, municipio (by the 2020 Census outline), year online, capacity (kW), hub height, rotor diameter and total height (m), maker and model, the project's turbines and MW, location confidence and image date, repowering. Built by wind_turbines.py; docs/dx4-point-layers.md.",
    "review": []
+  },
+  {
+   "id": "pep_age_series",
+   "file": "pep_age_series.json",
+   "title": {
+    "en": "Population by age group, yearly estimates 2010-2025, by municipio",
+    "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "vintage",
+    "first": 2010,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "domains": [
+    "population"
+   ],
+   "sources": [
+    "census_pep"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "15 series for the 78 municipios and Puerto Rico (the key list ends with 72), 1 July of each year 2010-2025: people and share of residents under 5, 5-17, 18-24, 25-44, 45-64, 65 and over and 85 and over, and the median age (Puerto Rico's computed from five-year groups). 2010-2019 from Vintage 2020, 2020-2025 from Vintage 2025. Built by pep_age.py (roadmap DX-4, wanted row pop-estimates)."
   }
  ]
 }

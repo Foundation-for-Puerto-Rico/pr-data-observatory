@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-17",
+ "changed": "2026-12-19",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -31227,6 +31227,502 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "pep_age0to4_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Children under 5 (estimate)",
+    "es": "Niños menores de 5 años (estimado)"
+   },
+   "doc": "pep_age.pep_age0to4",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 17306,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 17306,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), UNDER5_TOT: 17,306.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), UNDER5_TOT: 17,306."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column UNDER5_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna UNDER5_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age0to4_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Children under 5 (estimate)",
+    "es": "Niños menores de 5 años (estimado)"
+   },
+   "doc": "pep_age.pep_age0to4",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 3896,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 3896,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), UNDER5_TOT: 3,896.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), UNDER5_TOT: 3,896."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column UNDER5_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna UNDER5_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age5to17_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Children 5 to 17 (estimate)",
+    "es": "Niños y jóvenes de 5 a 17 años (estimado)"
+   },
+   "doc": "pep_age.pep_age5to17",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 51735,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 51735,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE513_TOT + AGE1417_TOT: 51,735.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE513_TOT + AGE1417_TOT: 51,735."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE513_TOT + AGE1417_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE513_TOT + AGE1417_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age5to17_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Children 5 to 17 (estimate)",
+    "es": "Niños y jóvenes de 5 a 17 años (estimado)"
+   },
+   "doc": "pep_age.pep_age5to17",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 14683,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 14683,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE513_TOT + AGE1417_TOT: 14,683.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE513_TOT + AGE1417_TOT: 14,683."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE513_TOT + AGE1417_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE513_TOT + AGE1417_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age18to24_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Young adults 18 to 24 (estimate)",
+    "es": "Jóvenes adultos de 18 a 24 años (estimado)"
+   },
+   "doc": "pep_age.pep_age18to24",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 34716,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 34716,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE1824_TOT: 34,716.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE1824_TOT: 34,716."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE1824_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE1824_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age18to24_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Young adults 18 to 24 (estimate)",
+    "es": "Jóvenes adultos de 18 a 24 años (estimado)"
+   },
+   "doc": "pep_age.pep_age18to24",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 11078,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 11078,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE1824_TOT: 11,078.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE1824_TOT: 11,078."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE1824_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE1824_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age25to44_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Adults 25 to 44 (estimate)",
+    "es": "Adultos de 25 a 44 años (estimado)"
+   },
+   "doc": "pep_age.pep_age25to44",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 87830,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 87830,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE2544_TOT: 87,830.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE2544_TOT: 87,830."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE2544_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE2544_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age25to44_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Adults 25 to 44 (estimate)",
+    "es": "Adultos de 25 a 44 años (estimado)"
+   },
+   "doc": "pep_age.pep_age25to44",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 30239,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 30239,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE2544_TOT: 30,239.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE2544_TOT: 30,239."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE2544_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE2544_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age45to64_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Adults 45 to 64 (estimate)",
+    "es": "Adultos de 45 a 64 años (estimado)"
+   },
+   "doc": "pep_age.pep_age45to64",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 91848,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 91848,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE4564_TOT: 91,848.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE4564_TOT: 91,848."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE4564_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE4564_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age45to64_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Adults 45 to 64 (estimate)",
+    "es": "Adultos de 45 a 64 años (estimado)"
+   },
+   "doc": "pep_age.pep_age45to64",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 33063,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 33063,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE4564_TOT: 33,063.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE4564_TOT: 33,063."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE4564_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE4564_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age65plus_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and over (estimate)",
+    "es": "Personas de 65 años o más (estimado)"
+   },
+   "doc": "pep_age.pep_age65plus",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 72061,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 72061,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE65PLUS_TOT: 72,061.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE65PLUS_TOT: 72,061."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE65PLUS_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE65PLUS_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age65plus_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "People 65 and over (estimate)",
+    "es": "Personas de 65 años o más (estimado)"
+   },
+   "doc": "pep_age.pep_age65plus",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 35425,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 35425,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE65PLUS_TOT: 35,425.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE65PLUS_TOT: 35,425."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE65PLUS_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE65PLUS_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age85plus_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "People 85 and over (estimate)",
+    "es": "Personas de 85 años o más (estimado)"
+   },
+   "doc": "pep_age.pep_age85plus",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 12425,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 12425,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), AGE85PLUS_TOT: 12,425.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), AGE85PLUS_TOT: 12,425."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column AGE85PLUS_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna AGE85PLUS_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_age85plus_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "People 85 and over (estimate)",
+    "es": "Personas de 85 años o más (estimado)"
+   },
+   "doc": "pep_age.pep_age85plus",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 5024,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "people",
+   "published": 5024,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), AGE85PLUS_TOT: 5,024.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), AGE85PLUS_TOT: 5,024."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column AGE85PLUS_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna AGE85PLUS_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_median_age_72127_2015",
+   "topic": "population",
+   "label": {
+    "en": "Median age (estimate)",
+    "es": "Edad mediana (estimado)"
+   },
+   "doc": "pep_age.pep_median_age",
+   "place": "San Juan",
+   "year": 2015,
+   "value": 41.7,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "years",
+   "published": 41.7,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020), read 2026-12-19: San Juan Municipio, YEAR 8 (1 July 2015), MEDIAN_AGE_TOT: 41.7.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, PRM-EST2020-AGESEX (Vintage 2020), leído el 2026-12-19: San Juan Municipio, YEAR 8 (1 de julio de 2015), MEDIAN_AGE_TOT: 41.7."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, PRM-EST2020-AGESEX (Vintage 2020)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2020/municipios/asrh/PRM-EST2020-AGESEX.csv",
+    "where": {
+     "en": "row San Juan Municipio, YEAR 8 (1 July 2015); column MEDIAN_AGE_TOT",
+     "es": "fila San Juan Municipio, YEAR 8 (1 de julio de 2015); columna MEDIAN_AGE_TOT"
+    }
+   },
+   "read": "2026-12-19"
+  },
+  {
+   "id": "pep_median_age_72113_2025",
+   "topic": "population",
+   "label": {
+    "en": "Median age (estimate)",
+    "es": "Edad mediana (estimado)"
+   },
+   "doc": "pep_age.pep_median_age",
+   "place": "Ponce",
+   "year": 2025,
+   "value": 47.7,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "years",
+   "published": 47.7,
+   "ok": true,
+   "says": {
+    "en": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025), read 2026-12-19: Ponce Municipio, YEAR 7 (1 July 2025), MEDIAN_AGE_TOT: 47.7.",
+    "es": "Negociado del Censo de EE. UU., estimados de población, CC-EST2025-AGESEX-72 (Vintage 2025), leído el 2026-12-19: Ponce Municipio, YEAR 7 (1 de julio de 2025), MEDIAN_AGE_TOT: 47.7."
+   },
+   "source": {
+    "name": "US Census Bureau, Population Estimates, CC-EST2025-AGESEX-72 (Vintage 2025)",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/puerto-rico/asrh/cc-est2025-agesex-72.csv",
+    "where": {
+     "en": "row Ponce Municipio, YEAR 7 (1 July 2025); column MEDIAN_AGE_TOT",
+     "es": "fila Ponce Municipio, YEAR 7 (1 de julio de 2025); columna MEDIAN_AGE_TOT"
+    }
+   },
+   "read": "2026-12-19"
   }
  ]
 }

@@ -85,7 +85,7 @@
    "where": "local"
   },
   "housing": {
-   "how": "python housing_series.py, python economy_series.py, python small_area.py, python women_labor.py, then python wcrp_rvi.py (the WCRP rebuild reads acs_barrio.json)",
+   "how": "python housing_series.py, python economy_series.py, python small_area.py, python women_labor.py, then python wcrp_rvi.py (the WCRP rebuild reads acs_barrio.json); a new population estimates vintage also needs python pep_age.py --refresh (add the new year to YEARS20 first)",
    "runs": [],
    "where": "local"
   },

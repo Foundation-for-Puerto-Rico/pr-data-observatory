@@ -6508,6 +6508,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#pep_age_series",
+     "@type": "dcat:Dataset",
+     "identifier": "pep_age_series",
+     "title": {
+      "en": "Population by age group, yearly estimates 2010-2025, by municipio",
+      "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio"
+     },
+     "description": {
+      "en": "Population by age group, yearly estimates 2010-2025, by municipio. 1,264 records and 15 fields.",
+      "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio. 1,264 registros y 15 campos."
+     },
+     "keyword": {
+      "en": [
+       "Population and households"
+      ],
+      "es": [
+       "Población y hogares"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2010",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-census_pep"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/pep_age_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 103183,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#place_access",
      "@type": "dcat:Dataset",
      "identifier": "place_access",
