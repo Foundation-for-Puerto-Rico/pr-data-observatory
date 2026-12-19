@@ -5831,6 +5831,35 @@
    "review": []
   },
   {
+   "id": "scorecard_pr",
+   "file": "scorecard_pr.json",
+   "title": {
+    "en": "College outcomes and costs by institution (College Scorecard)",
+    "es": "Resultados y costos de las universidades por institución (College Scorecard)"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "college_scorecard"
+   ],
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The 137 operating institutions of Puerto Rico in the College Scorecard release of 2 November 2026, by IPEDS unitid: name, undergraduates, completion within 150% of the normal time, second-year retention, Pell share, net price, cost of attendance, median earnings 10 years after starting and median debt of those who finished; a suppressed figure is left out. Built by scorecard.py; colleges.py puts six of the figures in the Colleges and universities pop-up.",
+   "review": []
+  },
+  {
    "id": "power_lines",
    "file": "power_lines.geojson",
    "title": {
@@ -9225,13 +9254,14 @@
    },
    "sources": [
     "urban_ipeds",
+    "college_scorecard",
     "census_tiger"
    ],
    "licence_class": "open-with-conditions",
    "cadence": "annual",
    "tier": "small",
    "published": "2026-12",
-   "note": "One point per active campus of the IPEDS directory of 2025 (123), at the point NCES publishes: name, type (control and level), municipio, geoid, students (undergraduate and graduate students in the fall of 2024, the newest fall enrollment; 168,847 in all), c (pub, np, fp), lv (4, 2, 1), deg, system and id (IPEDS unitid). Not in the file: 3 administrative offices of a system and 5 institutions IPEDS marks as not active. No address, telephone, administrator or web address. Built by colleges.py; docs/colleges.md.",
+   "note": "One point per active campus of the IPEDS directory of 2025 (123), at the point NCES publishes: name, type (control and level), municipio, geoid, students (undergraduate and graduate students in the fall of 2024, the newest fall enrollment; 168,847 in all), c (pub, np, fp), lv (4, 2, 1), deg, system and id (IPEDS unitid). Not in the file: 3 administrative offices of a system and 5 institutions IPEDS marks as not active. No address, telephone, administrator or web address. From the College Scorecard (scorecard_pr.json): comp, ret, pell, np, earn and debt for 115 campuses. Built by colleges.py; docs/colleges.md.",
    "review": []
   },
   {

@@ -1170,5 +1170,17 @@
    "used_for": "494839b5",
    "terms_note": "6b807f71"
   }
+ },
+ "college_scorecard": {
+  "access": "Un zip en la página de datos (sin clave; unos 24 MB, un CSV de 100 MB con unas 3,400 columnas, una fila por institución). scorecard.py guarda solo las filas de Puerto Rico y 17 columnas (id, nombre, si opera, estudiantes subgraduados, terminación, retención, proporción con beca Pell, precio neto, costo, ingresos y deuda); el CSV nunca se escribe en disco.",
+  "cadence": "El Departamento rehace el archivo varias veces al año (el más reciente era del 2 de noviembre de 2026 el 2026-12-19). La verificación de actualidad lee la página de datos cada 30 días (unidad scorecard).",
+  "used_for": "scorecard_pr.json: tasas de terminación y retención, proporción con beca Pell, precio neto, costo, mediana de ingresos y mediana de deuda de las instituciones en operación de Puerto Rico; las líneas del College Scorecard en la ventana de Colegios y universidades (colleges.geojson: comp, ret, pell, np, earn, debt).",
+  "terms_note": "La página de datos no indica licencia; los archivos son obra del Departamento de Educación de EE. UU., así que aplica la regla de derechos de autor del Gobierno de EE. UU. (el listado anterior de data.gov daba CC0). Los ingresos y la deuda se cuentan para toda la institución bajo un número de ayuda federal, así que los recintos de una universidad comparten la cifra. El Departamento suprime las cifras de grupos pequeños; el archivo entonces no tiene ninguna.",
+  "_en": {
+   "access": "1d51651d",
+   "cadence": "dd933518",
+   "used_for": "deb72526",
+   "terms_note": "9ae1e67c"
+  }
  }
 }

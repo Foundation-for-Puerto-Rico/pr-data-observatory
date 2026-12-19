@@ -890,6 +890,17 @@
     "power_plants.geojson"
    ],
    "where": "ci"
+  },
+  "scorecard": {
+   "how": "python scorecard.py --refresh (it also puts the figures in colleges.geojson)",
+   "runs": [
+    "python scorecard.py --refresh"
+   ],
+   "files": [
+    "scorecard_pr.json",
+    "colleges.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -3178,6 +3189,20 @@
    "unit": "eia923",
    "review": "human",
    "note": "The page names the newest month ('for September 2026 data'); the check fires when it changes. EIA revises the year before to final once a year. A person checks that the rebuild changed only Puerto Rico's generation."
+  },
+  {
+   "id": "college_scorecard",
+   "name": "College Scorecard, most recent institution-level data",
+   "probe": {
+    "kind": "regex",
+    "url": "https://collegescorecard.ed.gov/data/",
+    "pattern": "Most-Recent-Cohorts-Institution_(\\d{8})\\.zip"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "scorecard",
+   "review": "human",
+   "note": "The data page links the newest institution file by its date (MMDDYYYY); the check fires when it changes. A person checks that the rebuild changed only Puerto Rico's institutions."
   }
  ],
  "static": [

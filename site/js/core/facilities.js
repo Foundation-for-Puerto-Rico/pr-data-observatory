@@ -991,7 +991,22 @@
     return `<div class="pop"><h4>${ic('colleges')}${esc(p.name || T('No name recorded'))}</h4><div class="meta">${esc(T(p.type))} · ${esc(p.municipio)}</div>`
       + `<div class="meta">${esc(p.students != null ? T('{n} students in the fall of {y}', { n: num(p.students), y: (d.notes || {}).fall_year || '—' }) : T('No students reported for the fall of {y}', { y: (d.notes || {}).fall_year || '—' }))}${p.deg ? '' : ' · ' + esc(T('Gives certificates, not degrees'))}</div>`
       + (p.system ? `<div class="meta">${esc(T('Part of: {s}', { s: p.system }))}</div>` : '')
+      + scorecardLines(p, d)
       + `<div class="src">${esc(T(LAYERS.colleges.source, { date: d.vintage || '—' }))}</div></div>`;
+  }
+  // scorecard.py (DX-4): the College Scorecard's outcomes and costs, when it has them for the campus
+  function scorecardLines(p, d) {
+    const usd = v => '$' + num(v);
+    const L = [];
+    if (p.comp != null) L.push(T('{c}% of first-time full-time students finished within 150% of the normal time', { c: num(p.comp, 1) }));
+    if (p.ret != null) L.push(T('{r}% came back for a second year', { r: num(p.ret, 1) }));
+    if (p.earn != null) L.push(T('Median earnings 10 years after starting: {v}', { v: usd(p.earn) }));
+    if (p.np != null) L.push(T('Average net price per year, students with federal aid: {v}', { v: usd(p.np) }));
+    if (p.debt != null) L.push(T('Median federal loan debt of those who finished: {v}', { v: usd(p.debt) }));
+    if (p.pell != null) L.push(T('{p}% of undergraduates have a Pell grant', { p: num(p.pell, 1) }));
+    if (!L.length) return '';
+    return `<div><b>${esc(T('College Scorecard'))}</b>${L.map(x => `<div class="meta">${esc(x)}</div>`).join('')}`
+      + `<div class="meta">${esc(T('US Department of Education, College Scorecard (release of {date})', { date: (d.notes || {}).scorecard || '—' }))} <a href="https://collegescorecard.ed.gov/school/?${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(T('See the campus on the College Scorecard'))}</a></div></div>`;
   }
   function closedPopup(p, d) {
     return `<div class="pop"><h4>${ic('closedschools')}${esc(p.name || T('No name recorded'))}</h4><div class="meta">${esc(T(p.type))} · ${esc(p.municipio)}</div>`

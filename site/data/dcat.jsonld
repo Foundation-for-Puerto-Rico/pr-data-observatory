@@ -1581,8 +1581,8 @@
       "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño"
      },
      "description": {
-      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 10 fields.",
-      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 10 campos."
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 16 fields.",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 16 campos."
      },
      "keyword": {
       "en": [
@@ -1593,14 +1593,15 @@
       ]
      },
      "issued": "2026-12-15",
-     "modified": "2026-12-15",
-     "version": "1",
+     "modified": "2026-12-19",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-urban_ipeds",
+      "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard",
       "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
      ],
      "distribution": [
@@ -1608,7 +1609,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/colleges.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 36733,
+       "byteSize": 43877,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7771,6 +7772,45 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#scorecard_pr",
+     "@type": "dcat:Dataset",
+     "identifier": "scorecard_pr",
+     "title": {
+      "en": "College outcomes and costs by institution (College Scorecard)",
+      "es": "Resultados y costos de las universidades por institución (College Scorecard)"
+     },
+     "description": {
+      "en": "College outcomes and costs by institution (College Scorecard). 137 records and 10 fields.",
+      "es": "Resultados y costos de las universidades por institución (College Scorecard). 137 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/scorecard_pr.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 18272,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#shakemap",
      "@type": "dcat:Dataset",
      "identifier": "shakemap",
@@ -11367,6 +11407,22 @@
     "label": {
      "en": "CMS's own lists of hospitals, dialysis facilities, nursing homes, home health agencies and hospice providers. The general hospitals of the drive time come from this list; each is placed at its OpenStreetMap building first and at HHS's geocoded address when OpenStreetMap has none."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Department of Education — College Scorecard, most recent institution-level data"
+   },
+   "publisherName": "US Department of Education",
+   "page": "https://collegescorecard.ed.gov/data/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
    }
   },
   {

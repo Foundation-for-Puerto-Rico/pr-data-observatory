@@ -6083,5 +6083,31 @@
   "ecn17": "econ_census_2017",
   "ocprstat": "ocpr_estadisticas",
   "crece": "dde_perfil_escolar"
+ },
+ "college_scorecard": {
+  "id": "college_scorecard",
+  "kind": "data",
+  "name": "US Department of Education — College Scorecard, most recent institution-level data",
+  "publisher": "US Department of Education",
+  "url": "https://collegescorecard.ed.gov/data/",
+  "more_links": [
+   {
+    "label": "Institution-level data dictionary and documentation",
+    "url": "https://collegescorecard.ed.gov/data/data-documentation/"
+   }
+  ],
+  "licence": "US Government work, public domain",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: US Department of Education, College Scorecard, Most Recent Institution-Level Data, release of 2 November 2026.",
+  "access": "One zip on the data page (no key; about 24 MB, a 100 MB CSV with some 3,400 columns, one row per institution). scorecard.py keeps only Puerto Rico's rows and 17 columns (id, name, whether it operates, undergraduates, completion, retention, Pell share, net price, cost, earnings and debt); the CSV is never written to disk.",
+  "cadence": "The Department remakes the file a few times a year (the newest was of 2 November 2026 on 2026-12-19). The freshness check reads the data page every 30 days (refresh unit scorecard).",
+  "used_for": "scorecard_pr.json: completion and retention rates, Pell share, net price, cost, median earnings and median debt of Puerto Rico's operating institutions; the College Scorecard lines in the Colleges and universities pop-up (colleges.geojson: comp, ret, pell, np, earn, debt).",
+  "terms_note": "The data page states no license; the files are a work of the US Department of Education, so the US Government copyright rule applies (the older data.gov listing gave CC0). Earnings and debt are counted for the whole institution under one federal aid number, so branch campuses share the figure. The Department suppresses figures of small groups; the file then has none.",
+  "verified": {
+   "date": "2026-12-19",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
  }
 }

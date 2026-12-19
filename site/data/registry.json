@@ -1,7 +1,7 @@
 {
  "built": "2026-12-19",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 175557499,
+ "total_bytes": 175605373,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 279,
-  "bytes": 175557499,
-  "records": 11833220,
-  "fields": 3483,
-  "values": 16574796,
-  "items": 1551,
+  "files": 280,
+  "bytes": 175605373,
+  "records": 11833357,
+  "fields": 3499,
+  "values": 16576543,
+  "items": 1552,
   "vertices": 4746028,
-  "counted_files": 234,
-  "documenting_items": 1099,
+  "counted_files": 235,
+  "documenting_items": 1100,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-19"
  },
@@ -584,12 +584,12 @@
   },
   {
    "date": "2026-12-19",
-   "files": 279,
-   "bytes": 175557499,
-   "records": 11833220,
-   "fields": 3483,
-   "values": 16574796,
-   "items": 1551
+   "files": 280,
+   "bytes": 175605373,
+   "records": 11833357,
+   "fields": 3499,
+   "values": 16576543,
+   "items": 1552
   }
  ],
  "domain_names": {
@@ -1827,8 +1827,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38144,
-   "gzip_bytes": 11314,
+   "bytes": 38188,
+   "gzip_bytes": 11344,
    "loaded_by": [
     {
      "route": "map",
@@ -1863,7 +1863,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-19",
-   "versions": 543,
+   "versions": 545,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1887,8 +1887,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 37833,
-   "gzip_bytes": 9201,
+   "bytes": 37855,
+   "gzip_bytes": 9211,
    "loaded_by": [
     {
      "route": "profile",
@@ -1911,7 +1911,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-19",
-   "versions": 68,
+   "versions": 69,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1921,8 +1921,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 178031,
-   "gzip_bytes": 45640,
+   "bytes": 178220,
+   "gzip_bytes": 45699,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1933,7 +1933,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1208,
+   "items": 1209,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1941,7 +1941,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 129,
+   "versions": 130,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1951,8 +1951,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 362485,
-   "gzip_bytes": 61736,
+   "bytes": 363024,
+   "gzip_bytes": 61904,
    "loaded_by": [
     {
      "route": "data",
@@ -1968,7 +1968,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1428,
+   "items": 1429,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1976,7 +1976,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 161,
+   "versions": 162,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2161,8 +2161,8 @@
   {
    "file": "colleges.geojson",
    "title": "Colleges and universities (NCES IPEDS), points sized by fall students",
-   "bytes": 36733,
-   "gzip_bytes": 5028,
+   "bytes": 43877,
+   "gzip_bytes": 7189,
    "loaded_by": [],
    "title_es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño",
    "domains": [
@@ -2174,12 +2174,12 @@
    "time": "snapshot",
    "kind": "data",
    "records": 123,
-   "fields": 10,
-   "values": 1108,
+   "fields": 16,
+   "values": 1714,
    "vertices": 123,
    "first_published": "2026-12-15",
-   "last_updated": "2026-12-15",
-   "versions": 1,
+   "last_updated": "2026-12-19",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2643,8 +2643,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 91345,
-   "gzip_bytes": 23738,
+   "bytes": 91732,
+   "gzip_bytes": 23836,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2661,7 +2661,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-19",
-   "versions": 32,
+   "versions": 33,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2966,7 +2966,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 22045,
-   "gzip_bytes": 6823,
+   "gzip_bytes": 6822,
    "loaded_by": [
     {
      "route": "governance",
@@ -2992,7 +2992,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-19",
-   "versions": 42,
+   "versions": 43,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3092,8 +3092,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7301229,
-   "gzip_bytes": 1519847,
+   "bytes": 7310301,
+   "gzip_bytes": 1522887,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3104,7 +3104,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-19",
-   "items": 1551,
+   "items": 1552,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3112,7 +3112,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 395,
+   "versions": 397,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3238,8 +3238,8 @@
   {
    "file": "dictionary_detail_education.json",
    "title": "Data dictionary page: the full entries of the Education domain, read when one is opened",
-   "bytes": 110384,
-   "gzip_bytes": 20255,
+   "bytes": 114208,
+   "gzip_bytes": 21556,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Educación, que se leen al abrir una",
    "domains": [
@@ -3249,7 +3249,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 43,
+   "items": 44,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3257,7 +3257,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 25,
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3267,8 +3267,8 @@
   {
    "file": "dictionary_detail_education_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Education domain, read when one is opened",
-   "bytes": 5870,
-   "gzip_bytes": 2076,
+   "bytes": 6577,
+   "gzip_bytes": 2376,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Educación, que se lee al abrir una",
    "domains": [
@@ -3278,15 +3278,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 13,
+   "items": 14,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 7,
+   "last_updated": "2026-12-19",
+   "versions": 8,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3702,8 +3702,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 907079,
-   "gzip_bytes": 247592,
+   "bytes": 907126,
+   "gzip_bytes": 247613,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3721,7 +3721,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 183,
+   "versions": 184,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3750,7 +3750,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-19",
-   "versions": 86,
+   "versions": 87,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3760,8 +3760,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2478790,
-   "gzip_bytes": 545911,
+   "bytes": 2481939,
+   "gzip_bytes": 546804,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3777,7 +3777,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-19",
-   "items": 1551,
+   "items": 1552,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3785,7 +3785,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 296,
+   "versions": 297,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3795,8 +3795,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 539555,
-   "gzip_bytes": 147508,
+   "bytes": 541593,
+   "gzip_bytes": 148174,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3819,7 +3819,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-19",
-   "versions": 151,
+   "versions": 152,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3853,7 +3853,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 219,
+   "versions": 220,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3863,8 +3863,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1668402,
-   "gzip_bytes": 426491,
+   "bytes": 1669997,
+   "gzip_bytes": 427132,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3887,7 +3887,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-19",
-   "versions": 135,
+   "versions": 136,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9297,6 +9297,35 @@
    }
   },
   {
+   "file": "scorecard_pr.json",
+   "title": "College outcomes and costs by institution (College Scorecard)",
+   "bytes": 18272,
+   "gzip_bytes": 5067,
+   "loaded_by": [],
+   "title_es": "Resultados y costos de las universidades por institución (College Scorecard)",
+   "domains": [
+    "education"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "snapshot",
+   "built": "2026-12-19",
+   "kind": "data",
+   "records": 137,
+   "fields": 10,
+   "values": 1141,
+   "vertices": null,
+   "first_published": "2026-12-19",
+   "last_updated": "2026-12-19",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "series_counts.json",
    "title": "What each series of the map counts",
    "bytes": 15373,
@@ -11680,8 +11709,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 255048,
-   "gzip_bytes": 75043,
+   "bytes": 255893,
+   "gzip_bytes": 75409,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11699,7 +11728,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 103,
+   "versions": 104,
    "documented_by": 3,
    "review": {
     "status": "none",
