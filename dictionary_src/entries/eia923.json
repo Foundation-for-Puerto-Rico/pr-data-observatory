@@ -1,0 +1,67 @@
+[
+  {
+    "id": "energy.eia923",
+    "name": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+    "kind": "table",
+    "value_type": "level",
+    "unit": "GWh; % of net generation",
+    "added": "2026-12-19",
+    "domain": "infrastructure.energy",
+    "domains": [
+      "infrastructure.energy",
+      "environment"
+    ],
+    "group": "Energy page",
+    "plain": "How much electricity Puerto Rico's power plants produced each month since 2017, by fuel, and how much each plant produced each year, as the plants report it to the US Energy Information Administration.",
+    "definition": "eia923_pr.json: months (2017-01 to the newest month EIA has published), fuels (gas, residual, diesel, coal, solar, wind, hydro, landfill, storage, other), gen_gwh (net generation of each fuel each month, GWh), years (whole years), annual_gwh (each fuel's GWh each whole year), renewable_pct (solar, wind, hydro and landfill gas as a share of the total, each whole year) and plants ({EIA plant id: name, fuel, gwh by year}). Its notes give the range and counts.",
+    "geography": "Puerto Rico; power plants of 1 MW or more",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2017,
+      "last": 2026,
+      "frequency": "EIA adds a month about every month. The build checks the EIA-923 page every 30 days (refresh unit eia923)."
+    },
+    "method": "eia923.py downloads each year's EIA-923 zip (no key) and reads the sheet 'Page 1 Puerto Rico': one row per plant, prime mover and fuel, with the net generation of each month. It groups EIA's fuel codes (NG gas; RFO residual oil; DFO and other distillates diesel; BIT and other coals coal; SUN, WND, WAT; landfill gas and other biomass; MWH batteries) and adds them up by month, year and plant. The operator's name is never kept. power_plants.py puts each plant's last whole year in the Power plants pop-up with its capacity factor.",
+    "sources": [
+      "eia_923"
+    ],
+    "source_detail": "EIA-923 schedules 2-5 workbook, sheet 'Page 1 Puerto Rico' (columns Plant Id, Plant Name, Reported Fuel Type Code, Netgen January to December), 2017 to 2026 (months to September), read 2026-12-19.",
+    "how_to_read": "In 2025 the plants reported 16,367 GWh: natural gas 44.2%, residual oil 24.2%, coal 17.0%, diesel 11.6%, solar 1.7%, wind 1.2% and hydro 0.3%, so 3.1% renewable. The lowest year is 2017 (13,549 GWh), when Hurricane María cut generation from September; 2021 was the highest (18,579 GWh). The two largest plants in 2025 were Costa Sur (3,781 GWh) and EcoElectrica (3,170 GWh), both natural gas.",
+    "caveats": [
+      "EIA says Puerto Rico's data may be incomplete or contain errors and are not a full census of its plants.",
+      "Rooftop solar is not in it: LUMA counts it separately (the Energy page shows the energy rooftop systems export).",
+      "Net generation is what a plant sends out after its own use; batteries have negative net generation (their losses).",
+      "Plant 99999, EIA's estimate for plants that report once a year, is in the totals but not among the plants.",
+      "The newest year is partial until December, and EIA revises it to final the next year."
+    ],
+    "see_also": [
+      "layers.plants",
+      "energy.page"
+    ],
+    "where": {
+      "files": [
+        "eia923_pr.json:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Power plants (pop-up)",
+          "href": "index.html#l=plants"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "electricity generation",
+        "generation by fuel",
+        "eia-923",
+        "power plant generation",
+        "capacity factor"
+      ],
+      "es": [
+        "generacion de electricidad",
+        "generacion por combustible",
+        "factor de capacidad"
+      ]
+    }
+  }
+]

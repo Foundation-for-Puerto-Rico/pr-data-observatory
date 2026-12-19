@@ -43,7 +43,10 @@ class PopulationArithmetic(unittest.TestCase):
         r.update(cells("B18101", {1: 990, **{n: 10 for n in sa.DISABILITY}}, 4))   # 12 cells of 10 = 120 with a disability
         r.update(cells("B21001", {1: 800, 2: 40}, 5))
         r.update(cells("B27010", {1: 980, **{n: 15 for n in sa.NO_COVERAGE}}, 4))   # 4 cells of 15 = 60 without health insurance
-        r.update(cells("B15002", {1: 700, **{n: 7 for n in sa.NO_DIPLOMA}}, 3))   # 16 cells of 7 = 112 adults 25+ without a diploma
+        r.update(cells("B15002", {1: 700, **{n: 7 for n in sa.NO_DIPLOMA}, **{n: 7 for n in sa.GRADUATE}}, 3))   # 16 cells of 7 = 112 adults 25+ without a diploma; 6 of 7 = 42 with a graduate degree
+        r.update(cells("B14002", {**{n: 50 for n in sa.K12_ALL}, **{n: 10 for n in sa.K12_PRIVATE}}, 4))   # 80 of 400 students in kindergarten to grade 12 go to a private school
+        r.update(cells("B02001", {1: 1000, 2: 300, 3: 100, 7: 200, 8: 400}, 9))
+        r.update(cells("B03002", {1: 1000, 12: 990}, 5))
         r.update(cells("B09001", {3: 30, 4: 20}, 5))   # children under 3 and aged 3 and 4, in households
         lang = {n: 0 for n in range(2, 68)}
         lang.update({1: 900, **{n: 15 for n in sa.ENGLISH_WELL}})   # 15 cells of 15 = 225 of 900 people speak only English or speak English "very well"
@@ -71,6 +74,9 @@ class PopulationArithmetic(unittest.TestCase):
         self.assertAlmostEqual(out["acs_pan_hh_pct"][0], 45.0)
         self.assertAlmostEqual(out["acs_child_poverty_pct"][0], 120 / 180 * 100, places=1)
         self.assertAlmostEqual(out["acs_senior_poverty_pct"][0], 40.0)
+        self.assertAlmostEqual(out["acs_graduate_pct"][0], 6.0)
+        self.assertAlmostEqual(out["acs_private_k12_pct"][0], 20.0)   # of the students in those grades, not of everyone enrolled
+        self.assertEqual([out[k][0] for k in ("acs_white_alone_pct", "acs_black_alone_pct", "acs_other_race_alone_pct", "acs_two_or_more_races_pct", "acs_hispanic_pct")], [30.0, 10.0, 20.0, 40.0, 99.0])
         self.assertEqual(set(out), set(sa.POP_VARS), "every Population variable is made, and nothing else")
 
     def test_language_and_poverty_by_age_keep_the_census_bureaus_rules(self):

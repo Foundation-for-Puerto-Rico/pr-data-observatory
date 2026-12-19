@@ -2391,6 +2391,35 @@
   "added": "2026-12-14"
  },
  {
+  "id": "classes.fcc_asr_structure_types",
+  "name": "Antenna structure types (FCC ASR), grouped",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Antenna structure types (FCC ASR), grouped” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Antenna structure types (FCC ASR), grouped. Source: FCC Antenna Structure Registration (ASR). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in antenna_towers.geojson (type, code).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "fcc_asr"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
   "id": "classes.faa_site_types",
   "name": "Airport site types, use and ownership (FAA)",
   "domain": "system.docs",

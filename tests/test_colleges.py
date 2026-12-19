@@ -21,7 +21,7 @@ def published(name):
 def codes():
     return {f["properties"]["municipality"]: f["properties"]["GEOID"] for f in published("municipios.geojson")["features"]}
 
-FIELDS = {"name", "type", "municipio", "geoid", "students", "c", "lv", "deg", "system", "id"}
+FIELDS = {"name", "type", "municipio", "geoid", "students", "c", "lv", "deg", "system", "id", "comp", "ret", "pell", "np", "earn", "debt"}
 
 
 class PublishedFile(unittest.TestCase):
