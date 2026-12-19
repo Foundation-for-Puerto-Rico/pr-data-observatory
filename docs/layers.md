@@ -45,7 +45,7 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 
 **Point layers of decision 136 (2026-12-14).** Housing gained Vivienda de alquiler con asistencia (HUD, USDA; `assisted`, docs/assisted-housing.md) after the tax credit projects. Education gained Colegios y universidades (NCES IPEDS; `colleges`, docs/colleges.md) and Escuelas públicas cerradas desde 2010 (NCES CCD; `closedschools`, docs/closed-schools.md) after the public schools. All start off.
 
-The visitor economy is always last, here and wherever the site lists themes: the Analysis tab's presets ("Tourism economy" last), "Also show on the map" (tourism places last, the rest in the menu's order and with its names), the dataset groups of the Analysis tab, Rankings and the 3D columns (`Core.datasets.sortGroups`), and the 3D columns, which open on Población 2020.
+The visitor economy is always last, here and wherever the site lists themes: the Analysis tab's presets ("Visitor economy" last), "Also show on the map" (tourism places last, the rest in the menu's order and with its names), the dataset groups of the Analysis tab, Rankings and the 3D columns (`Core.datasets.sortGroups`), and the 3D columns, which open on Población 2020.
 
 ### Dataset groups (Analysis tab, Rankings, 3D columns)
 
