@@ -1146,5 +1146,17 @@
    "used_for": "ae77b4db",
    "terms_note": "d82d426c"
   }
+ },
+ "epa_airdata": {
+  "access": "Archivos zip anuales, sin clave: annual_conc_by_monitor_AAAA.zip (una fila por monitor, contaminante y norma) y annual_aqi_by_county_AAAA.zip (días en cada categoría del AQI por condado). air_quality.py lee los últimos cinco años completos y conserva las filas de Puerto Rico: 16 lugares de monitoreo en 12 municipios para 2021-2025.",
+  "cadence": "La EPA regenera los archivos cerca de dos veces al año y revisa el año más reciente a medida que las agencias certifican sus datos; la verificación de actualidad busca un año nuevo cada 30 días (unidad air_quality).",
+  "used_for": "La capa Monitores de calidad del aire del mapa (air_monitors.geojson): dónde se mide la contaminación del aire en Puerto Rico, el promedio anual más reciente de PM2.5 y las horas altas de SO2, y los días de aire bueno, moderado y dañino del municipio.",
+  "terms_note": "Monitores operados por el Departamento de Recursos Naturales y Ambientales: solo 12 municipios tuvieron uno en 2021-2025, así que un municipio sin punto no tiene medición, lo que no quiere decir que su aire esté limpio. El archivo del año en curso cubre solo los meses transcurridos y no se usa.",
+  "_en": {
+   "access": "40066f9d",
+   "cadence": "644b5481",
+   "used_for": "4d810050",
+   "terms_note": "f6377b7d"
+  }
  }
 }

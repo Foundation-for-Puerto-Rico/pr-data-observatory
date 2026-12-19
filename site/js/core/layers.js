@@ -92,6 +92,7 @@
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
+      { id: 'lyAir', domain: 'hazards', also: ['health', 'environment'], key: 'air', en: 'Air quality monitors', es: 'Monitores de calidad del aire', src: 'EPA', views: B },   // air_quality.py (wanted row air-quality)
       { id: 'lyTides', domain: 'hazards', also: ['environment'], key: 'tides', en: 'Tide gauges', es: 'Mareógrafos', src: 'NOAA', views: B },   // tide_gauges.py (wanted row tides)
       { id: 'lyQuakes', domain: 'hazards', key: 'quakes', en: 'Earthquakes', es: 'Sismos', src: 'USGS', views: B },
       { id: 'lyShaking', domain: 'hazards', key: 'shaking', en: 'Shaking of the strongest earthquakes', es: 'Sacudida de los sismos más fuertes', src: 'USGS', views: B },

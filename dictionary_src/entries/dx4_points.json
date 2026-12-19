@@ -177,5 +177,70 @@
         "energia eolica"
       ]
     }
+  },
+  {
+    "id": "layers.air_monitors",
+    "name": "Air quality monitors (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "health",
+      "environment"
+    ],
+    "group": "Air quality monitors",
+    "plain": "A map layer of the places where air pollution is measured in Puerto Rico, with each one's latest yearly figures and how many days its municipio's air was good, moderate or unhealthy.",
+    "definition": "air_monitors.geojson: one point per EPA monitoring site in Puerto Rico that reported a criteria pollutant in 2021-2025 (16 in Snapshot 2026-12) with id (AQS site id), municipio and geoid, pol (pollutants measured in its last year), last (that year), c (pm25, so2 or other: the map's color), pm25 with pm25y and pm25ok (yearly mean of PM2.5 in µg/m³ by the 2024 annual standard, its year, 1 when the year is complete), so2 with so2y and so2ok (99th percentile of the daily highest hour of SO2 in ppb), and the municipio's AQI days in its latest year: aqiy, days, good, mod, usg. Its notes give the counts.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2025,
+      "frequency": "EPA regenerates the yearly files about twice a year. The build looks for a new year every 30 days (refresh unit air_quality)."
+    },
+    "method": "air_quality.py downloads EPA AirData's annual_conc_by_monitor and annual_aqi_by_county files for the last five whole years, keeps the Puerto Rico rows of the criteria pollutants without exceptional events (or with them excluded), and places each site in the municipio whose 2020 Census outline holds it. For PM2.5 and SO2 it keeps the latest year, a complete monitor before an incomplete one. The 2D map and the 3D view draw it from core/facilities.js, with a legend and a pop-up.",
+    "sources": [
+      "epa_airdata",
+      "census_tiger"
+    ],
+    "source_detail": "EPA AirData pre-generated files, https://aqs.epa.gov/aqsweb/airdata/download_files.html, years 2021-2025, read 2026-12-19.",
+    "how_to_read": "16 sites in 12 municipios reported in 2021-2025: 7 have a yearly mean of fine particles (PM2.5) and 4 a figure for sulfur dioxide (SO2). At the five PM2.5 monitors with a complete 2025, the yearly mean was 5.6 to 6.7 µg/m³, below EPA's standard of 9.0. In 2025 Cataño had 136 moderate days of 345 with an AQI, the most; Mayagüez had 4 days unhealthy for sensitive groups or worse. Click a site for its figures.",
+    "caveats": [
+      "Most municipios have no monitor: no point means no measurement, not clean air.",
+      "The AQI days are for the whole municipio (EPA's county), from the day's highest reading among its monitors.",
+      "An incomplete year has too few samples to compare with EPA's standards; the pop-up says so.",
+      "Saharan dust raises particle readings some summer days; EPA can flag those days as exceptional events."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "air_monitors.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Hazards",
+          "href": "index.html#l=air"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "air quality",
+        "air pollution",
+        "air monitors",
+        "pm2.5",
+        "sulfur dioxide",
+        "aqi"
+      ],
+      "es": [
+        "calidad del aire",
+        "contaminacion del aire",
+        "monitores de aire",
+        "dioxido de azufre"
+      ]
+    }
   }
 ]

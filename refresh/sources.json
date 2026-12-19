@@ -869,6 +869,16 @@
     "tide_gauges.geojson"
    ],
    "where": "ci"
+  },
+  "air_quality": {
+   "how": "python air_quality.py --refresh",
+   "runs": [
+    "python air_quality.py --refresh"
+   ],
+   "files": [
+    "air_monitors.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -3125,6 +3135,24 @@
    "unit": "tide_gauges",
    "review": "human",
    "note": "The count is nationwide: a change may be a station elsewhere. A person checks whether Puerto Rico's list changed."
+  },
+  {
+   "id": "epa_airdata",
+   "name": "EPA AirData pre-generated files",
+   "probe": {
+    "kind": "regex",
+    "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html",
+    "pattern": "As of (\\d{4}-\\d{2}-\\d{2})"
+   },
+   "every_days": 30,
+   "hot_months": [
+    6,
+    7,
+    12
+   ],
+   "unit": "air_quality",
+   "review": "human",
+   "note": "EPA regenerates the files in June (the prior year complete) and December (the ozone season). The newest 'As of' date on the page moves when it does. A person checks that the rebuild changed only Puerto Rico's monitors."
   }
  ],
  "static": [

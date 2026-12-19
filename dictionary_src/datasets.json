@@ -9570,6 +9570,38 @@
    "review": []
   },
   {
+   "id": "air_monitors",
+   "file": "air_monitors.geojson",
+   "title": {
+    "en": "Air quality monitors: EPA AirData monitoring sites, points",
+    "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos"
+   },
+   "domains": [
+    "hazards",
+    "health",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "epa_airdata",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "16 sites in 12 municipios that reported a criteria pollutant in 2021-2025: id, municipio, pollutants measured, the latest yearly PM2.5 mean and SO2 99th percentile with their years and completeness, and the municipio's AQI days. Built by air_quality.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
    "id": "antenna_towers",
    "file": "antenna_towers.geojson",
    "title": {

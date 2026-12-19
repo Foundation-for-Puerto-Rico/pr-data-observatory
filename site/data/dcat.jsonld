@@ -435,6 +435,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#air_monitors",
+     "@type": "dcat:Dataset",
+     "identifier": "air_monitors",
+     "title": {
+      "en": "Air quality monitors: EPA AirData monitoring sites, points",
+      "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos"
+     },
+     "description": {
+      "en": "Air quality monitors: EPA AirData monitoring sites, points. 16 records and 17 fields.",
+      "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos. 16 registros y 17 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Health",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Salud",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-epa_airdata",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/air_monitors.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 4520,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#air_routes",
      "@type": "dcat:Dataset",
      "identifier": "air_routes",
@@ -11581,6 +11626,22 @@
     "label": {
      "en": "EIA's own international series for Puerto Rico. Its generation is net: it leaves out what the plants use themselves, while the Global Innovation Index takes gross production from the International Energy Agency."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-epa_airdata",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EPA AirData, yearly summaries of the Air Quality System (monitors and AQI by county)"
+   },
+   "publisherName": "US Environmental Protection Agency (EPA), Office of Air Quality Planning and Standards",
+   "page": "https://www.epa.gov/outdoor-air-quality-data",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty"
+    },
+    "page": "https://edg.epa.gov/EPA_Data_License.html"
    }
   },
   {

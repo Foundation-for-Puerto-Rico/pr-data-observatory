@@ -5955,6 +5955,36 @@
   "licence_url": "https://tidesandcurrents.noaa.gov/disclaimers.html",
   "authority": "authoritative"
  },
+ "epa_airdata": {
+  "id": "epa_airdata",
+  "kind": "data",
+  "name": "EPA AirData, yearly summaries of the Air Quality System (monitors and AQI by county)",
+  "publisher": "US Environmental Protection Agency (EPA), Office of Air Quality Planning and Standards",
+  "url": "https://www.epa.gov/outdoor-air-quality-data",
+  "more_links": [
+   {
+    "label": "AirData pre-generated files (the build reads annual_conc_by_monitor and annual_aqi_by_county)",
+    "url": "https://aqs.epa.gov/aqsweb/airdata/download_files.html"
+   },
+   {
+    "label": "EPA Standard Open Data License",
+    "url": "https://edg.epa.gov/EPA_Data_License.html"
+   }
+  ],
+  "licence": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty",
+  "licence_class": "open",
+  "licence_url": "https://edg.epa.gov/EPA_Data_License.html",
+  "credit": "Source: US EPA, AirData yearly summaries (monitors and AQI by county), 2021-2025, downloaded December 2026.",
+  "access": "Yearly zip files, no key: annual_conc_by_monitor_YYYY.zip (one row per monitor, pollutant and standard) and annual_aqi_by_county_YYYY.zip (days in each AQI category per county). air_quality.py reads the last five whole years and keeps the Puerto Rico rows: 16 monitoring sites in 12 municipios for 2021-2025.",
+  "cadence": "EPA regenerates the files about twice a year and revises the latest year as agencies certify their data; the freshness check looks for a new year every 30 days (refresh unit air_quality).",
+  "used_for": "The Air quality monitors map layer (air_monitors.geojson): where air pollution is measured in Puerto Rico, the latest yearly PM2.5 mean and SO2 high hours, and the municipio's days of good, moderate and unhealthy air.",
+  "terms_note": "Monitors run by the Departamento de Recursos Naturales y Ambientales: only 12 municipios had one in 2021-2025, so a municipio without a point has no measurement, not clean air. The current year's file covers only the months so far and is not used.",
+  "verified": {
+   "date": "2026-12-19",
+   "status": "verified"
+  },
+  "authority": "authoritative"
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",
