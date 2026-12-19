@@ -1,0 +1,50 @@
+[
+  {
+    "id": "layers.businesses_hex",
+    "name": "Businesses per km² by hexagon (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "polygons (longitude and latitude, WGS 84); business listings per hexagon of 1 km²",
+    "added": "2026-12-18",
+    "domain": "economy",
+    "domains": [
+      "economy"
+    ],
+    "group": "Economy layers",
+    "plain": "A map layer that shades hexagons of 1 km² by how many businesses Overture Maps lists in each. A menu picks all businesses or one group: food and drink, shops, services or health care.",
+    "definition": "businesses_hex.geojson: one polygon per hexagon of 1 km² of the observatory's grid that holds 3 business listings or more, with id (q,r), b (all businesses), f (food and drink), s (shopping), sv (services), hc (health care) and lo (lodging). Counts only: no listing is named or drawn.",
+    "geography": "Hexagons of 1 km² (the observatory's grid)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Rebuilt with each Overture release that the places refresh downloads. Release 2026-12-16.0."
+    },
+    "method": "businesses_hex.py reads the Overture places download (cache/overture_pr_places.geojson), keeps the listings whose taxonomy starts with food_and_drink, shopping, services_and_business, lifestyle_services, health_care or lodging, with confidence 0.5 or more, not marked closed, and not a home, housing, holiday rental or sensitive place by places_privacy.py, and counts them in the cell of hexgrid.py that holds each point. A cell is published only with 3 businesses or more. The 2D map and the 3D view draw the file from core/facilities.js.",
+    "sources": [
+      "overture"
+    ],
+    "source_detail": "Overture Maps Foundation, Places theme, release 2026-12-16.0 (CDLA-Permissive-2.0, Apache-2.0 and CC0-1.0, record by record), downloaded 2026-12-18.",
+    "how_to_read": "Darker hexagons hold more businesses of the group picked. Overture lists 57,602 businesses in Puerto Rico by this rule; 55,113 are in the 2,210 hexagons with 3 or more. The busiest hexagons are in Old San Juan (638 businesses), Hato Rey and Santurce (455) and the center of Caguas (411). Click a hexagon for its count in each group.",
+    "caveats": [
+      "A directory, not a census: a business that closed may still be listed and one that opened may be missing, and a business listed twice counts twice.",
+      "Listings come mostly from Meta's business pages, so businesses with no page are missing. The County Business Patterns count establishments with employees by municipio.",
+      "A hexagon with fewer than 3 businesses is not drawn (1,900 hexagons, 2,489 businesses): one or two listings can be a business run from a home.",
+      "A count says nothing about size: a mall and a row of small shops can hold the same count."
+    ],
+    "see_also": [
+      "layers.hex_grid"
+    ],
+    "where": {
+      "files": [
+        "businesses_hex.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Economy",
+          "href": "index.html#l=businesses"
+        }
+      ]
+    }
+  }
+]

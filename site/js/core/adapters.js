@@ -104,7 +104,7 @@
     { key: 'uber_listed', label: TK('Uber lists service (1 = listed, 0 = not)'), unit: '', d: 0, type: 'rate', group: 'Transit access', island: 'none', sources: ['uber'], definition: '1 when the municipality appears on Uber\'s list of Puerto Rico cities on the date FPR checked it (2026-10-01), 0 when it does not. A listing, not measured coverage.' },
   ];
   const SNAPSHOT_SOURCES = { put2015: { name: 'Junta de Planificación — Plan de Uso de Terrenos 2015', license: 'Official plan of the Government of Puerto Rico; the service states no license', url: 'https://jp.pr.gov/' },
-    uber: { name: 'Uber — cities served in Puerto Rico (service listing), checked 2026-10-01', license: 'Public web page; no license stated. Listed or not listed only', url: 'https://www.uber.com/global/en/r/united-states/puerto-rico/cities/' } };
+    uber: { name: 'Uber — cities served in Puerto Rico (service listing), checked 2026-12-17', license: 'Public web page; no license stated. Listed or not listed only', url: 'https://www.uber.com/global/en/r/united-states/puerto-rico/cities/' } };
 
   /** Fields of municipalities.json as one-period datasets. The island's value follows the rule of the field: a sum, a ratio of two sums, or a mean weighted by residents or by land. Run after series(). */
   function snapshot(E, muni, snapYear) {

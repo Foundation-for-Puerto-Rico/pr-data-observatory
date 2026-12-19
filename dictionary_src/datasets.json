@@ -9316,6 +9316,38 @@
    "note": "One polygon per census tract with an outline (939): g (tract GEOID), m (municipio), hh (households, ACS 2020-2024, from tract_layers.geojson) and, for the HMDA years 2022 to 2025 together (the years whose rows carry 2020 tracts): n (home loans made; loans bought from another lender left out), np (of them, loans to buy a home), ln and pu (the same a year per 1,000 households), am (average amount of a loan made, US dollars, to $1,000) and dn (share of decided applications denied, %). Nothing under 10 (decision 107; the decision log's H8): n, ln and am are null under 10 loans made, np and pu under 10 home purchase loans, dn under 10 decided applications. Loans whose tract has no outline (water tracts, 96 in 2022-2025) or no tract (132) are counted in notes only, so the tracts and the notes add up to credit_series.json's Puerto Rico loans made. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer tractloans). Built by hmda_tracts.py; docs/hmda-tracts.md."
   },
   {
+   "id": "businesses_hex",
+   "file": "businesses_hex.geojson",
+   "title": {
+    "en": "Businesses by hexagon of 1 km²: all, food and drink, shops, services and health care (Overture Maps places), map layer",
+    "es": "Negocios por hexágono de 1 km²: todos, comida y bebida, tiendas, servicios y salud (lugares de Overture Maps), capa del mapa"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "polygon",
+    "key": "field:id"
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "overture"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "flags": [
+    "counts-only"
+   ],
+   "review": [],
+   "note": "One polygon per hexagon of 1 km² of the observatory's grid (hexgrid.py, the cells of site/js/core/hexbin.js) that holds 3 business listings or more (2,210 of 4,110 cells with any): id (q,r), b (businesses), f (food and drink), s (shopping), sv (services: services_and_business and lifestyle_services), hc (health care), lo (lodging). Counts only (decision 136, E7): no name, point, address or contact. A business is an Overture place of one of those taxonomy groups with confidence 0.5 or more, not closed, and not a home, housing, holiday rental or sensitive place by places_privacy.py. Overture release 2026-12-16.0. Drawn by the 2D map and the 3D view from core/facilities.js on first use (layer businesses). Built by businesses_hex.py; docs/businesses-hex.md."
+  },
+  {
    "id": "closed_schools",
    "file": "closed_schools.geojson",
    "title": {

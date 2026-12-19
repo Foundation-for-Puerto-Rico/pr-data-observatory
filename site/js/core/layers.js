@@ -38,6 +38,7 @@
     ] },
     { id: 'economy', en: 'Economy', es: 'Economía', icon: 'work', rows: [
       { id: 'lyTractIncome', domain: 'economy', also: ['population'], key: 'tractincome', en: 'Income, poverty and work (census tracts)', es: 'Ingreso, pobreza y trabajo (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, E1 and E2 (tract_layers.py)
+      { id: 'lyBusinesses', domain: 'economy', key: 'businesses', en: 'Businesses per km² (hexagons)', es: 'Negocios por km² (hexágonos)', src: 'Overture Maps', views: B },   // businesses_hex.py (decision 136, E7)
       { id: 'lyOz', domain: 'economy', also: ['communities', 'public-money'], key: 'oz', en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0', src: { en: 'US Treasury', es: 'Tesoro de EE. UU.' }, views: B },
       { id: 'lyNmtcTracts', domain: 'economy', also: ['communities', 'public-money'], key: 'nmtctracts', en: 'Low-income community tracts (New Markets Tax Credit)', es: 'Sectores de comunidades de bajos ingresos (Crédito Contributivo por Nuevos Mercados)', src: 'CDFI Fund', views: B },   // program_areas.py (decision 136)
     ] },

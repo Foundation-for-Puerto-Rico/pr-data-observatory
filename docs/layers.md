@@ -27,6 +27,8 @@ Every layer that can be drawn in both views is in both, with the same id, name, 
 
 **Public money per resident (decision 136, P4, 2026-12-15).** Public money gained Dinero público por residente (municipios) (`munimoney`) after the legislative districts: one switch with a menu of four measures, off by default, in both views (docs/money-layers.md).
 
+**Businesses by hexagon (decision 136, E7, 2026-12-18).** Economy gained Negocios por km² (hexágonos) (Overture Maps; `businesses`, docs/businesses-hex.md) after the income, poverty and work layer: Overture's business listings counted in the 1 km² hexagons, all or by group, counts only, hexagons with 3 businesses or more, off by default, in both views.
+
 **Home loans by census tract (decision 136, H8, 2026-12-18).** Housing gained Préstamos hipotecarios (sectores censales) (HMDA; `tractloans`, docs/hmda-tracts.md) after the home value, rent and age of homes: the 939 tracts shaded by home loans made, home purchase loans, the average amount or the denial share, 2022-2025 together, nothing under 10, off by default, in both views.
 
 **CRECE test results by municipio (decision 136, D6, 2026-12-17).** Education gained Resultados de pruebas por municipio (CRECE) (Departamento de Educación; `crece`, docs/crece-layer.md) after the private schools: the 78 municipios shaded by the share of students proficient on CRECE in 2024-25, with a menu for the subject, off by default, in both views.
