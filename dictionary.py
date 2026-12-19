@@ -860,6 +860,8 @@ def page_files(out):
         d = {k: e[k] for k in DETAIL_KEYS if k in e}
         if (e.get("where") or {}).get("view"):
             d["view"] = e["where"]["view"]
+        if (e.get("where") or {}).get("files"):   # the published files that hold it, for the Data page's download links (ws_data.js); the dictionary page has them in its list
+            d["files"] = list(dict.fromkeys(f.partition(":")[0] for f in e["where"]["files"]))
         details.setdefault(detail_file(e["domain"]), {})[e["id"]] = d
     lst = {k: out[k] for k in PAGE_TOP if k in out}
     lst["sources"] = {sid: {k: v for k, v in s.items() if k not in ES_SOURCE_KEYS and k not in NOT_ON_THE_PAGE} for sid, s in out["sources"].items()}
