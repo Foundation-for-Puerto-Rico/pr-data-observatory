@@ -3,7 +3,7 @@
    It is the same catalog as the map's Data Catalog tab and the data dictionary: data/catalog.json (the topics) and data/catalog_index.json (every documented
    entry and source), both written by catalog.py from the registries. Nothing is listed here by hand, so a dataset added to the registry appears on its own.
 
-   A card that can go on the map opens the map with it: "Add to my map" keeps the map as it was last left in this browser (twin.ws.last, written by
+   A card opens a dialog with every way to open the entry (see "The dialog of an entry"). One that can go on the map opens the map with it: "Add to my map" keeps the map as it was last left in this browser (twin.ws.last, written by
    js/ws_map.js) and adds the dataset; "New map" starts from it alone. Both are ordinary links in the map's own address form (e=, l=). */
 (function () {
   'use strict';
@@ -88,17 +88,46 @@
     chips(); hash();
   }
   const draw = () => { filters(); list(); };
+  // ── The dialog of an entry ──────────────────────────────────────────────────
+  // Every entry can be opened: on the map when it is a layer or a dataset by year, on the pages where it appears and as its published file. An entry that is not on the map
+  // itself offers the related entries that are (its "see also"), so a table such as the age bands still leads to the map. The pages, the files, the summary and the related
+  // entries are in the dictionary's detail file of the entry's topic (dictionary_detail_<topic>.json, written by dictionary.py), fetched once, the first time it is needed.
+  const DETAIL = {};
+  const detailOf = (r) => { const f = 'data/dictionary_detail_' + String(r.domain).split('.')[0] + '.json'; return DETAIL[f] || (DETAIL[f] = fetchJson(f).then(j => j.entries || {}, (e) => { delete DETAIL[f]; throw e; })); };
+  const local = (h) => /^(?![a-z][\w+.-]*:|\/\/)[\w\-./]+\.html(#[\w\-.,~%=&:+ ]*)?$/i.test(h || '');   // a page of this site, never another address
+  const onMap = (h) => /^(index|3d)\.html(#|$)/.test(h);
+  function opens(r, d) {
+    const views = (d.view || []).filter(v => v && local(v.href)), es = I18N.lang === 'es';
+    const li = (h, ic, text, extra) => `<li><a href="${esc(h)}"${extra || ''}>${icon(ic)}<span>${text}</span></a></li>`;
+    const vl = views.map(v => li(v.href, onMap(v.href) ? 'map' : 'open_in_new', `<span${es ? ' lang="en"' : ''}>${esc(v.label)}</span>`));
+    const fl = (d.files || []).map(f => li('data/' + encodeURIComponent(f), 'download', esc(T('Download the data: {file}', { file: f })), ' download'));
+    const rel = r.map ? [] : (d.see_also || []).map(id => st.rows.find(x => x.id === id)).filter(x => x && x.map).slice(0, 6)
+      .map(x => `<li class="ws-rel"><span${I18N.lang === 'es' && !I18N.has(x.name) ? ' lang="en"' : ''}>${esc(label(x))}</span><a class="btn small" href="${esc(mapHref(x, true))}">${icon('add')}${esc(T('Add to my map'))}</a><button type="button" class="linklike" data-open="${esc(x.id)}">${esc(T('Details'))}</button></li>`);
+    return (vl.length || fl.length ? `<h3>${esc(T('Open it'))}</h3><ul class="ws-opens">${vl.join('')}${fl.join('')}</ul>` : '')
+      + (rel.length ? `<h3>${esc(T('Related data you can put on the map'))}</h3><ul class="ws-opens">${rel.join('')}</ul>` : '');
+  }
   function detail(id) {
     const r = st.rows.find(x => x.id === id); if (!r) return;
     const d = st.byDom[r.domain] || {}, src = (r.sources || []).map(s => st.sources[s] || { name: s }), LV = LEVEL_LABEL(), LC = LICENCE_LABEL(), add = mapHref(r, true), fresh = mapHref(r, false), es = I18N.lang === 'es' && !I18N.has(r.name);
     el('dtDlgTitle').textContent = label(r); if (es) el('dtDlgTitle').lang = 'en'; else el('dtDlgTitle').removeAttribute('lang');
-    el('dtDlgBody').innerHTML = `<dl class="ws-dl"><dt>${esc(T('Topic'))}</dt><dd>${esc(I18N.name(d))}</dd><dt>${esc(T('Period'))}</dt><dd>${esc(period(r))}${r.timeline ? ' · ' + esc(I18N.has(r.timeline) ? I18N.t(r.timeline) : r.timeline) : ''}</dd>
+    el('dtDlgBody').innerHTML = `<p class="ws-plain" id="dtPlain" hidden></p>
+      <div class="btn-row">${add ? `<a class="btn primary" href="${esc(add)}">${icon('add')}${esc(T('Add to my map'))}</a><a class="btn" href="${esc(fresh)}">${icon('map')}${esc(T('New map with it'))}</a>` : ''}
+      <a class="btn" href="dictionary.html#${encodeURIComponent(r.id)}">${icon('menu_book')}${esc(T('Open in the data dictionary'))}</a></div>
+      <div id="dtOpens" aria-live="polite"><p class="ws-muted">${esc(T('Loading…'))}</p></div>
+      <dl class="ws-dl"><dt>${esc(T('Topic'))}</dt><dd>${esc(I18N.name(d))}</dd><dt>${esc(T('Period'))}</dt><dd>${esc(period(r))}${r.timeline ? ' · ' + esc(I18N.has(r.timeline) ? I18N.t(r.timeline) : r.timeline) : ''}</dd>
       <dt>${esc(T('Geography'))}</dt><dd>${esc((r.levels || []).map(l => LV[l] || l).join(', ') || '—')}</dd><dt>${esc(T('License'))}</dt><dd>${esc(LC[r.licence] || T('License not stated'))}</dd>
       <dt>${esc(T('Sources'))}</dt><dd translate="no">${src.map(s => esc(s.name)).join('<br>') || '—'}</dd></dl>
-      <p class="note">${esc(T('The data dictionary gives the full definition, the cautions, how it was computed and how to cite it.'))}</p>
-      <div class="btn-row">${add ? `<a class="btn primary" href="${esc(add)}">${icon('add')}${esc(T('Add to my map'))}</a><a class="btn" href="${esc(fresh)}">${icon('map')}${esc(T('New map with it'))}</a>` : `<span class="ws-muted">${esc(T('This entry is documented but has no map layer yet.'))}</span>`}
-      <a class="btn" href="dictionary.html#${encodeURIComponent(r.id)}">${icon('menu_book')}${esc(T('Open in the data dictionary'))}</a></div>`;
+      <p class="note">${esc(T('The data dictionary gives the full definition, the cautions, how it was computed and how to cite it.'))}</p>`;
     if (!el('dtDlg').open) el('dtDlg').showModal();
+    el('dtDlgBody').scrollTop = 0;
+    const shown = r.id; st.open = shown;
+    detailOf(r).then(all => {
+      if (st.open !== shown || !el('dtDlg').open) return;
+      const x = all[r.id] || {}, plain = I18N.lang === 'es' && x.plain_es ? x.plain_es : x.plain, p = el('dtPlain');
+      if (plain) { p.textContent = plain; p.hidden = false; if (I18N.lang === 'es' && !x.plain_es) p.lang = 'en'; }
+      const html = opens(r, x);
+      el('dtOpens').innerHTML = html || (add ? '' : `<p class="ws-muted">${esc(T('This entry explains how the data are made; it has no map layer or file of its own.'))}</p>`);
+    }, () => { if (st.open === shown) el('dtOpens').innerHTML = add ? '' : `<p class="ws-muted">${esc(T('This entry is documented but has no map layer yet.'))}</p>`; });
   }
 
   // ── The address keeps the search, so a filtered catalog can be shared ───────
@@ -121,6 +150,7 @@
     el('dtFilters').addEventListener('change', (e) => { const c = e.target; if (c.dataset.f) { const s = st.f[c.dataset.f]; c.checked ? s.add(c.value) : s.delete(c.value); } else if (c.id === 'dtYear') st.f.year = c.value; else if (c.id === 'dtSource') st.f.source = c.value; else return; st.shown = PAGE; const open = [...el('dtFilters').querySelectorAll('details')].map(d => d.open); draw(); el('dtFilters').querySelectorAll('details').forEach((d, i) => { d.open = open[i]; }); });
     el('dtChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'dtReset') { Object.values(st.f).forEach(v => v && v.clear && v.clear()); st.f.year = st.f.source = ''; st.q = ''; el('dtQ').value = ''; } else if (b.dataset.unf === 'year' || b.dataset.unf === 'source') st.f[b.dataset.unf] = ''; else st.f[b.dataset.unf].delete(b.dataset.v); st.shown = PAGE; draw(); });
     el('dtGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-open]'); if (b) detail(b.dataset.open); });
+    el('dtDlgBody').addEventListener('click', (e) => { const b = e.target.closest('button[data-open]'); if (b) detail(b.dataset.open); });   // a related entry opens in the same dialog
     el('dtDlgClose').onclick = () => el('dtDlg').close(); el('dtDlg').addEventListener('click', (e) => { if (e.target === el('dtDlg')) el('dtDlg').close(); });
     window.addEventListener('hashchange', () => { fromHash(); draw(); });
   }
