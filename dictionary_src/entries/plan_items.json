@@ -1,0 +1,49 @@
+[
+ {
+  "id": "hazards.plan_items",
+  "name": "What published plans say they will do",
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "economy",
+   "public-money"
+  ],
+  "group": "Plans and studies",
+  "kind": "table",
+  "plain": "Actions, projects and programs that public plans propose, with cost, funding sought, who leads them, where and their status, each linked to its page.",
+  "definition": "One record for each action, project or program of a published plan, as the plan states it: the plan's own code, a short title, the text, its kind, status as of the plan's date, priority, estimated cost, possible funding sources, lead agency or office, timeframe, the municipios and barrios it names, and the page, table and a short quote where the plan says it.",
+  "unit": "items (costs in US dollars of the plan's year)",
+  "value_type": "level",
+  "geography": "Municipio and barrio (island-wide items have no place)",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2018,
+   "last": 2024,
+   "frequency": "When a plan is added or updated"
+  },
+  "method": "Tables and cards read from each plan's PDF by the scripts in tools/plans/, with titles, kinds and places added from the plan's own words. tools/plans/verify.py finds every quote and every cost on its cited page. plans.py checks the register and the items and writes the file.",
+  "sources": [
+   "trujillo_alto_hmp_2021",
+   "aguadilla_hmp_2024",
+   "guaynabo_hmp_2022",
+   "naguabo_hmp_2021",
+   "pr_state_hmp_2021",
+   "pr_recovery_plan_2018"
+  ],
+  "source_detail": "The hazard mitigation plans of Trujillo Alto (2021, Tables 70 to 75), Aguadilla (2024, Tables 81 to 86), Guaynabo (2022, Tables 75 to 80) and Naguabo (2021, Tables 69 to 74); 2021 Puerto Rico State Natural Hazard Mitigation Plan, Table 6-3; 2018 Economic and Disaster Recovery Plan, Economic sector courses of action.",
+  "how_to_read": "Each item is what a plan intended on its date, not what happened since. A status of done or funding approved is what the plan itself said. Compare costs only within one plan: plans use dollars of different years and estimate in different ways.",
+  "caveats": [
+   "Pilot: six plans, four of them municipal. Items were drafted with AI assistance and are marked reviewed=false until a person reads each one against its page.",
+   "Possible funding sources are what a plan hoped to use, not money awarded.",
+   "A place is the municipio or barrio the plan names; communities and sectors are kept as the plan writes them. Names of residents and the places of their homes are left out. A place the plan describes without naming its municipio is marked inferred."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "plan_items.json:*"
+   ],
+   "view": []
+  },
+  "added": "2026-12-18"
+ }
+]

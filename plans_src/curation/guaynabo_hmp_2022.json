@@ -1,0 +1,1016 @@
+{
+ "about": "What a person adds to the extracted rows of the Guaynabo plan: a short title in Spanish and English (the English is a translation), the kind of item and the places the plan names (only barrios it names; communities and sectors as written). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "project",
+   "es": "Rediseño del alcantarillado pluvial en Pueblo Viejo",
+   "en": "Storm sewer redesign in Pueblo Viejo",
+   "named": [
+    "Amelia",
+    "Jerusalén",
+    "Sabana"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "P-2": {
+   "type": "project",
+   "es": "Capacidad hidráulica de la quebrada Margarita (Garden Hills y Torrimar)",
+   "en": "Hydraulic capacity of Quebrada Margarita (Garden Hills and Torrimar)",
+   "named": [
+    "Quebrada Margarita",
+    "Garden Hills",
+    "Torrimar"
+   ]
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Estudio hidráulico de la quebrada en Camarones Centro",
+   "en": "Hydraulic study of the stream in Camarones Centro",
+   "named": [
+    "Sector Los Machuca",
+    "PR-836"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Estudio hidráulico de la quebrada en Hato Nuevo (Villa Mercedes)",
+   "en": "Hydraulic study of the stream in Hato Nuevo (Villa Mercedes)",
+   "named": [
+    "Sector Los Feliciano",
+    "Urb. Villa Mercedes"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Restringir desarrollos en la zona marítimo-terrestre",
+   "en": "Restrict development in the coastal zone"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Regular la construcción en el Plan de Ordenamiento Territorial",
+   "en": "Regulate construction through the land-use plan (POT)"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Ordenanza: planes de emergencia de las industrias",
+   "en": "Ordinance: emergency plans of industrial operations"
+  },
+  "P-8": {
+   "type": "program",
+   "es": "Protocolo de remoción de escombros en el río Guaynabo",
+   "en": "Debris removal protocol for the Río Guaynabo",
+   "named": [
+    "Río Guaynabo",
+    "Sierra Berdecía",
+    "Colinas de Guaynabo"
+   ]
+  },
+  "PP-1": {
+   "type": "project",
+   "es": "Reforzar viviendas en Frailes (Cilla Clementina, calle Bilbao)",
+   "en": "Strengthen homes in Frailes (Cilla Clementina, Calle Bilbao)",
+   "named": [
+    "Urb. Cilla Clementina"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-2": {
+   "type": "project",
+   "es": "Estabilizar y reforzar estructuras en Frailes (calle Madrid)",
+   "en": "Stabilize and strengthen structures in Frailes (Calle Madrid)",
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-3": {
+   "type": "project",
+   "es": "Reforzar y reconstruir viviendas en Pueblo Viejo",
+   "en": "Strengthen and rebuild homes in Pueblo Viejo",
+   "named": [
+    "Jerusalén",
+    "Amelia",
+    "Sabana"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "PP-4": {
+   "type": "project",
+   "es": "Relocalizar viviendas en Frailes (Villa Los Filtros)",
+   "en": "Relocate homes in Frailes (Villa Los Filtros)",
+   "named": [
+    "Sector Villa Los Filtros"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-5": {
+   "type": "project",
+   "es": "Reforzar viviendas en Frailes (Bda. Fuente)",
+   "en": "Strengthen homes in Frailes (Bda. Fuente)",
+   "named": [
+    "Carr. Vieja Alejandrino",
+    "Bda. Fuente"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-6": {
+   "type": "project",
+   "es": "Reforzar viviendas en Camarones (PR-169)",
+   "en": "Strengthen homes in Camarones (PR-169)",
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-7": {
+   "type": "project",
+   "es": "Reforzar estructuras en Camarones Centro (Los Machuca)",
+   "en": "Strengthen structures in Camarones Centro (Los Machuca)",
+   "named": [
+    "Sector Los Machuca"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-8": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Altos de Camarones",
+   "en": "Stabilize structures in Altos de Camarones",
+   "named": [
+    "Sector Altos de Camarones"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-9": {
+   "type": "project",
+   "es": "Reforzar estructuras en Camarones (PR-835)",
+   "en": "Strengthen structures in Camarones (PR-835)",
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-10": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Guaraguao (Villa Isleña)",
+   "en": "Stabilize structures in Guaraguao (Villa Isleña)",
+   "named": [
+    "Villa Isleña"
+   ],
+   "barrios": [
+    "Guaraguao"
+   ]
+  },
+  "PP-11": {
+   "type": "project",
+   "es": "Reforzar estructuras en Sonadora (Toño Báez)",
+   "en": "Strengthen structures in Sonadora (Toño Báez)",
+   "named": [
+    "Sector Toño Báez",
+    "Quebrada Sonadora Llana"
+   ],
+   "barrios": [
+    "Sonadora"
+   ]
+  },
+  "PP-12": {
+   "type": "project",
+   "es": "Reforzar estructuras en Sonadora (Los Díaz)",
+   "en": "Strengthen structures in Sonadora (Los Díaz)",
+   "named": [
+    "Sector Los Díaz"
+   ],
+   "barrios": [
+    "Sonadora"
+   ]
+  },
+  "PP-13": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Hato Nuevo (Los Felicianos)",
+   "en": "Stabilize structures in Hato Nuevo (Los Felicianos)",
+   "named": [
+    "Sector Los Felicianos"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PP-14": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Hato Nuevo (Camino Viejo)",
+   "en": "Stabilize structures in Hato Nuevo (Camino Viejo)",
+   "named": [
+    "Sector Camino Viejo"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PP-15": {
+   "type": "project",
+   "es": "Reforzar estructuras en Hato Nuevo (La Paloma)",
+   "en": "Strengthen structures in Hato Nuevo (La Paloma)",
+   "named": [
+    "Sector La Paloma"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PP-16": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Hato Nuevo (Limón)",
+   "en": "Stabilize structures in Hato Nuevo (Limón)",
+   "named": [
+    "Sector Limón"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PP-17": {
+   "type": "program",
+   "es": "Reubicar familias de la zona costera de Pueblo Viejo",
+   "en": "Relocate families from the coastal zone of Pueblo Viejo",
+   "named": [
+    "Amelia",
+    "Sabana",
+    "Jerusalén"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "PP-18": {
+   "type": "project",
+   "es": "Elevar más de 200 propiedades en Pueblo Viejo",
+   "en": "Elevate more than 200 properties in Pueblo Viejo",
+   "named": [
+    "Amelia",
+    "Sabana",
+    "Vietnam",
+    "Jerusalén"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "PP-19": {
+   "type": "project",
+   "es": "Relocalizar o reforzar viviendas en Frailes (Los Filtros)",
+   "en": "Relocate or strengthen homes in Frailes (Los Filtros)",
+   "named": [
+    "Sector Los Filtros"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-20": {
+   "type": "project",
+   "es": "Relocalizar familias en Hato Nuevo (Camino Viejo)",
+   "en": "Relocate families in Hato Nuevo (Camino Viejo)",
+   "named": [
+    "Sector Camino Viejo"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PP-21": {
+   "type": "project",
+   "es": "Reforzar y estabilizar en Frailes (Mariquita)",
+   "en": "Strengthen and stabilize in Frailes (Mariquita)",
+   "named": [
+    "Sector Mariquita"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-22": {
+   "type": "project",
+   "es": "Estabilizar terreno en Frailes (calle Madrid)",
+   "en": "Stabilize ground in Frailes (Calle Madrid)",
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PP-23": {
+   "type": "project",
+   "es": "Estabilizar terreno en Altos de Camarones",
+   "en": "Stabilize ground in Altos de Camarones",
+   "named": [
+    "Sector Altos de Camarones"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-24": {
+   "type": "project",
+   "es": "Estabilizar terreno en Sonadora (Toño Báez)",
+   "en": "Stabilize ground in Sonadora (Toño Báez)",
+   "named": [
+    "Sector Toño Báez"
+   ],
+   "barrios": [
+    "Sonadora"
+   ]
+  },
+  "PP-25": {
+   "type": "project",
+   "es": "Reubicar y reforzar viviendas sismorresistentes en Pueblo Viejo",
+   "en": "Relocate and seismically strengthen homes in Pueblo Viejo",
+   "named": [
+    "Amelia",
+    "Jerusalén",
+    "Sabana",
+    "Vietnam"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "PP-28": {
+   "type": "project",
+   "es": "Reforzar estructuras del centro tradicional",
+   "en": "Bring structures in the traditional town center up to code",
+   "named": [
+    "Pueblo Centro Tradicional"
+   ]
+  },
+  "PP-29": {
+   "type": "project",
+   "es": "Reubicar viviendas en Camarones (El Cementerio)",
+   "en": "Relocate homes in Camarones (El Cementerio)",
+   "named": [
+    "Sector El Cementerio"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-30": {
+   "type": "project",
+   "es": "Reforzar viviendas en Mamey (PR-835)",
+   "en": "Strengthen homes in Mamey (PR-835)",
+   "barrios": [
+    "Mamey"
+   ]
+  },
+  "PP-31": {
+   "type": "project",
+   "es": "Estabilizar estructuras en Altos de Camarones (análisis)",
+   "en": "Stabilize structures in Altos de Camarones (assessment)",
+   "named": [
+    "Sector Altos de Camarones"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PP-32": {
+   "type": "project",
+   "es": "Reubicar viviendas en Río (Hoyo Caliente)",
+   "en": "Relocate homes in Río (Hoyo Caliente)",
+   "named": [
+    "Sector Hoyo Caliente"
+   ],
+   "barrios": [
+    "Río"
+   ]
+  },
+  "PP-33": {
+   "type": "project",
+   "es": "Reubicación costera, rompeolas y muro en Pueblo Viejo",
+   "en": "Coastal relocation, breakwater and wall in Pueblo Viejo",
+   "named": [
+    "Amelia",
+    "Jerusalén",
+    "Sabana",
+    "Vietnam"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "PP-34": {
+   "type": "project",
+   "es": "Refuerzo y reubicación en Hato Nuevo y Sonadora",
+   "en": "Strengthening and relocation in Hato Nuevo and Sonadora",
+   "named": [
+    "Sector La Marquesa"
+   ],
+   "barrios": [
+    "Hato Nuevo",
+    "Sonadora"
+   ]
+  },
+  "PP-35": {
+   "type": "program",
+   "es": "Reubicación, mantenimiento y orientación en once barrios",
+   "en": "Relocation, maintenance and outreach in eleven barrios",
+   "named": [
+    "Pueblo"
+   ],
+   "barrios": [
+    "Pueblo Viejo",
+    "Frailes",
+    "Santa Rosa",
+    "Camarones",
+    "Río",
+    "Mamey",
+    "Guaraguao",
+    "Sonadora",
+    "Hato Nuevo"
+   ],
+   "place_note": "The plan names barrio Pueblo, the barrio-pueblo, which the Census names Guaynabo barrio-pueblo; that part is placed in the municipio."
+  },
+  "PP-36": {
+   "type": "project",
+   "es": "Tormenteras en instalaciones críticas municipales",
+   "en": "Storm shutters on municipal critical facilities"
+  },
+  "PP-37": {
+   "type": "project",
+   "es": "Rehabilitar la comunidad Vietnam",
+   "en": "Rehabilitate the Vietnam community",
+   "named": [
+    "Comunidad Vietnam"
+   ]
+  },
+  "PP-38": {
+   "type": "project",
+   "es": "Rehabilitar la comunidad Los Filtros",
+   "en": "Rehabilitate the Los Filtros community",
+   "named": [
+    "Comunidad Los Filtros"
+   ]
+  },
+  "PP-39": {
+   "type": "project",
+   "es": "Rehabilitar la comunidad Juan Domingo",
+   "en": "Rehabilitate the Juan Domingo community",
+   "named": [
+    "Comunidad Juan Domingo"
+   ]
+  },
+  "PP-40": {
+   "type": "action",
+   "es": "Estudio geotécnico del talud del río Guaynabo",
+   "en": "Geotechnical study of the Río Guaynabo bank",
+   "named": [
+    "Río Guaynabo"
+   ]
+  },
+  "PP-41": {
+   "type": "action",
+   "es": "Mitigar deslizamientos junto al río Guaynabo (Sierra Berdecía)",
+   "en": "Mitigate landslides along the Río Guaynabo (Sierra Berdecía)",
+   "named": [
+    "Río Guaynabo",
+    "Urb. Sierra Berdecía",
+    "Urb. Colinas de Guaynabo"
+   ]
+  },
+  "PP-42": {
+   "type": "action",
+   "es": "Identificar instalaciones públicas que se deben reforzar",
+   "en": "Identify public facilities that need strengthening"
+  },
+  "PP-43": {
+   "type": "action",
+   "es": "Estudio de viabilidad en Parque de Villa Caparra",
+   "en": "Feasibility study in Parque de Villa Caparra",
+   "named": [
+    "Urb. Parque de Villa Caparra"
+   ]
+  },
+  "PP-44": {
+   "type": "action",
+   "es": "Estudio de viabilidad en Frailes (Parkville Norte a Villa Clementina)",
+   "en": "Feasibility study in Frailes (Parkville Norte to Villa Clementina)",
+   "named": [
+    "Urb. Parkville Norte",
+    "Parkville Court",
+    "Urb. Villa Clementina"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PRN-1": {
+   "type": "project",
+   "es": "Canalización de la quebrada Frailes",
+   "en": "Channelization of Quebrada Frailes",
+   "named": [
+    "Quebrada Frailes"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PRN-2": {
+   "type": "project",
+   "es": "Siembra de árboles y muro en la quebrada Frailes",
+   "en": "Tree planting and wall on Quebrada Frailes",
+   "named": [
+    "Quebrada Frailes"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PRN-3": {
+   "type": "program",
+   "es": "Adiestramiento anual al personal de limpieza de riberas",
+   "en": "Yearly training for riverbank cleaning crews"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Evaluar la estabilización de terrenos junto a Golden Gate",
+   "en": "Assess ground stabilization next to Golden Gate",
+   "named": [
+    "Golden Gate"
+   ]
+  },
+  "PRN-5": {
+   "type": "action",
+   "es": "Evaluar la estabilización de terrenos junto a Colinas Metropolitanas",
+   "en": "Assess ground stabilization next to Colinas Metropolitanas",
+   "named": [
+    "Colinas Metropolitanas"
+   ]
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Infraestructura para familias en zonas inundables del sector Vietnam",
+   "en": "Infrastructure for families in flood zones of Sector Vietnam",
+   "named": [
+    "barrio Pueblo",
+    "Sector Vietnam"
+   ],
+   "place_note": "The plan names barrio Pueblo, the barrio-pueblo, which the Census names Guaynabo barrio-pueblo; that part is placed in the municipio."
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Captura de escorrentías y puente en Camarones (PR-836)",
+   "en": "Runoff capture and bridge in Camarones (PR-836)",
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Elevar el puente en Sonadora (Toño Báez)",
+   "en": "Raise the bridge in Sonadora (Toño Báez)",
+   "named": [
+    "Sector Toño Báez"
+   ],
+   "barrios": [
+    "Sonadora"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Mejoras hidráulicas a la quebrada de Hato Nuevo (Limón)",
+   "en": "Hydraulic improvements to the Hato Nuevo stream (Limón)",
+   "named": [
+    "Sector Limón"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Mejoras hidráulicas a la quebrada Margarita (San Patricio)",
+   "en": "Hydraulic improvements to Quebrada Margarita (San Patricio)",
+   "named": [
+    "Quebrada Margarita",
+    "San Patricio"
+   ]
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Reconstruir y elevar puentes en Camarones (El Cementerio)",
+   "en": "Rebuild and raise bridges in Camarones (El Cementerio)",
+   "named": [
+    "Sector El Cementerio"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Reconstruir y elevar puentes en Frailes (El Álamo)",
+   "en": "Rebuild and raise bridges in Frailes (El Álamo)",
+   "named": [
+    "Urb. El Álamo",
+    "Quebrada Los Frailes"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Estabilizar terreno en Frailes (Mariquita)",
+   "en": "Stabilize ground in Frailes (Mariquita)",
+   "named": [
+    "Sector Mariquita"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Rehabilitar estructuras en Frailes (La Peseta)",
+   "en": "Rehabilitate structures in Frailes (La Peseta)",
+   "named": [
+    "Sector Meliá",
+    "Sector La Peseta"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Reconstruir viviendas en Camarones (El Cementerio)",
+   "en": "Rebuild homes in Camarones (El Cementerio)",
+   "named": [
+    "Sector El Cementerio"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Estabilizar y reconstruir en Río (Hoyo Caliente)",
+   "en": "Stabilize and rebuild in Río (Hoyo Caliente)",
+   "named": [
+    "Sector Hoyo Caliente"
+   ],
+   "barrios": [
+    "Río"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Muros y talud en Santa Rosa III",
+   "en": "Walls and slope work in Santa Rosa III",
+   "named": [
+    "Santa Rosa III",
+    "Pórticos de Guaynabo"
+   ],
+   "barrios": [
+    "Santa Rosa"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Talud y muro en Guaraguao (Villa Isleña), fase II",
+   "en": "Slope and wall in Guaraguao (Villa Isleña), phase II",
+   "named": [
+    "Sector Villa Isleña"
+   ],
+   "barrios": [
+    "Guaraguao"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Muros de contención en Sonadora (La Brecha)",
+   "en": "Retaining walls in Sonadora (La Brecha)",
+   "named": [
+    "Sector La Brecha"
+   ],
+   "barrios": [
+    "Sonadora"
+   ]
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Estabilizar talud en Hato Nuevo (Villa Mercedes)",
+   "en": "Stabilize the slope in Hato Nuevo (Villa Mercedes)",
+   "named": [
+    "Sector Los Felicianos",
+    "Urb. Villa Mercedes"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Muros de contención en Hato Nuevo (Limón)",
+   "en": "Retaining walls in Hato Nuevo (Limón)",
+   "named": [
+    "Sector Limón"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Reforzar y reconstruir viviendas junto a la quebrada Los Frailes",
+   "en": "Strengthen and rebuild homes along Quebrada Los Frailes",
+   "named": [
+    "Quebrada Los Frailes"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Reforzar estructuras en Santa Rosa III",
+   "en": "Strengthen structures in Santa Rosa III",
+   "named": [
+    "Santa Rosa III",
+    "Pórticos de Guaynabo"
+   ],
+   "barrios": [
+    "Santa Rosa"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Reforzar estructuras en Camarones (PR-835)",
+   "en": "Strengthen structures in Camarones (PR-835)",
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Reforzar viviendas en Camarones Centro (Los Machuca)",
+   "en": "Strengthen homes in Camarones Centro (Los Machuca)",
+   "named": [
+    "Sector Los Machuca"
+   ],
+   "barrios": [
+    "Camarones"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Reforzar y reconstruir viviendas en Guaraguao (Vega I y II)",
+   "en": "Strengthen and rebuild homes in Guaraguao (Vega I and II)",
+   "named": [
+    "Sector Vega I y II",
+    "Río Bayamón"
+   ],
+   "barrios": [
+    "Guaraguao"
+   ]
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Reforzar y reconstruir viviendas en Hato Nuevo (Camino Viejo)",
+   "en": "Strengthen and rebuild homes in Hato Nuevo (Camino Viejo)",
+   "named": [
+    "Sector Camino Viejo"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Reforzar y reconstruir viviendas en Hato Nuevo (Limón)",
+   "en": "Strengthen and rebuild homes in Hato Nuevo (Limón)",
+   "named": [
+    "Sector Limón"
+   ],
+   "barrios": [
+    "Hato Nuevo"
+   ]
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Reforzar y elevar puentes en Guaraguao (Villa Isleña)",
+   "en": "Strengthen and raise bridges in Guaraguao (Villa Isleña)",
+   "named": [
+    "Villa Isleña"
+   ],
+   "barrios": [
+    "Guaraguao"
+   ]
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Muros y estabilización en edificios municipales susceptibles a deslizamiento",
+   "en": "Walls and stabilization at municipal buildings prone to landslides"
+  },
+  "PE-26": {
+   "type": "program",
+   "es": "Campaña de educación sobre los peligros del plan",
+   "en": "Public education campaign on the plan's hazards"
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Base de datos geográfica de población e infraestructura",
+   "en": "Geographic database of population and infrastructure"
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Generadores para instalaciones críticas",
+   "en": "Generators for critical facilities"
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Alcantarilla de cajón de las quebradas Frailes y Mariquita",
+   "en": "Box culvert of the Frailes and Mariquita streams",
+   "named": [
+    "Quebrada Frailes",
+    "Quebrada Mariquita"
+   ],
+   "barrios": [
+    "Frailes"
+   ]
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Control de erosión en las riberas del río Guaynabo",
+   "en": "Erosion control on the banks of the Río Guaynabo",
+   "named": [
+    "Río Guaynabo"
+   ]
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Proteger instalaciones críticas junto al río Guaynabo",
+   "en": "Protect critical facilities by the Río Guaynabo",
+   "named": [
+    "Río Guaynabo"
+   ]
+  },
+  "PE-32": {
+   "type": "project",
+   "es": "Inundaciones urbanas en San Patricio",
+   "en": "Urban flooding in San Patricio",
+   "named": [
+    "San Patricio"
+   ]
+  },
+  "PE-33": {
+   "type": "program",
+   "es": "Reforzar viviendas de propietarios vulnerables a deslizamientos",
+   "en": "Strengthen owner-occupied homes vulnerable to landslides"
+  },
+  "PE-34": {
+   "type": "project",
+   "es": "Reparar el puente de la PR-836 sobre el río Guaynabo",
+   "en": "Repair the PR-836 bridge over the Río Guaynabo",
+   "named": [
+    "PR-836",
+    "Río Guaynabo"
+   ]
+  },
+  "PE-35": {
+   "type": "project",
+   "es": "Reforzar instalaciones públicas ante huracanes",
+   "en": "Harden public facilities against hurricanes"
+  },
+  "PE-36": {
+   "type": "action",
+   "es": "Evaluar carreteras, puentes, edificios y equipos municipales",
+   "en": "Assess municipal roads, bridges, buildings and equipment"
+  },
+  "PE-37": {
+   "type": "action",
+   "es": "Evaluar daños al puente de la calle Alpierre",
+   "en": "Assess damage to the Calle Alpierre bridge",
+   "named": [
+    "Calle Alpierre",
+    "Sierra Berdecía",
+    "Colinas de Guaynabo"
+   ]
+  },
+  "PE-38": {
+   "type": "action",
+   "es": "Evaluar daños al puente del sector Los Torres (Río)",
+   "en": "Assess damage to the Sector Los Torres bridge (Río)",
+   "named": [
+    "Sector Los Torres"
+   ],
+   "barrios": [
+    "Río"
+   ]
+  },
+  "PE-39": {
+   "type": "project",
+   "es": "Mejoras a las instalaciones de desperdicios sólidos y reciclaje",
+   "en": "Improvements to solid waste and recycling facilities"
+  },
+  "SE-1": {
+   "type": "program",
+   "es": "Camiones cisterna y orientación sobre la sequía",
+   "en": "Water trucks and drought outreach",
+   "named": [
+    "Pueblo"
+   ],
+   "barrios": [
+    "Pueblo Viejo",
+    "Frailes",
+    "Santa Rosa",
+    "Camarones",
+    "Río",
+    "Mamey",
+    "Guaraguao",
+    "Sonadora",
+    "Hato Nuevo"
+   ],
+   "place_note": "The plan names barrio Pueblo, the barrio-pueblo, which the Census names Guaynabo barrio-pueblo; that part is placed in the municipio."
+  },
+  "SE-2": {
+   "type": "program",
+   "es": "Mantener los sistemas de alerta de tsunami",
+   "en": "Maintain tsunami warning systems",
+   "named": [
+    "Amelia"
+   ],
+   "barrios": [
+    "Pueblo Viejo"
+   ]
+  },
+  "SE-3": {
+   "type": "program",
+   "es": "Sistema de alerta y flota de emergencia",
+   "en": "Warning system and emergency fleet",
+   "barrios": [
+    "Sonadora",
+    "Hato Nuevo"
+   ]
+  },
+  "SE-4": {
+   "type": "project",
+   "es": "Nuevo centro de operaciones de emergencia municipal",
+   "en": "New municipal emergency operations center"
+  },
+  "SE-5": {
+   "type": "project",
+   "es": "Estación de aforo telemétrico en el río Guaynabo",
+   "en": "Real-time stream gauge on the Río Guaynabo",
+   "named": [
+    "Río Guaynabo"
+   ]
+  },
+  "SE-6": {
+   "type": "program",
+   "es": "Plan de recogido de escombros tras un desastre",
+   "en": "Debris removal plan after a disaster"
+  },
+  "ECP-1": {
+   "type": "program",
+   "es": "Talleres para el personal de los edificios municipales de Amelia",
+   "en": "Workshops for staff of the municipal buildings in Amelia",
+   "named": [
+    "Amelia"
+   ]
+  },
+  "ECP-2": {
+   "type": "program",
+   "es": "Talleres en línea sobre actividad humana y peligros",
+   "en": "Online workshops on human activity and hazards"
+  },
+  "ECP-3": {
+   "type": "program",
+   "es": "Concientización sobre desperdicios sólidos",
+   "en": "Awareness on solid waste disposal"
+  },
+  "ECP-4": {
+   "type": "program",
+   "es": "Certificar al personal de emergencias y planificación",
+   "en": "Train and certify emergency and planning staff"
+  },
+  "ECP-5": {
+   "type": "program",
+   "es": "Campañas de reciclaje",
+   "en": "Recycling campaigns"
+  }
+ }
+}

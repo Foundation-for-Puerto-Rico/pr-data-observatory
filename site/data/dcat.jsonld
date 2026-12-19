@@ -6565,6 +6565,53 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#plan_items",
+     "@type": "dcat:Dataset",
+     "identifier": "plan_items",
+     "title": {
+      "en": "What published plans say they will do (pilot)",
+      "es": "Lo que dicen los planes publicados que van a hacer (piloto)"
+     },
+     "description": {
+      "en": "What published plans say they will do (pilot). 350 records and 69 fields.",
+      "es": "Lo que dicen los planes publicados que van a hacer (piloto). 350 registros y 69 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Economy"
+      ],
+      "es": [
+       "Riesgos",
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-trujillo_alto_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-aguadilla_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-naguabo_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-pr_state_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-pr_recovery_plan_2018"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 692664,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#police_stations",
      "@type": "dcat:Dataset",
      "identifier": "police_stations",
@@ -10488,6 +10535,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-aguadilla_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Aguadilla • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Aguadilla and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Agll-ApprovedHMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-ases_beneficiarios",
    "@type": "prov:Entity",
    "title": {
@@ -12048,6 +12117,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Guaynabo • Plan de Mitigación contra Peligros Naturales (2022)"
+   },
+   "publisherName": "Municipio de Guaynabo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Guay-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-hansen_gfc",
    "@type": "prov:Entity",
    "title": {
@@ -12425,6 +12516,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "Each municipality's own feed, downloaded from the National RTAP portal; the feed addresses are found through the Transitland Atlas registry."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-naguabo_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Naguabo • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Naguabo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
     }
    }
   },
@@ -12968,6 +13081,50 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-pr_recovery_plan_2018",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Government of Puerto Rico (COR3) • Economic and Disaster Recovery Plan for Puerto Rico (2018)"
+   },
+   "publisherName": "Government of Puerto Rico, Central Office for Recovery, Reconstruction and Resiliency (COR3)",
+   "page": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://prsciencetrust.org/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The Government of Puerto Rico wrote the plan with the Homeland Security Operational Analysis Center (RAND) as required by the Bipartisan Budget Act of 2018. The observatory takes the cards of the Economic sector as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-pr_state_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "NMEAD and COR3 • 2021 Puerto Rico State Natural Hazard Mitigation Plan"
+   },
+   "publisherName": "Negociado para el Manejo de Emergencias y Administración de Desastres (NMEAD) and COR3",
+   "page": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://manejodeemergencias.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The plan's steering committee wrote the strategy; FEMA approved the plan in August 2021. The observatory takes the columns of Table 6-3 as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-prtc_regions",
    "@type": "prov:Entity",
    "title": {
@@ -13087,6 +13244,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "Treasury's own files of the 2027 designations and of the tracts eligible for them; a federal tax incentive for private investment, not federal spending."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-trujillo_alto_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Trujillo Alto • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Trujillo Alto and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Truj-Plan-ApprovedHMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
     }
    }
   },
