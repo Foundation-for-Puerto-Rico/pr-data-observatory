@@ -108,6 +108,7 @@
       { head: { en: 'Mobility and transit', es: 'Movilidad y transporte' } },
       { id: 'lyRoutes', domain: 'infrastructure.mobility', key: 'routes', en: 'Transit routes', es: 'Rutas de transporte colectivo', src: { en: 'ATI, municipal systems, OpenStreetMap', es: 'ATI, sistemas municipales, OpenStreetMap' }, views: B },
       { id: 'lyFprRoutes', domain: 'infrastructure.mobility', key: 'fprroutes', en: 'Municipal routes mapped by FPR', es: 'Rutas municipales trazadas por FPR', src: 'FPR', views: B },
+      { id: 'lyNtmStops', domain: 'infrastructure.mobility', key: 'ntmstops', en: 'Municipal bus stops without a timetable', es: 'Paradas municipales sin horario', src: { en: 'National Transit Map', es: 'National Transit Map' }, views: B },   // ntm_stops.py (wanted row ntm-stops)
       { id: 'lyPublicos', domain: 'infrastructure.mobility', key: 'publicos', en: 'Público routes (2020 list)', es: 'Rutas de públicos (lista de 2020)', src: { en: 'Instituto de Estadísticas, ACT', es: 'Instituto de Estadísticas, ACT' }, views: B },
       { id: 'lyTraffic', domain: 'infrastructure.mobility', key: 'traffic', en: 'Traffic on the main roads', es: 'Tránsito en las carreteras principales', src: 'FHWA HPMS', views: B },
       { id: 'lyCommute', domain: 'infrastructure.mobility', also: ['population'], key: 'commute', en: 'Workers on the roads (estimate)', es: 'Trabajadores en las carreteras (estimado)', src: 'FPR, Census Bureau', views: B },

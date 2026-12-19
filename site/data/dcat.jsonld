@@ -6456,6 +6456,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#ntm_stops",
+     "@type": "dcat:Dataset",
+     "identifier": "ntm_stops",
+     "title": {
+      "en": "Municipal bus stops without a timetable (National Transit Map), points",
+      "es": "Paradas municipales sin horario (National Transit Map), puntos"
+     },
+     "description": {
+      "en": "Municipal bus stops without a timetable (National Transit Map), points. 1,554 records and 6 fields.",
+      "es": "Paradas municipales sin horario (National Transit Map), puntos. 1,554 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Mobility and transit"
+      ],
+      "es": [
+       "Movilidad y transporte"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-bts_ntm",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/ntm_stops.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 316439,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#operators",
      "@type": "dcat:Dataset",
      "identifier": "operators",
@@ -10971,6 +11011,22 @@
     "@type": "dcterms:RightsStatement",
     "label": {
      "en": "Public Domain U.S. Government"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-bts_ntm",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "BTS — National Transit Map, stops (NTAD)"
+   },
+   "publisherName": "Bureau of Transportation Statistics (BTS), US Department of Transportation",
+   "page": "https://www.bts.gov/national-transit-map",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain (the layer's agency license field says Public Domain)"
     },
     "page": "https://www.usa.gov/government-copyright"
    }

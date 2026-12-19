@@ -253,6 +253,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | EIA-923 Power Plant Operations Report | every 30 days | — | automatic | after a person reviews it |
 | College Scorecard, most recent institution-level data | every 30 days | — | automatic | after a person reviews it |
 | NPS Visitor Use Statistics, San Juan National Historic Site | every 30 days | — | automatic | after a person reviews it |
+| BTS National Transit Map, stops | every 90 days | — | automatic | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.

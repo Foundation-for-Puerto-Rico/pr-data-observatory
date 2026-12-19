@@ -911,6 +911,16 @@
     "nps_visits.json"
    ],
    "where": "ci"
+  },
+  "ntm_stops": {
+   "how": "python ntm_stops.py --refresh",
+   "runs": [
+    "python ntm_stops.py --refresh"
+   ],
+   "files": [
+    "ntm_stops.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -3227,6 +3237,20 @@
    "unit": "nps_visits",
    "review": "human",
    "note": "The service lists the months it has; the check fires when the newest year changes. NPS finalizes a year in the spring, so a person also reruns the unit then."
+  },
+  {
+   "id": "bts_ntm",
+   "name": "BTS National Transit Map, stops",
+   "probe": {
+    "kind": "regex",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0/query?where=ntd_id%3D%2740125%27&outFields=download_date&returnGeometry=false&resultRecordCount=1&f=json",
+    "pattern": "\"download_date\":\"(\\d{4}-\\d{2}-\\d{2})\""
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "ntm_stops",
+   "review": "human",
+   "note": "Reads the download date of Carolina's stops (the largest service on the layer); the check fires when BTS reloads the feeds. A person checks that the rebuild changed only stops of services with no feed of their own."
   }
  ],
  "static": [

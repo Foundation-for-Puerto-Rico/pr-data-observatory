@@ -242,5 +242,67 @@
         "dioxido de azufre"
       ]
     }
+  },
+  {
+    "id": "layers.ntm_stops",
+    "name": "Municipal bus stops without a timetable (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "infrastructure.mobility",
+    "domains": [
+      "infrastructure.mobility"
+    ],
+    "group": "Connections between municipios",
+    "plain": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
+    "definition": "ntm_stops.geojson: one point per stop (1,554 in Snapshot 2026-12) with id (the stop's id in its feed), name, op (the municipio whose service it is), municipio and geoid (where the point lies), and wc (1 wheelchair boarding possible, 2 not possible; absent when the feed does not say). Its notes give the stops by operator and the National Transit Map's download date.",
+    "geography": "Puerto Rico (12 municipal services)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "BTS reloads the agencies' feeds a few times a year. The build checks the download date every 90 days (refresh unit ntm_stops)."
+    },
+    "method": "ntm_stops.py asks the National Transit Map stops layer for the stops in Puerto Rico's box and keeps those of the municipal operators that operators.json lists with no feed of their own, so no stop the observatory already draws from a timetable feed is drawn twice. It keeps boarding points only and places each in the municipio whose 2020 Census outline holds it. The 2D map and the 3D view draw it from core/facilities.js.",
+    "sources": [
+      "bts_ntm",
+      "census_tiger"
+    ],
+    "source_detail": "NTAD National Transit Map Stops feature service, Puerto Rico's box, stops downloaded from the agencies on 2026-09-23, read 2026-12-19.",
+    "how_to_read": "1,554 stops of 12 municipal services that publish no timetable feed: Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186, Camuy 136, Toa Baja 134, Cataño 114, Gurabo 66, Cayey 31, Añasco 22, Hormigueros 22, Aguada 9. 539 stops say whether a wheelchair can board. Some stops are outside the municipio that runs the service (Mayagüez's service reaches Añasco; Cataño's reaches Bayamón and Toa Baja).",
+    "caveats": [
+      "No timetable: a stop on this layer says where a bus or trolley can stop, not when, or whether the service still runs.",
+      "These stops are not counted in the transit access measures, which use timetable feeds only.",
+      "The stops come from files the municipios gave the Federal Transit Administration; the observatory could not find a public timetable feed for any of these services."
+    ],
+    "see_also": [
+      "layers.publicos",
+      "layers.transit_links"
+    ],
+    "where": {
+      "files": [
+        "ntm_stops.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Infrastructure and mobility",
+          "href": "index.html#l=ntmstops"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "bus stops",
+        "municipal bus",
+        "trolley stops",
+        "national transit map"
+      ],
+      "es": [
+        "paradas de guagua",
+        "guagua municipal",
+        "paradas del trolley"
+      ]
+    }
   }
 ]

@@ -6135,5 +6135,31 @@
    "status": "link-works-licence-stated"
   },
   "authority": "authoritative"
+ },
+ "bts_ntm": {
+  "id": "bts_ntm",
+  "kind": "data",
+  "name": "BTS — National Transit Map, stops (NTAD)",
+  "publisher": "Bureau of Transportation Statistics (BTS), US Department of Transportation",
+  "url": "https://www.bts.gov/national-transit-map",
+  "more_links": [
+   {
+    "label": "NTAD National Transit Map Stops, feature service (for developers)",
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Transit_Map_Stops/FeatureServer/0"
+   }
+  ],
+  "licence": "US Government work, public domain (the layer's agency license field says Public Domain)",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: Bureau of Transportation Statistics, National Transit Map, stops downloaded from agency feeds on 23 September 2026.",
+  "access": "The National Transit Map stops layer, an ArcGIS feature service (no key), asked for the stops in Puerto Rico's box, 2,000 at a time. ntm_stops.py keeps nine fields (operator id, feed id, stop id, name, point, kind, wheelchair boarding, download date) and publishes only the stops of the municipal operators with no feed in the observatory.",
+  "cadence": "BTS reloads the agencies' feeds a few times a year (the stops were downloaded on 2026-09-23). The freshness check reads the newest download date every 90 days (refresh unit ntm_stops).",
+  "used_for": "The Municipal bus stops without a timetable map layer (ntm_stops.geojson): 1,554 stops of 12 municipal services that publish no timetable feed of their own.",
+  "terms_note": "The National Transit Map holds what agencies gave the Federal Transit Administration; a service may have changed or stopped since. These stops have no timetables here, so they are not counted in the transit access measures.",
+  "verified": {
+   "date": "2026-12-19",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
  }
 }

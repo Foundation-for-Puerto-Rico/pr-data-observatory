@@ -40,6 +40,14 @@ Each point carries its municipio (the 2020 Census outline that holds it, or the 
 - **Fields.** `id`, `project` (blank when USWTDB does not know it), `municipio`, `geoid`, `year`, `kw`, `hh`, `rd`, `th`, `maker`, `model`, `ptn`, `pmw`, `loc` (location confidence, 1 to 3), `img` (date of the image checked), `retro` and `retro_yr`.
 - **What it shows.** Santa Isabel (44 turbines, 101.2 MW), Punta Lima in Naguabo (13, 26 MW, repowered 2024), Fort Buchanan in Guaynabo (3), Bacardí in Cataño (2) and one turbine in San Juan with no known project.
 
+## Municipal bus stops without a timetable (`ntm_stops.py`, wanted row `ntm-stops`)
+
+- **Source.** The Bureau of Transportation Statistics' National Transit Map stops layer (NTAD feature service, no key; source `bts_ntm`, public domain). It gathers the stops of the timetable files that transit agencies give the Federal Transit Administration.
+- **Which stops.** Only those of the municipal operators that `site/data/operators.json` (network.py) lists with no feed of their own (`feed.status` `none`). The observatory already draws and counts the stops of every operator with a feed, so no stop is drawn twice. Boarding points only (GTFS `location_type` 0, blank or the text `Null`).
+- **What it shows (stops downloaded 2026-09-23).** 1,554 stops of 12 services: Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186, Camuy 136, Toa Baja 134, Cataño 114, Gurabo 66, Cayey 31, Añasco 22, Hormigueros 22, Aguada 9. 539 say whether a wheelchair can board. 36 lie outside the municipio that runs the service. Dorado's 88 stops, counted when the row was checked, are not here: Dorado now publishes its own feed.
+- **Not counted in the access measures.** There are no timetables, and a service may have changed or stopped since its file was given to the FTA. The pop-up says so. The National Transit Map's route lines are not drawn (`gap`).
+- **Fields.** `id` (the stop's id in its feed), `name`, `op` (the municipio whose service it is), `municipio` and `geoid` (where the point lies), `wc` (1 wheelchair boarding possible, 2 not possible).
+
 ## Refresh
 
-Units `tide_gauges`, `air_quality`, `antenna_towers` and `wind_turbines` in `refresh/sources.json`, all rebuilt in CI and reviewed by a person: the turbine list and AirData's 'As of' dates are read every 30 days, the FCC file's date and NOAA's station count every 90 days.
+Units `tide_gauges`, `air_quality`, `antenna_towers`, `wind_turbines` and `ntm_stops` in `refresh/sources.json`, all rebuilt in CI and reviewed by a person: the turbine list and AirData's 'As of' dates are read every 30 days, the FCC file's date and NOAA's station count every 90 days.

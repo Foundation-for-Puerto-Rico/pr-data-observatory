@@ -1194,5 +1194,17 @@
    "used_for": "73338c2b",
    "terms_note": "658835d4"
   }
+ },
+ "bts_ntm": {
+  "access": "La capa de paradas del National Transit Map, un servicio de ArcGIS (sin clave), consultada para las paradas dentro del recuadro de Puerto Rico, 2,000 a la vez. ntm_stops.py guarda nueve campos (id del operador, id del archivo, id de la parada, nombre, punto, tipo, abordaje en silla de ruedas, fecha de descarga) y publica solo las paradas de los operadores municipales sin archivo en el observatorio.",
+  "cadence": "El BTS recarga los archivos de las agencias varias veces al año (las paradas se descargaron el 2026-09-23). La verificación de actualidad lee la fecha de descarga más reciente cada 90 días (unidad ntm_stops).",
+  "used_for": "La capa del mapa Paradas municipales sin horario (ntm_stops.geojson): 1,554 paradas de 12 servicios municipales que no publican un archivo de horarios propio.",
+  "terms_note": "El National Transit Map tiene lo que las agencias entregaron a la Administración Federal de Tránsito; un servicio puede haber cambiado o dejado de operar desde entonces. Estas paradas no tienen horarios aquí, así que no se cuentan en las medidas de acceso al transporte.",
+  "_en": {
+   "access": "02367f69",
+   "cadence": "7d20622c",
+   "used_for": "dc8ee540",
+   "terms_note": "400e7eee"
+  }
  }
 }

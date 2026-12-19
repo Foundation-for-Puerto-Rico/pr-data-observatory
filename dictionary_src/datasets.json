@@ -5890,6 +5890,36 @@
    "review": []
   },
   {
+   "id": "ntm_stops",
+   "file": "ntm_stops.geojson",
+   "title": {
+    "en": "Municipal bus stops without a timetable (National Transit Map), points",
+    "es": "Paradas municipales sin horario (National Transit Map), puntos"
+   },
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "bts_ntm",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "1,554 stops of the 12 municipal bus and trolley services that publish no timetable feed (Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186 and eight more), from the National Transit Map (stops downloaded 2026-09-23): id, name, op, municipio, geoid, wc. Not counted in the access measures. Built by ntm_stops.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
    "id": "power_lines",
    "file": "power_lines.geojson",
    "title": {
