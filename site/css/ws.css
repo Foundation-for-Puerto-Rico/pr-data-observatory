@@ -419,6 +419,14 @@ body.ws-nofilters .ws-filters { display: none; }
 .ws-dl dt { color: var(--ws-ink-3); }
 .ws-dl dd { margin: 0; }
 .ws-dlg .btn-row a.btn { text-decoration: none; }
+.ws-plain { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ws-ink); }
+.ws-dlg h3 { margin: 14px 0 6px; font-size: 13px; font-weight: 600; color: var(--ws-ink); }
+.ws-opens { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+.ws-opens a:not(.btn) { display: inline-flex; gap: 6px; align-items: flex-start; line-height: 1.4; overflow-wrap: anywhere; }
+.ws-opens a .ms-icon { font-size: 18px; flex: none; }
+.ws-rel { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.ws-rel > span { flex: 1 1 200px; }
+.ws-rel a.btn { text-decoration: none; }
 
 /* Workflows */
 .ws-flows { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 28px; margin-top: 20px; align-items: start; }
