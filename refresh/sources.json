@@ -901,6 +901,16 @@
     "colleges.geojson"
    ],
    "where": "ci"
+  },
+  "nps_visits": {
+   "how": "python nps_visits.py --refresh",
+   "runs": [
+    "python nps_visits.py --refresh"
+   ],
+   "files": [
+    "nps_visits.json"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -3203,6 +3213,20 @@
    "unit": "scorecard",
    "review": "human",
    "note": "The data page links the newest institution file by its date (MMDDYYYY); the check fires when it changes. A person checks that the rebuild changed only Puerto Rico's institutions."
+  },
+  {
+   "id": "nps_stats",
+   "name": "NPS Visitor Use Statistics, San Juan National Historic Site",
+   "probe": {
+    "kind": "regex",
+    "url": "https://irmaservices.nps.gov/v3/rest/stats/visitation?unitCodes=SAJU&startMonth=1&startYear=2025&endMonth=12&endYear=2030",
+    "pattern": "<Year>(\\d{4})</Year>"
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "nps_visits",
+   "review": "human",
+   "note": "The service lists the months it has; the check fires when the newest year changes. NPS finalizes a year in the spring, so a person also reruns the unit then."
   }
  ],
  "static": [

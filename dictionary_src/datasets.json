@@ -5860,6 +5860,36 @@
    "review": []
   },
   {
+   "id": "nps_visits",
+   "file": "nps_visits.json",
+   "title": {
+    "en": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+    "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "period",
+    "first": 1979,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "nps_stats"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Recreation visits of each month from January 1979 to December 2025 at San Juan National Historic Site (El Morro, San Cristóbal and the city walls), and each whole year's total (1,402,132 in 2025). Built by nps_visits.py.",
+   "review": []
+  },
+  {
    "id": "power_lines",
    "file": "power_lines.geojson",
    "title": {

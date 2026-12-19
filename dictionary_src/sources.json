@@ -6109,5 +6109,31 @@
    "status": "link-works-licence-stated"
   },
   "authority": "authoritative"
+ },
+ "nps_stats": {
+  "id": "nps_stats",
+  "kind": "data",
+  "name": "National Park Service — Visitor Use Statistics, San Juan National Historic Site",
+  "publisher": "National Park Service (NPS), US Department of the Interior",
+  "url": "https://irma.nps.gov/Stats/",
+  "more_links": [
+   {
+    "label": "Visitation service used by the build (unit SAJU, JSON)",
+    "url": "https://irmaservices.nps.gov/v3/rest/stats/visitation?unitCodes=SAJU&startMonth=1&startYear=2024&endMonth=12&endYear=2025"
+   }
+  ],
+  "licence": "US Government work, public domain",
+  "licence_class": "open",
+  "licence_url": "https://www.usa.gov/government-copyright",
+  "credit": "Source: National Park Service, Visitor Use Statistics, San Juan National Historic Site, recreation visits by month, 1979 to 2025.",
+  "access": "The NPS visitation web service (no key), one request for unit SAJU from January 1979 to the current year. nps_visits.py keeps the year, month and recreation visits of each row.",
+  "cadence": "NPS adds each month a few weeks after it ends and finalizes the year in the spring. The freshness check reads the newest year the service returns every 30 days (refresh unit nps_visits).",
+  "used_for": "nps_visits.json: monthly and yearly recreation visits to San Juan National Historic Site (El Morro, San Cristóbal and the city walls), 1979 to 2025.",
+  "terms_note": "The service states no license; the counts are a work of the National Park Service, so the US Government copyright rule applies. NPS counts visits, not people: one person who enters two forts on one day can count twice, and the counting method changed over the years. El Yunque (US Forest Service) and the Commonwealth's parks are not in it.",
+  "verified": {
+   "date": "2026-12-19",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
  }
 }

@@ -1182,5 +1182,17 @@
    "used_for": "deb72526",
    "terms_note": "9ae1e67c"
   }
+ },
+ "nps_stats": {
+  "access": "El servicio web de visitas del NPS (sin clave), una petición para la unidad SAJU desde enero de 1979 hasta el año en curso. nps_visits.py guarda el año, el mes y las visitas recreativas de cada fila.",
+  "cadence": "El NPS añade cada mes unas semanas después de que termina y finaliza el año en la primavera. La verificación de actualidad lee el año más reciente que devuelve el servicio cada 30 días (unidad nps_visits).",
+  "used_for": "nps_visits.json: visitas recreativas mensuales y anuales al Sitio Histórico Nacional de San Juan (El Morro, San Cristóbal y las murallas), de 1979 a 2025.",
+  "terms_note": "El servicio no indica licencia; los conteos son obra del Servicio de Parques Nacionales, así que aplica la regla de derechos de autor del Gobierno de EE. UU. El NPS cuenta visitas, no personas: quien entra a dos fuertes el mismo día puede contar dos veces, y el método de conteo cambió con los años. El Yunque (Servicio Forestal de EE. UU.) y los parques del Gobierno de Puerto Rico no están.",
+  "_en": {
+   "access": "90905f09",
+   "cadence": "9c16db3f",
+   "used_for": "73338c2b",
+   "terms_note": "658835d4"
+  }
  }
 }

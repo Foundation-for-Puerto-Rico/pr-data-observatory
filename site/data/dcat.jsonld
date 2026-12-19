@@ -6416,6 +6416,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#nps_visits",
+     "@type": "dcat:Dataset",
+     "identifier": "nps_visits",
+     "title": {
+      "en": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+      "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales)"
+     },
+     "description": {
+      "en": "Visits to San Juan National Historic Site, monthly (National Park Service). 564 records and 2 fields.",
+      "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales). 564 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Visitor economy"
+      ],
+      "es": [
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nps_stats"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/nps_visits.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10370,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#operators",
      "@type": "dcat:Dataset",
      "identifier": "operators",
@@ -13072,6 +13112,22 @@
      "en": "Public domain: a US federal government work. NPS states no named license; the map service's license field says 'For general public distribution' and its metadata calls the public data general reference data. Treated as public domain, as other federal data are (decided by FPR on 2026-10-18)"
     },
     "page": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/iteminfo?f=pjson"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-nps_stats",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "National Park Service — Visitor Use Statistics, San Juan National Historic Site"
+   },
+   "publisherName": "National Park Service (NPS), US Department of the Interior",
+   "page": "https://irma.nps.gov/Stats/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
    }
   },
   {
