@@ -98,6 +98,22 @@ Together: 322.1 MW of solar and 336.5 MW of batteries, about four-fifths of the 
 
 **To keep it current.** Check the list when EIA publishes a new month, and when the Energy Bureau's monthly collaborative report (NEPR-MI-2024-0005) changes a project's status. Update `stage`, `as_of` and the source, or remove an entry once EIA lists the plant (the build does this by itself).
 
+## Generation by fuel and by plant from EIA-923 (`eia923.py`, roadmap DX-4, 2026-12-19)
+
+**What it adds.** `site/data/eia923_pr.json` (17 KB): Puerto Rico's net generation by fuel every month from January 2017 to the newest month EIA has published (September 2026 on 2026-12-19), the totals and renewable share of each whole year, and each plant's yearly net generation. The Power plants pop-up now says how much each operating plant generated in the last whole year and its capacity factor (`gen`, `gen_y`, `cf` in `power_plants.geojson`; 47 of the 67 operating plants).
+
+**Source.** EIA-923 (US Government data, public domain, no key): one zip a year, `f923_YYYY.zip` (the older years under `archive/xls/`). Only the sheet `Page 1 Puerto Rico` of the schedules 2-5 workbook is read (it starts in 2017): plant id and name, reported fuel, and the net generation of each month. The operator's name is never kept (decision 104 (b)); the 20 MB workbook is deleted after reading, and `cache/eia923/pr_YYYY.json` keeps the rows.
+
+**Fuel groups.** NG gas; RFO residual oil; DFO (and jet fuel, kerosene) diesel; BIT, SUB, LIG, SC coal; SUN solar; WND wind; WAT hydro; LFG and other biomass landfill; MWH storage (batteries, negative: their losses); anything else other. Plant 99999 ("State-Fuel Level Increment") is EIA's estimate for plants that report once a year: it is in the totals, not among the plants.
+
+**Figures (2025, final).** 16,367 GWh: natural gas 44.2%, residual oil 24.2%, coal 17.0%, diesel 11.6%, solar 1.7%, wind 1.2%, hydro 0.3%; renewable 3.1%. LUMA's production series on the Energy page gives 2.8% for renewable plants without rooftop exports (see Step 3). 2017 is the lowest year (13,549 GWh; 274 GWh in October, after Hurricane María).
+
+**Capacity factor.** `cf` = `gen` / (`mw` × the hours of the year). It is low for plants kept for peaks or emergencies, out of service part of the year, or driven by the sun and wind; it is not a grade.
+
+**Refresh.** Unit `eia923` of `refresh/sources.json`: the check reads the EIA-923 page every 30 days for its newest month ("for September 2026 data"); `python eia923.py --refresh` downloads the newest two years again and then runs `power_plants.generation()`, which rewrites only `gen`, `gen_y` and `cf` of `power_plants.geojson` (`python power_plants.py --generation` does it alone). `python eia923.py --check` rebuilds from the cache and compares.
+
+**Not done.** The Energy page's charts still draw LUMA's series; EIA-923 is a download and the pop-ups. The wanted row is live with that `gap`.
+
 ## Next steps (each its own pull request, on the project lead's word)
 
 5. Solar and wind potential.

@@ -2726,6 +2726,48 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#eia923_pr",
+     "@type": "dcat:Dataset",
+     "identifier": "eia923_pr",
+     "title": {
+      "en": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+      "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923)"
+     },
+     "description": {
+      "en": "Electricity generation by fuel and by plant, monthly (EIA-923). 465 records and 13 fields.",
+      "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923). 465 registros y 13 campos."
+     },
+     "keyword": {
+      "en": [
+       "Energy",
+       "Environment and climate"
+      ],
+      "es": [
+       "Energía",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_923"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/eia923_pr.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 16970,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#electricity_bill",
      "@type": "dcat:Dataset",
      "identifier": "electricity_bill",
@@ -6919,8 +6961,8 @@
       "es": "Plantas de energía (EIA-860M), puntos"
      },
      "description": {
-      "en": "Power plants (EIA-860M), points. 72 records and 31 fields.",
-      "es": "Plantas de energía (EIA-860M), puntos. 72 registros y 31 campos."
+      "en": "Power plants (EIA-860M), points. 72 records and 34 fields.",
+      "es": "Plantas de energía (EIA-860M), puntos. 72 registros y 34 campos."
      },
      "keyword": {
       "en": [
@@ -6933,22 +6975,23 @@
       ]
      },
      "issued": "2026-11-14",
-     "modified": "2026-12-13",
-     "version": "4",
+     "modified": "2026-12-19",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-eia_860m",
-      "https://observatory.foundationpr.org/dictionary.html#src-osm"
+      "https://observatory.foundationpr.org/dictionary.html#src-osm",
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_923"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/power_plants.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 23427,
+       "byteSize": 24998,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11566,6 +11609,22 @@
     "label": {
      "en": "EIA's own monthly report of each utility's sales and revenue, read for the residential price of electricity. LUMA's filings with the Energy Bureau give sales by municipio."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_923",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EIA — Form EIA-923, Power Plant Operations Report (Puerto Rico sheet, monthly net generation)"
+   },
+   "publisherName": "US Energy Information Administration (EIA)",
+   "page": "https://www.eia.gov/electricity/data/eia923/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US federal government data (public domain); EIA asks to be cited as the source"
+    },
+    "page": "https://www.eia.gov/about/copyrights_reuse.php"
    }
   },
   {

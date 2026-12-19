@@ -5789,13 +5789,45 @@
    },
    "sources": [
     "eia_860m",
-    "osm"
+    "osm",
+    "eia_923"
    ],
    "licence_class": "open-with-conditions",
    "cadence": "monthly",
    "tier": "small",
    "published": "2026-11",
-   "note": "One point per power plant in EIA-860M's Puerto Rico sheets (67 plants with an operating generator in 40 municipios and 1 planned plant, file of September 2026): the plant's name as EIA writes it, type, municipio, GEOID, EIA plant id, main technology, operating nameplate MW without batteries, battery MW and MWh, MW by technology, MW on standby and out of service, operating generators, first and last operating year, MW planned and the earliest expected month, and status. Owner names are never kept (HANDOFF decision 104 (b)). Four built solar plants that EIA does not list yet (not in commercial operation in November 2026) are added from energy_src/plants_added.json with status built: capacity and status from the Energy Bureau's filings and the press, points from their OpenStreetMap outlines (ODbL), so the file carries OpenStreetMap's attribution.",
+   "note": "One point per power plant in EIA-860M's Puerto Rico sheets (67 plants with an operating generator in 40 municipios and 1 planned plant, file of September 2026): the plant's name as EIA writes it, type, municipio, GEOID, EIA plant id, main technology, operating nameplate MW without batteries, battery MW and MWh, MW by technology, MW on standby and out of service, operating generators, first and last operating year, MW planned and the earliest expected month, and status. Owner names are never kept (HANDOFF decision 104 (b)). Four built solar plants that EIA does not list yet (not in commercial operation in November 2026) are added from energy_src/plants_added.json with status built: capacity and status from the Energy Bureau's filings and the press, points from their OpenStreetMap outlines (ODbL), so the file carries OpenStreetMap's attribution. Operating plants listed in EIA-923 carry their net generation of the last whole year (gen, GWh; gen_y) and capacity factor (cf, %), from eia923_pr.json (eia923.py).",
+   "review": []
+  },
+  {
+   "id": "eia923_pr",
+   "file": "eia923_pr.json",
+   "title": {
+    "en": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+    "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923)"
+   },
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "period",
+    "first": 2017,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "eia_923"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Puerto Rico's net generation by fuel each month from January 2017 to the newest month EIA has published (September 2026 on 2026-12-19), the yearly totals and renewable share of each whole year (2017-2025; the months of 2026 are in the monthly series), and each plant's yearly net generation (58 plants). Plants of 1 MW or more; EIA says the data may be incomplete. Built by eia923.py; power_plants.py puts the last whole year in the Power plants pop-up.",
    "review": []
   },
   {

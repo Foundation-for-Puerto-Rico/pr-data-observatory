@@ -5985,6 +5985,26 @@
   },
   "authority": "authoritative"
  },
+ "eia_923": {
+  "id": "eia_923",
+  "kind": "data",
+  "name": "EIA — Form EIA-923, Power Plant Operations Report (Puerto Rico sheet, monthly net generation)",
+  "publisher": "US Energy Information Administration (EIA)",
+  "url": "https://www.eia.gov/electricity/data/eia923/",
+  "licence": "US federal government data (public domain); EIA asks to be cited as the source",
+  "licence_class": "open",
+  "licence_url": "https://www.eia.gov/about/copyrights_reuse.php",
+  "credit": "Source: US Energy Information Administration, Form EIA-923, Puerto Rico net generation by plant and fuel, 2017 to September 2026.",
+  "access": "One zip a year (no key), f923_YYYY.zip (older years under archive/xls/); eia923.py reads only the sheet 'Page 1 Puerto Rico' of the schedules 2-5 workbook: plant id and name, reported fuel and the net generation of each month. The operator's name is never kept; the workbook is deleted after reading.",
+  "cadence": "EIA adds a month about every month (September 2026 was the newest on 2026-12-19) and revises the year before to final once a year. The freshness check reads the EIA-923 page every 30 days (refresh unit eia923).",
+  "used_for": "eia923_pr.json: Puerto Rico's monthly net generation by fuel since 2017, yearly totals and renewable share, and each plant's yearly generation; the 'Generated ... GWh' line and capacity factor in the Power plants pop-up (power_plants.geojson: gen, gen_y, cf).",
+  "terms_note": "EIA says Puerto Rico's data may be incomplete or contain errors and are not a full census of its plants: plants of 1 MW or more report, rooftop solar does not. Plant 99999 is EIA's estimate for plants that report once a year: in the totals, not a plant.",
+  "verified": {
+   "date": "2026-12-19",
+   "status": "verified"
+  },
+  "authority": "authoritative"
+ },
  "_aliases": {
   "overture": "overture",
   "fema": "fema_nfhl",

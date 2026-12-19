@@ -843,6 +843,7 @@
       + by
       + (p.sb ? `<div class="meta">${esc(T('On standby: {v} MW', { v: mw(p.sb) }))}</div>` : '') + (p.out ? `<div class="meta">${esc(T('Out of service: {v} MW', { v: mw(p.out) }))}</div>` : '')
       + (yrs ? `<div class="meta">${esc(yrs)}</div>` : '')
+      + (p.gen != null ? `<div>${esc(T('Generated {g} GWh in {y} (EIA-923)', { g: num(p.gen, 1), y: p.gen_y }))}${p.cf != null ? '<div class="meta">' + esc(T('{c}% of what its capacity would give running all year (capacity factor)', { c: num(p.cf, 1) })) + '</div>' : ''}</div>` : '')
       + (plan ? `<div class="meta"><b>${esc(T('Planned or under construction: {list}', { list: plan }))}</b>${p.plan_ym ? ' ' + esc(T('(expected {when})', { when: monthYear(p.plan_ym) })) : ''}</div>` : '')
       + (p.eia ? `<div class="meta">${esc(T('EIA plant'))} <a href="${EIA_PLANT}${encodeURIComponent(p.eia)}" target="_blank" rel="noopener" translate="no">${esc(p.eia)}</a></div>`
         + `<div class="src">${esc(T(LAYERS.plants.source, { date: monthYear(d.vintage) }))}</div></div>`

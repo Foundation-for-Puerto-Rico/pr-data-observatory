@@ -610,6 +610,14 @@ def a_energy(name, doc, t):
     rows([{"pr": a, "us": b} for a, b in zip(p.get("pr") or [], p.get("us") or [])], t, "price month")
 
 
+def a_eia923(name, doc, t):
+    """eia923_pr.json (eia923.py): one record for each month since 2017 (net generation of each fuel) and one for each plant and whole year (its net
+    generation). The yearly totals and the renewable share are summaries of the months."""
+    g = doc.get("gen_gwh") or {}
+    rows([{f: g[f][i] for f in g} for i in range(len(doc.get("months") or []))], t, "month")
+    rows([{"plant": k, "year": y, "gwh": v} for k, p in (doc.get("plants") or {}).items() for y, v in p["gwh"].items()], t, "plant-year")
+
+
 SERIES = {"acs_barrio.json", "acs_blockgroup.json", "acs_tract.json", "bridges_series.json", "traffic_series.json", "crashes_series.json", "care_series.json", "community_series.json", "conditions_barrio.json",
           "conditions_series.json", "economy_series.json", "education_series.json", "environment_series.json", "facility_series.json", "gateway_series.json",
           "hazard_series.json", "health_series.json", "housing_series.json", "infrastructure_series.json", "infrastructure_barrio.json", "energy_series.json", "energy_barrio.json", "labor_sex_series.json", "landslide_barrio.json", "landslide_series.json", "critical_habitat_barrio.json", "critical_habitat_series.json", "heat_barrio.json", "heat_series.json", "vegetation_barrio.json", "vegetation_series.json", "buildings_barrio.json", "buildings_series.json", "fires_series.json", "night_heat_barrio.json", "night_heat_series.json", "climb_barrio.json", "climb_series.json", "slope_barrio.json", "slope_series.json", "landcover_barrio.json", "landcover_series.json", "treeloss_barrio.json", "treeloss_series.json", "nightlights_barrio.json", "nightlights_series.json", "broadband_barrio.json", "broadband_series.json",
@@ -622,7 +630,7 @@ SPECIAL = {"places.json": a_places, "electricity_bill.json": a_electricity_bill,
            "wcrp_social.json": a_wcrp_social, "wcrp_rvi_inputs.json": a_columns, "exposure_municipio.json": a_columns, "exposure_barrio.json": a_columns,
            "exposure_tract.json": a_columns, "route_compare.json": a_route_compare, "gii_profile.json": a_gii_profile,
            "gii_changes.json": a_gii_changes, "women_labor.json": a_women_labor, "geo/regions.json": a_regions, "geo/districts.json": a_district_weights,
-           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_district.json": a_spending_district, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
+           "public_money_need.json": a_columns, "opportunity_zones.json": a_oz, "transit_links.json": a_tlinks, "transit_reach.json": a_treach, "reach15.json": a_reach15, "urban_heat.json": a_columns, "landslides_maria.json": a_landslides_maria, "reservoir_history.json": lambda n, d, t: rows(d["reservoirs"], t, "reservoirs"), "inflation.json": a_inflation, "energy.json": a_energy, "eia923_pr.json": a_eia923, "spending_state.json": a_spending_state, "spending_pica.json": a_spending_pica, "spending_federal.json": a_spending_federal, "spending_outlays.json": a_spending_outlays, "unused_funds.json": a_unused_funds, "taken_back.json": a_taken_back, "audit_findings.json": a_audit_findings, "spending_fema_pa.json": a_spending_fema_pa, "spending_municipio.json": a_spending_municipio, "spending_district.json": a_spending_district, "spending_cdbgdr.json": a_spending_cdbgdr, "spending_cdbg.json": a_spending_cdbg, "nightlights_monthly.json": a_nightlights_monthly}
 # heat_water.json (heat.py): the water cells of the 60 m grid as runs; each run is a record (cells to skip, cells that are water)
 def a_ag_regions(name, doc, t):
     """ag_regions.json (ag_regions.py): one record for each crop, measure and census year, with the figure of Puerto Rico and of each of the eight

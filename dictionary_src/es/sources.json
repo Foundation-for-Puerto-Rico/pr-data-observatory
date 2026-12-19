@@ -1158,5 +1158,17 @@
    "used_for": "4d810050",
    "terms_note": "f6377b7d"
   }
+ },
+ "eia_923": {
+  "access": "Un zip por año (sin clave), f923_AAAA.zip (los años anteriores en archive/xls/); eia923.py lee solo la hoja 'Page 1 Puerto Rico' del libro de los anejos 2-5: id y nombre de la planta, combustible informado y la generación neta de cada mes. Nunca guarda el nombre del operador; el libro se borra tras leerlo.",
+  "cadence": "La EIA añade un mes cerca de cada mes (septiembre de 2026 era el más reciente el 2026-12-19) y revisa el año anterior a final una vez al año. La verificación de actualidad lee la página de EIA-923 cada 30 días (unidad eia923).",
+  "used_for": "eia923_pr.json: la generación neta mensual de Puerto Rico por combustible desde 2017, los totales anuales y la proporción renovable, y la generación anual de cada planta; la línea «Generó ... GWh» y el factor de capacidad en la ventana de Plantas de energía (power_plants.geojson: gen, gen_y, cf).",
+  "terms_note": "La EIA dice que los datos de Puerto Rico pueden estar incompletos o tener errores y no son un censo completo de sus plantas: informan las plantas de 1 MW o más, no las placas solares en techos. La planta 99999 es el estimado de la EIA para las plantas que informan una vez al año: está en los totales, no es una planta.",
+  "_en": {
+   "access": "9ff5ab6e",
+   "cadence": "466603b5",
+   "used_for": "494839b5",
+   "terms_note": "6b807f71"
+  }
  }
 }
