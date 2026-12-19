@@ -20,6 +20,7 @@ Everything is plain JavaScript with no build step: each file registers itself on
 | `adapters.js` | turns each published file into datasets: yearly series, snapshot fields, tourism counts, exposure, derived series, points | map |
 | `hexbin.js` | counts points in hexagons of equal area | map |
 | `legend.js`, `stack.js`, `popup.js`, `panel.js` | the markup of legends (`legend.js` is shared; `stack.js` is the map's), of the pop-up, hover card and inspector, of a layer's card and of the dataset browser | `legend.js` on the map, Housing and 3D; the rest on the map |
+| `charts.js` | the charts of the reading pages: lines, bars, rows, dot plots, small multiples and sparklines, with tooltips, keyboard reading, intervals, a table and "Save as CSV" (roadmap VZ-2). See `docs/visualization.md` | Substance use |
 
 Load order in a page: `text`, `palettes`, `stats`, `classify`, `time`, `format`, `normalize`, `reliability`, `engine`, `hexbin`, `adapters`, `legend`, `stack`, `popup`, `panel`, then the page's own script. A page lists the core files it loads in `i18n_src/pages.json` so the language tool reads their strings.
 

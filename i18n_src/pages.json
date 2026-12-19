@@ -1808,12 +1808,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "substance_use",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "substance_use_page.js",
         "health_deaths.js",
         "substance_deaths.js",

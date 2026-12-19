@@ -15,7 +15,7 @@
   const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const monthName = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 15).toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
   const esc_ = (s) => (typeof esc === 'function' ? esc(s) : String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
-  const DRUG = [['synthetic', 'Fentanyl and other synthetic opioids', 'su-syn'], ['cocaine', 'Cocaine', 'su-coc'], ['semisynthetic', 'Prescription-type opioids', 'su-rx'], ['heroin', 'Heroin', 'su-her']];
+  const DRUG = [['synthetic', 'Fentanyl and other synthetic opioids', 'var(--ch-3)'], ['cocaine', 'Cocaine', 'var(--ch-5)'], ['semisynthetic', 'Prescription-type opioids', 'var(--ch-2)'], ['heroin', 'Heroin', 'var(--ch-4)']];   // the shared series colors (css/charts.css)
   const HABIT = { binge: ['Binge drinking', 'binge drinking in the last 30 days'], heavy: ['Heavy drinking', 'heavy drinking'], any_drink: ['At least one drink in the last 30 days', 'at least one drink in the last 30 days'],
     ecig: ['Uses e-cigarettes now', 'using e-cigarettes now'], smoking: ['Smokes cigarettes now', 'smoking cigarettes now'] };
   const YOUTH = { hs_alcohol: 'Drank alcohol', hs_binge: 'Binge drank', hs_vape: 'Vaped', hs_tobacco: 'Used any tobacco product' };
@@ -28,13 +28,7 @@
   const peakIndex = (a) => a.reduce((p, v, k) => (v != null && (p < 0 || v > a[p]) ? k : p), -1);
   /** A survey age group as words: '18-24' -> '18-24 years', '65+' -> '65 and over'. */
   const ageLabel = (g) => /^\d+\+$/.test(g) ? tr('65 and over').replace('65', g.slice(0, -1)) : /^\d+-\d+$/.test(g) ? tr('{a} years', { a: g }) : tr(g);
-  /** A round top for an axis over the largest value: 1, 2 or 5 times a power of ten. */
-  function niceTop(m) {
-    if (!(m > 0)) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p;
-    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
-  }
-  root.SubstanceUsePage = { best, firstIndex, peakIndex, ageLabel, niceTop };
+  root.SubstanceUsePage = { best, firstIndex, peakIndex, ageLabel };
   if (!doc || !$('#suTrend')) return;
   // Sections 5 and 6 load once the page is ready (routes.json "deferred"), in this order (both need health_deaths.js); raise a ?v= here when a file changes.
   root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1', 'opioid_prescribing.js?v=1', 'treatment_places.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
@@ -45,20 +39,11 @@
     $('#suView').onchange = (e) => { S.view = e.target.value; renderTrend(); };
   }, (e) => { $('#suTrend').innerHTML = `<p class="pm-p">${esc_(tr('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; });
 
-  /** A line chart: x labels (empty strings are not drawn), series [{cls, values, name}], values formatted by f. */
-  function lineChart(el, title, labels, series, f, aria) {
-    const W = 720, H = 300, L = 54, Rm = 14, Tp = 14, B = 30, all = series.flatMap(s => s.values).filter(v => v != null);
-    const hi = niceTop(Math.max(1, ...all) * 1.02), x = (k) => L + (W - L - Rm) * k / Math.max(1, labels.length - 1), y = (v) => Tp + (H - Tp - B) * (1 - v / hi);
-    const ticks = []; for (let i = 0; i <= 4; i++) ticks.push(hi * i / 4);
-    const path = (vals) => { let d = '', pen = false; vals.forEach((v, k) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(v).toFixed(1); pen = true; }); return d; };
-    const dots = (s) => s.values.map((v, k) => v == null || (s.values[k - 1] != null || s.values[k + 1] != null) ? '' : `<circle class="${s.cls}-dot" cx="${x(k).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3"/>`).join('');
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${labels.map((l, k) => l ? `<text class="tick" x="${x(k)}" y="${H - 8}" text-anchor="middle">${esc_(l)}</text>` : '').join('')}
-      ${series.map(s => `<path class="${s.cls}" d="${path(s.values)}"/>${dots(s)}`).join('')}</svg>
-      <p class="hc-key">${series.map(s => `<span><i class="${s.cls}-k"></i>${esc_(s.name)}</span>`).join('')}</p>`;
-  }
-  const yearTicks = (months, step) => months.map((m, k) => (m.endsWith('-01') && +m.slice(0, 4) % step === 0 ? m.slice(0, 4) : ''));
+  // The charts are the shared ones (js/core/charts.js; docs/visualization.md): a tooltip and arrow keys read each month, and each chart keeps its numbers in a table and a CSV.
+  const chart = (el, title, labels, series, f, aria, more) => root.Core.charts.line(el, Object.assign({ title, aria, labels, series, format: f, head: tr('12 months to'),
+    csv: { name: 'substance-use.csv', from: ['substance_use.json'] } }, more));
+  /** The axis prints January of each year; the tooltip and the table name the month. */
+  const months_ = (months) => ({ tick: (m) => m.endsWith('-01'), short: (m) => m.slice(0, 4), tip: (k) => monthName(months[k]) });
 
   function renderNow() {
     const O = D.overdose, k = O.months.length - 1, all = best(O.drugs.all.predicted, O.drugs.all.reported), p = peakIndex(all);
@@ -67,15 +52,15 @@
   }
 
   function renderTrend() {
-    const O = D.overdose, labels = yearTicks(O.months, 1), a = O.months[0], b = O.months[O.months.length - 1];
+    const O = D.overdose, labels = O.months, a = O.months[0], b = O.months[O.months.length - 1], m = months_(O.months);
     if (S.view === 'r') {
-      lineChart($('#suTrend'), tr('Overdose deaths per 100,000 residents in the 12 months to each month'), labels,
-        [{ cls: 'su-pr', values: O.rate.pr, name: tr('Puerto Rico') }, { cls: 'su-us', values: O.rate.us, name: tr('United States') }], (v) => fmt(v, 0),
-        tr('Drug overdose deaths, {a} to {b}', { a: monthName(a), b: monthName(b) }));
+      chart($('#suTrend'), tr('Overdose deaths per 100,000 residents in the 12 months to each month'), labels,
+        [{ role: 'pr', values: O.rate.pr, name: tr('Puerto Rico') }, { role: 'ref', values: O.rate.us, name: tr('United States') }], (v) => fmt(v, 1),
+        tr('Drug overdose deaths, {a} to {b}', { a: monthName(a), b: monthName(b) }), Object.assign({ axis: (v) => fmt(v, 0) }, m));
     } else {
-      lineChart($('#suTrend'), tr('Overdose deaths in Puerto Rico in the 12 months to each month'), labels,
-        [{ cls: 'su-pr', values: best(O.drugs.all.predicted, O.drugs.all.reported), name: tr("CDC's estimate") }, { cls: 'su-rep', values: O.drugs.all.reported, name: tr('Reported so far') }],
-        (v) => fmt(v), tr('Drug overdose deaths, {a} to {b}', { a: monthName(a), b: monthName(b) }));
+      chart($('#suTrend'), tr('Overdose deaths in Puerto Rico in the 12 months to each month'), labels,
+        [{ role: 'pr', values: best(O.drugs.all.predicted, O.drugs.all.reported), name: tr("CDC's estimate") }, { color: 'var(--ch-6)', dash: true, values: O.drugs.all.reported, name: tr('Reported so far') }],
+        (v) => fmt(v), tr('Drug overdose deaths, {a} to {b}', { a: monthName(a), b: monthName(b) }), m);
     }
     const all = best(O.drugs.all.predicted, O.drugs.all.reported), k0 = O.months.indexOf(O.months.find(m => m.endsWith('-12'))), p = peakIndex(all);
     let txt = tr('The 12-month count rose from {a} in the 12 months to {ma} to {b} in the 12 months to {mb}, more than {x} times as many.',
@@ -89,10 +74,10 @@
 
   function renderDrugs() {
     const O = D.overdose, k0 = firstIndex(O.drugs.synthetic.reported), months = O.months.slice(k0), cut = (a) => a.slice(k0);
-    const series = [{ cls: 'su-all', values: cut(O.drugs.all.reported), name: tr('All overdose deaths') }]
-      .concat(DRUG.filter(([key]) => O.drugs[key]).map(([key, name, cls]) => ({ cls, values: cut(O.drugs[key].reported), name: tr(name) })));
-    lineChart($('#suDrugs'), tr('Overdose deaths by drug named, in the 12 months to each month'), yearTicks(months, 1), series, (v) => fmt(v),
-      tr('Overdose deaths by drug, {a} to {b}', { a: monthName(months[0]), b: monthName(months[months.length - 1]) }));
+    const series = [{ role: 'ref', dash: false, values: cut(O.drugs.all.reported), name: tr('All overdose deaths') }]
+      .concat(DRUG.filter(([key]) => O.drugs[key]).map(([key, name, color]) => ({ color, values: cut(O.drugs[key].reported), name: tr(name) })));
+    chart($('#suDrugs'), tr('Overdose deaths by drug named, in the 12 months to each month'), months, series, (v) => fmt(v),
+      tr('Overdose deaths by drug, {a} to {b}', { a: monthName(months[0]), b: monthName(months[months.length - 1]) }), Object.assign({ blank: tr('Fewer than 10 deaths, or not published by CDC') }, months_(months)));
     const k = O.months.length - 1, t = O.drugs.all.reported[k], s = O.drugs.synthetic.reported[k], c = O.drugs.cocaine.reported[k];
     $('#suDrugsRead').textContent = tr('In the 12 months to {m}, fentanyl and other synthetic opioids were named in {a} of the {t} overdose deaths ({p}), and cocaine in {c} ({q}).',
       { m: monthName(O.months[k]), a: fmt(s), t: fmt(t), p: pct(100 * s / t, 0), c: fmt(c), q: pct(100 * c / t, 0) });
@@ -117,9 +102,9 @@
   }
   function renderHabit() {
     const i = habitOf(S.habit), Y = D.adults.years, k = Y.indexOf(i.last), what = tr(HABIT[i.key][0]);
-    lineChart($('#suAdultTrend'), tr('{what}: share of adults by year', { what }), Y.map((y, j) => (j % 2 === (Y.length - 1) % 2 ? String(y) : '')),
-      [{ cls: 'su-pr', values: i.pr, name: tr('Puerto Rico') }, { cls: 'su-us', values: i.us, name: tr('Median of the 50 states and DC') }], (v) => fmt(v, 0) + '%',
-      tr('Share of adults, {a} to {b}', { a: Y[0], b: Y[Y.length - 1] }));
+    chart($('#suAdultTrend'), tr('{what}: share of adults by year', { what }), Y.map(String),
+      [{ role: 'pr', values: i.pr, lo: i.lo, hi: i.hi, name: tr('Puerto Rico') }, { role: 'ref', values: i.us, name: tr('Median of the 50 states and DC') }], (v) => pct(v),
+      tr('Share of adults, {a} to {b}', { a: Y[0], b: Y[Y.length - 1] }), { head: tr('Year'), axis: (v) => fmt(v, 0) + '%', interval: tr('95% interval'), blank: tr('Too few respondents to publish') });
     $('#suAdultRead').textContent = tr('In {y}, {v} of adults in Puerto Rico reported {what_l}, against {u} in the median state.', { y: i.last, v: pct(i.pr[k]), what_l: tr(HABIT[i.key][1]), u: pct(i.us[k]) });
     const part = (name, rows, label) => rows.length ? `<tr class="hc-grp"><th scope="rowgroup" colspan="3">${esc_(tr(name))}</th></tr>` + rows.map(([g, v, lo, hi, n]) =>
       `<tr><th scope="row">${esc_(label(g))}</th><td class="num">${v == null ? `<span title="${esc_(tr('Too few respondents to publish'))}">—</span>` : `<b>${pct(v)}</b><small>${esc_(tr('95% interval {a} to {b}', { a: pct(lo), b: pct(hi) }))}</small>`}</td><td class="num">${fmt(n)}</td></tr>`).join('') : '';
