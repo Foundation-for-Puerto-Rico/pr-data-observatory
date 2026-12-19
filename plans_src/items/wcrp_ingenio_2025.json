@@ -1,0 +1,919 @@
+{
+ "plan": "wcrp_ingenio_2025",
+ "about": "Resilience actions of the Ingenio community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_ingenio_2025:1",
+   "plan": "wcrp_ingenio_2025",
+   "code": "1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpieza periódica del alcantarillado pluvial",
+    "en": "Regular cleaning of storm drains",
+    "translated": "en"
+   },
+   "text": "Coordinar limpieza periódica del sistema de alcantarillado pluvial.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 0,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Entre $0 (con voluntarios de la comunidad sin renta de equipo) hasta $13,84"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=35",
+    "page": 35,
+    "page_end": 35,
+    "printed_page": null,
+    "source_locator": "Acción 1 (card)",
+    "quote": "Coordinar limpieza periódica del sistema de alcantarillado pluvial.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:2",
+   "plan": "wcrp_ingenio_2025",
+   "code": "2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a reparaciones de la PR-867 y sus puentes",
+    "en": "Follow up on repairs to PR-867 and its bridges",
+    "translated": "en"
+   },
+   "text": "Monitorear trabajos de reparación en las vías de acceso a Ingenio en la Carretera Estatal PR- 867, incluyendo puentes, con fondos disponibles para reconstrucción y reparación.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 0,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Seguimiento por el CM desde $0 (con voluntarios) hasta $10,000 a tiempo"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 2 (card)",
+    "quote": "Monitorear trabajos de reparación en las vías de acceso a Ingenio en la Carretera Estatal PR- 867, incluyendo puentes, con fondos disponibles para reconstrucción y reparación.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:3",
+   "plan": "wcrp_ingenio_2025",
+   "code": "3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Red comunitaria de energía renovable",
+    "en": "Community renewable energy network",
+    "translated": "en"
+   },
+   "text": "Establecer futura red comunitaria de energía renovable.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$20,000 a $40,000 x casa"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 3 (card)",
+    "quote": "Establecer futura red comunitaria de energía renovable.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:4",
+   "plan": "wcrp_ingenio_2025",
+   "code": "4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de carga eléctrica para una nueva subestación",
+    "en": "Power load study for a new substation",
+    "translated": "en"
+   },
+   "text": "Solicitar a LUMA Energy un estudio de carga de la distribución eléctrica para la posibilidad de instalación de una nueva subestación eléctrica.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 20000,
+    "usd_high": 30000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Trabajo voluntario de los Ingenieros de Esperanza; Entre $20,000- $30,000 x"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=38",
+    "page": 38,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 4 (card)",
+    "quote": "Solicitar a LUMA Energy un estudio de carga de la distribución eléctrica para la posibilidad de instalación de una nueva subestación eléctrica.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:5",
+   "plan": "wcrp_ingenio_2025",
+   "code": "5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Permiso para extraer agua para la comunidad",
+    "en": "Permit to draw water for the community",
+    "translated": "en"
+   },
+   "text": "Solicitar permiso del Departamento de Recursos Naturales y Ambientales (DRNA) para extracción de agua comunal que sea independiente del sistema eléctrico.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 15000,
+    "usd_high": 60000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$15,000-$60,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 5 (card)",
+    "quote": "Solicitar permiso del Departamento de Recursos Naturales y Ambientales (DRNA) para extracción de agua comunal que sea independiente del sistema eléctrico.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:6",
+   "plan": "wcrp_ingenio_2025",
+   "code": "6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento al sistema de bombeo contra inundaciones",
+    "en": "Follow up on the flood pumping system",
+    "translated": "en"
+   },
+   "text": "Monitorear instalación de sistema de bombeo contra inundaciones.",
+   "lang": "es",
+   "category": null,
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 45000,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Estudio Hidrológico e Hidráulico: $45,000, Diseño y construcción de sistema"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 6 (card)",
+    "quote": "Monitorear instalación de sistema de bombeo contra inundaciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:7",
+   "plan": "wcrp_ingenio_2025",
+   "code": "7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalar hidrantes",
+    "en": "Install fire hydrants",
+    "translated": "en"
+   },
+   "text": "Instalar hidrantes en las calles, según códigos vigentes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 2000,
+    "usd_high": 6000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$2,000 a $6,000 (costo de instalación de hidrante)"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "MTB; Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 7 (card)",
+    "quote": "Instalar hidrantes en las calles, según códigos vigentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:8",
+   "plan": "wcrp_ingenio_2025",
+   "code": "8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evaluación del sistema sanitario",
+    "en": "Assessment of the sewer system",
+    "translated": "en"
+   },
+   "text": "Solicitar a AAA evaluación completa del sistema sanitario para determinar las fallas e implementar soluciones.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Entre $2000 a $4000 x vivienda. Seguimiento por CM desde $0 (con voluntario"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 8 (card)",
+    "quote": "Solicitar a AAA evaluación completa del sistema sanitario para determinar las fallas e implementar soluciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:9",
+   "plan": "wcrp_ingenio_2025",
+   "code": "9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspeccionar viviendas para reparar, reconstruir o reubicar",
+    "en": "Inspect homes to repair, rebuild or relocate",
+    "translated": "en"
+   },
+   "text": "Inspeccionar viviendas para determinar necesidad de reparar o reconstruir viviendas nuevas, o realojar residentes para hacer una comunidad más fuerte y resistente ante los impactos de amenazas.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Reparaciones: $20,000 - $40,000 x vivienda. Nueva/realojo: $98,000-$150,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 9 (card)",
+    "quote": "Inspeccionar viviendas para determinar necesidad de reparar o reconstruir viviendas nuevas, o realojar residentes para hacer una comunidad más fuerte y resistente ante los impactos de amenazas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_ingenio_2025:10",
+   "plan": "wcrp_ingenio_2025",
+   "code": "10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educación sobre riesgos y mitigación",
+    "en": "Education on risks and mitigation",
+    "translated": "en"
+   },
+   "text": "Educar a la comunidad para que conozca los riesgos a los que está expuesta y las estrategias de mitigación disponibles.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-09-16"
+   },
+   "cost": {
+    "usd": 35000,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$35,000 (cifra para el MTB, según el borrador de PMTB)"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Seguimiento por Ingenieros de Esperanza; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72137",
+     "name": "Toa Baja",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Ingenio",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 10 (card)",
+    "quote": "Educar a la comunidad para que conozca los riesgos a los que está expuesta y las estrategias de mitigación disponibles.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d968ed4c1ec15077ccc1f64a1b6b189fc36cd2bcc849d87a5b4ebeb0fafc961a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

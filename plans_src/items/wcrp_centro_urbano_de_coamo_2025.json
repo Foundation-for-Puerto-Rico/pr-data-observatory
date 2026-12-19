@@ -1,0 +1,834 @@
+{
+ "plan": "wcrp_centro_urbano_de_coamo_2025",
+ "about": "Resilience actions of the Centro Urbano de Coamo community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:1.1.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Formalizar la organización comunitaria",
+    "en": "Formalize the community organization",
+    "translated": "en"
+   },
+   "text": "Formalizar la organización comunitaria que le darán seguimiento a las iniciativas de resiliencia comunitaria.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Formalizar la organización comunitaria que le darán seguimiento a las iniciativas de resiliencia comunitaria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:1.1.2",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "1.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Censo de personas y viviendas vulnerables",
+    "en": "Census of vulnerable people and homes",
+    "translated": "en"
+   },
+   "text": "Realizar un censo para identificar individuos vulnerables en la comunidad, incluyendo viviendas en mal estado y personas dependientes de equipos médicos o tratamiento especiales para establecer una guía de apoyo comunitario.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$3,500 aprox., $110 aprox. recurrente por la"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "health",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.2 (card)",
+    "quote": "Realizar un censo para identificar individuos vulnerables en la comunidad, incluyendo viviendas en mal estado y personas dependientes de equipos médicos o tratamiento especiales para establecer una guía de apoyo comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:1.1.3",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "1.1.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de acompañamiento de jóvenes a adultos mayores",
+    "en": "Program of young people accompanying older adults",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Coamo para la creación de un Programa de Acompañamiento a la población de adultos mayores por parte de grupos de jóvenes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1500,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500-$1,500 para impresión de materiales y logística"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.3 (card)",
+    "quote": "Abogar al Municipio de Coamo para la creación de un Programa de Acompañamiento a la población de adultos mayores por parte de grupos de jóvenes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:2.1.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Microrredes para estructuras esenciales del centro urbano",
+    "en": "Microgrids for key buildings in the town center",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Coamo y a las agencias pertinentes por el desarrollo de microredes en el Centro Urbano de Coamo, que alimenten estructuras de importancia para los servicios básicos de la comunidad y la continuidad de negocios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 10000,
+    "usd_high": 25000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Entre $10,000 - $25,000 (para estudios preliminares,"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo y Municipio de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=45",
+    "page": 45,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (card)",
+    "quote": "Abogar al Municipio de Coamo y a las agencias pertinentes por el desarrollo de microredes en el Centro Urbano de Coamo, que alimenten estructuras de importancia para los servicios básicos de la comunidad y la continuidad de negocios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:3.1.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de revitalización histórica y resiliencia",
+    "en": "Committee for historic revitalization and resilience",
+    "translated": "en"
+   },
+   "text": "Establecer un comité multisectorial de revitalización histórica y resiliencia que pueda diagnosticar y categorizar los edificios en estado de abandono, desuso o deterioradas, con el objetivo de reutilizar los edificios, buscar a los dueños ausentes y/o desarrollar nuevos usos tales como vivienda, comercios, huertos urbanos, etc.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": 15000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Entre $5,000 – $15,000, dependerá del alcance del"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "environment",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=46",
+    "page": 46,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Establecer un comité multisectorial de revitalización histórica y resiliencia que pueda diagnosticar y categorizar los edificios en estado de abandono, desuso o deterioradas, con el objetivo de reutilizar los edificios, buscar a los dueños ausentes y/o desarrollar nuevos usos tales como vivienda, comercios, huertos urbanos,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:3.2.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "3.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reutilizar edificios históricos para comercio",
+    "en": "Reuse historic buildings for business",
+    "translated": "en"
+   },
+   "text": "Formalizar acuerdo con el Municipio de Coamo para promover una reutilización óptima de los edificios históricos para actividades comerciales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 2300,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$2,300 para materiales y logística de reuniones,"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=47",
+    "page": 47,
+    "page_end": 47,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.1 (card)",
+    "quote": "Formalizar acuerdo con el Municipio de Coamo para promover una reutilización óptima de los edificios históricos para actividades comerciales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:3.2.2",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "3.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de emprendimiento con espacio colaborativo",
+    "en": "Entrepreneurship program with a shared workspace",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Coamo y las agencias pertinentes por el fortalecimiento de un Programa de Emprendimiento / Negocios que incluya un espacio colaborativo resiliente para apoyar a los pequeños comerciantes de manera continua y durante evento especiales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$40,000 aprox"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=48",
+    "page": 48,
+    "page_end": 48,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.2 (card)",
+    "quote": "Abogar al Municipio de Coamo y las agencias pertinentes por el fortalecimiento de un Programa de Emprendimiento / Negocios que incluya un espacio colaborativo resiliente para apoyar a los pequeños comerciantes de manera continua y durante evento especiales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:3.3.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "3.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de promoción de actividades culturales",
+    "en": "Committee to promote cultural activities",
+    "translated": "en"
+   },
+   "text": "Establecer un comité de promoción para fomentar actividades culturales que promuevan la actividad social y económica en el espacio urbano.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 2000,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$2,000 aprox. para reuniones y actividades iniciales"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo y Municipio de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=49",
+    "page": 49,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.1 (card)",
+    "quote": "Establecer un comité de promoción para fomentar actividades culturales que promuevan la actividad social y económica en el espacio urbano.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_coamo_2025:4.1.1",
+   "plan": "wcrp_centro_urbano_de_coamo_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Espacios vulnerables a inundaciones urbanas y equipo de mantenimiento",
+    "en": "Areas prone to urban flooding and a maintenance team",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Coamo por la identificación de espacios vulnerables a inundaciones urbanas y establecimiento de un equipo de trabajo que se encargue de mantener limpios los espacios urbanos, como aceras y alcantarillado, y que además puedan orientar a los visitantes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-12-11"
+   },
+   "cost": {
+    "usd": 3000,
+    "usd_high": 6000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000 – $6,000 para talleres con información"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Coamo, Municipio de Coamo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Coamo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf#page=50",
+    "page": 50,
+    "page_end": 50,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Abogar al Municipio de Coamo por la identificación de espacios vulnerables a inundaciones urbanas y establecimiento de un equipo de trabajo que se encargue de mantener limpios los espacios urbanos, como aceras y alcantarillado, y que además puedan orientar a los visitantes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "7d4e3164ce980177ab72a620059be7c70910e80611023d34f1527a46cc0bd18d",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
