@@ -1,0 +1,37 @@
+# Tide gauges, antenna towers and wind turbines (roadmap DX-4, 2026-12-19)
+
+Three rows of the wanted-data list (`site/data/wanted.json`) that were `checked` (source and license tested) are now map layers. Each one has its own script, its own published file, a switch on the 2D map and in the 3D view, a legend, a pop-up, a dictionary entry and a freshness check. The scripts follow `dams.py`: `python <script>.py` builds from the cache in `cache/`, `--refresh` reads the source again and `--check` rebuilds in memory and fails if the published file would change.
+
+| Layer (key) | Script and file | Source | Points on 2026-12-19 |
+|---|---|---|---|
+| Tide gauges (`tides`, Hazards) | `tide_gauges.py`, `tide_gauges.geojson` (3 KB) | NOAA CO-OPS metadata API (`noaa_coops`) | 13 stations, 7 with tide predictions |
+| Antenna towers (`towers`, Infrastructure > Communications) | `antenna_towers.py`, `antenna_towers.geojson` (165 KB) | FCC Antenna Structure Registration, weekly extract (`fcc_asr`) | 768 constructed structures |
+| Wind turbines (`turbines`, Infrastructure > Energy) | `wind_turbines.py`, `wind_turbines.geojson` (22 KB) | US Wind Turbine Database API (`usgs_uswtdb`) | 63 turbines in 5 projects, 128.5 MW |
+
+Each point carries its municipio (the 2020 Census outline that holds it, or the nearest one for a point at sea) and the municipio's 5-digit GEOID, so the counts by municipio and the Places table work with no more code.
+
+## Tide gauges
+
+- **Source.** `https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels`, and each station's `details.json` for the day it was established. No key. CO-OPS states that the data on its servers are in the public domain (`https://tidesandcurrents.noaa.gov/disclaimers.html`, read 2026-12-19).
+- **Fields.** `id`, `name`, `municipio`, `geoid`, `k` (T: NOAA predicts tides there; W: water level only) and `est` (year established).
+- **What the map does.** It shows where the gauges are and links each one to NOAA's station page, with the water level now and the tide predictions. The readings are not copied into the observatory.
+- **Open.** NOAA's sea-level trends API (`dpapi/.../sealvltrends.json`) answered with the same station (Sandy Hook, NJ, or The Battery, NY) whatever station was asked for on 2026-12-19, and the old trends CSV now redirects to a page. So no sea-level trend is published yet; the wanted row says so in `gap`.
+
+## Antenna towers
+
+- **Source.** `https://data.fcc.gov/download/pub/uls/complete/r_tower.zip` (37.9 MB, file of 2026-12-13). No key. US Government work.
+- **What is read.** Only `RA.dat` (registrations) and `CO.dat` (coordinates). The build keeps current records (`RA` field 15 = C) whose site is in Puerto Rico (field 25), whose status is Constructed (field 8 = C) and that have no dismantled date. Coordinates are the structure's own (`CO` type T).
+- **Personal data.** `EN.dat`, which holds owners' and contacts' names, phones and emails, is never opened. `RA.dat` also holds the name and title of the person who signed the application and the site's street address: the build blanks those fields before it caches anything. Nothing of them is published.
+- **Classes.** The FCC's structure codes are grouped into monopole (MTOWER), lattice (LTOWER), guyed (GTOWER), tower (TOWER, kind not given), on a building (B, BANT, BTWR, BMAST, BPIPE, BPOLE) and other (poles, masts, towers of an array and the rest). The list is registered in `dictionary_src/classifications.json` (`fcc_asr_structure_types`).
+- **Fields.** `reg`, `municipio`, `geoid`, `type`, `code`, `h` (overall height above the ground, m), `elev` (ground elevation, m) and `built` (year).
+- **Limits.** Only structures taller than 200 feet (61 m), or near an airport, must be registered. A tower is not coverage. The line-of-sight idea of `docs/terrain-climate-proposal-2026-11.md` is not built.
+
+## Wind turbines
+
+- **Source.** `https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.PR` (release V9_1_20260928). No key. The USWTDB page states the data are "free and in the public domain" and asks for an acknowledgment, which is the source's credit line.
+- **Fields.** `id`, `project` (blank when USWTDB does not know it), `municipio`, `geoid`, `year`, `kw`, `hh`, `rd`, `th`, `maker`, `model`, `ptn`, `pmw`, `loc` (location confidence, 1 to 3), `img` (date of the image checked), `retro` and `retro_yr`.
+- **What it shows.** Santa Isabel (44 turbines, 101.2 MW), Punta Lima in Naguabo (13, 26 MW, repowered 2024), Fort Buchanan in Guaynabo (3), Bacardí in Cataño (2) and one turbine in San Juan with no known project.
+
+## Refresh
+
+Units `tide_gauges`, `antenna_towers` and `wind_turbines` in `refresh/sources.json`, all rebuilt in CI and reviewed by a person: the turbine list is read every 30 days, the FCC file's date and NOAA's station count every 90 days.

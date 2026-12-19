@@ -839,6 +839,36 @@
     "fema_homes_zip.geojson"
    ],
    "where": "ci"
+  },
+  "wind_turbines": {
+   "how": "python wind_turbines.py --refresh",
+   "runs": [
+    "python wind_turbines.py --refresh"
+   ],
+   "files": [
+    "wind_turbines.geojson"
+   ],
+   "where": "ci"
+  },
+  "antenna_towers": {
+   "how": "python antenna_towers.py --refresh",
+   "runs": [
+    "python antenna_towers.py --refresh"
+   ],
+   "files": [
+    "antenna_towers.geojson"
+   ],
+   "where": "ci"
+  },
+  "tide_gauges": {
+   "how": "python tide_gauges.py --refresh",
+   "runs": [
+    "python tide_gauges.py --refresh"
+   ],
+   "files": [
+    "tide_gauges.geojson"
+   ],
+   "where": "ci"
   }
  },
  "sources": [
@@ -3043,6 +3073,58 @@
    "unit": "dams",
    "review": "human",
    "note": "The national CSV is about 70 MB: the check reads only its size. A person checks that a rebuild changed only Puerto Rico's dams as the NID shows them."
+  },
+  {
+   "id": "usgs_uswtdb",
+   "name": "US Wind Turbine Database (Puerto Rico)",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.PR&select=case_id,t_cap,p_name&order=case_id"
+    ],
+    "paths": [
+     ""
+    ]
+   },
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "wind_turbines",
+   "review": "human",
+   "note": "The check reads the ids, capacities and projects of Puerto Rico's turbines (a few KB), so it sees a turbine added, removed or changed. A person checks the diff."
+  },
+  {
+   "id": "fcc_asr",
+   "name": "FCC Antenna Structure Registration",
+   "probe": {
+    "kind": "head",
+    "url": "https://data.fcc.gov/download/pub/uls/complete/r_tower.zip",
+    "headers": [
+     "Last-Modified"
+    ]
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "antenna_towers",
+   "review": "human",
+   "note": "The FCC remakes the extract every week, so the check always sees a new file; it runs every 90 days. A person checks that the rebuild changed only Puerto Rico's structures."
+  },
+  {
+   "id": "noaa_coops",
+   "name": "NOAA CO-OPS water-level stations",
+   "probe": {
+    "kind": "json",
+    "urls": [
+     "https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels"
+    ],
+    "paths": [
+     "count"
+    ]
+   },
+   "every_days": 90,
+   "hot_months": [],
+   "unit": "tide_gauges",
+   "review": "human",
+   "note": "The count is nationwide: a change may be a station elsewhere. A person checks whether Puerto Rico's list changed."
   }
  ],
  "static": [

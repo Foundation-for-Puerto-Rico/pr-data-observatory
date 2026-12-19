@@ -561,6 +561,47 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#antenna_towers",
+     "@type": "dcat:Dataset",
+     "identifier": "antenna_towers",
+     "title": {
+      "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points",
+      "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos"
+     },
+     "description": {
+      "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points. 768 records and 8 fields.",
+      "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos. 768 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Infrastructure and mobility"
+      ],
+      "es": [
+       "Infraestructura y movilidad"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-fcc_asr",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/antenna_towers.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 168524,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#assisted_housing",
      "@type": "dcat:Dataset",
      "identifier": "assisted_housing",
@@ -8723,6 +8764,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tide_gauges",
+     "@type": "dcat:Dataset",
+     "identifier": "tide_gauges",
+     "title": {
+      "en": "Tide gauges: NOAA water-level stations, points",
+      "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos"
+     },
+     "description": {
+      "en": "Tide gauges: NOAA water-level stations, points. 13 records and 6 fields.",
+      "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos. 13 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-noaa_coops",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tide_gauges.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 2913,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#timetabled_links",
      "@type": "dcat:Dataset",
      "identifier": "timetabled_links",
@@ -10347,6 +10431,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#wind_turbines",
+     "@type": "dcat:Dataset",
+     "identifier": "wind_turbines",
+     "title": {
+      "en": "Wind turbines of the US Wind Turbine Database, points",
+      "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos"
+     },
+     "description": {
+      "en": "Wind turbines of the US Wind Turbine Database, points. 63 records and 17 fields.",
+      "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos. 63 registros y 17 campos."
+     },
+     "keyword": {
+      "en": [
+       "Energy",
+       "Environment and climate"
+      ],
+      "es": [
+       "Energía",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-19",
+     "modified": "2026-12-19",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_uswtdb",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/wind_turbines.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 22272,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#women_labor",
      "@type": "dcat:Dataset",
      "identifier": "women_labor",
@@ -11644,6 +11771,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-fcc_asr",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "FCC Antenna Structure Registration (ASR)"
+   },
+   "publisherName": "Federal Communications Commission (FCC)",
+   "page": "https://www.fcc.gov/wireless/systems-utilities/antenna-structure-registration",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-fcc_bdc",
    "@type": "prov:Entity",
    "title": {
@@ -12641,6 +12784,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_coops",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "NOAA CO-OPS water-level stations (tide gauges)"
+   },
+   "publisherName": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "page": "https://tidesandcurrents.noaa.gov/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain: 'The information on government servers are in the public domain, unless specifically annotated otherwise' (CO-OPS disclaimers); NOS asks for attribution"
+    },
+    "page": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_slr",
    "@type": "prov:Entity",
    "title": {
@@ -13612,6 +13771,22 @@
     "label": {
      "en": "USGS's own National Structures Dataset. Chosen over OpenStreetMap for fire stations on 2026-10-17: USGS has 94 Puerto Rico stations and OpenStreetMap 77, of which 74 lie within 500 m of a USGS station. For police stations USGS has only 8, so that layer uses OpenStreetMap."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_uswtdb",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Wind Turbine Database (USWTDB)"
+   },
+   "publisherName": "US Geological Survey, Lawrence Berkeley National Laboratory and American Clean Power",
+   "page": "https://energy.usgs.gov/uswtdb/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain: 'free and in the public domain. There are no restrictions' (USWTDB page, License and Attribution); an acknowledgment is requested"
+    },
+    "page": "https://energy.usgs.gov/uswtdb/"
    }
   },
   {

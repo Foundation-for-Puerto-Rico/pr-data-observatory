@@ -92,15 +92,18 @@
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
+      { id: 'lyTides', domain: 'hazards', also: ['environment'], key: 'tides', en: 'Tide gauges', es: 'Mareógrafos', src: 'NOAA', views: B },   // tide_gauges.py (wanted row tides)
       { id: 'lyQuakes', domain: 'hazards', key: 'quakes', en: 'Earthquakes', es: 'Sismos', src: 'USGS', views: B },
       { id: 'lyShaking', domain: 'hazards', key: 'shaking', en: 'Shaking of the strongest earthquakes', es: 'Sacudida de los sismos más fuertes', src: 'USGS', views: B },
     ] },
     { id: 'infrastructure', en: 'Infrastructure and mobility', es: 'Infraestructura y movilidad', icon: 'commute', rows: [
       { head: { en: 'Communications', es: 'Comunicaciones' } },
       { id: 'lyBroadband', domain: 'infrastructure', also: ['economy'], key: 'broadband', en: 'Broadband gaps (FCC hexagons)', es: 'Brechas de banda ancha (hexágonos de la FCC)', src: 'FCC', views: B },
+      { id: 'lyTowers', domain: 'infrastructure', key: 'towers', en: 'Antenna towers', es: 'Torres de antenas', src: 'FCC', views: B },   // antenna_towers.py (wanted row towers)
       { head: { en: 'Energy', es: 'Energía' } },
       { id: 'lyPowerLines', domain: 'infrastructure.energy', also: ['hazards'], key: 'powerlines', en: 'Transmission lines', es: 'Líneas de transmisión', src: OSM, views: B },
       { id: 'lyPlants', domain: 'infrastructure.energy', also: ['environment'], key: 'plants', en: 'Power plants', es: 'Plantas de energía', src: 'EIA', views: B },
+      { id: 'lyTurbines', domain: 'infrastructure.energy', also: ['environment'], key: 'turbines', en: 'Wind turbines', es: 'Turbinas de viento', src: 'USWTDB', views: B },   // wind_turbines.py (wanted row uswtdb)
       { head: { en: 'Mobility and transit', es: 'Movilidad y transporte' } },
       { id: 'lyRoutes', domain: 'infrastructure.mobility', key: 'routes', en: 'Transit routes', es: 'Rutas de transporte colectivo', src: { en: 'ATI, municipal systems, OpenStreetMap', es: 'ATI, sistemas municipales, OpenStreetMap' }, views: B },
       { id: 'lyFprRoutes', domain: 'infrastructure.mobility', key: 'fprroutes', en: 'Municipal routes mapped by FPR', es: 'Rutas municipales trazadas por FPR', src: 'FPR', views: B },

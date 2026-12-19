@@ -1110,5 +1110,41 @@
    "used_for": "8a376dd0",
    "terms_note": "71072191"
   }
+ },
+ "usgs_uswtdb": {
+  "access": "La API de la USWTDB, sin clave: 63 turbinas en Puerto Rico el 2026-12-19 (versión V9_1_20260928). wind_turbines.py las lee todas.",
+  "cadence": "La USWTDB publica una versión nueva cerca de cada trimestre; la verificación de actualidad lee cada 30 días la lista de turbinas de Puerto Rico (unidad wind_turbines).",
+  "used_for": "La capa Turbinas de viento del mapa (wind_turbines.geojson): el proyecto, la capacidad, la altura del buje, el diámetro del rotor, el fabricante de cada turbina y cuán segura está la base de datos de su ubicación.",
+  "terms_note": "La capacidad es la producción nominal de una turbina con viento fuerte, no lo que produce. La USWTDB coteja cada ubicación con imágenes aéreas y anota cuán segura está (1 a 3).",
+  "_en": {
+   "access": "a8b292e6",
+   "cadence": "6b90831f",
+   "used_for": "32ba5db9",
+   "terms_note": "78d66db5"
+  }
+ },
+ "fcc_asr": {
+  "access": "El extracto completo semanal del ASR, sin clave (37.9 MB el 2026-12-13). antenna_towers.py lee solo sus tablas de registro (RA) y coordenadas (CO), conserva las estructuras vigentes y construidas en Puerto Rico (768) y nunca lee la tabla de dueños y contactos (EN).",
+  "cadence": "La FCC rehace el extracto cada semana; la verificación de actualidad lee su fecha cada 90 días (unidad antenna_towers).",
+  "used_for": "La capa Torres de antenas del mapa (antenna_towers.geojson): el tipo de cada estructura registrada, su altura sobre el suelo, la elevación del terreno y el año en que se construyó.",
+  "terms_note": "Solo las estructuras de más de 200 pies (61 m) o cercanas a un aeropuerto deben registrarse, así que faltan muchas antenas celulares pequeñas. La tabla de registro también nombra a la persona que firmó cada solicitud; el proceso borra esos campos antes de guardar nada y no publica dueños, contactos ni direcciones.",
+  "_en": {
+   "access": "8a2c2796",
+   "cadence": "54e91bdb",
+   "used_for": "3a69b7c1",
+   "terms_note": "02f5b17a"
+  }
+ },
+ "noaa_coops": {
+  "access": "La API de metadatos de CO-OPS, sin clave: la lista de estaciones de nivel del agua (13 en Puerto Rico el 2026-12-19) y los detalles de cada estación. tide_gauges.py las lee; las mediciones se quedan en las páginas de NOAA de cada estación, a las que enlaza el mapa.",
+  "cadence": "Se añaden estaciones pocas veces (seis desde 2022); la verificación de actualidad lee cada 90 días el total nacional de estaciones de nivel del agua (unidad tide_gauges).",
+  "used_for": "La capa Mareógrafos del mapa (tide_gauges.geojson): dónde mide NOAA el nivel del mar alrededor de Puerto Rico, desde cuándo y si predice mareas allí.",
+  "terms_note": "Las estaciones más recientes (desde 2022) tienen un registro demasiado corto para predecir mareas o calcular la tendencia del nivel del mar.",
+  "_en": {
+   "access": "1e96ca00",
+   "cadence": "2b7c24cc",
+   "used_for": "ae77b4db",
+   "terms_note": "d82d426c"
+  }
  }
 }

@@ -9537,6 +9537,98 @@
    "review": [],
    "tier": "small",
    "note": "DDEC 2024 figures 17–22. Jobs associated with participating firms. Indirect jobs and fiscal benefits are estimates. Payroll equals direct jobs times mean annual pay."
+  },
+  {
+   "id": "tide_gauges",
+   "file": "tide_gauges.geojson",
+   "title": {
+    "en": "Tide gauges: NOAA water-level stations, points",
+    "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos"
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "noaa_coops",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "13 stations on 2026-12-19: id, name, municipio (by the 2020 Census outline, or the nearest for a gauge at sea), k (T tide predictions, W water level only) and the year established. Built by tide_gauges.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "antenna_towers",
+   "file": "antenna_towers.geojson",
+   "title": {
+    "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points",
+    "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos"
+   },
+   "domains": [
+    "infrastructure"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fcc_asr",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "768 constructed structures in the FCC file of 2026-12-13: registration number, municipio (by the 2020 Census outline), class of structure and the FCC's code, height above the ground and ground elevation (m), year built. No owners, contacts or addresses. Built by antenna_towers.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "wind_turbines",
+   "file": "wind_turbines.geojson",
+   "title": {
+    "en": "Wind turbines of the US Wind Turbine Database, points",
+    "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos"
+   },
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_uswtdb",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "63 turbines in 5 projects on 2026-12-19 (128.5 MW): project, municipio (by the 2020 Census outline), year online, capacity (kW), hub height, rotor diameter and total height (m), maker and model, the project's turbines and MW, location confidence and image date, repowering. Built by wind_turbines.py; docs/dx4-point-layers.md.",
+   "review": []
   }
  ]
 }

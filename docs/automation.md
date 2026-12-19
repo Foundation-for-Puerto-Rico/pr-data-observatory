@@ -246,6 +246,9 @@ A source is checked daily during the months a release is expected, and otherwise
 | EIA Electric Power Annual (Puerto Rico tables 12.1 to 12.4) | every 30 days | Oct, Nov | by hand (local) | after a person reviews it |
 | EIA Brent spot price, monthly | every 30 days | — | by hand (local) | after a person reviews it |
 | USACE National Inventory of Dams | every 30 days | — | automatic | after a person reviews it |
+| US Wind Turbine Database (Puerto Rico) | every 30 days | — | automatic | after a person reviews it |
+| FCC Antenna Structure Registration | every 90 days | — | automatic | after a person reviews it |
+| NOAA CO-OPS water-level stations | every 90 days | — | automatic | after a person reviews it |
 <!-- schedule:end -->
 
 Some sources are never checked, because they do not change or are not downloaded: the 2010 and 2020 censuses, the 2015 land-use plan, hand-kept lists, map tiles and libraries. They are listed under `static` in `refresh/sources.json`, each with the reason.
