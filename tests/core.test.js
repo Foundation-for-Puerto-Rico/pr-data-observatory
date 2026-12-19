@@ -16,15 +16,15 @@ const sha = (v) => crypto.createHash('sha1').update(JSON.stringify(v)).digest('h
 const reliability = core('reliability'), palettes = core('palettes'), classify = core('classify'), time = core('time'), stats = core('stats'), normalize = core('normalize'), format = core('format'), engine = core('engine'), adapters = core('adapters'), legend = core('legend'), stackLegend = core('stack'), panel = core('panel'), popup = core('popup'), datasets = core('datasets'), composite = core('composite'), minimap = core('minimap');
 
 // ── palettes ────────────────────────────────────────────────────────────────
-test('palettes: five classes in every ramp, and an unknown name falls back to blue', () => {
+test('palettes: five classes in every ramp, a new layer starts in sunset, and an unknown name falls back to it', () => {
   for (const r of palettes.RAMP_MENU) assert.strictEqual(palettes.RAMPS[r].length, 5, r);
-  assert.deepStrictEqual(palettes.RAMP_MENU.slice(0, 5), palettes.RAMP_ORDER, 'the Colors menu opens with the five brand ramps'); assert.deepStrictEqual([...palettes.RAMP_MENU].sort(), Object.keys(palettes.RAMPS).sort(), 'the menu offers every ramp');
+  assert.strictEqual(palettes.DEFAULT_RAMP, 'sunset'); assert.strictEqual(palettes.RAMP_ORDER[0], palettes.DEFAULT_RAMP, 'a new shaded layer starts in sunset'); assert.deepStrictEqual(palettes.RAMP_ORDER.slice(1), ['blue', 'green', 'gold', 'red', 'gray'], 'then the five brand ramps, in turn'); assert.deepStrictEqual(palettes.RAMP_MENU.slice(0, palettes.RAMP_ORDER.length), palettes.RAMP_ORDER, 'the Colors menu opens with the default and the brand ramps'); assert.deepStrictEqual([...palettes.RAMP_MENU].sort(), Object.keys(palettes.RAMPS).sort(), 'the menu offers every ramp');
   const lum = (c) => 0.2126 * parseInt(c.slice(1, 3), 16) + 0.7152 * parseInt(c.slice(3, 5), 16) + 0.0722 * parseInt(c.slice(5, 7), 16);
   for (const r of palettes.RAMP_MENU) for (let i = 1; i < 5; i++) assert.ok(lum(palettes.RAMPS[r][i]) < lum(palettes.RAMPS[r][i - 1]), `${r}: each class is darker than the one before, so more is always darker`);
   assert.strictEqual(palettes.DIVERGING.length, 5);
   assert.strictEqual(palettes.BIVARIATE.length, 3);
   assert.ok(palettes.BIVARIATE.every(r => r.length === 3));
-  assert.strictEqual(palettes.ramp('nope'), palettes.RAMPS.blue);
+  assert.strictEqual(palettes.ramp('nope'), palettes.RAMPS.sunset);
   const all = [...Object.values(palettes.RAMPS).flat(), ...palettes.DIVERGING, ...palettes.BIVARIATE.flat(), ...palettes.SYMBOLS, ...palettes.LINES, palettes.NOVAL];
   assert.ok(all.every(c => /^#[0-9a-fA-F]{6}$/.test(c)), 'every color is a six-digit hex color');
 });
@@ -572,14 +572,15 @@ test('engine: every value of every dataset under every normalization, year and p
 // the stacks of layers, as api.show builds them
 const stripRel = (h) => h.replace(/<div class="el-hist"[^>]*>.*?<\/div>/g, '').replace(/box-sizing:border-box;opacity:1;background:none;border:2px solid (#[0-9A-Fa-f]+);box-shadow:0 0 0 1\.5px #fff/g, 'background:$1').replace(/<div class="row rel">.*?<\/div>/g, '').replace(/<div class="el-note">.*?<\/div>/g, '').replace(/<div class="el-note el-period"[^>]*>.*?<\/div>/g, '');   // the lines reliability.js adds under a layer, and the note on layers of different periods (added 2026-11-10)
 const noWindow = (h) => h.replace(/\b(\d{4})–(\d{4})\b/g, (m, a, b) => +b - +a === 4 ? b : m).replace(/(?:federal|Puerto Rico) fiscal year (\d{4})/g, '$1');   // a survey year is now written as its window, and a fiscal year says its kind (data standards, step 3)
-const noManual = (h) => noWindow(h).replace(/ Teal Purple Sunset: yellow to purple Pink to turquoise Yellow to blue(?: Green to red: low in green, high in red Red to green: low in red, high in green)?/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ').replace(/ Area {selected} Municipalities Tourism regions \(7\) Senatorial districts \(8\) Representative districts \(40\)/g, '');   // the Area menu every shaded card has since decision 133, step 3b; the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
+const noManual = (h) => noWindow(h).replace(/ Sunset: yellow to purple( \{selected\})? (Blue)/g, '$1 $2').replace(/ Teal Purple (?:Sunset: yellow to purple )?Pink to turquoise Yellow to blue(?: Green to red: low in green, high in red Red to green: low in red, high in green)?/g, '').replace(/ My own limits/g, '').replace(/ Per 1,000 housing units/g, '').replace(/ close Shaded Symbol /g, ' close ').replace(/ Area {selected} Municipalities Tourism regions \(7\) Senatorial districts \(8\) Representative districts \(40\)/g, '');   // the Area menu every shaded card has since decision 133, step 3b; the two options the menus gained and the card's Shaded / Symbol switches (the golden is the text of the card)
+const GOLDEN_RAMPS = ['blue', 'green', 'gold', 'red', 'gray'];   // the ramp order when the golden was drawn; since 2026-12-19 a new layer starts in sunset (test below)
 function stack(cfg) {
   E.year = cfg.year; E.base = cfg.base; E.cache = {};
   const layers = []; let seq = 0;
   for (const l of cfg.layers) {
     const v = E.V[l.key]; let mode = l.mode || 'fill';
     if (mode === 'fill' && layers.filter(x => x.mode === 'fill').length >= 2) mode = 'symbol';
-    const opts = { ramp: l.ramp, real: !!l.real, classes: l.classes, fixed: l.fixed };
+    const opts = { ramp: l.ramp || GOLDEN_RAMPS[layers.filter(x => x.mode === 'fill').length % GOLDEN_RAMPS.length], real: !!l.real, classes: l.classes, fixed: l.fixed };   // the golden was drawn when new layers started in blue
     if (l.norm && E.normOptions(l.key).some(o => o[0] === l.norm)) opts.norm = l.norm;
     const L = E.makeLayer(l.key, mode, opts, layers); L.id = ++seq; layers.push(L);
   }
@@ -590,6 +591,10 @@ function stack(cfg) {
 const noAllJobsShare = (layers, h) => layers.some(l => l.key === 'qcew_jobs') && !layers.some(l => l.key !== 'qcew_jobs' && E.V[l.key].family === 'jobs')
   ? h.replace(/ % of the municipality's jobs Location quotient \(Puerto Rico = 1\)/g, '') : h;
 const noSubLine = (h) => h.replace(/ (?:Shaded|Symbols) · .*? arrow_upward/g, ' arrow_upward');   // 2026-12-03: the card's line under the name (mode · scale · period) moved to its tooltip; the legend and the Insights show them
+test('engine: a new shaded layer starts in sunset, the next one in blue', () => {
+  const a = E.makeLayer('qcew_jobs', 'fill', {}, []); assert.strictEqual(a.ramp, 'sunset');
+  assert.strictEqual(E.makeLayer('qcew_wages', 'fill', {}, [a]).ramp, 'blue');
+});
 const configs = JSON.parse(fs.readFileSync(path.join(__dirname, 'browser', 'economy_configs.json'), 'utf8'));
 test('engine: the legend, the layer cards, the colors and the symbols of 26 layer stacks are what the Economy tab drew', () => {
   for (const cfg of configs) {

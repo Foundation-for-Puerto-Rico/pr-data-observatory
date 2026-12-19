@@ -354,7 +354,7 @@ function makeMap(id) {
 function shading() {
   const E = CMP.E, s = CMP.s, v = s.map && E.V[s.map.key]; if (!v) return null;
   const all = E.geo.ids.slice(0, E.geo.pr).map((_, i) => i), r = CP.row(E, s.map, s.year, all); if (!r || r.status !== 'ok') return { r, v, none: true };
-  const Lr = { key: v.key, norm: s.map.norm, classes: v.classes || 'quantile', ramp: 'blue', fixed: false }, b = E.breaks(Lr, r.year), ramp = b.div ? Core.palettes.diverging('blue') : Core.palettes.ramp('blue');
+  const Lr = { key: v.key, norm: s.map.norm, classes: v.classes || 'quantile', ramp: Core.palettes.DEFAULT_RAMP, fixed: false }, b = E.breaks(Lr, r.year), ramp = b.div ? Core.palettes.diverging('blue') : Core.palettes.ramp(Core.palettes.DEFAULT_RAMP);
   const color = (i) => { const c = r.cells[i]; if (!c || c.status !== 'value') return null; const k = Core.classify.classOf(b, c.value); return k < 0 ? null : ramp[k]; };
   return { r, v, Lr, b, ramp, color };
 }

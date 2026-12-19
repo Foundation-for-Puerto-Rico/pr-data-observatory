@@ -1,6 +1,7 @@
 /* PR Data Observatory core: palettes. Every color a data layer uses is defined here, once, so a map, a legend and a chart agree. docs/palettes.md says where each comes from
    and how it was tested for color-vision deficiency.
 
+   Core.palettes.DEFAULT_RAMP  the ramp a new shaded layer starts in (sunset)
    Core.palettes.RAMPS      sequential, five classes, light to dark: blue, green, gold, red, gray, and seven gradients (teal, purple, sunset, pinkteal, yelblue, greenred, redgreen)
    Core.palettes.DIVERGING  five classes around a center: below (red) to above (blue)
    Core.palettes.diverging(ramp)  the diverging scale a layer draws: purple to orange when its color is purple (ColorBrewer PuOr; under red road lines), else DIVERGING
@@ -30,8 +31,9 @@
     greenred: ['#B7DD8F', '#F5CB52', '#EE9A49', '#D7301F', '#8C1010'],
     redgreen: ['#FAC0AE', '#EFBB48', '#86B44A', '#3C8A39', '#164F1E'],
   };
-  const RAMP_ORDER = ['blue', 'green', 'gold', 'red', 'gray'];   // the ramp a new shaded layer takes, in turn
-  const RAMP_MENU = RAMP_ORDER.concat(['teal', 'purple', 'sunset', 'pinkteal', 'yelblue', 'greenred', 'redgreen']);   // the Colors menu
+  const DEFAULT_RAMP = 'sunset';   // a new shaded layer starts in sunset: yellow to purple is the easiest to read (Francis, 2026-12-19); the others stay in the menu
+  const RAMP_ORDER = [DEFAULT_RAMP, 'blue', 'green', 'gold', 'red', 'gray'];   // the ramp a new shaded layer takes, in turn
+  const RAMP_MENU = RAMP_ORDER.concat(['teal', 'purple', 'pinkteal', 'yelblue', 'greenred', 'redgreen']);   // the Colors menu
   const DIVERGING = ['#B82415', '#FF8270', '#F2F2F2', '#8FCAE8', '#205D7B'];
   const DIVERGING_PUOR = ['#5E3C99', '#B2ABD2', '#F7F7F7', '#FDB863', '#E66101'];   // ColorBrewer PuOr, below in purple, above in orange (decision 123: Home and work)
   const diverging = (ramp) => (ramp === 'purple' ? DIVERGING_PUOR : DIVERGING);
@@ -39,6 +41,6 @@
   const SYMBOLS = ['#B82415', '#205D7B', '#B56D00', '#47560F', '#2A2E2E'];
   const LINES = ['#2A2E2E', '#205D7B', '#B82415', '#79901E', '#B56D00', '#338CB3', '#FF4D38', '#A6BF33'];
   const NOVAL = '#EDEDED';
-  const ramp = (name) => (Object.prototype.hasOwnProperty.call(RAMPS, name) ? RAMPS[name] : RAMPS.blue);   // own names only: a link's ramp "constructor" is blue
-  return { RAMPS, RAMP_ORDER, RAMP_MENU, DIVERGING, DIVERGING_PUOR, diverging, BIVARIATE, SYMBOLS, LINES, NOVAL, ramp };
+  const ramp = (name) => (Object.prototype.hasOwnProperty.call(RAMPS, name) ? RAMPS[name] : RAMPS[DEFAULT_RAMP]);   // own names only: a link's ramp "constructor" gets the default
+  return { RAMPS, DEFAULT_RAMP, RAMP_ORDER, RAMP_MENU, DIVERGING, DIVERGING_PUOR, diverging, BIVARIATE, SYMBOLS, LINES, NOVAL, ramp };
 });

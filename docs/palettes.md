@@ -6,14 +6,14 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 
 | Palette | Colors | Used for | Source |
 |---|---|---|---|
-| `RAMPS.blue` | `#BDE0F2 #8FCAE8 #5FAFDA #338CB3 #205D7B` | the shading of one layer (the default and the choropleth menu), Housing maps, the 3D columns | FPR design system, blue 100, 200, 300, 500, 700 |
-| `RAMPS.green` | `#E4EFB8 #C2D85E #A6BF33 #79901E #47560F` | the second shaded layer by default; any layer from the Colors menu | green 100, 300, 400, 600, 800 |
+| `RAMPS.blue` | `#BDE0F2 #8FCAE8 #5FAFDA #338CB3 #205D7B` | the second shaded layer by default (the first until 19 Dec 2026), Housing maps, the 3D columns | FPR design system, blue 100, 200, 300, 500, 700 |
+| `RAMPS.green` | `#E4EFB8 #C2D85E #A6BF33 #79901E #47560F` | the third shaded layer by default; any layer from the Colors menu | green 100, 300, 400, 600, 800 |
 | `RAMPS.gold` | `#FFE9A8 #FFD96E #FFC83C #FFA600 #B56D00` | the Colors menu | yellow 100, 200, 300, 500, 700 |
 | `RAMPS.red` | `#FFD0C9 #FFAB9F #FF8270 #E03220 #8C180D` | the Colors menu | red 100, 200, 300, 600, 800 |
 | `RAMPS.gray` | `#E6E6E6 #CCCCCC #B3B3B3 #8C8E8E #2A2E2E` | the Colors menu | the Pantone Cool Gray scale and the charcoal of the design system |
 | `RAMPS.teal` | `#D1EEEA #96D0D1 #5BA7B8 #3B7E9A #2A5674` | the Colors menu (since 25 Nov 2026) | not a brand color; a light-to-dark gradient in the manner of CARTO's sequential schemes |
 | `RAMPS.purple` | `#F3E0F7 #D4B5E8 #B28FD6 #8B6BBE #5B3F94` | the Colors menu | as above |
-| `RAMPS.sunset` | `#F3E79B #FAC484 #EB7F86 #B95E9A #5C53A5` | the Colors menu | as above: yellow to purple |
+| `RAMPS.sunset` | `#F3E79B #FAC484 #EB7F86 #B95E9A #5C53A5` | **the default since 19 Dec 2026** (`DEFAULT_RAMP`): the first shaded layer on the map and the Compare maps, and the fallback for a link with an unknown ramp; the next layers take blue, green, gold, red and gray in turn | as above: yellow to purple, chosen as the default because it is the easiest to read (Francis) |
 | `RAMPS.pinkteal` | `#F9C6DA #DBA1CE #A68BC6 #4F93B5 #0E7C86` | the Colors menu | as above: pink to turquoise |
 | `RAMPS.yelblue` | `#F7FEAE #B7E6A5 #46AEA0 #089099 #045275` | the Colors menu | as above: yellow to blue |
 | `RAMPS.greenred` | `#B7DD8F #F5CB52 #EE9A49 #D7301F #8C1010` | the Colors menu (since 19 Dec 2026) | green to red, for a layer where low is good and high is bad; lightness still falls class by class, so the order reads without telling red from green |
