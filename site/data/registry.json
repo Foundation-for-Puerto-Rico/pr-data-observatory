@@ -1,7 +1,7 @@
 {
  "built": "2026-12-19",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 175873348,
+ "total_bytes": 176449469,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 273,
-  "bytes": 175873348,
-  "records": 11829349,
-  "fields": 3434,
-  "values": 16488886,
-  "items": 1523,
-  "vertices": 4731853,
-  "counted_files": 228,
-  "documenting_items": 1072,
+  "files": 274,
+  "bytes": 176449469,
+  "records": 11831555,
+  "fields": 3441,
+  "values": 16504339,
+  "items": 1524,
+  "vertices": 4745168,
+  "counted_files": 229,
+  "documenting_items": 1073,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-19"
  },
@@ -566,21 +566,30 @@
   },
   {
    "date": "2026-12-17",
+   "files": 272,
+   "bytes": 173934994,
+   "records": 11828425,
+   "fields": 3363,
+   "values": 16457118,
+   "items": 1522
+  },
+  {
+   "date": "2026-12-18",
    "files": 273,
-   "bytes": 174668984,
-   "records": 11828775,
-   "fields": 3432,
-   "values": 16470945,
+   "bytes": 174566021,
+   "records": 11830635,
+   "fields": 3370,
+   "values": 16472588,
    "items": 1523
   },
   {
    "date": "2026-12-19",
-   "files": 273,
-   "bytes": 175873348,
-   "records": 11829349,
-   "fields": 3434,
-   "values": 16488886,
-   "items": 1523
+   "files": 274,
+   "bytes": 176449469,
+   "records": 11831555,
+   "fields": 3441,
+   "values": 16504339,
+   "items": 1524
   }
  ],
  "domain_names": {
@@ -1631,6 +1640,39 @@
    }
   },
   {
+   "file": "businesses_hex.geojson",
+   "title": "Businesses by hexagon of 1 km²: all, food and drink, shops, services and health care (Overture Maps places), map layer",
+   "bytes": 622060,
+   "gzip_bytes": 92969,
+   "loaded_by": [],
+   "title_es": "Negocios por hexágono de 1 km²: todos, comida y bebida, tiendas, servicios y salud (lugares de Overture Maps), capa del mapa",
+   "domains": [
+    "economy"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 2210,
+   "fields": 7,
+   "values": 15470,
+   "vertices": 15470,
+   "first_published": "2026-12-18",
+   "last_updated": "2026-12-18",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": [
+     "counts-only"
+    ]
+   },
+   "map": {
+    "l": "businesses"
+   }
+  },
+  {
    "file": "cancer_types.json",
    "title": "Cancer by type in Puerto Rico: new cases (2019-2023) and deaths (2020-2024) per 100,000, by sex, with the United States (NCI State Cancer Profiles)",
    "bytes": 20662,
@@ -1721,8 +1763,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 37850,
-   "gzip_bytes": 11247,
+   "bytes": 37901,
+   "gzip_bytes": 11256,
    "loaded_by": [
     {
      "route": "map",
@@ -1757,7 +1799,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-19",
-   "versions": 519,
+   "versions": 516,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1781,8 +1823,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 37105,
-   "gzip_bytes": 9051,
+   "bytes": 37129,
+   "gzip_bytes": 9056,
    "loaded_by": [
     {
      "route": "profile",
@@ -1804,8 +1846,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 63,
+   "last_updated": "2026-12-19",
+   "versions": 64,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1834,7 +1876,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
+   "last_updated": "2026-12-19",
    "versions": 125,
    "documented_by": 1,
    "review": {
@@ -1845,8 +1887,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 361073,
-   "gzip_bytes": 61592,
+   "bytes": 361259,
+   "gzip_bytes": 61614,
    "loaded_by": [
     {
      "route": "data",
@@ -1862,7 +1904,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1401,
+   "items": 1402,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -1870,7 +1912,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-19",
-   "versions": 158,
+   "versions": 157,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2537,8 +2579,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 106125,
-   "gzip_bytes": 25094,
+   "bytes": 106165,
+   "gzip_bytes": 25106,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2860,7 +2902,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 22010,
-   "gzip_bytes": 6810,
+   "gzip_bytes": 6807,
    "loaded_by": [
     {
      "route": "governance",
@@ -2885,8 +2927,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-17",
-   "versions": 34,
+   "last_updated": "2026-12-19",
+   "versions": 36,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2986,8 +3028,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7313796,
-   "gzip_bytes": 1508231,
+   "bytes": 7317364,
+   "gzip_bytes": 1509314,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2998,7 +3040,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-19",
-   "items": 1523,
+   "items": 1524,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3006,7 +3048,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 384,
+   "versions": 383,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3074,8 +3116,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 1117988,
-   "gzip_bytes": 185746,
+   "bytes": 1120359,
+   "gzip_bytes": 186571,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -3085,15 +3127,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 333,
+   "items": 334,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 51,
+   "last_updated": "2026-12-18",
+   "versions": 52,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3103,8 +3145,8 @@
   {
    "file": "dictionary_detail_economy_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Economy domain, read when one is opened",
-   "bytes": 135357,
-   "gzip_bytes": 26980,
+   "bytes": 135782,
+   "gzip_bytes": 27134,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Economía, que se lee al abrir una",
    "domains": [
@@ -3114,15 +3156,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 251,
+   "items": 252,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 23,
+   "last_updated": "2026-12-18",
+   "versions": 24,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3267,7 +3309,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-19",
-   "versions": 28,
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3295,7 +3337,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-17",
+   "last_updated": "2026-12-19",
    "versions": 11,
    "documented_by": 0,
    "review": {
@@ -3422,8 +3464,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 569385,
-   "gzip_bytes": 139377,
+   "bytes": 569414,
+   "gzip_bytes": 139386,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3440,8 +3482,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 51,
+   "last_updated": "2026-12-18",
+   "versions": 52,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3596,8 +3638,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 904846,
-   "gzip_bytes": 247094,
+   "bytes": 904886,
+   "gzip_bytes": 247121,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3614,8 +3656,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 174,
+   "last_updated": "2026-12-19",
+   "versions": 175,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3654,8 +3696,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2518600,
-   "gzip_bytes": 545291,
+   "bytes": 2519596,
+   "gzip_bytes": 545598,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3671,7 +3713,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-19",
-   "items": 1523,
+   "items": 1524,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3689,8 +3731,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 564812,
-   "gzip_bytes": 146869,
+   "bytes": 564949,
+   "gzip_bytes": 146950,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3747,7 +3789,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 216,
+   "versions": 214,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3757,8 +3799,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1640971,
-   "gzip_bytes": 421192,
+   "bytes": 1642072,
+   "gzip_bytes": 421621,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -7159,7 +7201,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-19",
-   "versions": 10,
+   "versions": 8,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7303,8 +7345,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 22,
+   "last_updated": "2026-12-18",
+   "versions": 23,
    "documented_by": 24,
    "review": {
     "status": "none",
@@ -7373,8 +7415,8 @@
   {
    "file": "municipalities.json",
    "title": "Municipality statistics (tourism, exposure, transit, housing indicators)",
-   "bytes": 166666,
-   "gzip_bytes": 23198,
+   "bytes": 166665,
+   "gzip_bytes": 23194,
    "loaded_by": [
     {
      "route": "map",
@@ -7418,8 +7460,8 @@
    "values": 7418,
    "vertices": null,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 20,
+   "last_updated": "2026-12-18",
+   "versions": 21,
    "documented_by": 95,
    "review": {
     "status": "unstated",
@@ -7957,8 +7999,8 @@
   {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 98558,
-   "gzip_bytes": 18698,
+   "bytes": 98557,
+   "gzip_bytes": 18703,
    "loaded_by": [
     {
      "route": "map",
@@ -7973,15 +8015,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 484,
    "fields": 38,
    "values": 3500,
    "vertices": 362,
    "first_published": "2026-10-02",
-   "last_updated": "2026-12-15",
-   "versions": 12,
+   "last_updated": "2026-12-19",
+   "versions": 13,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -8237,9 +8279,9 @@
    "fields": 71,
    "values": 31768,
    "vertices": 0,
-   "first_published": "2026-12-17",
+   "first_published": "2026-12-19",
    "last_updated": "2026-12-19",
-   "versions": 4,
+   "versions": 1,
    "documented_by": 1,
    "review": {
     "status": "open",
@@ -9077,8 +9119,8 @@
   {
    "file": "reach15.json",
    "title": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
-   "bytes": 65103,
-   "gzip_bytes": 21483,
+   "bytes": 65051,
+   "gzip_bytes": 21467,
    "loaded_by": [
     {
      "route": "reach",
@@ -9093,15 +9135,15 @@
    "tier": "small",
    "geography": "point",
    "time": "snapshot",
-   "built": "2026-12-14",
+   "built": "2026-12-19",
    "kind": "data",
-   "records": 3073,
+   "records": 3069,
    "fields": 9,
-   "values": 9839,
+   "values": 9827,
    "vertices": 919,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-14",
-   "versions": 2,
+   "last_updated": "2026-12-19",
+   "versions": 3,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -10896,7 +10938,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25801,
+   "gzip_bytes": 25793,
    "loaded_by": [
     {
      "route": "treach",
@@ -10911,15 +10953,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-17",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-17",
-   "versions": 23,
+   "last_updated": "2026-12-19",
+   "versions": 25,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10938,8 +10980,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 721962,
-   "gzip_bytes": 147858,
+   "bytes": 708599,
+   "gzip_bytes": 145743,
    "loaded_by": [
     {
      "route": "3d",
@@ -10957,11 +10999,11 @@
    "kind": "data",
    "records": 169,
    "fields": 17,
-   "values": 2313,
-   "vertices": 31398,
+   "values": 2308,
+   "vertices": 30761,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 20,
+   "last_updated": "2026-12-19",
+   "versions": 21,
    "documented_by": 14,
    "review": {
     "status": "unstated",
@@ -10980,8 +11022,8 @@
   {
    "file": "transit_supply.json",
    "title": "Transit supply: scheduled service by stop pattern, route and stop, hour by hour",
-   "bytes": 874685,
-   "gzip_bytes": 81189,
+   "bytes": 874691,
+   "gzip_bytes": 81179,
    "loaded_by": [],
    "title_es": "Oferta de transporte colectivo: servicio programado por patrón de paradas, ruta y parada, hora por hora",
    "domains": [
@@ -10991,15 +11033,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 5362,
    "fields": 44,
    "values": 167972,
    "vertices": null,
    "first_published": "2026-10-09",
-   "last_updated": "2026-12-15",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11019,7 +11061,7 @@
    "file": "transport.json",
    "title": "Transit stops, stations, taxi stands, EV charging",
    "bytes": 1561501,
-   "gzip_bytes": 129874,
+   "gzip_bytes": 129869,
    "loaded_by": [],
    "title_es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos",
    "domains": [
@@ -11035,8 +11077,8 @@
    "values": 58764,
    "vertices": 4486,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 11,
+   "last_updated": "2026-12-19",
+   "versions": 12,
    "documented_by": 21,
    "review": {
     "status": "unstated",
@@ -11201,8 +11243,8 @@
   {
    "file": "trips.json",
    "title": "Transit timetables (weekday)",
-   "bytes": 1515650,
-   "gzip_bytes": 288322,
+   "bytes": 1494727,
+   "gzip_bytes": 282573,
    "loaded_by": [
     {
      "route": "3d",
@@ -11217,15 +11259,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 3562,
    "fields": 8,
    "values": 177132,
-   "vertices": 20780,
+   "vertices": 20021,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 10,
+   "last_updated": "2026-12-19",
+   "versions": 11,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11244,8 +11286,8 @@
   {
    "file": "trips_sa.json",
    "title": "Transit timetables (Saturday)",
-   "bytes": 803011,
-   "gzip_bytes": 144428,
+   "bytes": 782438,
+   "gzip_bytes": 138537,
    "loaded_by": [],
    "title_es": "Horarios de transporte (sábado)",
    "domains": [
@@ -11255,15 +11297,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 1741,
    "fields": 8,
    "values": 103184,
-   "vertices": 9615,
+   "vertices": 8856,
    "first_published": "2026-10-02",
-   "last_updated": "2026-11-24",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11740,7 +11782,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-19",
-   "versions": 100,
+   "versions": 98,
    "documented_by": 3,
    "review": {
     "status": "none",

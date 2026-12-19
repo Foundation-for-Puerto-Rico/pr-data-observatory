@@ -1447,7 +1447,7 @@
       "In the 2026-10 snapshot, gtfs.routes (165) counts every route on the map, including 16 routes mapped by volunteers in OpenStreetMap that have no timetable. The routes with a timetable feed number 149.",
       "places_near_transit counts the nearest stop, station or terminal of any of those kinds, including the 459 OpenStreetMap bus stops that have no timetable (2026-10 snapshot). It is not on the same basis as the 'scheduled stop' figures in the Transit tab.",
       "places_near_transit counts straight-line distance to the nearest stop; the places file stores the distance as a whole number of meters, cut and not rounded, so in the 2026-10 snapshot 14 listings just over 400 m (11 of them counted tourism places; 3 are places of worship) show a value of 400 there.",
-      "The ride-hailing figure is a listing on Uber's public cities page (57 municipalities, checked 45-10-01). It is not measured coverage.",
+      "The ride-hailing figure is a listing on Uber's public cities page (58 municipalities, checked 2026-12-17). It is not measured coverage.",
       "'Not listed' on Uber's page does not mean Uber does not operate there."
     ],
     "see_also": [
@@ -1463,8 +1463,8 @@
       "kinds": "In the 2026-10 snapshot: transit_stop 3,781; bus_station 91; rail_station 16; ferry_terminal 13; airport 25; bus_stop 459; taxi 9; ev_charging (electric vehicle charging) 11.",
       "walk_access_m": "400: the walking distance, in meters, used for access to a stop.",
       "places_near_transit": "In the 2026-10 snapshot: 11,507 tourism places (statistics basis) within 400 m of any mapped stop, station or terminal. Before the 2026-10 access update the stored value was 12,369, from stale place fields.",
-      "uber_listed_municipalities": "In the 2026-10 snapshot: 57 municipalities on Uber's Puerto Rico cities page.",
-      "uber_checked": "2026-10-01: date the page was checked.",
+      "uber_listed_municipalities": "58 municipalities on Uber's Puerto Rico cities page (57 in the 2026-10 snapshot; Maunabo added on 2026-12-17).",
+      "uber_checked": "2026-12-17: date the page was last checked.",
       "sources": "Credit records for the timetable feeds, OpenStreetMap, FAA airports and the Uber listing."
     },
     "where": {

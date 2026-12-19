@@ -71,12 +71,14 @@ head = head.replace('Prices in Puerto Rico and the United States, a five-year pr
 desc = head.split('name="description" content="')[1].split('"')[0]
 head = head.replace(desc, tr('Jobs, pay, taxes, property purchases and donations under Acts 20, 22 and 60 in Puerto Rico.',
                              'Empleos, salarios, contribuciones, compras de propiedades y donativos bajo las leyes 20, 22 y 60 en Puerto Rico.'))
-head = head.replace('inflation.css?v=4', 'act60.css?v=3').replace('"inflation"', '"act60"')
-head = head.replace('i18n.js?v=76', 'i18n.js?v=79')
+head = head.replace('inflation.css?v=4', 'act60.css?v=4').replace('"inflation"', '"act60"')
+head = head.replace('i18n.js?v=76', 'i18n.js?v=80')
 parts.append(head)
-for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','Employment and wages','Empleo y salarios'),
-                            ('tax','Taxes','Contribuciones'),('people','Investor profile','Perfil de los inversionistas'),
-                            ('homes','Housing purchases','Compras de vivienda'),('giving','Donations','Donativos'),
+for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','1 · Jobs','1 · Empleo'),
+                            ('pay','2 · Wages','2 · Salarios'),('homes','3 · Housing','3 · Vivienda'),
+                            ('people','4 · Migration','4 · Migración'),('ownership','5 · Ownership','5 · Titularidad'),
+                            ('tax','6 · Taxes','6 · Contribuciones'),('giving','7 · Donations','7 · Donativos'),
+                            ('impact','8 · Net impact','8 · Impacto neto'),
                             ('rules','Eligibility','Elegibilidad'),('sources','Data and sources','Datos y fuentes')]:
     parts.append(f'<a href="#{anchor}">{tr(en, spanish)}</a>')
 parts.append('</nav><main class="page act"><div class="note caution review-note" role="note" data-ka-note></div>')
@@ -103,7 +105,30 @@ paragraph('Both columns use the same scale. The 2020 zero covers the Incentives 
           'Las barras de ambas columnas usan la misma escala. El cero de 2020 corresponde al Portal de Incentivos. Ese año aún había trámites pendientes en sistemas anteriores. Las cifras de 2026 cubren enero a julio.', 'DDEC 2023–24|33','DDEC 2023–24|34','DDEC FY 2026|16')
 paragraph('The Department of Economic Development and Commerce (DDEC) counts approvals, including applications filed in earlier years. Recipients must still accept their decrees. The active count also reflects revocations and withdrawals.',
           'El Departamento de Desarrollo Económico y Comercio (DDEC) cuenta las aprobaciones, incluidas las de solicitudes de años anteriores. Tras la aprobación, el beneficiario debe aceptar el decreto. Las revocaciones y renuncias también afectan el total vigente.', 'DDEC FY 2026|11','DDEC 2023–24|35')
-section('jobs', 'Employment and pay at export firms', 'Empleo y salarios en las empresas exportadoras')
+# DDEC annual report, tax years 2023 and 2024. Paired bars share a scale within each row.
+def compare(en, spanish, rows, *pages):
+    parts.append('<table class="paired"><caption>'+tr(en, spanish)+'</caption><thead><tr><th scope="col">'+
+                 tr('Tax year','Año contributivo')+'</th><th scope="col">2023</th><th scope="col">2024</th></tr></thead><tbody>')
+    for english, spanish, first, second, fmt in rows:
+        parts.append('<tr><th scope="row">'+tr(english, spanish)+'</th>')
+        for value in (first, second):
+            parts.append(f'<td>{fmt.format(value)}<i aria-hidden="true" style="width:{value/max(first,second):.2%}"></i></td>')
+        parts.append('</tr>')
+    parts.append('</tbody></table>')
+    cite(*(f'DDEC 2023–24|{page}' for page in pages))
+
+
+section('jobs','1 · Employment at export firms','1 · Empleo en las empresas exportadoras')
+paragraph('In 2024, 2,309 export firms reported 20,937 jobs. Eligible services accounted for 12,590 of those positions, or 60.1%. The annual reports include existing jobs and cover different firms each year. The difference between years cannot measure jobs created or lost because of the incentive.',
+          'En 2024, 2,309 empresas exportadoras reportaron 20,937 empleos. De esos puestos, 12,590 correspondían a servicios elegibles, un 60.1%. Los informes incluyen puestos existentes y la composición de las empresas varía cada año. La diferencia entre años no mide la creación o pérdida de empleos atribuible al incentivo.')
+compare('Jobs by activity','Empleos por actividad',[
+    ('Distinct firms','Empresas únicas',2381,2309,'{:,}'),
+    ('Eligible jobs','Empleos elegibles',16516,12590,'{:,}'),
+    ('Other jobs','Otros empleos',11134,8347,'{:,}'),
+    ('Total jobs','Empleos totales',27650,20937,'{:,}')],74,75,78,79)
+paragraph('In each row, the longer bar marks the higher of the two values. The comparisons throughout this report pair tax years with different reporting populations.',
+          'En cada fila, la barra más larga identifica el valor mayor. Las comparaciones entre los años contributivos 2023 y 2024 incluyen grupos de declarantes de distinto tamaño.')
+parts.append('<h3>'+tr('Earlier employment and payroll estimates, 2020–2022','Estimados anteriores de empleo y nómina, 2020–2022')+'</h3>')
 paragraph('In 2022, firms in Puerto Rico’s export services program reported 22,192 direct jobs at an average annual salary of $47,248. Estimated payroll totaled $1.05 billion.',
           'En 2022, las empresas acogidas al incentivo de exportación de servicios reportaron 22,192 empleos directos en Puerto Rico, con un salario anual promedio de $47,248 y una nómina estimada de $1,049 millones.', 'DDEC|18', 'GAO')
 paragraph('The former Act 20 covers export businesses. The former Act 22 covers individual investors. Some investors own participating firms, so the employment figures for the two programs overlap.',
@@ -128,35 +153,16 @@ paragraph('FPR’s housing study suggests tracking hiring and wages by beneficia
           'El estudio de vivienda de FPR propone seguir las contrataciones y los salarios por beneficiario. El requisito de cinco empleos que menciona no aplica a todos los decretos. El DDEC aclara que el programa de inversionistas individuales no exige crear empleos.',
           'FPR 2023|33', 'FPR 2023|34', 'DDEC|19')
 parts.append('</details>')
-section('tax','Corporate taxes accounted for $179 million in 2022', 'Las contribuciones corporativas sumaron $179 millones en 2022')
-parts.append('<div class="plots"><div>')
-paragraph('DDEC estimates $418.3 million in fiscal benefits associated with export firms in 2022. Corporate income tax accounted for 42.8% of that total. The balance includes personal income, sales, municipal and property taxes. The published table does not separate receipts collected at the 4% rate.',
-          'El DDEC estimó en $418.3 millones los beneficios fiscales asociados a las empresas exportadoras en 2022. La contribución sobre ingresos corporativos representó el 42.8% del total. El resto corresponde a contribuciones individuales, sobre ventas, municipales y sobre la propiedad. La tabla publicada no desglosa los recaudos a la tasa del 4%.', 'DDEC|18')
-parts.append('</div>')
-chart('Corporate income tax','Corporate income tax','Contribución corporativa sobre ingresos')
-parts.append('</div>')
-parts.append('<h3>'+tr('Of every $100 in estimated fiscal benefits from exporters',
-                      'De cada $100 de beneficio fiscal estimado de las empresas exportadoras')+'</h3>')
-paragraph('Each strip represents one year’s total. Corporate income tax fills the solid part. The striped part covers the rest. The split shows composition, not a tax rate.',
-          'Cada franja representa el total de un año. La parte sólida indica la contribución corporativa y las rayas indican el resto. La división muestra la composición del total, no una tasa contributiva.')
-for year in data['years']:
-    values = {r['measure']:r['value'] for r in rows if r['year']==year}
-    share = values['Corporate income tax']/values['Total fiscal benefits including corporate tax']
-    parts.append(f'<div class="split"><strong>{year}</strong><div aria-hidden="true"><i style="width:{share:.5%}"></i></div>'
-                 f'<span>{tr(f"${share*100:.2f} corporate", f"${share*100:.2f} corporativa")}</span></div>')
-cite('DDEC|18')
-paragraph('For investors, Hacienda estimated $637 million in forgone revenue in 2022 using ordinary rates and unchanged income. DDEC estimated $184.4 million using a hypothetical 4% rate on exempt investment income. Neither calculation tells us who would have moved here anyway.',
-          'Para los inversionistas, Hacienda estimó $637 millones en ingresos fiscales que dejó de recibir en 2022 al aplicar las tasas ordinarias sin cambiar el ingreso. El DDEC estimó $184.4 millones al aplicar una tasa hipotética del 4% al ingreso de inversión exento. Ningún cálculo identifica a quienes se habrían mudado de todos modos.', 'GAO','DDEC|21')
-parts.append('<details><summary>'+tr('Reconciliation of published totals','Conciliación de los totales publicados')+'</summary>')
-paragraph('Investor taxes in 2022 add up to $143,949,088 + $32,894,480 + $24,563,765 = $201,407,333. DDEC prints one dollar less. Despite the donations row, the tax lines alone account for the total. For exporters the five tax lines total $418,318,308, or $188 below the published total. The table retains the published figures.',
-          'Las contribuciones de inversionistas en 2022 suman $143,949,088 + $32,894,480 + $24,563,765 = $201,407,333. El DDEC publica un dólar menos. Aunque aparece un renglón de donativos, las contribuciones por sí solas explican el total. Para exportadores, los cinco renglones suman $418,318,308, o $188 menos que el total publicado. La tabla conserva las cifras publicadas.', 'DDEC|21','DDEC|18')
-parts.append('</details>')
-section('people','Where investors lived before moving to Puerto Rico', 'Procedencia de los inversionistas residentes')
-paragraph('Among the 2021 investors whose prior state GAO could identify, 57% came from California, Florida, New York or Texas. About 17% of investor recipients averaged at least $1 million in adjusted gross income over the five years before moving.',
-          'Entre los inversionistas de 2021 cuyo estado de procedencia pudo identificar la GAO, el 57% vino de California, Florida, Nueva York o Texas. Cerca del 17% de los beneficiarios promedió al menos $1 millón de ingreso bruto ajustado en los cinco años anteriores a la mudanza.', 'GAO')
-paragraph('The federal data identify the prior state of residence. They do not distinguish returning residents from first-time arrivals or establish the share of export firms already owned by local residents.',
-          'Los datos federales identifican el estado de procedencia. No distinguen a quienes regresaron a Puerto Rico de quienes llegaron por primera vez ni indican qué proporción de las empresas exportadoras ya pertenecía a residentes locales.', 'GAO','DDEC|20')
-section('homes','Act 60 and housing affordability', 'La Ley 60 y el acceso a la vivienda')
+
+section('pay','2 · Payroll and employee residence','2 · Nómina y residencia de los empleados')
+paragraph('Export firms reported $1,364.6 million in wages in 2024. Eligible services accounted for $767.9 million. The wage tables group employees by activity without identifying who lived in Puerto Rico before joining the firm.',
+          'Las empresas exportadoras reportaron $1,364.6 millones en salarios en 2024. Los servicios elegibles concentraron $767.9 millones. Las tablas agrupan los salarios por actividad y no identifican qué empleados ya residían en Puerto Rico al momento de la contratación.')
+compare('Reported wages in millions of dollars','Salarios reportados en millones de dólares',[
+    ('Eligible services','Servicios elegibles',861.5,767.9,'${:,.1f}'),
+    ('Other activities','Otras actividades',741.7,596.7,'${:,.1f}'),
+    ('Combined payroll','Nómina combinada',861.5+741.7,767.9+596.7,'${:,.1f}')],75,77,79,81)
+
+section('homes','3 · Home purchases, prices and location','3 · Compras de vivienda, precios y ubicación')
 paragraph('Foundation for Puerto Rico (FPR) documented 150 reported purchases at prices up to $250,000 across two price ranges in its 2023 housing study.',
           'El estudio de vivienda de Foundation for Puerto Rico (FPR) de 2023 documentó 150 compras reportadas en dos rangos de precio de hasta $250,000.', 'FPR 2023|33')
 parts.append('<div class="price-bands">')
@@ -219,7 +225,65 @@ parts.append('<details><summary>'+tr('Geographic scope of the estimates', 'Alcan
 paragraph('A share of Puerto Rico’s housing stock and a share of annual neighborhood sales measure different things. The latter requires verified purchases by beneficiaries and all residential sales in the same place and year. The published figures do not provide that breakdown.',
           'La proporción del inventario de viviendas de Puerto Rico y la proporción de las ventas anuales de un barrio miden fenómenos distintos. Para calcular la segunda se necesitan las compras verificadas de beneficiarios y el total de ventas residenciales del mismo barrio y año. Las cifras publicadas carecen de ese desglose.')
 parts.append('</details>')
-section('giving','Investors reported $27.6 million in donations from 2020 to 2022', 'Los inversionistas reportaron $27.6 millones en donativos entre 2020 y 2022')
+
+section('people','4 · Migration and return to Puerto Rico','4 · Migración y retorno a Puerto Rico')
+paragraph('Among the 2021 investors whose prior state GAO could identify, 57% came from California, Florida, New York or Texas. About 17% of investor recipients averaged at least $1 million in adjusted gross income over the five years before moving.',
+          'Entre los inversionistas de 2021 cuyo estado de procedencia pudo identificar la GAO, el 57% vino de California, Florida, Nueva York o Texas. Cerca del 17% de los beneficiarios promedió al menos $1 millón de ingreso bruto ajustado en los cinco años anteriores a la mudanza.', 'GAO')
+paragraph('The federal data identify the prior state of residence. They do not distinguish returning residents from first-time arrivals or establish the share of export firms already owned by local residents.',
+          'Los datos federales identifican el estado de procedencia. No distinguen a quienes regresaron a Puerto Rico de quienes llegaron por primera vez ni indican qué proporción de las empresas exportadoras ya pertenecía a residentes locales.', 'GAO','DDEC|20')
+
+paragraph('A prior address in a US state can correspond to a first move or a return. Measuring returns attributable to the incentive requires both earlier ties to Puerto Rico and evidence of the reasons for moving.',
+          'Una dirección previa en Estados Unidos puede corresponder tanto a una primera mudanza como a un regreso. Para atribuir el retorno al incentivo hacen falta el historial de residencia en Puerto Rico y los motivos de la mudanza.', 'GAO')
+section('ownership','5 · Local business ownership','5 · Empresas de propietarios locales')
+paragraph('In 2024, 69.6% of investor records indicated business activity in Puerto Rico. Investors reported 3,505 businesses. These records describe investor holdings. They do not identify how many export firms belonged to residents before the program.',
+          'En 2024, el 69.6% de los registros de inversionistas indicó tener negocios en Puerto Rico. Los inversionistas declararon 3,505 negocios. Este inventario describe sus participaciones y no identifica cuántas empresas exportadoras pertenecían a residentes de Puerto Rico antes de acogerse al programa.', 'DDEC 2023–24|87')
+compare('Individual investor filings','Informes de inversionistas individuales',[
+    ('Cleaned records','Registros depurados',3662,2858,'{:,}'),
+    ('Businesses in Puerto Rico','Negocios en Puerto Rico',4098,3505,'{:,}'),
+    ('Local spending (millions)','Gasto local (millones)',846.8,612.8,'${:,.1f}')],82,85,87)
+paragraph('In 2024, median reported income was approximately $383,985. The largest wealth group, 43% of records in the distribution, reported between $1 million and $5 million.',
+          'En 2024, la mediana del ingreso declarado fue de aproximadamente $383,985. El grupo más numeroso en la distribución de patrimonio, con un 43%, declaró entre $1 millón y $5 millones.', 'DDEC 2023–24|86')
+compare('Investor income in billions of dollars','Ingresos de inversionistas en miles de millones de dólares',[
+    ('Total reported income','Ingreso total declarado',17.42,17.86,'${:.2f}'),
+    ('Exempt income','Ingreso exento',14.69,16.39,'${:.2f}'),
+    ('Nonexempt income','Ingreso no exento',2.74,1.47,'${:.2f}')],82,85)
+paragraph('The report presents income in rounded figures. The 2023 components differ from the published total by $10 million.',
+          'Las cifras redondeadas de ingreso exento y no exento de 2023 suman $10 millones más que el total publicado.', 'DDEC 2023–24|82')
+
+section('tax','6 · The 4% rate and reported taxes','6 · La tasa del 4% y las contribuciones reportadas')
+paragraph('In 2024, export firms reported $176.2 million in income tax on $4.93 billion in eligible net income. The effective rate was about 3.6%. The annual report gives the tax reported by firms. It contains no separate Treasury cash collection figure for the 4% rate.',
+          'En 2024, las empresas exportadoras declararon $176.2 millones en contribución sobre ingresos por $4,930 millones de ingreso neto elegible. La tasa efectiva fue de aproximadamente 3.6%. El informe recoge la contribución declarada por las empresas. El recaudo en efectivo de Hacienda a la tasa del 4% no aparece desglosado.', 'DDEC 2023–24|81')
+parts.append('<h3>'+tr('Fiscal estimates for export firms, 2020–2022','Estimados fiscales de las empresas exportadoras, 2020–2022')+'</h3>')
+parts.append('<div class="plots"><div>')
+paragraph('DDEC estimates $418.3 million in fiscal benefits associated with export firms in 2022. Corporate income tax accounted for 42.8% of that total. The balance includes personal income, sales, municipal and property taxes. The published table does not separate receipts collected at the 4% rate.',
+          'El DDEC estimó en $418.3 millones los beneficios fiscales asociados a las empresas exportadoras en 2022. La contribución sobre ingresos corporativos representó el 42.8% del total. El resto corresponde a contribuciones individuales, sobre ventas, municipales y sobre la propiedad. La tabla publicada no desglosa los recaudos a la tasa del 4%.', 'DDEC|18')
+parts.append('</div>')
+chart('Corporate income tax','Corporate income tax','Contribución corporativa sobre ingresos')
+parts.append('</div>')
+parts.append('<h3>'+tr('Of every $100 in estimated fiscal benefits from exporters',
+                      'De cada $100 de beneficio fiscal estimado de las empresas exportadoras')+'</h3>')
+paragraph('Each strip represents one year’s total. Corporate income tax fills the solid part. The striped part covers the rest. The split shows composition, not a tax rate.',
+          'Cada franja representa el total de un año. La parte sólida indica la contribución corporativa y las rayas indican el resto. La división muestra la composición del total, no una tasa contributiva.')
+for year in data['years']:
+    values = {r['measure']:r['value'] for r in rows if r['year']==year}
+    share = values['Corporate income tax']/values['Total fiscal benefits including corporate tax']
+    parts.append(f'<div class="split"><strong>{year}</strong><div aria-hidden="true"><i style="width:{share:.5%}"></i></div>'
+                 f'<span>{tr(f"${share*100:.2f} corporate", f"${share*100:.2f} corporativa")}</span></div>')
+cite('DDEC|18')
+paragraph('For investors, Hacienda estimated $637 million in forgone revenue in 2022 using ordinary rates and unchanged income. DDEC estimated $184.4 million using a hypothetical 4% rate on exempt investment income. Neither calculation tells us who would have moved here anyway.',
+          'Para los inversionistas, Hacienda estimó $637 millones en ingresos fiscales que dejó de recibir en 2022 al aplicar las tasas ordinarias sin cambiar el ingreso. El DDEC estimó $184.4 millones al aplicar una tasa hipotética del 4% al ingreso de inversión exento. Ningún cálculo identifica a quienes se habrían mudado de todos modos.', 'GAO','DDEC|21')
+parts.append('<details><summary>'+tr('Reconciliation of published totals','Conciliación de los totales publicados')+'</summary>')
+paragraph('Investor taxes in 2022 add up to $143,949,088 + $32,894,480 + $24,563,765 = $201,407,333. DDEC prints one dollar less. Despite the donations row, the tax lines alone account for the total. For exporters the five tax lines total $418,318,308, or $188 below the published total. The table retains the published figures.',
+          'Las contribuciones de inversionistas en 2022 suman $143,949,088 + $32,894,480 + $24,563,765 = $201,407,333. El DDEC publica un dólar menos. Aunque aparece un renglón de donativos, las contribuciones por sí solas explican el total. Para exportadores, los cinco renglones suman $418,318,308, o $188 menos que el total publicado. La tabla conserva las cifras publicadas.', 'DDEC|21','DDEC|18')
+parts.append('</details>')
+
+section('giving','7 · Donations and recipient organizations','7 · Donativos y organizaciones receptoras')
+paragraph('Individual investors reported $67.7 million in donations across 2023 and 2024. The median positive donation was $10,000 in both years. The annual tables do not identify recipients or the communities where they delivered services.',
+          'Los inversionistas individuales reportaron $67.7 millones en donativos entre 2023 y 2024. La mediana de los donativos positivos fue de $10,000 en ambos años. Las tablas anuales no identifican las entidades receptoras ni las comunidades donde prestaron servicios.')
+compare('Donations reported by investors','Donativos declarados por inversionistas',[
+    ('Donations (millions)','Donativos (millones)',34.2,33.5,'${:.1f}'),
+    ('Records with donations','Registros con donativos',2734,2365,'{:,}')],84,87)
+parts.append('<h3>'+tr('Earlier series and identified recipients, 2020–2022','Serie anterior y entidades identificadas, 2020–2022')+'</h3>')
 parts.append('<div class="plots">')
 chart('Reporting donors','Investors reporting donations','Inversionistas que informaron donativos')
 chart('Reported donations','Reported donations','Donativos informados')
@@ -228,6 +292,17 @@ paragraph('In 2022, investors reported $10.74 million in donations. CPI identifi
           'En 2022, los inversionistas reportaron $10.74 millones en donativos. El CPI identificó unos $9.2 millones distribuidos entre más de 300 entidades en una lista del DDEC. Los registros publicados no explican la diferencia de aproximadamente $1.54 millones entre ambas fuentes.', 'CPI 2024','DDEC|21')
 paragraph('DDEC lists Boys & Girls Club (8.8%) and the Act 20/22 Foundation (6.4%) as the largest recipients in 2022. Some older decrees have no donation requirement. Dividing donors by all decree holders would misstate compliance.',
           'Según el DDEC, Boys & Girls Club (8.8%) y Act 20/22 Foundation (6.4%) recibieron las mayores proporciones en 2022. Algunos decretos anteriores no exigen donativos. Dividir los donantes entre todos los beneficiarios distorsionaría el cumplimiento.', 'DDEC|19','CPI 2024')
+
+section('impact','8 · Net economic impact','8 · Impacto económico neto')
+paragraph('For 2024, DDEC estimated $1.28 billion in tax benefits to export firms, including $1.22 billion in income tax benefits. Eligible activities generated $767.9 million in reported wages. Payroll measures compensation to workers. The tax benefit estimates savings to firms. Subtracting one from the other would mix two different measures.',
+          'Para 2024, el DDEC estimó en $1,280 millones los beneficios contributivos de las empresas exportadoras. De esa suma, $1,220 millones correspondieron a la contribución sobre ingresos. La nómina elegible ascendió a $767.9 millones. La nómina mide los salarios de los trabajadores y el beneficio contributivo estima el ahorro de las empresas. Restar esas cifras no mide el rendimiento de los fondos públicos.', 'DDEC 2023–24|79','DDEC 2023–24|81')
+compare('Estimated tax benefits to export firms in millions of dollars','Beneficios contributivos estimados de las empresas exportadoras en millones de dólares',[
+    ('Income tax benefit','Beneficio sobre ingresos',1360,1220,'${:,}'),
+    ('Municipal tax benefit','Beneficio municipal',36.8,52.2,'${:.1f}'),
+    ('Property tax benefit','Beneficio sobre propiedad',5.3,3.9,'${:.1f}'),
+    ('Published total','Total publicado',1410,1280,'${:,}')],77,81)
+paragraph('DDEC publishes rounded totals. A net return estimate requires a comparable group of firms and households without the incentives, along with changes in tax receipts, public costs and activity displaced elsewhere in Puerto Rico. The annual filings alone establish neither a net gain nor a net loss.',
+          'El DDEC publica totales redondeados. Para estimar el rendimiento neto se necesita comparar empresas y hogares similares con y sin incentivos y medir los cambios en recaudos, costos públicos y actividad desplazada dentro de Puerto Rico. Los informes anuales por sí solos no permiten determinar si el saldo fue positivo o negativo.', 'DDEC 2023–24|81','GAO')
 section('rules','Eligibility and tax benefits by program', 'Requisitos y beneficios contributivos por programa')
 for en, spanish, body, translation, refs in [
     ('Export services · Act 20','Servicios de exportación · Ley 20',
@@ -249,6 +324,8 @@ for en, spanish, body, translation, refs in [
     paragraph(body,translation,*refs)
     parts.append('</details>')
 section('sources','Data and sources','Datos y fuentes')
+paragraph('Evidence reviewed December 18, 2026. DDEC covers approvals through July 2026 and economic activity through tax year 2024. The 2020–2022 evaluation and annual filings differ in scope and are displayed separately.',
+          'Fuentes revisadas el 18 de diciembre de 2026. El DDEC cubre aprobaciones hasta julio de 2026 y actividad económica hasta el año contributivo 2024. Las series de la evaluación de 2020–2022 y de los informes anuales se presentan por separado debido a diferencias de cobertura.', 'DDEC','DDEC 2023–24|74','DDEC FY 2026|16')
 paragraph('Foundation for Puerto Rico · PR Data Observatory · Act 60, December 2026. Employment and fiscal charts use DDEC’s 2024 evaluation of 2020–2022. The FY 2026 report tracks applications and defers economic results. No margins of error are supplied for these tables.',
           'Foundation for Puerto Rico · Observatorio de Datos de Puerto Rico · Ley 60, diciembre de 2026. Las gráficas de empleo y contribuciones usan la evaluación de 2024 del DDEC para 2020–2022. El informe fiscal de 2026 presenta solicitudes y deja los resultados económicos para después. Las tablas no indican márgenes de error.', 'DDEC','DDEC FY 2026|8')
 parts.append('<details><summary>'+tr('DDEC indicators by year','Indicadores del DDEC por año')+'</summary>')

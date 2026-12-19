@@ -1180,6 +1180,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#businesses_hex",
+     "@type": "dcat:Dataset",
+     "identifier": "businesses_hex",
+     "title": {
+      "en": "Businesses by hexagon of 1 km²: all, food and drink, shops, services and health care (Overture Maps places), map layer",
+      "es": "Negocios por hexágono de 1 km²: todos, comida y bebida, tiendas, servicios y salud (lugares de Overture Maps), capa del mapa"
+     },
+     "description": {
+      "en": "Businesses by hexagon of 1 km²: all, food and drink, shops, services and health care (Overture Maps places), map layer. 2,210 records and 7 fields.",
+      "es": "Negocios por hexágono de 1 km²: todos, comida y bebida, tiendas, servicios y salud (lugares de Overture Maps), capa del mapa. 2,210 registros y 7 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-18",
+     "modified": "2026-12-18",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-overture"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/businesses_hex.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 622060,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#cancer_types",
      "@type": "dcat:Dataset",
      "identifier": "cancer_types",
@@ -5709,8 +5749,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-15",
-     "version": "20",
+     "modified": "2026-12-18",
+     "version": "21",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -5739,7 +5779,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/municipalities.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 166666,
+       "byteSize": 166665,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6267,8 +6307,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-15",
-     "version": "12",
+     "modified": "2026-12-19",
+     "version": "13",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6285,7 +6325,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/operators.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 98558,
+       "byteSize": 98557,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6546,9 +6586,9 @@
        "Economía"
       ]
      },
-     "issued": "2026-12-17",
+     "issued": "2026-12-19",
      "modified": "2026-12-19",
-     "version": "4",
+     "version": "1",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7304,8 +7344,8 @@
       "es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan"
      },
      "description": {
-      "en": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area. 3,073 records and 9 fields.",
-      "es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan. 3,073 registros y 9 campos."
+      "en": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area. 3,069 records and 9 fields.",
+      "es": "Alcance en 15 minutos: el horario de las 5:00 p. m. de un día laborable y el área metropolitana de San Juan. 3,069 registros y 9 campos."
      },
      "keyword": {
       "en": [
@@ -7316,8 +7356,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-14",
-     "version": "2",
+     "modified": "2026-12-19",
+     "version": "3",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7332,7 +7372,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/reach15.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 65103,
+       "byteSize": 65051,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9181,8 +9221,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-17",
-     "version": "23",
+     "modified": "2026-12-19",
+     "version": "25",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9226,8 +9266,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-15",
-     "version": "20",
+     "modified": "2026-12-19",
+     "version": "21",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9243,7 +9283,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_routes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 721962,
+       "byteSize": 708599,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9269,8 +9309,8 @@
       ]
      },
      "issued": "2026-10-09",
-     "modified": "2026-12-15",
-     "version": "6",
+     "modified": "2026-12-19",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9284,7 +9324,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_supply.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 874685,
+       "byteSize": 874691,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9310,8 +9350,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-15",
-     "version": "11",
+     "modified": "2026-12-19",
+     "version": "12",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9530,8 +9570,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-15",
-     "version": "10",
+     "modified": "2026-12-19",
+     "version": "11",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9545,7 +9585,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/trips.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1515650,
+       "byteSize": 1494727,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9571,8 +9611,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-11-24",
-     "version": "6",
+     "modified": "2026-12-19",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9586,7 +9626,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/trips_sa.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 803011,
+       "byteSize": 782438,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
