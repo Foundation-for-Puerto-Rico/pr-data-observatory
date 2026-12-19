@@ -15,7 +15,8 @@ class Act60(unittest.TestCase):
     def test_annual_filings(self):
         anchors = ('jobs', 'pay', 'homes', 'people', 'ownership', 'tax', 'giving', 'impact')
         for i, anchor in enumerate(anchors, 1):
-            self.assertIn(f'<section id="{anchor}"><h2>{i} · ', self.page)
+            self.assertIn(f'<section id="{anchor}"><div class="topic-icon">', self.page)
+            self.assertIn(f'<h2>{i} · ', self.page)
         tables = re.findall(r'<table class="paired">(.*?)</table>', self.page, re.S)
         self.assertEqual(len(tables), 6)
         def values(table):
@@ -33,6 +34,14 @@ class Act60(unittest.TestCase):
         self.assertIn('$176.2 million', self.page)
         for page in (74, 75, 77, 78, 79, 81, 82, 84, 85, 86, 87):
             self.assertIn(f'2024.pdf#page={page}', self.page)
+
+    def test_visual_units(self):
+        homes = re.findall(r'<div class="units">(.*?)</div>', self.page)
+        self.assertEqual([row.count('<svg') * 10 for row in homes], [70, 80])
+        grid = self.page.split('class="dots"')[1].split('</div>')[0]
+        self.assertEqual((grid.count('<i>'), grid.count('<b>')), (57, 43))
+        self.assertIn('69.6%</strong>', self.page)
+        self.assertIn('69.6%', (SITE / 'css/act60.css').read_text('utf8'))
 
     def test_provenance_and_payroll(self):
         for year in self.data['years']:
@@ -55,6 +64,13 @@ class Act60(unittest.TestCase):
         for total in ('0','1,413','1,724','1,015','1,244','1,452','874'):
             self.assertIn(f'<strong>{total}</strong>', annual)
         self.assertIn('Jan–Jul', annual)
+        bars = self.page.split('class="years approvals">')[1].split('<p class="period">')[0]
+        self.assertEqual(re.findall(r'<span>([0-9]+)</span>', bars), list(map(str, range(2020, 2027))))
+        self.assertEqual(bars.count('column partial'), 1)
+        segments = [float(x) for x in re.findall(r'height:([.0-9]+)%', bars)]
+        self.assertEqual(len(segments), 14)
+        for i, total in enumerate([0, 1413, 1724, 1015, 1244, 1452, 874]):
+            self.assertAlmostEqual(sum(segments[i*2:i*2+2]), 100*total/1724, places=4)
         intro = self.page.split('id="jobs">')[1].split('</section>')[0]
         self.assertIn('22,192', intro)
         self.assertIn('$47,248', intro)
@@ -88,7 +104,7 @@ class Act60(unittest.TestCase):
             values = [int(x.replace(',', '')) for x in re.findall(r'<strong>\$?([\d,]+)</strong>', chart)]
             self.assertEqual(len(values), len(self.data['years']))
             self.assertEqual([f'{x/max(values):.5%}' for x in values],
-                             re.findall(r'width:([.\d]+%)', chart))
+                             re.findall(r'height:([.\d]+%)', chart))
             self.assertIn('DDEC · Fig', chart)
         self.assertIn('periodismoinvestigativo.com', self.page)
         self.assertIn('www.gao.gov', self.page)
