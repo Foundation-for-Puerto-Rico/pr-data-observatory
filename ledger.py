@@ -634,6 +634,8 @@ def a_ag_regions(name, doc, t):
 
 SPECIAL["ag_regions.json"] = a_ag_regions
 SPECIAL["act60.json"] = lambda n, d, t: rows(d["rows"], t, "observations")
+# plan_items.json (plans.py): one record for each item of a plan, and a small table of the plans
+SPECIAL["plan_items.json"] = lambda n, d, t: (rows(d["items"], t, "items"), rows(d["plans"], t, "plans"))
 SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a, b in zip(d["runs"][::2], d["runs"][1::2])], t, "runs")
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 

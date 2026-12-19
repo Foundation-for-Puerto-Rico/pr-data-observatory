@@ -1,0 +1,1289 @@
+{
+ "plan": "wcrp_villa_canona_2025",
+ "about": "Resilience actions of the Villa Cañona community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_villa_canona_2025:1.2.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de energía renovable: comunidad energética sostenible",
+    "en": "Renewable energy plan: a sustainable energy community",
+    "translated": "en"
+   },
+   "text": "Implementar un plan de generación energética renovable que convierta a Villa Cañona en una Comunidad Energética Sostenible.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (list of actions)",
+    "quote": "Implementar un plan de generación energética renovable que convierta a Villa Cañona en una Comunidad Energética Sostenible.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:1.3.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "1.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité para alternativas de disposición de aguas usadas",
+    "en": "Committee on options for wastewater disposal",
+    "translated": "en"
+   },
+   "text": "Crear un comité de trabajo comunitario e interagencial para la evaluación de alternativas y buenas prácticas de disposición de aguas usadas en la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (3 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 1.3.1 (card)",
+    "quote": "Crear un comité de trabajo comunitario e interagencial para la evaluación de alternativas y buenas prácticas de disposición de aguas usadas en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:1.1.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Herramientas para evaluar el servicio eléctrico y abogar por mejoras",
+    "en": "Tools to assess the power service and advocate for upgrades",
+    "translated": "en"
+   },
+   "text": "Impulsar la creación de herramientas de comunicación y abogacía comunitaria que evalúen la calidad del servicio eléctrico y el desarrollo de proyectos de la infraestructura eléctrica de la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (list of actions)",
+    "quote": "Impulsar la creación de herramientas de comunicación y abogacía comunitaria que evalúen la calidad del servicio eléctrico y el desarrollo de proyectos de la infraestructura eléctrica de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:2.2.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Crear un equipo comunitario de respuesta a emergencias (CERT)",
+    "en": "Form a Community Emergency Response Team (CERT)",
+    "translated": "en"
+   },
+   "text": "Coordinar un grupo de personas voluntarias para la creación de un Equipo Comunitario de Respuesta a Emergencias (CERT, por sus siglas en inglés), que atienda las necesidades inminentes de la comunidad durante periodos de emergencia tras el impacto de eventos de peligro extremos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (list of actions)",
+    "quote": "Coordinar un grupo de personas voluntarias para la creación de un Equipo Comunitario de Respuesta a Emergencias (CERT, por sus siglas en inglés), que atienda las necesidades inminentes de la comunidad durante periodos de emergencia tras el impacto de eventos de peligro extremos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:2.2.2",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "2.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de emergencias comunitario",
+    "en": "Community emergency plan",
+    "translated": "en"
+   },
+   "text": "Desarrollar un Plan de Emergencias Comunitario, que garantice la seguridad de toda la población y especialmente, la más vulnerable.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.2 (list of actions)",
+    "quote": "Desarrollar un Plan de Emergencias Comunitario, que garantice la seguridad de toda la población y especialmente, la más vulnerable.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:2.1.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mesa de trabajo sobre los proyectos de mitigación de inundaciones",
+    "en": "Working group on existing flood mitigation projects",
+    "translated": "en"
+   },
+   "text": "Coordinar una mesa de trabajo en colaboración con diferentes agencias públicas y entidades privadas, para evaluar el estado de los proyectos de mitigación de inundaciones existentes en la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (list of actions)",
+    "quote": "Coordinar una mesa de trabajo en colaboración con diferentes agencias públicas y entidades privadas, para evaluar el estado de los proyectos de mitigación de inundaciones existentes en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:4.2.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "4.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Formalizar actividades económicas existentes",
+    "en": "Formalize existing economic activities",
+    "translated": "en"
+   },
+   "text": "Facilitar la formalización de actividades económicas existentes en la comunidad mediante acuerdos de colaboración entre diferentes entidades públicas y privadas.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (list of actions)",
+    "quote": "Facilitar la formalización de actividades económicas existentes en la comunidad mediante acuerdos de colaboración entre diferentes entidades públicas y privadas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:4.1.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Modelo de empresa para el Comité Pro-Desarrollo",
+    "en": "Business model for the community development committee",
+    "translated": "en"
+   },
+   "text": "Crear un modelo de empresa que permita al Comité Pro-Desarrollo de Villa Cañona desarrollar proyectos de desarrollo económico, que viabilicen su funcionamiento y generen empleos dignos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=46",
+    "page": 46,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Crear un modelo de empresa que permita al Comité Pro-Desarrollo de Villa Cañona desarrollar proyectos de desarrollo económico, que viabilicen su funcionamiento y generen empleos dignos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:3.1.2",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "3.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Convertir el Centro Tecnológico y el CECE en centros resilientes",
+    "en": "Make the Technology Center and the CECE resilience hubs",
+    "translated": "en"
+   },
+   "text": "Adaptar el Centro Tecnológico y el Centro Educativo, Cultural y Empresarial (CECE) para que sean centros resilientes, con capacidad de generación eléctrica, sistema de recolección y almacenamiento de agua potable, y sistema de comunicación alterno (KP-4).",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.2 (list of actions)",
+    "quote": "Adaptar el Centro Tecnológico y el Centro Educativo, Cultural y Empresarial (CECE) para que sean centros resilientes, con capacidad de generación eléctrica, sistema de recolección y almacenamiento de agua potable, y sistema de comunicación alterno (KP-4).",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:3.1.1",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar aliados para iniciativas sociales, educativas y culturales",
+    "en": "Find partners for social, educational and cultural initiatives",
+    "translated": "en"
+   },
+   "text": "Identificar potenciales entidades públicas y privadas que colaboren con la comunidad en la implementación de iniciativas sociales, educativas, culturales y recreativas que fortalezcan el desarrollo comunitario.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=45",
+    "page": 45,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Identificar potenciales entidades públicas y privadas que colaboren con la comunidad en la implementación de iniciativas sociales, educativas, culturales y recreativas que fortalezcan el desarrollo comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:4.2.2",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "4.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incubadora de microempresas y espacio de coworking en el CECE",
+    "en": "Microbusiness incubator and coworking space at the CECE",
+    "translated": "en"
+   },
+   "text": "Desarrollar un vivero de microempresas (start-up) y un centro de trabajo compartido (coworking) en el Centro Educativo, Cultural y Empresarial (CECE), que facilite y estimule el desarrollo económico comunitario.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "education",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.2 (list of actions)",
+    "quote": "Desarrollar un vivero de microempresas (start-up) y un centro de trabajo compartido (coworking) en el Centro Educativo, Cultural y Empresarial (CECE), que facilite y estimule el desarrollo económico comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:4.2.3",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "4.2.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Empresa comunitaria de interpretación natural y cultural",
+    "en": "Community enterprise for natural and cultural interpretation",
+    "translated": "en"
+   },
+   "text": "Desarrollar una empresa comunitaria encargada del manejo y de los servicios de interpretación de los principales activos naturales y culturales de la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.3 (list of actions)",
+    "quote": "Desarrollar una empresa comunitaria encargada del manejo y de los servicios de interpretación de los principales activos naturales y culturales de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:1.2.2",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "1.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de generación de energía renovable (ficha)",
+    "en": "Renewable energy generation plan (action card)",
+    "translated": "en"
+   },
+   "text": "Implementar un plan de generación energética renovable que convierta a Villa Cañona en una comunidad energética sostenible.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": 30000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$25,000.00-$30,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (3 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.2 (card)",
+    "quote": "Implementar un plan de generación energética renovable que convierta a Villa Cañona en una comunidad energética sostenible.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_villa_canona_2025:2.2.3",
+   "plan": "wcrp_villa_canona_2025",
+   "code": "2.2.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de emergencias comunitario (ficha)",
+    "en": "Community emergency plan (action card)",
+    "translated": "en"
+   },
+   "text": "Desarrollar un Plan de Emergencias Comunitario, que garantice la seguridad de toda la población y especialmente, las más vulnerables.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-02-07"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72087",
+     "name": "Loíza",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Villa Cañona",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.3 (card)",
+    "quote": "Desarrollar un Plan de Emergencias Comunitario, que garantice la seguridad de toda la población y especialmente, las más vulnerables.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "37ade5b56f37cea95ce3a0a4d43e7c4637af6e5dea8c23e80793f9a9391abf45",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

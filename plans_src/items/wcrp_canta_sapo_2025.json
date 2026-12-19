@@ -1,0 +1,924 @@
+{
+ "plan": "wcrp_canta_sapo_2025",
+ "about": "Resilience actions of the Canta Sapo community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_canta_sapo_2025:1",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Atender la titularidad",
+    "en": "Resolve land titles",
+    "translated": "en"
+   },
+   "text": "Atender asuntos de titularidad en la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Servicios legales de $0 a $1,500 por cada caso"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 1 (card)",
+    "quote": "Atender asuntos de titularidad en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:2",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a obras de agua, alcantarillado y electricidad",
+    "en": "Follow up on water, sewer and power works",
+    "translated": "en"
+   },
+   "text": "Monitorear obras de construcción que incluyan infraestructura de líneas de agua potable y sanitaria de la AAA y sistema eléctrico (LUMA) para conectar el sistema de AAA en la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": null,
+    "as_stated": "$1.5 millones - $10 millones"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "MSI; AAA; LUMA; EPA; CM; y líderes comunitarios"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 2 (card)",
+    "quote": "Monitorear obras de construcción que incluyan infraestructura de líneas de agua potable y sanitaria de la AAA y sistema eléctrico (LUMA) para conectar el sistema de AAA en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:3",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a mejoras de electricidad, calles y aceras",
+    "en": "Follow up on power, street and sidewalk upgrades",
+    "translated": "en"
+   },
+   "text": "Monitorear los proyectos programados del MSI y las agencias pertinentes para mejorar el sistema eléctrico, calles, encintados y aceras, así como buscar recursos para crear un centro comunitario, que funja como punto de encuentro, y mejorar la cancha de baloncesto con áreas verdes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": 8000000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000,000 - $8,000,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=38",
+    "page": 38,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 3 (card)",
+    "quote": "Monitorear los proyectos programados del MSI y las agencias pertinentes para mejorar el sistema eléctrico, calles, encintados y aceras, así como buscar recursos para crear un centro comunitario, que funja como punto de encuentro, y mejorar la cancha de baloncesto con áreas verdes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:4",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Asesoría legal para adultos mayores",
+    "en": "Legal advice for older adults",
+    "translated": "en"
+   },
+   "text": "Desarrollar alianzas entre entidades y la comunidad que promuevan el asesoramiento legal para adultos mayores.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 4 (card)",
+    "quote": "Desarrollar alianzas entre entidades y la comunidad que promuevan el asesoramiento legal para adultos mayores.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:5",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Redes de apoyo antes y después de desastres",
+    "en": "Support networks before and after disasters",
+    "translated": "en"
+   },
+   "text": "Establecer redes de apoyo entre los residentes, organizaciones sin fines de lucro y agencias de gobierno en vías de darle apoyo antes y después de eventos de desastre para mejorar la salud mental.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residente"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "health",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 5 (card)",
+    "quote": "Establecer redes de apoyo entre los residentes, organizaciones sin fines de lucro y agencias de gobierno en vías de darle apoyo antes y después de eventos de desastre para mejorar la salud mental.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:6",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actividades deportivas y recreativas",
+    "en": "Sports and recreation activities",
+    "translated": "en"
+   },
+   "text": "Desarrollar actividades deportivas y recreativas que puedan incentivar la participación de los residentes de la comunidad en vías de crear lazos comunitarios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 6 (card)",
+    "quote": "Desarrollar actividades deportivas y recreativas que puedan incentivar la participación de los residentes de la comunidad en vías de crear lazos comunitarios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:7",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes con los primeros respondedores",
+    "en": "Plans with first responders",
+    "translated": "en"
+   },
+   "text": "Establecer planes con las agencias pertinentes que fungen como primeros respondedores para mejorar sus servicios en la comunidad, ayudando a garantizar la salud física y mental, antes y después de algún evento de desastre.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$35,000 taller por comunidad. Además, costo anual-$10,000 x empleado a tiem"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 7 (card)",
+    "quote": "Establecer planes con las agencias pertinentes que fungen como primeros respondedores para mejorar sus servicios en la comunidad, ayudando a garantizar la salud física y mental, antes y después de algún evento de desastre.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:8",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Habitaciones refugio en las viviendas",
+    "en": "Safe rooms in homes",
+    "translated": "en"
+   },
+   "text": "Construcción de habitación refugio en las viviendas existentes que estén sobre el nivel del mar.",
+   "lang": "es",
+   "category": null,
+   "hazards": [
+    "sea_level_rise"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$20,000-$30,000 por unidad de vivienda, $10,000-$15,000-Placas Solares"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 8 (card)",
+    "quote": "Construcción de habitación refugio en las viviendas existentes que estén sobre el nivel del mar.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:9",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspecciones por profesionales licenciados",
+    "en": "Inspections by licensed professionals",
+    "translated": "en"
+   },
+   "text": "Contratación de ingeniero/ arquitecto con licencia para realizar inspecciones, y el alcance de reparaciones o construcciones nuevas que cumplan con los códigos y permisos vigentes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$20,000-$40,000 las reparaciones por unidad. $95,000-$150,000 por unidad"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 9 (card)",
+    "quote": "Contratación de ingeniero/ arquitecto con licencia para realizar inspecciones, y el alcance de reparaciones o construcciones nuevas que cumplan con los códigos y permisos vigentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_canta_sapo_2025:10",
+   "plan": "wcrp_canta_sapo_2025",
+   "code": "10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Empleo y pequeños negocios",
+    "en": "Jobs and small businesses",
+    "translated": "en"
+   },
+   "text": "Empoderar a los residentes de la comunidad para buscar empleo o establecer pequeños negocios: Productos artesanales, quioscos de alimentos, alquiler de bicicletas, kayaks u otros comercios para atraer el turismo.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-07-31"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Canta Sapo",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf#page=45",
+    "page": 45,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 10 (card)",
+    "quote": "Empoderar a los residentes de la comunidad para buscar empleo o establecer pequeños negocios: Productos artesanales, quioscos de alimentos, alquiler de bicicletas, kayaks u otros comercios para atraer el turismo.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "26e6448b42cc6bca45477470f3cdf7c16f21e875b6434e5ef59466e2782de758",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

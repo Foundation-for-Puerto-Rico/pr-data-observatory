@@ -1,0 +1,923 @@
+{
+ "plan": "wcrp_jardines_de_berwind_2025",
+ "about": "Resilience actions of the Jardines de Berwind community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_jardines_de_berwind_2025:1",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspeccionar y reparar apartamentos y áreas comunes",
+    "en": "Inspect and repair apartments and common areas",
+    "translated": "en"
+   },
+   "text": "Inspección y reparación de apartamentos y áreas comunes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": 600,
+    "usd_high": 1200,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Inspecciones- $600-$1,200, estimado promedio de reparaciones"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=34",
+    "page": 34,
+    "page_end": 34,
+    "printed_page": null,
+    "source_locator": "Acción 1 (card)",
+    "quote": "Inspección y reparación de apartamentos y áreas comunes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:2",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspección estructural de los edificios",
+    "en": "Structural inspection of the buildings",
+    "translated": "en"
+   },
+   "text": "Inspeccionar estructuralmente las estructuras en Jardines de Berwind en cumplimiento de códigos y reglamentos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": 80000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Inspecciones estructurales y sistemas / Informe: $40,000-$80,000. Inspeccio"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=35",
+    "page": 35,
+    "page_end": 35,
+    "printed_page": null,
+    "source_locator": "Acción 2 (card)",
+    "quote": "Inspeccionar estructuralmente las estructuras en Jardines de Berwind en cumplimiento de códigos y reglamentos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:3",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras a los sistemas de fuego, electricidad, agua y elevadores",
+    "en": "Upgrades to fire, power, water and elevator systems",
+    "translated": "en"
+   },
+   "text": "Solicitar y monitorear las mejoras a la infraestructura deficiente del sistema de fuego, eléctrico, agua, sanitario, mecánicos y elevadores para así fortalecer la seguridad, salud y bienestar de la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": 5000000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000,000 - $5,000,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "health",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 3 (card)",
+    "quote": "Solicitar y monitorear las mejoras a la infraestructura deficiente del sistema de fuego, eléctrico, agua, sanitario, mecánicos y elevadores para así fortalecer la seguridad, salud y bienestar de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:4",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Corregir el sistema pluvial",
+    "en": "Fix the storm drain system",
+    "translated": "en"
+   },
+   "text": "Corregir deficiencias del sistema pluvial.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Mejoras sistema Pluvial- $400,000, Mantenimiento: $10,000 anual"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 4 (card)",
+    "quote": "Corregir deficiencias del sistema pluvial.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:5",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centro comunitario como centro de acopio y refugio",
+    "en": "Community center as a supply point and shelter",
+    "translated": "en"
+   },
+   "text": "Reparar centro comunitario para la creación de un centro de acopio y área de refugio.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": null,
+    "as_stated": "Centro comunal: $1.5 M"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (5 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=38",
+    "page": 38,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 5 (card)",
+    "quote": "Reparar centro comunitario para la creación de un centro de acopio y área de refugio.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:6",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan maestro",
+    "en": "Master plan",
+    "translated": "en"
+   },
+   "text": "Desarrollar un plan maestro.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": 200000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$100,000 - $200,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 6 (card)",
+    "quote": "Desarrollar un plan maestro.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:7",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a obras de infraestructura y transporte",
+    "en": "Follow up on infrastructure and transit works",
+    "translated": "en"
+   },
+   "text": "Dar seguimiento al MSJ para las obras de mejoras de la infraestructura y el transporte colectivo.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 7 (card)",
+    "quote": "Dar seguimiento al MSJ para las obras de mejoras de la infraestructura y el transporte colectivo.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:8",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actividades deportivas y recreativas",
+    "en": "Sports and recreation activities",
+    "translated": "en"
+   },
+   "text": "Desarrollar actividades deportivas y recreativas que puedan incentivar la participación de los residentes de la comunidad en vías de crear lazos comunitarios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "Compra de equipos para centro comunitario y áreas recreativas: $50,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 8 (card)",
+    "quote": "Desarrollar actividades deportivas y recreativas que puedan incentivar la participación de los residentes de la comunidad en vías de crear lazos comunitarios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:9",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres de manejo de emociones",
+    "en": "Workshops on coping with emotions",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas entre la comunidad y entidades públicas o privadas para impartir talleres asociados a manejo de emociones y estilos de afrontamiento ante eventos de desastres.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 9 (card)",
+    "quote": "Establecer alianzas entre la comunidad y entidades públicas o privadas para impartir talleres asociados a manejo de emociones y estilos de afrontamiento ante eventos de desastres.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_jardines_de_berwind_2025:10",
+   "plan": "wcrp_jardines_de_berwind_2025",
+   "code": "10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Charlas de liderazgo y cohesión comunitaria",
+    "en": "Talks on leadership and community cohesion",
+    "translated": "en"
+   },
+   "text": "Charlas y talleres de liderazgo y cohesión comunitaria para los residentes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-08-22"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; Asociación JB y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Jardines de Berwind",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 10 (card)",
+    "quote": "Charlas y talleres de liderazgo y cohesión comunitaria para los residentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "9c546dad4772fbfd3e1389c95dab921eab55f1a446bcc1e9e782a71eee301d60",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

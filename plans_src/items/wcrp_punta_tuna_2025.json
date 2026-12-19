@@ -1,0 +1,1655 @@
+{
+ "plan": "wcrp_punta_tuna_2025",
+ "about": "Resilience actions of the Punta Tuna community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_punta_tuna_2025:1.1.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rehabilitar una propiedad como centro resiliente",
+    "en": "Rehabilitate a property as a resilience hub",
+    "translated": "en"
+   },
+   "text": "Identificar propiedades abandonadas o en desuso que puedan rehabilitarse para crear un centro resiliente en la comunidad.",
+   "lang": "es",
+   "category": "Fortalecer la organización comunitaria a través de la autogestión.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Identificar propiedades abandonadas o en desuso que puedan rehabilitarse para crear un centro resiliente en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:1.2.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Censo de poblaciones vulnerables",
+    "en": "Census of vulnerable residents",
+    "translated": "en"
+   },
+   "text": "Crear un censo comunitario para conocer la ubicación y necesidades de las poblaciones más vulnerables de Punta Tuna (encamados, envejecientes, personas con condiciones crónicas de salud, etc.).",
+   "lang": "es",
+   "category": "FORTALECER LA ORGANIZACIÓN COMUNITARIA A TRAVÉS DE LA AUTOGESTIÓN.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 - $1,000 /"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (card)",
+    "quote": "Crear un censo comunitario para conocer la ubicación y necesidades de las poblaciones más vulnerables de Punta Tuna (encamados, envejecientes, personas con condiciones crónicas de salud, etc.).",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:1.2.2",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Grupo de trabajo para el plan de emergencia comunitario",
+    "en": "Working group for the community emergency plan",
+    "translated": "en"
+   },
+   "text": "Establecer un grupo de trabajo, en colaboración con alguna organización o entidad, para la elaboración del Plan de Emergencia Comunitario.",
+   "lang": "es",
+   "category": "FORTALECER LA ORGANIZACIÓN COMUNITARIA A TRAVÉS DE LA AUTOGESTIÓN.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=38",
+    "page": 38,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.2 (card)",
+    "quote": "Establecer un grupo de trabajo, en colaboración con alguna organización o entidad, para la elaboración del Plan de Emergencia Comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:1.3.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Organizaciones que apoyen la organización y capacitación comunitaria",
+    "en": "Groups to support community organizing and training",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones de base comunitaria que apoyen en la facilitación de procesos organizativos y de capacitación comunitaria.",
+   "lang": "es",
+   "category": "Fortalecer la organización comunitaria a través de la autogestión.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 1.3.1 (card)",
+    "quote": "Identificar organizaciones de base comunitaria que apoyen en la facilitación de procesos organizativos y de capacitación comunitaria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:1.4.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.4.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Certificaciones de primeros auxilios y respuesta a emergencias",
+    "en": "First aid and emergency response certification",
+    "translated": "en"
+   },
+   "text": "Capacitar a la comunidad sobre certificaciones de primeros auxilios y primera respuesta ante emergencias (por ejemplo, CERT).",
+   "lang": "es",
+   "category": "Fortalecer la organización comunitaria a través de la autogestión.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 1.4.1 (card)",
+    "quote": "Capacitar a la comunidad sobre certificaciones de primeros auxilios y primera respuesta ante emergencias (por ejemplo, CERT).",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:2.1.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Apoyo legal sobre derechos de vivienda",
+    "en": "Legal support on housing rights",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones y agencias que trabajen el tema de la vivienda y brinden apoyo legal para capacitar a la comunidad con relación a sus derechos.",
+   "lang": "es",
+   "category": "Fomentar la permanencia de los residentes en su comunidad y promover la vivienda segura y asequible.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (card)",
+    "quote": "Identificar organizaciones y agencias que trabajen el tema de la vivienda y brinden apoyo legal para capacitar a la comunidad con relación a sus derechos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:2.2.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fondos para reconstruir viviendas más fuertes",
+    "en": "Funds to rebuild stronger homes",
+    "translated": "en"
+   },
+   "text": "Identificar fondos, programas o posibles colaboradores que promuevan la reconstrucción de viviendas a través de mejoras que propicien viviendas más fuertes y permanentes.",
+   "lang": "es",
+   "category": "Fomentar la permanencia de los residentes en su comunidad y promover la vivienda segura y asequible.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (3-5 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Identificar fondos, programas o posibles colaboradores que promuevan la reconstrucción de viviendas a través de mejoras que propicien viviendas más fuertes y permanentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:2.3.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "2.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Diálogos sobre procesos de relocalización",
+    "en": "Dialogues on relocation processes",
+    "translated": "en"
+   },
+   "text": "Coordinar diálogos participativos para capacitar a los residentes sobre los procesos y las alternativas de relocalización en la comunidad y atender sus preocupaciones.",
+   "lang": "es",
+   "category": "Fomentar la permanencia de los residentes en su comunidad y promover la vivienda segura y asequible.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a$1,000 /Posibles fuentes de financiamiento: No aplica*"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna, Municipio de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.1 (card)",
+    "quote": "Coordinar diálogos participativos para capacitar a los residentes sobre los procesos y las alternativas de relocalización en la comunidad y atender sus preocupaciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:3.1.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fondos y aliados para infraestructura verde",
+    "en": "Funds and partners for green infrastructure",
+    "translated": "en"
+   },
+   "text": "Identificar posibles organizaciones, agencias o fondos que vayan dirigidos a promover medidas de mitigación de infraestructura verde.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica de la comunidad para mejorar la accesibilidad y reducir su vulnerabilidad ante",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad Punta Tuna, Municipio de Maunabo, DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=45",
+    "page": 45,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Identificar posibles organizaciones, agencias o fondos que vayan dirigidos a promover medidas de mitigación de infraestructura verde.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:3.2.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "3.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Abogar por el alcantarillado pluvial de la carretera",
+    "en": "Advocate for storm drains on the road",
+    "translated": "en"
+   },
+   "text": "Identificar los sectores de la carretera afectados por inundaciones debido a la ausencia de sistemas de alcantarillado pluvial, y abogar ante las agencias pertinentes para su reparación y mejoras.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica de la comunidad para mejorar la accesibilidad y reducir su vulnerabilidad ante",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Tuna, Municipio de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=47",
+    "page": 47,
+    "page_end": 47,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.1 (card)",
+    "quote": "Identificar los sectores de la carretera afectados por inundaciones debido a la ausencia de sistemas de alcantarillado pluvial, y abogar ante las agencias pertinentes para su reparación y mejoras.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:3.3.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "3.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistemas comunitarios de agua de lluvia",
+    "en": "Community rainwater systems",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones y fondos que se especialicen en la implementación de sistemas comunitarios de recogido de agua de lluvia.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica de la comunidad para mejorar la accesibilidad y reducir su vulnerabilidad ante",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=48",
+    "page": 48,
+    "page_end": 48,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.1 (card)",
+    "quote": "Identificar organizaciones y fondos que se especialicen en la implementación de sistemas comunitarios de recogido de agua de lluvia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:3.4.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "3.4.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Apoyo para obtener fondos de placas solares",
+    "en": "Help to get funds for solar panels",
+    "translated": "en"
+   },
+   "text": "Contactar recursos que brinden apoyo a la población en los procesos de solicitar y dar seguimiento a los fondos para la instalación de placas solares en viviendas de poblaciones vulnerables.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica de la comunidad para mejorar la accesibilidad y reducir su vulnerabilidad ante",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=49",
+    "page": 49,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 3.4.1 (card)",
+    "quote": "Contactar recursos que brinden apoyo a la población en los procesos de solicitar y dar seguimiento a los fondos para la instalación de placas solares en viviendas de poblaciones vulnerables.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:4.1.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre conservación de recursos naturales y costeros",
+    "en": "Workshops on conserving natural and coastal resources",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones ambientales y posibles colaboradores para adiestrar a miembros de la comunidad a través de talleres educativos sobre el manejo, monitoreo y conservación de los recursos naturales y costeros.",
+   "lang": "es",
+   "category": "Mejorar el manejo de los recursos naturales para reducir el impacto de las amenazas.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=50",
+    "page": 50,
+    "page_end": 51,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Identificar organizaciones ambientales y posibles colaboradores para adiestrar a miembros de la comunidad a través de talleres educativos sobre el manejo, monitoreo y conservación de los recursos naturales y costeros.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:5.1.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "5.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proyecto económico comunitario",
+    "en": "Community economic project",
+    "translated": "en"
+   },
+   "text": "Identificar posibles intereses o destrezas que puedan canalizarse a través de un proyecto económico comunitario.",
+   "lang": "es",
+   "category": "Fomentar el desarrollo económico de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (3-5 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=52",
+    "page": 52,
+    "page_end": 53,
+    "printed_page": null,
+    "source_locator": "Acción 5.1.1 (card)",
+    "quote": "Identificar posibles intereses o destrezas que puedan canalizarse a través de un proyecto económico comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:5.2.1",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "5.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reuniones del sector pesquero",
+    "en": "Meetings of the fishing sector",
+    "translated": "en"
+   },
+   "text": "Coordinar reuniones entre el sector pesquero de la comunidad para fortalecer su colectividad mediante el intercambio de conocimientos, recursos e ideas para el desarrollo económico de la pesca.",
+   "lang": "es",
+   "category": "Fomentar el desarrollo económico de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Tuna; y Asociación de Pescadores de Punta Tuna"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=54",
+    "page": 54,
+    "page_end": 54,
+    "printed_page": null,
+    "source_locator": "Acción 5.2.1 (card)",
+    "quote": "Coordinar reuniones entre el sector pesquero de la comunidad para fortalecer su colectividad mediante el intercambio de conocimientos, recursos e ideas para el desarrollo económico de la pesca.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:1.3.2",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "1.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de relocalización participativo",
+    "en": "Participatory relocation plan",
+    "translated": "en"
+   },
+   "text": "Desarrollar un plan de relocalización participativo que asegure a la comunidad el derecho a decidir sobre el proceso y sus condiciones.",
+   "lang": "es",
+   "category": "Fomentar la permanencia de los residentes en su comunidad y promover la vivienda segura y",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=68",
+    "page": 68,
+    "page_end": 68,
+    "printed_page": null,
+    "source_locator": "Acción 1.3.2 (list of actions)",
+    "quote": "Desarrollar un plan de relocalización participativo que asegure a la comunidad el derecho a decidir sobre el proceso y sus condiciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:4.2.2",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "4.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recursos para la pesca con adaptación climática",
+    "en": "Resources for climate-adapted fishing",
+    "translated": "en"
+   },
+   "text": "Identificar recursos económicos y de capacitación para promover el desarrollo económico del sector pesquero, con medidas de adaptación climática.",
+   "lang": "es",
+   "category": "Fomentar el desarrollo económico de la comunidad",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=68",
+    "page": 68,
+    "page_end": 68,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.2 (list of actions)",
+    "quote": "Identificar recursos económicos y de capacitación para promover el desarrollo económico del sector pesquero, con medidas de adaptación climática.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_tuna_2025:5.3.2",
+   "plan": "wcrp_punta_tuna_2025",
+   "code": "5.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de fiscalización de obras comunitarias",
+    "en": "Committee to oversee public works",
+    "translated": "en"
+   },
+   "text": "Crear un comité de fiscalización de obras comunitarias.",
+   "lang": "es",
+   "category": "Fortalecer la organización comunitaria a través de la autogestión.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Tuna",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf#page=68",
+    "page": 68,
+    "page_end": 68,
+    "printed_page": null,
+    "source_locator": "Acción 5.3.2 (list of actions)",
+    "quote": "Crear un comité de fiscalización de obras comunitarias.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "77bf70bb8b5cadc75d147079e6d27ed6005b6da7dec865b823110ed95ea10ce1",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

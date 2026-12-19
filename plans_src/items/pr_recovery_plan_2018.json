@@ -1,0 +1,3586 @@
+{
+ "plan": "pr_recovery_plan_2018",
+ "about": "Economic sector (ECN) courses of action. Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "pr_recovery_plan_2018:ECN-1",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 1",
+   "type": "action",
+   "title": {
+    "en": "Increase Ease of Doing Business",
+    "es": "Facilitar hacer negocios en Puerto Rico",
+    "translated": "es"
+   },
+   "text": "Increase ease of doing business across Puerto Rico as measured by the World Bank Ease of Doing Business indicators, including lowering labor costs, energy and other input costs, tax costs, and transaction costs in dealing with the government by modifying federal and state-level government policies.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Stimulates investment and economic growth across nearly all sectors by reducing policy-induced barriers to business activity, resulting in fewer residents moving away from the Island due to economic conditions over the short and long terms."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Government of Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=234",
+    "page": 234,
+    "page_end": 234,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 1",
+    "quote": "Increase ease of doing business across Puerto Rico as measured by the World Bank Ease of Doing Business indicators, including lowering labor costs, energy and other input costs, tax costs,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-2",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 2",
+   "type": "program",
+   "title": {
+    "en": "Implement Workforce Development Programs",
+    "es": "Programas de desarrollo de la fuerza laboral",
+    "translated": "es"
+   },
+   "text": "Implement policies and activities, such as the creation of regional training centers, to support the education and training of the workforce, especially the unemployed, underemployed, and those in training for employment, with a focus on persons disproportionately affected by disasters who are in high-need occupations.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 68000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$68 million in total estimated costs",
+    "upfront_as_stated": "$68 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOL, DOC EDA, U.S. Department of Education, FEMA Dislocated Workers Program, nongovernment sources",
+    "programs": [
+     "cdbg_dr",
+     "dol",
+     "eda",
+     "fema"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Improves labor force participation rates, engages those not currently or not gainfully employed, and increases the labor force’s years of education and skill set, which should benefit both individuals and the economy."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Department of Labor and Human Resources, DEDC"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=235",
+    "page": 235,
+    "page_end": 235,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 2",
+    "quote": "Implement policies and activities, such as the creation of regional training centers, to support the education and training of the workforce, especially the unemployed, underemployed, and those in training for",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-3",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 3",
+   "type": "project",
+   "title": {
+    "en": "Assist the Sport Fishing Industry",
+    "es": "Ayudar a la industria de pesca deportiva",
+    "translated": "es"
+   },
+   "text": "Restore and enhance sport fishery facilities and resources that were affected by the hurricanes.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 4000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$4 million in total estimated costs",
+    "upfront_as_stated": "$4 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, private insurance",
+    "programs": [
+     "cdbg_dr",
+     "private",
+     "private_insurance"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps spur economic growth in the areas surrounding the sport fishing facilities and encourages development of tourism and other industries."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, DNER"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 3",
+    "quote": "Restore and enhance sport fishery facilities and resources that were affected by the hurricanes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-4",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 4",
+   "type": "action",
+   "title": {
+    "en": "Enact Sound Fiscal Policies",
+    "es": "Adoptar políticas fiscales sólidas",
+    "translated": "es"
+   },
+   "text": "Implement policies to reduce public spending, adjust the level of public spending relative to revenue, or increase the revenue base of the Government of Puerto Rico by enforcing tax compliance.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Improves access to credit markets and reduces economic uncertainties in the public and private sectors. Increases the confidence of private investors in the Commonwealth of Puerto Rico."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Executive Branch"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=232",
+    "page": 232,
+    "page_end": 232,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 4",
+    "quote": "Implement policies to reduce public spending, adjust the level of public spending relative to revenue, or increase the revenue base of the Government of Puerto Rico by enforcing tax compliance.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-5",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 5",
+   "type": "action",
+   "title": {
+    "en": "Improve Retention of Educated Workforce Through Policy Change",
+    "es": "Retener a la fuerza laboral educada con cambios de política pública",
+    "translated": "es"
+   },
+   "text": "Decrease the proportion of college students and educated workers who are leaving Puerto Rico by adopting policies that create incentives to stay.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Increases retention of those who would otherwise migrate after completing their studies and increases production of goods and services through enhanced labor quality."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Executive Branch, Puerto Rico Legislative Assembly"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 5",
+    "quote": "Decrease the proportion of college students and educated workers who are leaving Puerto Rico by adopting policies that create incentives to stay.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-6",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 6",
+   "type": "action",
+   "title": {
+    "en": "Improve Data Collection, Analysis, and Presentation",
+    "es": "Mejorar la recopilación, el análisis y la presentación de datos",
+    "translated": "es"
+   },
+   "text": "Implement policies to improve the collection, analysis, and presentation of publicly available data, including (1) updating tax rolls and land registries; (2) preparing timely, audited financial reports; (3) improving collection and storage of economic information, such as national and tourism satellite accounts; (4) providing information about public-sector programs and policies; and (5) cataloging current intellectual property and patents held by citizens of Puerto Rico.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 55000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$55 million in total estimated costs",
+    "upfront_as_stated": "$0 in estimated upfront costs",
+    "recurring_as_stated": "$55 million in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOC EDA, USDA",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Decreases levels of uncertainty for investors and the public, informs resource allocation decisions, and promotes innovation."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRPB, PRTC, Institute of Statistics, other GPR agencies, federal agencies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=228",
+    "page": 228,
+    "page_end": 228,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 6",
+    "quote": "Implement policies to improve the collection, analysis, and presentation of publicly available data, including (1) updating tax rolls and land registries; (2) preparing timely, audited financial reports; (3) improving collection",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-7",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 7",
+   "type": "program",
+   "title": {
+    "en": "Create Research Centers and Partnerships",
+    "es": "Crear centros de investigación y alianzas",
+    "translated": "es"
+   },
+   "text": "Create research centers and partnerships across a variety of disciplines—for example, agricultural partnerships with universities or specialized research centers in technology, biotechnology, and marine economics— and a center devoted to developing and using blockchain technology. Focus on the knowledge economy.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 110000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$110 million in total estimated costs",
+    "upfront_as_stated": "$0 in estimated upfront costs",
+    "recurring_as_stated": "$110 million in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "Multiple federal agencies",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Leverages the intellectual capital of Puerto Rico to stimulate technological development that will potentially increase productivity across diverse sectors of the economy."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Universities, private industry"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 7",
+    "quote": "Create research centers and partnerships across a variety of disciplines—for example, agricultural partnerships with universities or specialized research centers in technology, biotechnology, and marine economics— and a center devoted to",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-8",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 8",
+   "type": "action",
+   "title": {
+    "en": "Define and Develop Economic Development Zones",
+    "es": "Definir y desarrollar zonas de desarrollo económico",
+    "translated": "es"
+   },
+   "text": "Define geographically distinct economic development zones (starting with the Port of Ponce) and establish policies (which might include a waiver of the Jones Act) to provide benefits, such as tax advantages.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 50000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$50 million in total estimated costs",
+    "upfront_as_stated": "$50 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA",
+    "programs": [
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Incentivizes particular types of economic activity in specific areas, which, in turn, increases the level of economic activity and employment."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Executive Branch, Puerto Rico Legislative Assembly"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 8",
+    "quote": "Define geographically distinct economic development zones (starting with the Port of Ponce) and establish policies (which might include a waiver of the Jones Act) to provide benefits, such as tax",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-9",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 9",
+   "type": "program",
+   "title": {
+    "en": "Invest in Agricultural Recovery Assistance",
+    "es": "Invertir en asistencia para la recuperación agrícola",
+    "translated": "es"
+   },
+   "text": "Provide a direct investment in recovery assistance to farming efforts. This action targets poultry; dairy milking; livestock breeding; specialty animals; and horticulture, including vegetables and tubers, grain production, orchards (fruit and nut trees), melons, and coffee facilities.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 1800000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$1.8 billion in total estimated costs",
+    "upfront_as_stated": "$1.8 billion in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "USDA, CDBG-DR, private insurance",
+    "programs": [
+     "cdbg_dr",
+     "private",
+     "private_insurance",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Allows farmers and other agricultural workers to reestablish operations. Stimulates the development of innovative and efficient farming practices and use of next- generation agricultural technology, improving the profitability of agriculture and increasing exports."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRDA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 9",
+    "quote": "Provide a direct investment in recovery assistance to farming efforts. This action targets poultry; dairy milking; livestock breeding; specialty animals; and horticulture, including vegetables and tubers, grain production, orchards (fruit",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-10",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 10",
+   "type": "program",
+   "title": {
+    "en": "BLUEtide INITIATIVE",
+    "es": "Iniciativa BLUEtide (economía azul)",
+    "translated": "es"
+   },
+   "text": "Develop a whole-Island approach to coastal resource management for disaster mitigation and resilience, workforce development, and advanced manufacturing. Start a marine business innovation and research center and an incubator network to develop ocean-related technologies. Leverage waterborne infrastructure to support sports anglers, tourism, biocompound extraction, aquaculture, policy, and enforcement.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 200000000,
+    "usd_high": 300000000,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$200 million– $300 million in total estimated costs",
+    "upfront_as_stated": "$200 million– $300 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, FEMA, DOC EDA, NOAA, DOI, EPA, USDA, nongovernment sources",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "fema",
+     "fema_pa",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Increases tourism, international competitiveness, economic growth, and food security while diversifying economic drivers and preventing future hurricane damage."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "FEMA, DOC EDA, NOAA, DOI, EPA, USDA, HUD, DEDC, DNER, PRSTRT, municipal governments, NGOs"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 10",
+    "quote": "Develop a whole-Island approach to coastal resource management for disaster mitigation and resilience, workforce development, and advanced manufacturing. Start a marine business innovation and research center and an incubator network",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-11",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 11",
+   "type": "program",
+   "title": {
+    "en": "Medical Tourism Initiative",
+    "es": "Iniciativa de turismo médico",
+    "translated": "es"
+   },
+   "text": "Establish and fund a not-for-profit Medical Tourism Corporation (MTC) to be run by the Destination Management Organization. Continue to fund the MTC until it becomes self-sustaining. Consider including an initiative to retain local health care workers.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 8000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$8 million in total estimated costs",
+    "upfront_as_stated": "$8 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, private sector, nongovernment sources",
+    "programs": [
+     "cdbg_dr",
+     "private"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Stimulates economic activity from tourist spending and may reverse the departure of medical professionals from Puerto Rico."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRTC, DEDC"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=415",
+    "page": 415,
+    "page_end": 415,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 11",
+    "quote": "Establish and fund a not-for-profit Medical Tourism Corporation (MTC) to be run by the Destination Management Organization. Continue to fund the MTC until it becomes self-sustaining. Consider including an initiative",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-12",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 12",
+   "type": "program",
+   "title": {
+    "en": "Provide Innovation and Entrepreneurial Training",
+    "es": "Adiestramiento en innovación y empresarismo",
+    "translated": "es"
+   },
+   "text": "Reinvigorate innovation and research in Puerto Rico by implementing entrepreneurial initiatives. The model consists of three strategies: Bring talented workers into startup and research teams, screen the teams to identify those with strong potential, and scale up high-potential startup teams.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 26000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$26 million in total estimated costs",
+    "upfront_as_stated": "$26 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, NSF, DOL, USDA",
+    "programs": [
+     "dol",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Generates trained entrepreneurs who can start businesses that will produce goods and services for export, promotes public-private partnerships, and creates job opportunities."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rican and other universities, PRDE, PRSTRT, Grupo Guayacán, DEDC, PRiMEX, Small Business Technology Development Center, Echar Pa’lante, PRITS"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 12",
+    "quote": "Reinvigorate innovation and research in Puerto Rico by implementing entrepreneurial initiatives. The model consists of three strategies: Bring talented workers into startup and research teams, screen the teams to identify",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-13",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 13",
+   "type": "project",
+   "title": {
+    "en": "Develop PRIDCO’s Abandoned Buildings for Business Incubators",
+    "es": "Usar edificios abandonados de PRIDCO como incubadoras de negocios",
+    "translated": "es"
+   },
+   "text": "Find tenants to occupy abandoned PRIDCO-owned buildings, ideally entrepreneurs seeking to develop business incubators who will benefit from reduced operating costs and the capacity building that can result from networking with other startup entrepreneurs.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": "PA, CDBG-DR, PRIDCO",
+    "programs": [
+     "cdbg_dr",
+     "fema_pa",
+     "pridco"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Avoids neighborhood blight, improves ease of doing business, and provides opportunities for communities as well as for startups. Creates community anchor points for business development."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRIDCO, SBA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 13",
+    "quote": "Find tenants to occupy abandoned PRIDCO-owned buildings, ideally entrepreneurs seeking to develop business incubators who will benefit from reduced operating costs and the capacity building that can result from networking",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-14",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 14",
+   "type": "program",
+   "title": {
+    "en": "Direct Small Business Investment",
+    "es": "Inversión directa en pequeños negocios",
+    "translated": "es"
+   },
+   "text": "Provide small grants and low-interest loans to small businesses, startups, and entrepreneurs affected by the hurricanes to ensure that they can continue to grow. Grants would cover working capital assistance, inventory losses, equipment and fixture replacement costs, hurricane repairs, and mitigation projects.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 2700000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$2.7 billion in total estimated costs",
+    "upfront_as_stated": "$2.7 billion in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOC EDA, DOL, SBA, private insurance",
+    "programs": [
+     "cdbg_dr",
+     "dol",
+     "eda",
+     "private",
+     "private_insurance",
+     "sba"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Allows businesses to reestablish operations, rebuild, recover, and grow, as well as become more resilient to disasters and able to plan for continued growth with more confidence."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Individual applicants"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 14",
+    "quote": "Provide small grants and low-interest loans to small businesses, startups, and entrepreneurs affected by the hurricanes to ensure that they can continue to grow. Grants would cover working capital assistance,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-15",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 15",
+   "type": "project",
+   "title": {
+    "en": "Redevelop Former Roosevelt Roads Naval Station",
+    "es": "Redesarrollar la antigua Estación Naval Roosevelt Roads",
+    "translated": "es"
+   },
+   "text": "Redevelop the former Roosevelt Roads naval station to include housing, mixed-use retail establishments, industrial parks, and maritime and air transportation. Redevelopment will require a spectrum of investment partners to help with the required infrastructure developments.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 500000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$500 million in total estimated costs",
+    "upfront_as_stated": "$500 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "PA, CDBG-DR, PRIDCO",
+    "programs": [
+     "cdbg_dr",
+     "fema_pa",
+     "pridco"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Results in economic growth, stabilization, and expansion in the surrounding communities."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, private developers"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72037",
+     "name": "Ceiba",
+     "basis": "inferred"
+    }
+   ],
+   "named_places": [],
+   "place_note": "The plan names the former Roosevelt Roads naval station but no municipio. Most of the former station lies in Ceiba; part of it is in Naguabo.",
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=389",
+    "page": 389,
+    "page_end": 389,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 15",
+    "quote": "Redevelop the former Roosevelt Roads naval station to include housing, mixed-use retail establishments, industrial parks, and maritime and air transportation. Redevelopment will require a spectrum of investment partners to help",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-16",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 16",
+   "type": "project",
+   "title": {
+    "en": "Revitalize the Santurce Neighborhood of San Juan Through Business Development Activities",
+    "es": "Revitalizar Santurce con actividades de desarrollo de negocios",
+    "translated": "es"
+   },
+   "text": "Establish Santurce as a center of business innovation that can serve as a replicable model for urban revitalization. This effort will be spearheaded by the Nuestro Barrio Creative Industries Acceleration and Commercialization Program at the Universidad del Sagrado Corazón.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$3 million in total estimated costs",
+    "upfront_as_stated": "$3 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA",
+    "programs": [
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Increases retention and encourages expansion of business activity in a neighborhood that is transforming economically. Retains, diversifies, and commercializes creative industries. Develops affordable housing, bridging the university and the neighborhood."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Private developer, GPR agencies"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212779693",
+     "name": "Santurce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=418",
+    "page": 418,
+    "page_end": 418,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 16",
+    "quote": "Establish Santurce as a center of business innovation that can serve as a replicable model for urban revitalization. This effort will be spearheaded by the Nuestro Barrio Creative Industries Acceleration",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-17",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 17",
+   "type": "project",
+   "title": {
+    "en": "Construct the Puerto Rico Science, Technology, and Research Trust’s Research and Development Center at Science City",
+    "es": "Construir el centro de investigación y desarrollo del Fideicomiso de Ciencia, Tecnología e Investigación en el Distrito de Ciencias",
+    "translated": "es"
+   },
+   "text": "Construct the Forward Center—the research, development, and prototyping facility for the proposed Puerto Rico Science, Technology, and Research Trust—at Science City. This effort represents one of Puerto Rico’s Comprehensive Economic Development Strategy approaches.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 6000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$6 million in total estimated costs",
+    "upfront_as_stated": "$6 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, Opportunity Zone Funds, New Markets Tax Credits",
+    "programs": [
+     "eda",
+     "nmtc",
+     "opportunity_zones"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Provides science and technology companies, such as Boston Scientific, space to expand their research and development efforts while helping to move Puerto Rico to the forefront of innovation. Establishes new co-working space for other high-tech ventures that have arisen from Parallel18 Ventures."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "inferred"
+    }
+   ],
+   "named_places": [],
+   "place_note": "The plan names Science City but no municipio. Science City (Distrito de Ciencias) is in San Juan.",
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=389",
+    "page": 389,
+    "page_end": 389,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 17",
+    "quote": "Construct the Forward Center—the research, development, and prototyping facility for the proposed Puerto Rico Science, Technology, and Research Trust—at Science City. This effort represents one of Puerto Rico’s Comprehensive Economic",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-18",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 18",
+   "type": "program",
+   "title": {
+    "en": "Compensate Farmers for Crop Losses",
+    "es": "Compensar a agricultores por pérdidas de cosechas",
+    "translated": "es"
+   },
+   "text": "Compensate farmers directly for crop losses due to the hurricanes.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 250000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$250 million in total estimated costs",
+    "upfront_as_stated": "$250 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "USDA, private insurance",
+    "programs": [
+     "private",
+     "private_insurance",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Replaces lost income for farmers so they can maintain spending across all sectors of the economy."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "USDA, PRDA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 18",
+    "quote": "Compensate farmers directly for crop losses due to the hurricanes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-19",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 19",
+   "type": "project",
+   "title": {
+    "en": "Recover and Restore Fishing Facilities and Equipment",
+    "es": "Recuperar y restaurar instalaciones y equipo de pesca",
+    "translated": "es"
+   },
+   "text": "Construct and restore fishermen’s wharves, docks, fishing centers, and equipment and supplies that were damaged in the hurricanes.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 60000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$60 million in total estimated costs",
+    "upfront_as_stated": "$60 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOC EDA, private insurance",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "private",
+     "private_insurance"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Restores, recovers, or replaces equipment and working spaces that are essential to the fishing industry to support the industry across the Island."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, NOAA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 19",
+    "quote": "Construct and restore fishermen’s wharves, docks, fishing centers, and equipment and supplies that were damaged in the hurricanes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-20",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 20",
+   "type": "project",
+   "title": {
+    "en": "Rehabilitate Plaza Dársenas",
+    "es": "Rehabilitar la Plaza Dársenas",
+    "translated": "es"
+   },
+   "text": "Fix concrete walkways, relocate benches, install new lighting, and plant new trees in Plaza Dársenas, a San Juan landmark and tourist destination where local artisans show their work. Damage was sustained during Hurricane Maria.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$10 million in total estimated costs",
+    "upfront_as_stated": "$10 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, private insurance",
+    "programs": [
+     "eda",
+     "private",
+     "private_insurance"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Improves Puerto Rico’s image as a tourist destination, particularly for cruise ships, which, in turn, helps strengthen the economy."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, PRTC"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=419",
+    "page": 419,
+    "page_end": 419,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 20",
+    "quote": "Fix concrete walkways, relocate benches, install new lighting, and plant new trees in Plaza Dársenas, a San Juan landmark and tourist destination where local artisans show their work. Damage was",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-21",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 21",
+   "type": "action",
+   "title": {
+    "en": "Study Hurricane Impacts on the Local Economy",
+    "es": "Estudiar el impacto de los huracanes en la economía local",
+    "translated": "es"
+   },
+   "text": "Conduct an analysis of the main effects of Hurricane Maria on the local economy of Puerto Rico, as suggested in the Build Back Better plan. Prepare and evaluate economic estimates of the damages to the overall economy, as well as by sector. Track recent demographic changes in the local economy, including movement of persons.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$300,000 in total estimated costs",
+    "upfront_as_stated": "$300,000 in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOC EDA",
+    "programs": [
+     "cdbg_dr",
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Enables local businesses to plan better for the future and make strategic, efficient investments to stimulate growth. Helps provide a basis for the government to use in estimating revenues and in fiscal planning, including infrastructure planning."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Private-sector firm or university"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=419",
+    "page": 419,
+    "page_end": 419,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 21",
+    "quote": "Conduct an analysis of the main effects of Hurricane Maria on the local economy of Puerto Rico, as suggested in the Build Back Better plan. Prepare and evaluate economic estimates",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-22",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 22",
+   "type": "project",
+   "title": {
+    "en": "Rehabilitate Paseo de la Princesa and Princesa Building",
+    "es": "Rehabilitar el Paseo de la Princesa y el Edificio La Princesa",
+    "translated": "es"
+   },
+   "text": "Revitalize the Paseo de la Princesa walkway and the Princesa Building, a historical site and popular tourist attraction in San Juan that experienced extensive damage from Hurricanes Irma and Maria. The renovation and mitigation project is based on the Build Back Better plan.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 4500000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$4.5 million in total estimated costs",
+    "upfront_as_stated": "$4.5 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, Opportunity Zone Funds, New Markets Tax Credits",
+    "programs": [
+     "eda",
+     "nmtc",
+     "opportunity_zones"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Restores an area that draws many tourists from cruise ships and helps revitalize the tourism industry, which, in turn, helps local businesses, including restaurants, cafes, gift shops, the local artisans who display their work on the Paseo, and tour operators."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRIDCO, DEDC, PRTC"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72127",
+     "name": "San Juan",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=420",
+    "page": 420,
+    "page_end": 420,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 22",
+    "quote": "Revitalize the Paseo de la Princesa walkway and the Princesa Building, a historical site and popular tourist attraction in San Juan that experienced extensive damage from Hurricanes Irma and Maria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-23",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 23",
+   "type": "program",
+   "title": {
+    "en": "Implement Job Creation Initiative",
+    "es": "Iniciativa de creación de empleos",
+    "translated": "es"
+   },
+   "text": "Create jobs that are responsive to the labor market, demand-driven, and within or near communities hardest hit by job loss and structural damage due to Hurricanes Irma and Maria. Target job creation efforts toward women and young adults, focusing on social and physical reconstruction projects.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 80000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$80 million in total estimated costs",
+    "upfront_as_stated": "$80 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, CDBG-DR, DOL, USDA",
+    "programs": [
+     "cdbg_dr",
+     "dol",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps rebuild communities, restore jobs, decrease the rate of unemployment, strengthen the local economy, and build resilience."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Local public agency and individual program applicants"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 23",
+    "quote": "Create jobs that are responsive to the labor market, demand-driven, and within or near communities hardest hit by job loss and structural damage due to Hurricanes Irma and Maria. Target",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-24",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 24",
+   "type": "project",
+   "title": {
+    "en": "Revitalize the PR-127 Petrochemical Corridor in Guyanilla-Peñuelas",
+    "es": "Revitalizar el corredor petroquímico de la PR-127 en Guayanilla y Peñuelas",
+    "translated": "es"
+   },
+   "text": "Undertake cleanup and revitalization of contaminated former petrochemical zone.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 30000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$30 million in total estimated costs",
+    "upfront_as_stated": "$30 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, CDBG-DR",
+    "programs": [
+     "cdbg_dr",
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Allows development of new industries that focus on production of next-generation renewable energy resources and products and that support microalgae- based pharmaceutical manufacturing and responsible recycling industries."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72059",
+     "name": "Guayanilla",
+     "basis": "stated"
+    },
+    {
+     "level": "municipio",
+     "geoid": "72111",
+     "name": "Peñuelas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=391",
+    "page": 391,
+    "page_end": 391,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 24",
+    "quote": "Undertake cleanup and revitalization of contaminated former petrochemical zone.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-25",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 25",
+   "type": "program",
+   "title": {
+    "en": "Assist Dislocated Workers Through the Use of Existing Grants",
+    "es": "Ayudar a trabajadores desplazados con subvenciones existentes",
+    "translated": "es"
+   },
+   "text": "Provide funding through Disaster Dislocated Worker Grants to create temporary employment opportunities to help with cleanup and recovery efforts. This funding is provided to areas declared eligible for public assistance by FEMA or other federal agencies.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 50000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$50 million in total estimated costs",
+    "upfront_as_stated": "$50 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOL",
+    "programs": [
+     "dol"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Creates temporary jobs that will provide income to workers who lost their sources of income due to the hurricanes, promotes economic activity, and supplies workers who can assist in the cleanup and rebuilding efforts."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Local public agency and individual program applicants"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=391",
+    "page": 391,
+    "page_end": 391,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 25",
+    "quote": "Provide funding through Disaster Dislocated Worker Grants to create temporary employment opportunities to help with cleanup and recovery efforts. This funding is provided to areas declared eligible for public assistance",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-26",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 26",
+   "type": "action",
+   "title": {
+    "en": "Conduct Studies for Workforce Development and Rapid Response",
+    "es": "Estudios para el desarrollo de la fuerza laboral y la respuesta rápida",
+    "translated": "es"
+   },
+   "text": "Assess the available labor supply and demand for workers with various skills to determine the need for training and to better align available workers with the needs of local employers.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 5000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$5 million in total estimated costs",
+    "upfront_as_stated": "$5 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, DOL",
+    "programs": [
+     "cdbg_dr",
+     "dol"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps local businesses better understand the available labor supply. Helps government decisionmakers modify their workforce development efforts and develop strategies to better align the labor supply with labor demand."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Private-sector firm or university"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=473",
+    "page": 473,
+    "page_end": 473,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 26",
+    "quote": "Assess the available labor supply and demand for workers with various skills to determine the need for training and to better align available workers with the needs of local employers.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-27",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 27",
+   "type": "project",
+   "title": {
+    "en": "Rehabilitate Esperanza Boardwalk and Waterfront",
+    "es": "Rehabilitar el malecón y el frente marítimo de Esperanza",
+    "translated": "es"
+   },
+   "text": "Revitalize the boardwalk that runs along the waterfront in the town of Esperanza on the island of Vieques (a popular tourist destination). The waterfront experienced significant damage from Hurricanes Irma and Maria and is currently closed to visitors, along with most local businesses.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$10 million in total estimated costs",
+    "upfront_as_stated": "$10 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, private insurance",
+    "programs": [
+     "eda",
+     "private",
+     "private_insurance"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Revitalizes the boardwalk to allow tourist business to resume. Provides assistance to local businesses to reopen, to become more resilient, and to be better protected from future disasters."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, private companies"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=392",
+    "page": 392,
+    "page_end": 392,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 27",
+    "quote": "Revitalize the boardwalk that runs along the waterfront in the town of Esperanza on the island of Vieques (a popular tourist destination). The waterfront experienced significant damage from Hurricanes Irma",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-28",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 28",
+   "type": "program",
+   "title": {
+    "en": "Implement Initiative to Promote Entrepreneurship",
+    "es": "Iniciativa para promover el empresarismo",
+    "translated": "es"
+   },
+   "text": "Establish a Business and Entrepreneurial Intelligence System to provide statistics, information, and data to simplify preparation of business plans, strategies, and market studies. The system will be established by the Government of Puerto Rico but managed by an organization outside the government, focused on general entrepreneurship.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 50000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$50 million in total estimated costs",
+    "upfront_as_stated": "$50 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA, CDBG-DR, DOL",
+    "programs": [
+     "cdbg_dr",
+     "dol",
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Allows potential business owners to view the investment and business climate and opportunities in Puerto Rico more clearly, encouraging them to start operations."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=392",
+    "page": 392,
+    "page_end": 392,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 28",
+    "quote": "Establish a Business and Entrepreneurial Intelligence System to provide statistics, information, and data to simplify preparation of business plans, strategies, and market studies. The system will be established by the",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-29",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 29",
+   "type": "action",
+   "title": {
+    "en": "Design Puerto Rico “Open for Business” Campaign",
+    "es": "Diseñar la campaña “Puerto Rico abierto para negocios”",
+    "translated": "es"
+   },
+   "text": "Design and launch a marketing strategy to inform the world that Puerto Rico is ready to resume receiving tourists and inviting visitors to see that the natural resources have been preserved and that the tourism industry is ready to serve them.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 67000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$67 million in total estimated costs",
+    "upfront_as_stated": "$67 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA",
+    "programs": [
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Fills information gaps and promotes tourism to Puerto Rico, which will lead to enhanced exports and economic development. May complement private initiatives."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRTC, DEDC, ICP"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=393",
+    "page": 393,
+    "page_end": 393,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 29",
+    "quote": "Design and launch a marketing strategy to inform the world that Puerto Rico is ready to resume receiving tourists and inviting visitors to see that the natural resources have been",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-30",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 30",
+   "type": "program",
+   "title": {
+    "en": "Help Revitalize Eco and Beach Adventure and Fleet Boat Assistance",
+    "es": "Ayudar a revitalizar el ecoturismo, la aventura de playa y las flotas de botes",
+    "translated": "es"
+   },
+   "text": "Identify key businesses on the island of Culebra that were damaged by the hurricanes, as well as other services that the island could develop. Provide economic assistance to existing businesses and resources to repair the beach and create new business opportunities.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 2500000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$2.5 million in total estimated costs",
+    "upfront_as_stated": "$2.5 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, private insurance",
+    "programs": [
+     "cdbg_dr",
+     "private",
+     "private_insurance"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Creates jobs and increases economic activity by creating or stimulating a viable, sustainable tourism industry. Results in better services and experiences for visitors."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DEDC, private companies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=393",
+    "page": 393,
+    "page_end": 393,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 30",
+    "quote": "Identify key businesses on the island of Culebra that were damaged by the hurricanes, as well as other services that the island could develop. Provide economic assistance to existing businesses",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-31",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 31",
+   "type": "action",
+   "title": {
+    "en": "Change Social Welfare and Benefits Policy",
+    "es": "Cambiar la política de bienestar social y beneficios",
+    "translated": "es"
+   },
+   "text": "Modify the distribution of social welfare benefits and income by altering policies pertaining to eligibility for social welfare benefits, such as Medicaid and the Nutrition Assistance Program. Examples include establishing work requirements, using income tax credits to eliminate thresholds for eligibility, and lowering individual income tax rates to stimulate consumption.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Removes disincentives to work that have been created by the current system of benefit provision. Stimulates the economy by encouraging consumption. Improves fiscal spending by reducing benefit payments."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Executive Branch, Puerto Rico Legislative Assembly"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=394",
+    "page": 394,
+    "page_end": 394,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 31",
+    "quote": "Modify the distribution of social welfare benefits and income by altering policies pertaining to eligibility for social welfare benefits, such as Medicaid and the Nutrition Assistance Program. Examples include establishing",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-32",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 32",
+   "type": "program",
+   "title": {
+    "en": "Create Business Resiliency Hubs",
+    "es": "Crear centros de resiliencia empresarial",
+    "translated": "es"
+   },
+   "text": "Create business resiliency hubs (BRHs) in areas not prone to flooding to provide space for business operations after a disaster. Obtain satellite communications, if feasible, to enhance resiliency of communication systems. These BRHs would be community facilities, possibly closed schools, built to code, with sufficient backup generating capacity and fuel supply for the response phase of a disaster.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 4000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$4 million in total estimated costs",
+    "upfront_as_stated": "$4 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "DOC EDA",
+    "programs": [
+     "eda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps businesses survive and recover from disasters by assisting with continuity of operations, enabling them to communicate with employees, customers, and vendors."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Local public agency and individual program applicants"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=394",
+    "page": 394,
+    "page_end": 394,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 32",
+    "quote": "Create business resiliency hubs (BRHs) in areas not prone to flooding to provide space for business operations after a disaster. Obtain satellite communications, if feasible, to enhance resiliency of communication",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-33",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 33",
+   "type": "program",
+   "title": {
+    "en": "Establish Business and Industrial Development Corporations (BIDCOs)",
+    "es": "Establecer corporaciones de desarrollo empresarial e industrial (BIDCO)",
+    "translated": "es"
+   },
+   "text": "Establish BIDCOs, i.e., state-chartered private lending institutions designed to help businesses that conventional lenders consider too high-risk and that lack the high growth potential to attract venture capitalists. BIDCOs will obtain their funding by selling the guaranteed portions of their government loans on the secondary market and subsequently re-lending their earnings to other businesses. This action will require a license provided by the SBA.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 8000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$8 million in total estimated costs",
+    "upfront_as_stated": "$5 million in estimated upfront costs",
+    "recurring_as_stated": "$3 million in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, USDA, private sector",
+    "programs": [
+     "cdbg_dr",
+     "private",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Provides financing to businesses in the communities served by BIDCO that could not otherwise obtain financing, thereby saving and/or creating jobs."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Government of Puerto Rico, private sector"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 33",
+    "quote": "Establish BIDCOs, i.e., state-chartered private lending institutions designed to help businesses that conventional lenders consider too high-risk and that lack the high growth potential to attract venture capitalists. BIDCOs will",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-34",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 34",
+   "type": "action",
+   "title": {
+    "en": "Establish Matching Fund Set-Aside",
+    "es": "Apartar un fondo para el pareo de fondos federales",
+    "translated": "es"
+   },
+   "text": "Set aside at least $10 billion over the time frame of the plan from unrestricted CDBG-DR funding (and/or other eligible sources) to provide the 10 percent–20 percent needed for the Government of Puerto Rico and qualified nonprofits to obtain matching federal grants, which would unlock billions of dollars in additional federal funding.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "— ($10 billion in total estimated costs as a cost-share requirement; no costs applicable to the total cost of the plan)",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR",
+    "programs": [
+     "cdbg_dr"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Allows the Government of Puerto Rico to access the $50 billion– $100 billion that the federal government can provide through FEMA, USDA, EPA, DOC EDA, and other federal agencies to help rebuild and repair public buildings, roads, and other infrastructure."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Puerto Rico Executive Branch"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=231",
+    "page": 231,
+    "page_end": 231,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 34",
+    "quote": "Set aside at least $10 billion over the time frame of the plan from unrestricted CDBG-DR funding (and/or other eligible sources) to provide the 10 percent–20 percent needed for the",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-35",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 35",
+   "type": "program",
+   "title": {
+    "en": "Center of Excellence for Agricultural Technologies Training",
+    "es": "Centro de excelencia para adiestramiento en tecnologías agrícolas",
+    "translated": "es"
+   },
+   "text": "Establish a fully operational agricultural training center to catalyze applied technology–driven agro-innovation to integrate veterans, youth, and marginalized populations into agricultural business opportunities.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 6000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$6 million in total estimated costs",
+    "upfront_as_stated": "$6 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "NOAA, DOI, EPA, USDA, HUD, DOL",
+    "programs": [
+     "dol",
+     "fema_pa",
+     "hud",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Contributes to human capital development, hurricane mitigation, and food security by helping to increase the number of farmers in Puerto Rico."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Government of Puerto Rico, PRDA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 35",
+    "quote": "Establish a fully operational agricultural training center to catalyze applied technology–driven agro-innovation to integrate veterans, youth, and marginalized populations into agricultural business opportunities.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-36",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 36",
+   "type": "program",
+   "title": {
+    "en": "Agricultural Financial Support for Access to Capital",
+    "es": "Apoyo financiero agrícola para el acceso a capital",
+    "translated": "es"
+   },
+   "text": "Establish an Agricultural Enterprise program in the Economic Development Bank (EDB) exclusively for agricultural innovation enterprises supported by federal programs that provide revolving loan funds to expand farmers’ access to capital and encourage innovation and agricultural modernization.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 5000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$5 million in total estimated costs",
+    "upfront_as_stated": "$5 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, USDA, DOC EDA",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps increase the number and productivity of farmers in Puerto Rico while contributing to hurricane mitigation and food security by encouraging innovation."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "EDB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 36",
+    "quote": "Establish an Agricultural Enterprise program in the Economic Development Bank (EDB) exclusively for agricultural innovation enterprises supported by federal programs that provide revolving loan funds to expand farmers’ access to",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-37",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 37",
+   "type": "project",
+   "title": {
+    "en": "PRIDCO Agriculture Parks",
+    "es": "Parques agrícolas en terrenos de PRIDCO",
+    "translated": "es"
+   },
+   "text": "Convert undeveloped PRIDCO parks to host state-of-the-art controlled-environment agriculture infrastructure, including hydroponics and aquaculture, for private lease using the same current landlord model.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 100000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$100 million in total estimated costs",
+    "upfront_as_stated": "$100 million in estimated upfront costs",
+    "recurring_as_stated": "$0 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, USDA, DOC EDA",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Helps attract entrepreneurs to the agriculture industry to help achieve critical mass, especially when combined with the technical expertise of the Center of Excellence and Operational Capital provided by the EDB. Controlled-environment agriculture can reduce climate vulnerability, overcome land constraints, and increase food security and exports."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRIDCO"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 37",
+    "quote": "Convert undeveloped PRIDCO parks to host state-of-the-art controlled-environment agriculture infrastructure, including hydroponics and aquaculture, for private lease using the same current landlord model.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-38",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 38",
+   "type": "program",
+   "title": {
+    "en": "Agriculture Industry Support",
+    "es": "Apoyo a la industria agrícola",
+    "translated": "es"
+   },
+   "text": "Change the current model of the PRDA Agrological Laboratory to a public-private partnership with greater resources to enable it to communicate effectively and in a timely manner with farmers and serve as a support resource to enable optimal farm-level decisionmaking.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": 27000000,
+    "usd_high": null,
+    "dollars_of": 2018,
+    "kind": "estimate",
+    "as_stated": "$27 million in total estimated costs",
+    "upfront_as_stated": "$5 million in estimated upfront costs",
+    "recurring_as_stated": "$22 in estimated recurring costs"
+   },
+   "funding": {
+    "sources_as_stated": "CDBG-DR, USDA, DOC EDA",
+    "programs": [
+     "cdbg_dr",
+     "eda",
+     "usda"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Contributes to human capital development, hurricane mitigation, and food security by advising on better agricultural practices. May also increase and optimize the technical resources needed to improve the productivity of agriculture."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRDA, private sector"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=397",
+    "page": 397,
+    "page_end": 397,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 38",
+    "quote": "Change the current model of the PRDA Agrological Laboratory to a public-private partnership with greater resources to enable it to communicate effectively and in a timely manner with farmers and",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-39",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 39",
+   "type": "action",
+   "title": {
+    "en": "Exemption of Puerto Rico from the Jones Act After Consideration of Costs and Benefits",
+    "es": "Exención de Puerto Rico de la Ley Jones tras considerar costos y beneficios",
+    "translated": "es"
+   },
+   "text": "Support efforts to work with the federal government to evaluate the effects of the Jones Act on the well-being of Puerto Rico and, if shown to be detrimental, exempt Puerto Rico from the Jones Act, similar to the exemption in place for the U.S. Virgin Islands.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "If the Jones Act disproportionately negatively affects Puerto Rico, the exemption will decrease the cost of shipping, which is expected to (1) lower the price of all imported items used by businesses, consumers, government, and agricultural concerns and (2) lower the cost of exporting items from Puerto Rico. Eases Puerto Rico’s evolution evolving as an international transshipment hub serving the U.S. market."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "GPR congressional delegation"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=234",
+    "page": 234,
+    "page_end": 234,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 39",
+    "quote": "Support efforts to work with the federal government to evaluate the effects of the Jones Act on the well-being of Puerto Rico and, if shown to be detrimental, exempt Puerto",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_recovery_plan_2018:ECN-40",
+   "plan": "pr_recovery_plan_2018",
+   "code": "ECN 40",
+   "type": "action",
+   "title": {
+    "en": "Enable Puerto Rico to Become an International Air Cargo and Passenger Hub",
+    "es": "Habilitar a Puerto Rico como centro internacional de carga y pasajeros aéreos",
+    "translated": "es"
+   },
+   "text": "Encourage the federal government to amend Title 49, Section 41703(e), of the U.S. Code (the “Stevens Amendment”) to include Puerto Rico and to allow for cargo transfers. The Stevens Amendment allows foreign cargo aircraft that stop in Alaska to proceed to other cargo airports within the United States. Reestablish the “transit-without-visa” program.",
+   "lang": "en",
+   "category": "Economic sector courses of action",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2018-08",
+    "as_stated": "Course of action proposed in the plan; the plan does not track its progress."
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": "—",
+    "upfront_as_stated": "—",
+    "recurring_as_stated": "—"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Boosts air cargo activity and creates additional economic opportunities for the air industry in Puerto Rico by transforming airports into major international air cargo hubs. Reimplementing the transit- without-visa program in Puerto Rico may help promote tourism by facilitating air travel."
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "GPR congressional delegation"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://prsciencetrust.org/wp-content/uploads/2019/01/pr-transformation-innovation-plan.pdf#page=235",
+    "page": 235,
+    "page_end": 235,
+    "printed_page": null,
+    "source_locator": "Detailed actions, ECN 40",
+    "quote": "Encourage the federal government to amend Title 49, Section 41703(e), of the U.S. Code (the “Stevens Amendment”) to include Puerto Rico and to allow for cargo transfers. The Stevens Amendment",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_recovery_coa.py",
+    "date": "2026-12-18",
+    "note": "Card text read with pdfplumber, one column at a time; Spanish titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "0b3b1d474853b8fd73197043317d7a5d55e748dcdfcf3c529fe686222ad137ae",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

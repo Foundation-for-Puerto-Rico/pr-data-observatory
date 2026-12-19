@@ -1,0 +1,2033 @@
+{
+ "plan": "wcrp_mariana_2025",
+ "about": "Resilience actions of the Mariana community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_mariana_2025:1.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de abogacía por los derechos estudiantiles",
+    "en": "Advocacy committee for students' rights",
+    "translated": "en"
+   },
+   "text": "Crear un comité de abogacía comunitaria apoyado por el asesoramiento y acompañamiento de grupos y organizaciones que aboguen por los derechos estudiantiles, para exhortar a las agencias pertinentes, respuestas y acciones que atiendan la exposición de riesgo a inundaciones y deslizamientos en la Escuela Antonio Rosa Guzmán de la comunidad de Mariana.",
+   "lang": "es",
+   "category": "Atender las deficiencias de la infraestructura crítica de la comunidad para facilitar la movilidad social y disminuir la vulnerabilidad ante las amenazas.",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana y Municipio de Humacao"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=37",
+    "page": 37,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Crear un comité de abogacía comunitaria apoyado por el asesoramiento y acompañamiento de grupos y organizaciones que aboguen por los derechos estudiantiles, para exhortar a las agencias pertinentes, respuestas y acciones que atiendan la exposición de riesgo a inundaciones y deslizamientos en la Escuela Antonio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:1.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mantenimiento y canalización de la quebrada Mariana",
+    "en": "Upkeep and channeling of the Mariana stream",
+    "translated": "en"
+   },
+   "text": "Coordinar reunión entre el municipio, agencias pertinentes y la comunidad para discutir el seguimiento al mantenimiento de la vegetación y canalización de la quebrada Mariana para evitar sedimentación y futuras inundaciones.",
+   "lang": "es",
+   "category": "Atender las deficiencias de la infraestructura crítica de la comunidad para facilitar la movilidad social y disminuir",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2- 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (card)",
+    "quote": "Coordinar reunión entre el municipio, agencias pertinentes y la comunidad para discutir el seguimiento al mantenimiento de la vegetación y canalización de la quebrada Mariana para evitar sedimentación y futuras inundaciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:2.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Explorar placas solares comunitarias o residenciales",
+    "en": "Explore community or home solar panels",
+    "translated": "en"
+   },
+   "text": "Establecer enlaces con organizaciones/colectivos que tengan experiencias con proyectos de placas solares a nivel comunitario o residencial con el propósito de explorar alternativas viables de placas solares para la comunidad.",
+   "lang": "es",
+   "category": "Promover estrategias que mejoren el acceso y continuidad de los servicios esenciales, en especial a la",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a$1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=40",
+    "page": 40,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (card)",
+    "quote": "Establecer enlaces con organizaciones/colectivos que tengan experiencias con proyectos de placas solares a nivel comunitario o residencial con el propósito de explorar alternativas viables de placas solares para la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:2.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de servicios de salud física y mental",
+    "en": "Committee for physical and mental health services",
+    "translated": "en"
+   },
+   "text": "Desarrollo de un comité centrado en la coordinación de servicios de salud física y mental para la comunidad que incluya la gestión de ferias de salud, enfermería a domicilio, servicios de telesalud para las personas encamadas, entre otros.",
+   "lang": "es",
+   "category": "Promover estrategias que mejoren el acceso y continuidad de los servicios esenciales, en especial a la",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 1000,
+    "usd_high": 3000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$1,000 a $3,000 (para la adquisición de equipo médico, medicamentos"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1- 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=42",
+    "page": 42,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Desarrollo de un comité centrado en la coordinación de servicios de salud física y mental para la comunidad que incluya la gestión de ferias de salud, enfermería a domicilio, servicios de telesalud para las personas encamadas, entre otros.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:2.3.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "2.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientación sobre recogido de agua de lluvia",
+    "en": "Guidance on rainwater harvesting",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones y/o programas que ofrezcan orientación y asistencia técnica a residentes sobre prácticas más sostenibles de recogido de lluvia que tengan mayor énfasis en la población de adultos mayores de la comunidad Mariana.",
+   "lang": "es",
+   "category": "Promover estrategias que mejoren el acceso y continuidad de los servicios esenciales, en especial a la",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana y Asociaciones de Residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=44",
+    "page": 44,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.1 (card)",
+    "quote": "Identificar organizaciones y/o programas que ofrezcan orientación y asistencia técnica a residentes sobre prácticas más sostenibles de recogido de lluvia que tengan mayor énfasis en la población de adultos mayores de la comunidad Mariana.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de emergencias",
+    "en": "Emergency management plan",
+    "translated": "en"
+   },
+   "text": "Desarrollar un Plan de Manejo de Emergencia que incluya un registro de personas con necesidades especiales, brigadas, rutas de desalojo, puntos de encuentros, oasis, entre otros.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "largo plazo (2 -5 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=46",
+    "page": 46,
+    "page_end": 47,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Desarrollar un Plan de Manejo de Emergencia que incluya un registro de personas con necesidades especiales, brigadas, rutas de desalojo, puntos de encuentros, oasis, entre otros.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de propiedades para centros resilientes",
+    "en": "Inventory of properties for resilience hubs",
+    "translated": "en"
+   },
+   "text": "Desarrollar un inventario de propiedades disponibles en áreas seguras y accesibles, con el fin de convertirlas en centros resilientes, en colaboración con organizaciones y entidades que faciliten su identificación y habilitación.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2- 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=48",
+    "page": 48,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.1 (card)",
+    "quote": "Desarrollar un inventario de propiedades disponibles en áreas seguras y accesibles, con el fin de convertirlas en centros resilientes, en colaboración con organizaciones y entidades que faciliten su identificación y habilitación.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.3.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientación para formalizar una organización comunitaria",
+    "en": "Guidance to formalize a community organization",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones y entidades que puedan orientar a líderes de la comunidad sobre cómo formalizar una organización comunitaria.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 - $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2- 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=50",
+    "page": 50,
+    "page_end": 51,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.1 (card)",
+    "quote": "Identificar organizaciones y entidades que puedan orientar a líderes de la comunidad sobre cómo formalizar una organización comunitaria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:4.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa educativo de tutorías y talleres",
+    "en": "Educational program of tutoring and workshops",
+    "translated": "en"
+   },
+   "text": "Crear un programa educativo que incluya tutorías y talleres en diversos temas de interés de la comunidad, como",
+   "lang": "es",
+   "category": "Desarrollar iniciativas que fortalezcan el capital social y la actividad económica de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=52",
+    "page": 52,
+    "page_end": 52,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Crear un programa educativo que incluya tutorías y talleres en diversos temas de interés de la comunidad, como",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:4.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "4.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Feria de empleo",
+    "en": "Job fair",
+    "translated": "en"
+   },
+   "text": "Establecer colaboraciones con agencias públicas y/o privadas para la coordinación de una feria de empleo que beneficie a residentes que estén desempleados o en busca de nuevas oportunidades laborales.",
+   "lang": "es",
+   "category": "Desarrollar iniciativas que fortalezcan el capital social y la actividad económica de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2 - 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=53",
+    "page": 53,
+    "page_end": 54,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (card)",
+    "quote": "Establecer colaboraciones con agencias públicas y/o privadas para la coordinación de una feria de empleo que beneficie a residentes que estén desempleados o en busca de nuevas oportunidades laborales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:5.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "5.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre prácticas sustentables y cambio climático",
+    "en": "Workshops on sustainable practices and climate change",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones o entidades que brinden charlas o talleres sobre prácticas sustentables y adaptativas al cambio climático como; 1) el manejo de desperdicios sólidos y orgánicos, 2) manejo del agua y energía, 3) construcción de huertos caseros, entre otros.",
+   "lang": "es",
+   "category": "Impulsar iniciativas que aporten a la mitigación, adaptación y protección de los recursos naturales de la",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 -2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=55",
+    "page": 55,
+    "page_end": 57,
+    "printed_page": null,
+    "source_locator": "Acción 5.1.1 (card)",
+    "quote": "Identificar organizaciones o entidades que brinden charlas o talleres sobre prácticas sustentables y adaptativas al cambio climático como; 1) el manejo de desperdicios sólidos y orgánicos, 2) manejo del agua y energía, 3) construcción de huertos caseros, entre otros.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:5.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "5.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitación para mitigar riesgos de deslizamientos",
+    "en": "Training to reduce landslide risks",
+    "translated": "en"
+   },
+   "text": "Capacitar a la organización comunitaria y a los residentes de Mariana para la identificación de programas, medidas y/o fondos que vayan dirigidos a mitigar los riesgos de deslizamientos de tierra, en las vías de tránsito y residencias más susceptibles.",
+   "lang": "es",
+   "category": "Impulsar iniciativas que aporten a la mitigación, adaptación y protección de los recursos naturales de la",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "largo plazo (2- 5 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=58",
+    "page": 58,
+    "page_end": 59,
+    "printed_page": null,
+    "source_locator": "Acción 5.2.1 (card)",
+    "quote": "Capacitar a la organización comunitaria y a los residentes de Mariana para la identificación de programas, medidas y/o fondos que vayan dirigidos a mitigar los riesgos de deslizamientos de tierra, en las vías de tránsito y residencias más susceptibles.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:6.1.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "6.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientación sobre seguros y fondos de reparación",
+    "en": "Guidance on insurance and repair funds",
+    "translated": "en"
+   },
+   "text": "Identificar programas que orienten sobre seguros o posibles fondos de reparación de hogares tras un desastre.",
+   "lang": "es",
+   "category": "Aumentar la seguridad y permanencia de las viviendas de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1000 (costos asociados a la capacitación u orientación solicitada)"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 -2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad Mariana"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=60",
+    "page": 60,
+    "page_end": 61,
+    "printed_page": null,
+    "source_locator": "Acción 6.1.1 (card)",
+    "quote": "Identificar programas que orienten sobre seguros o posibles fondos de reparación de hogares tras un desastre.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.1.2",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro de maquinaria y brigada de respuesta",
+    "en": "Register of machinery and a response crew",
+    "translated": "en"
+   },
+   "text": "Identificar y crear un registro de personas en la comunidad que cuenten con maquinaria, equipos y/o herramientas necesarias, para formar una brigada oficial capacitada que pueda responder ante deslizamientos de tierra u otras amenazas que pongan en riesgo la seguridad de los residentes.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en casos de emergencia.",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=76",
+    "page": 76,
+    "page_end": 76,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.2 (list of actions)",
+    "quote": "Identificar y crear un registro de personas en la comunidad que cuenten con maquinaria, equipos y/o herramientas necesarias, para formar una brigada oficial capacitada que pueda responder ante deslizamientos de tierra u otras amenazas que pongan en riesgo la seguridad de los residentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.1.3",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.1.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitación sobre respuesta ante peligros naturales",
+    "en": "Training on response to natural hazards",
+    "translated": "en"
+   },
+   "text": "Establecer acuerdos colaborativos con organizaciones y agencias privadas o públicas con el fin de capacitar a la población sobre medidas de respuesta ante los peligros naturales en temas como: equipos de primeros auxilios, rescate, preparación de mochilas, preservación de alimentos, manejo de emociones ante emergencias, entre otros.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en casos de emergencia.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=76",
+    "page": 76,
+    "page_end": 76,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.3 (list of actions)",
+    "quote": "Establecer acuerdos colaborativos con organizaciones y agencias privadas o públicas con el fin de capacitar a la población sobre medidas de respuesta ante los peligros naturales en temas como: equipos de primeros auxilios, rescate, preparación de mochilas, preservación de alimentos, manejo de emociones ante emergencias,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:3.3.2",
+   "plan": "wcrp_mariana_2025",
+   "code": "3.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Propuesta programática para la organización comunitaria",
+    "en": "Program proposal for the community organization",
+    "translated": "en"
+   },
+   "text": "Desarrollar una propuesta programática que defina los fines y propósitos deseados para la creación de una organización comunitaria.",
+   "lang": "es",
+   "category": "Fortalecer la capacidad organizacional y de respuesta de la comunidad para reducir la vulnerabilidad, en especial en casos de emergencia.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=77",
+    "page": 77,
+    "page_end": 77,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.2 (list of actions)",
+    "quote": "Desarrollar una propuesta programática que defina los fines y propósitos deseados para la creación de una organización comunitaria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:6.2.1",
+   "plan": "wcrp_mariana_2025",
+   "code": "6.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro de propiedades expuestas a deslizamientos",
+    "en": "Register of properties exposed to landslides",
+    "translated": "en"
+   },
+   "text": "Creación de un registro de las propiedades susceptibles y expuestas a los riesgos por los deslizamientos de tierra para que sea considerado en planes de emergencia de la comunidad y sirva de justificación para la búsqueda de fondos de mitigación ante deslizamiento y otras estrategias de acciones futuras. Algunas de estas residencias se encuentran en camino La Loma, sector Jurutungo, sector Los Morenos, entre otros.",
+   "lang": "es",
+   "category": "Aumentar la seguridad y permanencia de las viviendas de la comunidad. Necesidades de Resiliencia Atendidas",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=79",
+    "page": 79,
+    "page_end": 79,
+    "printed_page": null,
+    "source_locator": "Acción 6.2.1 (card)",
+    "quote": "Creación de un registro de las propiedades susceptibles y expuestas a los riesgos por los deslizamientos de tierra para que sea considerado en planes de emergencia de la comunidad y sirva de justificación para la búsqueda de fondos de mitigación ante deslizamiento y otras estrategias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:1.1.1-b",
+   "plan": "wcrp_mariana_2025",
+   "code": "1.1.1-b",
+   "printed_code": "1.1.1",
+   "type": "action",
+   "title": {
+    "es": "Comité de fiscalización con el municipio",
+    "en": "Oversight committee with the municipality",
+    "translated": "en"
+   },
+   "text": "Crear un comité de fiscalización y monitoreo que funcione como enlace entre el Municipio y la comunidad, con el objetivo de supervisar el cumplimiento y promover la transparencia en la ejecución de proyectos de recuperación de infraestructura crítica y reparación de derrumbes en la comunidad.",
+   "lang": "es",
+   "category": "Atender las deficiencias de la infraestructura crítica de la comunidad para facilitar la movilidad social y disminuir la vulnerabilidad ante las amenazas.",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=75",
+    "page": 75,
+    "page_end": 75,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (list of actions)",
+    "quote": "Crear un comité de fiscalización y monitoreo que funcione como enlace entre el Municipio y la comunidad, con el objetivo de supervisar el cumplimiento y promover la transparencia en la ejecución de proyectos de recuperación de infraestructura crítica y reparación de derrumbes en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:2.1.1-b",
+   "plan": "wcrp_mariana_2025",
+   "code": "2.1.1-b",
+   "printed_code": "2.1.1",
+   "type": "action",
+   "title": {
+    "es": "Cooperativa solar comunitaria",
+    "en": "Community solar cooperative",
+    "translated": "en"
+   },
+   "text": "Establecer una cooperativa solar comunitaria junto al apoyo de organizaciones y asociaciones de la comunidad que beneficie especialmente a poblaciones de escasos recursos y de edad avanzada.",
+   "lang": "es",
+   "category": "Promover estrategias que mejoren el acceso y continuidad de los servicios esenciales, en especial a la población vulnerable de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=75",
+    "page": 75,
+    "page_end": 75,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (list of actions)",
+    "quote": "Establecer una cooperativa solar comunitaria junto al apoyo de organizaciones y asociaciones de la comunidad que beneficie especialmente a poblaciones de escasos recursos y de edad avanzada.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:4.2.1-b",
+   "plan": "wcrp_mariana_2025",
+   "code": "4.2.1-b",
+   "printed_code": "4.2.1",
+   "type": "action",
+   "title": {
+    "es": "Apoyo a comerciantes e incentivos para nuevas empresas",
+    "en": "Support for merchants and incentives for new businesses",
+    "translated": "en"
+   },
+   "text": "Identificar recursos de apoyo para pequeños y medianos comerciantes e incentivos para el desarrollo de nuevas empresas en la comunidad.",
+   "lang": "es",
+   "category": "Desarrollar iniciativas que fortalezcan el capital social y la actividad económica de la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=77",
+    "page": 77,
+    "page_end": 77,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (list of actions)",
+    "quote": "Identificar recursos de apoyo para pequeños y medianos comerciantes e incentivos para el desarrollo de nuevas empresas en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:5.2.1-b",
+   "plan": "wcrp_mariana_2025",
+   "code": "5.2.1-b",
+   "printed_code": "5.2.1",
+   "type": "action",
+   "title": {
+    "es": "Reforestación junto a los ríos",
+    "en": "Replanting along the rivers",
+    "translated": "en"
+   },
+   "text": "Desarrollar alianzas estratégicas con organizaciones y/o agencias públicas o privadas para implementar iniciativas o proyectos de reforestación en zonas colindantes a los ríos para reducir los riesgos de inundación y otros efectos del cambio climático.",
+   "lang": "es",
+   "category": "Impulsar iniciativas que aporten a la mitigación, adaptación y protección de los recursos naturales de la comunidad.",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=78",
+    "page": 78,
+    "page_end": 78,
+    "printed_page": null,
+    "source_locator": "Acción 5.2.1 (list of actions)",
+    "quote": "Desarrollar alianzas estratégicas con organizaciones y/o agencias públicas o privadas para implementar iniciativas o proyectos de reforestación en zonas colindantes a los ríos para reducir los riesgos de inundación y otros efectos del cambio climático.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_mariana_2025:6.1.1-b",
+   "plan": "wcrp_mariana_2025",
+   "code": "6.1.1-b",
+   "printed_code": "6.1.1",
+   "type": "action",
+   "title": {
+    "es": "Capacitación sobre tenencia y titularidad",
+    "en": "Training on tenure and titles",
+    "translated": "en"
+   },
+   "text": "Enlazar a la comunidad con entidades que puedan capacitar a los residentes en temas de tenencia y titularidad para promover la seguridad de la vivienda y la permanencia en la comunidad.",
+   "lang": "es",
+   "category": "Aumentar la seguridad y permanencia de las viviendas de la comunidad. Necesidades de Resiliencia Atendidas",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-05-14"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Mariana",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf#page=78",
+    "page": 78,
+    "page_end": 78,
+    "printed_page": null,
+    "source_locator": "Acción 6.1.1 (list of actions)",
+    "quote": "Enlazar a la comunidad con entidades que puedan capacitar a los residentes en temas de tenencia y titularidad para promover la seguridad de la vivienda y la permanencia en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "d54877f1fb9b6622c7e452945cfdd061865366b9bb3bc8172ce0e0aff145cfac",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
