@@ -74,7 +74,7 @@
         "en": ["Where is the most lodging?", "How many attractions are there in each municipality?"]
       },
       "presets": [
-        {"id": "tourism", "name": {"es": "Economía del turismo", "en": "Tourism economy"},
+        {"id": "tourism", "name": {"es": "Economía del visitante", "en": "Visitor economy"},
          "note": {"es": "Sombreado: empleos relacionados con el turismo como parte de todos los empleos. Puntos: lugares turísticos.", "en": "Shading: tourism-related jobs as a share of all jobs. Points: tourism places."},
          "show": [["tourism_jobs", "fill", {"norm": "shareJobs"}]], "on": ["places"]}
       ],
