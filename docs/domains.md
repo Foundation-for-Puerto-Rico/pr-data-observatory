@@ -8,25 +8,25 @@ A domain is a field of information (housing, education and so on). The set is op
 
 | Domain | Id | Status | Entries (primary) | Entries (any tag, with sub-domains) | Files (any tag, with sub-domains) |
 |---|---|---|---:|---:|---:|
-| Population and households / Población y hogares | `population` | active | 51 | 145 | 38 |
-| Economy / Economía | `economy` | active | 120 | 332 | 36 |
-| &nbsp;&nbsp;&nbsp;Visitor economy / Economía del visitante | `economy.visitor-economy` | active | 120 | 139 | 7 |
-| &nbsp;&nbsp;&nbsp;Agriculture / Agricultura | `economy.agriculture` | active | 25 | 25 | 1 |
-| Public money / Dinero público | `public-money` | active | 53 | 62 | 18 |
-| Housing / Vivienda | `housing` | active | 80 | 121 | 27 |
-| Health / Salud | `health` | partial | 39 | 86 | 26 |
-| Education / Educación | `education` | partial | 31 | 57 | 17 |
-| Environment and climate / Ambiente y clima | `environment` | active | 26 | 146 | 46 |
-| &nbsp;&nbsp;&nbsp;Land and protected areas / Suelo y áreas protegidas | `environment.land` | active | 73 | 98 | 19 |
-| Hazards / Riesgos | `hazards` | active | 89 | 150 | 48 |
-| Infrastructure and mobility / Infraestructura y movilidad | `infrastructure` | partial | 39 | 334 | 73 |
-| &nbsp;&nbsp;&nbsp;Mobility and transit / Movilidad y transporte | `infrastructure.mobility` | active | 187 | 252 | 40 |
-| &nbsp;&nbsp;&nbsp;Energy / Energía | `infrastructure.energy` | active | 12 | 15 | 8 |
-| Communities / Comunidades | `communities` | partial | 37 | 39 | 12 |
-| Observatory system / Sistema del observatorio | `system` | active (system) | 0 | 255 | 47 |
-| &nbsp;&nbsp;&nbsp;Reference geography / Geografía de referencia | `system.geography` | active (system) | 33 | 40 | 6 |
-| &nbsp;&nbsp;&nbsp;Methods and documentation / Métodos y documentación | `system.docs` | active (system) | 82 | 101 | 40 |
-| &nbsp;&nbsp;&nbsp;Observatory tools / Herramientas del observatorio | `system.tools` | active (system) | 102 | 118 | 1 |
+| Population and households / Población y hogares | `population` | active | 51 | 154 | 42 |
+| Economy / Economía | `economy` | active | 182 | 418 | 59 |
+| &nbsp;&nbsp;&nbsp;Visitor economy / Economía del visitante | `economy.visitor-economy` | active | 126 | 147 | 17 |
+| &nbsp;&nbsp;&nbsp;Agriculture / Agricultura | `economy.agriculture` | active | 26 | 26 | 2 |
+| Public money / Dinero público | `public-money` | active | 74 | 94 | 28 |
+| Housing / Vivienda | `housing` | active | 92 | 134 | 33 |
+| Health / Salud | `health` | partial | 74 | 121 | 34 |
+| Education / Educación | `education` | partial | 41 | 67 | 24 |
+| Environment and climate / Ambiente y clima | `environment` | active | 32 | 175 | 64 |
+| &nbsp;&nbsp;&nbsp;Land and protected areas / Suelo y áreas protegidas | `environment.land` | active | 95 | 120 | 32 |
+| Hazards / Riesgos | `hazards` | active | 96 | 169 | 57 |
+| Infrastructure and mobility / Infraestructura y movilidad | `infrastructure` | partial | 40 | 342 | 81 |
+| &nbsp;&nbsp;&nbsp;Mobility and transit / Movilidad y transporte | `infrastructure.mobility` | active | 190 | 255 | 43 |
+| &nbsp;&nbsp;&nbsp;Energy / Energía | `infrastructure.energy` | active | 14 | 17 | 9 |
+| Communities / Comunidades | `communities` | partial | 42 | 50 | 18 |
+| Observatory system / Sistema del observatorio | `system` | active (system) | 0 | 387 | 58 |
+| &nbsp;&nbsp;&nbsp;Reference geography / Geografía de referencia | `system.geography` | active (system) | 34 | 41 | 9 |
+| &nbsp;&nbsp;&nbsp;Methods and documentation / Métodos y documentación | `system.docs` | active (system) | 213 | 232 | 48 |
+| &nbsp;&nbsp;&nbsp;Observatory tools / Herramientas del observatorio | `system.tools` | active (system) | 102 | 119 | 1 |
 
 ## Descriptions
 
@@ -55,7 +55,7 @@ A domain is a field of information (housing, education and so on). The set is op
 - Icon: `luggage`; accent token: `--fpr-yellow`; status: active
 - Headline indicator: `economy.tourism_places`
 - Example questions: "Where is the most lodging?"; "How many attractions are there in each municipality?"
-- Ready-made views: Tourism economy
+- Ready-made views: Visitor economy
 
 ### Agriculture / Agricultura (`economy.agriculture`)
 

@@ -157,7 +157,7 @@ test('every layer of core/facilities.js with a switch on the 2D map is bound the
 test('tourism last: Economy presets, "Also show on the map", dataset groups, the 3D columns', () => {
   const eco = read('site/js/economy.js');
   const presets = [...eco.slice(eco.indexOf('function ecRenderPresets'), eco.indexOf("$('#ecPresets').innerHTML")).matchAll(/\[T\('([^']+)'\), \[\[/g)].map(m => m[1]);
-  assert.ok(presets.length >= 6, 'the presets are read'); assert.strictEqual(presets[presets.length - 1], 'Tourism economy');
+  assert.ok(presets.length >= 6, 'the presets are read'); assert.strictEqual(presets[presets.length - 1], 'Visitor economy');
   const ctx = [...eco.slice(eco.indexOf('function ecRenderContext'), eco.indexOf('function ecSetContext')).matchAll(/\['(\w+)', /g)].map(m => m[1]);
   const order = LY.rows().map(r => r.id);
   assert.deepStrictEqual(ctx, order.filter(id => ctx.includes(id)), '"Also show on the map" follows the menu');

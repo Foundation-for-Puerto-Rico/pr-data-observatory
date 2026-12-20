@@ -555,7 +555,7 @@
   },
   "method": "Calculated by the observatory: sector 72 jobs plus sector 71 jobs where sector 71 has a published value; sector 72 jobs alone where sector 71 is withheld or has no row. If sector 72 is withheld the value is blank, even when sector 71 or the parts of sector 72 (721 and 722) are published. The value exists wherever sector 72 has a value.",
   "source_detail": "BLS QCEW open-data API, annual-average area files: https://data.bls.gov/cew/data/api/<year>/a/area/<area>.csv, where <area> is the five-digit FIPS (Federal Information Processing Standards) code of the municipio (72001 Adjuntas, 72003 Aguada, and so on up to 72153 Yauco; 78 codes in all) or 72000 for Puerto Rico. Rows: own_code 5, industry_code 72 and industry_code 71, column annual_avg_emplvl.",
-  "how_to_read": "It measures jobs in the industries that visitors use. It does not say how many of the customers are visitors. The Analysis tab's Tourism economy view shows it as a share of the municipality's jobs. In the 2026-10 snapshot, tourism-related jobs are 10.5% of island jobs in 2025 (99,477), up from 8.8% in 2014. In 2024, the highest shares of local jobs among the municipalities with a value are Rincón (33%), Río Grande (31%), Vieques (26%) and Dorado (26%).",
+  "how_to_read": "It measures jobs in the industries that visitors use. It does not say how many of the customers are visitors. The Analysis tab's Visitor economy view shows it as a share of the municipality's jobs. In the 2026-10 snapshot, tourism-related jobs are 10.5% of island jobs in 2025 (99,477), up from 8.8% in 2014. In 2024, the highest shares of local jobs among the municipalities with a value are Rincón (33%), Río Grande (31%), Vieques (26%) and Dorado (26%).",
   "caveats": [
    "Residents eat out and use recreation too, so part of these jobs serve residents, not visitors.",
    "Visitor-serving jobs in other sectors are not included: air and ground transport, retail, travel agencies and tour operators, and vacation-rental management companies. Hosts who rent a home and have no employees are not counted at all.",
@@ -584,7 +584,7 @@
    ],
    "view": [
     {
-     "label": "Map, Analysis tab: Tourism economy view (share of local jobs)",
+     "label": "Map, Analysis tab: Visitor economy view (share of local jobs)",
      "href": "index.html#e=tourism_jobs.f.shareJobs,accommodation_jobs.s"
     },
     {
