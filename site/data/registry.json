@@ -1,7 +1,7 @@
 {
  "built": "2026-12-20",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 176737465,
+ "total_bytes": 176737631,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 283,
-  "bytes": 176737465,
+  "bytes": 176737631,
   "records": 11835825,
   "fields": 3576,
   "values": 16599807,
@@ -594,7 +594,7 @@
   {
    "date": "2026-12-20",
    "files": 283,
-   "bytes": 176737465,
+   "bytes": 176737631,
    "records": 11835825,
    "fields": 3576,
    "values": 16599807,
@@ -1837,7 +1837,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38332,
-   "gzip_bytes": 11404,
+   "gzip_bytes": 11397,
    "loaded_by": [
     {
      "route": "map",
@@ -1872,7 +1872,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-20",
-   "versions": 523,
+   "versions": 525,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2974,8 +2974,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 22045,
-   "gzip_bytes": 6827,
+   "bytes": 22129,
+   "gzip_bytes": 6843,
    "loaded_by": [
     {
      "route": "governance",
@@ -3001,7 +3001,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-20",
-   "versions": 37,
+   "versions": 38,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3101,8 +3101,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7339450,
-   "gzip_bytes": 1530210,
+   "bytes": 7339491,
+   "gzip_bytes": 1530230,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3121,7 +3121,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-20",
-   "versions": 386,
+   "versions": 387,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3711,8 +3711,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 909268,
-   "gzip_bytes": 247934,
+   "bytes": 909309,
+   "gzip_bytes": 247951,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3730,7 +3730,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-20",
-   "versions": 178,
+   "versions": 179,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3759,7 +3759,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-20",
-   "versions": 83,
+   "versions": 84,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3770,7 +3770,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2496445,
-   "gzip_bytes": 549911,
+   "gzip_bytes": 549910,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3794,7 +3794,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-20",
-   "versions": 292,
+   "versions": 293,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3896,7 +3896,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-20",
-   "versions": 130,
+   "versions": 131,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -11030,7 +11030,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25793,
+   "gzip_bytes": 25792,
    "loaded_by": [
     {
      "route": "treach",
@@ -11053,7 +11053,7 @@
    "vertices": null,
    "first_published": "2026-11-24",
    "last_updated": "2026-12-20",
-   "versions": 26,
+   "versions": 27,
    "documented_by": 1,
    "review": {
     "status": "unstated",
