@@ -1,0 +1,58 @@
+[
+  {
+    "id": "economy.nps_visits",
+    "name": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+    "kind": "table",
+    "value_type": "level",
+    "unit": "visits",
+    "added": "2026-12-19",
+    "domain": "economy.visitor-economy",
+    "domains": [
+      "economy.visitor-economy"
+    ],
+    "group": "Visitor economy (FPR model)",
+    "plain": "How many visits the forts and walls of Old San Juan, run by the National Park Service, receive each month since 1979.",
+    "definition": "nps_visits.json: months (1979-01 to the newest month NPS has published), visits (recreation visits of each month), years (the whole years) and annual (visits of each whole year). Its notes give the range, the last year and the peak.",
+    "geography": "San Juan National Historic Site (Old San Juan)",
+    "coverage": {
+      "timeline": "annual",
+      "first": 1979,
+      "last": 2025,
+      "frequency": "NPS adds each month a few weeks after it ends. The build checks the service every 30 days (refresh unit nps_visits)."
+    },
+    "method": "nps_visits.py asks the NPS Visitor Use Statistics service for unit SAJU from January 1979 and keeps the recreation visits of each month. It stops when a month repeats or is missing inside the series, or when a whole year other than 2020 has under 500,000 visits.",
+    "sources": [
+      "nps_stats"
+    ],
+    "source_detail": "NPS Visitor Use Statistics web service, unit SAJU, RecreationVisitors by Year and Month, January 1979 to December 2025, read 2026-12-19.",
+    "how_to_read": "In 2025 the site had 1,402,132 recreation visits, 17.1% more than in 2019 (1,197,345) and the most since 2016. The low was 2020 (357,100), when the forts closed for months in the pandemic; the peak was 1988 (2,555,674). In 2023-2025 the busiest months were March (about 161,500 a month on average) and December (143,500), the quietest September (60,000) and October (66,300), the hurricane season.",
+    "caveats": [
+      "NPS counts visits, not people: a visitor who enters El Morro and San Cristóbal on the same day can count twice.",
+      "How NPS counts at the site changed over the years, so compare nearby years rather than decades.",
+      "It covers only the National Park Service site; El Yunque and the Commonwealth's parks have no open monthly series.",
+      "Cruise passengers and residents are counted with other visitors: the series does not say who visits."
+    ],
+    "see_also": [
+      "economy.visitor_economy"
+    ],
+    "where": {
+      "files": [
+        "nps_visits.json:*"
+      ],
+      "view": []
+    },
+    "ask": {
+      "en": [
+        "el morro visits",
+        "san juan national historic site",
+        "park visits",
+        "fort visitors"
+      ],
+      "es": [
+        "visitas al morro",
+        "sitio historico nacional",
+        "visitas a los fuertes"
+      ]
+    }
+  }
+]

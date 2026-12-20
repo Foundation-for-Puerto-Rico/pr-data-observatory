@@ -1,0 +1,760 @@
+[
+  {
+    "id": "pep_age.pep_age0to4",
+    "name": "Children under 5 (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many children under 5 live in each municipio, every year since 2010.",
+    "definition": "Children under 5: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 92,431 (2010: 222,319). Highest: San Juan (9,716), Bayamón (5,542). Lowest: Culebra (58), Maricao (147).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age0to4_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age0to4"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Children under 5 (estimate)",
+          "href": "index.html#e=pep_age0to4.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age0to4_pct",
+    "name": "Children under 5 (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are children under 5, every year since 2010.",
+    "definition": "Children under 5 per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 2.9% (2010: 6.0%). Highest: Villalba (3.6%), Morovis (3.5%). Lowest: Hormigueros (2.1%), Rincón (2.1%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age0to4",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age0to4_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Children under 5 (estimate, % of residents)",
+          "href": "index.html#e=pep_age0to4_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19",
+    "ask": {
+      "en": [
+        "young children",
+        "babies",
+        "under five"
+      ],
+      "es": [
+        "niños pequeños",
+        "menores de cinco"
+      ]
+    }
+  },
+  {
+    "id": "pep_age.pep_age5to17",
+    "name": "Children 5 to 17 (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many children 5 to 17 live in each municipio, every year since 2010.",
+    "definition": "Children 5 to 17: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 359,315 (2010: 674,705). Highest: San Juan (34,888), Bayamón (20,559). Lowest: Culebra (186), Maricao (514).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age5to17_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age5to17"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Children 5 to 17 (estimate)",
+          "href": "index.html#e=pep_age5to17.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age5to17_pct",
+    "name": "Children 5 to 17 (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are children 5 to 17, every year since 2010.",
+    "definition": "Children 5 to 17 per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 11.3% (2010: 18.1%). Highest: Vieques (13.1%), Florida (13.0%). Lowest: Hormigueros (9.5%), Rincón (9.7%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age5to17",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age5to17_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Children 5 to 17 (estimate, % of residents)",
+          "href": "index.html#e=pep_age5to17_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age18to24",
+    "name": "Young adults 18 to 24 (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many young adults 18 to 24 live in each municipio, every year since 2010.",
+    "definition": "Young adults 18 to 24: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 272,533 (2010: 375,882). Highest: San Juan (27,889), Bayamón (15,327). Lowest: Culebra (103), Maricao (369).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age18to24_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age18to24"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Young adults 18 to 24 (estimate)",
+          "href": "index.html#e=pep_age18to24.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age18to24_pct",
+    "name": "Young adults 18 to 24 (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are young adults 18 to 24, every year since 2010.",
+    "definition": "Young adults 18 to 24 per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 8.6% (2010: 10.1%). Highest: Mayagüez (10.1%), Toa Alta (9.7%). Lowest: Culebra (5.9%), Patillas (7.3%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age18to24",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age18to24_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Young adults 18 to 24 (estimate, % of residents)",
+          "href": "index.html#e=pep_age18to24_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age25to44",
+    "name": "Adults 25 to 44 (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many adults 25 to 44 live in each municipio, every year since 2010.",
+    "definition": "Adults 25 to 44: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 759,930 (2010: 972,221). Highest: San Juan (86,548), Bayamón (45,960). Lowest: Culebra (428), Maricao (965).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age25to44_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age25to44"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Adults 25 to 44 (estimate)",
+          "href": "index.html#e=pep_age25to44.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age25to44_pct",
+    "name": "Adults 25 to 44 (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are adults 25 to 44, every year since 2010.",
+    "definition": "Adults 25 to 44 per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 23.9% (2010: 26.1%). Highest: San Juan (26.2%), Barranquitas (26.1%). Lowest: Guánica (19.9%), Hormigueros (20.0%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age25to44",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age25to44_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Adults 25 to 44 (estimate, % of residents)",
+          "href": "index.html#e=pep_age25to44_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age45to64",
+    "name": "Adults 45 to 64 (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many adults 45 to 64 live in each municipio, every year since 2010.",
+    "definition": "Adults 45 to 64: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 871,953 (2010: 929,514). Highest: San Juan (85,974), Bayamón (46,349). Lowest: Culebra (516), Maricao (1,107).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age45to64_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age45to64"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Adults 45 to 64 (estimate)",
+          "href": "index.html#e=pep_age45to64.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age45to64_pct",
+    "name": "Adults 45 to 64 (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are adults 45 to 64, every year since 2010.",
+    "definition": "Adults 45 to 64 per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 27.4% (2010: 25.0%). Highest: Culebra (29.7%), Gurabo (29.5%). Lowest: Mayagüez (24.5%), Cataño (25.0%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age45to64",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age45to64_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Adults 45 to 64 (estimate, % of residents)",
+          "href": "index.html#e=pep_age45to64_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age65plus",
+    "name": "People 65 and over (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many people 65 and over live in each municipio, every year since 2010.",
+    "definition": "People 65 and over: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 828,673 (2010: 546,884). Highest: San Juan (84,722), Bayamón (46,825). Lowest: Culebra (444), Maricao (1,234).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age65plus_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age65plus"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): People 65 and over (estimate)",
+          "href": "index.html#e=pep_age65plus.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age65plus_pct",
+    "name": "People 65 and over (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are people 65 and over, every year since 2010.",
+    "definition": "People 65 and over per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 26.0% (2010: 14.7%). Highest: Hormigueros (33.5%), Patillas (31.5%). Lowest: Toa Alta (20.7%), Juncos (21.1%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age65plus",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age65plus_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): People 65 and over (estimate, % of residents)",
+          "href": "index.html#e=pep_age65plus_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19",
+    "ask": {
+      "en": [
+        "older adults",
+        "elderly",
+        "seniors share",
+        "people over 65"
+      ],
+      "es": [
+        "adultos mayores",
+        "envejecientes",
+        "personas mayores de 65"
+      ]
+    }
+  },
+  {
+    "id": "pep_age.pep_age85plus",
+    "name": "People 85 and over (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "How many people 85 and over live in each municipio, every year since 2010.",
+    "definition": "People 85 and over: the Census Bureau's estimate of the residents of that age on 1 July of the year.",
+    "unit": "people",
+    "value_type": "count",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 116,102 (2010: 63,388). Highest: San Juan (13,343), Bayamón (8,161). Lowest: Culebra (49), Maricao (161).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age85plus_pct",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age85plus"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): People 85 and over (estimate)",
+          "href": "index.html#e=pep_age85plus.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_age85plus_pct",
+    "name": "People 85 and over (estimate, % of residents)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The share of each municipio's residents who are people 85 and over, every year since 2010.",
+    "definition": "People 85 and over per 100 residents, from the Census Bureau's estimates of 1 July of the year.",
+    "unit": "%",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py reads the Census Bureau's municipio files by age and sex (Vintage 2020 for 1 July 2010-2019, Vintage 2025 for 1 July 2020-2025), adds the Bureau's own columns into the group and, for the share, divides by the municipio's estimated residents of the same date.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 3.6% (2010: 1.7%). Highest: Hormigueros (5.9%), Mayagüez (5.4%). Lowest: Toa Alta (2.4%), Peñuelas (2.5%).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason."
+    ],
+    "see_also": [
+      "pep_age.pep_age85plus",
+      "pep_age.pep_median_age"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_age85plus_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): People 85 and over (estimate, % of residents)",
+          "href": "index.html#e=pep_age85plus_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "pep_age.pep_median_age",
+    "name": "Median age (estimate)",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Age, yearly estimates",
+    "kind": "variable",
+    "plain": "The age that splits each municipio's residents into a younger half and an older half, every year since 2010.",
+    "definition": "The age that splits the residents in two halves, half younger and half older, on 1 July of the year. The municipios' figures are the Census Bureau's; Puerto Rico's is computed here from the 18 five-year age groups of the island (linear inside the group that holds the middle person).",
+    "unit": "years",
+    "value_type": "level",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "annual",
+      "first": 2010,
+      "last": 2025,
+      "frequency": "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age)."
+    },
+    "method": "pep_age.py takes the Census Bureau's median age of each municipio as published. The files have no row for Puerto Rico, so the island's median is computed from its 18 five-year groups (the sum of the municipios), linear inside the group that holds the middle person.",
+    "sources": [
+      "census_pep"
+    ],
+    "source_detail": "US Census Bureau, Population Estimates: PRM-EST2020-AGESEX and CC-EST2025-AGESEX-72, read 2026-12-19.",
+    "how_to_read": "Puerto Rico, 1 July 2025: 47.6 years (2010: 37.0). Oldest: Patillas (53.5), Hormigueros (53.5). Youngest: Juncos (44.1), Barranquitas (44.4).",
+    "caveats": [
+      "Estimates, not counts: the Census Bureau carries each census forward with births, deaths and migration, and revises them every year.",
+      "2010-2019 rest on the 2010 census and 2020-2025 on the 2020 census: part of the step from 2019 to 2020 is the new census base, not real change.",
+      "Small municipios (Culebra, Vieques, Maricao) have few people in each group, so a share can move by a point from one year to the next for no clear reason.",
+      "Puerto Rico's median is computed by the observatory from five-year groups, so it can differ by a few tenths from a median computed from single years of age."
+    ],
+    "see_also": [
+      "pep_age.pep_age65plus_pct",
+      "pep_age.pep_age0to4_pct"
+    ],
+    "where": {
+      "files": [
+        "pep_age_series.json:pep_median_age"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Age, yearly estimates): Median age (estimate)",
+          "href": "index.html#e=pep_median_age.f"
+        }
+      ]
+    },
+    "added": "2026-12-19",
+    "ask": {
+      "en": [
+        "median age",
+        "how old",
+        "aging",
+        "ageing population"
+      ],
+      "es": [
+        "edad mediana",
+        "envejecimiento",
+        "poblacion envejecida"
+      ]
+    }
+  }
+]

@@ -140,8 +140,8 @@
       "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS)"
      },
      "description": {
-      "en": "Housing, income, work, age and household variables by five-year window, 901 barrios (Census ACS). 3,604 records and 80 fields.",
-      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS). 3,604 registros y 80 campos."
+      "en": "Housing, income, work, age and household variables by five-year window, 901 barrios (Census ACS). 3,604 records and 90 fields.",
+      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS). 3,604 registros y 90 campos."
      },
      "keyword": {
       "en": [
@@ -156,8 +156,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-11-14",
-     "version": "4",
+     "modified": "2026-12-20",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -171,7 +171,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/acs_barrio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1491016,
+       "byteSize": 1677829,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -230,8 +230,8 @@
       "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS)"
      },
      "description": {
-      "en": "Housing, income, work, age and household variables by five-year window, 981 census tracts (Census ACS). 3,924 records and 80 fields.",
-      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS). 3,924 registros y 80 campos."
+      "en": "Housing, income, work, age and household variables by five-year window, 981 census tracts (Census ACS). 3,924 records and 90 fields.",
+      "es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS). 3,924 registros y 90 campos."
      },
      "keyword": {
       "en": [
@@ -246,8 +246,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-11-14",
-     "version": "4",
+     "modified": "2026-12-20",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -261,7 +261,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/acs_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1616546,
+       "byteSize": 1825140,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -435,6 +435,51 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#air_monitors",
+     "@type": "dcat:Dataset",
+     "identifier": "air_monitors",
+     "title": {
+      "en": "Air quality monitors: EPA AirData monitoring sites, points",
+      "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos"
+     },
+     "description": {
+      "en": "Air quality monitors: EPA AirData monitoring sites, points. 16 records and 17 fields.",
+      "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos. 16 registros y 17 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Health",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Salud",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-epa_airdata",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/air_monitors.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 4520,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#air_routes",
      "@type": "dcat:Dataset",
      "identifier": "air_routes",
@@ -556,6 +601,47 @@
        "downloadURL": "https://observatory.foundationpr.org/data/airports.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 4680,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#antenna_towers",
+     "@type": "dcat:Dataset",
+     "identifier": "antenna_towers",
+     "title": {
+      "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points",
+      "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos"
+     },
+     "description": {
+      "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points. 768 records and 8 fields.",
+      "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos. 768 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Infrastructure and mobility"
+      ],
+      "es": [
+       "Infraestructura y movilidad"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-fcc_asr",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/antenna_towers.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 168524,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -1495,8 +1581,8 @@
       "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño"
      },
      "description": {
-      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 10 fields.",
-      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 10 campos."
+      "en": "Colleges and universities (NCES IPEDS), points sized by fall students. 123 records and 16 fields.",
+      "es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño. 123 registros y 16 campos."
      },
      "keyword": {
       "en": [
@@ -1507,14 +1593,15 @@
       ]
      },
      "issued": "2026-12-15",
-     "modified": "2026-12-15",
-     "version": "1",
+     "modified": "2026-12-20",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-urban_ipeds",
+      "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard",
       "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
      ],
      "distribution": [
@@ -1522,7 +1609,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/colleges.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 36733,
+       "byteSize": 43877,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2635,6 +2722,48 @@
        "downloadURL": "https://observatory.foundationpr.org/data/education_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 43126,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#eia923_pr",
+     "@type": "dcat:Dataset",
+     "identifier": "eia923_pr",
+     "title": {
+      "en": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+      "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923)"
+     },
+     "description": {
+      "en": "Electricity generation by fuel and by plant, monthly (EIA-923). 465 records and 13 fields.",
+      "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923). 465 registros y 13 campos."
+     },
+     "keyword": {
+      "en": [
+       "Energy",
+       "Environment and climate"
+      ],
+      "es": [
+       "Energía",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_923"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/eia923_pr.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 16970,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6287,6 +6416,86 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#nps_visits",
+     "@type": "dcat:Dataset",
+     "identifier": "nps_visits",
+     "title": {
+      "en": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+      "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales)"
+     },
+     "description": {
+      "en": "Visits to San Juan National Historic Site, monthly (National Park Service). 564 records and 2 fields.",
+      "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales). 564 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Visitor economy"
+      ],
+      "es": [
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nps_stats"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/nps_visits.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10370,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#ntm_stops",
+     "@type": "dcat:Dataset",
+     "identifier": "ntm_stops",
+     "title": {
+      "en": "Municipal bus stops without a timetable (National Transit Map), points",
+      "es": "Paradas municipales sin horario (National Transit Map), puntos"
+     },
+     "description": {
+      "en": "Municipal bus stops without a timetable (National Transit Map), points. 1,554 records and 6 fields.",
+      "es": "Paradas municipales sin horario (National Transit Map), puntos. 1,554 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Mobility and transit"
+      ],
+      "es": [
+       "Movilidad y transporte"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-bts_ntm",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/ntm_stops.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 316439,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#operators",
      "@type": "dcat:Dataset",
      "identifier": "operators",
@@ -6462,6 +6671,51 @@
        "downloadURL": "https://observatory.foundationpr.org/data/oz_tracts.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 244662,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#pep_age_series",
+     "@type": "dcat:Dataset",
+     "identifier": "pep_age_series",
+     "title": {
+      "en": "Population by age group, yearly estimates 2010-2025, by municipio",
+      "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio"
+     },
+     "description": {
+      "en": "Population by age group, yearly estimates 2010-2025, by municipio. 1,264 records and 15 fields.",
+      "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio. 1,264 registros y 15 campos."
+     },
+     "keyword": {
+      "en": [
+       "Population and households"
+      ],
+      "es": [
+       "Población y hogares"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2010",
+      "endDate": "2025"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-census_pep"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/pep_age_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 103183,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6744,8 +6998,8 @@
       "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS)"
      },
      "description": {
-      "en": "Population, age groups, households, veterans, disability, health insurance and schooling by five-year window, 78 municipalities (Census ACS). 316 records and 60 fields.",
-      "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS). 316 registros y 60 campos."
+      "en": "Population, age groups, households, veterans, disability, health insurance and schooling by five-year window, 78 municipalities (Census ACS). 316 records and 74 fields.",
+      "es": "Población, grupos de edad, hogares, veteranos, discapacidad, seguro de salud y escolaridad por período de cinco años, 78 municipios (Censo, ACS). 316 registros y 74 campos."
      },
      "keyword": {
       "en": [
@@ -6760,8 +7014,8 @@
       ]
      },
      "issued": "2026-10-14",
-     "modified": "2026-12-16",
-     "version": "5",
+     "modified": "2026-12-20",
+     "version": "6",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -6779,7 +7033,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/population_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 115934,
+       "byteSize": 141827,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6835,8 +7089,8 @@
       "es": "Plantas de energía (EIA-860M), puntos"
      },
      "description": {
-      "en": "Power plants (EIA-860M), points. 72 records and 31 fields.",
-      "es": "Plantas de energía (EIA-860M), puntos. 72 registros y 31 campos."
+      "en": "Power plants (EIA-860M), points. 72 records and 34 fields.",
+      "es": "Plantas de energía (EIA-860M), puntos. 72 registros y 34 campos."
      },
      "keyword": {
       "en": [
@@ -6849,22 +7103,23 @@
       ]
      },
      "issued": "2026-11-14",
-     "modified": "2026-12-13",
-     "version": "4",
+     "modified": "2026-12-20",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-eia_860m",
-      "https://observatory.foundationpr.org/dictionary.html#src-osm"
+      "https://observatory.foundationpr.org/dictionary.html#src-osm",
+      "https://observatory.foundationpr.org/dictionary.html#src-eia_923"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/power_plants.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 23427,
+       "byteSize": 24998,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7639,6 +7894,45 @@
        "downloadURL": "https://observatory.foundationpr.org/data/school_measures.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 259226,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#scorecard_pr",
+     "@type": "dcat:Dataset",
+     "identifier": "scorecard_pr",
+     "title": {
+      "en": "College outcomes and costs by institution (College Scorecard)",
+      "es": "Resultados y costos de las universidades por institución (College Scorecard)"
+     },
+     "description": {
+      "en": "College outcomes and costs by institution (College Scorecard). 137 records and 10 fields.",
+      "es": "Resultados y costos de las universidades por institución (College Scorecard). 137 registros y 10 campos."
+     },
+     "keyword": {
+      "en": [
+       "Education"
+      ],
+      "es": [
+       "Educación"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/scorecard_pr.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 18272,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -8770,6 +9064,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tide_gauges",
+     "@type": "dcat:Dataset",
+     "identifier": "tide_gauges",
+     "title": {
+      "en": "Tide gauges: NOAA water-level stations, points",
+      "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos"
+     },
+     "description": {
+      "en": "Tide gauges: NOAA water-level stations, points. 13 records and 6 fields.",
+      "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos. 13 registros y 6 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-noaa_coops",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tide_gauges.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 2913,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#timetabled_links",
      "@type": "dcat:Dataset",
      "identifier": "timetabled_links",
@@ -9003,8 +9340,8 @@
       ]
      },
      "issued": "2026-12-14",
-     "modified": "2026-12-15",
-     "version": "3",
+     "modified": "2026-12-20",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10394,6 +10731,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#wind_turbines",
+     "@type": "dcat:Dataset",
+     "identifier": "wind_turbines",
+     "title": {
+      "en": "Wind turbines of the US Wind Turbine Database, points",
+      "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos"
+     },
+     "description": {
+      "en": "Wind turbines of the US Wind Turbine Database, points. 63 records and 17 fields.",
+      "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos. 63 registros y 17 campos."
+     },
+     "keyword": {
+      "en": [
+       "Energy",
+       "Environment and climate"
+      ],
+      "es": [
+       "Energía",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-20",
+     "modified": "2026-12-20",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_uswtdb",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/wind_turbines.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 22272,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#women_labor",
      "@type": "dcat:Dataset",
      "identifier": "women_labor",
@@ -10700,6 +11080,22 @@
     "@type": "dcterms:RightsStatement",
     "label": {
      "en": "Public Domain U.S. Government"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-bts_ntm",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "BTS — National Transit Map, stops (NTAD)"
+   },
+   "publisherName": "Bureau of Transportation Statistics (BTS), US Department of Transportation",
+   "page": "https://www.bts.gov/national-transit-map",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain (the layer's agency license field says Public Domain)"
     },
     "page": "https://www.usa.gov/government-copyright"
    }
@@ -11179,6 +11575,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Department of Education — College Scorecard, most recent institution-level data"
+   },
+   "publisherName": "US Department of Education",
+   "page": "https://collegescorecard.ed.gov/data/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-copernicus_sentinel2_l2a",
    "@type": "prov:Entity",
    "title": {
@@ -11421,6 +11833,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_923",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EIA — Form EIA-923, Power Plant Operations Report (Puerto Rico sheet, monthly net generation)"
+   },
+   "publisherName": "US Energy Information Administration (EIA)",
+   "page": "https://www.eia.gov/electricity/data/eia923/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US federal government data (public domain); EIA asks to be cited as the source"
+    },
+    "page": "https://www.eia.gov/about/copyrights_reuse.php"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-eia_brent",
    "@type": "prov:Entity",
    "title": {
@@ -11478,6 +11906,22 @@
     "label": {
      "en": "EIA's own international series for Puerto Rico. Its generation is net: it leaves out what the plants use themselves, while the Global Innovation Index takes gross production from the International Energy Agency."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-epa_airdata",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "EPA AirData, yearly summaries of the Air Quality System (monitors and AQI by county)"
+   },
+   "publisherName": "US Environmental Protection Agency (EPA), Office of Air Quality Planning and Standards",
+   "page": "https://www.epa.gov/outdoor-air-quality-data",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "EPA Standard Open Data License: unless otherwise specified, data EPA produces are in the public domain (17 U.S.C. 105); EPA disclaims any warranty"
+    },
+    "page": "https://edg.epa.gov/EPA_Data_License.html"
    }
   },
   {
@@ -11710,6 +12154,22 @@
     "label": {
      "en": "Single audits filed by each municipio government: federal money spent in its fiscal year (July to June). The awards behind these dollars also appear in USAspending (as obligations, often to the Commonwealth) and in OpenFEMA; the stages differ, so they are never added together."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-fcc_asr",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "FCC Antenna Structure Registration (ASR)"
+   },
+   "publisherName": "Federal Communications Commission (FCC)",
+   "page": "https://www.fcc.gov/wireless/systems-utilities/antenna-structure-registration",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
    }
   },
   {
@@ -12754,6 +13214,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_coops",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "NOAA CO-OPS water-level stations (tide gauges)"
+   },
+   "publisherName": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS)",
+   "page": "https://tidesandcurrents.noaa.gov/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain: 'The information on government servers are in the public domain, unless specifically annotated otherwise' (CO-OPS disclaimers); NOS asks for attribution"
+    },
+    "page": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_slr",
    "@type": "prov:Entity",
    "title": {
@@ -12805,6 +13281,22 @@
      "en": "Public domain: a US federal government work. NPS states no named license; the map service's license field says 'For general public distribution' and its metadata calls the public data general reference data. Treated as public domain, as other federal data are (decided by FPR on 2026-10-18)"
     },
     "page": "https://mapservices.nps.gov/arcgis/rest/services/cultural_resources/nrhp_locations/MapServer/0/iteminfo?f=pjson"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-nps_stats",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "National Park Service — Visitor Use Statistics, San Juan National Historic Site"
+   },
+   "publisherName": "National Park Service (NPS), US Department of the Interior",
+   "page": "https://irma.nps.gov/Stats/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain"
+    },
+    "page": "https://www.usa.gov/government-copyright"
    }
   },
   {
@@ -13791,6 +14283,22 @@
     "label": {
      "en": "USGS's own National Structures Dataset. Chosen over OpenStreetMap for fire stations on 2026-10-17: USGS has 94 Puerto Rico stations and OpenStreetMap 77, of which 74 lie within 500 m of a USGS station. For police stations USGS has only 8, so that layer uses OpenStreetMap."
     }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_uswtdb",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "US Wind Turbine Database (USWTDB)"
+   },
+   "publisherName": "US Geological Survey, Lawrence Berkeley National Laboratory and American Clean Power",
+   "page": "https://energy.usgs.gov/uswtdb/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "Public domain: 'free and in the public domain. There are no restrictions' (USWTDB page, License and Attribution); an acknowledgment is requested"
+    },
+    "page": "https://energy.usgs.gov/uswtdb/"
    }
   },
   {

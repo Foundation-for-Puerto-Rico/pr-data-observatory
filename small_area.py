@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = hs.OUT
 log = hs.log
 VINTAGES = [2021, 2022, 2023, 2024]   # the table-based ACS 5-year vintages: windows 2017-2021 ... 2020-2024, all on the 2020 geography (docs/geography.md, section 5)
-POP_TABLES = ["B01001", "B09001", "B11001", "B18101", "B21001", "B27010", "B15002", "B16004", "B22010", "B17001"]
+POP_TABLES = ["B01001", "B09001", "B11001", "B18101", "B21001", "B27010", "B15002", "B16004", "B22010", "B17001", "B14002", "B02001", "B03002"]
 TABLES = sorted(set(hs.TABLES) | set(es.ECON_TABLES) | set(POP_TABLES))
 FILES = {"barrio": "acs_barrio.json", "tract": "acs_tract.json", "block-group": "acs_blockgroup.json"}
 POP_FILE = "population_series.json"
@@ -57,7 +57,13 @@ NO_DIPLOMA = [3, 4, 5, 6, 7, 8, 9, 10, 20, 21, 22, 23, 24, 25, 26, 27]   # B1500
 ENGLISH_WELL = [3, 5, 10, 15, 20, 25, 27, 32, 37, 42, 47, 49, 54, 59, 64]   # B16004 (people 5 and over): "Speak only English" and, for each language group, 'Speak English "very well"', in the three age groups
 PAN = 2   # B22010: "Household received Food Stamps/SNAP in the past 12 months"; in Puerto Rico the survey asks about the Programa de Asistencia Nutricional (PAN)
 CHILD_POOR, CHILD_NOT_POOR = [4, 5, 6, 7, 8, 9, 18, 19, 20, 21, 22, 23], [33, 34, 35, 36, 37, 38, 47, 48, 49, 50, 51, 52]   # B17001: boys and girls under 18 (six age groups each), below and at or above the poverty level
-SENIOR_POOR, SENIOR_NOT_POOR = [15, 16, 29, 30], [44, 45, 58, 59]   # B17001: men and women 65 to 74 and 75 and over, below and at or above the poverty level
+SENIOR_POOR, SENIOR_NOT_POOR = [15, 16, 29, 30], [44, 45, 58, 59]
+# Education and race and ethnicity (added 2026-12-19, roadmap DX-4: wanted rows acs-education and acs-race-ethnicity; the project lead chose to publish race and
+# ethnicity for municipios, barrios and census tracts, with the less reliable values flagged as every other). Cells checked against the Census Bureau's labels by check_labels().
+GRADUATE = [16, 17, 18, 33, 34, 35]   # B15002: men and women 25 and over with a master's, professional school or doctorate degree
+K12_ALL, K12_PRIVATE = [7, 10, 13, 16, 31, 34, 37, 40], [9, 12, 15, 18, 33, 36, 39, 42]   # B14002: boys and girls enrolled in kindergarten to grade 12, and those of them in private school
+RACE = {"acs_white_alone_pct": 2, "acs_black_alone_pct": 3, "acs_other_race_alone_pct": 7, "acs_two_or_more_races_pct": 8}   # B02001 cells: White alone, Black or African American alone, Some Other Race alone, Two or More Races
+HISPANIC = 12   # B03002_012: Hispanic or Latino (of any race)   # B17001: men and women 65 to 74 and 75 and over, below and at or above the poverty level
 
 # Age (added 2026-10-18). B01001's age groups are not five years wide everywhere (15-17, 18-19, 20, 21, 22-24, 60-61, 62-64, 65-66, 67-69), so a band adds the cells inside it.
 # Each entry: key, (first age, last age or None for "and over"); the cells are worked out from the labels (age_cells) and checked against them in every vintage.
@@ -96,6 +102,14 @@ POP_VARS = OrderedDict([
     ("acs_veteran_pct", ("Disability and veterans", "Veterans, % of civilians 18 and older", "%", 1, "rate", "Share of civilians 18 and older who are veterans.", "ACS B21001")),
     ("acs_uninsured_pct", ("Health insurance", "People without health insurance, % of people outside institutions", "%", 1, "rate", "Share of the civilian population living outside institutions who have no health insurance coverage of any kind (private or public: employer, direct purchase, Medicare, Medicaid or Plan Vital, military or VA), as the survey asks.", "ACS B27010")),
     ("acs_no_hs_pct", ("Education level", "Adults 25+ without a high school diploma, % of adults 25+", "%", 1, "rate", "Share of adults 25 and older whose highest schooling is below a high school diploma or its equivalent (no schooling up to 12th grade without a diploma).", "ACS B15002")),
+    # added 2026-12-19 (roadmap DX-4): education and race and ethnicity
+    ("acs_graduate_pct", ("Education level", "Adults 25+ with a graduate or professional degree, % of adults 25+", "%", 1, "rate", "Share of adults 25 and older whose highest degree is a master's, a professional school degree or a doctorate.", "ACS B15002")),
+    ("acs_private_k12_pct", ("School enrollment", "Students in kindergarten to 12th grade in private school, % of those students", "%", 1, "rate", "Share of the children and young people of the area enrolled in kindergarten to 12th grade who go to a private school.", "ACS B14002")),
+    ("acs_hispanic_pct", ("Race and ethnicity", "Hispanic or Latino people, % of all people", "%", 1, "rate", "Share of the people of the area who say they are Hispanic or Latino, of any race.", "ACS B03002")),
+    ("acs_white_alone_pct", ("Race and ethnicity", "People who report White alone, % of all people", "%", 1, "rate", "Share of the people of the area who report one race only, White.", "ACS B02001")),
+    ("acs_black_alone_pct", ("Race and ethnicity", "People who report Black or African American alone, % of all people", "%", 1, "rate", "Share of the people of the area who report one race only, Black or African American.", "ACS B02001")),
+    ("acs_other_race_alone_pct", ("Race and ethnicity", "People who report Some Other Race alone, % of all people", "%", 1, "rate", "Share of the people of the area who report one race only, Some Other Race (the answer when none of the listed races fits).", "ACS B02001")),
+    ("acs_two_or_more_races_pct", ("Race and ethnicity", "People who report two or more races, % of all people", "%", 1, "rate", "Share of the people of the area who report two or more races.", "ACS B02001")),
     ("acs_disability_pct", ("Disability and veterans", "People with a disability, % of people outside institutions", "%", 1, "rate", "Share of the civilian population living outside institutions who have a disability (hearing, vision, cognitive, walking, self-care or independent-living difficulty, as the survey asks).", "ACS B18101")),
     # added 2026-11-14 (decision 107, step 1)
     ("acs_english_lt_very_well_pct", ("Language", "People who speak English less than \"very well\", % of people 5 and older", "%", 1, "rate", "Share of people 5 and older who speak a language other than English at home and say they speak English \"well\", \"not well\" or \"not at all\". The rest speak only English at home or say they speak English \"very well\". The answer is the person's own rating, not a test.", "ACS B16004")),
@@ -133,6 +147,14 @@ def derive_pop(rec):
     put("acs_disability_pct", *hs.pct(c.sum("B18101", DISABILITY), one("B18101", 1)))
     put("acs_uninsured_pct", *hs.pct(c.sum("B27010", NO_COVERAGE), one("B27010", 1)))
     put("acs_no_hs_pct", *hs.pct(c.sum("B15002", NO_DIPLOMA), hs.fixed_total(one("B15002", 1))))
+    put("acs_graduate_pct", *hs.pct(c.sum("B15002", GRADUATE), hs.fixed_total(one("B15002", 1))))
+    put("acs_private_k12_pct", *hs.pct(c.sum("B14002", K12_PRIVATE), c.sum("B14002", K12_ALL)))
+    for table, cells in (("B02001", RACE), ("B03002", {"acs_hispanic_pct": HISPANIC})):
+        people = one(table, 1)
+        if people[0] is not None and people[1] is None:   # a controlled total, as B01001's (above)
+            people = (people[0], 0.0)
+        for k, n in cells.items():
+            put(k, *hs.pct(one(table, n), people))
     five = one("B16004", 1)
     if five[0] is not None and five[1] is None:   # the people 5 and older of the island and of most municipios are a controlled total, as B01001's (above)
         five = (five[0], 0.0)
@@ -190,7 +212,11 @@ WAVE2 = ["median_hh_income", "median_gross_rent", "median_rent_pct_income", "med
          "poverty_pct", "unemployment_rate_pct", "employment_rate_pct", "bachelors_pct", "no_vehicle_hh_pct", "internet_subscription_pct", "no_internet_pct", "gini",
          "acs_female_pct", "acs_family_households_pct", "acs_living_alone_pct", "acs_veteran_pct", "acs_disability_pct", "acs_uninsured_pct", "acs_no_hs_pct",
          "acs_age18to44_pct", "acs_age45to64_pct",   # the two new age groups below the municipio (AGE_SMALL; 2026-10-18); their counts are municipio only (EXCLUDED)
-         "acs_english_lt_very_well_pct", "acs_pan_hh_pct"]   # 2026-11-14 (decision 107): flagged for under half of the barrios in 2020-2024; poverty by age is municipio only (EXCLUDED)
+         "acs_english_lt_very_well_pct", "acs_pan_hh_pct",
+         "acs_hispanic_pct", "acs_white_alone_pct", "acs_black_alone_pct", "acs_other_race_alone_pct", "acs_two_or_more_races_pct"]   # 2026-12-19 (DX-4, acs-race-ethnicity): municipio, barrio and
+# tract by the project lead's choice (2026-12-19), an exception to the rule that an item below the municipio be flagged for under half of the barrios: four of the five
+# race shares are flagged for more (RACE_BY_CHOICE); every flagged value is hatched on the map and marked in the CSV by area like any other
+RACE_BY_CHOICE = ["acs_white_alone_pct", "acs_black_alone_pct", "acs_other_race_alone_pct", "acs_two_or_more_races_pct"]   # 2026-11-14 (decision 107): flagged for under half of the barrios in 2020-2024; poverty by age is municipio only (EXCLUDED)
 SELECTION = {"block-group": WAVE1 + AGE, "tract": WAVE1 + AGE + WAVE2, "barrio": WAVE1 + AGE + WAVE2}
 # what is not published below the municipio, and why (docs/small-area.md)
 EXCLUDED = {
@@ -221,6 +247,8 @@ EXCLUDED = {
     "acs_age65plus": "the count is flagged for 61% of the barrios (its share 36%): municipios only, by the same rule",
     "acs_child_poverty_pct": "the share is flagged less reliable for 69% of the barrios and 65% of the census tracts (2020-2024): municipios only, by the same rule",
     "acs_senior_poverty_pct": "the share is flagged less reliable for 64% of the barrios and 57% of the census tracts (2020-2024): municipios only, by the same rule",
+    "acs_graduate_pct": "the share is flagged less reliable for 91% of the barrios and of the census tracts (2020-2024): municipios only, by the same rule",
+    "acs_private_k12_pct": "the share is flagged less reliable for 92% of the barrios and 94% of the census tracts (2020-2024): municipios only, by the same rule",
 }
 # Tables the Census Bureau does not publish for block groups (B17001 poverty, B19083 Gini, B25119 income by tenure, B18101 disability): level_file() finds that every value of their
 # variables is empty at that level and leaves them out of the file (notes.left_out), whatever SELECTION says.
@@ -486,6 +514,20 @@ def check_labels(year=VINTAGES[-1]):
         got = {side: {int(k[-3:]) for k, v in pov.items() if v.split("!!")[-1] in ages and f"!!Income in the past 12 months {side} poverty level:!!" in v} for side in ("below", "at or above")}
         if got["below"] != set(below) or got["at or above"] != set(above):
             bad.append(f"{name}_POOR or {name}_NOT_POOR is not the set of B17001 cells of that age below and at or above the poverty level: {sorted(got['below'])}, {sorted(got['at or above'])}")
+    if {int(k[-3:]) for k, v in ed.items() if v.split("!!")[-1] in ("Master's degree", "Professional school degree", "Doctorate degree")} != set(GRADUATE):
+        bad.append("GRADUATE is not the set of master's, professional and doctorate cells of B15002")
+    en = group_labels("B14002", year)
+    grades = ("Enrolled in kindergarten:", "Enrolled in grade 1 to grade 4:", "Enrolled in grade 5 to grade 8:", "Enrolled in grade 9 to grade 12:")
+    if {int(k[-3:]) for k, v in en.items() if v.split("!!")[-1] in grades} != set(K12_ALL) or \
+            {int(k[-3:]) for k, v in en.items() if v.endswith("!!Private school") and v.split("!!")[-2] in grades} != set(K12_PRIVATE):
+        bad.append("K12_ALL or K12_PRIVATE is not the set of B14002 cells of kindergarten to grade 12 (all, private)")
+    race = group_labels("B02001", year)
+    want = {"acs_white_alone_pct": "White alone", "acs_black_alone_pct": "Black or African American alone", "acs_other_race_alone_pct": "Some Other Race alone", "acs_two_or_more_races_pct": "Two or More Races:"}
+    if race.get("B02001_001") != "Estimate!!Total:" or any((race.get(f"B02001_{n:03d}") or "").lower() != ("Estimate!!Total:!!" + want[k]).lower() for k, n in RACE.items()):   # case aside: 2021 writes "Some other race alone"
+        bad.append("RACE is not the cells of B02001 for White alone, Black alone, Some Other Race alone and two or more races")
+    hisp = group_labels("B03002", year)
+    if (hisp.get("B03002_001"), hisp.get(f"B03002_{HISPANIC:03d}")) != ("Estimate!!Total:", "Estimate!!Total:!!Hispanic or Latino:"):
+        bad.append("B03002 cells 1 and 12 are not the total and Hispanic or Latino people")
     return bad
 
 

@@ -1382,7 +1382,7 @@ test('the Economy tab and the area profiles load the datasets of js/core/dataset
   assert.match(src('profile.js'), /Core\.datasets\.fetchFiles\(getJson, FIRST\)/, 'the profile fetches the files of its first field first (tests/profile_first.test.js)');
   assert.match(src('profile.js'), /Core\.datasets\.apply\(X, \{ \.\.\.P\.docs, \.\.\.rest\.docs \}, P\.muni, P\.year\)/, 'then every file, in the order of datasets.js');
   const ds = src('core/datasets.js'), applyBody = ds.slice(ds.indexOf('function apply('), ds.indexOf('async function load('));
-  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
+  assert.deepStrictEqual([...applyBody.matchAll(/A\.(\w+)\(E,/g)].map(m => m[1]), ['series',  'tourism',  'snapshot',  'exposure',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'seriesFile',  'seriesFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'snapshotFile',  'levelFile']);
   for (const f of datasets.FILES) assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'data', f.file)), f.file);
 });
 test('dictionary: the numbers it gives for the Economy tab (datasets, yearly series, one-year datasets, groups, margins of error) are the tab\'s', () => {
@@ -1426,7 +1426,7 @@ test('WCRP vulnerability (wcrp_rvi_barrio.json): barrio-only datasets that start
   const src = (f) => fs.readFileSync(path.join(__dirname, '..', 'site', 'js', f), 'utf8');
   assert.match(src('twin3d.js'), /Core\.datasets\.load\([^;]*, \['wcrp'\]\)/, 'twin3d.js skips the barrio-only file');
   const prof = src('profile.js'), first = JSON.parse(prof.match(/const FIRST = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));   // the profile fetches FIRST, then the rest less LEFT_OUT
-  assert.match(prof, /const LEFT_OUT = \['wcrp'\];/, 'profile.js leaves the barrio-only file out');
+  assert.match(prof, /const LEFT_OUT = \['wcrp'[^\]]*\];/, 'profile.js leaves the barrio-only file out');
   assert.match(prof, /fetchFiles\(getJson, Core\.datasets\.FILES\.map\(f => f\.name\)\.filter\(n => !FIRST\.includes\(n\) && !LEFT_OUT\.includes\(n\)\)\)/, 'profile.js: the later files leave it out');
   assert.ok(!first.includes('wcrp'), 'profile.js: not among the first files');
 });
@@ -1674,7 +1674,7 @@ test('population series and the levels below the municipio, on the real files', 
   const X = realEngine(), pop = readData('population_series.json');
   adapters.seriesFile(X, pop, { dict: 'population.', group: 'Population · ' });
   const mine = X.list().filter(v => v.family === 'population');
-  assert.strictEqual(mine.length, 30);   // 10, the shares of seven age groups and the counts of nine since 2026-10-18; English ability, nutrition assistance and poverty by age since 2026-11-14
+  assert.strictEqual(mine.length, 37);   // 10, the shares of seven age groups and the counts of nine since 2026-10-18; English ability, nutrition assistance and poverty by age since 2026-11-14; graduate degrees, private school and five race and ethnicity shares since 2026-12-19 (DX-4)
   assert.deepStrictEqual(mine.filter(v => v.residents).map(v => v.key), ['acs_population'], 'only the count of residents starts as density');
   assert.ok(mine.every(v => v.time && v.time.type === 'window' && v.moe && v.dictId === 'population.' + v.key && v.years[pop.years[0]].length === 79));
   assert.deepStrictEqual(X.V.acs_population.years[pop.years.at(-1)].at(-1), pop.vars.find(v => v.key === 'acs_population').years[pop.years.at(-1)].at(-1), 'Puerto Rico is last');

@@ -810,5 +810,21 @@
  "°C; greenness index (-1 to 1); %; minutes": "°C; índice de verdor (-1 a 1); %; minutos",
  "Tax incentives": "Incentivos contributivos",
  "counts and US dollars": "cantidades y dólares estadounidenses",
- "Annual": "Anual"
+ "Annual": "Anual",
+ "Antenna towers": "Torres de antenas",
+ "Tide gauges": "Mareógrafos",
+ "USWTDB publishes a release about every quarter. The build checks the list of Puerto Rico turbines every 30 days (refresh unit wind_turbines).": "La USWTDB publica una versión cerca de cada trimestre. El proceso revisa cada 30 días la lista de turbinas de Puerto Rico (unidad wind_turbines).",
+ "Stations are added rarely. The build checks NOAA's count of water-level stations every 90 days (refresh unit tide_gauges).": "Se añaden estaciones pocas veces. El proceso revisa cada 90 días el total de estaciones de nivel del agua de NOAA (unidad tide_gauges).",
+ "Wind turbines": "Turbinas de viento",
+ "The FCC remakes its file every week. The build checks its date every 90 days (refresh unit antenna_towers).": "La FCC rehace su archivo cada semana. El proceso revisa su fecha cada 90 días (unidad antenna_towers).",
+ "Age, yearly estimates": "Edad, estimados anuales",
+ "Yearly, each summer or fall the Census Bureau adds 1 July of the year before and revises the earlier years of the decade (refresh unit pep_age).": "Anual: cada verano u otoño el Negociado del Censo añade el 1 de julio del año anterior y revisa los años anteriores de la década (unidad pep_age).",
+ "Air quality monitors": "Monitores de calidad del aire",
+ "EPA regenerates the yearly files about twice a year. The build looks for a new year every 30 days (refresh unit air_quality).": "La EPA regenera los archivos anuales cerca de dos veces al año. El proceso busca un año nuevo cada 30 días (unidad air_quality).",
+ "EIA adds a month about every month. The build checks the EIA-923 page every 30 days (refresh unit eia923).": "La EIA añade un mes cerca de cada mes. El proceso revisa la página de EIA-923 cada 30 días (unidad eia923).",
+ "School enrollment": "Matrícula escolar",
+ "Race and ethnicity": "Raza y etnicidad",
+ "The Department remakes the file a few times a year. The build checks the data page every 30 days (refresh unit scorecard).": "El Departamento rehace el archivo varias veces al año. El proceso revisa la página de datos cada 30 días (unidad scorecard).",
+ "NPS adds each month a few weeks after it ends. The build checks the service every 30 days (refresh unit nps_visits).": "El NPS añade cada mes unas semanas después de que termina. El proceso revisa el servicio cada 30 días (unidad nps_visits).",
+ "BTS reloads the agencies' feeds a few times a year. The build checks the download date every 90 days (refresh unit ntm_stops).": "El BTS recarga los archivos de las agencias varias veces al año. El proceso revisa la fecha de descarga cada 90 días (unidad ntm_stops)."
 }
