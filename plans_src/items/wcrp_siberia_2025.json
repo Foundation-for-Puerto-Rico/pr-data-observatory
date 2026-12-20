@@ -1,0 +1,918 @@
+{
+ "plan": "wcrp_siberia_2025",
+ "about": "Resilience actions of the Siberia community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_siberia_2025:1",
+   "plan": "wcrp_siberia_2025",
+   "code": "1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspeccionar viviendas y aplicar los hallazgos",
+    "en": "Inspect homes and act on the findings",
+    "translated": "en"
+   },
+   "text": "Inspeccionar viviendas existentes e implementar hallazgos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Promedio de 190 unidades de viviendas a un promedio entre $600 por inspecci"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=34",
+    "page": 34,
+    "page_end": 34,
+    "printed_page": null,
+    "source_locator": "Acción 1 (card)",
+    "quote": "Inspeccionar viviendas existentes e implementar hallazgos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:2",
+   "plan": "wcrp_siberia_2025",
+   "code": "2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Construir viviendas nuevas",
+    "en": "Build new homes",
+    "translated": "en"
+   },
+   "text": "Construir viviendas nuevas.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$98,000 - $150,000 por vivienda"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=35",
+    "page": 35,
+    "page_end": 35,
+    "printed_page": null,
+    "source_locator": "Acción 2 (card)",
+    "quote": "Construir viviendas nuevas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:3",
+   "plan": "wcrp_siberia_2025",
+   "code": "3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Atender la titularidad",
+    "en": "Resolve land titles",
+    "translated": "en"
+   },
+   "text": "Atender la titularidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Pro-Bono o $20,000 a $100,000 anual en honorarios de abogado/a (dependería"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (+ 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 3 (card)",
+    "quote": "Atender la titularidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:4",
+   "plan": "wcrp_siberia_2025",
+   "code": "4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educación en emprendimiento",
+    "en": "Entrepreneurship training",
+    "translated": "en"
+   },
+   "text": "Proveer herramientas de emprendimiento mediante la educación.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Costo desde $0.00 hasta $1,000.00 por estudiante según el programa"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 año)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 4 (card)",
+    "quote": "Proveer herramientas de emprendimiento mediante la educación.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:5",
+   "plan": "wcrp_siberia_2025",
+   "code": "5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a proyectos de infraestructura",
+    "en": "Follow up on infrastructure projects",
+    "translated": "en"
+   },
+   "text": "Monitorear los proyectos programados del MG y las agencias pertinentes para la infraestructura de la Comunidad Siberia.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": 800000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000,000-$8,000,00"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (5+ años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=38",
+    "page": 38,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 5 (card)",
+    "quote": "Monitorear los proyectos programados del MG y las agencias pertinentes para la infraestructura de la Comunidad Siberia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:6",
+   "plan": "wcrp_siberia_2025",
+   "code": "6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actividades deportivas y recreativas",
+    "en": "Sports and recreation activities",
+    "translated": "en"
+   },
+   "text": "Desarrollar actividades de deporte y recreativas que puedan incentivar la participación de los residentes de la comunidad para fortalecer los lazos comunitarios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 6 (card)",
+    "quote": "Desarrollar actividades de deporte y recreativas que puedan incentivar la participación de los residentes de la comunidad para fortalecer los lazos comunitarios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:7",
+   "plan": "wcrp_siberia_2025",
+   "code": "7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres de manejo de emociones",
+    "en": "Workshops on coping with emotions",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas entre entidades y la comunidad para impartir talleres relacionados a mecanismos de estilos de manejo de emociones para afrontar eventos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 7 (card)",
+    "quote": "Establecer alianzas entre entidades y la comunidad para impartir talleres relacionados a mecanismos de estilos de manejo de emociones para afrontar eventos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:8",
+   "plan": "wcrp_siberia_2025",
+   "code": "8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proyectos con los primeros respondedores",
+    "en": "Projects with first responders",
+    "translated": "en"
+   },
+   "text": "Establecer proyectos con las agencias que fungen como primeros respondedores para mejorar sus servicios a la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 8 (card)",
+    "quote": "Establecer proyectos con las agencias que fungen como primeros respondedores para mejorar sus servicios a la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:9",
+   "plan": "wcrp_siberia_2025",
+   "code": "9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Apoyo a pequeños comerciantes",
+    "en": "Support for small businesses",
+    "translated": "en"
+   },
+   "text": "Identificar opciones económicamente viables que incentiven y apoyen a los pequeños comerciantes existentes y a los que quieran integrarse en la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 9 (card)",
+    "quote": "Identificar opciones económicamente viables que incentiven y apoyen a los pequeños comerciantes existentes y a los que quieran integrarse en la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_siberia_2025:10",
+   "plan": "wcrp_siberia_2025",
+   "code": "10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alianzas para oportunidades de empleo",
+    "en": "Partnerships for job opportunities",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas con organizaciones sin fines de lucro que puedan asistir en la búsqueda de oportunidades de empleo a los residentes de la comunidad.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Siberia",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 10 (card)",
+    "quote": "Establecer alianzas con organizaciones sin fines de lucro que puedan asistir en la búsqueda de oportunidades de empleo a los residentes de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "cd915bfdbcbbdfbac13c94b044d8104ddb8d67bea74ef344f0072fb714c3772e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

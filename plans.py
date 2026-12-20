@@ -130,6 +130,52 @@ def geography():
     return units
 
 
+def wcrp_communities():
+    """The WCRP communities of the map layer (wcrp.py): name -> municipio GEOID, its point, and the Census barrios its
+    outline touches (wcrp_poligonos.geojson; a community without an outline has none)."""
+    from shapely.geometry import shape
+    pts = json.loads((ROOT / "site/data/wcrp.geojson").read_text("utf8"))["features"]
+    out = {f["properties"]["comunidad"]: {"municipio": f["properties"]["geoid"], "point": f["geometry"]["coordinates"], "barrios": []} for f in pts}
+    polys = ROOT / "site/data/wcrp_poligonos.geojson"
+    if polys.exists():
+        barrios = [(b["properties"]["geoid"], shape(b["geometry"])) for b in json.loads((ROOT / "site/data/barrios.geojson").read_text("utf8"))["features"]]
+        for f in json.loads(polys.read_text("utf8"))["features"]:
+            name, g = f["properties"]["comunidad"], shape(f["geometry"]).buffer(0)
+            if name in out:
+                # a barrio the outline really covers (more than 1% of the outline), not one it grazes along a shared line
+                out[name]["barrios"] = sorted(gid for gid, b in barrios if b.intersects(g) and b.intersection(g).area > 0.01 * g.area)
+    return out
+
+
+PREFIX = re.compile(r"^(?:comunidad|sector|barrio|bo\.|barriada|bda\.|urb\.|urbanizaci[oó]n|parcelas)\s+", re.I)
+
+
+def plain(name):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower().strip()
+    return PREFIX.sub("", t).strip()
+
+
+def community_links(it, wcrp):
+    """The WCRP communities an item is about. A community plan's own items name their community (basis "plan").
+    An item of another plan is linked when it names a place with the community's name in the community's municipio
+    (basis "name": the same name, which a person should confirm is the same place), or when it is placed in a Census
+    barrio the community's outline covers (basis "barrio": the same area, not necessarily the community itself)."""
+    links = [dict(c) for c in it.get("communities", [])]
+    have = {c["wcrp"] for c in links}
+    munis = {pl["geoid"] for pl in it["places"] if pl["level"] == "municipio"}
+    barrios = {pl["geoid"] for pl in it["places"] if pl["level"] == "barrio"}
+    named = {plain(n) for n in it.get("named_places", [])}
+    for name, c in wcrp.items():
+        if name in have or c["municipio"] not in munis:
+            continue
+        if plain(name) in named:
+            links.append({"wcrp": name, "basis": "name"})
+        elif barrios & set(c["barrios"]):
+            links.append({"wcrp": name, "basis": "barrio"})
+    return links
+
+
 def domains():
     d = json.loads((ROOT / "dictionary_src/domains.json").read_text("utf8"))
     return {x["id"] for x in (d["domains"] if isinstance(d, dict) else d)}
@@ -138,6 +184,7 @@ def domains():
 def check(reg, items):
     errs = []
     units, doms = geography(), domains()
+    wcrp = {f["properties"]["comunidad"] for f in json.loads((ROOT / "site/data/wcrp.geojson").read_text("utf8"))["features"]}
     kinds = reg["kinds"]
     seen = set()
     for p in reg["plans"]:
@@ -191,6 +238,9 @@ def check(reg, items):
                     errs.append(f"{iid}: a cost needs whole dollars, dollars_of and as_stated")
             if not it.get("places"):
                 errs.append(f"{iid}: no place (use the island, 72, when the plan names none)")
+            for c in it.get("communities", []):
+                if c.get("wcrp") not in wcrp or c.get("basis") != "plan":
+                    errs.append(f"{iid}: community {c.get('wcrp')} is not a WCRP community of wcrp.geojson (basis must be plan)")
             for pl in it.get("places", []):
                 if pl.get("geoid") not in units.get(pl.get("level"), {}):
                     errs.append(f"{iid}: {pl.get('level')} {pl.get('geoid')} is not in the crosswalk")
@@ -230,6 +280,8 @@ def check(reg, items):
 
 def publish(reg, items):
     units = geography()
+    wcrp = wcrp_communities()
+    by_community = {}
     plans, rows, by_muni = [], [], {}
     for p in reg["plans"]:
         its = items[p["id"]]
@@ -253,6 +305,7 @@ def publish(reg, items):
             "reviewed": sum(1 for i in its if i["review"]["status"] == "reviewed"),
         })
         for it in its:
+            links = community_links(it, wcrp)
             row = {
                 "id": it["id"], "plan": p["id"], "code": it["code"], "printed_code": it.get("printed_code"), "type": it["type"],
                 "title_es": it["title"]["es"], "title_en": it["title"]["en"], "translated": it["title"].get("translated"),
@@ -272,17 +325,29 @@ def publish(reg, items):
                 "barrio_geoids": [pl["geoid"] for pl in it["places"] if pl["level"] == "barrio"],
                 "place_inferred": any(pl["basis"] == "inferred" for pl in it["places"]),
                 "named_places": it.get("named_places", []), "place_note": it.get("place_note"),
+                "wcrp": [c["wcrp"] for c in links],
+                "wcrp_basis": [c["basis"] for c in links],
                 "source": it["citation"]["source"], "page": it["citation"]["page"], "printed_page": it["citation"].get("printed_page"),
                 "source_locator": it["citation"]["source_locator"], "quote": it["citation"]["quote"],
                 "extraction": it["extraction"]["method"], "reviewed": it["review"]["status"] == "reviewed",
                 "quote_check": it["review"]["quote_check"]["method"],
             }
-            # a point to draw the item at: the centroid of its smallest place (never an exact location)
+            # a point to draw the item at: its community's point for a community plan, else the centroid of its smallest
+            # place (never an exact location)
             smallest = [pl for pl in it["places"] if pl["level"] == "barrio"] or [pl for pl in it["places"] if pl["level"] == "municipio"]
-            if smallest:
+            own = [c["wcrp"] for c in it.get("communities", []) if c["wcrp"] in wcrp]
+            if own:
+                row["lon"], row["lat"] = [round(v, 5) for v in wcrp[own[0]]["point"]]
+            elif smallest:
                 _, lat, lon = units[smallest[0]["level"]][smallest[0]["geoid"]]
                 row["lon"], row["lat"] = round(lon, 5), round(lat, 5)
             rows.append(row)
+            for name, basis in zip(row["wcrp"], row["wcrp_basis"]):
+                c = by_community.setdefault(name, {"comunidad": name, "municipio": wcrp[name]["municipio"], "barrios": wcrp[name]["barrios"],
+                                                   "plans": [], "items": {"plan": 0, "name": 0, "barrio": 0}})
+                c["items"][basis] += 1
+                if basis == "plan" and p["id"] not in c["plans"]:
+                    c["plans"].append(p["id"])
             for pl in it["places"]:
                 if pl["level"] == "municipio":
                     m = by_muni.setdefault(pl["geoid"], {"geoid": pl["geoid"], "municipio": units["municipio"][pl["geoid"]][0], "items": 0, "by_plan": {}})
@@ -300,6 +365,9 @@ def publish(reg, items):
         "plans": plans,
         "municipio_ids": sorted(by_muni),
         "by_municipio": sorted(by_muni.values(), key=lambda m: m["geoid"]),
+        # the WCRP communities (map layer "Comunidades WCRP") and the items about each: of its own plan, of other plans that
+        # name it, and of other plans placed in a barrio its outline covers (see community_links)
+        "by_wcrp_community": sorted(by_community.values(), key=lambda c: c["comunidad"]),
         "items": rows,
     }
     OUT.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", "utf8")

@@ -808,22 +808,34 @@ async function loadComunidades() {
   }
   if ($('#lyComunidades').checked) ceLayer.addTo(map);
 }
+// What the plans say about a WCRP community: the card's code is in js/wcrp_plans.js (docs/plans.md).
+let planItemsP = null;   // plan_items.json and js/wcrp_plans.js (the card's code, off the map's first load): both load with the first click on a community
+const planItems = () => planItemsP || (planItemsP = Promise.all([fetchJson('data/plan_items.json'), typeof wcrpPlansHtml === 'function' ? null : addJs('js/wcrp_plans.js?v=1')]).then(([doc]) => doc).catch(e => { planItemsP = null; throw e; }));
+function wcrpPopupEl(list) {
+  const el = document.createElement('div');
+  el.innerHTML = wcrpPopup(list) + `<div class="pop plan-acts" aria-live="polite"><div class="meta">${esc(T('Loading what the plans say…'))}</div></div>`;
+  planItems().then(doc => { el.querySelector('.plan-acts').innerHTML = wcrpPlansHtml(list, doc); })
+    .catch(() => { el.querySelector('.plan-acts').innerHTML = `<div class="meta">${esc(T('The plan actions could not be loaded.'))}</div>`; });
+  return el;
+}
 const WCRP_PIN = Object.fromEntries([['done', 'img/wcrp-pin.svg'], ['open', 'img/wcrp-pin-open.svg']].map(([k, url]) => [k, L.icon({ iconUrl: url, iconSize: [26, 33], iconAnchor: [13, 31] })]));
 async function loadWcrp() {
   if (!wcrpLayer) {
     const [fc, outlines] = await Promise.all([getJson('data/wcrp.geojson', T('WCRP communities')), fetchJson('data/wcrp_poligonos.geojson').catch(() => null)]);
     if (wcrpLayer) return;
     const at = new Map();   // group plans that share a point, so every one of them can be clicked
+    const byName = Object.fromEntries(fc.features.map(f => [f.properties.comunidad, f.properties]));
     fc.features.forEach(f => { const k = f.geometry.coordinates.join(); at.set(k, [...(at.get(k) || []), f.properties]); });
     wcrpLayer = L.layerGroup([...at].map(([k, list]) => {
       // the center figure of the WCRP logo: solid for an approved plan, an outline for a plan in progress
       const [lng, lat] = k.split(',').map(Number), names = list.map(p => p.comunidad).join(' · ');
       return L.marker([lat, lng], { icon: list.some(p => p.estado === 'plan_aprobado') ? WCRP_PIN.done : WCRP_PIN.open, alt: names, zIndexOffset: 1000 })
-        .bindTooltip(names, { direction: 'top', offset: [0, -28] }).bindPopup(() => wcrpPopup(list), { maxWidth: 320, offset: [0, -24] });
+        .bindTooltip(names, { direction: 'top', offset: [0, -28] }).bindPopup(() => wcrpPopupEl(list), { maxWidth: 340, offset: [0, -24] });
     }), { attribution: T('WCRP communities: Foundation for Puerto Rico') });
     // the area each plan's map draws (wcrp.py, wcrp_poligonos.geojson), under the pins; a community without one keeps only its pin
     if (outlines) wcrpLayer.addLayer(L.geoJSON(outlines, { style: f => ({ color: '#0F6E5C', weight: 1.6, fillColor: '#0F6E5C', fillOpacity: f.properties.estado === 'plan_aprobado' ? .18 : .08, dashArray: f.properties.estado === 'plan_aprobado' ? null : '4 3' }),
-      onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.comunidad), { sticky: true }) }));
+      // clicking the area opens the same card as its pin
+      onEachFeature: (f, l) => { l.bindTooltip(esc(f.properties.comunidad), { sticky: true }); const p = byName[f.properties.comunidad]; if (p) l.bindPopup(() => wcrpPopupEl([p]), { maxWidth: 340 }); } }));
   }
   if ($('#lyWcrp').checked) wcrpLayer.addTo(map);
 }

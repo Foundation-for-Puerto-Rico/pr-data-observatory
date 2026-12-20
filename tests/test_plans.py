@@ -122,6 +122,29 @@ class PlanItems(unittest.TestCase):
         self.assertEqual((g["cost_usd"], g["page"]), (90000000, 367))
         self.assertIn("7206165073", g["barrio_geoids"])   # Pueblo Viejo
 
+    def test_wcrp_plans_are_linked_to_their_community(self):
+        """Every WCRP item names its community, which is on the map's WCRP layer (docs/plans.md, "WCRP community plans")."""
+        names = {f["properties"]["comunidad"] for f in json.loads((ROOT / "site/data/wcrp.geojson").read_text("utf8"))["features"]}
+        reg = {p["id"]: p for p in self.doc["plans"]}
+        for r in self.doc["items"]:
+            self.assertEqual(len(r["wcrp"]), len(r["wcrp_basis"]), r["id"])
+            for c, b in zip(r["wcrp"], r["wcrp_basis"]):
+                self.assertIn(c, names, r["id"])
+                self.assertIn(b, ("plan", "name", "barrio"), r["id"])
+            if reg[r["plan"]]["kind"] == "community_resilience":
+                self.assertIn("plan", r["wcrp_basis"], r["id"])
+            else:
+                self.assertNotIn("plan", r["wcrp_basis"], r["id"])
+        by = {c["comunidad"]: c for c in self.doc["by_wcrp_community"]}
+        for c in by.values():
+            self.assertEqual(c["items"]["plan"], sum(1 for r in self.doc["items"] if c["comunidad"] in r["wcrp"] and r["wcrp_basis"][r["wcrp"].index(c["comunidad"])] == "plan"))
+        rows = {r["id"]: r for r in self.doc["items"]}
+        t = rows["wcrp_tiburones_2025:2.1.1"]        # PDF page 41: the basketball court as a resilience hub, $1,000,000.00
+        self.assertEqual((t["cost_usd"], t["page"], t["status"], t["wcrp"]), (1000000, 41, "prioritized", ["Tiburones"]))
+        t = rows["wcrp_tiburones_2025:1.4.1"]        # PDF page 44: $500 to $2,000 per home, no total
+        self.assertEqual((t["cost_usd"], t["cost_kind"]), (None, "unit_cost"))
+        self.assertIn("Río Blanco", rows["naguabo_hmp_2021:PE-9"]["wcrp"])   # names the community in its municipio
+
     def test_no_names_of_residents(self):
         blob = json.dumps(self.doc, ensure_ascii=False)
         self.assertIsNone(re.search(r"(?i)\b(?:sr|sra|srta)\.\s+[a-záéíóúñ]", blob))
