@@ -1,7 +1,7 @@
 {
  "built": "2026-12-20",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 176737631,
+ "total_bytes": 176737547,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 283,
-  "bytes": 176737631,
+  "bytes": 176737547,
   "records": 11835825,
   "fields": 3576,
   "values": 16599807,
@@ -594,7 +594,7 @@
   {
    "date": "2026-12-20",
    "files": 283,
-   "bytes": 176737631,
+   "bytes": 176737547,
    "records": 11835825,
    "fields": 3576,
    "values": 16599807,
@@ -1837,7 +1837,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38332,
-   "gzip_bytes": 11397,
+   "gzip_bytes": 11403,
    "loaded_by": [
     {
      "route": "map",
@@ -1872,7 +1872,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-20",
-   "versions": 525,
+   "versions": 526,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2974,8 +2974,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 22129,
-   "gzip_bytes": 6843,
+   "bytes": 22045,
+   "gzip_bytes": 6827,
    "loaded_by": [
     {
      "route": "governance",
@@ -3001,7 +3001,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-20",
-   "versions": 38,
+   "versions": 39,
    "documented_by": 0,
    "review": {
     "status": "none",
