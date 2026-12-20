@@ -532,6 +532,98 @@
     "pairs": 6
    }
   },
+  "ramp greenred": {
+   "normal": {
+    "min": 16.7,
+    "pair": [
+     "class 4 and 5",
+     "#D7301F",
+     "#8C1010"
+    ],
+    "below_weak": [],
+    "below_clear": 0,
+    "pairs": 6
+   },
+   "protan": {
+    "min": 8.7,
+    "pair": [
+     "class 1 and 2",
+     "#B7DD8F",
+     "#F5CB52"
+    ],
+    "below_weak": [],
+    "below_clear": 1,
+    "pairs": 6
+   },
+   "deutan": {
+    "min": 8.3,
+    "pair": [
+     "class 2 and 3",
+     "#F5CB52",
+     "#EE9A49"
+    ],
+    "below_weak": [],
+    "below_clear": 2,
+    "pairs": 6
+   },
+   "tritan": {
+    "min": 11.8,
+    "pair": [
+     "class 2 and 3",
+     "#F5CB52",
+     "#EE9A49"
+    ],
+    "below_weak": [],
+    "below_clear": 0,
+    "pairs": 6
+   }
+  },
+  "ramp redgreen": {
+   "normal": {
+    "min": 16.6,
+    "pair": [
+     "class 3 and 4",
+     "#86B44A",
+     "#3C8A39"
+    ],
+    "below_weak": [],
+    "below_clear": 0,
+    "pairs": 6
+   },
+   "protan": {
+    "min": 5.8,
+    "pair": [
+     "class 2 and 3",
+     "#EFBB48",
+     "#86B44A"
+    ],
+    "below_weak": [],
+    "below_clear": 1,
+    "pairs": 6
+   },
+   "deutan": {
+    "min": 10.7,
+    "pair": [
+     "class 2 and 3",
+     "#EFBB48",
+     "#86B44A"
+    ],
+    "below_weak": [],
+    "below_clear": 0,
+    "pairs": 6
+   },
+   "tritan": {
+    "min": 5.1,
+    "pair": [
+     "class 1 and 2",
+     "#FAC0AE",
+     "#EFBB48"
+    ],
+    "below_weak": [],
+    "below_clear": 1,
+    "pairs": 6
+   }
+  },
   "diverging": {
    "normal": {
     "min": 20.0,
