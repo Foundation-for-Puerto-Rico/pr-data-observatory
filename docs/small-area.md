@@ -121,6 +121,11 @@ Each cell is the **typical margin of error as a share of the estimate** (the med
 | People aged 45 to 64, % of all people (`acs_age45to64_pct`) | 5% / 0% | 20% / 31% | 16% / 4% | not published |
 | People who speak English less than "very well", % of people 5 and older (`acs_english_lt_very_well_pct`) | 3% / 0% | 10% / 10% | 9% / <1% | not published |
 | Households that received nutrition assistance (PAN), % of all households (`acs_pan_hh_pct`) | 7% / 0% | 24% / 34% (margin for 866 of 883) | 21% / 20% | not published |
+| Hispanic or Latino people, % of all people (`acs_hispanic_pct`) | 0% / 0% | no margin for 486 of 885 | 3% / 4% (margin for 551 of 921) | not published |
+| People who report White alone, % of all people (`acs_white_alone_pct`) | 14% / 12% | 46% / 68% (margin for 870 of 885) | 41% / 74% | not published |
+| People who report Black or African American alone, % of all people (`acs_black_alone_pct`) | 36% / 65% | 103% / 97% (margin for 883 of 885) | 82% / >99% | not published |
+| People who report Some Other Race alone, % of all people (`acs_other_race_alone_pct`) | 14% / 9% | 51% / 75% (margin for 876 of 885) | 37% / 67% | not published |
+| People who report two or more races, % of all people (`acs_two_or_more_races_pct`) | 11% / 14% | 43% / 64% (margin for 873 of 885) | 29% / 49% | not published |
 
 - **Almost always flagged below the municipality** (at least 80% of the census tracts that have a value): overcrowded homes (100%), veterans (100%), mobile homes (more than 99%), the unemployment rate (more than 99%), seasonal or occasional-use units (97%), households with no vehicle (96%), other vacant units (89%), households with no internet access (89%), units in buildings of 5 or more (84%).
 - **Rough for municipalities too:** six of those nine have a margin above 30% of the estimate for many of the 78 municipalities (flagged out of 78: mobile homes 77 of 78, overcrowded homes 72 of 78, veterans 48 of 78, seasonal or occasional-use units 39 of 78, units in buildings of 5 or more 38 of 78, the unemployment rate 35 of 78). Compare broad groups of municipalities with them, not two neighbors.
@@ -161,7 +166,7 @@ A **new window** comes with the next vintage: add its year to `small_area.VINTAG
 - **No map of barrios, tracts or block groups.** The outlines exist (`geo/tracts.geojson`, `geo/blockgroups.geojson`: draw, never measure) but no page draws them; the layers are municipal. Showing a rough tract map with its hatching is a decision for a later item.
 - **No per-resident or per-km² views below the municipality** (they need the residents and land of each area; the crosswalk holds both and the engine can use them later).
 - **Cost burden, affordability, rental vacancy** below the municipality (section 2).
-- **Race and ethnicity** (ACS B02001 and B03002, named in the plan, D6): the same reader reads them, but they are sensitive categories and nobody has decided to publish them; `wanted.json` keeps the row.
+- **Race and ethnicity**: decided and built on 2026-12-19 (section 9 below).
 - **Chat answers about areas below the municipality.** The chat ranks municipalities.
 - **The "change since the base year" view** is offered for the Population series but the default base year (2014) is before their first window (2021), so it is empty until a later base year is chosen.
 - **Windows ending 2020 or earlier** (2010 geography, per-sequence files) and the other ACS products.
@@ -224,4 +229,19 @@ Four variables join the Population domain's series (`population_series.json`, 30
 
 **Tested and not published: movement in the past year (table B07003PR).** The table gives where the people of an area lived a year before. Measured for 2020-2024: 5.94% of the people of Puerto Rico aged 1 or older lived in another house a year before (margin 0.18), 2.03% in another municipio (0.09) and 0.77% in the United States (0.06; 24,685 people, margin 2,090). The island figures are solid. By municipio they are not: the share that moved is flagged less reliable for 50 of the 78 municipios, the share from another municipio for 70 and the share from the United States for 77. The observatory does not publish a dataset whose values are flagged for most municipios, so these stay out. The table counts people who moved in, never those who left.
 
-**Still held: race and ethnicity** (B02001, B03002): decision 31 is open (section 8).
+## 9. Education and race and ethnicity (roadmap DX-4, 2026-12-19)
+
+Seven variables join `population_series.json` (37 variables), read by the same reader from three more tables (B14002, B02001, B03002) and B15002, which was already read.
+
+| Variable | Table | Cells | Levels |
+|---|---|---|---|
+| `acs_graduate_pct` | B15002 Sex by Educational Attainment for the Population 25 Years and Over | master's, professional school and doctorate degrees (016-018, 033-035), over the total (001) | municipio |
+| `acs_private_k12_pct` | B14002 Sex by School Enrollment by Level of School by Type of School for the Population 3 Years and Over | private school in kindergarten to grade 12 (009, 012, 015, 018, 033, 036, 039, 042), over everyone enrolled in those grades (007, 010, 013, 016, 031, 034, 037, 040) | municipio |
+| `acs_hispanic_pct` | B03002 Hispanic or Latino Origin by Race | Hispanic or Latino (012), over the total (001) | municipio, barrio, tract |
+| `acs_white_alone_pct`, `acs_black_alone_pct`, `acs_other_race_alone_pct`, `acs_two_or_more_races_pct` | B02001 Race | White alone (002), Black or African American alone (003), Some Other Race alone (007), Two or More Races (008), each over the total (001) | municipio, barrio, tract |
+
+- **Who decided.** Race and ethnicity had been held since 2026-10-06 (decision 31: publish below the municipio, for the municipios only, or not at all). On 2026-12-19 the project lead chose municipio, barrio and census tract, with the values whose margins are wide flagged as everywhere else.
+- **An exception to the rule of half.** Below the municipio the race shares are flagged less reliable for 64% (two or more races) to 97% (Black alone) of the barrios and 49% to more than 99% of the census tracts; Hispanic or Latino for 5% and 4%. By the rule of this guide only the Hispanic share would be published there; the four race shares are by the project lead's choice (`small_area.RACE_BY_CHOICE`). The map hatches every flagged value and the CSV by area marks it.
+- **The coding changed in 2020.** The Census Bureau changed the race question and the coding of written-in answers starting with the 2020 data (ACS user note 2021-03). Each window from 2017-2021 to 2019-2023 mixes years coded the old way with years coded the new way; 2020-2024 is the first window entirely in the new coding. That is why White alone falls from 51.2% (2017-2021) to 26.4% (2020-2024) for Puerto Rico and two or more races rises from 17.0% to 36.7%: much of the change comes from the coding, not from the people. Compare places within one window, not windows.
+- **Education below the municipio.** The graduate degree share is flagged for 91% of the barrios and of the tracts, the private school share for 92% and 94%: municipio only (`EXCLUDED`). Bachelor's degree or higher (`bachelors_pct`) and no high school diploma (`acs_no_hs_pct`) remain the education shares below the municipio.
+- **The cells** are checked against the Census Bureau's labels in every vintage (`check_labels`; the labels of the three new tables are in `tests/fixtures/acs_labels`).

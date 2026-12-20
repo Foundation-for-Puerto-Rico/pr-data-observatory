@@ -1182,5 +1182,101 @@
    "used_for": "50637808",
    "terms_note": "aa8bc0a4"
   }
+ },
+ "usgs_uswtdb": {
+  "access": "La API de la USWTDB, sin clave: 63 turbinas en Puerto Rico el 2026-12-19 (versión V9_1_20260928). wind_turbines.py las lee todas.",
+  "cadence": "La USWTDB publica una versión nueva cerca de cada trimestre; la verificación de actualidad lee cada 30 días la lista de turbinas de Puerto Rico (unidad wind_turbines).",
+  "used_for": "La capa Turbinas de viento del mapa (wind_turbines.geojson): el proyecto, la capacidad, la altura del buje, el diámetro del rotor, el fabricante de cada turbina y cuán segura está la base de datos de su ubicación.",
+  "terms_note": "La capacidad es la producción nominal de una turbina con viento fuerte, no lo que produce. La USWTDB coteja cada ubicación con imágenes aéreas y anota cuán segura está (1 a 3).",
+  "_en": {
+   "access": "a8b292e6",
+   "cadence": "6b90831f",
+   "used_for": "32ba5db9",
+   "terms_note": "78d66db5"
+  }
+ },
+ "fcc_asr": {
+  "access": "El extracto completo semanal del ASR, sin clave (37.9 MB el 2026-12-13). antenna_towers.py lee solo sus tablas de registro (RA) y coordenadas (CO), conserva las estructuras vigentes y construidas en Puerto Rico (768) y nunca lee la tabla de dueños y contactos (EN).",
+  "cadence": "La FCC rehace el extracto cada semana; la verificación de actualidad lee su fecha cada 90 días (unidad antenna_towers).",
+  "used_for": "La capa Torres de antenas del mapa (antenna_towers.geojson): el tipo de cada estructura registrada, su altura sobre el suelo, la elevación del terreno y el año en que se construyó.",
+  "terms_note": "Solo las estructuras de más de 200 pies (61 m) o cercanas a un aeropuerto deben registrarse, así que faltan muchas antenas celulares pequeñas. La tabla de registro también nombra a la persona que firmó cada solicitud; el proceso borra esos campos antes de guardar nada y no publica dueños, contactos ni direcciones.",
+  "_en": {
+   "access": "8a2c2796",
+   "cadence": "54e91bdb",
+   "used_for": "3a69b7c1",
+   "terms_note": "02f5b17a"
+  }
+ },
+ "noaa_coops": {
+  "access": "La API de metadatos de CO-OPS, sin clave: la lista de estaciones de nivel del agua (13 en Puerto Rico el 2026-12-19) y los detalles de cada estación. tide_gauges.py las lee; las mediciones se quedan en las páginas de NOAA de cada estación, a las que enlaza el mapa.",
+  "cadence": "Se añaden estaciones pocas veces (seis desde 2022); la verificación de actualidad lee cada 90 días el total nacional de estaciones de nivel del agua (unidad tide_gauges).",
+  "used_for": "La capa Mareógrafos del mapa (tide_gauges.geojson): dónde mide NOAA el nivel del mar alrededor de Puerto Rico, desde cuándo y si predice mareas allí.",
+  "terms_note": "Las estaciones más recientes (desde 2022) tienen un registro demasiado corto para predecir mareas o calcular la tendencia del nivel del mar.",
+  "_en": {
+   "access": "1e96ca00",
+   "cadence": "2b7c24cc",
+   "used_for": "ae77b4db",
+   "terms_note": "d82d426c"
+  }
+ },
+ "epa_airdata": {
+  "access": "Archivos zip anuales, sin clave: annual_conc_by_monitor_AAAA.zip (una fila por monitor, contaminante y norma) y annual_aqi_by_county_AAAA.zip (días en cada categoría del AQI por condado). air_quality.py lee los últimos cinco años completos y conserva las filas de Puerto Rico: 16 lugares de monitoreo en 12 municipios para 2021-2025.",
+  "cadence": "La EPA regenera los archivos cerca de dos veces al año y revisa el año más reciente a medida que las agencias certifican sus datos; la verificación de actualidad busca un año nuevo cada 30 días (unidad air_quality).",
+  "used_for": "La capa Monitores de calidad del aire del mapa (air_monitors.geojson): dónde se mide la contaminación del aire en Puerto Rico, el promedio anual más reciente de PM2.5 y las horas altas de SO2, y los días de aire bueno, moderado y dañino del municipio.",
+  "terms_note": "Monitores operados por el Departamento de Recursos Naturales y Ambientales: solo 12 municipios tuvieron uno en 2021-2025, así que un municipio sin punto no tiene medición, lo que no quiere decir que su aire esté limpio. El archivo del año en curso cubre solo los meses transcurridos y no se usa.",
+  "_en": {
+   "access": "40066f9d",
+   "cadence": "644b5481",
+   "used_for": "4d810050",
+   "terms_note": "f6377b7d"
+  }
+ },
+ "eia_923": {
+  "access": "Un zip por año (sin clave), f923_AAAA.zip (los años anteriores en archive/xls/); eia923.py lee solo la hoja 'Page 1 Puerto Rico' del libro de los anejos 2-5: id y nombre de la planta, combustible informado y la generación neta de cada mes. Nunca guarda el nombre del operador; el libro se borra tras leerlo.",
+  "cadence": "La EIA añade un mes cerca de cada mes (septiembre de 2026 era el más reciente el 2026-12-19) y revisa el año anterior a final una vez al año. La verificación de actualidad lee la página de EIA-923 cada 30 días (unidad eia923).",
+  "used_for": "eia923_pr.json: la generación neta mensual de Puerto Rico por combustible desde 2017, los totales anuales y la proporción renovable, y la generación anual de cada planta; la línea «Generó ... GWh» y el factor de capacidad en la ventana de Plantas de energía (power_plants.geojson: gen, gen_y, cf).",
+  "terms_note": "La EIA dice que los datos de Puerto Rico pueden estar incompletos o tener errores y no son un censo completo de sus plantas: informan las plantas de 1 MW o más, no las placas solares en techos. La planta 99999 es el estimado de la EIA para las plantas que informan una vez al año: está en los totales, no es una planta.",
+  "_en": {
+   "access": "9ff5ab6e",
+   "cadence": "466603b5",
+   "used_for": "494839b5",
+   "terms_note": "6b807f71"
+  }
+ },
+ "college_scorecard": {
+  "access": "Un zip en la página de datos (sin clave; unos 24 MB, un CSV de 100 MB con unas 3,400 columnas, una fila por institución). scorecard.py guarda solo las filas de Puerto Rico y 17 columnas (id, nombre, si opera, estudiantes subgraduados, terminación, retención, proporción con beca Pell, precio neto, costo, ingresos y deuda); el CSV nunca se escribe en disco.",
+  "cadence": "El Departamento rehace el archivo varias veces al año (el más reciente era del 2 de noviembre de 2026 el 2026-12-19). La verificación de actualidad lee la página de datos cada 30 días (unidad scorecard).",
+  "used_for": "scorecard_pr.json: tasas de terminación y retención, proporción con beca Pell, precio neto, costo, mediana de ingresos y mediana de deuda de las instituciones en operación de Puerto Rico; las líneas del College Scorecard en la ventana de Colegios y universidades (colleges.geojson: comp, ret, pell, np, earn, debt).",
+  "terms_note": "La página de datos no indica licencia; los archivos son obra del Departamento de Educación de EE. UU., así que aplica la regla de derechos de autor del Gobierno de EE. UU. (el listado anterior de data.gov daba CC0). Los ingresos y la deuda se cuentan para toda la institución bajo un número de ayuda federal, así que los recintos de una universidad comparten la cifra. El Departamento suprime las cifras de grupos pequeños; el archivo entonces no tiene ninguna.",
+  "_en": {
+   "access": "1d51651d",
+   "cadence": "dd933518",
+   "used_for": "deb72526",
+   "terms_note": "9ae1e67c"
+  }
+ },
+ "nps_stats": {
+  "access": "El servicio web de visitas del NPS (sin clave), una petición para la unidad SAJU desde enero de 1979 hasta el año en curso. nps_visits.py guarda el año, el mes y las visitas recreativas de cada fila.",
+  "cadence": "El NPS añade cada mes unas semanas después de que termina y finaliza el año en la primavera. La verificación de actualidad lee el año más reciente que devuelve el servicio cada 30 días (unidad nps_visits).",
+  "used_for": "nps_visits.json: visitas recreativas mensuales y anuales al Sitio Histórico Nacional de San Juan (El Morro, San Cristóbal y las murallas), de 1979 a 2025.",
+  "terms_note": "El servicio no indica licencia; los conteos son obra del Servicio de Parques Nacionales, así que aplica la regla de derechos de autor del Gobierno de EE. UU. El NPS cuenta visitas, no personas: quien entra a dos fuertes el mismo día puede contar dos veces, y el método de conteo cambió con los años. El Yunque (Servicio Forestal de EE. UU.) y los parques del Gobierno de Puerto Rico no están.",
+  "_en": {
+   "access": "90905f09",
+   "cadence": "9c16db3f",
+   "used_for": "73338c2b",
+   "terms_note": "658835d4"
+  }
+ },
+ "bts_ntm": {
+  "access": "La capa de paradas del National Transit Map, un servicio de ArcGIS (sin clave), consultada para las paradas dentro del recuadro de Puerto Rico, 2,000 a la vez. ntm_stops.py guarda nueve campos (id del operador, id del archivo, id de la parada, nombre, punto, tipo, abordaje en silla de ruedas, fecha de descarga) y publica solo las paradas de los operadores municipales sin archivo en el observatorio.",
+  "cadence": "El BTS recarga los archivos de las agencias varias veces al año (las paradas se descargaron el 2026-09-23). La verificación de actualidad lee la fecha de descarga más reciente cada 90 días (unidad ntm_stops).",
+  "used_for": "La capa del mapa Paradas municipales sin horario (ntm_stops.geojson): 1,554 paradas de 12 servicios municipales que no publican un archivo de horarios propio.",
+  "terms_note": "El National Transit Map tiene lo que las agencias entregaron a la Administración Federal de Tránsito; un servicio puede haber cambiado o dejado de operar desde entonces. Estas paradas no tienen horarios aquí, así que no se cuentan en las medidas de acceso al transporte.",
+  "_en": {
+   "access": "02367f69",
+   "cadence": "7d20622c",
+   "used_for": "dc8ee540",
+   "terms_note": "400e7eee"
+  }
  }
 }

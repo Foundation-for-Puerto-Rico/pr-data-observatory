@@ -5789,13 +5789,134 @@
    },
    "sources": [
     "eia_860m",
-    "osm"
+    "osm",
+    "eia_923"
    ],
    "licence_class": "open-with-conditions",
    "cadence": "monthly",
    "tier": "small",
    "published": "2026-11",
-   "note": "One point per power plant in EIA-860M's Puerto Rico sheets (67 plants with an operating generator in 40 municipios and 1 planned plant, file of September 2026): the plant's name as EIA writes it, type, municipio, GEOID, EIA plant id, main technology, operating nameplate MW without batteries, battery MW and MWh, MW by technology, MW on standby and out of service, operating generators, first and last operating year, MW planned and the earliest expected month, and status. Owner names are never kept (HANDOFF decision 104 (b)). Four built solar plants that EIA does not list yet (not in commercial operation in November 2026) are added from energy_src/plants_added.json with status built: capacity and status from the Energy Bureau's filings and the press, points from their OpenStreetMap outlines (ODbL), so the file carries OpenStreetMap's attribution.",
+   "note": "One point per power plant in EIA-860M's Puerto Rico sheets (67 plants with an operating generator in 40 municipios and 1 planned plant, file of September 2026): the plant's name as EIA writes it, type, municipio, GEOID, EIA plant id, main technology, operating nameplate MW without batteries, battery MW and MWh, MW by technology, MW on standby and out of service, operating generators, first and last operating year, MW planned and the earliest expected month, and status. Owner names are never kept (HANDOFF decision 104 (b)). Four built solar plants that EIA does not list yet (not in commercial operation in November 2026) are added from energy_src/plants_added.json with status built: capacity and status from the Energy Bureau's filings and the press, points from their OpenStreetMap outlines (ODbL), so the file carries OpenStreetMap's attribution. Operating plants listed in EIA-923 carry their net generation of the last whole year (gen, GWh; gen_y) and capacity factor (cf, %), from eia923_pr.json (eia923.py).",
+   "review": []
+  },
+  {
+   "id": "eia923_pr",
+   "file": "eia923_pr.json",
+   "title": {
+    "en": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+    "es": "Generación de electricidad por combustible y por planta, mensual (EIA-923)"
+   },
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "period",
+    "first": 2017,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "eia_923"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Puerto Rico's net generation by fuel each month from January 2017 to the newest month EIA has published (September 2026 on 2026-12-19), the yearly totals and renewable share of each whole year (2017-2025; the months of 2026 are in the monthly series), and each plant's yearly net generation (58 plants). Plants of 1 MW or more; EIA says the data may be incomplete. Built by eia923.py; power_plants.py puts the last whole year in the Power plants pop-up.",
+   "review": []
+  },
+  {
+   "id": "scorecard_pr",
+   "file": "scorecard_pr.json",
+   "title": {
+    "en": "College outcomes and costs by institution (College Scorecard)",
+    "es": "Resultados y costos de las universidades por institución (College Scorecard)"
+   },
+   "domains": [
+    "education"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "snapshot",
+    "first": 2026,
+    "last": 2026
+   },
+   "sources": [
+    "college_scorecard"
+   ],
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The 137 operating institutions of Puerto Rico in the College Scorecard release of 2 November 2026, by IPEDS unitid: name, undergraduates, completion within 150% of the normal time, second-year retention, Pell share, net price, cost of attendance, median earnings 10 years after starting and median debt of those who finished; a suppressed figure is left out. Built by scorecard.py; colleges.py puts six of the figures in the Colleges and universities pop-up.",
+   "review": []
+  },
+  {
+   "id": "nps_visits",
+   "file": "nps_visits.json",
+   "title": {
+    "en": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+    "es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales)"
+   },
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "island",
+    "key": null
+   },
+   "time": {
+    "type": "period",
+    "first": 1979,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "nps_stats"
+   ],
+   "licence_class": "open",
+   "cadence": "monthly",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "Recreation visits of each month from January 1979 to December 2025 at San Juan National Historic Site (El Morro, San Cristóbal and the city walls), and each whole year's total (1,402,132 in 2025). Built by nps_visits.py.",
+   "review": []
+  },
+  {
+   "id": "ntm_stops",
+   "file": "ntm_stops.geojson",
+   "title": {
+    "en": "Municipal bus stops without a timetable (National Transit Map), points",
+    "es": "Paradas municipales sin horario (National Transit Map), puntos"
+   },
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:geoid",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "bts_ntm",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "1,554 stops of the 12 municipal bus and trolley services that publish no timetable feed (Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186 and eight more), from the National Transit Map (stops downloaded 2026-09-23): id, name, op, municipio, geoid, wc. Not counted in the access measures. Built by ntm_stops.py; docs/dx4-point-layers.md.",
    "review": []
   },
   {
@@ -9193,13 +9314,14 @@
    },
    "sources": [
     "urban_ipeds",
+    "college_scorecard",
     "census_tiger"
    ],
    "licence_class": "open-with-conditions",
    "cadence": "annual",
    "tier": "small",
    "published": "2026-12",
-   "note": "One point per active campus of the IPEDS directory of 2025 (123), at the point NCES publishes: name, type (control and level), municipio, geoid, students (undergraduate and graduate students in the fall of 2024, the newest fall enrollment; 168,847 in all), c (pub, np, fp), lv (4, 2, 1), deg, system and id (IPEDS unitid). Not in the file: 3 administrative offices of a system and 5 institutions IPEDS marks as not active. No address, telephone, administrator or web address. Built by colleges.py; docs/colleges.md.",
+   "note": "One point per active campus of the IPEDS directory of 2025 (123), at the point NCES publishes: name, type (control and level), municipio, geoid, students (undergraduate and graduate students in the fall of 2024, the newest fall enrollment; 168,847 in all), c (pub, np, fp), lv (4, 2, 1), deg, system and id (IPEDS unitid). Not in the file: 3 administrative offices of a system and 5 institutions IPEDS marks as not active. No address, telephone, administrator or web address. From the College Scorecard (scorecard_pr.json): comp, ret, pell, np, earn and debt for 115 campuses. Built by colleges.py; docs/colleges.md.",
    "review": []
   },
   {
@@ -9589,6 +9711,161 @@
     }
    ],
    "note": "Roadmap area 2 pilot (docs/plans.md). One record per action, project or program of public plans (six in December 2026: four municipal hazard mitigation plans, the state hazard mitigation plan and the 2018 recovery plan), as each plan states it: status and its date, priority, estimated cost in dollars of the plan's year, funding sought, lead, places (municipio and barrio GEOIDs; island-wide items have none) and the page, table and a short quote where the plan says it. Drafted with AI assistance; every quote and cost was found on its page by tools/plans/verify.py; items carry reviewed=false until a person reads them against the page. Costs of different plans are never added. Built by plans.py."
+  },
+  {
+   "id": "tide_gauges",
+   "file": "tide_gauges.geojson",
+   "title": {
+    "en": "Tide gauges: NOAA water-level stations, points",
+    "es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos"
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "noaa_coops",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "13 stations on 2026-12-19: id, name, municipio (by the 2020 Census outline, or the nearest for a gauge at sea), k (T tide predictions, W water level only) and the year established. Built by tide_gauges.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "air_monitors",
+   "file": "air_monitors.geojson",
+   "title": {
+    "en": "Air quality monitors: EPA AirData monitoring sites, points",
+    "es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos"
+   },
+   "domains": [
+    "hazards",
+    "health",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "epa_airdata",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "16 sites in 12 municipios that reported a criteria pollutant in 2021-2025: id, municipio, pollutants measured, the latest yearly PM2.5 mean and SO2 99th percentile with their years and completeness, and the municipio's AQI days. Built by air_quality.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "antenna_towers",
+   "file": "antenna_towers.geojson",
+   "title": {
+    "en": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points",
+    "es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos"
+   },
+   "domains": [
+    "infrastructure"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "fcc_asr",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "768 constructed structures in the FCC file of 2026-12-13: registration number, municipio (by the 2020 Census outline), class of structure and the FCC's code, height above the ground and ground elevation (m), year built. No owners, contacts or addresses. Built by antenna_towers.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "wind_turbines",
+   "file": "wind_turbines.geojson",
+   "title": {
+    "en": "Wind turbines of the US Wind Turbine Database, points",
+    "es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos"
+   },
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usgs_uswtdb",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "63 turbines in 5 projects on 2026-12-19 (128.5 MW): project, municipio (by the 2020 Census outline), year online, capacity (kW), hub height, rotor diameter and total height (m), maker and model, the project's turbines and MW, location confidence and image date, repowering. Built by wind_turbines.py; docs/dx4-point-layers.md.",
+   "review": []
+  },
+  {
+   "id": "pep_age_series",
+   "file": "pep_age_series.json",
+   "title": {
+    "en": "Population by age group, yearly estimates 2010-2025, by municipio",
+    "es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "vintage",
+    "first": 2010,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "domains": [
+    "population"
+   ],
+   "sources": [
+    "census_pep"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "15 series for the 78 municipios and Puerto Rico (the key list ends with 72), 1 July of each year 2010-2025: people and share of residents under 5, 5-17, 18-24, 25-44, 45-64, 65 and over and 85 and over, and the median age (Puerto Rico's computed from five-year groups). 2010-2019 from Vintage 2020, 2020-2025 from Vintage 2025. Built by pep_age.py (roadmap DX-4, wanted row pop-estimates)."
   }
  ]
 }

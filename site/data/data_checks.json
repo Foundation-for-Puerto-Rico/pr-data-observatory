@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-17",
- "series": 724,
+ "changed": "2026-12-19",
+ "series": 746,
  "places": 79,
  "rules": [
   {
@@ -1679,8 +1679,8 @@
   }
  ],
  "facts": {
-  "facts": 1029,
-  "agree": 1029,
+  "facts": 1059,
+  "agree": 1059,
   "topics": [
    {
     "id": "population",
@@ -1688,9 +1688,9 @@
      "es": "Población y hogares",
      "en": "Population and households"
     },
-    "series": 42,
-    "facts": 35,
-    "no_figure": 7,
+    "series": 62,
+    "facts": 48,
+    "no_figure": 14,
     "done": "2026-12-05"
    },
    {
@@ -1743,8 +1743,8 @@
      "es": "Educación",
      "en": "Education"
     },
-    "series": 31,
-    "facts": 31,
+    "series": 33,
+    "facts": 33,
     "no_figure": 0,
     "done": "2026-12-08"
    },
@@ -3564,6 +3564,55 @@
     "why": {
      "en": "The maps give a class per 10 m pixel, not shares by area; the observatory counts the pixels by barrio (landcover.py). No publisher states the result.",
      "es": "Los mapas dan una clase por píxel de 10 m, no proporciones por área; el observatorio cuenta los píxeles por barrio (landcover.py). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Population by age, yearly estimates: shares of residents (7 series)",
+     "es": "Población por edad, estimados anuales: proporciones de los residentes (7 series)"
+    },
+    "series": [
+     "pep_age0to4_pct",
+     "pep_age5to17_pct",
+     "pep_age18to24_pct",
+     "pep_age25to44_pct",
+     "pep_age45to64_pct",
+     "pep_age65plus_pct",
+     "pep_age85plus_pct"
+    ],
+    "labels": [
+     {
+      "en": "Children under 5 (estimate, % of residents)",
+      "es": "Niños menores de 5 años (estimado, % de los residentes)"
+     },
+     {
+      "en": "Children 5 to 17 (estimate, % of residents)",
+      "es": "Niños y jóvenes de 5 a 17 años (estimado, % de los residentes)"
+     },
+     {
+      "en": "Young adults 18 to 24 (estimate, % of residents)",
+      "es": "Jóvenes adultos de 18 a 24 años (estimado, % de los residentes)"
+     },
+     {
+      "en": "Adults 25 to 44 (estimate, % of residents)",
+      "es": "Adultos de 25 a 44 años (estimado, % de los residentes)"
+     },
+     {
+      "en": "Adults 45 to 64 (estimate, % of residents)",
+      "es": "Adultos de 45 a 64 años (estimado, % de los residentes)"
+     },
+     {
+      "en": "People 65 and over (estimate, % of residents)",
+      "es": "Personas de 65 años o más (estimado, % de los residentes)"
+     },
+     {
+      "en": "People 85 and over (estimate, % of residents)",
+      "es": "Personas de 85 años o más (estimado, % de los residentes)"
+     }
+    ],
+    "why": {
+     "en": "Each share is a group's count divided by the municipio's residents, both from the Census Bureau's files (pep_age.py); the counts have their facts. The Bureau publishes no shares by municipio in these files.",
+     "es": "Cada proporción es el conteo de un grupo dividido entre los residentes del municipio, ambos de los archivos del Negociado del Censo (pep_age.py); los conteos tienen sus datos de la fuente. El Negociado no publica proporciones por municipio en estos archivos."
     }
    }
   ]

@@ -1676,5 +1676,461 @@
       ]
     },
     "added": "2026-10-18"
+  },
+  {
+    "id": "population.acs_graduate_pct",
+    "ask": {
+      "en": [
+        "graduate degree",
+        "masters degree",
+        "doctorate",
+        "advanced degree"
+      ],
+      "es": [
+        "maestria",
+        "doctorado",
+        "grado graduado",
+        "estudios graduados"
+      ]
+    },
+    "name": "Adults 25+ with a graduate or professional degree, % of adults 25+",
+    "domain": "education",
+    "domains": [
+      "education",
+      "population"
+    ],
+    "group": "Education level",
+    "kind": "variable",
+    "plain": "Out of every 100 adults 25 and older, how many have a master's, a professional school degree (such as law or medicine) or a doctorate.",
+    "definition": "Adults 25 and older whose highest degree is a master's, a professional school degree or a doctorate, divided by all adults 25 and older (table B15002: cells 016-018 and 033-035, men and women, over cell 001), in percent.",
+    "unit": "% of adults 25+",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B15002 (Sex by Educational Attainment for the Population 25 Years and Over) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by adding the six cells of a master's, professional school or doctorate degree (016 to 018 and 033 to 035) and dividing by the total (001). The same arithmetic makes the value for a municipality. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B15002 (Sex by Educational Attainment for the Population 25 Years and Over), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B15002.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 8.7% (margin ±0.16) for Puerto Rico, against 7.8% in 2017-2021. Lowest: Las Marías (2.2%), Culebra (2.6%) and Comerío (2.9%); highest: Guaynabo (20.5%), San Juan (17.0%) and Dorado (12.7%).",
+    "caveats": [
+      "Below the municipality the share is flagged less reliable for 91% of the barrios and census tracts (2020-2024), so it is published for municipalities only.",
+      "It counts the highest degree, not where it was earned, and includes people who live in Puerto Rico now whatever their age when they studied.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "housing.bachelors_pct",
+      "population.acs_no_hs_pct",
+      "methods.acs_windows"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_graduate_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Education level): shade municipalities by",
+          "href": "index.html#e=acs_graduate_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_private_k12_pct",
+    "ask": {
+      "en": [
+        "private school",
+        "private schools",
+        "private school students"
+      ],
+      "es": [
+        "escuela privada",
+        "colegios privados",
+        "estudiantes de escuela privada"
+      ]
+    },
+    "name": "Students in kindergarten to 12th grade in private school, % of those students",
+    "domain": "education",
+    "domains": [
+      "education",
+      "population"
+    ],
+    "group": "School enrollment",
+    "kind": "variable",
+    "plain": "Out of every 100 children and young people in kindergarten to 12th grade, how many go to a private school.",
+    "definition": "Students enrolled in kindergarten to 12th grade in a private school, divided by all students enrolled in kindergarten to 12th grade (table B14002: private cells 009, 012, 015, 018, 033, 036, 039, 042 over cells 007, 010, 013, 016, 031, 034, 037, 040), in percent. Home-schooled children count as private.",
+    "unit": "% of students in kindergarten to 12th grade",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B14002 (Sex by School Enrollment by Level of School by Type of School for the Population 3 Years and Over) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by adding the eight cells of private school in kindergarten and grades 1 to 12 and dividing by the eight cells of everyone enrolled in those grades. The same arithmetic makes the value for a municipality. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B14002 (Sex by School Enrollment by Level of School by Type of School for the Population 3 Years and Over), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B14002.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 27.4% (margin ±0.64) for Puerto Rico, against 24.5% in 2017-2021. Lowest: Guayama (2.2%), Arroyo (3.0%) and Naranjito (3.1%); highest: Guaynabo (58.1%), Trujillo Alto (49.9%) and Dorado (47.2%).",
+    "caveats": [
+      "Below the municipality the share is flagged less reliable for 92% of the barrios and 94% of the census tracts (2020-2024), so it is published for municipalities only.",
+      "It is where students who live in the municipality go to school, wherever the school is. The Department of Education's own enrollment counts are a separate dataset (education_series.json: sch_enroll).",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_graduate_pct",
+      "methods.acs_windows"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_private_k12_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · School enrollment): shade municipalities by",
+          "href": "index.html#e=acs_private_k12_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_hispanic_pct",
+    "ask": {
+      "en": [
+        "hispanic",
+        "latino",
+        "hispanic or latino",
+        "ethnicity"
+      ],
+      "es": [
+        "hispano",
+        "latino",
+        "origen hispano",
+        "etnicidad"
+      ]
+    },
+    "name": "Hispanic or Latino people, % of all people",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Race and ethnicity",
+    "kind": "variable",
+    "plain": "Out of every 100 people, how many say they are Hispanic or Latino, of any race.",
+    "definition": "People who report Hispanic or Latino origin, of any race, divided by all people (table B03002: cell 012 over cell 001), in percent.",
+    "unit": "% of people",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B03002 (Hispanic or Latino Origin by Race) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by dividing Hispanic or Latino people (012) by the total (001). The same arithmetic makes the value for a municipality, a barrio, a census tract. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B03002 (Hispanic or Latino Origin by Race), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B03002.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 99.0% (margin ±0.06) for Puerto Rico, against 98.8% in 2017-2021. Lowest: Culebra (93.4%), Rincón (95.4%) and Vieques (95.9%); highest: Morovis (100.0%), Comerío (100.0%) and Canóvanas (99.9%). In 2020-2024 the margin of error is above 30% of the estimate (the map hatches such values and the CSV by area marks them as less reliable) for 0% of municipalities, 5% of barrios and 4% of census tracts that have a value.",
+    "caveats": [
+      "Hispanic or Latino is an origin, asked separately from race: a Hispanic person can be of any race.",
+      "Below the municipality it is a survey estimate; read it with its margin.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_white_alone_pct",
+      "population.acs_two_or_more_races_pct",
+      "methods.small_area_estimates"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_hispanic_pct",
+        "acs_barrio.json:acs_hispanic_pct",
+        "acs_tract.json:acs_hispanic_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Race and ethnicity): shade municipalities by",
+          "href": "index.html#e=acs_hispanic_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_white_alone_pct",
+    "ask": {
+      "en": [
+        "white",
+        "race",
+        "racial composition"
+      ],
+      "es": [
+        "blanco",
+        "raza",
+        "composicion racial"
+      ]
+    },
+    "name": "People who report White alone, % of all people",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Race and ethnicity",
+    "kind": "variable",
+    "plain": "Out of every 100 people, how many report one race only, White.",
+    "definition": "People who report one race only, White, divided by all people (table B02001: cell 002 over cell 001), in percent.",
+    "unit": "% of people",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B02001 (Race) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by dividing White alone (002) by the total (001). The same arithmetic makes the value for a municipality, a barrio, a census tract. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B02001 (Race), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B02001.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 26.4% (margin ±0.36) for Puerto Rico, against 51.1% in 2017-2021 (much of that change comes from the Census Bureau's 2020 coding change, see caveats). Lowest: Las Piedras (3.6%), Naguabo (4.3%) and Salinas (4.5%); highest: Adjuntas (80.1%), Peñuelas (78.6%) and Moca (76.8%). In 2020-2024 the margin of error is above 30% of the estimate (the map hatches such values and the CSV by area marks them as less reliable) for 12% of municipalities, 68% of barrios and 74% of census tracts that have a value.",
+    "caveats": [
+      "The Census Bureau changed the race question and the coding of written-in answers starting with the 2020 data. Windows up to 2019-2023 mix years coded the old way and the new way; 2020-2024 is the first window entirely in the new coding. Compare places within one window, not windows: much of the change between windows comes from the coding.",
+      "Race is what each person reports. A written-in answer that names none of the listed races (a nationality, for example) is coded as Some Other Race, alone or with another race, so how people write their answer and how it is coded can move large shares between categories, between places and between windows.",
+      "Below the municipality most race shares are rough survey estimates: they are published for barrios and census tracts by the project lead's choice (2026-12-19), each flagged where its margin is wide. Read them with their margins; see methods.small_area_estimates.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_two_or_more_races_pct",
+      "population.acs_other_race_alone_pct",
+      "population.acs_hispanic_pct",
+      "methods.small_area_estimates",
+      "measures.margin_of_error"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_white_alone_pct",
+        "acs_barrio.json:acs_white_alone_pct",
+        "acs_tract.json:acs_white_alone_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Race and ethnicity): shade municipalities by",
+          "href": "index.html#e=acs_white_alone_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_black_alone_pct",
+    "ask": {
+      "en": [
+        "black",
+        "african american",
+        "afro puerto rican",
+        "race"
+      ],
+      "es": [
+        "negro",
+        "afrodescendiente",
+        "afropuertorriqueño",
+        "raza"
+      ]
+    },
+    "name": "People who report Black or African American alone, % of all people",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Race and ethnicity",
+    "kind": "variable",
+    "plain": "Out of every 100 people, how many report one race only, Black or African American.",
+    "definition": "People who report one race only, Black or African American, divided by all people (table B02001: cell 003 over cell 001), in percent.",
+    "unit": "% of people",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B02001 (Race) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by dividing Black or African American alone (003) by the total (001). The same arithmetic makes the value for a municipality, a barrio, a census tract. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B02001 (Race), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B02001.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 5.9% (margin ±0.18) for Puerto Rico, against 10.0% in 2017-2021 (much of that change comes from the Census Bureau's 2020 coding change, see caveats). Lowest: Culebra (0.0%), Maricao (0.0%) and Naguabo (0.9%); highest: Loíza (34.2%), Arroyo (16.4%) and Juncos (15.7%). In 2020-2024 the margin of error is above 30% of the estimate (the map hatches such values and the CSV by area marks them as less reliable) for 65% of municipalities, 97% of barrios and more than 99% of census tracts that have a value.",
+    "caveats": [
+      "The Census Bureau changed the race question and the coding of written-in answers starting with the 2020 data. Windows up to 2019-2023 mix years coded the old way and the new way; 2020-2024 is the first window entirely in the new coding. Compare places within one window, not windows: much of the change between windows comes from the coding.",
+      "Race is what each person reports. A written-in answer that names none of the listed races (a nationality, for example) is coded as Some Other Race, alone or with another race, so how people write their answer and how it is coded can move large shares between categories, between places and between windows.",
+      "Below the municipality most race shares are rough survey estimates: they are published for barrios and census tracts by the project lead's choice (2026-12-19), each flagged where its margin is wide. Read them with their margins; see methods.small_area_estimates.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_two_or_more_races_pct",
+      "population.acs_white_alone_pct",
+      "methods.small_area_estimates",
+      "measures.margin_of_error"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_black_alone_pct",
+        "acs_barrio.json:acs_black_alone_pct",
+        "acs_tract.json:acs_black_alone_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Race and ethnicity): shade municipalities by",
+          "href": "index.html#e=acs_black_alone_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_other_race_alone_pct",
+    "ask": {
+      "en": [
+        "some other race",
+        "other race",
+        "race"
+      ],
+      "es": [
+        "otra raza",
+        "alguna otra raza",
+        "raza"
+      ]
+    },
+    "name": "People who report Some Other Race alone, % of all people",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Race and ethnicity",
+    "kind": "variable",
+    "plain": "Out of every 100 people, how many report one race only, Some Other Race: the answer when none of the listed races fits.",
+    "definition": "People who report one race only, Some Other Race, divided by all people (table B02001: cell 007 over cell 001), in percent.",
+    "unit": "% of people",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B02001 (Race) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by dividing Some Other Race alone (007) by the total (001). The same arithmetic makes the value for a municipality, a barrio, a census tract. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B02001 (Race), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B02001.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 30.6% (margin ±0.35) for Puerto Rico, against 21.6% in 2017-2021 (much of that change comes from the Census Bureau's 2020 coding change, see caveats). Lowest: Juana Díaz (4.1%), Aguada (4.5%) and Santa Isabel (4.7%); highest: Las Piedras (92.3%), Culebra (90.5%) and Yabucoa (88.7%). In 2020-2024 the margin of error is above 30% of the estimate (the map hatches such values and the CSV by area marks them as less reliable) for 9% of municipalities, 75% of barrios and 67% of census tracts that have a value.",
+    "caveats": [
+      "The Census Bureau changed the race question and the coding of written-in answers starting with the 2020 data. Windows up to 2019-2023 mix years coded the old way and the new way; 2020-2024 is the first window entirely in the new coding. Compare places within one window, not windows: much of the change between windows comes from the coding.",
+      "Race is what each person reports. A written-in answer that names none of the listed races (a nationality, for example) is coded as Some Other Race, alone or with another race, so how people write their answer and how it is coded can move large shares between categories, between places and between windows.",
+      "Below the municipality most race shares are rough survey estimates: they are published for barrios and census tracts by the project lead's choice (2026-12-19), each flagged where its margin is wide. Read them with their margins; see methods.small_area_estimates.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_two_or_more_races_pct",
+      "population.acs_white_alone_pct",
+      "methods.small_area_estimates",
+      "measures.margin_of_error"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_other_race_alone_pct",
+        "acs_barrio.json:acs_other_race_alone_pct",
+        "acs_tract.json:acs_other_race_alone_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Race and ethnicity): shade municipalities by",
+          "href": "index.html#e=acs_other_race_alone_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
+  },
+  {
+    "id": "population.acs_two_or_more_races_pct",
+    "ask": {
+      "en": [
+        "two or more races",
+        "multiracial",
+        "mixed race",
+        "race"
+      ],
+      "es": [
+        "dos o mas razas",
+        "multirracial",
+        "mestizo",
+        "raza"
+      ]
+    },
+    "name": "People who report two or more races, % of all people",
+    "domain": "population",
+    "domains": [
+      "population"
+    ],
+    "group": "Race and ethnicity",
+    "kind": "variable",
+    "plain": "Out of every 100 people, how many report two or more races.",
+    "definition": "People who report two or more races, divided by all people (table B02001: cell 008 over cell 001), in percent.",
+    "unit": "% of people",
+    "value_type": "rate",
+    "geography": "78 municipalities and Puerto Rico; also 901 barrios and 981 census tracts (not published for block groups)",
+    "coverage": {
+      "timeline": "five-year window",
+      "first": 2021,
+      "last": 2024,
+      "frequency": "Four windows, 2017-2021 to 2020-2024, labeled by their last year (2021 to 2024). They share years, so the change from one window to the next is not a trend. Rebuilt with each snapshot (python small_area.py), which adds a window when the Census Bureau publishes one."
+    },
+    "method": "The observatory reads table B02001 (Race) of the Census Bureau's American Community Survey (ACS) 5-year files, for each of the four five-year windows, and works the value out by dividing Two or More Races (008) by the total (001). The same arithmetic makes the value for a municipality, a barrio, a census tract. The margin of error follows the Census Bureau's formulas: the margin of a sum is the square root of the sum of the squares of the margins of its cells, and a share uses the Bureau's proportion formula. A total that the Census Bureau controls to its own estimate has no margin; the observatory gives it a margin of zero, as the Bureau says may be done, so a share of it keeps the margin of its numerator. A cell the Census Bureau leaves empty gives no value, never a zero. A share whose margin works out to zero (a share of exactly 100%, for example) is published without a margin. The Puerto Rico value is the Census Bureau's own island row. The code is small_area.py in the project's repository.",
+    "sources": [
+      "acs5"
+    ],
+    "source_detail": "ACS 5-year table B02001 (Race), table-based summary files, https://www2.census.gov/programs-surveys/acs/summary_file/{vintage}/table-based-SF/data/5YRData/ (vintages 2021 to 2024). The cells used are checked against the Census Bureau's own labels, https://api.census.gov/data/{vintage}/acs/acs5/groups/B02001.json, in every vintage at every build.",
+    "how_to_read": "In 2020-2024, 36.7% (margin ±0.34) for Puerto Rico, against 16.9% in 2017-2021 (much of that change comes from the Census Bureau's 2020 coding change, see caveats). Lowest: Las Piedras (2.7%), Culebra (3.2%) and Yabucoa (4.2%); highest: Aibonito (86.2%), Coamo (86.2%) and Salinas (85.5%). In 2020-2024 the margin of error is above 30% of the estimate (the map hatches such values and the CSV by area marks them as less reliable) for 14% of municipalities, 64% of barrios and 49% of census tracts that have a value.",
+    "caveats": [
+      "The Census Bureau changed the race question and the coding of written-in answers starting with the 2020 data. Windows up to 2019-2023 mix years coded the old way and the new way; 2020-2024 is the first window entirely in the new coding. Compare places within one window, not windows: much of the change between windows comes from the coding.",
+      "Race is what each person reports. A written-in answer that names none of the listed races (a nationality, for example) is coded as Some Other Race, alone or with another race, so how people write their answer and how it is coded can move large shares between categories, between places and between windows.",
+      "Below the municipality most race shares are rough survey estimates: they are published for barrios and census tracts by the project lead's choice (2026-12-19), each flagged where its margin is wide. Read them with their margins; see methods.small_area_estimates.",
+      "Adjacent five-year windows share four of their five years, so a change from one window to the next is not a trend to read closely."
+    ],
+    "see_also": [
+      "population.acs_other_race_alone_pct",
+      "population.acs_white_alone_pct",
+      "population.acs_hispanic_pct",
+      "methods.small_area_estimates",
+      "measures.margin_of_error"
+    ],
+    "where": {
+      "files": [
+        "population_series.json:acs_two_or_more_races_pct",
+        "acs_barrio.json:acs_two_or_more_races_pct",
+        "acs_tract.json:acs_two_or_more_races_pct"
+      ],
+      "view": [
+        {
+          "label": "Map, Analysis tab (group Population · Race and ethnicity): shade municipalities by",
+          "href": "index.html#e=acs_two_or_more_races_pct.f"
+        }
+      ]
+    },
+    "added": "2026-12-19"
   }
 ]

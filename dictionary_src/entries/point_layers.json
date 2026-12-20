@@ -65,7 +65,7 @@
     ],
     "group": "Education layers",
     "plain": "A map layer of the college and university campuses that report to the National Center for Education Statistics, each circle sized by its students in the fall and colored by who controls the institution.",
-    "definition": "colleges.geojson: one point per active campus of the IPEDS directory (123 in the directory of 2025), with name, type (control and level), municipio and geoid (its 5-digit Census code), students (undergraduate and graduate students in the fall of 2024), c (pub public, np private nonprofit, fp private for-profit), lv (4 four years or more, 2 two years, 1 less than two years), deg (grants degrees), system (the university system IPEDS names) and id (IPEDS unitid).",
+    "definition": "colleges.geojson: one point per active campus of the IPEDS directory (123 in the directory of 2025), with name, type (control and level), municipio and geoid (its 5-digit Census code), students (undergraduate and graduate students in the fall of 2024), c (pub public, np private nonprofit, fp private for-profit), lv (4 four years or more, 2 two years, 1 less than two years), deg (grants degrees), system (the university system IPEDS names) and id (IPEDS unitid). From the College Scorecard (scorecard_pr.json), when it has the figure: comp (% who finished within 150% of the normal time), ret (% who came back for a second year), pell (% of undergraduates with a Pell grant), np (average yearly net price, $), earn (median earnings 10 years after starting, $) and debt (median federal loan debt of those who finished, $).",
     "geography": "Puerto Rico",
     "coverage": {
       "timeline": "snapshot",
@@ -76,6 +76,7 @@
     "method": "colleges.py asks the Urban Institute's Education Data API which years it holds, reads the newest IPEDS directory and the newest fall enrollment for Puerto Rico, and adds each campus's undergraduate and graduate students. It leaves out the administrative offices of a system and the institutions IPEDS marks as not active, and keeps no contact field. Each campus is placed in the municipio IPEDS gives when the point lies in or within 1 km of it, else in the municipio that holds the point. The 2D map and the 3D view draw the file from core/facilities.js.",
     "sources": [
       "urban_ipeds",
+      "college_scorecard",
       "census_tiger"
     ],
     "source_detail": "NCES IPEDS directory of 2025 and fall enrollment of 2024, through the Urban Institute Education Data API, read 2026-12-14.",
@@ -87,7 +88,8 @@
       "Institutions that do not take part in federal student aid need not report to IPEDS and may be missing."
     ],
     "see_also": [
-      "layers.public_schools"
+      "layers.public_schools",
+      "education.scorecard"
     ],
     "where": {
       "files": [

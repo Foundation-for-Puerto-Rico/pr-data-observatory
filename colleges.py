@@ -3,6 +3,7 @@
     python colleges.py            # read the newest IPEDS years if cache/colleges/ is empty, then build the layer
     python colleges.py --refresh  # look for a newer year and read it again
     python colleges.py --check    # rebuild from the cache and exit 1 when the published file is not what it gives (no network, nothing written)
+    python colleges.py --scorecard  # put the newest College Scorecard figures (site/data/scorecard_pr.json) in the published file, with no other change
 
 The source: NCES's Integrated Postsecondary Education Data System (IPEDS), its directory of institutions and its fall enrollment, read through the Urban
 Institute's Education Data API (ODC-By 1.0; the NCES data are US federal, public domain). They are the endpoints education_series.py counts by municipio.
@@ -12,6 +13,9 @@ enrollment of the same year, so the layer draws the newest directory and sizes e
 Writes site/data/colleges.geojson, one point per active campus: name, type, municipio, geoid, students (undergraduate and graduate students in the fall of
 the notes' fall_year; absent when the campus reported none or is new in the directory), c (control: "pub" public, "np" private nonprofit, "fp" private for-profit), lv (4 four years or more,
 2 two years, 1 less than two years), deg (true when it grants degrees), system (the university system IPEDS names, when there is one) and id (IPEDS unitid).
+From the College Scorecard (site/data/scorecard_pr.json, which scorecard.py writes), when it has the figure for the campus: comp (% who finished within
+150% of the normal time), ret (% who came back for a second year), pell (% of undergraduates with a Pell grant), np (average yearly net price, $),
+earn (median earnings 10 years after starting, $) and debt (median federal loan debt of those who finished, $).
 
 Not in the file: administrative offices of a system (IPEDS sector 0), campuses IPEDS marks as no longer active, and every contact field (address, telephone,
 the chief administrator's name and title, web addresses, tax number), which never reach the cache. docs/colleges.md has the details.
@@ -32,6 +36,8 @@ import housing_series as hs
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "colleges"
 OUT_LAYER = hs.OUT / "colleges.geojson"
+SCORECARD = hs.OUT / "scorecard_pr.json"
+SC_KEYS = ("comp", "ret", "pell", "np", "earn", "debt")
 API = "https://educationdata.urban.org/api/v1/college-university/ipeds/"
 ENDPOINTS = "https://educationdata.urban.org/api/v1/api-endpoints/"   # the API's list of endpoints, with the years each one has
 FALL = "fall-enrollment/{y}/{lvl}/race/sex/?fips=72&race=99&sex=99&ftpt=99&degree_seeking=99&class_level=99"   # each institution's total, as education_series.py asks for it
@@ -161,8 +167,36 @@ def assemble(src):
             "features": sorted(feats, key=lambda x: (-(x["properties"].get("students") or 0), x["properties"]["name"] or ""))}   # largest first: small circles are drawn on top
 
 
+def with_scorecard(layer):
+    """Add the College Scorecard figures (SC_KEYS) to each campus it lists (in place) and its release to the notes; a campus it does not list keeps none."""
+    layer["notes"].pop("scorecard", None)
+    if not SCORECARD.exists():
+        return
+    doc = json.loads(SCORECARD.read_text(encoding="utf-8"))
+    sc = doc["institutions"]
+    layer["notes"]["scorecard"] = doc["vintage"]
+    for f in layer["features"]:
+        p = f["properties"]
+        for k in SC_KEYS:
+            p.pop(k, None)
+        row = sc.get(p.get("id") or "")
+        if row:
+            p.update({k: row[k] for k in SC_KEYS if k in row})
+
+
+def scorecard():
+    """--scorecard: the published file with the newest College Scorecard figures and nothing else changed."""
+    d = json.loads(OUT_LAYER.read_text(encoding="utf-8"))
+    with_scorecard(d)
+    OUT_LAYER.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    n = sum(1 for f in d["features"] if any(k in f["properties"] for k in SC_KEYS))
+    log(f"colleges.geojson: College Scorecard figures for {n} campuses")
+    return 0
+
+
 def build(refresh=False, check=False):
     layer = assemble(source(refresh and not check, offline=check))
+    with_scorecard(layer)
     n = layer["notes"]
     log(f"colleges: {n['campuses']} active campuses in the {n['year']} directory with {n['students']:,} students in the fall of {n['fall_year']}")
     if check:
@@ -180,4 +214,4 @@ def build(refresh=False, check=False):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))
+    raise SystemExit(scorecard() if "--scorecard" in sys.argv else build("--refresh" in sys.argv, "--check" in sys.argv))
