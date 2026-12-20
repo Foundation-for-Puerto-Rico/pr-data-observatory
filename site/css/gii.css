@@ -61,10 +61,30 @@ details.gp-pillar, details.gp-sub, details.gp-ind { margin: 0; }
 .gp-st.renamed { background: var(--tint-blue-bg); color: var(--tint-blue-fg); }
 .gp-st.redefined { background: var(--tint-yellow-bg); color: var(--tint-yellow-fg); }
 .gp-st.dropped { background: var(--tint-red-bg); color: var(--tint-red-fg); }
-.gp-key { font-size: 12.5px; line-height: 1.5; color: var(--color-text); background: var(--ws-n-paper); border-radius: 8px; padding: 8px 12px; margin: 0 0 12px; }
-.gp-key p { margin: 2px 0; }
-.gp-key > p > span { margin-right: 12px; white-space: nowrap; }
-.gp-key .gp-st { margin-right: 2px; }
+.gp-profile .gp-ind[hidden], .gp-sub:not(:has(.gp-ind:not([hidden]))), .gp-pillar:not(:has(.gp-ind:not([hidden]))) { display: none; }
+.gp-key { background: var(--tint-gray-bg); color: var(--color-text); border-radius: 14px; padding: 20px; margin: 18px 0; font-size: 14px; line-height: 1.5; }
+.gp-guide { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+.gp-guide > div + div { border-left: 1px solid #8896a666; padding-left: 24px; }
+.gp-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.gp-signs div, .gp-example, #gpStatus { display: flex; align-items: center; gap: 10px; }
+.gp-signs strong { text-align: center; font-size: 15px; min-width: 42px; background: #8882; border-radius: 8px; line-height: 32px; cursor: default; }
+.gp-example { margin: 10px 0; }
+.gp-example strong { font-size: 19px; }
+#gpStatus, #gpMore { border-top: 1px solid #8896a666; padding-top: 16px; margin-top: 16px; flex-wrap: wrap; }
+#gpStatus .gp-st { padding: 5px 10px; font-size: 13px; background-color: #8882; }
+#gpStatus button::after { content: '+'; font-weight: bold; margin-left: 5px; }
+#gpStatus button[aria-expanded=true]::after { content: '−'; }
+#gpStatus button:last-of-type { margin-left: auto; }
+#gpStatus button:first-of-type { background: var(--tint-blue-bg); color: var(--tint-blue-fg); font-weight: bold; }
+#gpNew { flex-basis: 100%; }
+#gpNew details { border-top: 1px solid #8896a644; padding: 9px 0; }
+#gpNew summary { cursor: pointer; }
+@media (max-width: 800px) {
+  .gp-guide { grid-template-columns: 1fr; gap: 16px; }
+  .gp-guide > div + div { border: 0; border-top: 1px solid #8896a666; padding: 16px 0 0; }
+  #gpStatus button:last-of-type { margin-left: 0; }
+}
+@media (max-width: 520px) { .gp-signs { grid-template-columns: 1fr; gap: 8px; } .gp-key { padding: 14px; } }
 .gp-changes > summary { list-style: none; cursor: pointer; display: flex; align-items: center; }
 .gp-changes > summary::-webkit-details-marker { display: none; }
 .gp-changes > summary h2 { margin: 0; flex: 1; }
@@ -113,3 +133,22 @@ details.gp-pillar, details.gp-sub, details.gp-ind { margin: 0; }
   .gp-sub > summary h4 .gp-code { width: auto; margin-right: 4px; }
 }
 @media print { .gp-tools { display: none; } .gp-profile details > .gp-body { display: block; } }
+
+/* Evidence overview: coverage is not a pillar score; distributions keep their own units. */
+.gp-coverage { display: grid; grid-template-columns: minmax(180px, 1fr) 1fr minmax(180px, 1fr); gap: 12px; align-items: center; margin: 12px 0; font-size: 14px; }
+.gp-coverage meter { width: 100%; height: 20px; }
+.gp-coverage meter::-webkit-meter-optimum-value { background: #526778; }
+.gp-coverage meter::-moz-meter-bar { background: #526778; }
+.gp-benchmarks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.gp-benchmark { border: 1px solid #c9ced8; border-radius: 10px; padding: 16px; min-width: 0; }
+.gp-benchmark h4 { margin: 0 0 8px; font-size: 16px; }
+.gp-benchmark p { font-size: 13px; line-height: 1.5; }
+.gp-benchmark dl { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 13px; }
+.gp-benchmark dd { margin: 4px 0; font-variant-numeric: tabular-nums; }
+.gp-distribution { position: relative; height: 36px; margin: 18px 8px; border-bottom: 1px solid #677384; }
+.gp-band { position: absolute; top: 10px; height: 16px; background: #d2e2eb; border: 1px solid #526778; }
+.gp-median { position: absolute; top: 5px; height: 26px; border-left: 2px solid #283848; }
+.gp-dot { position: absolute; top: 11px; width: 14px; height: 14px; transform: translateX(-50%); border-radius: 50%; background: #005b82; border: 2px solid white; box-shadow: 0 0 0 1px #005b82; }
+.gp-comparison-note { border-left: 3px solid #846315; padding-left: 10px; }
+@media (max-width: 760px) { .gp-benchmarks { grid-template-columns: 1fr; } .gp-coverage { grid-template-columns: 1fr; gap: 4px; } }
+@media print { .gp-benchmark { break-inside: avoid; } }
