@@ -45,8 +45,26 @@ def paragraph(en, spanish, *refs):
         cite(*refs)
 
 
+icons = {
+    'jobs': 'M3 7h18v14H3z M8 7V3h8v4 M3 12l9 2 9-2 M12 12v4',
+    'pay': 'M2 5h20v14H2z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M5 12h1 M18 12h1',
+    'homes': 'M2 11 12 2l10 9 M5 9v12h5v-7h4v7h5V9',
+    'people': 'M3 6h16l-4-4 M19 6l-4 4 M21 18H5l4-4 M5 18l4 4',
+    'ownership': 'M3 10l2-7h14l2 7 M3 10q3 5 6 0 3 5 6 0 3 5 6 0 M5 12v9h14v-9 M10 21v-6h4v6',
+    'tax': 'M5 2h14v20l-3-2-4 2-4-2-3 2z M9 7h6 M9 11h6 M9 15h3',
+    'giving': 'M12 21 3 12C-2 5 7-2 12 6 17-2 26 5 21 12Z',
+    'impact': 'M12 3v18 M6 21h12 M3 6h18 M6 6l-4 9h8z M18 6l-4 9h8z',
+}
+
+
+def glyph(key):
+    return ('<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="{icons[key]}"/></svg>')
+
+
 def section(anchor, en, spanish):
-    parts.append(f'</section><section id="{anchor}"><h2>{tr(en, spanish)}</h2>')
+    mark = '<div class="topic-icon">'+glyph(anchor)+'</div>' if anchor in icons else ''
+    parts.append(f'</section><section id="{anchor}">{mark}<h2>{tr(en, spanish)}</h2>')
 
 
 def chart(measure, en, spanish):
@@ -54,11 +72,13 @@ def chart(measure, en, spanish):
     assert [r['year'] for r in series] == data['years']
     high = max(r['value'] for r in series)
     parts.append('<figure><figcaption>' + tr(en, spanish) + '</figcaption>')
+    parts.append('<div class="years">')
     for r in series:
         year, value = r['year'], r['value']
         unit = '$' if r['unit'] == 'USD' else ''
-        parts.append(f'<div class="pair"><span>{year}</span><strong>{unit}{value:,}</strong></div>'
-                     f'<div aria-hidden="true" class="track"><i style="width:{value/high:.5%}"></i></div>')
+        parts.append(f'<div class="column"><strong>{unit}{value:,}</strong>'
+                     f'<i aria-hidden="true" style="height:{value/high:.5%}"></i><span>{year}</span></div>')
+    parts.append('</div>')
     parts.append(f'<a class="ref" href="{series[0]["source"]}">DDEC · {series[0]["source_locator"]}</a></figure>')
 
 
@@ -71,8 +91,8 @@ head = head.replace('Prices in Puerto Rico and the United States, a five-year pr
 desc = head.split('name="description" content="')[1].split('"')[0]
 head = head.replace(desc, tr('Jobs, pay, taxes, property purchases and donations under Acts 20, 22 and 60 in Puerto Rico.',
                              'Empleos, salarios, contribuciones, compras de propiedades y donativos bajo las leyes 20, 22 y 60 en Puerto Rico.'))
-head = head.replace('inflation.css?v=4', 'act60.css?v=4').replace('"inflation"', '"act60"')
-head = head.replace('i18n.js?v=76', 'i18n.js?v=80')
+head = head.replace('inflation.css?v=4', 'act60.css?v=5').replace('"inflation"', '"act60"')
+head = head.replace('i18n.js?v=76', 'i18n.js?v=81')
 parts.append(head)
 for anchor, en, spanish in [('headline','Overview','Resumen'),('jobs','1 · Jobs','1 · Empleo'),
                             ('pay','2 · Wages','2 · Salarios'),('homes','3 · Housing','3 · Vivienda'),
@@ -91,18 +111,29 @@ assert tuple(map(sum,zip(*(row[1:] for row in approvals)))) == (3672,4050)
 paragraph('In 2025, Puerto Rico approved 1,452 new decrees across two Act 60 programs. Export services accounted for 1,065 approvals, the highest annual count since 2020. Individual investors accounted for 387.',
           'En 2025, Puerto Rico aprobó 1,452 decretos nuevos entre dos programas de la Ley 60. La exportación de servicios alcanzó su cifra anual más alta desde 2020 con 1,065 aprobaciones. Los inversionistas individuales recibieron 387.')
 parts.append('<h2>'+tr('New decrees approved by calendar year','Decretos nuevos aprobados por año natural')+'</h2>')
+parts.append('<div class="series-key"><span>'+tr('Export services','Exportación de servicios')+'</span><span>'+
+             tr('Individual investors','Inversionistas individuales')+'</span></div>')
+ceiling = max(x+y for _, x, y in approvals)
+parts.append('<div class="years approvals">')
+for year, export, investor in approvals:
+    partial = ' partial' if year == 2026 else ''
+    parts.append(f'<div class="column{partial}"><strong>{export+investor:,}</strong>'
+                 f'<i aria-hidden="true" class="investor" style="height:{investor/ceiling:.5%}"></i>'
+                 f'<i aria-hidden="true" style="height:{export/ceiling:.5%}"></i><span>{year}</span></div>')
+parts.append('</div><p class="period">'+tr('2026 covers January through July only.','2026 incluye solo enero a julio.')+'</p>')
+parts.append('<details><summary>'+tr('Annual totals by program','Totales anuales por programa')+'</summary>')
 parts.append('<table id="approvals"><thead><tr>'+''.join('<th scope="col">'+label+'</th>' for label in
              [tr('Year','Año'),tr('Export services','Exportación de servicios'),tr('Individual investors','Inversionistas individuales'),'Total'])+'</tr></thead><tbody>')
 for year, export, investor in approvals:
     period = '<br>'+tr('Jan–Jul','Ene–jul') if year == 2026 else ''
     parts.append(f'<tr><th scope="row">{year}{period}</th>')
     for count in (export, investor):
-        parts.append(f'<td>{count:,}<i aria-hidden="true" style="width:{count/1250:.2%}"></i></td>')
+        parts.append(f'<td>{count:,}</td>')
     parts.append(f'<td><strong>{export+investor:,}</strong></td></tr>')
-parts.append('</tbody></table>')
+parts.append('</tbody></table></details>')
 cite('DDEC FY 2026|16','DDEC FY 2026|17')
-paragraph('Both columns use the same scale. The 2020 zero covers the Incentives Portal only. Earlier systems still had pending cases. The 2026 figures cover January through July.',
-          'Las barras de ambas columnas usan la misma escala. El cero de 2020 corresponde al Portal de Incentivos. Ese año aún había trámites pendientes en sistemas anteriores. Las cifras de 2026 cubren enero a julio.', 'DDEC 2023–24|33','DDEC 2023–24|34','DDEC FY 2026|16')
+paragraph('The 2020 zero covers the Incentives Portal only. Earlier systems still had pending cases.',
+          'El cero de 2020 corresponde al Portal de Incentivos. Ese año aún había trámites pendientes en sistemas anteriores.', 'DDEC 2023–24|33','DDEC 2023–24|34','DDEC FY 2026|16')
 paragraph('The Department of Economic Development and Commerce (DDEC) counts approvals, including applications filed in earlier years. Recipients must still accept their decrees. The active count also reflects revocations and withdrawals.',
           'El Departamento de Desarrollo Económico y Comercio (DDEC) cuenta las aprobaciones, incluidas las de solicitudes de años anteriores. Tras la aprobación, el beneficiario debe aceptar el decreto. Las revocaciones y renuncias también afectan el total vigente.', 'DDEC FY 2026|11','DDEC 2023–24|35')
 # DDEC annual report, tax years 2023 and 2024. Paired bars share a scale within each row.
@@ -167,8 +198,11 @@ paragraph('Foundation for Puerto Rico (FPR) documented 150 reported purchases at
           'El estudio de vivienda de Foundation for Puerto Rico (FPR) de 2023 documentó 150 compras reportadas en dos rangos de precio de hasta $250,000.', 'FPR 2023|33')
 parts.append('<div class="price-bands">')
 for count, band in [(70, tr('Below $120,000','Menos de $120,000')), (80, '$120,000 – $250,000')]:
-    parts.append(f'<div><strong>{count}</strong><span>{band}</span></div>')
+    parts.append(f'<div><strong>{count}</strong><span>{band}</span><div class="units">'+
+                 glyph('homes')*(count//10)+'</div></div>')
 parts.append('</div>')
+parts.append('<p class="ref">'+tr('Each house represents 10 reported purchases.','Cada casa representa 10 compras reportadas.')+'</p>')
+cite('FPR 2023|33')
 parts.append('<details><summary>'+tr('Price ranges and reporting coverage', 'Rangos de precio y cobertura de los informes')+'</summary>')
 paragraph('FPR reported shares of 13.3% and 15%. The study gives an approximate count of buyers but no exact transaction total for these percentages. A buyer can purchase more than one property.',
           'FPR informó proporciones de 13.3% y 15%. El estudio indica un número aproximado de compradores, pero no precisa el total de transacciones que sirve de base para esos porcentajes. Un comprador puede adquirir varias propiedades.', 'FPR 2023|33')
@@ -227,16 +261,21 @@ paragraph('A share of Puerto Rico’s housing stock and a share of annual neighb
 parts.append('</details>')
 
 section('people','4 · Migration and return to Puerto Rico','4 · Migración y retorno a Puerto Rico')
+parts.append('<div class="spotlight"><div class="dots" aria-hidden="true">'+
+             '<i></i>'*57+'<b></b>'*43+'</div><div><strong>57%</strong>')
 paragraph('Among the 2021 investors whose prior state GAO could identify, 57% came from California, Florida, New York or Texas. About 17% of investor recipients averaged at least $1 million in adjusted gross income over the five years before moving.',
           'Entre los inversionistas de 2021 cuyo estado de procedencia pudo identificar la GAO, el 57% vino de California, Florida, Nueva York o Texas. Cerca del 17% de los beneficiarios promedió al menos $1 millón de ingreso bruto ajustado en los cinco años anteriores a la mudanza.', 'GAO')
+parts.append('</div></div>')
 paragraph('The federal data identify the prior state of residence. They do not distinguish returning residents from first-time arrivals or establish the share of export firms already owned by local residents.',
           'Los datos federales identifican el estado de procedencia. No distinguen a quienes regresaron a Puerto Rico de quienes llegaron por primera vez ni indican qué proporción de las empresas exportadoras ya pertenecía a residentes locales.', 'GAO','DDEC|20')
 
 paragraph('A prior address in a US state can correspond to a first move or a return. Measuring returns attributable to the incentive requires both earlier ties to Puerto Rico and evidence of the reasons for moving.',
           'Una dirección previa en Estados Unidos puede corresponder tanto a una primera mudanza como a un regreso. Para atribuir el retorno al incentivo hacen falta el historial de residencia en Puerto Rico y los motivos de la mudanza.', 'GAO')
 section('ownership','5 · Local business ownership','5 · Empresas de propietarios locales')
+parts.append('<div class="spotlight"><div class="share-ring"><strong>69.6%</strong></div><div>')
 paragraph('In 2024, 69.6% of investor records indicated business activity in Puerto Rico. Investors reported 3,505 businesses. These records describe investor holdings. They do not identify how many export firms belonged to residents before the program.',
           'En 2024, el 69.6% de los registros de inversionistas indicó tener negocios en Puerto Rico. Los inversionistas declararon 3,505 negocios. Este inventario describe sus participaciones y no identifica cuántas empresas exportadoras pertenecían a residentes de Puerto Rico antes de acogerse al programa.', 'DDEC 2023–24|87')
+parts.append('</div></div>')
 compare('Individual investor filings','Informes de inversionistas individuales',[
     ('Cleaned records','Registros depurados',3662,2858,'{:,}'),
     ('Businesses in Puerto Rico','Negocios en Puerto Rico',4098,3505,'{:,}'),
