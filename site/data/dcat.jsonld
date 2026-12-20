@@ -6853,14 +6853,49 @@
       "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
       "https://observatory.foundationpr.org/dictionary.html#src-naguabo_hmp_2021",
       "https://observatory.foundationpr.org/dictionary.html#src-pr_state_hmp_2021",
-      "https://observatory.foundationpr.org/dictionary.html#src-pr_recovery_plan_2018"
+      "https://observatory.foundationpr.org/dictionary.html#src-pr_recovery_plan_2018",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tiburones_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_canona_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_montes_llanos_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_ceiba_carmelita_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_playita_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_juan_asencio_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_el_tuque_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_borinquen_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_limon_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_paso_palma_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_punta_santiago_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_punta_tuna_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tumbao_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_verde_mar_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_seboruco_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_rio_blanco_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_mariana_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_buena_vista_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_juan_martin_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_playa_guayanes_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tropical_beach_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_4ta_seccion_de_levittown_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_lagos_de_plata_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_coamo_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_san_jose_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_esperanza_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_siberia_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_penuelas_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_canta_sapo_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_jardines_de_berwind_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villas_del_sol_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_ingenio_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_1_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_2_2025",
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_yauco_2026"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 692664,
+       "byteSize": 693529,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -14378,6 +14413,512 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_4ta_seccion_de_levittown_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: 4ta Sección de Levittown, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad 4ta Sección de Levittown and Municipio de Toa Baja, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-08-18_PLN_WCRP_Plan_Final_4ta_Seccion_ES.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_buena_vista_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Buena Vista, Humacao (2025)"
+   },
+   "publisherName": "Comunidad Buena Vista and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-28_PLN_WCRP_Plan_Resiliencia_Comunitaria_Buena_Vista_v.final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_canta_sapo_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Canta Sapo, Santa Isabel (2025)"
+   },
+   "publisherName": "Comunidad Canta Sapo and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_31_PLN_WCRP_CRP_Canta_Sapo_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_ceiba_carmelita_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Ceiba Carmelita, Vega Alta (2025)"
+   },
+   "publisherName": "Comunidad Ceiba Carmelita and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-18_PLN_WCRP_CRP_Ceiba_Carmelita_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_coamo_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Centro Urbano de Coamo, Coamo (2025)"
+   },
+   "publisherName": "Comunidad Centro Urbano de Coamo and National Mainstreet Center, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Coamo_v2.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_yauco_2026",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Centro Urbano de Yauco, Yauco (2026)"
+   },
+   "publisherName": "Comunidad Centro Urbano de Yauco and National Mainstreet Center, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_el_tuque_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: El Tuque, Ponce (2025)"
+   },
+   "publisherName": "Comunidad El Tuque and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_esperanza_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Esperanza, Guánica (2025)"
+   },
+   "publisherName": "Comunidad Esperanza and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_ingenio_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Ingenio, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad Ingenio and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_16_PLN_WCRP_Report_Final_CRP_Ingenio_ES_v2.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_jardines_de_berwind_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Jardines de Berwind, San Juan (2025)"
+   },
+   "publisherName": "Comunidad Jardines de Berwind and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_22_PLN_WCRP_Report_Final_CRP_Jardines_de_Berwind_ES_v1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_juan_asencio_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Juan Asencio, Aguas Buenas (2025)"
+   },
+   "publisherName": "Comunidad Juan Asencio and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-10_PLN_WCRP_CRP_Juan_Asencio_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_juan_martin_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Juan Martín, Yabucoa (2025)"
+   },
+   "publisherName": "Comunidad Juan Martín and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-06-18_PLN_WCRP_Plan_Resiliencia_Comunitaria_Juan_Martin_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_lagos_de_plata_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Lagos de Plata, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad Lagos de Plata and Municipio de Toa Baja, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-08-18_PLN_WCRP_Plan_Final_Lagos_de_Plata_ES.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_limon_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Limón, Utuado (2025)"
+   },
+   "publisherName": "Comunidad Limón and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-27_PLN_WCRP_CRP_Limon_Rev_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_mariana_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Mariana, Humacao (2025)"
+   },
+   "publisherName": "Comunidad Mariana and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-14_PLN_WCRP_Plan_Resiliencia_Comunitaria_Mariana_v.final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_montes_llanos_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Montes Llanos, Ponce (2025)"
+   },
+   "publisherName": "Comunidad Montes Llanos and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-12_WCRP_CRP_Montes_Llanos_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_paso_palma_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Paso Palma, Utuado (2025)"
+   },
+   "publisherName": "Comunidad Paso Palma and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-28_PLN_WCRP_CRP_Paso_Palma_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_penuelas_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Peñuelas, Santa Isabel (2025)"
+   },
+   "publisherName": "Comunidad Peñuelas and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_07_21_PLN_WCRP_CRP_Penuelas_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_playa_guayanes_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Playa Guayanes, Yabucoa (2025)"
+   },
+   "publisherName": "Comunidad Playa Guayanes and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-06-26_PLN_WCRP_Plan_Resiliencia_Comunitaria_Playa_Guayanes_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_playita_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Playita, San Juan (2025)"
+   },
+   "publisherName": "Comunidad Playita and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-24_PLN_WCRP_CRP_Playita_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_punta_santiago_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Punta Santiago, Humacao (2025)"
+   },
+   "publisherName": "Comunidad Punta Santiago and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_punta_tuna_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Punta Tuna, Maunabo (2025)"
+   },
+   "publisherName": "Comunidad Punta Tuna and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Tuna_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_rio_blanco_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Río Blanco, Naguabo (2025)"
+   },
+   "publisherName": "Comunidad Río Blanco and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-13_PLN_WCRP_Plan_Resiliencia_Comunitaria_Rio_Blanco_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_rvi",
    "@type": "prov:Entity",
    "title": {
@@ -14394,6 +14935,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_san_jose_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: San José, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad San José and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_03_31_PLN_WCRP_CRP_San_Jose_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_scm",
    "@type": "prov:Entity",
    "title": {
@@ -14407,6 +14970,248 @@
      "en": "No open license stated; an internal program file built jointly by PRDOH and FPR with CDBG-DR funds. FPR publishes it on the observatory with the program's approval (confirmed on 2026-10-19); others should ask PRDOH and FPR before re-using it"
     },
     "page": "https://foundationforpuertorico.org/"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_seboruco_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Seboruco, San Juan (2025)"
+   },
+   "publisherName": "Comunidad Seboruco and Universidad del Sagrado Corazón, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-05-02_PLN_WCRP_CRP_Seboruco_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_siberia_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Siberia, Guánica (2025)"
+   },
+   "publisherName": "Comunidad Siberia and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Siberia_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tiburones_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Tiburones, Ponce (2025)"
+   },
+   "publisherName": "Comunidad Tiburones and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-01-17_WCRP_CRP_Tiburones_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tropical_beach_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Tropical Beach, Naguabo (2025)"
+   },
+   "publisherName": "Comunidad Tropical Beach and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-06-26_PLN_WCRP_Plan_Resiliencia_Comunitaria_Tropical_Beach_v.final.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_tumbao_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Tumbao, Maunabo (2025)"
+   },
+   "publisherName": "Comunidad Tumbao and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Tumbao_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_verde_mar_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Verde Mar, Humacao (2025)"
+   },
+   "publisherName": "Comunidad Verde Mar and Programa de Educación Comunal de Entrega y Servicio (PECES), in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Verde_Mar_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_borinquen_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Villa Borinquen, Vieques (2025)"
+   },
+   "publisherName": "Comunidad Villa Borinquen and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-18_PLN_WCRP_CRP_Villa_Borinquen_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_1_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Villa Calma 1, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad Villa Calma 1 and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_22_PLN_WCRP_Report_Final_CRP_Villa_Calma_I_ES_v1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_2_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Villa Calma 2, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad Villa Calma 2 and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_09_29_PLN_WCRP_Report_Final_CRP_Villa_Calma_II_ES_v1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_canona_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Villa Cañona, Loíza (2025)"
+   },
+   "publisherName": "Comunidad Villa Cañona and Institute for Building Technology and Safety, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-02-07_WCRP_CRP_Villa_Canona_vfinal.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villas_del_sol_2025",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Plan de Resiliencia Comunitaria: Villas del Sol, Toa Baja (2025)"
+   },
+   "publisherName": "Comunidad Villas del Sol and One Stop Career Center of PR, in the Whole Community Resilience Planning (WCRP) program of the Puerto Rico Department of Housing (PRDOH), run by Foundation for Puerto Rico",
+   "page": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_08_29_PLN_WCRP_Report_Final_CRP_Villas_del_Sol_ES_v1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the plan; FPR has PRDOH's agreement to re-use the approved plans publicly"
+    },
+    "page": "https://recuperacion.pr.gov/wcrp/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+    }
    }
   },
   {

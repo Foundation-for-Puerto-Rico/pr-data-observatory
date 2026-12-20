@@ -1,0 +1,921 @@
+{
+ "plan": "wcrp_esperanza_2025",
+ "about": "Resilience actions of the Esperanza community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_esperanza_2025:1",
+   "plan": "wcrp_esperanza_2025",
+   "code": "1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspeccionar viviendas y aplicar los hallazgos",
+    "en": "Inspect homes and act on the findings",
+    "translated": "en"
+   },
+   "text": "Inspeccionar viviendas existentes e implementar hallazgos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "Entre $600 y $3000 por vivienda, aproximadamente"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=33",
+    "page": 33,
+    "page_end": 33,
+    "printed_page": null,
+    "source_locator": "Acción 1 (card)",
+    "quote": "Inspeccionar viviendas existentes e implementar hallazgos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:2",
+   "plan": "wcrp_esperanza_2025",
+   "code": "2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de construcción de viviendas nuevas",
+    "en": "New home construction program",
+    "translated": "en"
+   },
+   "text": "Desarrollar programa de construcción de nuevas viviendas.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": 98000,
+    "usd_high": 150000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$98,000 - $150,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (cinco (5)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=34",
+    "page": 34,
+    "page_end": 34,
+    "printed_page": null,
+    "source_locator": "Acción 2 (card)",
+    "quote": "Desarrollar programa de construcción de nuevas viviendas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:3",
+   "plan": "wcrp_esperanza_2025",
+   "code": "3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Atender la titularidad de la comunidad",
+    "en": "Resolve the community's land titles",
+    "translated": "en"
+   },
+   "text": "Atender la titularidad de la Comunidad Esperanza.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (+ 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "MG; CM; líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=35",
+    "page": 35,
+    "page_end": 35,
+    "printed_page": null,
+    "source_locator": "Acción 3 (card)",
+    "quote": "Atender la titularidad de la Comunidad Esperanza.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:4",
+   "plan": "wcrp_esperanza_2025",
+   "code": "4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a la estación de bombeo contra inundaciones",
+    "en": "Follow up on the flood pumping station",
+    "translated": "en"
+   },
+   "text": "Monitorear el estatus de la construcción de la estación de sistema de bombeo contra inundación ubicada en el Malecón de Guánica.",
+   "lang": "es",
+   "category": null,
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (acción recurrente)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=36",
+    "page": 36,
+    "page_end": 36,
+    "printed_page": null,
+    "source_locator": "Acción 4 (card)",
+    "quote": "Monitorear el estatus de la construcción de la estación de sistema de bombeo contra inundación ubicada en el Malecón de Guánica.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:5",
+   "plan": "wcrp_esperanza_2025",
+   "code": "5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a mejoras de vías, aceras, electricidad y alcantarillado",
+    "en": "Follow up on road, sidewalk, power and sewer upgrades",
+    "translated": "en"
+   },
+   "text": "Monitorear el estatus de las mejoras a la infraestructura vial, aceras, sistema eléctrico y alumbrado, y sanitario.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Largo plazo (acción recurrente)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "infrastructure",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=37",
+    "page": 37,
+    "page_end": 37,
+    "printed_page": null,
+    "source_locator": "Acción 5 (card)",
+    "quote": "Monitorear el estatus de las mejoras a la infraestructura vial, aceras, sistema eléctrico y alumbrado, y sanitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:6",
+   "plan": "wcrp_esperanza_2025",
+   "code": "6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Áreas recreativas y un centro comunal",
+    "en": "Recreation areas and a community center",
+    "translated": "en"
+   },
+   "text": "Monitorear la reconstrucción y/o reparación de las áreas recreativas e identificar área para construcción de un centro comunal.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3 y MG, Seguimiento - CM y líderes comunitarios"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=38",
+    "page": 38,
+    "page_end": 38,
+    "printed_page": null,
+    "source_locator": "Acción 6 (card)",
+    "quote": "Monitorear la reconstrucción y/o reparación de las áreas recreativas e identificar área para construcción de un centro comunal.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:7",
+   "plan": "wcrp_esperanza_2025",
+   "code": "7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de pacientes crónicos y adultos mayores",
+    "en": "Inventory of chronically ill and older residents",
+    "translated": "en"
+   },
+   "text": "Desarrollar un inventario completo de los residentes que son pacientes de condiciones de salud crónicas y de los adultos mayores que requieren cuidados especiales para monitoreo de prevalencia de condiciones de salud.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=39",
+    "page": 39,
+    "page_end": 39,
+    "printed_page": null,
+    "source_locator": "Acción 7 (card)",
+    "quote": "Desarrollar un inventario completo de los residentes que son pacientes de condiciones de salud crónicas y de los adultos mayores que requieren cuidados especiales para monitoreo de prevalencia de condiciones de salud.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:8",
+   "plan": "wcrp_esperanza_2025",
+   "code": "8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alianzas con los primeros respondedores",
+    "en": "Partnerships with first responders",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas con las agencias pertinentes que fungen como primeros respondedores.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 año)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Coordinación entre NMEAD y MG"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 8 (card)",
+    "quote": "Establecer alianzas con las agencias pertinentes que fungen como primeros respondedores.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:9",
+   "plan": "wcrp_esperanza_2025",
+   "code": "9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Seguimiento a la remoción de contaminantes",
+    "en": "Follow up on the removal of contaminants",
+    "translated": "en"
+   },
+   "text": "Monitorear al MG y a las agencias reguladoras para los estudios y remoción de contaminantes realizado por Guánica Caribe Land Development Corporation para la EPA.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 9 (card)",
+    "quote": "Monitorear al MG y a las agencias reguladoras para los estudios y remoción de contaminantes realizado por Guánica Caribe Land Development Corporation para la EPA.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_esperanza_2025:10",
+   "plan": "wcrp_esperanza_2025",
+   "code": "10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fondos para energía renovable y sistemas pasivos",
+    "en": "Funds for renewable energy and passive systems",
+    "translated": "en"
+   },
+   "text": "Solicitar fondos para proveedores de sistemas de energía renovable y recomendaciones de sistemas pasivos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-06-24"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$20,000 - $40,000 por vivienda"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 año)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "CM, líderes comunitarios y residentes"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Esperanza",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025_06_24_PLN_WCRP_CRP_Esperanza_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 10 (card)",
+    "quote": "Solicitar fondos para proveedores de sistemas de energía renovable y recomendaciones de sistemas pasivos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "a937bdf3c0fed4a3cb7f41829cd43513b22735bd4149842c659dd527f3aaa591",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
