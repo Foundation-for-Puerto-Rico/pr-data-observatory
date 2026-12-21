@@ -1,0 +1,116 @@
+{
+ "about": "What a person adds to the extracted rows of the Las Piedras plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "redact": {
+  "PE-2": [
+   [
+    " cerca Sra\\. [^,]+",
+    ""
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Tormenteras y generadores en refugios e instalaciones críticas",
+   "en": "Shutters and generators for shelters and critical facilities"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Inventario de áreas residenciales vulnerables a huracanes",
+   "en": "Inventory of residential areas vulnerable to hurricanes"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Prevenir la construcción informal sin permisos",
+   "en": "Prevent informal building without permits"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Identificar áreas susceptibles a incendios forestales",
+   "en": "Identify areas prone to wildfires"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Reemplazar o reconstruir puentes",
+   "en": "Replace or rebuild bridges",
+   "barrios": [
+    "Boquerón",
+    "Collores",
+    "El Río",
+    "Montones",
+    "Quebrada Arenas",
+    "Tejas"
+   ],
+   "named": [
+    "Pasto Seco"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Reemplazar o instalar tubería pluvial",
+   "en": "Replace or install storm pipes",
+   "barrios": [
+    "Boquerón"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Poceto pluvial en Urb. April Gardens (Bo. Tejas)",
+   "en": "Storm drain at April Gardens (Tejas)",
+   "barrios": [
+    "Tejas"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Estabilizar terrenos con terrazas, gaviones y muros",
+   "en": "Stabilize land with terraces, gabions and walls",
+   "barrios": [
+    "Collores",
+    "El Río",
+    "Montones",
+    "Tejas"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Proteger Pueblito del Río de las inundaciones",
+   "en": "Protect Pueblito del Río from flooding"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Preparación para la temporada de huracanes",
+   "en": "Preparing for hurricane season"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Generadores para instalaciones críticas",
+   "en": "Generators for critical facilities"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Registro de sectores con más adultos mayores",
+   "en": "Record of sectors with many older adults"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Actividades educativas sobre el riesgo",
+   "en": "Public education on hazards"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Orientar a las comunidades sobre terremotos",
+   "en": "Teach communities about earthquakes"
+  },
+  "ECP-3": {
+   "type": "action",
+   "es": "Orientar a las comunidades sobre incendios forestales",
+   "en": "Teach communities about wildfires"
+  }
+ }
+}

@@ -1,0 +1,3413 @@
+{
+ "plan": "yabucoa_hmp_2020",
+ "about": "Items of the action plan (Tabla 82 to Tabla 86). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "yabucoa_hmp_2020:P-1",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Implementar el plan de mitigación",
+    "en": "Carry out the mitigation plan",
+    "translated": "en"
+   },
+   "text": "Ordenación Territorial y Permisos, en conjunto con la Oficina Municipal de Manejo de Emergencias se encargarán de la implantación y ejecución del Plan 2019. Bajo la dirección de la Ordenación territorial y Permisos se definirán las acciones que se puedan implantar de inmediato y aquellas que requieran estudios, diseños, permisos, formulación de propuestas para advenir fondos al municipio para su cumplimiento. La prioridad o su potencial ejecución dependerá del impacto inmediato sobre el riesgo a la vida y propiedad considerando su viabilidad económica, administrativa, social, técnica, legal y ambientalmente permisible.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Primera reunión durante el transcurso de aprobación del Plan. Acción de Mitigación de manera continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Yabucoa, Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019 (continuo)",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Área de Planificación y Ordenación Territorial, Manejo de Emergencias, Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=336",
+    "page": 336,
+    "page_end": 337,
+    "printed_page": "335",
+    "source_locator": "Tabla 82, P-1",
+    "quote": "Ordenación Territorial y Permisos, en conjunto con la Oficina Municipal de Manejo de Emergencias se encargarán de la implantación y ejecución del Plan 2019. Bajo la dirección de la Ordenación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-2",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan para viviendas en zonas de alto riesgo",
+    "en": "Plan for homes in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Plan de área para viviendas localizadas en zonas de alto riesgo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (2)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Fecha de comienzo Proyectada a Julio 2014.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Económico, Área de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "336",
+    "source_locator": "Tabla 82, P-2",
+    "quote": "Plan de área para viviendas localizadas en zonas de alto riesgo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-3",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de la obra pública",
+    "en": "Inventory of public works",
+    "translated": "en"
+   },
+   "text": "Inventario de la obra pública.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (2)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyectada fecha de comienzo 2015 Parte de proyecto Red Vial.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Oficina de Desarrollo Económico, Área de Planificación",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "336",
+    "source_locator": "Tabla 82, P-3",
+    "quote": "Inventario de la obra pública",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-4",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Eliminar estorbos públicos",
+    "en": "Remove derelict buildings",
+    "translated": "en"
+   },
+   "text": "Eliminación de estorbos públicos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderado (4)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Realizado. Se elimina en la versión de este Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Presupuesto Ordinario (Por Administració n)",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2018",
+    "start": 2018,
+    "end": 2018
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias, Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "336",
+    "source_locator": "Tabla 82, P-4",
+    "quote": "Eliminación de estorbos públicos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-5",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Más personal de manejo de emergencias",
+    "en": "More emergency management staff",
+    "translated": "en"
+   },
+   "text": "Aumento de personal de Mitigación de Emergencias.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Realizado parcialmente. Se ha estado adiestrando personal y trabajando con el Programa de Capacitación de Comunidades.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, Asignación Legislativa",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2017",
+    "start": 2017,
+    "end": 2017
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=337",
+    "page": 337,
+    "page_end": 338,
+    "printed_page": "336",
+    "source_locator": "Tabla 82, P-5",
+    "quote": "Aumento de personal de Mitigación de Emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-6",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Entrar al Community Rating System",
+    "en": "Join the Community Rating System",
+    "translated": "en"
+   },
+   "text": "Programa “Community Rating System “.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (2)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Realizado.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 82, P-6",
+    "quote": "Programa “Community Rating System “",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-7",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evitar la reconstrucción en áreas de riesgo",
+    "en": "Prevent rebuilding in hazard areas",
+    "translated": "en"
+   },
+   "text": "Prevención de Reconstrucción en Áreas de Riesgo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (2)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "No realizado. Se atenderá con el Plan Territorial.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, Propuestas Federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2014",
+    "start": 2014,
+    "end": 2014
+   },
+   "lead": {
+    "as_stated": "Oficina De Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 82, P-7",
+    "quote": "Prevención de Reconstrucción en Áreas de Riesgo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-8",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras al sistema pluvial",
+    "en": "Storm drain improvements",
+    "translated": "en"
+   },
+   "text": "Mejoras al Sistema Pluvial.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "No realizado. Se atenderá con el Plan de Manejo de Aguas de escorrentías. Se elimina para este Plan",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM FMA USACE",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "usace"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina De Planificación, departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 82, P-8",
+    "quote": "Mejoras al Sistema Pluvial",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-9",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema de alerta de tsunami",
+    "en": "Tsunami warning system",
+    "translated": "en"
+   },
+   "text": "Sistema de Alerta de Tsunami",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "coastal_erosion",
+    "flood",
+    "tsunami"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1) Prevención"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Realizado. Municipio certificado como “Tsunami Ready’’. Se mantiene esta estrategia ya que el sistema esta inoperante luego del paso de Huracán María.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=338",
+    "page": 338,
+    "page_end": 339,
+    "printed_page": "337",
+    "source_locator": "Tabla 82, P-9",
+    "quote": "Sistema de Alerta de Tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:P-10",
+   "plan": "yabucoa_hmp_2020",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tanque de agua y bombeo en el asilo de ancianos",
+    "en": "Water tank and pump at the elder care home",
+    "translated": "en"
+   },
+   "text": "Instalación de un tanque de agua y sistema de bombeo en el Asilo de Ancianos (YA-040).",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Baja Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 3197 con un costo estimado de $3,000.00.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM CBDG-DR",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=339",
+    "page": 339,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 82, P-10",
+    "quote": "Instalación de un tanque de agua y sistema de bombeo en el Asilo de Ancianos (YA-040)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-1",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad La Comuna",
+    "en": "Flood control in La Comuna",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad La Comuna.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción y se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Pública"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "339",
+    "source_locator": "Tabla 83, PP-1",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad La Comuna",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-2",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad Terralinda",
+    "en": "Flood control in Terralinda",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad Terralinda.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1) Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción y se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=340",
+    "page": 340,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 83, PP-2",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad Terralinda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-3",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad El Ingenio",
+    "en": "Flood control in El Ingenio",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad El Ingenio.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Baja (4)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción y se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 83, PP-3",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad El Ingenio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-4",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad Martorell",
+    "en": "Flood control in Martorell",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad Martorell.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción y se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 83, PP-4",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad Martorell",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-5",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la PR-3 y PR-9909",
+    "en": "Flood control at PR-3 and PR-9909",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Carretera Inundaciones PR-3, Intersección Carretera PR-9909.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1) Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción y se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=341",
+    "page": 341,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 83, PP-5",
+    "quote": "Control de inundaciones para la Carretera Inundaciones PR-3, Intersección Carretera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-6",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad Los Millanes",
+    "en": "Flood control in Los Millanes",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad Los Millanes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (2)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 83, PP-6",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad Los Millanes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-7",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad Rosa Sánchez",
+    "en": "Flood control in Rosa Sánchez",
+    "translated": "en"
+   },
+   "text": "Proyecto: Control de inundaciones para la Inundaciones Comunidad Rosa Sánchez.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 83, PP-7",
+    "quote": "Proyecto: Control de inundaciones para la Inundaciones Comunidad Rosa Sánchez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-8",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejor recogido de escorrentías en la Comunidad Playita",
+    "en": "Better runoff collection in Playita",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema de recogido de aguas de Inundaciones escorrentías en la Comunidad Playita.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderado (3) Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2017",
+    "start": 2017,
+    "end": 2017
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=342",
+    "page": 342,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 83, PP-8",
+    "quote": "Mejoras al sistema de recogido de aguas de Inundaciones escorrentías en la Comunidad Playita",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-9",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en la Comunidad Jaime C. Rodríguez",
+    "en": "Flood control in Jaime C. Rodríguez",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para la Inundaciones Comunidad Jaime C. Rodríguez.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "342",
+    "source_locator": "Tabla 83, PP-9",
+    "quote": "Control de inundaciones para la Inundaciones Comunidad Jaime C. Rodríguez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-10",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones en Jardines de Yabucoa y Yabucoa Real",
+    "en": "Flood control in Jardines de Yabucoa and Yabucoa Real",
+    "translated": "en"
+   },
+   "text": "Control de inundaciones para las Comunidades Jardines de Inundaciones Yabucoa, Extensión Jardines de Yabucoa y Yabucoa Real.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "342",
+    "source_locator": "Tabla 83, PP-10",
+    "quote": "Control de inundaciones para las Comunidades Jardines de Inundaciones Yabucoa, Extensión Jardines de Yabucoa y Yabucoa Real",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-11",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejor recogido de escorrentías en Valles de Yabucoa",
+    "en": "Better runoff collection in Valles de Yabucoa",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema de recogido de Inundaciones y aguas de Deslizamiento de escorrentías en la terrenos Comunidad Valles de Yabucoa.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderado (3) Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se elimina. Esta acción se consolidó en la acción SP-8 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=343",
+    "page": 343,
+    "page_end": 344,
+    "printed_page": "342",
+    "source_locator": "Tabla 83, PP-11",
+    "quote": "Mejoras al sistema de recogido de Inundaciones y aguas de Deslizamiento de escorrentías en la terrenos Comunidad Valles de Yabucoa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-12",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rehabilitar viviendas para que sean seguras",
+    "en": "Rehabilitate homes so they are safe",
+    "translated": "en"
+   },
+   "text": "Rehabilitación de viviendas, para garantizar un inventario de Todos los riegos. viviendas asequibles, seguras, decentes y sanitarias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Baja (4)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyectada fecha de comienzo julio 2013.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Fondos Legislativos",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Programas Federales, Oficina Servicios al Ciudadano, Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PP-12",
+    "quote": "Rehabilitación de viviendas, para garantizar un inventario de Todos los riegos. viviendas asequibles, seguras, decentes y sanitarias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-13",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras de acero en instalaciones críticas",
+    "en": "Steel storm shutters for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de sistema de tormenteras de acero para reforzar Vientos fuertes instalaciones críticas u otros activos municipales.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM Municipales Legislativos",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD) de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=344",
+    "page": 344,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PP-13",
+    "quote": "Instalación de sistema de tormenteras de acero para reforzar Vientos fuertes instalaciones críticas u otros activos municipales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-14",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Gaviones en la quebrada de Las Parcelas Comunas",
+    "en": "Gabions on the Las Parcelas Comunas stream",
+    "translated": "en"
+   },
+   "text": "Mantenimiento e instalación de gaviones en la Inundación quebrada en Las Parcelas Comunas",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Medio"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 5179 con un costo estimado de $1,000,000.00.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM DTOP",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PP-14",
+    "quote": "Mantenimiento e instalación de gaviones en la Inundación quebrada en Las Parcelas Comunas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-15",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estabilizar el terreno en la PR-900",
+    "en": "Stabilize the ground on PR-900",
+    "translated": "en"
+   },
+   "text": "Estabilización del terreno en la PR-Deslizamiento 900.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Medio Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 1131 con un costo estimado de $250,000.00.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM DTOP",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas. de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=345",
+    "page": 345,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PP-15",
+    "quote": "Estabilización del terreno en la PR-Deslizamiento 900",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-16",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estabilizar terrenos con deslizamientos recurrentes",
+    "en": "Stabilize ground with repeated landslides",
+    "translated": "en"
+   },
+   "text": "Estabilización de terreno en áreas identificadas por Deslizamiento el Municipio con deslizamientos recurrentes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2353 con un costo estimado de $350,000.00.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM USDA",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "345",
+    "source_locator": "Tabla 83, PP-16",
+    "quote": "Estabilización de terreno en áreas identificadas por Deslizamiento el Municipio con deslizamientos recurrentes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PP-17",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PP-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Canal de cemento cerca de la Quebrada Los Nazario",
+    "en": "Concrete channel near the Los Nazario stream",
+    "translated": "en"
+   },
+   "text": "Diseño y construcción de un canal de cemento de 150 Inundación metros lineales en la cercanía de la Quebrada Los Nazario",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Protección de"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 3581 con un costo estimado de $150,000.00.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM FMA",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Recursos Naturales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=346",
+    "page": 346,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 83, PP-17",
+    "quote": "Diseño y construcción de un canal de cemento de 150 Inundación metros lineales en la cercanía de la Quebrada Los Nazario",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PRN-1",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de escorrentías",
+    "en": "Runoff management plan",
+    "translated": "en"
+   },
+   "text": "Inundaciones, Plan de Manejo y Deslizamiento de control de aguas terrenos y Erosión de escorrentías. costera",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta (1)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyectada fecha de comienzo julio 2014.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2015",
+    "start": 2015,
+    "end": 2015
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "346",
+    "source_locator": "Tabla 84, PRN-1",
+    "quote": "Inundaciones, Plan de Manejo y Deslizamiento de control de aguas terrenos y Erosión de escorrentías. costera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PRN-2",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de cuerpos de agua que faltan en los mapas de inundación",
+    "en": "Inventory of waterways missing from flood maps",
+    "translated": "en"
+   },
+   "text": "Inventario de Cuerpos de Agua con problemas de inundabilidad no Inundaciones y reflejadas en los Erosión costera mapas de inundabilidad vigentes (FIRMS).",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Baja (5)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyectada fecha de comienzo julio 2016.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2018",
+    "start": 2018,
+    "end": 2018
+   },
+   "lead": {
+    "as_stated": "Oficina de Desarrollo Económico, Área de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "346",
+    "source_locator": "Tabla 84, PRN-2",
+    "quote": "Inventario de Cuerpos de Agua con problemas de inundabilidad no Inundaciones y reflejadas en los Erosión costera mapas de inundabilidad vigentes (FIRMS)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:PRN-3",
+   "plan": "yabucoa_hmp_2020",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger costas y planicies inundables",
+    "en": "Protect coasts and floodplains",
+    "translated": "en"
+   },
+   "text": "Protección de Erosión costera, costas y planicies Inundaciones inundables.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Proyectos Proyectos Proyectos Proyectos Servicios"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Realizado Parcialmente. Se está trabajando con la Reglamentación del PT.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales. Asignaciones Legislativas.",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Manejo de Emergencias, Recursos Naturales de Estructura de Estructura de Estructura de Estructura de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=347",
+    "page": 347,
+    "page_end": 352,
+    "printed_page": "346",
+    "source_locator": "Tabla 84, PRN-3",
+    "quote": "Protección de Erosión costera, costas y planicies Inundaciones inundables",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-2",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger instalaciones críticas",
+    "en": "Protect critical facilities",
+    "translated": "en"
+   },
+   "text": "Protección de instalaciones Todos críticas.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderado (3)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Fecha de comienzo julio 2013.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "351",
+    "source_locator": "Tabla 86, SE-2",
+    "quote": "Protección de instalaciones Todos críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-3",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centros comunales como refugios temporeros",
+    "en": "Community centers as temporary shelters",
+    "translated": "en"
+   },
+   "text": "Habilitación de Centros Comunales como refugios Todos temporeros prolongados para las comunidades.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Bajo (4) Servicios"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Fecha de comienzo julio 2015.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2017",
+    "start": 2017,
+    "end": 2017
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD) de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=352",
+    "page": 352,
+    "page_end": 353,
+    "printed_page": "351",
+    "source_locator": "Tabla 86, SE-3",
+    "quote": "Habilitación de Centros Comunales como refugios Todos temporeros prolongados para las comunidades",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-4",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de manejo de emergencias",
+    "en": "Emergency management plans",
+    "translated": "en"
+   },
+   "text": "Planes de Manejo Todos. de Emergencia.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Bajo (5)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Realizado.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "352",
+    "source_locator": "Tabla 86, SE-4",
+    "quote": "Planes de Manejo Todos. de Emergencia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-5",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comprar generadores de emergencia",
+    "en": "Buy emergency generators",
+    "translated": "en"
+   },
+   "text": "Compra de generadores de Todos emergencias.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderado (3)"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Realizado parcialmente-Se han adquirido generadores para varias instalaciones. Esta acción se consolidó en la acción SE-7 la cual recopila todas las acciones de mitigación de control de inundación para el Municipio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2016",
+    "start": 2016,
+    "end": 2016
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "352",
+    "source_locator": "Tabla 86, SE-5",
+    "quote": "Compra de generadores de Todos emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-6",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar a ciudadanos que necesitan servicios esenciales",
+    "en": "Identify residents who need essential services",
+    "translated": "en"
+   },
+   "text": "Identificación de ciudadanos con Todos. servicios esenciales.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto Servicios"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "No realizado.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD) de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=353",
+    "page": 353,
+    "page_end": 354,
+    "printed_page": "352",
+    "source_locator": "Tabla 86, SE-6",
+    "quote": "Identificación de ciudadanos con Todos. servicios esenciales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-7",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador de emergencia para activos municipales",
+    "en": "Emergency generator for municipal assets",
+    "translated": "en"
+   },
+   "text": "Adquisición e instalación de un generador de Todos electricidad de emergencia para varios activos municipales .",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM CBDG-DR Municipales",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "353",
+    "source_locator": "Tabla 86, SE-7",
+    "quote": "Adquisición e instalación de un generador de Todos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-8",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para activos municipales",
+    "en": "Solar power for municipal assets",
+    "translated": "en"
+   },
+   "text": "Adquisición, instalación y mantenimiento de Todos un sistema de energía solar para varios activos municipales.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto Servicios"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM CBDG-DR Municipales",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD) de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=354",
+    "page": 354,
+    "page_end": 355,
+    "printed_page": "353",
+    "source_locator": "Tabla 86, SE-8",
+    "quote": "Adquisición, instalación y mantenimiento de Todos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yabucoa_hmp_2020:SE-9",
+   "plan": "yabucoa_hmp_2020",
+   "code": "SE-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Refugios de desalojo vertical por tsunami",
+    "en": "Vertical evacuation shelters for tsunamis",
+    "translated": "en"
+   },
+   "text": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben ser elevadas sobre Tsunami los niveles de inundación por tsunami y construidos para resistir los embates de un terremoto, las olas u otras cargas asociadas a un tsunami.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM CBDG-DR Municipales",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencia y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72151",
+     "name": "Yabucoa",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf#page=355",
+    "page": 355,
+    "page_end": 355,
+    "printed_page": "354",
+    "source_locator": "Tabla 86, SE-9",
+    "quote": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben ser elevadas sobre Tsunami los niveles de inundación por tsunami y construidos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5b82ea83d02c72ebe7b589a3439d896e0c0a79b0cfe5d50f6347d6bca5835f15",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

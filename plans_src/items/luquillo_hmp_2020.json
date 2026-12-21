@@ -1,0 +1,2341 @@
+{
+ "plan": "luquillo_hmp_2020",
+ "about": "Items of the action plan (Tabla 76 to Tabla 78). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "luquillo_hmp_2020:P-1",
+   "plan": "luquillo_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Continuar el plan de mitigación",
+    "en": "Keep carrying out the mitigation plan",
+    "translated": "en"
+   },
+   "text": "Continuar la implantación del Plan de Mitigación Todos contra Peligros Naturales",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida es de implementación continua. La Oficina de Programas Federales y la Oficina de Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD), Departamento de Obras Públicas Municipal y la Oficina del Alcalde, tendrán la responsabilidad de velar por la implantación y ejecución del Plan. Se convoca al Comité de Mitigación de Riesgos que estará constituido por unas 12 personas designadas por el Alcalde e incluirá personal de las dependencias del Municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo-Fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "Plan anterior, se ajusta para que lea Plan de Mitigación contra Peligros Naturales, en vez de Plan de Mitigación Multi-Riesgo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=289",
+    "page": 289,
+    "page_end": 290,
+    "printed_page": "288",
+    "source_locator": "Tabla 76, P-1",
+    "quote": "Continuar la implantación del Plan de Mitigación Todos contra Peligros Naturales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:P-2",
+   "plan": "luquillo_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en otros planes",
+    "en": "Build the mitigation plan into other plans",
+    "translated": "en"
+   },
+   "text": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación en los Todos planes de: Ordenamiento Territorial y operacional de emergencia",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida es de implementación continua. Se actualizarán y ampliarán los planes existentes de las diversas dependencias municipales, agencias estatales y federales, para que se incluyan los hallazgos y recomendaciones del Plan, incluyendo lo relativo a terremoto, huracán, inundación, maremoto, inundaciones costeras, fuegos y sequía. Los mapas de desalojo para caso de tsunami y los mapas de inundaciones preparados por FEMA están siendo incorporados en el Plan de Ordenación Territorial y se utilizarán para restringir las áreas vulnerables utilizando clasificaciones de suelo apropiadas.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo-Oficina de Programas Federales (fondos operacionales, AEMEAD (fondos operacionales), FEMA",
+    "programs": [
+     "federal_unspecified",
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Luquillo – OMMEAD, OPM, Oficina de Programas federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=290",
+    "page": 290,
+    "page_end": 291,
+    "printed_page": "289",
+    "source_locator": "Tabla 76, P-2",
+    "quote": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación en los Todos planes de: Ordenamiento Territorial y operacional de emergencia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:P-3",
+   "plan": "luquillo_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de mitigación en el uso del suelo",
+    "en": "Mitigation policies in land use",
+    "translated": "en"
+   },
+   "text": "Promover políticas Todos de mitigación mediante la planificación del uso del suelo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El Municipio utiliza los reglamentos de la JP y OGPe para proveer comentarios y endosos a construcciones. Estos reglamentos constituyen el mecanismo para la reglamentación del uso de suelo y la construcción en el Municipio, a través de las clasificaciones y calificaciones del suelo; los cuales controlan los usos e intensidades dentro de un marco urbanístico ajustado a la realidad municipal y de cada comunidad.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo, fondos operacionales, JP y OGPe",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "Continúa",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Luquillo-Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "290",
+    "source_locator": "Tabla 76, P-3",
+    "quote": "Promover políticas Todos de mitigación mediante la planificación del uso del suelo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:P-4",
+   "plan": "luquillo_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de riesgo",
+    "en": "Regulate building in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Reglamentar la Todos construcción en aquellas zonas que presentan riesgos significativos",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se trae del plan anterior. El Municipio está trabajando en la implementación mediante la reglamentación del usode terreno con el Plan de Ordenación",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo, fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la"
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Luquillo-Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=291",
+    "page": 291,
+    "page_end": 292,
+    "printed_page": "290",
+    "source_locator": "Tabla 76, P-4",
+    "quote": "Reglamentar la Todos construcción en aquellas zonas que presentan riesgos significativos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:P-5",
+   "plan": "luquillo_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalaciones públicas resistentes a peligros",
+    "en": "Hazard-resistant public facilities",
+    "translated": "en"
+   },
+   "text": "Desarrollar Todos iniciativas interagenciales para asegurarse de que las instalaciones",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Prevención Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Al realizar mejoras en las facilidades municipales se incorporan los requisitos de los",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos operacionales), HMGP.",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales y OMMEAD de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=292",
+    "page": 292,
+    "page_end": 294,
+    "printed_page": "291",
+    "source_locator": "Tabla 76, P-5",
+    "quote": "Desarrollar Todos iniciativas interagenciales para asegurarse de que las instalaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-1",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Elevar puentes",
+    "en": "Raise bridges",
+    "translated": "en"
+   },
+   "text": "Elevar puentes para que cumplan con Inundación, los parámetros de Terremoto diseño actuales",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se trae del plan anterior, y no se pudo completar por falta de fondos. El Municipio cuenta con puentes en diferentes sectores donde debido a evento de lluvias las aguas fluyen y los escombros se estancan. Estos puentes sirven de acceso a diferentes comunidades y deben estar disponibles para su uso. En las actividades de mitigación completadas aparecen varios puentes que han sido construidos de acuerdo a los códigos vigentes en los pasados años.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP PDM FMA USDOT",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "OPM y Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "293",
+    "source_locator": "Tabla 77, PP-1",
+    "quote": "Elevar puentes para que cumplan con Inundación, los parámetros de Terremoto diseño actuales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-2",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario GIS de instalaciones críticas y residencias",
+    "en": "GIS inventory of critical facilities and homes",
+    "translated": "en"
+   },
+   "text": "Utilizar el Sistema de Información Geográfica (GIS) para obtener el inventario Todos georreferenciado (GPS) de las instalaciones críticas y residencias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida es del plan anterior, pero no se llevó a cabo por falta de fondos. El Municipio adquirirá el Sistema de Información Geográfica, el cuál será utilizado para mantener información georeferenciada de todos los lugares donde ocurren daños causados por los riesgos naturales y emergencias. Se incluirá información de la localización exacta, tipo de evento, personas afectadas, cuantía de daños, descripción y otros. Mediante el sistema se maneja, clasifica, analiza, mantiene, se imprimen mapas, estadísticas y reportes de daños. Además, permitirá al Municipio identificar las estructuras que deben ser reforzadas. El inventario ayudará a identificar las estructuras que necesitan ser rehabilitadas y luego establecer las viviendas que deben ser demolidas o reforzadas por el riesgo que presentan en caso de un evento natural.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 75000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$75,000, equivalentes a $90,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo En la actualización anterior, el municipio estimó un costo de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=295",
+    "page": 295,
+    "page_end": 295,
+    "printed_page": "294",
+    "source_locator": "Tabla 77, PP-2",
+    "quote": "Utilizar el Sistema de Información Geográfica (GIS) para obtener el inventario Todos georreferenciado (GPS) de las instalaciones críticas y residencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-3",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Edificios municipales nuevos con mitigación",
+    "en": "Mitigation in new municipal buildings",
+    "translated": "en"
+   },
+   "text": "Dar seguimiento a que todos los Todos edificios",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección Protección"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se desarrolla de manera continua. Municipio se encuentra",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales de propiedad de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=295",
+    "page": 295,
+    "page_end": 297,
+    "printed_page": "294",
+    "source_locator": "Tabla 77, PP-3",
+    "quote": "Dar seguimiento a que todos los Todos edificios",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-4",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Promover la adquisición y uso del Seguro Nacional contra Inundación Inundaciones (NFIP, por sus siglas en inglés)",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se realiza de manera continua. Esta actividad está encaminada a educar a cada residente en área inundable sobre la importancia que tenga el Seguro Nacional contra Inundaciones como medida adicional de mitigación, para que en caso de cualquier evento de inundaciones (aún los no declarados como desastre) puedan reclamar sus pérdidas y el Municipio levantará la información sobre las propiedades que tengan el seguro. La adquisición del NFIP es esencial para todas las comunidades ubicadas en las zonas inundables ya que la mayor parte seguirán localizadas en áreas susceptibles hasta que no se implanten medidas de mitigación de carácter permanente.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos operacionales) FEMA.",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde OMMEAD Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=297",
+    "page": 297,
+    "page_end": 297,
+    "printed_page": "296",
+    "source_locator": "Tabla 77, PP-4",
+    "quote": "Promover la adquisición y uso del Seguro Nacional contra Inundación Inundaciones (NFIP, por sus siglas en inglés)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-5",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar estructuras para adquisición en zonas inundables",
+    "en": "Identify buildings for buyout in flood zones",
+    "translated": "en"
+   },
+   "text": "Identificar las posibles estructuras a ser adquiridas en áreas de alto riesgo contra inundaciones. Como parte de las propuestas con fondos CDBG-MIT, el municipio propone la adquisición y demolición de 37 viviendas en hormigón y control de erosión por parte del río Sabana a la Urb. Alamar. Actualmente estas Inundación, Erosión viviendas se encuentran en riesgo debido a la erosión causada por el río Sabana. El área se designará como un Espacio Abierto y una zona de amortiguamiento para que el río Sabana no afecte el resto de la urbanización. El lugar amerita siembra y un paseo lineal para recuperar el frente de agua.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se trae del plan anterior y se trabaja de manera continua. El Municipio se encuentra identificando las residencias ubicadas en áreas de alto riesgo para así tener el inventario disponible de estructuras potenciales a adquirir para luego ser dedicadas a espacio abierto e imponer una restricción en la escritura que no se podrá construir a perpetuidad y así se disminuirán las pérdidas por inundaciones y otros posibles riesgos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 3500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$3,500,000 como parte de la propuesta CDBG-MIT. También se propone la reubicación de estas 37 familias con un costo estimado de $2,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos operacionales) Dep. de la Vivienda, FEMA El municipio estimó un costo de",
+    "programs": [
+     "cdbg_mit",
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Vivienda Oficina de Programas Federales de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=298",
+    "page": 298,
+    "page_end": 299,
+    "printed_page": "297",
+    "source_locator": "Tabla 77, PP-5",
+    "quote": "Identificar las posibles estructuras a ser adquiridas en áreas de alto riesgo contra inundaciones. Como parte de las propuestas con fondos CDBG-MIT, el municipio propone la adquisición y demolición de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-6",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en edificios municipales",
+    "en": "Non-structural mitigation in municipal buildings",
+    "translated": "en"
+   },
+   "text": "Implantar medidas de mitigación no-estructural (Casa Alcaldía, Cuartel de la Policía Municipal, Centro de Terremoto Envejecientes, Oficina de Programas Federales, OMMEAD)",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se trae del plan anterior y se lleva a cabo de manera continua. Se continuará proveyendo información y orientación a los ciudadanos, comercios y empresas sobre cómo reducir las pérdidas a los contenidos y las estructuras, en caso de terremoto para que puedan realizar actividades de mitigación no estructural. Se ha orientado a las comunidades y ha trabajado unas rutas de desalojo como parte de las actividades educativas. Además, el Municipio estará realizando medidas de mitigación no estructural en sus facilidades, identificando como prioridad:",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 75000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$75,000, equivalentes a $90,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Municipio de Luquillo. En la actualización del Plan de 2014 el municipio asignó un costo de",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Programas Federales Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=299",
+    "page": 299,
+    "page_end": 299,
+    "printed_page": "298",
+    "source_locator": "Tabla 77, PP-6",
+    "quote": "Implantar medidas de mitigación no-estructural (Casa Alcaldía, Cuartel de la Policía Municipal, Centro de Terremoto",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-7",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación estructural contra terremotos",
+    "en": "Structural earthquake mitigation",
+    "translated": "en"
+   },
+   "text": "Implantar medidas de mitigación Terremotos estructural",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderada Protección"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida proviene del plan anterior y se realiza de manera continua. El Municipio realizará una evaluación de sus edificios para determinar cuáles requieren rehabilitación sísmica y establecerá prioridades de acuerdo a los usos de cada facilidad y el nivel de importancia. Entre los edificios que se han establecido como prioridades se encuentran la Casa Alcaldía, Departamento de Obras Públicas Municipal, la OMMEAD y la Policía Municipal. Además, se considerará el rehabilitar otras estructuras tales como residencias para hacerlas sismoresistente. La Oficina de Programas Federales a través de los fondos de CDBG mantiene programas de rehabilitación de vivienda moderada y reprogramó fondos para un programa de donativos de materiales donde se promueve la rehabilitación de estructuras resistente a desastres.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 95000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$95,000 en 2014, equivalentes a $110,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Municipio de Luquillo. El municipio estimó un costo de",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Programas Federales Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=300",
+    "page": 300,
+    "page_end": 301,
+    "printed_page": "299",
+    "source_locator": "Tabla 77, PP-7",
+    "quote": "Implantar medidas de mitigación Terremotos estructural",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-8",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en centros comunales y de envejecientes",
+    "en": "Storm shutters for community and senior centers",
+    "translated": "en"
+   },
+   "text": "Instalación de Tormenteras (Centro de Envejecientes, Vientos fuertes Centros Comunales, Cuarteles de la Policía Municipal)",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Las facilidades críticas ofrecen servicios en caso de emergencias y se les requiere estar disponible 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos, donde hay el potencial de vientos fuertes, es necesario proteger estas facilidades debido al personal que labora y proteger la propiedad que se encuentra en ella. La instalación de tormenteras contribuirá en tener disponibles las facilidades 24 horas en eventos atmosféricos, salvaguardando la vida del personal que se encuentre laborando durante dichos eventos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000. Equivalentes a $280,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos operacionales), FEMA, fondos CDBG. En la actualización del 2014 se estimó un costo de",
+    "programs": [
+     "fema",
+     "hud",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Plan anterior",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Programas Federales Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=301",
+    "page": 301,
+    "page_end": 302,
+    "printed_page": "300",
+    "source_locator": "Tabla 77, PP-8",
+    "quote": "Instalación de Tormenteras (Centro de Envejecientes, Vientos fuertes Centros Comunales, Cuarteles de la Policía Municipal)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-9",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "No construir en zonas de marejada (VE)",
+    "en": "No building in storm surge zones (VE)",
+    "translated": "en"
+   },
+   "text": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo (zona de la marejada, VE) a Erosión costera menos que se tomen medidas especiales de mitigación y solo cuando sea estrictamente necesario.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderada Protección"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida proviene del plan anterior y se lleva a cabo de manera continua El Municipio velará por qué no se construyan o rehabiliten estructuras en áreas identificadas VE para que no se afecten como resultado de marejadas y no contribuya a ocasionar erosión en las costas. También, se removerá estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema de erosión para facilitar el movimiento natural de la arena en la zona de la marejada.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Luquillo (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=302",
+    "page": 302,
+    "page_end": 303,
+    "printed_page": "301",
+    "source_locator": "Tabla 77, PP-9",
+    "quote": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo (zona de la marejada, VE) a Erosión costera menos que se tomen medidas especiales de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-10",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recolección pluvial y bombeo con generador",
+    "en": "Storm water collection and pumping with a generator",
+    "translated": "en"
+   },
+   "text": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador Inundación eléctrico, encintados y cunetones en el área de Estancias del Atlántico.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Carta de intención sometida a FEMA. LOI ID Núm. 1248",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1600000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,600,000. Para el encintado y cunetones se estimó un costo de $1,000,000 según las propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP FMA PDM En el LOI se estimó un costo de",
+    "programs": [
+     "cdbg_mit",
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=303",
+    "page": 303,
+    "page_end": 303,
+    "printed_page": "302",
+    "source_locator": "Tabla 77, PP-10",
+    "quote": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador Inundación eléctrico, encintados y cunetones en el área de Estancias del Atlántico",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-11",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje de la quebrada Mata de Plátano en la playa La Pared",
+    "en": "Drainage of the Mata de Plátano stream at La Pared beach",
+    "translated": "en"
+   },
+   "text": "Mejorar la capacidad de drenaje en la última sección de la Inundación quebrada Mata de Plátano que desemboca en la playa La Pared",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Carta de intención sometida a FEMA. LOI ID Núm. 1256. Esta acción está asociada con la carta de intención número 1248.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 600000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$600,000 En la propuesta CDBG-MIT se estimó un costo de $1,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP FMA PDM En el LOI se estimó un costo de",
+    "programs": [
+     "cdbg_mit",
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=303",
+    "page": 303,
+    "page_end": 304,
+    "printed_page": "302",
+    "source_locator": "Tabla 77, PP-11",
+    "quote": "Mejorar la capacidad de drenaje en la última sección de la Inundación quebrada Mata de Plátano que desemboca en la playa La Pared",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-12",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar y elevar el puente de Villa Torrens",
+    "en": "Strengthen and raise the Villa Torrens bridge",
+    "translated": "en"
+   },
+   "text": "Reforzar y elevar el puente sobre la quebrada Mata de Inundación Plátano en la comunidad Villa Torrens.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Carta de intención sometida a FEMA. LOI ID Núm. 1269",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP FMA PDM DTOP En el LOI se estimó un costo de",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=304",
+    "page": 304,
+    "page_end": 304,
+    "printed_page": "303",
+    "source_locator": "Tabla 77, PP-12",
+    "quote": "Reforzar y elevar el puente sobre la quebrada Mata de Inundación Plátano en la comunidad Villa Torrens",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-13",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de erosión y acceso a Juan Martín Adentro",
+    "en": "Erosion control and access for Juan Martín Adentro",
+    "translated": "en"
+   },
+   "text": "Control de erosión y acceso a Inundación comunidad Juan Martín Adentro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 85000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$850,00 en sus propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=304",
+    "page": 304,
+    "page_end": 304,
+    "printed_page": "303",
+    "source_locator": "Tabla 77, PP-13",
+    "quote": "Control de erosión y acceso a Inundación comunidad Juan Martín Adentro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-14",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de deslizamientos en las carreteras PR-9990 y PR-983",
+    "en": "Landslide control on roads PR-9990 and PR-983",
+    "translated": "en"
+   },
+   "text": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que Deslizamientos obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se quedarían incomunicadas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderada Protección"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 375000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$375,000 en sus propuestas CDBG-MIT. También hay una propuesta adicional para la PR-983 de $350,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=304",
+    "page": 304,
+    "page_end": 305,
+    "printed_page": "303",
+    "source_locator": "Tabla 77, PP-14",
+    "quote": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que Deslizamientos obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-15",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Muro de gaviones en la entrada de Villa Angelina",
+    "en": "Gabion wall at the Villa Angelina entrance",
+    "translated": "en"
+   },
+   "text": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Deslizamientos Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto de la carretera hacia un lado.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$350,000 en sus propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=305",
+    "page": 305,
+    "page_end": 305,
+    "printed_page": "304",
+    "source_locator": "Tabla 77, PP-15",
+    "quote": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Deslizamientos Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-16",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de erosión del río Juan Martín",
+    "en": "Erosion control on the Juan Martín River",
+    "translated": "en"
+   },
+   "text": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad Inundaciones completa y están en riesgo de perder sus residencias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$350,000 en sus propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=305",
+    "page": 305,
+    "page_end": 306,
+    "printed_page": "304",
+    "source_locator": "Tabla 77, PP-16",
+    "quote": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad Inundaciones completa y están en riesgo de perder sus residencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-17",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de erosión del río Pitahaya (Casa Blanca)",
+    "en": "Erosion control on the Pitahaya River (Casa Blanca)",
+    "translated": "en"
+   },
+   "text": "Control de erosión del rio Pitahaya en Inundación el Sector Casa Blanca",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 375000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$375,000 en sus propuestas CDBG-MIT. Tambien hay una propuesta adicional para la PR-983 de $350,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=306",
+    "page": 306,
+    "page_end": 306,
+    "printed_page": "305",
+    "source_locator": "Tabla 77, PP-17",
+    "quote": "Control de erosión del rio Pitahaya en Inundación el Sector Casa Blanca",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-18",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-18",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alcantarilla de cajón en Los Barros",
+    "en": "Box culvert in Los Barros",
+    "translated": "en"
+   },
+   "text": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en Inundaciones la comunidad y se forman inundaciones que afectan los residentes y a las residencias del lugar.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Ata Protección"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000 en sus propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal de propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=306",
+    "page": 306,
+    "page_end": 307,
+    "printed_page": "305",
+    "source_locator": "Tabla 77, PP-18",
+    "quote": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en Inundaciones la comunidad y se forman inundaciones que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-19",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-19",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reparar el puente de Pitahaya",
+    "en": "Repair the Pitahaya bridge",
+    "translated": "en"
+   },
+   "text": "Reparación y mejoras a Puente de Pitahaya, el puente es la única vía de acceso a todo un sector donde viven más de Deslizamientos 3,000 personas. El mismo sufrió daños luego del paso de los Huracanes Irma y María y no se ha realizado ninguna mejora al mismo.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Este proyecto fue sometido como parte de las propuestas CDBG-MIT del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$300,000 en sus propuestas CDBG-MIT."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP CDBG-MIT El Municipio estimó un costo total de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=307",
+    "page": 307,
+    "page_end": 307,
+    "printed_page": "306",
+    "source_locator": "Tabla 77, PP-19",
+    "quote": "Reparación y mejoras a Puente de Pitahaya, el puente es la única vía de acceso a todo un sector donde viven más de Deslizamientos 3,000 personas. El mismo sufrió daños",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PP-20",
+   "plan": "luquillo_hmp_2020",
+   "code": "PP-20",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar escuelas y edificios públicos",
+    "en": "Strengthen schools and public buildings",
+    "translated": "en"
+   },
+   "text": "Mejorar los Sistemas Estructurales de las Terremotos Escuelas y otros Edificios Públicos",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderada Protección de"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo llevarse a cabo por insuficiencia de fondos. Luego de los temblores de principios de 2020, el municipio realizó las inspecciones requeridas.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 95000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$95,000 en 2014, equivalentes a $110,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Municipio de Luquillo, Esta estrategia va en conjunto con la PP-7. El municipio estimó un costo de",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMMEAD, Oficina de Programas Federales y Obras Públicas Municipal Recursos Naturales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=307",
+    "page": 307,
+    "page_end": 308,
+    "printed_page": "306",
+    "source_locator": "Tabla 77, PP-20",
+    "quote": "Mejorar los Sistemas Estructurales de las Terremotos Escuelas y otros Edificios Públicos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "luquillo_hmp_2020:PRN-1",
+   "plan": "luquillo_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vegetación y gaviones contra deslizamientos",
+    "en": "Plants and gabions against landslides",
+    "translated": "en"
+   },
+   "text": "Sembrar vegetación que ayude en la retención de terreno en instalación de mayas, redes, o Deslizamientos vallas de seguridad (gaviones) en los barrios Juan Martín, Pitahaya, Mata de Plátano y Sabana",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida proviene de la actualización anterior del plan y ha sido completada de manera parcial. Esta actividad incluye que los terrenos puedan ser sembrados con plantas que colaboren en evitar erosión de terreno y por ende reduzcan el riesgo a deslizamiento. Además, se pueden utilizar mayas, redes o vallas de seguridad (gaviones).",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "funding": {
+    "sources_as_stated": "DTOP ACT DRNA",
+    "programs": [
+     "dnrea"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante la planificación adecuada se alcanza la protección de la vida y propiedad. Cada $1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Publicas Municipales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72089",
+     "name": "Luquillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 78, PRN-1",
+    "quote": "Sembrar vegetación que ayude en la retención de terreno en instalación de mayas, redes, o Deslizamientos vallas de seguridad (gaviones) en los barrios Juan Martín, Pitahaya, Mata de Plátano y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

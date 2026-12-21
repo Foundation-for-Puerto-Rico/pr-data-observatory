@@ -1,0 +1,127 @@
+{
+ "about": "What a person adds to the extracted rows of the Santa Isabel plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Plan de área para la Barriada Monserrate",
+   "en": "Area plan for Barriada Monserrate"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Plan para viviendas en zonas de alto riesgo",
+   "en": "Plan for homes in high-risk zones"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Obras públicas en cuerpos de agua conforme a la ley",
+   "en": "Public works on waterways to meet the law"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Inventario de obra pública y cumplimiento con códigos",
+   "en": "Inventory of public works and code compliance"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Eliminar estorbos públicos",
+   "en": "Remove derelict buildings"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Estudiar zonas de alto peligro de inundación y tsunami",
+   "en": "Study high-hazard flood and tsunami zones"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Entrar al Community Rating System de FEMA",
+   "en": "Join FEMA's Community Rating System"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Control de inundaciones junto al Río Descalabrado",
+   "en": "Flood control along the Descalabrado River"
+  },
+  "PP-2": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "action",
+   "es": "Control de inundaciones en Colonia Obdulia",
+   "en": "Flood control in Colonia Obdulia"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Control de inundaciones junto al Río Coamo",
+   "en": "Flood control along the Coamo River"
+  },
+  "PP-8": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "action",
+   "es": "Rehabilitar viviendas para que sean seguras",
+   "en": "Rehabilitate homes so they are safe"
+  },
+  "PP-9": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "action",
+   "es": "Rehabilitar viviendas en zonas costeras",
+   "en": "Rehabilitate homes in coastal zones"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Estabilizar taludes y reubicar familias en Sector La Pica",
+   "en": "Stabilize slopes and relocate families in La Pica"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Drenaje en Urb. Jardines de Jacaranda",
+   "en": "Drainage in Urb. Jardines de Jacaranda"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Drenaje en Urb. Praderas del Sur",
+   "en": "Drainage in Urb. Praderas del Sur"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Drenaje en Sector Playita Cortada",
+   "en": "Drainage in Playita Cortada"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Drenaje en el pueblo de Santa Isabel",
+   "en": "Drainage in the Santa Isabel town center"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Plan de manejo de escorrentías",
+   "en": "Runoff management plan"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Recoger aguas pluviales de áreas agrícolas",
+   "en": "Collect stormwater from farmland",
+   "quote_words": 8
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Plan vial de respuesta a emergencias",
+   "en": "Road plan for emergency response"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Planes de manejo de emergencias",
+   "en": "Emergency management plans"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Proteger instalaciones críticas",
+   "en": "Protect critical facilities"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Centros comunales como refugios temporeros",
+   "en": "Community centers as temporary shelters"
+  }
+ }
+}

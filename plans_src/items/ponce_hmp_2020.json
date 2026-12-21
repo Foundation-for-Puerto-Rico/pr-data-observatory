@@ -1,0 +1,4913 @@
+{
+ "plan": "ponce_hmp_2020",
+ "about": "Items of the action plan (Tabla 79 to Tabla 84). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "ponce_hmp_2020:P-1",
+   "plan": "ponce_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Intervenir áreas propensas a deslizamientos",
+    "en": "Act on landslide-prone areas",
+    "translated": "en"
+   },
+   "text": "Intervención en Áreas con Historicidad y/o Alta Susceptibilidad a Deslizamientos de Terreno en el municipio de Ponce.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia se completó de manera parcial. Hasta este momento se han identificado tres áreas a impactar con el proyecto, Comunidad Cerca del Cielo, Comunidad Las 40, y Sector Santas Pascuas. Durante el desarrollo del Proyecto se espera poder identificar la totalidad de las áreas que se afectan con esta condición en la jurisdicción.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 35000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$35,000. Equivalentes a $40,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=304",
+    "page": 304,
+    "page_end": 304,
+    "printed_page": "303",
+    "source_locator": "Tabla 79, P-1",
+    "quote": "Intervención en Áreas con Historicidad y/o Alta Susceptibilidad a Deslizamientos de Terreno en el municipio de Ponce",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:P-2",
+   "plan": "ponce_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de puentes y vados",
+    "en": "Inventory of bridges and fords",
+    "translated": "en"
+   },
+   "text": "Inventario Total de Puentes y Vados existentes en la jurisdicción de Ponce, para llevar estas obras a cumplimiento con los códigos de construcción vigentes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia viene del plan de 2014 y no se pudo ejecutar por falta de fondos. El proyecto consiste en la preparación de un Inventario que incluya la totalidad de las obras pluviales que forman parte de la red vial del municipio; determinar su condición actual, y logar llevarlas a cumplimiento con los códigos de construcción y reglamentos vigentes, según su intensidad de uso actual y futura previsible, para que las mismas sean estructuras resistentes a aquellos eventos identificados como que siempre estarán ocurriendo en la jurisdicción, impactándolas y provocando daños a las mismas recurrentemente.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$80,000. Equivalentes a $90,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "18 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=305",
+    "page": 305,
+    "page_end": 305,
+    "printed_page": "304",
+    "source_locator": "Tabla 79, P-2",
+    "quote": "Inventario Total de Puentes y Vados existentes en la jurisdicción de Ponce, para llevar estas obras a cumplimiento con los códigos de construcción vigentes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:P-3",
+   "plan": "ponce_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan para viviendas en zonas de alta vulnerabilidad",
+    "en": "Plan for homes in highly vulnerable zones",
+    "translated": "en"
+   },
+   "text": "Plan de área para Viviendas localizadas en zonas identificadas con Muy Alta y Alta Vulnerabilidad a Peligros.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de l Plan Anterior y se encuentra en proceso . El proyecto persigue la creación de un Plan de Área para aquellos sectores de Ponce que requieren de una atención más detallada por su susceptibilidad ante desastres naturales, tales como Deslizamiento de Terreno, Inundaciones, Terremoto y Vientos Fuertes, entre otros.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 140000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$140,000. Equivalentes a $160,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y la Secretaría de Vivienda y Desarrollo Socioeconómico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=306",
+    "page": 306,
+    "page_end": 306,
+    "printed_page": "305",
+    "source_locator": "Tabla 79, P-3",
+    "quote": "Plan de área para Viviendas localizadas en zonas identificadas con Muy Alta y Alta Vulnerabilidad a Peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:P-4",
+   "plan": "ponce_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Eliminar estorbos públicos",
+    "en": "Remove derelict buildings",
+    "translated": "en"
+   },
+   "text": "Eliminación de Estorbos Públicos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Este proyecto proviene del plan anterior, y se ha llevado a cabo de manera continua. El proyecto consiste en realizar un inventario de estructuras consideradas como estorbos públicos, declarar las mismas como tal, conforme a reglamentación y procedimientos, y remover los mismos, para evitar daños mayores a vida y propiedad en caso de ocurrir un evento de desastre",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$200,000. Equivalentes a $230,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, Fondos Legislativos y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División Legal y Control Ambiental"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=307",
+    "page": 307,
+    "page_end": 307,
+    "printed_page": "306",
+    "source_locator": "Tabla 79, P-4",
+    "quote": "Eliminación de Estorbos Públicos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:P-5",
+   "plan": "ponce_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro estandarizado de eventos y daños",
+    "en": "Standard record of events and damage",
+    "translated": "en"
+   },
+   "text": "Crear un sistema estandarizado para registrar la ocurrencia de los eventos atmosféricos que afectan la jurisdicción, y mecanismos para cuantificar y documentar los daños provocados por los mismos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood",
+    "landslide",
+    "storm_surge",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Contar con información veraz, estructurada y con capacidad de análisis, resulta ser en extremo necesario cuando se trata de salvar vidas y propiedad. Es de suma importancia llevar un registro adecuado y estandarizado, de fácil manejo, de la ocurrencia de eventos de peligro en la jurisdicción, que establezca con precisión las áreas afectadas, los daños ocurridos, y el estimado de costos de restauración, para cumplir con la meta general de convertirse en una jurisdicción resistente a desastres.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$50,000. Equivalentes a $60,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Ordinarios, Acuerdos Colaborativos En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencia y Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 79, P-5",
+    "quote": "Crear un sistema estandarizado para registrar la ocurrencia de los eventos atmosféricos que afectan la jurisdicción, y mecanismos para cuantificar y documentar los daños provocados por los mismos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-1",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rehabilitar viviendas para cumplir los códigos",
+    "en": "Rehabilitate homes to meet building codes",
+    "translated": "en"
+   },
+   "text": "Rehabilitación de Propiedades Residenciales para Llevarlas a Cumplimiento con los Códigos de Construcción.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan aanterior y se lleva a cabo de manera continua. municipio de Ponce, a través de la Secretaría de Vivienda, utilizarán planos modelos diseñados por personal del Municipio, de conformidad con lo establecido por el código de construcción vigente.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,000,000. Equivalentes a $1,110,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Secretaría de Vivienda y Desarrollo Socioeconómico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=309",
+    "page": 309,
+    "page_end": 309,
+    "printed_page": "308",
+    "source_locator": "Tabla 80, PP-1",
+    "quote": "Rehabilitación de Propiedades Residenciales para Llevarlas a Cumplimiento con los Códigos de Construcción",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-2",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras pluviales en el área urbana",
+    "en": "Storm drain improvements in the urban area",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema de recogido de aguas pluviales y de escorrentías en varios sectores del área urbana de Ponce, para el control de inundaciones.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior. El municipio sometió proyectos de aguas pluviales en sus LOI a FEMA, y se consolidaron en la estrategia PP-9.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 90000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$90,000. Equivalentes a $100,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Ordinarios, Fondo Legislativo En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=309",
+    "page": 309,
+    "page_end": 309,
+    "printed_page": "308",
+    "source_locator": "Tabla 80, PP-2",
+    "quote": "Mejoras al sistema de recogido de aguas pluviales y de escorrentías en varios sectores del área urbana de Ponce, para el control de inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-3",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cuartos seguros en viviendas vulnerables a vientos",
+    "en": "Safe rooms in homes vulnerable to high winds",
+    "translated": "en"
+   },
+   "text": "Construcción de Cuartos Seguros en Unidades de Vivienda localizadas en Áreas de Muy Alta y Alta Vulnerabilidad ante Eventos de Vientos Fuertes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no se pudo completar por falta de fondos. Esto permitirá al Municipio contar con un inventario de viviendas seguras en su jurisdicción minimizando posibles pérdidas por desastres y salvaguardando la vida de sus ciudadanos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000. Equivalentes a $280,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, y Fondos Federales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Secretaría de Vivienda y Desarrollo Socioeconómico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=310",
+    "page": 310,
+    "page_end": 310,
+    "printed_page": "309",
+    "source_locator": "Tabla 80, PP-3",
+    "quote": "Construcción de Cuartos Seguros en Unidades de Vivienda localizadas en Áreas de Muy Alta y Alta Vulnerabilidad ante Eventos de Vientos Fuertes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-4",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras pluviales junto a la PR-1 cerca del aeropuerto Mercedita",
+    "en": "Storm drainage along PR-1 near Mercedita airport",
+    "translated": "en"
+   },
+   "text": "Mejoras al Sistema de Recogido de Aguas de Escorrentías en las áreas paralelas a la Carretera PR-1, cerca del Aeropuerto Mercedita, fomentando el uso de Charcas de Retención.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior. El municipio sometió proyectos de aguas pluviales en sus LOI a FEMA, y se consolidaron en la estrategia PP-9.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, y Fondos Federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protegen los ríos y la costa de los efectos de la erosion y sedimentación."
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=310",
+    "page": 310,
+    "page_end": 310,
+    "printed_page": "309",
+    "source_locator": "Tabla 80, PP-4",
+    "quote": "Mejoras al Sistema de Recogido de Aguas de Escorrentías en las áreas paralelas a la Carretera PR-1, cerca del Aeropuerto Mercedita, fomentando el uso de Charcas de Retención",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-5",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de limpieza de obras pluviales y canales",
+    "en": "Cleaning plan for storm drains and channels",
+    "translated": "en"
+   },
+   "text": "Desarrollo e Implementación de un Plan Operacional de limpieza y mantenimiento de Obras de Recogido de Aguas de Escorrentías y de Canales de Cuerpos de Agua.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo ser completada por falta de fondos. Es necesario desarrollar e implementar un sistema de mantenimiento preventivo en las obras creadas para el recogido de las aguas de escorrentías de manera abarcadora e ininterrumpida, para garantizar que estén a su máxima capacidad de uso ante cualquier evento de lluvia que ocurra.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, y Fondos Federales",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se aspira a mantener los canales de salida de agua limpios para evitar inundaciones y proteger vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=311",
+    "page": 311,
+    "page_end": 311,
+    "printed_page": "310",
+    "source_locator": "Tabla 80, PP-5",
+    "quote": "Desarrollo e Implementación de un Plan Operacional de limpieza y mantenimiento de Obras de Recogido de Aguas de Escorrentías y de Canales de Cuerpos de Agua",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-6",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estabilizar taludes en caminos municipales",
+    "en": "Stabilize slopes on municipal roads",
+    "translated": "en"
+   },
+   "text": "Estabilización de Taludes en Calles y Caminos Municipales y Mejoras al Sistema de Recogido de Aguas de Escorrentías, en áreas donde constantemente ocurre deslizamientos de terreno.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se sometieron 2 proyectos para las comunidades Camino Viejo y Río Chiquito.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$500,000 y ID 3435 con un costo estimado de $500,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Ordinarios, y Fondos Federales El municipio sometió 2 proyectos de estabilización de terreno en sus LOI ID 3427 con un costo estimado de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=312",
+    "page": 312,
+    "page_end": 312,
+    "printed_page": "311",
+    "source_locator": "Tabla 80, PP-6",
+    "quote": "Estabilización de Taludes en Calles y Caminos Municipales y Mejoras al Sistema de Recogido de Aguas de Escorrentías, en áreas donde constantemente ocurre deslizamientos de terreno",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-7",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar la Comunidad Las 40 (Bo. San Patricio)",
+    "en": "Relocate the Las 40 community (San Patricio)",
+    "translated": "en"
+   },
+   "text": "Reubicación de la Comunidad Las 40, Barrio San Patricio, en Ponce.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo ser completada por falta de fondos Esta comunidad no cuenta con una vía segura para sus quehaceres de vida y el acceso bienes y servicios. Por las condiciones existentes en el área, no ha sido factible proveerles un acceso adecuado, y su condición se agrava cada día, ya que el deslizamiento no ha alcanzado niveles de estabilidad.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,000,000. Equivalentes a $2,210,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Secretaría de Vivienda y Desarrollo Socioeconómico, y Oficina de Recursos Externos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211377242",
+     "name": "San Patricio",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=313",
+    "page": 313,
+    "page_end": 313,
+    "printed_page": "312",
+    "source_locator": "Tabla 80, PP-7",
+    "quote": "Reubicación de la Comunidad Las 40, Barrio San Patricio, en Ponce",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-8",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores en estaciones de bombeo",
+    "en": "Generators for pump stations",
+    "translated": "en"
+   },
+   "text": "Adquisición y/o reemplazo de generadores de electricidad en estaciones de bombeo.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 513000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$513,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 30 proyectos en us LOI, con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencia y Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=314",
+    "page": 314,
+    "page_end": 314,
+    "printed_page": "313",
+    "source_locator": "Tabla 80, PP-8",
+    "quote": "Adquisición y/o reemplazo de generadores de electricidad en estaciones de bombeo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-9",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reducción de inundaciones y manejo de escorrentías",
+    "en": "Flood reduction and runoff management",
+    "translated": "en"
+   },
+   "text": "Proyectos de reduccion de inundaciones y manejo de escorrentías",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva Inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 22715000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$22,715,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 24 proyectos en us LOI, con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=314",
+    "page": 314,
+    "page_end": 314,
+    "printed_page": "313",
+    "source_locator": "Tabla 80, PP-9",
+    "quote": "Proyectos de reduccion de inundaciones y manejo de escorrentías",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-10",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación en el Estadio Francisco Montaner",
+    "en": "Mitigation at the Francisco Montaner stadium",
+    "translated": "en"
+   },
+   "text": "Reconstruccion de mitigación en Estadio Francisco Montaner",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión. El estadio puede servir de estructura de refugio vertical en caso de un Tsunami.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 2 proyectos en us LOI (ID 3679,4245), con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=315",
+    "page": 315,
+    "page_end": 315,
+    "printed_page": "314",
+    "source_locator": "Tabla 80, PP-10",
+    "quote": "Reconstruccion de mitigación en Estadio Francisco Montaner",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-11",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación en San José, La Guancha y el Auditorio Pachín Vicens",
+    "en": "Mitigation in San José, La Guancha and the Pachín Vicens auditorium",
+    "translated": "en"
+   },
+   "text": "Reconstruccion de mitigación en comunidad San José, La Guancha y Auditorio Pachín Vicens",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 4250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$4,250,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 4 proyectos en sus LOI (ID 3399,4327,4361, 5273), con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=315",
+    "page": 315,
+    "page_end": 315,
+    "printed_page": "314",
+    "source_locator": "Tabla 80, PP-11",
+    "quote": "Reconstruccion de mitigación en comunidad San José, La Guancha y Auditorio Pachín Vicens",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-12",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Refuerzo de estructuras (retrofit)",
+    "en": "Structural retrofit",
+    "translated": "en"
+   },
+   "text": "Refuerzo de estructuras “Retrofit”",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2985000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,985,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 6 proyectos en sus LOI (IDs 4212,3380, 5071,4461, 4215,4333) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=316",
+    "page": 316,
+    "page_end": 316,
+    "printed_page": "315",
+    "source_locator": "Tabla 80, PP-12",
+    "quote": "Refuerzo de estructuras “Retrofit”",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-13",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras al Parque Pasivo Enrique González",
+    "en": "Improvements to the Enrique González park",
+    "translated": "en"
+   },
+   "text": "Mejoras al Parque Pasivo Enrique González",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia de nueva inclusión consiste de la instalación de iluminado, paneles de energía solar y construcción de una cisterna en el parque.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 525000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$525,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 3 proyectos relacionados en sus LOI (ID 4557, 4586, 4580) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=316",
+    "page": 316,
+    "page_end": 316,
+    "printed_page": "315",
+    "source_locator": "Tabla 80, PP-13",
+    "quote": "Mejoras al Parque Pasivo Enrique González",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-14",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cisternas de agua de lluvia en Tibes, Teatro La Perla y otros",
+    "en": "Rainwater cisterns at Tibes, Teatro La Perla and others",
+    "translated": "en"
+   },
+   "text": "Construccion de cisternas de recolección de aguas pluviales en diversas áreas. Ej, Tibes, Teatro La Perla, Centro de Convenciones.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2680000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,680,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 15 proyectos en sus LOI (IDs 3736, 4351, 4205, 3873, 4173, 4187, 5077, 5182, 4462, 4231, 3906, 4453, 3697, 3786, 4447) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=317",
+    "page": 317,
+    "page_end": 317,
+    "printed_page": "316",
+    "source_locator": "Tabla 80, PP-14",
+    "quote": "Construccion de cisternas de recolección de aguas pluviales en diversas áreas. Ej, Tibes, Teatro La Perla, Centro de Convenciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-15",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en la biblioteca, el teatro y el centro de convenciones",
+    "en": "Storm shutters for the library, theater and convention center",
+    "translated": "en"
+   },
+   "text": "Instalación de Tormenteras en Biblioteca Municipal, Teatro la Perla, Centro de Convenciones, Tibes, y zona portuaria.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "tsunami",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión. El proyecto Num. 4450 tambien incluye la construcción de un edificio administrativo en la zona portuaria, que también pueda servir de refugio vertical.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2482000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,482,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 6 proyectos en sus LOI (IDs 3726, 3685, 3779, 3851, 5186, 4450) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, División de Ingeniería, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "317",
+    "source_locator": "Tabla 80, PP-15",
+    "quote": "Instalación de Tormenteras en Biblioteca Municipal, Teatro la Perla, Centro de Convenciones, Tibes, y zona portuaria",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PP-16",
+   "plan": "ponce_hmp_2020",
+   "code": "PP-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Iluminación resistente a viento y agua",
+    "en": "Wind- and water-resistant lighting",
+    "translated": "en"
+   },
+   "text": "Instalación de sistema de iluminación resistente a vientos y agua.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "tsunami",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1985000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,985,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales El municipio sometió 9 proyectos en sus LOI (IDs 4164, 4210, 3653, 3896, 4459, 5086, 4325, 4456, 4225) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencia y Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=319",
+    "page": 319,
+    "page_end": 319,
+    "printed_page": "318",
+    "source_locator": "Tabla 80, PP-16",
+    "quote": "Instalación de sistema de iluminación resistente a vientos y agua",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PRN-1",
+   "plan": "ponce_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger las cuencas hidrográficas",
+    "en": "Protect the watersheds",
+    "translated": "en"
+   },
+   "text": "Establecimiento de Medidas de Mitigación y Programas de Orientación a la Comunidad, dirigidos a la Protección de las Cuencas Hidrográficas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$25,000. Equivalentes a $30,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=320",
+    "page": 320,
+    "page_end": 320,
+    "printed_page": "319",
+    "source_locator": "Tabla 81, PRN-1",
+    "quote": "Establecimiento de Medidas de Mitigación y Programas de Orientación a la Comunidad, dirigidos a la Protección de las Cuencas Hidrográficas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PRN-2",
+   "plan": "ponce_hmp_2020",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ampliar el plan de manejo de escorrentías",
+    "en": "Expand the runoff management plan",
+    "translated": "en"
+   },
+   "text": "Ampliación de áreas de Cobertura del Plan de Manejo y Control de Aguas de Escorrentías.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000. Equivalentes a $50,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=320",
+    "page": 320,
+    "page_end": 320,
+    "printed_page": "319",
+    "source_locator": "Tabla 81, PRN-2",
+    "quote": "Ampliación de áreas de Cobertura del Plan de Manejo y Control de Aguas de Escorrentías",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PRN-3",
+   "plan": "ponce_hmp_2020",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de cuerpos de agua no registrados",
+    "en": "Inventory of unmapped waterways",
+    "translated": "en"
+   },
+   "text": "Inventario de Cuerpos de Agua no registrados en los Mapas Hidrológicos del Municipio.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$60,000. Equivalentes a $70,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=321",
+    "page": 321,
+    "page_end": 321,
+    "printed_page": "320",
+    "source_locator": "Tabla 81, PRN-3",
+    "quote": "Inventario de Cuerpos de Agua no registrados en los Mapas Hidrológicos del Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PRN-4",
+   "plan": "ponce_hmp_2020",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sembrar mangle rojo en la costa (proyecto piloto)",
+    "en": "Plant red mangroves on the coast (pilot)",
+    "translated": "en"
+   },
+   "text": "Proyecto piloto de Infraestructura Verde que consiste en la siembra de mangle rojo en aproximadamente seis (6) cuerdas o 500 metros lineales de costa en terrenos de tenencia pública y calificados Riesgo para Espacios Abiertos.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio sometió este proyecto como parte de sus propuestas CDBG-MIT.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$100,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto como parte de sus propuestas CDBG-MIT con un costo estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "6 meses a partir d ela aprobación de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=321",
+    "page": 321,
+    "page_end": 321,
+    "printed_page": "320",
+    "source_locator": "Tabla 81, PRN-4",
+    "quote": "Proyecto piloto de Infraestructura Verde que consiste en la siembra de mangle rojo en aproximadamente seis (6) cuerdas o 500 metros lineales de costa en terrenos de tenencia pública y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-1",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Acueducto para la zona rural norte",
+    "en": "Water system for the rural north",
+    "translated": "en"
+   },
+   "text": "Diseño y construcción de un sistema de acueducto para abastecimiento de agua potable a pobladores de la zona rural Norte del Municipio de Ponce. Este proyecto se compone de 3 fases; A) mejoras compuestas en la toma de agua cruda de la planta de guaraguao y un tanque de reserva para agua potable, con una capacidad de 200,000 galones B) construcción de una nueva salida de agua cruda para la planta de bureno, línea de transmisión para agua potable y tanque de reserva por 150.000 galones C) Construcción de una nueva salida de agua del río Portugués aumentando 650.000 galones por día.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El sector rural norte de Ponce necesita infraestructura para el tratamiento y distribución de agua potable. Este proyecto beneficiará a alrededor de 1,500 familias afectadas por la falta de un sistema de agua potable confiable en las zonas rurales del norte de Ponce. Los actuales sistemas Non-prasa tienen un patrón de intermitencia que no permite a los residentes disfrutar del preciado líquido de manera continua por un período mayor a siete (7) días consecutivos. Hay sectores que no cuentan con servicio de agua potable proporcionado por la Autoridad de Acueductos y Alcantarillados de PR.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 38000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$38,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus LOI (ID: 3353) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=322",
+    "page": 322,
+    "page_end": 322,
+    "printed_page": "321",
+    "source_locator": "Tabla 82, PE-1",
+    "quote": "Diseño y construcción de un sistema de acueducto para abastecimiento de agua potable a pobladores de la zona rural Norte del Municipio de Ponce. Este proyecto se compone de 3",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-2",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canalizar el antiguo cauce del Río Portugués",
+    "en": "Channel the old bed of the Portugués River",
+    "translated": "en"
+   },
+   "text": "Canalización Antiguo Cauce Rio Portugués Canalización del antiguo cauce del Rio Portugués con un dique de tierra a ambos lados del Cauce desde la Urbanización Villa Tabaiba hasta el Puente existente en la Avenida Padre Noel (PR 585).",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El Dique tendrá un altura aproxima de 8 pies con un base trapezoidal que tendría en su base un ancho aproximado de 12 pies y en el tope un ancho aproximado de seis pies. Se dotara el mismo de áreas preparadas para poder acceso de maquinaria para limpieza del cauce cuando sea necesario. El Largo aproximado del Dique es de 800 metros a ambos lados",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 7500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$7,500,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "15 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=323",
+    "page": 323,
+    "page_end": 323,
+    "printed_page": "322",
+    "source_locator": "Tabla 82, PE-2",
+    "quote": "Canalización Antiguo Cauce Rio Portugués Canalización del antiguo cauce del Rio Portugués con un dique de tierra a ambos lados del Cauce desde la Urbanización Villa Tabaiba hasta el Puente",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-3",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de tierra reforzada en el Río Pastillo",
+    "en": "Reinforced earth wall on the Pastillo River",
+    "translated": "en"
+   },
+   "text": "Construcción de muro de tierra reforzado para proteger uno de los lados del cauce del Rio Pastillo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El muro será de tierra reforzado con malla geotextil y muro de gaviones. Debido al altura del Muro se deberá entrar parcialmente en le cauce del rio Pastillo. El proyecto tendría un largo aproximado de 750 metro en lado oeste del cauce del rio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 4500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$4,500,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "8 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=323",
+    "page": 323,
+    "page_end": 323,
+    "printed_page": "322",
+    "source_locator": "Tabla 82, PE-3",
+    "quote": "Construcción de muro de tierra reforzado para proteger uno de los lados del cauce del Rio Pastillo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-4",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones en el canal de Mameyes y Tibes",
+    "en": "Gabion wall on the Mameyes and Tibes channel",
+    "translated": "en"
+   },
+   "text": "Construcción de muro de Gaviones de canal de descarga de aguas pluviales que sirve al as comunidades Mameyes, La Lula Jaime l Drew, Tibes Town House.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La construcción incluiría desde el parque de la Urb. Jaime L. Drew hasta un puente ubicado en la carretera estatal PR 503.El largo total de cauce de agua a canalizar es de 1.2 kilómetros",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2700000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,700,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "8 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "323",
+    "source_locator": "Tabla 82, PE-4",
+    "quote": "Construcción de muro de Gaviones de canal de descarga de aguas pluviales que sirve al as comunidades Mameyes, La Lula Jaime l Drew, Tibes Town House",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-5",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarilla de cajón en la Avenida Miramar",
+    "en": "Box culvert along Miramar Avenue",
+    "translated": "en"
+   },
+   "text": "Construcción de box culvert con dimensiones de 12 pies de base por 6 pies de alto a lo largo de la Avenida Miramar (Rafael Lugo González). Este proyecto busca mitigar los problemas de inundaciones y acumulación excesiva de agua de lluvias en la Avenida Las Américas (PR 163) frente al complejo residencial Américas Housing.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El proyecto requiere un diseño de alto rango debido al tipo de suelo donde ubica y el problema de acumulación de agua y problemas recurrentes en el área. El largo aproximado sería de 850 metros lineales.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$10,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "18 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "323",
+    "source_locator": "Tabla 82, PE-5",
+    "quote": "Construcción de box culvert con dimensiones de 12 pies de base por 6 pies de alto a lo largo de la Avenida Miramar (Rafael Lugo González). Este proyecto busca mitigar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-6",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir la carretera PR-132 y reforzar taludes",
+    "en": "Rebuild road PR-132 and reinforce slopes",
+    "translated": "en"
+   },
+   "text": "Reconstrucción de Carretera Estatal PR 132, refuerzo de taludes con mal geotextil, demolición de estructuras afectadas por derrumbes en el área. Refuerzo o reconstrucción de vías municipales en el área Mitigación de áreas susceptibles a derrumbes. Establecimiento de restricciones de desarrollo a las áreas más venerables a derrumbes y que se socaven por condiciones de terreno o composición de este. Los trabajos incluirían un área aproximada de vías públicas de 4 km entre vías estatales y municipales.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia es de nueva inclusión por parte del municipio como parte de las propuestas CDBG-MIT",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 8000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$8,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal, Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=325",
+    "page": 325,
+    "page_end": 325,
+    "printed_page": "324",
+    "source_locator": "Tabla 82, PE-6",
+    "quote": "Reconstrucción de Carretera Estatal PR 132, refuerzo de taludes con mal geotextil, demolición de estructuras afectadas por derrumbes en el área. Refuerzo o reconstrucción de vías municipales en el área",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-7",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Nueva carretera de cuatro carriles",
+    "en": "New four-lane road",
+    "translated": "en"
+   },
+   "text": "Construcción de Carretera de 20.60 metros de ancho y cuatro carriles 2 en ambas direcciones.. Esta carretera sería una extensión de la Carretera Estatal PR 500 y conectaría la zona industrial de Canas donde ubica el Vertedero Regional de Ponce con el Vertedero Industrial de Peñuelas, sirviendo como conector industrial entre ambas facilidades y mitigando los efectos del tránsito de equipo pesado por la Carretera Estatal PR 2.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La vía propuesta conectaría la Carretera PR 500 a la altura de la intercepción con la Carretera Estatal PR 9 con la carretera Estatal PR 385 que es la vía que conecta al Pueblo de Peñuelas con la Carreta Estatal PR 2 . Dentro del diseño de la propuesta carretera se debe tener en cuenta varias condiciones del área como la presencia del Ave llamada guabairo y que el sector es atravesado por varias quebradas. Esto haría necesarios varias áreas de mitigación natural en donde ubiquen las Quebradas y para protección del Ave antes mencionada. El diseño y construcción de la vía deberá proveer para la futura expansión se fuese el caso del Vertedero Regional de Ponce y del Vertedero Industrial de Peñuelas. La propuesta proveería la infraestructura necesaria para el desarrollo de ambos vertederos y además establecería mecanismos de mitigación que permitirían la protección de los recursos naturales del área. La carretera tendría una extensión aproximada de 10 kilómetros y tendría al menos un mínimo de cuatro puentes.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 16000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$16,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal, Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=326",
+    "page": 326,
+    "page_end": 327,
+    "printed_page": "325",
+    "source_locator": "Tabla 82, PE-7",
+    "quote": "Construcción de Carretera de 20.60 metros de ancho y cuatro carriles 2 en ambas direcciones.. Esta carretera sería una extensión de la Carretera Estatal PR 500 y conectaría la zona",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-8",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones y limpieza del Río Canas",
+    "en": "Gabion wall and cleanup of the Canas River",
+    "translated": "en"
+   },
+   "text": "Construcción de Muro de Gaviones y limpieza de cauce de Rio Canas desde el Puente de la Carretera Estatal PR 501 intercepción Carretera Estatal PR 123 hasta el aérea de las facilidades recreativas de la Urbanización Las Delicias para control de inundaciones (desborde del río)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Para mediados de los 90 se hizo una primera fase aguas debajo de lo que incluiría esta propuesta. La Longitud del Proyecto sería de 700 metros.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,500,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El municipio sometió este proyecto en sus Proyectos CDBG-MIT con un costo total estimado de",
+    "programs": [
+     "cdbg_mit",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses a partir de la aprobación de fondos",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal, Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=327",
+    "page": 327,
+    "page_end": 327,
+    "printed_page": "326",
+    "source_locator": "Tabla 82, PE-8",
+    "quote": "Construcción de Muro de Gaviones y limpieza de cauce de Rio Canas desde el Puente de la Carretera Estatal PR 501 intercepción Carretera Estatal PR 123 hasta el aérea de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-9",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reparar centros de depósito comunitarios",
+    "en": "Repair community storage centers",
+    "translated": "en"
+   },
+   "text": "Reparación y mejoras a estructuras de Centros de depósito comunitarios permanentes habidos en el municipio.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "EPA/DRNA Fondos Federales",
+    "programs": [
+     "dnrea",
+     "epa",
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Necesarios para reducir los riesgos que ocasionan a la vida, tierra y agua subterránea (freática)."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "EPA/ DRNA/ OMME/Oficina de Programas Federales y Municipio (otros)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=328",
+    "page": 328,
+    "page_end": 328,
+    "printed_page": "327",
+    "source_locator": "Tabla 82, PE-9",
+    "quote": "Reparación y mejoras a estructuras de Centros de depósito comunitarios permanentes habidos en el municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:PE-10",
+   "plan": "ponce_hmp_2020",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Rehabilitar los diques de Ponce",
+    "en": "Rehabilitate Ponce's levees",
+    "translated": "en"
+   },
+   "text": "Rehabilitación y limpieza integral de los sistemas de diques de Ponce. Sistemas de diques Bucaná Este, Portugués y Bucaná, Portugués Oeste, Cuenca Alta de Escombrs del Bucaná, Bayagán Norte y el Sistema de Amarre Portugués Norte.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este proyecto es de nueva inclusión. Todos los sistemas de diques del municipio son de construcción de tierra y actualmente están \"inactivos\" en el Programa de Rehabilitación del USACE; si se dañan por inundación, estos sistemas de diques no podrán recibir asistencia de USACE para restaurar estos sistemas de diques a sus condiciones pre-inundación.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de estas medidas estructurales se alcanza la protección de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina de Manejo de Emergencias Municipal, Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=328",
+    "page": 328,
+    "page_end": 328,
+    "printed_page": "327",
+    "source_locator": "Tabla 82, PE-10",
+    "quote": "Rehabilitación y limpieza integral de los sistemas de diques de Ponce. Sistemas de diques Bucaná Este, Portugués y Bucaná, Portugués Oeste, Cuenca Alta de Escombrs del Bucaná, Bayagán Norte y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-1",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de respuesta ante falla de la Represa Portugués",
+    "en": "Response plan for a Portugués Dam failure",
+    "translated": "en"
+   },
+   "text": "Desarrollo del Plan Operacional de Respuesta ante un evento de Falla de la Represa Portugués.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no se pudo llevar a cabo por falta de fondo, por lo cual se trabaja dentro de las facultades de OMME Le corresponde al Municipio, a través de la Oficina Municipal de Manejo de Emergencias y la Oficina de Ordenación Territorial, coordinar esfuerzos con el Departamento de Recursos Naturales y Ambientales, y con la Oficina Estatal de Manejo de Emergencias y Administración de Desastres, para desarrollar su Plan Operacional de Respuesta ante un evento de Falla de la Represa Portugués, el cual sea compatible con el PAE",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$60,000. Equivalentes a $70,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=329",
+    "page": 329,
+    "page_end": 329,
+    "printed_page": "328",
+    "source_locator": "Tabla 83, SE-1",
+    "quote": "Desarrollo del Plan Operacional de Respuesta ante un evento de Falla de la Represa Portugués",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-2",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rutas de escape para tsunami, marejada y falla de represa",
+    "en": "Escape routes for tsunami, storm surge and dam failure",
+    "translated": "en"
+   },
+   "text": "Desarrollo de un Plan Vial de Rutas de Escape para eventos tales como Tsunami, Marejada Ciclónica y Falla de Represa.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior, el municipio trabaja continuamente esta estrategia dentro de las facultades de la OMME. El proyecto propuesto consiste en una reevaluación y un repensar de las Rutas de Escape propuestas, desde una perspectiva amplia de factores para que las mismas cumplan cabalmente con su propósito de salvar vidas.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$30,000. Equivalentes a $40,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, Oficina de Ordenación Territorial, Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=330",
+    "page": 330,
+    "page_end": 330,
+    "printed_page": "329",
+    "source_locator": "Tabla 83, SE-2",
+    "quote": "Desarrollo de un Plan Vial de Rutas de Escape para eventos tales como Tsunami, Marejada Ciclónica y Falla de Represa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-3",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rótulos de rutas de escape",
+    "en": "Escape route signs",
+    "translated": "en"
+   },
+   "text": "Diseño de Sistema Uniforme de Rotulación de Rutas de Escape por eventos tales como Tsunami, Marejada Ciclónica y Falla de Represa, y Programa de Orientación a la ciudadanía sobre aspectos de interés en la identificación y utilización de las mismas.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior, el municipio trabaja continuamente esta estrategia dentro de las facultades de la OMME. l proyecto consiste en el diseño del sistema de rotulación para diversidad de eventos, y el desarrollo de un programa de orientación a la comunidad para que puedan reconocer con facilidad las rutas que deberán utilizar en caso de que ocurran los mismos. El mismo proyecto establecerá la localización particular de las rotulaciones.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000. Equivalentes a $50,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=331",
+    "page": 331,
+    "page_end": 331,
+    "printed_page": "330",
+    "source_locator": "Tabla 83, SE-3",
+    "quote": "Diseño de Sistema Uniforme de Rotulación de Rutas de Escape por eventos tales como Tsunami, Marejada Ciclónica y Falla de Represa, y Programa de Orientación a la ciudadanía sobre aspectos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-4",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Refugios para muchas personas",
+    "en": "Large shelters",
+    "translated": "en"
+   },
+   "text": "Desarrollo de Facilidades de Refugio para Atender gran cantidad de personas en caso de un evento de grandes proporciones.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior, el municipio trabaja continuamente esta estrategia dentro de las facultades de la OMME.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$50,000. Equivalentes a $60,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina del Administrador de la Ciudad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=332",
+    "page": 332,
+    "page_end": 332,
+    "printed_page": "331",
+    "source_locator": "Tabla 83, SE-4",
+    "quote": "Desarrollo de Facilidades de Refugio para Atender gran cantidad de personas en caso de un evento de grandes proporciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-5",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actualizar los planes de emergencia",
+    "en": "Update the emergency plans",
+    "translated": "en"
+   },
+   "text": "Actualización de Planes de Manejo de Emergencias.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior, el municipio trabaja continuamente esta estrategia dentro de las facultades de la OMME.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$50,000. Equivalentes a $60,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=333",
+    "page": 333,
+    "page_end": 333,
+    "printed_page": "332",
+    "source_locator": "Tabla 83, SE-5",
+    "quote": "Actualización de Planes de Manejo de Emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-6",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger instalaciones críticas",
+    "en": "Protect critical facilities",
+    "translated": "en"
+   },
+   "text": "Protección de Facilidades Críticas.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio sometió diversos proyectos de protección de infraestructura crítica del municipio en la estrategia SE-7.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 450000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$450,000. Equivalentes a $500,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=334",
+    "page": 334,
+    "page_end": 334,
+    "printed_page": "333",
+    "source_locator": "Tabla 83, SE-6",
+    "quote": "Protección de Facilidades Críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-7",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores o placas solares en estructuras municipales",
+    "en": "Generators or solar panels for municipal buildings",
+    "translated": "en"
+   },
+   "text": "Adquisicón, reemplazo de generadores de electricidad o instalación de paneles solares en estructuras municipales.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 3882000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$3,882,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. El muniicipio sometió 23 proyectos en sus LOI con un costo total de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=335",
+    "page": 335,
+    "page_end": 335,
+    "printed_page": "334",
+    "source_locator": "Tabla 83, SE-7",
+    "quote": "Adquisicón, reemplazo de generadores de electricidad o instalación de paneles solares en estructuras municipales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-8",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centro Regional de Operaciones de Emergencia",
+    "en": "Regional emergency operations center",
+    "translated": "en"
+   },
+   "text": "Construcción del Centro Regional de Operaciones de Emergencia de Ponce. Será un Centro De Operaciones de Emergencia estatal alternativo.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta instalación incluirá todos los servicios de primera respuesta, almacenamiento y maquinaria de emergencia. Este proyecto tendrá capacidad para albergar a 200 personas durante las actividades de operación de emergencia.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$50,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. Este proyecto fue sometido como parte de los LOI del municipio (ID 3326) con un costo total estimado de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=336",
+    "page": 336,
+    "page_end": 336,
+    "printed_page": "335",
+    "source_locator": "Tabla 83, SE-8",
+    "quote": "Construcción del Centro Regional de Operaciones de Emergencia de Ponce. Será un Centro De Operaciones de Emergencia estatal alternativo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:SE-9",
+   "plan": "ponce_hmp_2020",
+   "code": "SE-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de recogido de escombros",
+    "en": "Debris removal plan",
+    "translated": "en"
+   },
+   "text": "Implantación y uso del Plan de Recogido de Escombros en el municipio luego de una Declaración de Desastre.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua a implantarse conforme sea necesario, luego de emitida una Declaración de Desastre a causa de un evento de peligro.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "FEMA (Asistencia Pública)",
+    "programs": [
+     "fema_pa"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducción en el riesgo de pérdida de vida o propiedad a causa de proyectiles durante el evento de peligro, focos de infección o de contaminación ambiental luego del evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "Continua – según sea necesario.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "FEMA/ DRNA/ OMME/Oficina de Programas Federales y Municipio"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "336",
+    "source_locator": "Tabla 83, SE-9",
+    "quote": "Implantación y uso del Plan de Recogido de Escombros en el municipio luego de una Declaración de Desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-1",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas educativas multi-riesgo",
+    "en": "Multi-hazard public campaigns",
+    "translated": "en"
+   },
+   "text": "Desarrollo e Implementación de Campañas Educativas Multi-Riesgos.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 102000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$102,000. Equivalentes a $120,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y la Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 84, EPC-1",
+    "quote": "Desarrollo e Implementación de Campañas Educativas Multi-Riesgos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-2",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Guías para suelos expansivos",
+    "en": "Guides for expansive soils",
+    "translated": "en"
+   },
+   "text": "Elaboración de Guías para el tratamiento de suelos con características expansivas: Antes, Durante y Después del desarrollo de una construcción.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 12000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$12,000. Equivalentes a $20,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 84, EPC-2",
+    "quote": "Elaboración de Guías para el tratamiento de suelos con características expansivas: Antes, Durante y Después del desarrollo de una construcción",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-3",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-3",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa sobre planes de emergencia familiares",
+    "en": "Program on family emergency plans",
+    "translated": "en"
+   },
+   "text": "Desarrollo e Implementación de un Programa de Concientización y Educación Comunitaria sobre la necesidad de contar con un Plan de Emergencia Familiar que atienda los eventos atmosféricos de peligro que hacen vulnerable la jurisdicción, y cómo preparar el mismo.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$25,000. Equivalentes a $30,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial, y la Oficina de Manejo de Emergencias Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "338",
+    "source_locator": "Tabla 84, EPC-3",
+    "quote": "Desarrollo e Implementación de un Programa de Concientización y Educación Comunitaria sobre la necesidad de contar con un Plan de Emergencia Familiar que atienda los eventos atmosféricos de peligro que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-4",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar sobre los códigos de construcción",
+    "en": "Teach about building codes",
+    "translated": "en"
+   },
+   "text": "Programa de Orientación a las Comunidades sobre la necesidad e importancia de regirse por los Códigos de Construcción, con el propósito de salvaguardar vidas y propiedad.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$25,000. Equivalentes a $30,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, Fondos Municipales, y Aportaciones Organizacionales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "338",
+    "source_locator": "Tabla 84, EPC-4",
+    "quote": "Programa de Orientación a las Comunidades sobre la necesidad e importancia de regirse por los Códigos de Construcción, con el propósito de salvaguardar vidas y propiedad",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-5",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar a comunidades muy vulnerables sobre mitigación",
+    "en": "Teach highly vulnerable communities about mitigation",
+    "translated": "en"
+   },
+   "text": "Orientación a las Comunidades localizadas en las zonas identificadas con Muy Alta y Alta Vulnerabilidad ante eventos de peligro, sobre las medidas de mitigación que necesitan ser implementadas.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 102000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$102,000. Equivalentes a $120,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, Fondos Municipales, y Acuerdos Colaborativos En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "339",
+    "source_locator": "Tabla 84, EPC-5",
+    "quote": "Orientación a las Comunidades localizadas en las zonas identificadas con Muy Alta y Alta Vulnerabilidad ante eventos de peligro, sobre las medidas de mitigación que necesitan ser implementadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-6",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitar al personal municipal en desastres",
+    "en": "Train municipal staff for disasters",
+    "translated": "en"
+   },
+   "text": "Capacitación del Personal Municipal que trabajará en los Procesos de Planificación, Respuesta y Recuperación ante el embate de un desastre natural.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000. Equivalentes a $170,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "339",
+    "source_locator": "Tabla 84, EPC-6",
+    "quote": "Capacitación del Personal Municipal que trabajará en los Procesos de Planificación, Respuesta y Recuperación ante el embate de un desastre natural",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-7",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre daños por arcillas expansivas",
+    "en": "Workshops on damage from expansive clays",
+    "translated": "en"
+   },
+   "text": "Desarrollo de Talleres para Identificar Daños Provocados por Arcillas Expansivas.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y se lleva a cabo de manera continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$25,000. Equivalentes a $30,000 en 2020."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, Fondos Estatales, y Fondos Municipales. En la actualización de 2014 el municipio estimó un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Secretaría de Vivienda y Desarrollo Socioeconómico, y Oficina de Permisos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 84, EPC-7",
+    "quote": "Desarrollo de Talleres para Identificar Daños Provocados por Arcillas Expansivas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-8",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Concienciar sobre la disposición de desperdicios",
+    "en": "Raise awareness on waste disposal",
+    "translated": "en"
+   },
+   "text": "Concientizar a la ciudadanía sobre la importancia de disponer de desperdicios sólidos adecuadamente, así como su planificación, particularmente, dada la importancia de la inclusión de un Centro de depósito comunitarios permanentes como parte de las instalaciones críticas/activos del municipio.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "EPA/DRNA y Municipio (otros)",
+    "programs": [
+     "dnrea",
+     "epa"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Promover la eliminación e impacto negativo de los desperdicios sólidos y escombros en el municipio, sobre todo luego de un desastre natural."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "DRNA/EPA y Municipio de Ponce"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 84, EPC-8",
+    "quote": "Concientizar a la ciudadanía sobre la importancia de disponer de desperdicios sólidos adecuadamente, así como su planificación, particularmente, dada la importancia de la inclusión de un Centro de depósito comunitarios",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-9",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Certificar a personal de respuesta y planificación",
+    "en": "Certify response and planning staff",
+    "translated": "en"
+   },
+   "text": "Ofrecer entrenamiento y certificar a personal que trabaje directamente en la respuesta de emergencias, planificadores municipales y del sector de saneamiento. Estos, a su vez, podrán interponer e implantar la siguiente medida (EC-9).",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "EPA/ DRNA/ Fondos Federales",
+    "programs": [
+     "dnrea",
+     "epa",
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Promover la eliminación e impacto negativo de los desperdicios sólidos y escombros en el municipio sobre todo luego de un desastre natural. Economía ambientalmente estable."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME/EPA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 84, EPC-9",
+    "quote": "Ofrecer entrenamiento y certificar a personal que trabaje directamente en la respuesta de emergencias, planificadores municipales y del sector de saneamiento. Estos, a su vez, podrán interponer e implantar la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "ponce_hmp_2020:EPC-10",
+   "plan": "ponce_hmp_2020",
+   "code": "EPC-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas de reciclaje",
+    "en": "Recycling campaigns",
+    "translated": "en"
+   },
+   "text": "Campañas para promover y fomentar el reciclaje en el municipio para minimizar los residuos y mal uso de desperdicios sólidos; reducción, reuso y reciclaje.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Nueva inclusión",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "FEMA Municipio (otros)",
+    "programs": [
+     "fema"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar el impacto negativo de los desperdicios sólidos en el municipio. Manejo sustentable de materiales para una economía ambientalmente estable."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Reciclaje de Ponce"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 84, EPC-10",
+    "quote": "Campañas para promover y fomentar el reciclaje en el municipio para minimizar los residuos y mal uso de desperdicios sólidos; reducción, reuso y reciclaje",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4b4819f1c93f34650a3651ade1e813b30287e35b16697c9ffd540ab06d337c83",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

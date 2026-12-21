@@ -1,0 +1,1343 @@
+{
+ "plan": "coamo_hmp_2021",
+ "about": "Items of the action plan (Tabla 65 to Tabla 66). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "coamo_hmp_2021:P-1",
+   "plan": "coamo_hmp_2021",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de casas vulnerables al viento y refuerzo",
+    "en": "Inventory and retrofit homes vulnerable to high winds",
+    "translated": "en"
+   },
+   "text": "Inventario de casas que son vulnerables a daños estructurales por vientos fuertes e implementación del proyecto de re-equipamiento contra viento fuerte.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia no fue completada. No se ha hecho el inventario, hay que crear equipo de trabajo para realizarlo.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "(Municipal y Estatal), programa especial de las comunidades, de FEMA PDM y potencialmente HMGP.",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdidas repetitivas de residencias por peligro de vientos fuertes durante eventos extremos."
+   },
+   "timeframe": {
+    "as_stated": "Continúa en el próximo ciclo de 5 años.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Departamento de Programas Federales."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=232",
+    "page": 232,
+    "page_end": 232,
+    "printed_page": "231",
+    "source_locator": "Tabla 65, P-1",
+    "quote": "Inventario de casas que son vulnerables a daños estructurales por vientos fuertes e implementación del proyecto de re-equipamiento contra viento fuerte",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-2",
+   "plan": "coamo_hmp_2021",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpieza periódica de cauces, canales y alcantarillas",
+    "en": "Regular cleaning of streams, channels and culverts",
+    "translated": "en"
+   },
+   "text": "Implementación de un programa de la limpieza periódica de la corriente, canales, alcantarillas y de zanjas del drenaje a través del municipio, con un énfasis en la cuenca del Río Coamo y Río Cuyón.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta actividad proviene del plan anterior, y fue implementada exitosamente en conjunto con la Guardia Nacional. Este tipo de programa se mantiene como una actividad continúa en el próximo ciclo de 5 años del Plan",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Interno – Municipio de Coamo Asistencia técnica de DRNA",
+    "programs": [
+     "dnrea"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La limpieza de la infraestructura y el mantenimiento del alcantarillad son acciones importantes para reducir los daños materiales asociados a los acontecimientos futuros de inundación,"
+   },
+   "timeframe": {
+    "as_stated": "Implementación continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=232",
+    "page": 232,
+    "page_end": 232,
+    "printed_page": "231",
+    "source_locator": "Tabla 65, P-2",
+    "quote": "Implementación de un programa de la limpieza periódica de la corriente, canales, alcantarillas y de zanjas del drenaje a través del municipio, con un énfasis en la cuenca del Río",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-3",
+   "plan": "coamo_hmp_2021",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario y reparación de puentes bajos",
+    "en": "Inventory and repair low bridges",
+    "translated": "en"
+   },
+   "text": "Inventario y reparación puentes bajos en el Municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene del plan anterior y fue parcialmente completada. Se mantiene en este ciclo",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$5,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "Interna – Municipio de Coamo – Externo DTOP (Estatal). Los proyectos más grandes pueden ser elegibles para PDM y la provisión de recursos financieros de HMGP. El municipio estima un costo de",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2 años.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas y la Asamblea Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=233",
+    "page": 233,
+    "page_end": 233,
+    "printed_page": "232",
+    "source_locator": "Tabla 65, P-3",
+    "quote": "Inventario y reparación puentes bajos en el Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-4",
+   "plan": "coamo_hmp_2021",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejorar las bocas de tormenta",
+    "en": "Improve storm drains",
+    "translated": "en"
+   },
+   "text": "Diseño e implementación de mejoras en la administración de las bocas de tormenta para eliminar inundaciones localizadas en todo el municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta acción proviene del plan anterior y no fue completada por falta de fondos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Interna – Municipio de Coamo; Externa – DTOP (Estatal)",
+    "programs": [
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "incrementar la capacidad de drenaje reduce el impacto de inundación"
+   },
+   "timeframe": {
+    "as_stated": "1 año para el diseño y asegurar el financiamiento, 2 años de puesta en práctica",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Depto. De Obras Públicas (Estatal)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=234",
+    "page": 234,
+    "page_end": 234,
+    "printed_page": "233",
+    "source_locator": "Tabla 65, P-4",
+    "quote": "Diseño e implementación de mejoras en la administración de las bocas de tormenta para eliminar inundaciones localizadas en todo el municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-5",
+   "plan": "coamo_hmp_2021",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación en el Plan de Ordenamiento Territorial",
+    "en": "Mitigation in the land-use plan",
+    "translated": "en"
+   },
+   "text": "Incorporar una perspectiva de mitigación de riesgos en el Plan de Ordenamiento Territorial para asegurar que futuros desarrollos sean más resistentes a los desastres.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El Plan de Ordenamiento Territorial se encuentra en proceso de revisión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 63000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$63,000."
+   },
+   "funding": {
+    "sources_as_stated": "Interna – Oficina del Alcalde; Externa – Junta de Planificación de Puerto Rico (PRPB). El municipio estima un costo de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde y Administración de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=234",
+    "page": 234,
+    "page_end": 234,
+    "printed_page": "233",
+    "source_locator": "Tabla 65, P-5",
+    "quote": "Incorporar una perspectiva de mitigación de riesgos en el Plan de Ordenamiento Territorial para asegurar que futuros desarrollos sean más resistentes a los desastres",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-6",
+   "plan": "coamo_hmp_2021",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Prohibir construir casas en zonas de alto riesgo",
+    "en": "Ban building homes in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Implementación de legislación que prohíbe la reconstrucción de casas dañadas y nuevas construcciones de casas en zonas de alto riesgo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo ser completada. Se prepararon varias ordenanzas al respecto para poder desarrollar viviendas en lugares seguros",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Interna-Municipio de Coamo",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Las restricciones de urbanización o servidumbres de protección del medio ambiente pueden reducir la vulnerabilidad"
+   },
+   "timeframe": {
+    "as_stated": "24 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Asamblea Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=235",
+    "page": 235,
+    "page_end": 235,
+    "printed_page": "234",
+    "source_locator": "Tabla 65, P-6",
+    "quote": "Implementación de legislación que prohíbe la reconstrucción de casas dañadas y nuevas construcciones de casas en zonas de alto riesgo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-7",
+   "plan": "coamo_hmp_2021",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ubicar instalaciones de gobierno fuera de áreas de riesgo",
+    "en": "Site government buildings outside hazard areas",
+    "translated": "en"
+   },
+   "text": "Localizar y diseñar nuevas instalaciones del gobierno fuera de áreas de riesgo y/o diseño que sea resistente a los desastres.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y fue parcialmente completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 431025,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$431,025."
+   },
+   "funding": {
+    "sources_as_stated": "Interna-Municipio de Coamo El municipio incluyó la construcción de estas estructuras en sus LOI con un costo estimado de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=236",
+    "page": 236,
+    "page_end": 236,
+    "printed_page": "235",
+    "source_locator": "Tabla 65, P-7",
+    "quote": "Localizar y diseñar nuevas instalaciones del gobierno fuera de áreas de riesgo y/o diseño que sea resistente a los desastres",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-8",
+   "plan": "coamo_hmp_2021",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Oficina de propuestas para buscar fondos de mitigación",
+    "en": "Grants office to seek mitigation funding",
+    "translated": "en"
+   },
+   "text": "Establecer el Departamento de Preparación de Propuestas en el Municipio para identificar fuentes de financiamiento en el Gobierno Central y Agencias Federales para iniciativas de Mitigación de Riesgo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia proviene del plan anterior y fue completada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Interno-Municipio de Coamo",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde-Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=237",
+    "page": 237,
+    "page_end": 237,
+    "printed_page": "236",
+    "source_locator": "Tabla 65, P-8",
+    "quote": "Establecer el Departamento de Preparación de Propuestas en el Municipio para identificar fuentes de financiamiento en el Gobierno Central y Agencias Federales para iniciativas de Mitigación de Riesgo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-9",
+   "plan": "coamo_hmp_2021",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de recogido de escombros",
+    "en": "Debris collection program",
+    "translated": "en"
+   },
+   "text": "Desarrollar, implementar y mantener un programa para el recogido de escombros de la comunidad limitando los escombros producidos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo ser implementada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Interno-Municipio de Coamo.",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se mitigan los daños posibles a la propiedad."
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas y OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=237",
+    "page": 237,
+    "page_end": 237,
+    "printed_page": "236",
+    "source_locator": "Tabla 65, P-9",
+    "quote": "Desarrollar, implementar y mantener un programa para el recogido de escombros de la comunidad limitando los escombros producidos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-10",
+   "plan": "coamo_hmp_2021",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Infraestructura verde en la microcuenca del Río Coamo",
+    "en": "Green infrastructure in the Coamo River watershed",
+    "translated": "en"
+   },
+   "text": "Proyecto de Infraestructura Verde para la microcuenca del Río Coamo para minimizar los impactos de las inundaciones.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Este proyecto viene de la actualización anterior y fue completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio, DRNA, y NRXS-USDA",
+    "programs": [
+     "dnrea"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Este programa tendrá duración de 5 años. Esto incluye planificación e implantación.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Proyectos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=238",
+    "page": 238,
+    "page_end": 238,
+    "printed_page": "237",
+    "source_locator": "Tabla 65, P-10",
+    "quote": "Proyecto de Infraestructura Verde para la microcuenca del Río Coamo para minimizar los impactos de las inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:P-11",
+   "plan": "coamo_hmp_2021",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reunión anual sobre cambio climático",
+    "en": "Annual climate change meeting",
+    "translated": "en"
+   },
+   "text": "Reunión Anual sobre Cambio Climático entre dependencias municipales, agencias estatales y federales y organizaciones comunitarias.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Este proyecto viene de la actualización anterior y fue completado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio, FEMA, DRNA, y NRXS-USDA",
+    "programs": [
+     "dnrea",
+     "fema"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Lograr que la ciudadanía logre conciencia sobre la importancia de conocer los impactos del Calentamiento Global en el territorio municipal de Coamo"
+   },
+   "timeframe": {
+    "as_stated": "Este programa tendrá duración de 5 años. Esto incluye planificación e implantación.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Proyectos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=238",
+    "page": 238,
+    "page_end": 238,
+    "printed_page": "237",
+    "source_locator": "Tabla 65, P-11",
+    "quote": "Reunión Anual sobre Cambio Climático entre dependencias municipales, agencias estatales y federales y organizaciones comunitarias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:PP-1",
+   "plan": "coamo_hmp_2021",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Análisis estructural de la alcaldía ante terremotos",
+    "en": "Earthquake structural review of city hall",
+    "translated": "en"
+   },
+   "text": "Análisis Estructurales para que la Alcaldía identifique refuerzos estructurales para los Terremotos riesgos sísmicos (Temblores de Tierra)",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y fue parcialmente completada. Continúa en el próximo ciclo de 5 años",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Externa – FEMA PDM subvención o potencial del proyecto HMGP.",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La protección de estructuras críticas agiliza la respuesta del municipio en eventos de emergencia."
+   },
+   "timeframe": {
+    "as_stated": "24 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias (OMME)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=239",
+    "page": 239,
+    "page_end": 239,
+    "printed_page": "238",
+    "source_locator": "Tabla 66, PP-1",
+    "quote": "Análisis Estructurales para que la Alcaldía identifique refuerzos estructurales para los Terremotos riesgos sísmicos (Temblores de Tierra)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:PP-2",
+   "plan": "coamo_hmp_2021",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Refuerzo contra viento de los refugios municipales",
+    "en": "Wind retrofit of municipal shelters",
+    "translated": "en"
+   },
+   "text": "Implementación de un Programa de Refuerzo Vientos contra vientos para Fuertes Refugios Municipales.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no pudo ser completada. Continúa en el próximo ciclo de 5 años",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "FEMA PDM o proyecto potencial HMGP",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La protección de estructuras críticas agiliza la respuesta del municipio en eventos de emergencia."
+   },
+   "timeframe": {
+    "as_stated": "24 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Administración de Emergencias y Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=240",
+    "page": 240,
+    "page_end": 240,
+    "printed_page": "239",
+    "source_locator": "Tabla 66, PP-2",
+    "quote": "Implementación de un Programa de Refuerzo Vientos contra vientos para Fuertes Refugios Municipales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:PP-3",
+   "plan": "coamo_hmp_2021",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Canalizar escorrentías urbanas en el sur del municipio",
+    "en": "Channel urban runoff in the south of the municipio",
+    "translated": "en"
+   },
+   "text": "Canalización de escorrentías urbanas en la parte sur del municipio. El proyecto propone corregir los niveles de recorrido de Inundación agua, construir nuevas aceras con niveles aceptados de acuerdo con la ADA ACT y otros códigos de construcción.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este proyecto es de nueva inclusión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$10,000,000 (MIT-001)"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA PDM, proyecto potencial HMGP, o fondos CDBG-MIT El municipio sometió este proyecto como propuesta con fondos CDBG-MIT con un valor de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "24 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Administración de Emergencias y Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=240",
+    "page": 240,
+    "page_end": 240,
+    "printed_page": "239",
+    "source_locator": "Tabla 66, PP-3",
+    "quote": "Canalización de escorrentías urbanas en la parte sur del municipio. El proyecto propone corregir los niveles de recorrido de Inundación agua, construir nuevas aceras con niveles aceptados de acuerdo con",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "coamo_hmp_2021:PP-4",
+   "plan": "coamo_hmp_2021",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adaptar tres edificios históricos con servicios críticos",
+    "en": "Retrofit three historic buildings with critical services",
+    "translated": "en"
+   },
+   "text": "Adaptación estructural y eólica de edificios existentes: tres inmuebles históricos renovados que Vientos albergan instalaciones Fuertes públicas críticas y esenciales ( Casa Alcaldía, Museo Ramón Rivera",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este proyecto es de nueva inclusión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 3250000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$3,250,000 (MIT-003)"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA PDM, proyecto potencial HMGP, o fondos CDBG-MIT El municipio sometió este proyecto como propuesta con fondos CDBG-MIT con un valor de",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "24 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Administración de Emergencias y Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72043",
+     "name": "Coamo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf#page=241",
+    "page": 241,
+    "page_end": 241,
+    "printed_page": "240",
+    "source_locator": "Tabla 66, PP-4",
+    "quote": "Adaptación estructural y eólica de edificios existentes: tres inmuebles históricos renovados que Vientos albergan instalaciones Fuertes públicas críticas y esenciales ( Casa Alcaldía, Museo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "a47c695baed0e28be29c491a091321b0798a9c1c9e4932ce7e588befeb51e4c2",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

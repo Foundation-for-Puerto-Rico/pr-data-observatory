@@ -1,0 +1,5085 @@
+{
+ "plan": "lajas_hmp_2021",
+ "about": "Items of the action plan (Tabla 87 to Tabla 92). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "lajas_hmp_2021:P-1",
+   "plan": "lajas_hmp_2021",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Continuar el plan de mitigación con el comité",
+    "en": "Keep carrying out the mitigation plan with the committee",
+    "translated": "en"
+   },
+   "text": "Continuar la implementación del Plan Todos los de Mitigación contra Peligros Naturales de peligros Lajas a través del Comité naturales de Planificación del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior bajo la Actividad General #1 y se mantiene en esta actualización por ser una actividad de naturaleza continua. Al momento de la revisión y actualización del Plan de Mitigación de 2014 la actividad obra implementada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Lajas (municipales)/ Fondos administrativos y operacionales del municipio",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La medida tiene como objetivo proteger la vida y propiedad y desarrollar actividades de colaboración entre el municipio, diversos sectores de la sociedad, gobierno estatal y gobierno federal."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación con el apoyo de la OMME, Oficina de Programas Federales, Finanzas, Oficina del Alcalde y Obras Públicas Municipal."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=368",
+    "page": 368,
+    "page_end": 368,
+    "printed_page": "366",
+    "source_locator": "Tabla 87, P-1",
+    "quote": "Continuar la implementación del Plan Todos los de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-2",
+   "plan": "lajas_hmp_2021",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Todos los peligros naturales Esta medida Incorporar todos los tiene como hallazgos y objetivo recomendaciones del proteger la Plan de Mitigación en los vida y planes de preparación, propiedad, respuesta y recuperación desarrollar dentro del contexto de actividades de mitigación contra colaboración peligros naturales. entre distintos sectores de la sociedad y fortalecer los servicios de emergencia.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Se ha implementado esta medida dentro del Plan Territorial de Lajas y el Plan Operacional de Emergencias.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales y Federales / Fondos administrativos y operacionales",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mediante esta actividad se actualizarán y ampliarán los planes existentes de las diversas dependencias municipales para que incluyan los hallazgos y recomendaciones del Plan de Mitigación, incluyendo lo relativo a terremotos, vientos fuertes, inundación, tsunami, marejadas ciclónicas, incendios y sequías."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la OMME, Oficina de Obras Públicas Municipal, Oficina de Programa Federales y la Oficina de Planificación."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=369",
+    "page": 369,
+    "page_end": 369,
+    "printed_page": "367",
+    "source_locator": "Tabla 87, P-2",
+    "quote": "Todos los peligros naturales Esta medida Incorporar todos los tiene como hallazgos y objetivo recomendaciones del proteger la Plan de Mitigación en los vida y planes de preparación, propiedad, respuesta",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-3",
+   "plan": "lajas_hmp_2021",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+    "en": "Land-use policies to build in safe places",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la planificación del uso de suelo incluyendo guías para que el desarrollo se efectúe en lugares Todos los seguros, de manera que peligros la nueva infraestructura pública y privada no se naturales vea afectada por los factores agravantes asociados a los diversos peligros naturales identificados en el Plan.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida ha sido implementada en continua coordinación entre el municipio y la Oficina de Gerencia y Permisos (OGPe) y la JP. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Lajas con fondos operacionales, Junta de Planificación y la OGPe / Fondos administrativos y operacionales, así como asignaciones de fondos de JP y FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La medida tiene el objetivo de proteger la vida y propiedad en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=370",
+    "page": 370,
+    "page_end": 370,
+    "printed_page": "368",
+    "source_locator": "Tabla 87, P-3",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso de suelo incluyendo guías para que el desarrollo se efectúe en lugares Todos los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-5",
+   "plan": "lajas_hmp_2021",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario GIS de instalaciones críticas a rehabilitar",
+    "en": "GIS inventory of critical facilities to rehabilitate",
+    "translated": "en"
+   },
+   "text": "Utilizar el sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las instalaciones críticas que necesiten ser rehabilitadas y luego Todos los establecer las viviendas peligros que deben ser demolidas naturales con o reforzadas por el riesgo el propósito de que presentan en caso proteger la de un evento natural. vida y propiedad en Una vez se identifiquen el municipio. las estructuras a adquirir y demoler, será necesario la obtención de fondos para la adquisición de las estructuras, materiales y equipo necesario para llevar a cabo la medida.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "BAJA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El Municipio de Lajas posee un GIS desde el 2008 y se utiliza para identificar los lugares donde ocurren daños causados por peligros naturales y emergencias en la región. Esta medida se encuentra incluida en el Plan anterior, fue implementada y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federal Estatal Municipal/ Al presente no se tiene un costo especifico, toda vez que dependerá de la cantidad de estructuras a demoler o reforzar.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples. Además, este sistema puede facilitar el proceso para la obtener fondos después de desastres."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Programas Federales, OPM y OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=372",
+    "page": 372,
+    "page_end": 372,
+    "printed_page": "370",
+    "source_locator": "Tabla 87, P-5",
+    "quote": "Utilizar el sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las instalaciones críticas que necesiten ser rehabilitadas y luego Todos los establecer las viviendas peligros que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-7",
+   "plan": "lajas_hmp_2021",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio y plan de rehabilitación de instalaciones críticas",
+    "en": "Study and retrofit plan for critical facilities",
+    "translated": "en"
+   },
+   "text": "Realizar un estudio para identificar las instalaciones críticas que Todos los requieran rehabilitación peligros estructural multi-riesgo y naturales con desarrollar un Plan de el objetivo de Mantenimiento para las proteger la propiedades municipales. vida y propiedad, así El municipio realizará un inventario de sus como proveer instalaciones para conocimiento determinar, de acuerdo sobre la con el año de identificación construcción, cuáles de medidas de requieren realizar mitigación rehabilitación estructural estructurales. y establecerá prioridades de acuerdo con el uso de la estructura.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Tras el paso del huracán María en septiembre de 2017, la administración municipal de Lajas tuvo que identificar todas las instalaciones críticas. Por tanto, el municipio ha realizado un inventario actualizado sobre sus instalaciones críticas. Asimismo, las agencias gubernamentales han solicitado un Plan de Mantenimiento para todas las propiedades municipales. La administración municipal de Lajas, al no contar con un Plan de Mantenimiento se comprometió a desarrollar el documento e implementarlo en todas sus instalaciones.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 97912,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$97,912.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas y Oficina de Planificación."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=374",
+    "page": 374,
+    "page_end": 374,
+    "printed_page": "372",
+    "source_locator": "Tabla 87, P-7",
+    "quote": "Realizar un estudio para identificar las instalaciones críticas que Todos los requieran rehabilitación peligros estructural multi-riesgo y naturales con desarrollar un Plan de el objetivo de Mantenimiento para las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-8",
+   "plan": "lajas_hmp_2021",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Promover la adquisición y uso del Seguro Nacional Contra Inundaciones Inundaciones (NFIP, por sus siglas en inglés).",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La OMME de Lajas, como parte de sus actividades educativas, promueve el NFIP para que los residentes del municipio puedan adquirirlo y así en cualquier evento de inundación puedan beneficiarse de la cubierta. Anualmente, la OMME lleva a cabo orientación al respecto en las comunidades vulnerables. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "lograr que cada residente en el municipio adquiera el Seguro Nacional contra Inundaciones como medida adicional de mitigación, para que en caso de cualquier evento de inundaciones (aún los no declarados desastre) puedan reclamar sus pérdidas."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "OMME, Oficina del Alcalde, Oficina de Planificación y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=375",
+    "page": 375,
+    "page_end": 375,
+    "printed_page": "373",
+    "source_locator": "Tabla 87, P-8",
+    "quote": "Promover la adquisición y uso del Seguro Nacional Contra Inundaciones Inundaciones (NFIP, por sus siglas en inglés)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-9",
+   "plan": "lajas_hmp_2021",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Enmiendas a los mapas de inundación",
+    "en": "Amendments to the flood maps",
+    "translated": "en"
+   },
+   "text": "Enmienda de los Mapas de Inundación. El municipio recibe solicitudes de endosos y Inundaciones revisa la localización de las construcciones propuestas referida por las agencias reguladoras y establece los posibles efectos de éstas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida es implementada de forma continua. No obstante, luego del huracán María se enmendaron los Mapas de Inundación de FEMA. Por lo tanto, se incorporan estas enmiendas para ser utilizadas por el municipio en sus evaluaciones para proveer comentarios para el desarrollo de proyectos a base de los efectos en inundaciones y posibles medidas de mitigación. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y OPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=376",
+    "page": 376,
+    "page_end": 376,
+    "printed_page": "374",
+    "source_locator": "Tabla 87, P-9",
+    "quote": "Enmienda de los Mapas de Inundación. El municipio recibe solicitudes de endosos y Inundaciones revisa la localización de las construcciones propuestas referida por las agencias reguladoras y establece los posibles",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-10",
+   "plan": "lajas_hmp_2021",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Revisar construcciones en zonas sísmicas y de deslizamiento",
+    "en": "Review building in seismic and landslide zones",
+    "translated": "en"
+   },
+   "text": "Revisión y participación de la Oficina de Terremotos Planificación en los casos que se reciben para edificar o construir en Deslizamientos zonas susceptibles a licuefacción, Aumento en el deslizamientos y nivel del mar aumento en el nivel del mar.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La Oficina de Planificación cuenta con personal técnico que evalúa y endosa aquellos casos que son recibidos con el propósito de construir y/o edificar en áreas de todos los barrios y sectores del municipio. Sin embargo, es la OGPe o la JP quienes tienen el poder ministerial de otorgar el permiso solicitado. Esta medida se encuentra incluida en el Plan anterior bajo la actividad 20: Reglamentar el desarrollo en zonas susceptibles a licuación y deslizamiento. Se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=377",
+    "page": 377,
+    "page_end": 377,
+    "printed_page": "375",
+    "source_locator": "Tabla 87, P-10",
+    "quote": "Revisión y participación de la Oficina de Terremotos Planificación en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-11",
+   "plan": "lajas_hmp_2021",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "No endosar construcciones en zonas de marejada (VE)",
+    "en": "No permits for building in storm surge zones (VE)",
+    "translated": "en"
+   },
+   "text": "No se permitirá o endosarán construcciones o rehabilitación de estructuras en zonas Erosión costera identificadas como de alto riesgo (zona de Marejada marejada, VE), salvo que ciclónica se adopten medidas especiales de mitigación y sólo cuando sea estrictamente necesario.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior bajo la Actividad 26, fue implementada y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales El financiamiento proviene de los fondos administrativos operacionales “in-kind”.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protección de la costa, así como de la vida y propiedad de residentes."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "376",
+    "source_locator": "Tabla 87, P-11",
+    "quote": "No se permitirá o endosarán construcciones o rehabilitación de estructuras en zonas Erosión costera identificadas como de alto riesgo (zona de Marejada marejada, VE), salvo que ciclónica se adopten medidas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-12",
+   "plan": "lajas_hmp_2021",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Remover estructuras obsoletas en la costa",
+    "en": "Remove old structures on the coast",
+    "translated": "en"
+   },
+   "text": "Se removerán Erosión costera estructuras obsoletas de hormigón y metal Marejada localizadas en las costas y ciclónica que agraven el problema de erosión costera y agraven el impacto de las Tsunami marejadas ciclónicas, tsunami, erosión costera Aumento en el y aumento en el nivel del nivel del mar mar.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior bajo la Actividad 30, fue implementada y se mantiene en esta actualización por ser una actividad de naturaleza continua y depende de la identificación de fondos para poder realizar la actividad de mitigación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo dependerá del tipo de estructura a remover.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protección de la costa, así como de la vida de los visitantes"
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "376",
+    "source_locator": "Tabla 87, P-12",
+    "quote": "Se removerán Erosión costera estructuras obsoletas de hormigón y metal Marejada",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-13",
+   "plan": "lajas_hmp_2021",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger el agua subterránea",
+    "en": "Protect groundwater",
+    "translated": "en"
+   },
+   "text": "Implementar medidas para la protección de los abastos de agua Sequías subterránea dentro del Plan de Ordenamiento Territorial del Municipio de Lajas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Se incluyó esta medida dentro del Plan de Ordenamiento Territorial de Lajas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Fondos administrativos operacionales “in-kind”",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "proteger los recursos hídricos, así como la vida y propiedad de los residentes. Igualmente, contribuirá al seguimiento de las operaciones de servicios esenciales que se ven afectadas por falta de servicio de agua."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=379",
+    "page": 379,
+    "page_end": 379,
+    "printed_page": "377",
+    "source_locator": "Tabla 87, P-13",
+    "quote": "Implementar medidas para la protección de los abastos de agua Sequías",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-14",
+   "plan": "lajas_hmp_2021",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro de incendios forestales",
+    "en": "Record of wildfires",
+    "translated": "en"
+   },
+   "text": "Mantener un inventario en la Oficina Municipal Incendios de Manejo de Emergencias de la forestales ocurrencia de incendios en el Municipio de Lajas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Locales/ Fondos operacionales “in-kind”",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "documentar la vulnerabilidad de este ante los incendios forestales para identificar las causas del evento y los daños experimentados por el municipio. Esto contribuye a los esfuerzos de protección de vida y propiedad en Lajas."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias en colaboración con el Cuerpo de Bomberos de Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=380",
+    "page": 380,
+    "page_end": 380,
+    "printed_page": "378",
+    "source_locator": "Tabla 87, P-14",
+    "quote": "Mantener un inventario en la Oficina Municipal Incendios de Manejo de Emergencias de la forestales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-15",
+   "plan": "lajas_hmp_2021",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evaluar la resistencia sísmica de las escuelas",
+    "en": "Assess the earthquake resistance of schools",
+    "translated": "en"
+   },
+   "text": "Otorgar acuerdos interagenciales con el propósito de determinar la capacidad sismo-resistentes de las escuelas públicas en el municipio con el fin de reforzar aquellas escuelas construidas antes del año 1987, Terremotos conforme a los códigos de construcción vigentes. Igualmente, identificar las escuelas que necesitan refuerzo no-estructural.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo de la medida dependerá de la cantidad de estructuras a modificar.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "garantizará que las escuelas estén estructuralmente aptas para recibir cualquier impacto por terremoto para salvaguardar la vida y propiedad de los estudiantes y facultad, entre otros."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Obras Públicas Municipal y la Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=381",
+    "page": 381,
+    "page_end": 381,
+    "printed_page": "379",
+    "source_locator": "Tabla 87, P-15",
+    "quote": "Otorgar acuerdos interagenciales con el propósito de determinar la capacidad sismo-resistentes de las escuelas públicas en el municipio con el fin de reforzar aquellas escuelas construidas antes del año 1987,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-16",
+   "plan": "lajas_hmp_2021",
+   "code": "P-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio sobre el cambio climático en el municipio",
+    "en": "Study of climate change in the municipio",
+    "translated": "en"
+   },
+   "text": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de implementar estrategias para mitigar sus efectos. Aumento en el Esta medida ayudará al nivel del mar municipio a obtener resultados más Erosión costera exhaustivos para identificar las medidas de mitigación apropiadas para atender el peligro de aumento en el nivel del mar y erosión costra a largo plazo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Bajo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Al presente, no se tiene un costo estimado de la medida.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "ayudará al esfuerzo del municipio por salvaguardar la vida y propiedad de los residentes, especialmente aquellas personas y propiedad ubicadas en la costa del municipio."
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Obras Públicas Municipal y Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "380",
+    "source_locator": "Tabla 87, P-16",
+    "quote": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de implementar estrategias para mitigar sus efectos. Aumento en el Esta medida ayudará al",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-17",
+   "plan": "lajas_hmp_2021",
+   "code": "P-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar viviendas contra vientos fuertes",
+    "en": "Strengthen homes against high winds",
+    "translated": "en"
+   },
+   "text": "Mediante acuerdos interagenciales, el municipio desarrollará un plan para el reforzamiento de viviendas y removerá estructuras no aptas para el sostenimiento ante vientos fuertes. Vientos fuertes A esos efectos, el municipio propiciará el desarrollo de estructuras conforme a los códigos de construcción vigentes y la prohibición de construcciones ilegales en Lajas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales y Municipales/ El costo dependerá de las estructuras a reforzar o remover.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "De esta manera se reducen los daños a la propiedad y pérdidas de vida a causa de eventos relacionados a vientos fuertes como los huracanes y tormentas tropicales."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, Obras Públicas Municipal y la OGPe"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "380",
+    "source_locator": "Tabla 87, P-17",
+    "quote": "Mediante acuerdos interagenciales, el municipio desarrollará un plan para el reforzamiento de viviendas y removerá estructuras no aptas para el sostenimiento ante vientos fuertes. Vientos fuertes A esos efectos, el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-18",
+   "plan": "lajas_hmp_2021",
+   "code": "P-18",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en instalaciones críticas",
+    "en": "Non-structural mitigation in critical facilities",
+    "translated": "en"
+   },
+   "text": "Implementar medidas de mitigación no estructurales para proteger la vida y los bienes muebles en las Terremoto instalaciones críticas y reducir lesiones causadas por el movimiento súbito y violento de estos bienes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales (fondos operacionales)",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir los daños a la propiedad y pérdidas de vida a causa de eventos relacionados a terremotos."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina Municipal de Manejo de Emergencias y la Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=383",
+    "page": 383,
+    "page_end": 383,
+    "printed_page": "381",
+    "source_locator": "Tabla 87, P-18",
+    "quote": "Implementar medidas de mitigación no estructurales para proteger la vida y los bienes muebles en las Terremoto instalaciones críticas y reducir lesiones causadas por el movimiento súbito y violento de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-19",
+   "plan": "lajas_hmp_2021",
+   "code": "P-19",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de estructuras en áreas susceptibles",
+    "en": "Inventory of buildings in hazard areas",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario georreferenciado para identificar las estructuras, incluyendo, pero sin limitarse a: residencias, comercios e instalaciones críticas que se encuentran en áreas susceptible a Deslizamiento deslizamiento.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Al momento de desarrollar el Plan no se pudo estimar el costo de la medida.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "el municipio tendrá las herramientas para establecer prioridades y desarrollar acciones necesarias para salvar la vida y propiedad en el as áreas de alto riesgo a deslizamiento."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina Municipal de Manejo de Emergencias y la Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=383",
+    "page": 383,
+    "page_end": 383,
+    "printed_page": "381",
+    "source_locator": "Tabla 87, P-19",
+    "quote": "Realizar un inventario georreferenciado para identificar las estructuras, incluyendo, pero sin limitarse a: residencias, comercios e instalaciones críticas que se encuentran en áreas susceptible a Deslizamiento deslizamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-20",
+   "plan": "lajas_hmp_2021",
+   "code": "P-20",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Multas por disposición ilegal de basura y escombros",
+    "en": "Fines for illegal dumping of trash and debris",
+    "translated": "en"
+   },
+   "text": "Reforzar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal Inundaciones de materiales como basura, escombros, Marejadas relleno y otros materiales ciclónicas que propendan a reducir el flujo natural y calidad del agua.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "se espera reducir la magnitud de la inundación y por ende las pérdidas económicas y de vida asociadas a este evento natural."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "382",
+    "source_locator": "Tabla 87, P-20",
+    "quote": "Reforzar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal Inundaciones de materiales como basura, escombros, Marejadas relleno y otros materiales ciclónicas que propendan a reducir el flujo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:P-21",
+   "plan": "lajas_hmp_2021",
+   "code": "P-21",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Captación y conservación de agua de lluvia",
+    "en": "Rainwater harvesting and conservation",
+    "translated": "en"
+   },
+   "text": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un sistema de colección y conservación de agua por lluvia en cisternas u otras herramientas de almacenamiento de Sequía aguas alternas. Esto incluye la adquisición de la cisterna y el equipo necesario para su funcionamiento.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales (fondos operacionales-“in-kind”)",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "mantener reservas de agua disponible en la eventualidad de un evento de sequía y racionamiento de agua. Esto garantiza la disponibilidad de este recurso para mantener las operaciones de las instalaciones críticas en funcionamiento."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "382",
+    "source_locator": "Tabla 87, P-21",
+    "quote": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un sistema de colección y conservación de agua por lluvia en cisternas u otras herramientas de almacenamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-1",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalaciones públicas resistentes a peligros",
+    "en": "Hazard-resistant public facilities",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán iniciativas interagenciales para asegurarse de que las instalaciones públicas sean Todos los resistentes a los peligros diferentes peligros naturales naturales mediante el desarrollo de estrategias que identifiquen estructuras que lo requieran.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Al realizarse mejoras en las instalaciones municipales se incorporan requisitos de los Códigos de Construcción vigentes. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esto reducirá las pérdidas de vida y propiedad a causa de la ocurrencia de determinado peligro natural."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la Oficina de Planificación, Oficina de Programas Federales y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "383",
+    "source_locator": "Tabla 88, PP-1",
+    "quote": "Se desarrollarán iniciativas interagenciales para asegurarse de que las instalaciones públicas sean Todos los resistentes a los peligros diferentes peligros naturales naturales mediante el desarrollo de estrategias que identifiquen estructuras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-2",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar estructuras para un programa de adquisición",
+    "en": "Identify buildings for a buyout program",
+    "translated": "en"
+   },
+   "text": "Identificar estructuras para tenerlas disponibles para un programa de adquisición en áreas de alto riesgo contra inundaciones. El municipio identificará las residencias ubicadas en áreas de alto Inundaciones riesgo para así tener el inventario disponible de estructuras potenciales a adquirir para luego ser dedicadas a espacio abierto e imponer una restricción en la escritura que no se podrá construir a perpetuidad.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. La Administración Municipal de Lajas, tiene bien identificados sus áreas inundables y los residentes que viven en dichos lugares. Se ha intentado implementar la medida, pero hay muy poca cooperación ciudadana y falta de fondos para su implementación. Por otro lado, entendemos que la primera opción para estos residentes es referirlos al Departamento de la Vivienda para la ayuda necesaria. Por cuanto, la medida fue parcialmente implementada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo de la medida dependerá de las residencias a ser adquiridas.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "disminuir las pérdidas de vida y propiedad por inundación."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de la Vivienda, Oficina de Programas Federales y Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": "384",
+    "source_locator": "Tabla 88, PP-2",
+    "quote": "Identificar estructuras para tenerlas disponibles para un programa de adquisición en áreas de alto riesgo contra inundaciones. El municipio identificará las residencias ubicadas en áreas de alto Inundaciones riesgo para",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-3",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir terrenos para reubicar familias",
+    "en": "Acquire land to relocate families",
+    "translated": "en"
+   },
+   "text": "Adquisición de terrenos para relocalizar familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a Inundaciones inundaciones ni deslizamientos, para Marejadas que las familias que ciclónicas residan en lugares vulnerables puedan Deslizamientos ser relocalizadas y construyan sus estructuras en lugares seguros. Esto se realiza bajo el Programa de Eliminación de Estorbos Públicos.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "MODERADA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. La Administración Municipal de Lajas, tiene bien identificados sus áreas inundables y los residentes que viven en dichos lugares. No se ha desarrollado un programa de adquisición para propiedades por falta de fondos. Además, entendemos que la primera opción para estos residentes es referirlos al Departamento de la Vivienda para la ayuda necesaria. Por tanto, esta medida ha sido parcialmente implementada, toda vez que aunque no se han adquirido los terrenos, si se han identificado.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo dependerá de los terrenos a ser adquiridos.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protege la vida y propiedad de las familias en áreas vulnerables."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación, OPM, Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "385",
+    "source_locator": "Tabla 88, PP-3",
+    "quote": "Adquisición de terrenos para relocalizar familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a Inundaciones inundaciones ni deslizamientos, para Marejadas que las familias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-4",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Acuerdos para mejorar estructuras públicas",
+    "en": "Agreements to strengthen public buildings",
+    "translated": "en"
+   },
+   "text": "Promover los acuerdos entre las agencias y/o dependencias Estatales y Terremotos Municipales para mejorar los sistemas vientos fuertes estructurales de los edificios públicos, Inundaciones infraestructura y escuelas en el Municipio de Lajas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida bajo la actividad 21 del Plan anterior, redactada de la siguiente forma: Mejorar los Sistemas Estructurales de las Escuelas y otros Edificios Públicos. No obstante, se modifica. La medida no ha sido completada. En el caso de las instalaciones estatales que son responsabilidad del Dpto. de Educación, a través de OMEP, AFI y AEP, el municipio le dará seguimiento para que se realicen rehabilitación estructural contra terremotos y otros peligros.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "386",
+    "source_locator": "Tabla 88, PP-4",
+    "quote": "Promover los acuerdos entre las agencias y/o dependencias Estatales y Terremotos Municipales para mejorar los sistemas vientos fuertes estructurales de los edificios públicos, Inundaciones infraestructura y escuelas en el Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-5",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Edificios municipales sismo-resistentes",
+    "en": "Earthquake-resistant municipal buildings",
+    "translated": "en"
+   },
+   "text": "Implementar medidas de mitigación estructurales en las instalaciones o Terremotos edificaciones municipales para que éstas sean sismo resistentes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida bajo la Actividad 22 del Plan anterior, redactada de la siguiente forma: Implantar medidas de mitigación estructural en los edificios municipales. No pudo ser completada durante la vigencia del Plan anterior. Se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 105700,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$105,700.00 para realizar un estudio y determinar la vulnerabilidad de las instalaciones municipales."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo puede ser de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=389",
+    "page": 389,
+    "page_end": 389,
+    "printed_page": "387",
+    "source_locator": "Tabla 88, PP-5",
+    "quote": "Implementar medidas de mitigación estructurales en las instalaciones o Terremotos edificaciones municipales para que éstas sean sismo resistentes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-6",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en instalaciones críticas",
+    "en": "Storm shutters for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de tormenteras en las instalaciones críticas del municipio como por ejemplo: Casa Vientos fuertes Alcaldía, Centro de Envejecientes, OMME, Policía Municipal entre otras.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "En la actualidad no se han instalado las tormenteras en ninguna instalación municipal. El municipio ha solicitado fondos a través del Programa HMGP 404. El municipio se encuentra pendiente a la otorgación de estos fondos para poder llevar a cabo la medida.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 278158,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$278,158.00"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo inicial para implementar la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación, Obras Públicas Municipal y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": "388",
+    "source_locator": "Tabla 88, PP-6",
+    "quote": "Instalación de tormenteras en las instalaciones críticas del municipio como por ejemplo: Casa Vientos fuertes Alcaldía, Centro de Envejecientes, OMME, Policía Municipal entre otras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PP-7",
+   "plan": "lajas_hmp_2021",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores y placas solares en instalaciones críticas",
+    "en": "Generators and solar panels for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de generadores eléctricos en las instalaciones críticas en el municipio. Se incorpora, además, generación de energía alternativa mediante la instalación de placas solares y sistemas de almacenamiento de energía. Vientos fuertes Asimismo, implementar otros sistemas de generación de energía como lo son los Micro Grids y sus componentes. La capacidad de estos deberá ser suficiente para sostener las actividades llevadas a cabo en estas instalaciones.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "En la actualidad no se han instalado los generadores en todas las instalaciones críticas del municipio. Hemos solicitado fondos a través del programa HMGP 404. El municipio está pendiente por la otorgación de esos fondos para poder llevar a cabo la instalación de los generadores. Asuntos de la vejez, le otorgo al Centro de Envejecientes unos fondos para la compra del generador para esa instalación. La oficina de Compras está en el proceso de realizar la cotización.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 230000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$230,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo inicial para implementar la medida puede ser de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación, Obras Públicas Municipal y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=391",
+    "page": 391,
+    "page_end": 391,
+    "printed_page": "389",
+    "source_locator": "Tabla 88, PP-7",
+    "quote": "Instalación de generadores eléctricos en las instalaciones críticas en el municipio. Se incorpora, además, generación de energía alternativa mediante la instalación de placas solares y sistemas de almacenamiento de energía.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-1",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vegetación y mallas en áreas de deslizamiento",
+    "en": "Plants and mesh in landslide areas",
+    "translated": "en"
+   },
+   "text": "Sembrar vegetación que contribuya a la retención del terreno e instalación de mayas, redes o vallas de seguridad en áreas susceptibles a deslizamiento y erosión del terreno. Esta actividad debe ser implementada mediante acuerdos colaborativos entre el DTOP y el municipio, toda vez que la actividad debe llevarse a cabo en carreteras estatales y municipales.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "coastal_erosion",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Se ha ido trabajando los casos según surge la actividad de deslizamiento ya que puede ocurrir en cualquier momento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La medida tiene el propósito de proteger la vida y propiedad, así como evitar los daños a carreteras y caminos que le dan acceso a comunidades de Lajas y áreas limítrofes. Esto garantiza que los rescatistas puedan acceder las comunidades y/o el libre acceso de los residentes para recibir o buscar servicios esenciales."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=393",
+    "page": 393,
+    "page_end": 393,
+    "printed_page": "391",
+    "source_locator": "Tabla 89, PRN-1",
+    "quote": "Sembrar vegetación que contribuya a la retención del terreno e instalación de mayas, redes o vallas de seguridad en áreas susceptibles a deslizamiento y erosión del terreno. Esta actividad debe",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-2",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Multas por disposición ilegal que afecta cuerpos de agua",
+    "en": "Fines for dumping that harms waterways",
+    "translated": "en"
+   },
+   "text": "Reforzar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el flujo natural y calidad del agua. Adviértase, que la práctica ilegal de disponer de materiales cercanos a cuerpos de agua, áreas de recursos naturales protegidos, alcantarillas y/o drenajes, incrementan u ocasionan inundaciones severas en áreas urbanas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought",
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales “In-Kind”",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene el propósito de salvaguardar el recurso de agua en el municipio y reducir las inundaciones, especialmente en las áreas más urbanizadas de Lajas."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal de Lajas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=394",
+    "page": 394,
+    "page_end": 394,
+    "printed_page": "392",
+    "source_locator": "Tabla 89, PRN-2",
+    "quote": "Reforzar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el flujo natural y calidad del agua. Adviértase, que la práctica ilegal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-3",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio sobre el cambio climático",
+    "en": "Climate change study",
+    "translated": "en"
+   },
+   "text": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de implementar estrategias para mitigar sus efectos.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Al momento de elaboración del Plan no se pudo obtener un estimado de costo debido a que el costo está asociado al estudio más apropiado en el municipio.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "protección de nuestros recursos naturales y la reducción de pérdida de vida y propiedad a causa de los eventos naturales asociados al cambio climático."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en coordinación con el DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": "393",
+    "source_locator": "Tabla 89, PRN-3",
+    "quote": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de implementar estrategias para mitigar sus efectos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-4",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tecnologías que reducen gases de invernadero",
+    "en": "Technologies that cut greenhouse gases",
+    "translated": "en"
+   },
+   "text": "Promover, mediante la implementación de política pública municipal, el uso de tecnologías que disminuyan la emisión de gases de invernadero y el consumo de combustibles fósiles.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales (fondos operacionales-“in-kind”",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "protección de nuestros recursos naturales y la reducción de pérdida de vida y propiedad a causa de los eventos naturales asociados al cambio climático."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en coordinación con el DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": "393",
+    "source_locator": "Tabla 89, PRN-4",
+    "quote": "Promover, mediante la implementación de política pública municipal, el uso de tecnologías que disminuyan la emisión de gases de invernadero y el consumo de combustibles fósiles",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-5",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio científico de la costa con el DRNA",
+    "en": "Scientific study of the coast with DRNA",
+    "translated": "en"
+   },
+   "text": "Promover la preparación de un estudio científico por parte del Departamento de Recursos Naturales y Ambientales, por medio del Programa de Manejo de Zonas Costeras, para obtener información científica sobre la erosión costera en Puerto Rico. Así pues, el municipio se encuentra en mejor posición de desarrollar e implementar estrategias de mitigación efectivas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales (fondos operacionales-“in-kind”) / El costo dependerá del estudio más apropiado a realizarse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "ofrece al municipio la base de hechos necesaria para desarrollar medidas a largo plazo que reduzcan la erosión de las costas del municipio."
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con el DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": "394",
+    "source_locator": "Tabla 89, PRN-5",
+    "quote": "Promover la preparación de un estudio científico por parte del Departamento de Recursos Naturales y Ambientales, por medio del Programa de Manejo de Zonas Costeras, para obtener información científica sobre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-6",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incentivar la construcción verde",
+    "en": "Encourage green building",
+    "translated": "en"
+   },
+   "text": "Incentivar como política del municipio las construcciones o desarrollos de viviendas y otros edificios bajo las guías de construcción verde. Esto ayudará a la conservación de los recursos naturales del municipio y a reducir los impactos adversos de los desarrollos a corto y largo plazo.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "reducir los efectos adversos de cambio climático para salvaguardar la vida y propiedad en el Municipio de Lajas."
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina de Planificación, Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": "394",
+    "source_locator": "Tabla 89, PRN-6",
+    "quote": "Incentivar como política del municipio las construcciones o desarrollos de viviendas y otros edificios bajo las guías de construcción verde. Esto ayudará a la conservación de los recursos naturales del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-7",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Edificios gubernamentales según la ley de construcción verde",
+    "en": "Government buildings under the green building law",
+    "translated": "en"
+   },
+   "text": "El municipio incentivará que las nuevas instalaciones gubernamentales y críticas sean diseñadas y construidas conforme a la Ley Núm. 229-2008, conocida como la ley para promover la eficiencia en el uso de energía y recursos de agua en las edificaciones nuevas y existentes, Ley de edificios verdes. (Esto conforme al código Internacional de Construcción Verde (IGCC) adoptado por OGPe). Guía de referencia LEED .",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales/",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "mantener las operaciones de las instalaciones críticas en la eventualidad de que ocurra un evento natural que impida el rendimiento de estos servicios esenciales."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina de Planificación y Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=397",
+    "page": 397,
+    "page_end": 397,
+    "printed_page": "395",
+    "source_locator": "Tabla 89, PRN-7",
+    "quote": "El municipio incentivará que las nuevas instalaciones gubernamentales y críticas sean diseñadas y construidas conforme a la Ley Núm. 229-2008, conocida como la ley para promover la eficiencia en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-8",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evitar impermeabilizar áreas de recarga de acuíferos",
+    "en": "Avoid paving over aquifer recharge areas",
+    "translated": "en"
+   },
+   "text": "El municipio velará que los nuevos desarrollos, que estén ubicados en un área de recarga de acuíferos eviten la impermeabilización de los terrenos y reduzcan el potencial de recarga del acuífero.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought",
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "ayudará a la disponibilidad de abastecimientos de agua e indirectamente, mediante la reducción de impermeabilización del terreno, se reducirán las inundaciones en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina de Planificación y la OGPe"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=398",
+    "page": 398,
+    "page_end": 398,
+    "printed_page": "396",
+    "source_locator": "Tabla 89, PRN-8",
+    "quote": "El municipio velará que los nuevos desarrollos, que estén ubicados en un área de recarga de acuíferos eviten la impermeabilización de los terrenos y reduzcan el potencial de recarga del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PRN-9",
+   "plan": "lajas_hmp_2021",
+   "code": "PRN-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reducir pozos sépticos para proteger el acuífero",
+    "en": "Reduce septic tanks to protect the aquifer",
+    "translated": "en"
+   },
+   "text": "El municipio propiciara que se reduzcan las instalaciones de pozo sépticos y tanques para reducir los riesgos de contaminación del acuífero.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "ayudará a la disponibilidad de abastecimientos de agua que sirve para uso comercial, privado o agrícola."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en colaboración con la Oficina de Planificación, Obras Públicas Municipal y la OGPe"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=398",
+    "page": 398,
+    "page_end": 398,
+    "printed_page": "396",
+    "source_locator": "Tabla 89, PRN-9",
+    "quote": "El municipio propiciara que se reduzcan las instalaciones de pozo sépticos y tanques para reducir los riesgos de contaminación del acuífero",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-1",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Elevar los puentes del municipio",
+    "en": "Raise the municipio's bridges",
+    "translated": "en"
+   },
+   "text": "Elevar los puentes del municipio para que cumplan con los parámetros de diseño y códigos de construcción vigentes. El municipio cuenta con puentes vados en diferentes Inundaciones sectores donde debido a evento de lluvias las aguas fluyen y los escombros se estancan. Estos puentes sirven de acceso a diferentes comunidades y en caso de eventos de lluvia deben estar disponibles para su uso.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Como tal no se han elevado puentes en el municipio por falta de fondos para la construcción y contratación de ingeniero",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales El costo de la medida dependerá de la cantidad de estructuras a modificar.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "proteger la vida y propiedad de las comunidades de Lajas, toda vez que la modificación reducen los riesgos asociados al evento."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal, Oficina de Planificación y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=399",
+    "page": 399,
+    "page_end": 399,
+    "printed_page": "397",
+    "source_locator": "Tabla 90, PE-1",
+    "quote": "Elevar los puentes del municipio para que cumplan con los parámetros de diseño y códigos de construcción vigentes. El municipio cuenta con puentes vados en diferentes Inundaciones sectores donde debido",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-2",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Actualizar los sistemas de alcantarillado pluvial",
+    "en": "Upgrade the storm sewer systems",
+    "translated": "en"
+   },
+   "text": "Actualizar los sistemas de alcantarillados pluviales. El municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas Inundaciones a diferentes ríos y quebradas. Debido a las construcciones que han sido Marejadas realizadas, algunos de estos ciclónicas sistemas ya no cuentan con la capacidad necesaria para manejar un evento de lluvias fuertes y ocasionan inundaciones en áreas bajas que incluyen carreteras y residencias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Por la falta de fondos y no se han realizado dichos trabajos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Los costos dependerán de la magnitud de los trabajos a realizar y las prioridades establecidas por el municipio.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "reducir las áreas susceptibles a inundación y/o reducir la magnitud la inundación, preservando así la vida y propiedad de los residentes de Lajas."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=400",
+    "page": 400,
+    "page_end": 400,
+    "printed_page": "398",
+    "source_locator": "Tabla 90, PE-2",
+    "quote": "Actualizar los sistemas de alcantarillados pluviales. El municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas Inundaciones a",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-3",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio hidrológico y mejoras de drenaje",
+    "en": "Hydrologic study and drainage improvements",
+    "translated": "en"
+   },
+   "text": "Optimizar los sistemas de drenaje para mitigar los daños en áreas susceptibles a inundación. Se realizará un estudio hidrológico-hidráulico para Inundaciones determinar el caudal y así conocer la capacidad de manejo de escorrentías Marejadas necesaria en caso de eventos ciclónicas de lluvias. Se construirá sistemas de drenaje tanto alcantarillados como encintados y cunetones para que las aguas pluviales fluyan.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización porque no pudo ser implementado por falta de fondos y por ser una actividad de naturaleza continua. Nota: la medida, según incluida en el Plan anterior, especificaba realizar mejorar pluviales en diferentes tramos de la Carretera Estatal PR-117. Es importante mencionar que estos esfuerzos deben ser coordinados con DTOP para que la agencia realice las modificaciones.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo dependerá de la magnitud de los trabajos a realizarse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "reducir los problemas de inundación de aproximadamente 1,250 viviendas y varios sectores, como Vista Alegre y Santa Rosa."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su oficina de Obras Públicas Municipal y la Oficina de Planificación y el DTOP"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=401",
+    "page": 401,
+    "page_end": 401,
+    "printed_page": "399",
+    "source_locator": "Tabla 90, PE-3",
+    "quote": "Optimizar los sistemas de drenaje para mitigar los daños en áreas susceptibles a inundación. Se realizará un estudio hidrológico-hidráulico para Inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-4",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Acuerdo con la AAA sobre el alcantarillado sanitario",
+    "en": "Agreement with AAA on the sewer system",
+    "translated": "en"
+   },
+   "text": "Crear y mantener un acuerdo entre el municipio y Inundaciones la AAA para implementar proyectos de supervisión del alcantarillado sanitario, Marejadas incluyendo el reemplazo de ciclónicas alcantarillas dañadas o en mal estado.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo estimado dependerá de la cantidad de alcantarillas que se identifique necesitan modificarse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "reducción del peligro de inundación y proteger la salud de las comunidades del municipio"
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal y la AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=402",
+    "page": 402,
+    "page_end": 402,
+    "printed_page": "400",
+    "source_locator": "Tabla 90, PE-4",
+    "quote": "Crear y mantener un acuerdo entre el municipio y Inundaciones la AAA",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-5",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Soterrar líneas eléctricas",
+    "en": "Bury power lines",
+    "translated": "en"
+   },
+   "text": "El municipio fomentará la otorgación de acuerdos entre las agencias estatales y otras empresas correspondientes para V ientos fuertes soterrar las líneas eléctricas y telefónicas. .",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Ciertas compañías especializadas en las comunicaciones han soterrado líneas de fibra óptica en ciertas áreas de Lajas. La administración ha endosado favorablemente dichos proyectos. Por tanto, esta medida ha sido parcialmente implementada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "garantizar que en la eventualidad de que ocurra un evento atmosférico con vientos fuertes, estos servicios esenciales no sufran impactos mayores y continúen ofreciendo servicio a la población. De esta forma se salvaguarda la vida y propiedad en Lajas"
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Estatal y Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=403",
+    "page": 403,
+    "page_end": 403,
+    "printed_page": "401",
+    "source_locator": "Tabla 90, PE-5",
+    "quote": "El municipio fomentará la otorgación de acuerdos entre las agencias estatales y otras empresas correspondientes para V ientos fuertes soterrar las líneas eléctricas y telefónicas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-6",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estructuras de desalojo vertical para tsunamis",
+    "en": "Vertical evacuation structures for tsunamis",
+    "translated": "en"
+   },
+   "text": "Estudio y construcción de estructuras de desalojo vertical para protección en Tsunami caso de la ocurrencia de un tsunami.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La medida estaba incluida en el Plan anterior bajo la Actividad 26. Al momento del desarrollo de este Plan, la medida no había sido implementada por falta de fondos. Se mantiene en este Plan por ser una actividad de mitigación necesaria.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 89000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$89,000.00 Beneficio: La medida tiene el propósito de proteger la vida y propiedad en el municipio"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo del estudio es de $89,000.00",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La medida tiene el propósito de proteger la vida y propiedad en el municipio"
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas a través de la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=404",
+    "page": 404,
+    "page_end": 404,
+    "printed_page": "402",
+    "source_locator": "Tabla 90, PE-6",
+    "quote": "Estudio y construcción de estructuras de desalojo vertical para protección en Tsunami caso de la ocurrencia de un tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-7",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muros de contención en áreas de erosión y deslizamiento",
+    "en": "Retaining walls in erosion and landslide areas",
+    "translated": "en"
+   },
+   "text": "Construcción de muros de retención o contención, a base de estudios geotécnicos, en áreas susceptibles a erosión y Deslizamientos deslizamientos. La medida La topografía del municipio tiene el es variada, hay lugares propósito de costeros y playas, al igual proteger la que lugares montañosos en vida y los que existe la necesidad propiedad de de construir muros de los residentes retención debido a la erosión del municipio. ocurrida a través de los años y construcciones realizadas sin las debidas medidas para la protección, tanto de estructuras como carreteras.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Por ser tan costoso, la Administración Municipal de Lajas no cuenta con los fondos necesarios para la construcción de éstos. Por tanto, al momento de la elaboración de este Plan la medida no pudo ser implementada.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales El costo de la medida queda por ser determinado.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "la construcción de muros de contención acompañados con estudios geotécnicos ayudará a construir estructuras adecuadas y así evitar problemas de deslizamientos a través de los diferentes barrios del municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=405",
+    "page": 405,
+    "page_end": 405,
+    "printed_page": "403",
+    "source_locator": "Tabla 90, PE-7",
+    "quote": "Construcción de muros de retención o contención, a base de estudios geotécnicos, en áreas susceptibles a erosión y Deslizamientos deslizamientos. La medida La topografía del municipio tiene el es variada,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-8",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Modificar instalaciones críticas tras el huracán María",
+    "en": "Retrofit critical facilities after Hurricane Maria",
+    "translated": "en"
+   },
+   "text": "Modificación estructural en las instalaciones críticas existentes del municipio. A raíz del huracán María en septiembre de 2017, las instalaciones municipales recibieron embates de vientos huracanados, ocasionando el Vientos fuertes quebrantamiento de puertas y ventanas. Una de las instalaciones afectadas lo fue la Oficina Municipal de Manejo de Emergencias. Por cuanto, la medida busca reemplazar las puertas y ventanas de las instalaciones con materiales de seguridad, resistente a los vientos fuertes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$25,000.00 Beneficio: protección de la propiedad y garantizar la continuidad de los servicios en las instalaciones críticas del municipio"
+   },
+   "funding": {
+    "sources_as_stated": "Federales; Estatales y Municipales Se estima que la medida tiene un costo de $25,000.00",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "protección de la propiedad y garantizar la continuidad de los servicios en las instalaciones críticas del municipio"
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=406",
+    "page": 406,
+    "page_end": 406,
+    "printed_page": "404",
+    "source_locator": "Tabla 90, PE-8",
+    "quote": "Modificación estructural en las instalaciones críticas existentes del municipio. A raíz del huracán María en septiembre de 2017, las instalaciones municipales recibieron embates de vientos huracanados, ocasionando el Vientos fuertes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-9",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Evaluar la infraestructura en áreas inundables",
+    "en": "Assess infrastructure in flood areas",
+    "translated": "en"
+   },
+   "text": "Realizar una evaluación de la infraestructura actual en áreas susceptibles a inundación como, por ejemplo, áreas de captación, desagües, cunetas, tuberías, Inundaciones alcantarillado y otros para determinar cuales tienen daños estructurales y por lo tanto ser la causa de inundación.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Una vez se determinen las estructuras que necesitan modificarse, el proyecto a implementarse mitigará las inundaciones futuras, toda vez que se repararán o reconstruirán los drenajes para mejorar su capacidad.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1150000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,150,000.00,"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales y Municipales Se estima que el costo de implementación para todas las medidas dentro de este renglón es de $1,150,000.00",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=407",
+    "page": 407,
+    "page_end": 407,
+    "printed_page": "405",
+    "source_locator": "Tabla 90, PE-9",
+    "quote": "Realizar una evaluación de la infraestructura actual en áreas susceptibles a inundación como, por ejemplo, áreas de captación, desagües, cunetas, tuberías, Inundaciones alcantarillado y otros para determinar cuales tienen daños",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:PE-10",
+   "plan": "lajas_hmp_2021",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Centros de acopio, cuartos seguros y centro de operaciones",
+    "en": "Supply centers, safe rooms and an operations center",
+    "translated": "en"
+   },
+   "text": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés), a través de las agencias o Vientos fuertes dependencias municipales correspondientes, para almacenar suministros no Inundaciones perecederos, incluyendo pero sin limitarse a: alimentos, artículos de primera necesidad, artículos médicos para largo y corto plazo (incluyendo medicamentos), equipos de comunicación, entre otros.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1567000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,567,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que la medida para la construcción de los cuartos seguros es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal y Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=408",
+    "page": 408,
+    "page_end": 408,
+    "printed_page": "406",
+    "source_locator": "Tabla 90, PE-10",
+    "quote": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés), a través de las agencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:SE-1",
+   "plan": "lajas_hmp_2021",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Equipo de rescate terrestre y marítimo",
+    "en": "Land and sea rescue equipment",
+    "translated": "en"
+   },
+   "text": "Adquisición de equipo de rescate o asistencia durante una Todos los peligros emergencia, naturales incluyendo equipo terrestre y marítimo.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "ALTA"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan. Por falta de fondos la Administración Municipal de Lajas no ha podido adquirir el equipo necesario para la asistencia durante emergencias. Se estarán sometiendo propuestas a las distintas agencias para solicitar los fondos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "contar con el equipo necesario para el manejo de emergencias, tanto terrestre como marítimo."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=409",
+    "page": 409,
+    "page_end": 409,
+    "printed_page": "407",
+    "source_locator": "Tabla 91, SE-1",
+    "quote": "Adquisición de equipo de rescate o asistencia durante una Todos los peligros emergencia, naturales incluyendo equipo terrestre y marítimo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:SE-2",
+   "plan": "lajas_hmp_2021",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mantener la certificación Tsunami Ready y las sirenas",
+    "en": "Keep the Tsunami Ready certification and sirens",
+    "translated": "en"
+   },
+   "text": "Mantener la certificación aprobada del Plan de Tsunami Ready, incluyendo el mantenimiento o la adquisición de Tsunami sistemas de sirena de alerta. Esta estrategia de mitigación se implementará en coordinación con la Red Sísmica de Puerto Rico.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "salvaguardar la vida y propiedad de los residentes del municipio, especialmente aquellos ubicados en zonas de desalojo por tsunami."
+   },
+   "timeframe": {
+    "as_stated": "2021 (esta estrategia es de naturaleza continua)",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=410",
+    "page": 410,
+    "page_end": 410,
+    "printed_page": "408",
+    "source_locator": "Tabla 91, SE-2",
+    "quote": "Mantener la certificación aprobada del Plan de Tsunami Ready, incluyendo el mantenimiento o la adquisición de Tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-1",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas educativas sobre los peligros naturales",
+    "en": "Public campaigns on natural hazards",
+    "translated": "en"
+   },
+   "text": "Continuar realizando campañas educativas para informar a los ciudadanos y público en Todos los general sobre los peligros peligros naturales. naturales y tiene el propósito de Para llevar esta gesta a proteger la vida cabo el municipio y propiedad. necesita continuar adquiriendo equipo y materiales para el programa educativo.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El personal de la OMME de Lajas, cada dos (2) meses, realiza talleres para adiestrar a los residentes sobre los riesgos a los que se encuentra expuesto el municipio. Igualmente, en la biblioteca municipal hay información actualizada sobre los peligros naturales. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Fondos Operacionales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "educar a las comunidades sobre la mitigación de peligros naturales que afectan a los ciudadanos."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "OMME junto a el Departamento de Educación, AEMEAD, FEMA, Red Sísmica de Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=411",
+    "page": 411,
+    "page_end": 411,
+    "printed_page": "409",
+    "source_locator": "Tabla 92, EPC-1",
+    "quote": "Continuar realizando campañas educativas para informar a los ciudadanos y público en Todos los general sobre los peligros peligros naturales. naturales y tiene el propósito de Para llevar esta gesta",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-2",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas para inspeccionar viviendas",
+    "en": "Campaigns for home inspections",
+    "translated": "en"
+   },
+   "text": "Se realizarán campañas educativas para informar a la ciudadanía Todos los a que hagan peligros inspecciones de sus viviendas y otras naturales propiedades para que sean reforzadas.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio provee información sobre la necesidad y los beneficios de rehabilitar las estructuras al igual que las instalaciones tanto del municipio como del Estado. La educación se enfoca en identificar señales de deficiencia o problemas estructurales ante un evento natural. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El costo dependerá del alcance de las campañas a realizarse, aunque el municipio tiene asignado de sus fondos operacionales.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "proteger la vida y propiedad. Esta medida es costo-efectiva y de fácil implementación ofreciéndole a todas las comunidades herramientas para identificar medidas de mitigación en sus hogares o propiedad privada. De esta forma, se protege la vida y propiedad de la población ante un evento natural."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "OMME, OPM y Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=412",
+    "page": 412,
+    "page_end": 412,
+    "printed_page": "410",
+    "source_locator": "Tabla 92, EPC-2",
+    "quote": "Se realizarán campañas educativas para informar a la ciudadanía Todos los a",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-3",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Portal educativo en Internet",
+    "en": "Educational website",
+    "translated": "en"
+   },
+   "text": "Todos los peligros naturales con el propósito de proteger la vida y propiedad, Preparar un portal desarrollar educativo en la Internet actividades de en el cual aparezca toda la información colaboración relacionada a la entre diversos mitigación de peligros sectores de la naturales que pueden sociedad, así afectar al municipio. como educar y concientizar a la ciudadanía respecto a los peligros naturales.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad que no pudo ser implementada y porque es de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 50068,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$50,068.00. Beneficio: lograr que el público asuman responsabilidad sobre la implementación de algunas medidas de mitigación y protección, reduciendo así los daños a su vida y propiedad en caso de un peligro natural."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo es de $50,068.00.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "lograr que el público asuman responsabilidad sobre la implementación de algunas medidas de mitigación y protección, reduciendo así los daños a su vida y propiedad en caso de un peligro natural."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante su Oficina de Planificación y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=413",
+    "page": 413,
+    "page_end": 413,
+    "printed_page": "411",
+    "source_locator": "Tabla 92, EPC-3",
+    "quote": "Todos los peligros naturales con el propósito de proteger la vida y propiedad,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-4",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientación sobre mitigación no estructural",
+    "en": "Guidance on non-structural mitigation",
+    "translated": "en"
+   },
+   "text": "Implementar medidas de mitigación no estructurales. El municipio continuará proveyendo información y orientación a los ciudadanos, comercios y empresas sobre cómo reducir las pérdidas a Tsunami los contenidos y las estructuras en caso de terremoto. Se ha Terremoto orientado a las comunidades y ha trabajado unas rutas de desalojo como parte del programa de Tsunami Ready. Además, el municipio determinará la necesidad de realizar mediadas de mitigación no estructural en sus instalaciones.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio ha informado a las comunidades y ha trabajado unas rutas de desalojo como parte del programa de Tsunami Ready. Además, el municipio determinará la necesidad de realizar mediadas de mitigación no estructural en sus instalaciones. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 83447,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$83,447.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales / Se estima que el costo de la estrategia es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la OMME, Oficina de Planificación y Obras Públicas Municipal."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=414",
+    "page": 414,
+    "page_end": 414,
+    "printed_page": "412",
+    "source_locator": "Tabla 92, EPC-4",
+    "quote": "Implementar medidas de mitigación no estructurales. El municipio continuará proveyendo información y orientación a los ciudadanos, comercios y empresas sobre cómo reducir las pérdidas a Tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-5",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres anuales sobre peligros naturales",
+    "en": "Annual workshops on natural hazards",
+    "translated": "en"
+   },
+   "text": "Mantener una coordinación anual entre las agencias, departamentos y/o funcionarios municipales para ofrecer talleres y adiestramientos sobre los peligros naturales y el manejo de Todos los emergencias. peligros naturales Esta medida será implementada junto a las reuniones de supervisión del Plan de Mitigación para ofrecer una actualización sobre el estatus de las medidas de mitigación incluidas en este documento.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La medida se incorpora por primera ocasión en el presente Plan. Esta medida será implementada anualmente desde la aprobación del presente documento hasta su vencimiento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=415",
+    "page": 415,
+    "page_end": 415,
+    "printed_page": "413",
+    "source_locator": "Tabla 92, EPC-5",
+    "quote": "Mantener una coordinación anual entre las agencias, departamentos y/o funcionarios municipales para ofrecer talleres y adiestramientos sobre los peligros naturales y el manejo de Todos los emergencias. peligros naturales Esta",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-6",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-6",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa educativo sobre la erosión costera",
+    "en": "Education program on coastal erosion",
+    "translated": "en"
+   },
+   "text": "Mantener el programa educativo que informa a los titulares de propiedades, agentes Erosión costera de bienes raíces y población en general sobre el problema de erosión costera.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio realiza talleres educativos en las comunidades para instruir e informara las comunidades sobre las medidas de mitigación. Igualmente, en la biblioteca municipal hay información sobre este tema. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ El financiamiento de la medida proviene de fondos administrativos operacionales “in-kind”",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "proteger la vida y propiedad de todos los residentes del municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la OMME y la Oficina de Sistemas de Información"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=416",
+    "page": 416,
+    "page_end": 416,
+    "printed_page": "414",
+    "source_locator": "Tabla 92, EPC-6",
+    "quote": "Mantener el programa educativo que informa a los titulares de propiedades, agentes Erosión costera de bienes raíces y población en general sobre el problema de erosión costera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-7",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres comunitarios sobre la sequía",
+    "en": "Community workshops on drought",
+    "translated": "en"
+   },
+   "text": "Ofrecer talleres educativos en las comunidades del Sequía municipio sobre el peligro de sequía y como mitigarlo.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La OMME ha incorporado las medidas de mitigación que deben realizarse en caso de sequías en sus campañas educativas. Esta actividad es compartida con la Autoridad de Acueductos y Alcantarillados (AAA), quien en caso de sequías provee información educativa para ahorrar el consumo de agua. Asimismo, hay información disponible en la biblioteca municipal. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Federales Fondos Operacionales “in-kind”",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene objetivo de que la ciudadanía conozca los riesgos relacionados a la sequía y la importancia de implementar medidas de mitigación, ya sea mediante la conservación de agua y medidas de recolección de agua de lluvia, entre otros."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=417",
+    "page": 417,
+    "page_end": 417,
+    "printed_page": "415",
+    "source_locator": "Tabla 92, EPC-7",
+    "quote": "Ofrecer talleres educativos en las comunidades del Sequía municipio sobre el peligro de sequía y como mitigarlo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-8",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas para prevenir incendios forestales",
+    "en": "Campaigns to prevent wildfires",
+    "translated": "en"
+   },
+   "text": "Mantener las campañas educativas para informar a los Incendios residentes del municipio sobre cómo prevenir los forestales incendios por combustión espontánea.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La OMME ha incorporado, en las campañas educativas, el tema de incendios forestales y cómo el público en general puede contribuir en evitar este peligro. Esta actividad es compartida con el Cuerpo de Bomberos de Puerto Rico. Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de esta medida es proteger la vida y propiedad del Municipio de Lajas."
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas mediante la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=418",
+    "page": 418,
+    "page_end": 418,
+    "printed_page": "416",
+    "source_locator": "Tabla 92, EPC-8",
+    "quote": "Mantener las campañas educativas para informar a los Incendios",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "lajas_hmp_2021:EPC-9",
+   "plan": "lajas_hmp_2021",
+   "code": "EPC-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitar a profesionales en diseño verde",
+    "en": "Train professionals in green design",
+    "translated": "en"
+   },
+   "text": "Promover la capacitación y certificación de los PA e IA bajo las guías de diseño verde. Podrán ser adiestrados y certificados por la OGPe Cambio o cualquiera climático organización aprobada por el secretario auxiliar de la OGPe con la acreditación correspondiente.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en el presente documento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "fomentar la conservación de los recursos naturales del municipio y reducir el impacto de los peligros naturales asociados al cambio climático en el municipio. Preservar la vida y propiedad en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Lajas en coordinación con la Oficina de Planificación, Obras Públicas Municipal y la Oficina Municipal para el Manejo de Emergencias."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72079",
+     "name": "Lajas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf#page=419",
+    "page": 419,
+    "page_end": 419,
+    "printed_page": "417",
+    "source_locator": "Tabla 92, EPC-9",
+    "quote": "Promover la capacitación y certificación de los PA e IA bajo las guías de diseño verde. Podrán ser adiestrados y certificados por la OGPe Cambio o cualquiera climático organización aprobada",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "4a4125b69c62befc14a25ef383a87271c04a890c4486ad2e20b484359a8f9a44",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

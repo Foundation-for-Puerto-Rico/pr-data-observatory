@@ -1,0 +1,1539 @@
+{
+ "plan": "las_piedras_hmp_2024",
+ "about": "Items of the action plan (Tabla 71 to Tabla 76). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "las_piedras_hmp_2024:P-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras y generadores en refugios e instalaciones críticas",
+    "en": "Shutters and generators for shelters and critical facilities",
+    "translated": "en"
+   },
+   "text": "Identificar y proteger todas las instalaciones que necesitan algún medio de protección y/o equipo adecuado (tormenteras, generadores de emergencia, etc.) incluyendo refugios, centros de salud, edificios gubernamentales y demás instalaciones críticas que así lo requieran, a fin de reducir su vulnerabilidad a daños generados por el viento y la lluvia. Viene de Plan 2020, página 104.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se han trabajado generadores en la Casa Alcaldía, Departamento de Obras Públicas y se está trabajando CDT, Cuartel Policía Municipal, Centro envejecientes. Mayormente con fondos municipales. En espera aprobaciones Sección 404.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo Municipal: $200,000 aproximadamente."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "252",
+    "source_locator": "Tabla 71, P-1",
+    "quote": "Identificar y proteger todas las instalaciones que necesitan algún medio de protección y/o equipo adecuado (tormenteras, generadores de emergencia, etc.) incluyendo refugios, centros de salud, edificios gubernamentales y demás instalaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:P-2",
+   "plan": "las_piedras_hmp_2024",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de áreas residenciales vulnerables a huracanes",
+    "en": "Inventory of residential areas vulnerable to hurricanes",
+    "translated": "en"
+   },
+   "text": "Elaborará un inventario geo-referenciado de las áreas residenciales más vulnerables y demás facilidades que presentan riesgo potencial significativo en caso de huracán. Viene de Plan 2020, página 105.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood",
+    "landslide",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Aun no se ha conseguido equipo. Se ha utilizado información proveniente de POT y de los Censos para identificar áreas vulnerables.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "253",
+    "source_locator": "Tabla 71, P-2",
+    "quote": "Elaborará un inventario geo-referenciado de las áreas residenciales más vulnerables y demás facilidades que presentan riesgo potencial significativo en caso de huracán. Viene de Plan 2020, página 105",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:P-3",
+   "plan": "las_piedras_hmp_2024",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Prevenir la construcción informal sin permisos",
+    "en": "Prevent informal building without permits",
+    "translated": "en"
+   },
+   "text": "Realizará esfuerzos para prevenir la construcción de viviendas informales sin permisos, que no cumplen con los requisitos de construcción, mediante un sistema de inspección efectivo. Plan 2020, página 105.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Al momento el municipio solo emite endosos, pero se encuentra en tramites/evaluació n conseguir unirse en consocio para poder emitir permisos una vez actualice su POT.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "3 años para poder emitir permisos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "253",
+    "source_locator": "Tabla 71, P-3",
+    "quote": "Realizará esfuerzos para prevenir la construcción de viviendas informales sin permisos, que no cumplen con los requisitos de construcción, mediante un sistema de inspección efectivo. Plan 2020, página 105",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PP-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del “National Flood Insurance Program”.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta es una nueva estrategia.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Oficina de Comunidades Oficina de Servicio"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "254",
+    "source_locator": "Tabla 72, PP-1",
+    "quote": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del “National Flood Insurance Program”",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PRN-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar áreas susceptibles a incendios forestales",
+    "en": "Identify areas prone to wildfires",
+    "translated": "en"
+   },
+   "text": "Identificar áreas susceptibles a fuegos forestales. Viene de Plan 2020, página 106.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "fire"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Al momento se ha identificado ocurrir al menos una vez al año en la Carretera 30 en áreas de bambúes.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "255",
+    "source_locator": "Tabla 73, PRN-1",
+    "quote": "Identificar áreas susceptibles a fuegos forestales. Viene de Plan 2020, página 106",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PE-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reemplazar o reconstruir puentes",
+    "en": "Replace or rebuild bridges",
+    "translated": "en"
+   },
+   "text": "Reemplazo o reconstrucción de puentes. Aplicación de varias técnicas según sea el caso: Box Culvert, tuberías, vigas, etc. Combinación de varias técnicas en el trayecto como: Paredes en concreto o gaviones, reductores de velocidad hidrológica y otros. El mismo se propone, pero no es exclusivo para: Bo. Collores sector La Villa, sector Los Dávila, sector Nito Ortiz, comunidad La Fermina, sector Hoyo Frío, Desvío Aníbal García, cerca de Esc. Leoncio Meléndez, Carr. 926 Int. sector Luis H. Torres, Bo. Boquerón sector Cosme Velázquez, sector Chencho Félix Carr. 937 Int. frente Apartamentos, sector Chencho Félix, Bo. Tejas sector El Campito, sector La Pra (Asomante I), sector Villas del Rio, sector Los Perales, sector Aurea Arlequín, Bo. Montones sector Pedro González, sector Miguel Ramírez, sector Los Hernández, sector Emma Pagán, sector Polo Mojica, sector Los Troarios, Bo. El Rio comunidad Quebrada Grande sector La Gallera (1 y 2), sector Pasto Seco, Bo. Quebrada Arenas sector Los Rabelo, Carr.198 Int. cerca Colegio Mi Cuido y Educación. Viene de Plan 2020, página 99.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Existen varios proyectos con fondos obligados de FEMA. Al 2022 se identifican como completados los siguientes: Bo. Collores sector La Villa, sector Los Dávila, comunidad La Fermina, sector Hoyo Frío, , Carr. 926 Int. sector Luis H. Torres, sector Los Perales, sector Emma Pagán. En diseño, o proceso de subasta se encuentran: Desvío Aníbal García, cerca de Esc. Leoncio Meléndez, Bo. El Rio comunidad Quebrada Grande sector La Gallera (1 y 2), y Carr.198 Int. cerca Colegio Mi Cuido y Educación.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 3912138,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $3,912,138.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208508141",
+     "name": "Boquerón",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208519321",
+     "name": "Collores",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208526158",
+     "name": "El Río",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208554710",
+     "name": "Montones",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208566793",
+     "name": "Quebrada Arenas",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208581843",
+     "name": "Tejas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Pasto Seco"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "256",
+    "source_locator": "Tabla 74, PE-1",
+    "quote": "Reemplazo o reconstrucción de puentes. Aplicación de varias técnicas según sea el caso: Box Culvert, tuberías, vigas, etc. Combinación de varias técnicas en el trayecto como: Paredes en concreto o",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PE-2",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reemplazar o instalar tubería pluvial",
+    "en": "Replace or install storm pipes",
+    "translated": "en"
+   },
+   "text": "Reemplazo o instalación de tubería pluvial. El mismo se propone, pero no es exclusivo para: Bo. Boquerón sector Chencho Félix, Carr. 936 Int. sector Melillas, sector César Vega (frente apartamentos), Urb. Camino Sereno. Viene de Plan 2020, página 100.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Existen varios proyectos con fondos obligados de FEMA. Al 2022 se identifican como completados los siguientes: Bo. Boquerón, Carr. 936 Int. sector Melillas, sector César Vega (frente apartamentos), Urb. Camino Sereno.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 210227,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $ 210,227.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "3 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208508141",
+     "name": "Boquerón",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "257",
+    "source_locator": "Tabla 74, PE-2",
+    "quote": "Carr. 936 Int. sector Melillas, sector César Vega (frente apartamentos), Urb. Camino Sereno. Viene de Plan 2020, página 100",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PE-3",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Poceto pluvial en Urb. April Gardens (Bo. Tejas)",
+    "en": "Storm drain at April Gardens (Tejas)",
+    "translated": "en"
+   },
+   "text": "Construcción de Poceto pluvial en el Bo. Tejas Urb. April Gardens. Viene de Plan 2020, página 101.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado al 2022. Con fondos obligados de FEMA. Se recomienda se elimine en la próxima actualización.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 7977,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $ 7,977.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208581843",
+     "name": "Tejas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "257",
+    "source_locator": "Tabla 74, PE-3",
+    "quote": "Construcción de Poceto pluvial en el Bo. Tejas Urb. April Gardens. Viene de Plan 2020, página 101",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PE-4",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estabilizar terrenos con terrazas, gaviones y muros",
+    "en": "Stabilize land with terraces, gabions and walls",
+    "translated": "en"
+   },
+   "text": "Estabilización de terreno en diferentes áreas del Municipio. Instalación de terrazas, gaviones y/o muros de contención. Se propone, pero no es exclusiva para: Bo. Collores Carr. 198 Int. Cerca casa Tomasita, Carr. 926 Int. Sector Luis H. Torres, Bo. Tejas sector Desvío Félix López, sector Los Castro, sector La Bodeguita, sector Los Bizcochos, sector Asomante I, sector Eustaquio Hernández, Carr. 917 Int. Romiar, Bo. Montones sector Los 4 puntos, sector Teo Zayas, sector Puesta del Sol, sector Vázquez Lebrón, Desvío Industrial (Merck), sector Los Márquez, sector Carmen Díaz, sector Piro Santana, sector Los Rosado, Carr. 917 Int. Secundina Cruz, Bo. El Rio Carr. 948 Int. Sector La Gallera (3 y 4). Plan 2020, página 102.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Varios proyectos con fondos obligados de FEMA. Al 2022 se identifican como en progreso de construcción o subasta los siguientes: Carr. 926 Int. Sector Luis H. Torres, Bo. Tejas sector Desvío Félix López, y Bo. El Rio Carr. 948 Int. Sector La Gallera (3 y 4). Algunos otros han sido solicitados fondos adicionales para diseño.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 4441731,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "$4,441,731.09"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208519321",
+     "name": "Collores",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208526158",
+     "name": "El Río",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208554710",
+     "name": "Montones",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7208581843",
+     "name": "Tejas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=260",
+    "page": 260,
+    "page_end": 260,
+    "printed_page": "258",
+    "source_locator": "Tabla 74, PE-4",
+    "quote": "Estabilización de terreno en diferentes áreas del Municipio. Instalación de terrazas, gaviones y/o muros de contención. Se propone, pero no es exclusiva para: Bo. Collores Carr. 198 Int. Cerca casa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:PE-5",
+   "plan": "las_piedras_hmp_2024",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Proteger Pueblito del Río de las inundaciones",
+    "en": "Protect Pueblito del Río from flooding",
+    "translated": "en"
+   },
+   "text": "Pueblito del Río del Municipio de Las Piedras, PR se encuentra cerca del río Gurabo. Las inundaciones afectan la parte sur de la comunidad. Alrededor de 43 residencias experimentan inundaciones en sus propiedades. Durante el huracán María, este sector de la comunidad tuvo que ser evacuado de sus hogares debido a las inundaciones. El proyecto potencial propuesto a desarrollar consiste en la construcción de un dique de 470 m. de largo hecho de tierra compactada y roca a lo largo de la parte noreste del río. Esto mantendrá las aguas ribereñas en su curso natural sin afectar a la comunidad.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "LOI No. 1153: Proyectos de reducción de inundaciones. Este es un nuevo proyecto incluido en la actualización del Plan 2023.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 259622,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $259,622.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 a 10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=261",
+    "page": 261,
+    "page_end": 261,
+    "printed_page": "259",
+    "source_locator": "Tabla 74, PE-5",
+    "quote": "Pueblito del Río del Municipio de Las Piedras, PR se encuentra cerca del río Gurabo. Las inundaciones afectan la parte sur de la comunidad. Alrededor de 43 residencias experimentan inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:SE-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Preparación para la temporada de huracanes",
+    "en": "Preparing for hurricane season",
+    "translated": "en"
+   },
+   "text": "Cada año la temporada de huracanes de seis meses pone en alto riesgo a los ciudadanos de PR. Considerando la experiencia de un gran huracán (María), las pérdidas de propiedades y el número de muertos, el municipio de Las Piedras está preocupado por la seguridad de las personas durante un evento futuro. Además, nuestras carreteras pueden ser inaccesibles después de un huracán y la respuesta comprometida. El municipio propone un proyecto para construir Salas Seguras Comunitarias (de acuerdo con FEMA P-361) en 8 barrios para albergar a las personas de cada comunidad.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "LOI No. 1161: Proyectos de refugios. Este es un nuevo proyecto incluido en la actualización del Plan 2024. Se han estado cerrando algunas canchas del municipio para en caso ser necesarias utilizarlas como refugio, centro distribución y/o operación.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 3600000,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $3,600,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 a 10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=262",
+    "page": 262,
+    "page_end": 262,
+    "printed_page": "260",
+    "source_locator": "Tabla 75, SE-1",
+    "quote": "Cada año la temporada de huracanes de seis meses pone en alto riesgo a los ciudadanos de PR. Considerando la experiencia de un gran huracán (María), las pérdidas de propiedades",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:SE-2",
+   "plan": "las_piedras_hmp_2024",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores para instalaciones críticas",
+    "en": "Generators for critical facilities",
+    "translated": "en"
+   },
+   "text": "Debido al huracán María nuestras instalaciones críticas perdieron la capacidad de prestar servicios debido a la falta de generadores. Los proporcionados perdieron función debido al uso excesivo. El potencial proyecto consiste en un Generador Alternativo, con todos sus componentes necesarios para crear una microrred, donde todas las Instalaciones Críticas ubicadas en la zona centro de nuestro municipio puedan conectarse a un sistema eficiente a través de líneas eléctricas subterráneas. Estos pueden proporcionar más de 365 días de servicio continuo.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "LOI No. 1158: Proyectos de generadores. El CDT tiene sistema de placas. Este es un nuevo proyecto incluido en la actualización del Plan 2024.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 667000,
+    "usd_high": null,
+    "dollars_of": 2023,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $667,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "261",
+    "source_locator": "Tabla 75, SE-2",
+    "quote": "Debido al huracán María nuestras instalaciones críticas perdieron la capacidad de prestar servicios debido a la falta de generadores. Los proporcionados perdieron función debido al uso excesivo. El potencial proyecto",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:SE-3",
+   "plan": "las_piedras_hmp_2024",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro de sectores con más adultos mayores",
+    "en": "Record of sectors with many older adults",
+    "translated": "en"
+   },
+   "text": "Generar y mantener actualizada los sectores donde existen mayores cantidades de adultos mayores o personas de edad avanzada. El municipio a través de la Oficina del Servicio al Ciudadano y OMME mantiene un listado de personas con necesidades especiales. No se ha determinado oficialmente quien ni cada cuanto se actualizan estos listados.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este es un nuevo proyecto incluido en la actualización del Plan 2024.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacionales), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=264",
+    "page": 264,
+    "page_end": 264,
+    "printed_page": "262",
+    "source_locator": "Tabla 75, SE-3",
+    "quote": "Generar y mantener actualizada los sectores donde existen mayores cantidades de adultos mayores o personas de edad avanzada. El municipio a través de la Oficina del Servicio al Ciudadano y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:ECP-1",
+   "plan": "las_piedras_hmp_2024",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actividades educativas sobre el riesgo",
+    "en": "Public education on hazards",
+    "translated": "en"
+   },
+   "text": "Se realizarán actividades educativas (charlas educativas, folletos y redes sociales, etc.) a la ciudadanía en torno al riesgo a la vida y propiedad que presentan los huracanes y las medidas especificases para reforzar y proteger sus hogares y pertenencias y áreas de mayor peligro en caso de un huracán, etc. Plan 2020, página 105.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Es importante señalar que el municipio ha distribuido y tiene información disponible para la ciudadanía sobre mitigación contra los efectos de diversos peligros naturales. Se han dictado charlas educativas a las comunidades, escuelas, iglesias e industrias a través de todo el municipio. La Oficina de Manejo de Emergencias frecuentemente ofrece conferencias y/o charlas en las que se reparten folletos educativos sobre mitigación a través de las comunidades de las Piedras.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacional es), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "En adelante y se mantendrá por ser una medida continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "263",
+    "source_locator": "Tabla 76, ECP-1",
+    "quote": "Se realizarán actividades educativas (charlas educativas, folletos y redes sociales, etc.) a la ciudadanía en torno al riesgo a la vida y propiedad que presentan los huracanes y las medidas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:ECP-2",
+   "plan": "las_piedras_hmp_2024",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar a las comunidades sobre terremotos",
+    "en": "Teach communities about earthquakes",
+    "translated": "en"
+   },
+   "text": "Se realizarán educación y orientación a las comunidades sobre las medidas de protección, mitigación y recuperación en caso de un terremoto mediante visitas y/o actividades comunitarias, folletos informativos, charlas educativas, visitas a las escuelas, etc. Plan 2020, página 105.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Es importante señalar que el municipio ha distribuido y tiene información disponible para la ciudadanía sobre mitigación contra los efectos de diversos peligros naturales. Se han dictado charlas educativas a las comunidades, escuelas, iglesias e industrias a través de todo el municipio. La Oficina de Manejo de Emergencias frecuentemente ofrece conferencias y/o charlas en las que se reparten folletos educativos sobre mitigación a través de las comunidades de las Piedras.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacional es), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "En adelante y se mantendrá por ser una medida continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=266",
+    "page": 266,
+    "page_end": 266,
+    "printed_page": "264",
+    "source_locator": "Tabla 76, ECP-2",
+    "quote": "Se realizarán educación y orientación a las comunidades sobre las medidas de protección, mitigación y recuperación en caso de un terremoto mediante visitas y/o actividades comunitarias, folletos informativos, charlas educativas,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "las_piedras_hmp_2024:ECP-3",
+   "plan": "las_piedras_hmp_2024",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar a las comunidades sobre incendios forestales",
+    "en": "Teach communities about wildfires",
+    "translated": "en"
+   },
+   "text": "Se realizarán educación y orientación a las comunidades sobre las medidas de protección, mitigación y recuperación en caso de un fuego forestal mediante visitas y/o actividades comunitarias, folletos informativos, charlas educativas, visitas a las escuelas, etc. Plan 2020, página 105.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "fire"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Es importante señalar que el municipio ha distribuido y tiene información disponible para la ciudadanía sobre mitigación contra los efectos de diversos peligros naturales. Se han dictado charlas educativas a las comunidades, escuelas, iglesias e industrias a través de todo el municipio. La Oficina de Manejo de Emergencias frecuentemente ofrece conferencias y/o charlas en las que se reparten folletos educativos sobre mitigación a través de las comunidades de las Piedras.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Las Piedras (fondos operacional es), Fondos Estatales y/o Federales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "En adelante y se mantendrá por ser una medida continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72085",
+     "name": "Las Piedras",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf#page=267",
+    "page": 267,
+    "page_end": 267,
+    "printed_page": "265",
+    "source_locator": "Tabla 76, ECP-3",
+    "quote": "Se realizarán educación y orientación a las comunidades sobre las medidas de protección, mitigación y recuperación en caso de un fuego forestal mediante visitas y/o actividades comunitarias, folletos informativos, charlas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "016b0a30e4106d117478eaada4f66d0d021e7e68560fcb003a09396c19a779b3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

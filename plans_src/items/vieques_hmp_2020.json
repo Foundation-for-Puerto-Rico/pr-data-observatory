@@ -1,0 +1,5622 @@
+{
+ "plan": "vieques_hmp_2020",
+ "about": "Items of the action plan (Tabla 72 to Tabla 77). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "vieques_hmp_2020:P-1",
+   "plan": "vieques_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Implementar el plan de mitigación mediante su comité",
+    "en": "Carry out the mitigation plan through its committee",
+    "translated": "en"
+   },
+   "text": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Todos los peligros Municipio de Vieques a través del Comité de Planificación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del municipio",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 72, P-1",
+    "quote": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Todos los peligros Municipio de Vieques a través del Comité de Planificación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-2",
+   "plan": "vieques_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en otros planes",
+    "en": "Build the mitigation plan into other plans",
+    "translated": "en"
+   },
+   "text": "Incorporar los hallazgos y recomendaciones del Plan de Mitigación contra Peligros Naturales en otros planes: Todos los peligros Ordenamiento Territorial, preparación, respuesta y recuperación dentro del contexto de mitigación contra peligros naturales múltiples.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del municipio",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 72, P-2",
+    "quote": "Incorporar los hallazgos y recomendaciones del Plan de Mitigación contra Peligros Naturales en otros planes: Todos los peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-3",
+   "plan": "vieques_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de mitigación mediante el uso del suelo",
+    "en": "Mitigation policies through land use",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la Todos los peligros planificación del uso del suelo.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del municipio y fondos estatales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 72, P-3",
+    "quote": "Promover políticas de mitigación mediante la Todos los peligros planificación del uso del suelo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-4",
+   "plan": "vieques_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de riesgo",
+    "en": "Regulate building in hazard zones",
+    "translated": "en"
+   },
+   "text": "Reglamentar la construcción en aquellas Todos los peligros zonas que presenten riesgos significativos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del Municipio de Vieques y fondos estatales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "307",
+    "source_locator": "Tabla 72, P-4",
+    "quote": "Reglamentar la construcción en aquellas Todos los peligros zonas que presenten riesgos significativos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-5",
+   "plan": "vieques_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema GIS para inventariar instalaciones críticas",
+    "en": "GIS to inventory critical facilities",
+    "translated": "en"
+   },
+   "text": "Adquirir el Sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y las viviendas que deben ser demolidas o reforzadas. La información que provee Todos los peligros el sistema puede facilitar el proceso de hacer reclamaciones para obtener fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 6 y se incluye en el presente plan por ser de naturaleza continua. No se pudo completar la medida en el tiempo provisto, toda vez que no hubo fondos suficientes para su implementación",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales El costo de la medida dependerá de la magnitud del estudio a realizar.",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Municipal / Oficina de Programas Federales y Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=309",
+    "page": 309,
+    "page_end": 309,
+    "printed_page": "308",
+    "source_locator": "Tabla 72, P-5",
+    "quote": "Adquirir el Sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y las viviendas que deben ser demolidas o reforzadas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-6",
+   "plan": "vieques_hmp_2020",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación en edificios municipales nuevos",
+    "en": "Mitigation in new municipal buildings",
+    "translated": "en"
+   },
+   "text": "Continuar asegurándose que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio continúen incorporando medidas de mitigación. Se realizará un inventario para determinar, de acuerdo con el año de construcción, cuáles requieren que sean implementadas medidas Todos los peligros de rehabilitación estructural y establecerá prioridades de acuerdo con el uso de la estructura. Las estructuras que son facilidades críticas y necesarias después de un desastre para poder facilitar la labor de respuesta y recuperación serán evaluadas para establecer medidas de mitigación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 7 y se incluye en el presente plan por ser de naturaleza continua. El municipio inspecciona las estructuras municipales, no obstante, mantiene su compromiso de periódicamente supervisar estas estructuras.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. El costo de la medida está por estimarse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Municipal / Oficina de Programas Federales y Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=310",
+    "page": 310,
+    "page_end": 310,
+    "printed_page": "309",
+    "source_locator": "Tabla 72, P-6",
+    "quote": "Continuar asegurándose que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio continúen incorporando medidas de mitigación. Se realizará un inventario para determinar, de acuerdo con el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-7",
+   "plan": "vieques_hmp_2020",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Revisar construcciones en áreas inundables",
+    "en": "Review building in flood-prone areas",
+    "translated": "en"
+   },
+   "text": "Revisión activa de las construcciones en áreas susceptibles a inundación. El municipio recibe solicitudes de endosos y revisa la localización de las construcciones propuestas referida por las agencias reguladoras y establece los posibles efectos de éstas en los diferentes Inundaciones sectores para que se puedan emitir conclusiones basado en las recomendaciones ofrecidas. En la actualidad el Municipio no tiene ninguna jerarquía delegada por parte de la Junta de Planificación para emitir permisos, pero utiliza el plan de mitigación y los riesgos que están incluidos para proveer comentarios con recomendaciones.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 12 y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "A ser confirmado por el municipio."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=311",
+    "page": 311,
+    "page_end": 311,
+    "printed_page": "310",
+    "source_locator": "Tabla 72, P-7",
+    "quote": "Revisión activa de las construcciones en áreas susceptibles a inundación. El municipio recibe solicitudes de endosos y revisa la localización de las construcciones propuestas referida por las agencias reguladoras y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-8",
+   "plan": "vieques_hmp_2020",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "No permitir construir en zonas de marejada y erosión",
+    "en": "No building in storm surge and erosion zones",
+    "translated": "en"
+   },
+   "text": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo a marejada ciclónica y erosión costera e inundación, incluyendo áreas de amortiguamiento, salvo que sea estrictamente necesario. Se removerán estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema Erosión Costera de erosión. Se removerá chatarra, basura y Inundaciones cualquier residuo que afecte el movimiento Marejada ciclónica natural de la arena en la zona de la marejada. El municipio continuará con la identificación de fondos, tanto de agencias estatales y federales, para poder realizar adquisiciones de estructuras, realizará campañas de limpiezas y como parte de las campañas educativas se orientará para evitar el depósito de escombros en las playas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 25 y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se utilizarán los fondos administrativos operacionales conocidos como “in-kind”.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=312",
+    "page": 312,
+    "page_end": 312,
+    "printed_page": "311",
+    "source_locator": "Tabla 72, P-8",
+    "quote": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo a marejada ciclónica y erosión costera e inundación, incluyendo áreas de amortiguamiento, salvo que sea",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-9",
+   "plan": "vieques_hmp_2020",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Revisar códigos y ordenanzas de desarrollo",
+    "en": "Review development codes and ordinances",
+    "translated": "en"
+   },
+   "text": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se Todos los riesgos encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos de este Plan.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=313",
+    "page": 313,
+    "page_end": 313,
+    "printed_page": "312",
+    "source_locator": "Tabla 72, P-9",
+    "quote": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se Todos los riesgos encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-10",
+   "plan": "vieques_hmp_2020",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de municiones en las costas",
+    "en": "Study of munitions along the coast",
+    "translated": "en"
+   },
+   "text": "Realizar un estudio para evaluar las condiciones de las costas o áreas del mar próximas al municipio que contengan municiones o misiles activos que puedan ser arrastrados a las costas por una marejada ciclónica e incrementar el impacto de este peligro natural sobre las costas del municipio. Por varios años, grandes extensiones del Municipio de Vieques se Marejadas encontraban ocupadas por la Marina de los ciclónicas Estados Unidos. Consecuentemente, en Vieques se encuentran numerosas municiones o equipo militar, especialmente en el fondo del mar, próximas a las costas de Vieques. Así pues, la comunidad viequense ha expresado preocupación por las municiones activas que puedan ser arrastradas por una marejada ciclónica a áreas pobladas de la costa del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales, municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=314",
+    "page": 314,
+    "page_end": 314,
+    "printed_page": "313",
+    "source_locator": "Tabla 72, P-10",
+    "quote": "Realizar un estudio para evaluar las condiciones de las costas o áreas del mar próximas al municipio que contengan municiones o misiles activos que puedan ser arrastrados a las costas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-11",
+   "plan": "vieques_hmp_2020",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centros de acopio, cuartos seguros y centros de operaciones",
+    "en": "Supply centers, safe rooms and operations centers",
+    "translated": "en"
+   },
+   "text": "Desarrollar o identificar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés) a través del municipio para almacenar suministros no perecederos, incluyendo, pero sin limitarse a alimentos, artículos de Todos los peligros primera necesidad, medicamentos, equipo médico, equipo de comunicación, entre otros. Estos centros son clave para la planificación de desastres, respuesta y recuperación, así como para salvaguardar la vida y propiedad del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias / Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=315",
+    "page": 315,
+    "page_end": 315,
+    "printed_page": "314",
+    "source_locator": "Tabla 72, P-11",
+    "quote": "Desarrollar o identificar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés) a través del municipio para almacenar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-12",
+   "plan": "vieques_hmp_2020",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recoger agua de lluvia en cisternas",
+    "en": "Collect rainwater in cisterns",
+    "translated": "en"
+   },
+   "text": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un Sequía sistema de colección de agua por lluvia en cisternas u otras Inundaciones herramientas alternas de almacenamiento de aguas en las instalaciones críticas en Vieques.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal en colaboración con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=316",
+    "page": 316,
+    "page_end": 316,
+    "printed_page": "315",
+    "source_locator": "Tabla 72, P-12",
+    "quote": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un Sequía",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-13",
+   "plan": "vieques_hmp_2020",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Prohibir el desarrollo en zonas inundables",
+    "en": "Ban development in flood zones",
+    "translated": "en"
+   },
+   "text": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo Inundaciones ilegal en áreas propensas a inundación conforme al Reglamento sobre Áreas Marejada ciclónica Especiales de Riesgo a Inundación, mejor conocido como el Reglamento e Planificación #13, según enmendado.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación / Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=316",
+    "page": 316,
+    "page_end": 316,
+    "printed_page": "315",
+    "source_locator": "Tabla 72, P-13",
+    "quote": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo Inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-14",
+   "plan": "vieques_hmp_2020",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores y energía en instalaciones críticas",
+    "en": "Generators and power for critical facilities",
+    "translated": "en"
+   },
+   "text": "Sistemas de generación de energía eléctrica como la instalación de generadores de energía eléctrica de diesel en instalaciones críticas, generación de energía alternativa mediante la instalación de placas solares y sistemas de Vientos fuertes almacenamiento de energía. Asimismo, Terremotos implementar otros sistemas de generación de energía como lo son los Micro Grids y sus componentes. La capacidad de estos deberá ser suficiente para sostener las actividades llevadas a cabo en estas instalaciones.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal en colaboración con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=317",
+    "page": 317,
+    "page_end": 317,
+    "printed_page": "316",
+    "source_locator": "Tabla 72, P-14",
+    "quote": "Sistemas de generación de energía eléctrica como la instalación de generadores de energía eléctrica de diesel en instalaciones críticas, generación de energía alternativa mediante la instalación de placas solares y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-15",
+   "plan": "vieques_hmp_2020",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de incendios forestales",
+    "en": "Inventory of wildfires",
+    "translated": "en"
+   },
+   "text": "Establecer, mantener y actualizar un inventario, Incendios en la OMME de Vieques, forestales de los eventos de incendio en el municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento. Se clasifica como prioridad alta debido a su fácil implementación y costo efectividad.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "OMME en colaboración con el Cuerpo de Bomberos de Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "317",
+    "source_locator": "Tabla 72, P-15",
+    "quote": "Establecer, mantener y actualizar un inventario, Incendios en la OMME de Vieques, forestales de los eventos de incendio en el municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-16",
+   "plan": "vieques_hmp_2020",
+   "code": "P-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular la construcción en zonas de licuación sísmica",
+    "en": "Regulate building in seismic liquefaction zones",
+    "translated": "en"
+   },
+   "text": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda Terremotos sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "317",
+    "source_locator": "Tabla 72, P-16",
+    "quote": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda Terremotos sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-17",
+   "plan": "vieques_hmp_2020",
+   "code": "P-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en instalaciones críticas",
+    "en": "Non-structural mitigation in critical facilities",
+    "translated": "en"
+   },
+   "text": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los Terremotos movimiento súbitos y violentos de estos bienes. Por ejemplo, anclaje de armarios, mover artículos pesados en la parte baja de anaqueles, reforzar lámparas colgantes, entre otros.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en coordinación con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "317",
+    "source_locator": "Tabla 72, P-17",
+    "quote": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los Terremotos movimiento súbitos y violentos de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-18",
+   "plan": "vieques_hmp_2020",
+   "code": "P-18",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema georreferenciado para inventariar deslizamientos",
+    "en": "Georeferenced system to inventory landslides",
+    "translated": "en"
+   },
+   "text": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el Deslizamientos municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y frecuencia del evento.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación en colaboración con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=319",
+    "page": 319,
+    "page_end": 319,
+    "printed_page": "318",
+    "source_locator": "Tabla 72, P-18",
+    "quote": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el Deslizamientos municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-19",
+   "plan": "vieques_hmp_2020",
+   "code": "P-19",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inspeccionar periódicamente las instalaciones críticas",
+    "en": "Inspect critical facilities regularly",
+    "translated": "en"
+   },
+   "text": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que Inundaciones necesitan modificarse se procederá a implementar Marejadas medidas de mitigación ciclónicas conjuntas para reducir pérdidas de vida y Vientos fuertes propiedad. A su vez, esta medida permitirá la continuidad de la instalación crítica después de que ocurra algún evento natural.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=319",
+    "page": 319,
+    "page_end": 319,
+    "printed_page": "318",
+    "source_locator": "Tabla 72, P-19",
+    "quote": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que Inundaciones necesitan modificarse",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-20",
+   "plan": "vieques_hmp_2020",
+   "code": "P-20",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Enlace con organizaciones sin fines de lucro y comunidades",
+    "en": "Link with nonprofits and community groups",
+    "translated": "en"
+   },
+   "text": "Implementar un enlace entre el Comité de Planificación y las organizaciones sin fines de lucro, grupos comunitarios, entidades religiosas y otros. Esto se logrará mediante la creación de un Comité Todos los peligros Comunitario que fomente naturales incluidos en sus comunidades el en este Plan desarrollo y la implementación de estrategias de mitigación a nivel municipal, comunitario e individual. Es a través de comunidades informadas que logramos un país más resiliente.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "OMME en colaboración con la Oficina de Planificación."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=320",
+    "page": 320,
+    "page_end": 320,
+    "printed_page": "319",
+    "source_locator": "Tabla 72, P-20",
+    "quote": "Implementar un enlace entre el Comité de Planificación y las organizaciones sin fines de lucro, grupos comunitarios, entidades religiosas y otros. Esto se logrará mediante la creación de un Comité",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-21",
+   "plan": "vieques_hmp_2020",
+   "code": "P-21",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar terrenos con condiciones de riesgo",
+    "en": "Identify land at risk",
+    "translated": "en"
+   },
+   "text": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las Todos los peligros áreas identificadas con potencial de inundación naturales incluidos severa, deslizamiento de en este Plan terreno, entre otros peligros naturales para sobre poner un distrito de espacio abierto (R-EA), 44 C.F.R, Parte 80.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación de Vieques junto con la Junta de Planificación."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=321",
+    "page": 321,
+    "page_end": 321,
+    "printed_page": "320",
+    "source_locator": "Tabla 72, P-21",
+    "quote": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las Todos los peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-22",
+   "plan": "vieques_hmp_2020",
+   "code": "P-22",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sembrar vegetación contra la erosión costera",
+    "en": "Plant vegetation against coastal erosion",
+    "translated": "en"
+   },
+   "text": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el Marejada ciclónica peligro de erosión costera y marejada ciclónica.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan. El municipio le ha asignado una prioridad alta relativa al peligro natural que atiende y por ser una medida costo efectiva para mitigar los riesgos.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales y Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=321",
+    "page": 321,
+    "page_end": 321,
+    "printed_page": "320",
+    "source_locator": "Tabla 72, P-22",
+    "quote": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el Marejada ciclónica peligro de erosión costera y marejada ciclónica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-23",
+   "plan": "vieques_hmp_2020",
+   "code": "P-23",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar áreas más afectadas y pedir fondos",
+    "en": "Identify the hardest-hit areas and seek funds",
+    "translated": "en"
+   },
+   "text": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos Todos los peligros correspondientes, la naturales creación de distritos sobrepuestos bajo la identificados en calificación Zona de Riesgo este Plan (ZR). Esta acción se llevará conforme al Reglamento Conjunto para la Evaluación y Expedición de Permisos relacionados al Desarrollo, Uso de Terrenos y Operación de negocios.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación en colaboración con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=322",
+    "page": 322,
+    "page_end": 322,
+    "printed_page": "321",
+    "source_locator": "Tabla 72, P-23",
+    "quote": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos Todos los peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:P-24",
+   "plan": "vieques_hmp_2020",
+   "code": "P-24",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de escorrentías",
+    "en": "Runoff management plan",
+    "translated": "en"
+   },
+   "text": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares Inundaciones en los cuales debe mejorar el manejo de aguas pluviales.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incorporada en el Plan anterior bajo la Actividad 16. La medida fue comenzada, sin embargo, se mantiene para poder finalizarla. Se estima que la duración es de 1 a 2 años.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales (Environmental Protection Agency) y Municipales (fondos operacionales)",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques a través de su Oficina de Programas Federales y la Oficina de Reciclaje Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=322",
+    "page": 322,
+    "page_end": 322,
+    "printed_page": "321",
+    "source_locator": "Tabla 72, P-24",
+    "quote": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares Inundaciones en los cuales debe mejorar el manejo de aguas pluviales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-1",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalaciones públicas resistentes a peligros",
+    "en": "Public facilities that withstand hazards",
+    "translated": "en"
+   },
+   "text": "Desarrollar iniciativas inter agenciales para asegurarse de que las Todos los peligros instalaciones públicas sean resistentes a los diferentes peligros.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 5 y se incluye en el presente plan por ser de naturaleza continua. Esta medida no pudo ser completada en su totalidad debido a la falta de fondos necesarios para su implementación. El municipio insiste en la importancia de que las agencias estatales colaboren, junto a los municipios, en lograr estos proyectos.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales El costo estará basado conforme a la instalación a ser rehabilitada.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=323",
+    "page": 323,
+    "page_end": 323,
+    "printed_page": "322",
+    "source_locator": "Tabla 73, PP-1",
+    "quote": "Desarrollar iniciativas inter agenciales para asegurarse de que las Todos los peligros instalaciones públicas sean resistentes a los diferentes peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-2",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Modernizar instalaciones críticas y activos municipales",
+    "en": "Upgrade critical facilities and municipal assets",
+    "translated": "en"
+   },
+   "text": "Solicitar fondos para proyectos y actualizar o modernizar las instalaciones críticas y los activos municipales para que éstos sean resistentes a todos los peligros naturales que amenazan el municipio. Estos proyectos incluyen, pero no se limitan a: Todos los riesgos equipo para resistencia a vientos fuertes, instalación de artículo o accesorios bajos en consumo de agua, detectores de filtraciones, generadores eléctricos, materiales resistentes a incendios y equipo sismo-resistente, entre otros.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "323",
+    "source_locator": "Tabla 73, PP-2",
+    "quote": "Solicitar fondos para proyectos y actualizar o modernizar las instalaciones críticas y los activos municipales para que éstos sean resistentes a todos los peligros naturales que amenazan el municipio. Estos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-3",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro contra inundaciones (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Promover la adquisición y uso del Seguro Nacional Inundaciones contra Inundaciones (NFIP, por sus siglas en inglés)",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 10 y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos estatales y federales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "323",
+    "source_locator": "Tabla 73, PP-3",
+    "quote": "Promover la adquisición y uso del Seguro Nacional Inundaciones contra Inundaciones (NFIP, por sus siglas en inglés)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-4",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de estructuras a adquirir en zonas inundables",
+    "en": "Inventory of buildings to buy out in flood zones",
+    "translated": "en"
+   },
+   "text": "Desarrollar un inventario de posibles estructuras a adquirir Inundaciones en áreas de alto riesgo a inundación.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 11 y se incluye en el presente plan por ser de naturaleza continua. El municipio ha identificado estructuras que se encuentran en áreas de alto riesgo a peligros naturales, no obstante, la medida no ha podido ser completada por falta de fondos necesarios.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se estima que el costo de esta medida dependerá de la cantidad de residencias a adquirirse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Vivienda y Oficina de Programas Federales del municipio"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=325",
+    "page": 325,
+    "page_end": 325,
+    "printed_page": "324",
+    "source_locator": "Tabla 73, PP-4",
+    "quote": "Desarrollar un inventario de posibles estructuras a adquirir Inundaciones en áreas de alto riesgo a inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-5",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Terrenos seguros para reubicar familias",
+    "en": "Safe land to relocate families",
+    "translated": "en"
+   },
+   "text": "Identificación de terrenos para relocalizar a las familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a inundaciones y cualquier otro riesgo natural para que las familias que residan Todos los peligros en lugares vulnerables puedan ser relocalizadas y construyan sus estructuras en lugares seguros. Se establecerán prioridades basadas en el riesgo al cuál están expuestas las familias, para así determinar prioridades para proveer terrenos.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 14 y se incluye en el presente plan por ser de naturaleza continua. Adviértase, que la medida no pudo ser implementada, según prevista, por falta de fondos necesarios.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales El costo de la medida dependerá de la cantidad y/o extensión de los terrenos a ser adquiridos por el municipio para relocalizar a las familias en lugares seguros.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Oficina de Programas federales del municipio."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=326",
+    "page": 326,
+    "page_end": 326,
+    "printed_page": "325",
+    "source_locator": "Tabla 73, PP-5",
+    "quote": "Identificación de terrenos para relocalizar a las familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a inundaciones y cualquier otro riesgo natural para",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-6",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en instalaciones municipales",
+    "en": "Storm shutters for municipal facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Vientos fuertes Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida fue incluida en el Plan anterior bajo el número 19 y estaba prevista para ser completada en el año 2018. No obstante, no pudo completarse en su totalidad por falta de fondos. Igualmente, tras el paso del huracán María en septiembre de 2017, es necesario mantener esta medida.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2018",
+    "start": 2018,
+    "end": 2018
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=327",
+    "page": 327,
+    "page_end": 327,
+    "printed_page": "326",
+    "source_locator": "Tabla 73, PP-6",
+    "quote": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Vientos fuertes Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-7",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores en instalaciones críticas",
+    "en": "Generators for critical facilities",
+    "translated": "en"
+   },
+   "text": "Continuar la instalación de generadores eléctricos en las instalaciones críticas. Las instalaciones críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos o en condiciones Vientos fuertes normales y que haya un problema eléctrico, es necesario que estén operacionales para responder a alguna situación de emergencia que pueda surgir. Se ha identificado la necesidad de instalar en la Alcaldía y la Oficina de Finanzas que deben estar disponible en caso de situaciones de emergencias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida fue incluida en el Plan anterior bajo el número 20 y estaba prevista para ser completada en el año 2018. No obstante, no pudo completarse en su totalidad por falta de fondos. Igualmente, tras el paso del huracán María en septiembre de 2017, es necesario mantener esta medida.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2019,
+    "kind": "estimate",
+    "as_stated": "$350,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. Se estima que el costo inicial para implementar la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=328",
+    "page": 328,
+    "page_end": 328,
+    "printed_page": "327",
+    "source_locator": "Tabla 73, PP-7",
+    "quote": "Continuar la instalación de generadores eléctricos en las instalaciones críticas. Las instalaciones críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PP-8",
+   "plan": "vieques_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de instalaciones críticas vulnerables a vientos",
+    "en": "Inventory of critical facilities vulnerable to wind",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos Vientos fuertes fuertes para la instalación de tormenteras en estos activos.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=329",
+    "page": 329,
+    "page_end": 329,
+    "printed_page": "328",
+    "source_locator": "Tabla 73, PP-8",
+    "quote": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos Vientos fuertes fuertes para la instalación de tormenteras en estos activos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-1",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vegetación y mallas para retener el terreno",
+    "en": "Plants and netting to hold soil",
+    "translated": "en"
+   },
+   "text": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas, redes o vallas de seguridad. Se utilizará el conocimiento de ingeniería para definir los lugares a ser instaladas basada en inspecciones visuales o estudios Deslizamientos geotécnicos y lugares donde ya ha Terremotos ocurrido deslizamiento, donde haya erosión o las pendientes mayores de 35 grados, criterio utilizado por el Servicio Geológico Federal (USGS, por sus siglas en inglés) para definir las pendientes con riesgo a deslizamientos en Puerto Rico.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 23 y se incluye en el presente plan por ser de naturaleza continua. Adviertes, que la medida no pudo ser implementada desde el plan anterior por falta de fondos suficientes.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos estatales y municipales Esta medida tiene el propósito de proteger la vida y propiedad, así como evitar el daño a las carreteras y caminos en el municipio. El costo de esta estrategia de mitigación será determinado conforme a los trabajos que se estime necesario realizar.",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=330",
+    "page": 330,
+    "page_end": 330,
+    "printed_page": "329",
+    "source_locator": "Tabla 74, PRN-1",
+    "quote": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas, redes o vallas de seguridad. Se utilizará el conocimiento de ingeniería para definir los lugares a ser",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-2",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger las fuentes de agua subterránea",
+    "en": "Protect groundwater supplies",
+    "translated": "en"
+   },
+   "text": "Implementar medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de agua subterránea. Se revisará e incorporarán restricciones para las construcciones en diferentes partes Sequías del municipio, en los cuales hay presencia de acuíferos, cuencas hidrográficas y microcuencas geológicas. En el caso de sequías, la AAA establece racionamientos de agua a base de la cantidad de agua disponible en las represas con un Plan de dicha agencia.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 27 y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos municipales, específicamente los fondos administrativos operacionales “in-kind”.",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se incorpora una vez se actualice el Plan Territorial del Municipio de Vieques",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales y la Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=331",
+    "page": 331,
+    "page_end": 331,
+    "printed_page": "330",
+    "source_locator": "Tabla 74, PRN-2",
+    "quote": "Implementar medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de agua subterránea. Se revisará e incorporarán restricciones para las construcciones en diferentes partes Sequías del municipio,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-3",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "División municipal para la red hidrológica",
+    "en": "Municipal unit for the water network",
+    "translated": "en"
+   },
+   "text": "Implementar en el municipio una división municipal encargada del manejo y supervisión de la red hidrológica de Vieques y que coordine las alianzas multisectoriales y los trabajos de reforestación y manejo de las cuencas. Cambio climático Esto es necesario Inundaciones para que las comunidades Sequía viequenses logren mitigar el impacto Erosión costera adverso sobre los ecosistemas ribereños y se pueda lograr el incremento de la biodiversidad nativa, la capacidad de infiltración en las cuencas, aumento en el volumen de agua de lluvia almacenado en acuíferos y el aumento del caudal en las quebradas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan. Se produjo una carta de intención al COR3 y se está desarrollando el plan de implementación.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en alianza multisectorial con el DRNA, USGS, universidades, organizaciones como Isla Nena Composta y el Fideicomiso de Conservación e Historia de Vieques, entre otros."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=332",
+    "page": 332,
+    "page_end": 332,
+    "printed_page": "331",
+    "source_locator": "Tabla 74, PRN-3",
+    "quote": "Implementar en el municipio una división municipal encargada del manejo y supervisión de la red hidrológica de Vieques y que coordine las alianzas multisectoriales y los trabajos de reforestación y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-4",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Multas por disposición ilegal en cuerpos de agua",
+    "en": "Fines for illegal dumping in waterways",
+    "translated": "en"
+   },
+   "text": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la Sequía práctica ilegal de disponer de Inundaciones materiales cercanos a cuerpos de agua, áreas de recursos naturales protegidos, alcantarillas y/o drenajes, incrementan u ocasionan inundaciones severas en áreas urbanas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal de Vieques"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=333",
+    "page": 333,
+    "page_end": 333,
+    "printed_page": "332",
+    "source_locator": "Tabla 74, PRN-4",
+    "quote": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la Sequía práctica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-5",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio sobre el cambio climático en el municipio",
+    "en": "Study on climate change in the municipio",
+    "translated": "en"
+   },
+   "text": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar Cambio climático estrategias de mitigación para reducir su impacto adverso sobre Vieques.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en colaboración con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=334",
+    "page": 334,
+    "page_end": 334,
+    "printed_page": "333",
+    "source_locator": "Tabla 74, PRN-5",
+    "quote": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar Cambio climático estrategias de mitigación para reducir su impacto adverso sobre Vieques",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PRN-6",
+   "plan": "vieques_hmp_2020",
+   "code": "PRN-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Custodiar las áreas naturales",
+    "en": "Look after natural areas",
+    "translated": "en"
+   },
+   "text": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas Todos los peligros naturales naturales incluidos en protegidas, este Plan incluyendo suelo rústico, mediante la adquisición de terrenos, imposición de restricciones de uso y protección de zonas susceptibles a peligros naturales.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Estatales Municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación en colaboración con la Junta de Planificación en el DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=334",
+    "page": 334,
+    "page_end": 334,
+    "printed_page": "333",
+    "source_locator": "Tabla 74, PRN-6",
+    "quote": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas Todos los peligros naturales naturales incluidos en protegidas, este Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-1",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puentes conforme a los parámetros de diseño actuales",
+    "en": "Bridges up to current design standards",
+    "translated": "en"
+   },
+   "text": "Llevar a códigos los puentes para que cumplan con los Inundaciones parámetros de diseño actuales.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 13 y se incluye en el presente plan por ser de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales El costo de la medida dependerá de la cantidad de puentes a ser impactados.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020 * Esta medida no pudo ser completada desde el Plan anterior por falta de fondos necesarios para su implementación.",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Programas Federales del municipio."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=335",
+    "page": 335,
+    "page_end": 335,
+    "printed_page": "334",
+    "source_locator": "Tabla 75, PE-1",
+    "quote": "Llevar a códigos los puentes para que cumplan con los Inundaciones parámetros de diseño actuales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-2",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Actualizar los sistemas pluviales",
+    "en": "Upgrade storm drain systems",
+    "translated": "en"
+   },
+   "text": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el Inundaciones mar. Debido a las construcciones que han sido realizadas, algunos de estos sistemas ya no cuentan con la capacidad necesaria para manejar un evento de lluvias fuertes y ocasionan inundaciones en áreas bajas que incluyen carreteras y residencias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 15 y se incluye en el presente plan por ser de naturaleza continua. Esta medida no pudo ser completada desde el plan anterior por falta de fondos necesarios y acuerdos intergubernamentales entre el municipio y la AAA.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques a través de su Ofician de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=336",
+    "page": 336,
+    "page_end": 336,
+    "printed_page": "335",
+    "source_locator": "Tabla 75, PE-2",
+    "quote": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el Inundaciones mar. Debido a",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-3",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reforzar escuelas y edificios públicos",
+    "en": "Retrofit schools and public buildings",
+    "translated": "en"
+   },
+   "text": "Mejorar los sistemas estructurales de las escuelas y otros edificios públicos. El Municipio realizará una evaluación de sus edificios para determinar cuáles requieren rehabilitación sísmica y establecerá prioridades de Terremotos acuerdo con los usos de cada facilidad y el nivel de importancia. Entre los edificios que se han establecido como prioridades se encuentran la Casa Alcaldía, Departamento de Obras Públicas Municipal, la OMME y la Policía Municipal.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 18 y se incluye en el presente plan por ser de naturaleza continua. Esta medida no pudo llevarse a cabo por falta de fondos necesarios y acuerdos inter agenciales entre el Departamento de educación y el Municipio de Vieques.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": 95000,
+    "usd_high": null,
+    "dollars_of": 2019,
+    "kind": "estimate",
+    "as_stated": "$95,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales La implementación de este proyecto conlleva, además, realizar un estudio y determinar la vulnerabilidad de la instalaciones municipales. Así pues se estima que el costo de ésta es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "336",
+    "source_locator": "Tabla 75, PE-3",
+    "quote": "Mejorar los sistemas estructurales de las escuelas y otros edificios públicos. El Municipio realizará una evaluación de sus edificios para determinar cuáles requieren rehabilitación sísmica y establecerá prioridades de Terremotos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-4",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Soterrar líneas eléctricas y telefónicas",
+    "en": "Bury power and phone lines",
+    "translated": "en"
+   },
+   "text": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es Vientos fuertes responsabilidad de la AEE y compañías telefónicas. Esto contribuirá a que las instalaciones críticas puedan contar con el servicio eléctrico en caso de un desastre.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 21 y se incluye en el presente plan por ser de naturaleza continua. La medida no pudo ser implementada por falta de fondos necesarios y falta de acuerdos con la AEE y empresas de comunicaciones.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 75, PE-4",
+    "quote": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es Vientos fuertes responsabilidad de la AEE y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-5",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de viabilidad de estructuras de refugio contra tsunami",
+    "en": "Feasibility study for tsunami refuge structures",
+    "translated": "en"
+   },
+   "text": "Realizar un estudio para la viabilidad de la construcción de Tsunami estructuras para la protección en caso de tsunami.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incorporada en el Plan anterior bajo el número 22 y prevista para ser completada en el año 2018. No obstante, debido a la falta de fondos necesarios para su implementación, no pudo ser completada. Debido a la importancia de estas estructuras para preservar la vida y propiedad del municipio ante la ocurrencia de un tsunami, se mantiene la medida.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2019,
+    "kind": "estimate",
+    "as_stated": "$80,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales Se estima que el costo del estudio es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "338",
+    "source_locator": "Tabla 75, PE-5",
+    "quote": "Realizar un estudio para la viabilidad de la construcción de Tsunami estructuras para la protección en caso de tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-6",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Construir muros de contención",
+    "en": "Build retaining walls",
+    "translated": "en"
+   },
+   "text": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios Deslizamientos geotécnicos necesarios para que se puedan construir los adecuados y así evitar problemas de deslizamientos a través de los diferentes barrios del municipio.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida fue incluida en el Plan anterior bajo el número 24. No obstante, es necesario identificar nuevas áreas para construcción de muros de contención a raíz del paso del huracán María en el 2017.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. El costo de esta medida será determinado de acuerdo con los trabajos a realizarse.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "339",
+    "source_locator": "Tabla 75, PE-6",
+    "quote": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios Deslizamientos geotécnicos necesarios para que se puedan construir los adecuados y así evitar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-7",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Rompeolas o pared frente a la carretera PR-200",
+    "en": "Breakwater or wall along road PR-200",
+    "translated": "en"
+   },
+   "text": "Implementar un sistema de rompeolas o pared frente a la carretera PR-200. El área identificada es el acceso principal al norte del Municipio y provee una ruta para en caso de situaciones de emergencias puedan ser transportados Erosión costera suministros desde el aeropuerto o muelle hacia Marejada ciclónica diferentes comunidades. Esta actividad consistirá en cabildear para que el DTOP realice un proyecto para el control de erosión mediante la instalación de un rompeolas para que la carretera no continúe dañándose y así esté disponible en caso de situaciones de emergencias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 26 y se incluye en el presente plan por ser de naturaleza continua y no haber sido completada según previsto en el Plan anterior.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 75, PE-7",
+    "quote": "Implementar un sistema de rompeolas o pared frente a la carretera PR-200. El área identificada es el acceso principal al norte del Municipio y provee una ruta para en caso",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-8",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Acuerdo con la AAA para supervisar el alcantarillado",
+    "en": "Agreement with the water authority on sewer oversight",
+    "translated": "en"
+   },
+   "text": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, Marejadas ciclónicas incluyendo el reemplazo de alcantarillas dañadas o en mal estado.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos estatales y municipales",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal y la AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 75, PE-8",
+    "quote": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, Marejadas ciclónicas incluyendo el reemplazo de alcantarillas dañadas o en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-9",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reubicar el cable eléctrico marítimo",
+    "en": "Relocate the undersea power cable",
+    "translated": "en"
+   },
+   "text": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra Inundaciones localizado en el barrio Punta Arenas para facilitar su Erosión costera acceso y preservación, toda vez que se encuentra en zona inundable y susceptible a erosión costera.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales, municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal y la AEE"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7214766148",
+     "name": "Punta Arenas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 75, PE-9",
+    "quote": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra Inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-10",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Rehabilitar los pozos de Sunbay para agua potable",
+    "en": "Rehabilitate the Sunbay wells for drinking water",
+    "translated": "en"
+   },
+   "text": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares Cambio climático de calidad requeridos por el Inundaciones Departamento de Salud, siguiendo los Sequía protocolos de mantenimiento de Erosión costera los sistemas de bombeo y la supervisión necesaria para la evaluación de calidad y cantidad de agua disponible.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se produjo una carta de intención ante COR3 y al momento se encuentra en desarrollo el plan de implementación. Esta medida se integra por primera ocasión en el Plan de Mitigación del Municipio de Vieques.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en colaboración multisectorial con el DRNA, Departamento de Salud, USGS y organizaciones como Isla Nena Composta y Fideicomiso de Conservación e Historia de Vieques, entre otros."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "342",
+    "source_locator": "Tabla 75, PE-10",
+    "quote": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares Cambio climático de calidad requeridos por el Inundaciones Departamento de Salud,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:PE-11",
+   "plan": "vieques_hmp_2020",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Refugios de desalojo vertical por tsunami",
+    "en": "Vertical evacuation shelters for tsunamis",
+    "translated": "en"
+   },
+   "text": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben Tsunamis ser elevadas sobre los niveles de inundación por tsunami y construidos para resistir los embates de un terremoto, las olas u otras cargas asociadas a un tsunami.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida de mitigación se incorpora por primera ocasión en el presente Plan. El Municipio de Vieques identificará aquellas comunidades que por su característica geográfica y demográfica es necesario la construcción o identificación de estructuras que sirvan como desalojo vertical.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal en colaboración con la Oficina de Planificación y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "343",
+    "source_locator": "Tabla 75, PE-11",
+    "quote": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben Tsunamis ser elevadas sobre los niveles de inundación por tsunami y construidos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:SE-1",
+   "plan": "vieques_hmp_2020",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Equipo de rescate terrestre y marítimo",
+    "en": "Land and sea rescue equipment",
+    "translated": "en"
+   },
+   "text": "Adquisición de equipo de rescate o asistencia durante una emergencia, Todos los riesgos incluyendo equipo terrestre y marítimo.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias y la Oficina de Programa Federales."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "344",
+    "source_locator": "Tabla 76, SE-1",
+    "quote": "Adquisición de equipo de rescate o asistencia durante una emergencia, Todos los riesgos incluyendo equipo terrestre y marítimo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:SE-2",
+   "plan": "vieques_hmp_2020",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mantener la certificación Tsunami Ready y las alertas",
+    "en": "Keep Tsunami Ready certification and alerts",
+    "translated": "en"
+   },
+   "text": "Mantener la certificación de Tsunami Ready, incluyendo la adquisición de sistemas de alerta. Tsunamis Esta estrategia de mitigación se implementará en coordinación con la Red Sísmica de Puerto Rico.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "OMME en coordinación con la Red Sísmica de Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "344",
+    "source_locator": "Tabla 76, SE-2",
+    "quote": "Mantener la certificación de Tsunami Ready, incluyendo la adquisición de sistemas de alerta. Tsunamis Esta estrategia de mitigación se implementará en coordinación con la Red Sísmica de Puerto Rico",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:SE-3",
+   "plan": "vieques_hmp_2020",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de comunicación municipal para emergencias",
+    "en": "Municipal communication program for emergencies",
+    "translated": "en"
+   },
+   "text": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la Todos los peligros ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de la especificidad del infraestructura de peligro de vientos comunicaciones en fuertes y terremotos. Puerto Rico obliga al municipio a adquirir equipo de radiofrecuencia, radios satelitales de la NOAA, sistemas de banda ancha, entre otros.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques con la colaboración de la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "345",
+    "source_locator": "Tabla 76, SE-3",
+    "quote": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la Todos los peligros ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:SE-4",
+   "plan": "vieques_hmp_2020",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Bombas portátiles, generadores y reservas de energía",
+    "en": "Portable pumps, generators and power reserves",
+    "translated": "en"
+   },
+   "text": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, Todos los peligros generadores de naturales incluidos en energía eléctrica, este Plan alarmas de emergencia, luces de batería y solares y otros artículos de emergencia para suministrar en las instalaciones críticas del municipio.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "346",
+    "source_locator": "Tabla 76, SE-4",
+    "quote": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, Todos los peligros generadores de naturales incluidos en energía eléctrica, este Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-1",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas educativas sobre peligros naturales",
+    "en": "Public campaigns on natural hazards",
+    "translated": "en"
+   },
+   "text": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el Todos los peligros adiestramiento de personal de la OMME para educar a las comunidades sobre la mitigación de peligros naturales y demás peligros naturales que afectan a los ciudadanos.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 8 y se incluye en el presente plan por ser de naturaleza continua. El municipio se mantiene constantemente ofreciendo, talleres, seminarios y certificaciones para educar y capacitar a los residentes sobre los peligros naturales.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "347",
+    "source_locator": "Tabla 77, ECP-1",
+    "quote": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el Todos los peligros adiestramiento de personal de la OMME",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-2",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Portal educativo en Internet sobre mitigación",
+    "en": "Online education portal on mitigation",
+    "translated": "en"
+   },
+   "text": "Preparar un portal educativo en la internet, en la cual aparezca toda la información concerniente a como mitigar los efectos de los peligros naturales. El portal de internet es indispensable para cumplir efectivamente con todos los requisitos de educación y diseminación de Todos los peligros información pública, no solamente por su fácil accesibilidad y disponibilidad, sino porque contendrá información específica concerniente al Municipio que podrá ser impresa directamente como hoja suelta y/o folleto para que llegue a todos los ciudadanos del municipio.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida fue incluida en el Plan de Mitigación anterior bajo el número 9 y se incluye en el presente plan por ser de naturaleza continua. La medida no pudo ser implementada para el 2017, año previsto en el Plan anterior, debido a la falta de fondos necesarios.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": 65000,
+    "usd_high": null,
+    "dollars_of": 2019,
+    "kind": "estimate",
+    "as_stated": "$65,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se estima que el costo de implementación de la medida asciende a",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques / Oficina de Programas Federales/ Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "348",
+    "source_locator": "Tabla 77, ECP-2",
+    "quote": "Preparar un portal educativo en la internet, en la cual aparezca toda la información concerniente a como mitigar los efectos de los peligros naturales. El portal de internet es indispensable",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-3",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar sobre mitigación no estructural",
+    "en": "Teach non-structural mitigation",
+    "translated": "en"
+   },
+   "text": "Implementar medidas de mitigación no estructurales. Se continuará proveyendo información y orientación a los ciudadanos, comercios e Terremotos industrias sobre cómo reducir las pérdidas a los contenidos y las estructuras, en caso de terremoto para que puedan realizar actividades de mitigación no estructural.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior bajo el número 17 y se mantiene por ser de naturaleza continua. Se ha orientado a las comunidades y se han trazado unas rutas de desalojo como parte del programa de Tsunami Ready. Además, el Municipio determinará la necesidad de realizar mediadas de mitigación no estructural en sus instalaciones.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A ser confirmado por el municipio.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de emergencias y la Oficina de Planificación Municipal Se estima que el proyecto conlleva el realizar un estudio y determinar la vulnerabilidad de las instalaciones críticas del municipio con un costo aproximado de $75,000.00."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "349",
+    "source_locator": "Tabla 77, ECP-3",
+    "quote": "Implementar medidas de mitigación no estructurales. Se continuará proveyendo información y orientación a los ciudadanos, comercios e Terremotos industrias sobre cómo reducir las pérdidas a los contenidos y las estructuras,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-4",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar para evitar incendios de pastos",
+    "en": "Teach how to prevent grass fires",
+    "translated": "en"
+   },
+   "text": "Educar a los residentes del municipio para evitar los incendios Incendios forestales por combustión espontánea de pastos.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La Oficina Municipal de Manejo de Emergencias ha incorporado en sus campañas educativas el tema de los incendios forestales. Esta actividad es compartida con el Cuerpo de Bomberos de Puerto Rico. Esta medida fue incorporada en el Plan anterior bajo el número 28 y se incorpora en el presente plan por ser una medida de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "OMME / Bomberos de Puerto Rico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "350",
+    "source_locator": "Tabla 77, ECP-4",
+    "quote": "Educar a los residentes del municipio para evitar los incendios Incendios forestales por combustión espontánea de pastos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-5",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre el seguro contra inundaciones",
+    "en": "Workshops on flood insurance",
+    "translated": "en"
+   },
+   "text": "Informar a la ciudadanía mediante talleres, charlas y/o publicaciones sobre Inundaciones la importancia y los beneficios de participar en el Programa Nacional de Seguros contra Inundación (NFIP)",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en el presente Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en coordinación con la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "350",
+    "source_locator": "Tabla 77, ECP-5",
+    "quote": "Informar a la ciudadanía mediante talleres, charlas y/o publicaciones sobre Inundaciones la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-6",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres anuales para funcionarios sobre peligros",
+    "en": "Annual hazard workshops for officials",
+    "translated": "en"
+   },
+   "text": "Mantener una coordinación anual entre las agencias, departamentos y/o funcionarios municipales talleres y adiestramientos sobre los peligros naturales y el manejo de emergencias. Todos los riesgos Esta medida deberá ser implementada junto a la supervisión de este Plan de Mitigación para ofrecer una actualización sobre el estatus de la implementación de las medidas de mitigación incluidas en este documento.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La medida se incorpora por primera ocasión en el presente Plan. Esta medida será implementada anualmente desde la aprobación del presente documento hasta su vencimiento.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "351",
+    "source_locator": "Tabla 77, ECP-6",
+    "quote": "Mantener una coordinación anual entre las agencias, departamentos y/o funcionarios municipales talleres y adiestramientos sobre los peligros naturales y el manejo de emergencias. Todos los riesgos Esta medida deberá ser",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-7",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre sequía y recolección de agua",
+    "en": "Workshops on drought and water collection",
+    "translated": "en"
+   },
+   "text": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, Sequía como fuente alterna esencial para mitigar los efectos de la sequía en Vieques.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "351",
+    "source_locator": "Tabla 77, ECP-7",
+    "quote": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, Sequía como fuente alterna esencial para mitigar los efectos de la sequía en Vieques",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-8",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Coordinar con el sector privado y la comunidad",
+    "en": "Coordinate with businesses and the community",
+    "translated": "en"
+   },
+   "text": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el Todos los peligros propósito de continuar naturales incluidos en desarrollando este Plan medidas de mitigación tanto a nivel individual como colectivo. Igualmente, fomentar la participación ciudadana durante la fase de supervisión y/o mantenimiento del Plan.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en el presente Plan y es de naturaleza continua.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Vieques en colaboración con la Oficina de Planificación y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "352",
+    "source_locator": "Tabla 77, ECP-8",
+    "quote": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el Todos los peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "vieques_hmp_2020:ECP-9",
+   "plan": "vieques_hmp_2020",
+   "code": "ECP-9",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa educativo sobre erosión costera",
+    "en": "Education program on coastal erosion",
+    "translated": "en"
+   },
+   "text": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, Erosión costera comercios y público en general acerca de los peligros de construir o adquirir propiedades en áreas susceptibles a erosión costera.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se incorpora por primera ocasión en este Plan y es de naturaleza continua. El Municipio de Vieques se mantiene constantemente ofreciendo talleres informativos y de capacitación sobre peligros naturales.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "OMME en colaboración con la Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72147",
+     "name": "Vieques",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "353",
+    "source_locator": "Tabla 77, ECP-9",
+    "quote": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, Erosión costera comercios y público en general acerca de los peligros de construir o",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

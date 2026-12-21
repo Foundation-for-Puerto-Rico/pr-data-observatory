@@ -147,15 +147,19 @@ def extract(plan_id):
         if k.get("skip"):
             continue
         # Text to leave out (names of residents, private homes) is named by a pattern, so that no file holds it.
-        # A pattern applies to the description and to the status cell; the quote starts after the last one in the description.
-        text, after, state = it["desc"], None, it["state"]
+        # A pattern applies to the description and to the status cell; the quote starts after the last one in the description,
+        # or, when more text comes before the first one (a house number or coordinates near the end of the cell), ends there.
+        text, after, before, state = it["desc"], None, None, it["state"]
         for pattern, repl in cur.get("redact", {}).get(code, []):
             m = re.search(pattern, it["desc"])
             if not m and not re.search(pattern, state):
                 raise SystemExit(f"{plan_id} {code}: the text to leave out was not found")
             text, state = re.sub(pattern, repl, text), re.sub(pattern, repl, state)
-            if m:
-                after = it["desc"][m.end():]
+            ms = list(re.finditer(pattern, it["desc"]))
+            if ms:
+                end = max(ms[-1].end(), len(it["desc"]) - len(after)) if after is not None else ms[-1].end()
+                after = it["desc"][end:]
+                before = it["desc"][:ms[0].start()] if before is None else it["desc"][:min(ms[0].start(), len(before))]
         funds_cell = it["funds"]
         cost, cost_high, cost_kind, cost_text = cost_of(funds_cell, k.get("cost"))
         funds_text = re.split(r"\s*(?:Costo|Beneficio)[^:]{0,20}:", funds_cell)[0].strip(" ;,")
@@ -174,8 +178,13 @@ def extract(plan_id):
                 notes.append(f"The plan calls {b} a barrio; it is not one of the Census barrios, so the item is placed in the municipio.")
         prefix = code.split("-")[0]
         table, category = cfg["tables"][prefix]
-        after = text if after is None else after
-        quote = " ".join(after.strip(" ,").split()[:30])
+        if after is not None and before and len(before.split()) > len(after.split()):
+            quote = " ".join(before.strip(" ,.;").split()[-30:])
+        else:
+            after = text if after is None else after
+            quote = " ".join(after.strip(" ,.;").split()[:30])
+        if k.get("quote_words"):   # a shorter quote, where the text tools interleave a neighbouring column further on
+            quote = " ".join(quote.split()[:k["quote_words"]])
         st = status(state)
         out.append({
             "id": f"{plan_id}:{code}",

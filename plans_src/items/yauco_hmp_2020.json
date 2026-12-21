@@ -1,0 +1,4652 @@
+{
+ "plan": "yauco_hmp_2020",
+ "about": "Items of the action plan (Tabla 72 to Tabla 77). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "yauco_hmp_2020:P-1",
+   "plan": "yauco_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de área para viviendas en zonas muy vulnerables",
+    "en": "Area plan for homes in highly vulnerable zones",
+    "translated": "en"
+   },
+   "text": "Implementación de un Plan de Área para viviendas localizadas en las zonas identificadas con muy alta y alta vulnerabilidad a los peligros naturales.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior, sin embargo, no pudo ser implementada por falta de fondos para su implementación. Se mantiene en este Plan actualizado por ser una medida necesaria para la protección de vida y propiedad en el municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$60,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. Se estima que el costo por administración es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda en colaboración con la Oficina de Planificación del Municipio de Yauco."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "337",
+    "source_locator": "Tabla 72, P-1",
+    "quote": "Implementación de un Plan de Área para viviendas localizadas en las zonas identificadas con muy alta y alta vulnerabilidad a los peligros naturales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:P-2",
+   "plan": "yauco_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de estorbos públicos",
+    "en": "Inventory of derelict buildings",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario de estorbos públicos en el Municipio de Yauco. El proyecto consiste en realizar un inventario de estructuras consideradas como estorbos públicos, declarar las mismas como tal, conforme a reglamentación y procedimientos, y remover los mismos, para evitar daños mayores a vida y propiedad en caso de ocurrir un evento de desastre. Este tipo de estructuras no resiste eventos de desastre y puede convertirse en elementos dañinos, tales como proyectiles y escombros que provoquen inundaciones, y pérdidas de vida y propiedad.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "fire",
+    "flood",
+    "landslide",
+    "wind"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se encuentra en proceso de implementación por parte de la Oficina de Código de Orden Público. Se mantiene en este Plan actualizado por ser necesaria y de naturaleza continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 75000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$75,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo federales y municipales. Se estima que el costo de administración de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Código de Orden Público"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "338",
+    "source_locator": "Tabla 72, P-2",
+    "quote": "Realizar un inventario de estorbos públicos en el Municipio de Yauco. El proyecto consiste en realizar un inventario de estructuras consideradas como estorbos públicos, declarar las mismas como tal, conforme",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-1",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir y reubicar 15 viviendas en la Comunidad Galarza",
+    "en": "Buy out and relocate 15 homes in Galarza",
+    "translated": "en"
+   },
+   "text": "Comunidad Galarza-Fase 2. Este proyecto consiste en la adquisición y relocalización de quince (15) unidades de vivienda localizadas en la Comunidad Galarza. Esta comunidad queda adyacente al Río Yauco, y presentan severos problemas de inundaciones. Durante la Fase Uno del Proyecto se logró relocalizar un total de cinco (5) unidades de vivienda. Durante esta FASE se relocalizarán un total de diez (10) unidades de vivienda.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se mantiene, toda vez que fue implementada parcialmente. Estaremos auscultando la posibilidad de culminar el proyecto con asistencia de los fondos CDBG-DR por lo que se mantiene como proyecto de mitigación en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 750000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$750,000. Localización: X – 156,529.1387; Y – 222,782.3933"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales (DSR) y otros fondos municipales. Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "339",
+    "source_locator": "Tabla 73, PP-1",
+    "quote": "Comunidad Galarza-Fase 2. Este proyecto consiste en la adquisición y relocalización de quince (15) unidades de vivienda localizadas en la Comunidad Galarza. Esta comunidad queda adyacente al Río Yauco, y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-2",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir y reubicar 14 viviendas en Urb. Lucchetti",
+    "en": "Buy out and relocate 14 homes in Urb. Lucchetti",
+    "translated": "en"
+   },
+   "text": "Urbanización Lucchetti El proyecto consiste en la adquisición y relocalización de catorce (14) unidades de vivienda localizadas en la Urbanización Lucchetti. La urbanización es colindante con el Río Yauco, y estas unidades de vivienda están en área inundable.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior, sin embargo, no pudo ser implementada por falta de fondos para su implementación. Se mantiene en este Plan actualizado por ser una medida necesaria para la protección de vida y propiedad en el municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1400000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,400,000.00 Localización: X - 156,283.0145; Y - 222,400.6281"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales Se estima que la medida tiene un costo de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "340",
+    "source_locator": "Tabla 73, PP-2",
+    "quote": "Urbanización Lucchetti El proyecto consiste en la adquisición y relocalización de catorce (14) unidades de vivienda localizadas en la Urbanización Lucchetti. La urbanización es colindante con el Río Yauco, y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-3",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar 14 familias del Sector El Pozo",
+    "en": "Relocate 14 families from El Pozo",
+    "translated": "en"
+   },
+   "text": "Relocalización de catorce (14) familias del Sector el Pozo - FASE DOS El proyecto consiste en el realojo de catorce (14) familias que residen en el Sector El Pozo del Municipio de Yauco. Estas familias viven en medio de una quebrada, en el sector Norte del Barrio Pueblo. Las viviendas están a punto de colapsar. Durante la FASE UNO del Proyecto se logró relocalizar un total de siete (7) unidades de vivienda. Para esta FASE DOS del proyecto se relocalizarán un total de siete (7) unidades de vivienda.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se mantiene, toda vez que fue implementada parcialmente. Estaremos auscultando la posibilidad de culminar el proyecto con asistencia de los fondos CDBG-DR por lo que se mantiene como proyecto de mitigación en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 525000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$525,000.00 Localización: X - 155,749.2441; Y - 222,826.1718"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "341",
+    "source_locator": "Tabla 73, PP-3",
+    "quote": "Relocalización de catorce (14) familias del Sector el Pozo - FASE DOS El proyecto consiste en el realojo de catorce (14) familias que residen en el Sector El Pozo del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-4",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar 22 familias de la Calle Santo Domingo",
+    "en": "Relocate 22 families from Santo Domingo street",
+    "translated": "en"
+   },
+   "text": "Relocalización de veintidós (22) familias, en la Calle Santo Domingo - FASE DOS. El proyecto consiste en el realojo de veintidós (22) familias, cuyas casas ubican en la Calle Santo Domingo. La parte posterior de las casas colindan con el Río Yauco, el cual ha desprendido sus patios, y provocado daños en parte de las estructuras. Durante la FASE UNO del Proyecto se logró relocalizar un total de dos (2) unidades de vivienda. Para esta FASE DOS del proyecto se relocalizarán un total de veinte (20) familias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se mantiene, toda vez que fue implementada parcialmente. Estaremos auscultando la posibilidad de culminar el proyecto con asistencia de los fondos CDBG-DR por lo que se mantiene como proyecto de mitigación en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00 Localización: X - 156,161.7276; Y - 222,045.4772"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. Se estima que el costo de medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "342",
+    "source_locator": "Tabla 73, PP-4",
+    "quote": "Relocalización de veintidós (22) familias, en la Calle Santo Domingo - FASE DOS. El proyecto consiste en el realojo de veintidós (22) familias, cuyas casas ubican en la Calle Santo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-5",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar 40 familias del Sector Nueva Vida",
+    "en": "Relocate 40 families from Nueva Vida",
+    "translated": "en"
+   },
+   "text": "Relocalización de cuarenta (40) familias, Sector Nueva Vida - FASE DOS. El proyecto consiste en la reubicación de cuarenta (40) familias, cuyas casas se localizan en el Sector Nueva Vida, del Barrio Susúa Baja de Yauco. Estas familias viven en zona de deslizamientos, la mayoría de las casas han cedido y presentan grietas en las paredes. Durante la FASE UNO del Proyecto se logró relocalizar un total de tres (3) unidades de vivienda. Para esta FASE DOS del proyecto se relocalizarán un total de treinta y siete (37) unidades de vivienda.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se mantiene, toda vez que fue implementada parcialmente. Estaremos auscultando la posibilidad de culminar el proyecto con asistencia de los fondos CDBG-DR por lo que se mantiene como proyecto de mitigación en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2775000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,775,000.00 Localización: X - 153,318.5406; Y - 219,719.2233"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales. Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de la Familia Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215381155",
+     "name": "Susúa Baja",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "343",
+    "source_locator": "Tabla 73, PP-5",
+    "quote": "Relocalización de cuarenta (40) familias, Sector Nueva Vida - FASE DOS. El proyecto consiste en la reubicación de cuarenta (40) familias, cuyas casas se localizan en el Sector Nueva Vida,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-6",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar 8 familias de La Joya (Bo. Barinas) para un canal",
+    "en": "Relocate 8 families from La Joya (Barinas) for a channel",
+    "translated": "en"
+   },
+   "text": "Relocalización de ocho (8) familias en el Sector La Joya en el Barrio Barinas, para construcción de Canal. El proyecto consiste en la Reubicación de ocho (8) familias localizadas en el Sector La Joya en el Barrio Barina, para la construcción de un Canal, en camino alterno al vertedero municipal, para atender los problemas de inundaciones en el área.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y se mantiene, toda vez que fue implementada parcialmente. Estaremos auscultando la posibilidad de culminar el proyecto con asistencia de los fondos CDBG-DR por lo que se mantiene como proyecto de mitigación en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 790000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$790,000.00. Localización: X - 155,878.1273; Y - 218,978.7662"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y estatales. Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-22",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Vivienda Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215305432",
+     "name": "Barina",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "344",
+    "source_locator": "Tabla 73, PP-6",
+    "quote": "Relocalización de ocho (8) familias en el Sector La Joya en el Barrio Barinas, para construcción de Canal. El proyecto consiste en la Reubicación de ocho (8) familias localizadas en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-7",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cuartos seguros en viviendas vulnerables a vientos",
+    "en": "Safe rooms in homes vulnerable to high winds",
+    "translated": "en"
+   },
+   "text": "Construcción de Cuartos Seguros en unidades de vivienda localizadas en áreas de muy alta y alta vulnerabilidad ante eventos de vientos fuertes. El proyecto consiste en la construcción de cuartos seguros en residencias con muy alta y alta vulnerabilidad ante eventos de vientos fuertes, que cumplan con los estándares de construcción vigentes para resistir el embate de un evento de desastre de esta naturaleza. Esto permitirá al municipio contar con un inventario de viviendas seguras en su jurisdicción minimizando posibles pérdidas por desastres y salvaguardando la vida de sus ciudadanos.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "N/A"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y luego de un análisis sobre su costo-efectividad, se tomó la determinación de no incorporarla dentro de este Plan de Mitigación actualizado.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Se estimaba que el costo de la medida era de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "N/A",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "N/A"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "345",
+    "source_locator": "Tabla 73, PP-7",
+    "quote": "Construcción de Cuartos Seguros en unidades de vivienda localizadas en áreas de muy alta y alta vulnerabilidad ante eventos de vientos fuertes. El proyecto consiste en la construcción de cuartos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-8",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Modificar instalaciones críticas vulnerables",
+    "en": "Modify vulnerable critical facilities",
+    "translated": "en"
+   },
+   "text": "Identificar y modificar aquellas instalaciones críticas del municipio conforme a las vulnerabilidades identificadas en este Plan.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "drought",
+    "earthquake",
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior. Al presente, el municipio se encuentra en proceso de implementar esta medida y se espera estar completada para el año 2021.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y municipales. Se estima que el costo de la medida asciende a",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales, Oficina Municipal de Manejo de Emergencias y Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "346",
+    "source_locator": "Tabla 73, PP-8",
+    "quote": "Identificar y modificar aquellas instalaciones críticas del municipio conforme a las vulnerabilidades identificadas en este Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PP-9",
+   "plan": "yauco_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores y placas solares en instalaciones críticas",
+    "en": "Generators and solar panels for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de generadores eléctricos en las instalaciones críticas en el municipio. Se incorpora, además, generación de energía alternativa mediante la instalación de placas solares y sistemas de almacenamiento de energía. Asimismo, implementar otros sistemas de generación de energía como lo son los Micro Grids y sus componentes. La capacidad de estos deberá ser suficiente para sostener las actividades llevadas a cabo en estas instalaciones.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se incorpora por primera ocasión dentro del presente Plan. El municipio está pendiente por la otorgación de esos fondos para poder llevar a cabo la instalación de los generadores.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$300,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales/ Se estima que el costo inicial para implementar la medida puede ser de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2020-2021",
+    "start": 2020,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Yauco mediante su Oficina de Planificación, Obras Públicas Municipal y la Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "347",
+    "source_locator": "Tabla 73, PP-9",
+    "quote": "Instalación de generadores eléctricos en las instalaciones críticas en el municipio. Se incorpora, además, generación de energía alternativa mediante la instalación de placas solares y sistemas de almacenamiento de energía.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PRN-1",
+   "plan": "yauco_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Charca de retención ecológica contra inundaciones",
+    "en": "Eco-friendly retention pond against flooding",
+    "translated": "en"
+   },
+   "text": "Construcción de Charca de Retención Eco-Amigable. El proyecto consiste en el desarrollo de una Charca de Retención Eco-Amigable, para el control de inundaciones en las áreas que comprenden la Avenida Barbosa, Carretera PR-335, y el costado sur de la Urbanización Roosevelt.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "N/A"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se encontraba incluida en el Plan anterior y luego de un análisis sobre los beneficios de este proyecto, el Comité tomó la decisión de eliminar esta estrategia.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$60,000.00. Localización: X - 155,840.2700; Y - 221,813.5400"
+   },
+   "funding": {
+    "sources_as_stated": "Se estimaba que el costo de la medida era de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "N/A",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "348",
+    "source_locator": "Tabla 74, PRN-1",
+    "quote": "Construcción de Charca de Retención Eco-Amigable. El proyecto consiste en el desarrollo de una Charca de Retención Eco-Amigable, para el control de inundaciones en las áreas que comprenden la Avenida",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PRN-2",
+   "plan": "yauco_hmp_2020",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger las cuencas hidrográficas",
+    "en": "Protect the watersheds",
+    "translated": "en"
+   },
+   "text": "Establecimiento de Medidas de Mitigación y Programas de orientación a la Comunidad, dirigidos a la Protección de las Cuencas Hidrográficas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior y pudo ser implementada parcialmente por el municipio. Se mantiene en este Plan actualizado por ser necesaria y de naturaleza continua.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 75000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$75,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "348",
+    "source_locator": "Tabla 74, PRN-2",
+    "quote": "Establecimiento de Medidas de Mitigación y Programas de orientación a la Comunidad, dirigidos a la Protección de las Cuencas Hidrográficas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PRN-3",
+   "plan": "yauco_hmp_2020",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ampliar el plan de manejo de escorrentías",
+    "en": "Expand the runoff management plan",
+    "translated": "en"
+   },
+   "text": "Ampliación de áreas de cobertura del Plan de Manejo y Control de Aguas de Escorrentías. La medida consiste en ampliar las áreas de cobertura del Plan de Manejo y Control de Aguas de Escorrentías, para incluir en el mismo otras áreas urbanas desarrolladas. El Plan ampliado evaluará la condición de las obras pluviales existentes para manejar las aguas de escorrentías que le corresponden, recomendará las obras necesarias a realizar para el manejo y control de escorrentías, establecerá la prioridad en las mismas, tiempo de ejecución de los proyectos propuestos y sus costos.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación fue incluida en el Plan anterior. El municipio logró implementar esta medida parcialmente por lo que se mantiene en este Plan para dar continuidad a los trabajos de mitigación.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que la medida tenga un consto por su administración de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "349",
+    "source_locator": "Tabla 74, PRN-3",
+    "quote": "Ampliación de áreas de cobertura del Plan de Manejo y Control de Aguas de Escorrentías. La medida consiste en ampliar las áreas de cobertura del Plan de Manejo y Control",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PRN-4",
+   "plan": "yauco_hmp_2020",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de cuerpos de agua no registrados",
+    "en": "Inventory of unmapped waterways",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario de los cuerpos de agua no registrados en los Mapas Hidrológicos del municipio.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación fue incluida en el Plan anterior. No obstante, no pudo ser implementada durante su vigencia. El municipio contempla completar esta acción durante la vigencia del presente Plan por lo que se mantiene.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$50,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida para su administración es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "350",
+    "source_locator": "Tabla 74, PRN-4",
+    "quote": "Realizar un inventario de los cuerpos de agua no registrados en los Mapas Hidrológicos del municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-1",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canalizar la Quebrada Berrenchín",
+    "en": "Channel the Berrenchín stream",
+    "translated": "en"
+   },
+   "text": "Canalización de la Quebrada Berrenchín. El proyecto consiste en la canalización de la Quebrada Berrenchín, entre el reparto Esperanza y la Planta de Tratamiento de Aguas Usadas ubicada en el Barrio Barina. Esta Quebrada inunda La Avenida 25 de Julio, la Urbanización Roosevelt, la parte Norte del Barrio Barina, y la planta de tratamiento en su totalidad, la cual sirve a toda la población del municipio de Yauco, incluyendo la Zona Industrial.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia de mitigación estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se mantiene en este Plan por ser una acción necesaria. Así pues, se presentaron cartas de intención para fondos de mitigación bajo la Sección 404. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 8900000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$8,900,000.00 Localización: X 155,273.8984; Y 222,991.6244"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales, estatales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales en coordinación con la Oficina de Obras Públicas de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215305432",
+     "name": "Barina",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "351",
+    "source_locator": "Tabla 75, PE-1",
+    "quote": "Canalización de la Quebrada Berrenchín. El proyecto consiste en la canalización de la Quebrada Berrenchín, entre el reparto Esperanza y la Planta de Tratamiento de Aguas Usadas ubicada en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-2",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Ampliar el camino de Limas a San Rafael",
+    "en": "Widen the road from Limas to San Rafael",
+    "translated": "en"
+   },
+   "text": "Ampliación del camino del Sector Limas al Sector San Rafael. El proyecto consiste en la ampliación del camino del Sector Limas al Sector San Rafael. Cada vez que llueve cientos de familias quedan incomunicadas por días debido a las inundaciones y a los deslizamientos de terreno que destruyen su único acceso vial.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$300,000.00. Localización: X 157,090.2029; Y 219,178.0269"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se estima que la medida tiene un costo de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde y Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "352",
+    "source_locator": "Tabla 75, PE-2",
+    "quote": "Ampliación del camino del Sector Limas al Sector San Rafael. El proyecto consiste en la ampliación del camino del Sector Limas al Sector San Rafael. Cada vez que llueve cientos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-3",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canalizar la quebrada de la Barriada Arturo Lluveras",
+    "en": "Channel the Arturo Lluveras stream",
+    "translated": "en"
+   },
+   "text": "Canalización de la Quebrada de la Barriada Arturo Lluveras. El proyecto consiste en la canalización de la Quebrada de la Barriada Lluveras, en un tramo de 400 metros de largo. En dicho tramo ocurren inundaciones entre la Barriada Lluveras y Reparto Esperanza.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, la estrategia fue aprobada por COR3 bajo los fondos de mitigación 404. Así pues, se mantiene en este Plan por ser necesaria su implementación. Se espera completar la medida durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,200,000.00 Localización: X 154,656.2671; Y 222,944.3758"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Departamento de Recursos Naturales Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "353",
+    "source_locator": "Tabla 75, PE-3",
+    "quote": "Canalización de la Quebrada de la Barriada Arturo Lluveras. El proyecto consiste en la canalización de la Quebrada de la Barriada Lluveras, en un tramo de 400 metros de largo.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-4",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canal pluvial entre la Avenida Barbosa y la PR-335",
+    "en": "Storm channel between Barbosa Avenue and PR-335",
+    "translated": "en"
+   },
+   "text": "Construcción de Canal Pluvial entre la Avenida Barbosa y la Carretera PR - 335. El proyecto consiste en la construcción de un canal pluvial entre la Avenida Barbosa y Carretera PR 335, para el control de inundaciones recurrentes en el área Universitaria, Calle Santo Domingo, Calle La Planta, y las escuelas al costado Sur del Pueblo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 275000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$275,000.00 Localización: X 156,033.7457; Y -221,826.6800"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=355",
+    "page": 355,
+    "page_end": 355,
+    "printed_page": "354",
+    "source_locator": "Tabla 75, PE-4",
+    "quote": "Construcción de Canal Pluvial entre la Avenida Barbosa y la Carretera PR - 335. El proyecto consiste en la construcción de un canal pluvial entre la Avenida Barbosa y Carretera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-5",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial subterráneo",
+    "en": "Underground storm drain",
+    "translated": "en"
+   },
+   "text": "Construcción Sistema Pluvial Subterráneo. El proyecto consiste en la construcción de un sistema pluvial subterráneo, con una altura de 10 pies, al costado Norte de la Escuela Rafael Martínez Nadal en el Pueblo, para el control de inundaciones recurrentes en el área",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00 Localización: X 155,949.1015; Y 222,052.6888"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=355",
+    "page": 355,
+    "page_end": 355,
+    "printed_page": "354",
+    "source_locator": "Tabla 75, PE-5",
+    "quote": "Construcción Sistema Pluvial Subterráneo. El proyecto consiste en la construcción de un sistema pluvial subterráneo, con una altura de 10 pies, al costado Norte de la Escuela Rafael Martínez Nadal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-6",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Recogido de aguas pluviales en el centro urbano",
+    "en": "Storm drainage in the town center",
+    "translated": "en"
+   },
+   "text": "Construcción Sistema Recogido Aguas Pluviales en el Centro Urbano. El proyecto consiste en la construcción de un Sistema de Recogido Aguas Pluviales en el Centro Urbano del Municipio de Yauco para el control y manejo de las aguas de escorrentías que provocan inundaciones frecuentes, causando daños en las vías y propiedades del área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00 Localización: X 155,907.0567; Y -222,410.7422"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=356",
+    "page": 356,
+    "page_end": 356,
+    "printed_page": "355",
+    "source_locator": "Tabla 75, PE-6",
+    "quote": "Construcción Sistema Recogido Aguas Pluviales en el Centro Urbano. El proyecto consiste en la construcción de un Sistema de Recogido Aguas Pluviales en el Centro Urbano del Municipio de Yauco",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-7",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canal de desagüe en la PR-127",
+    "en": "Drainage channel on PR-127",
+    "translated": "en"
+   },
+   "text": "Construcción de un canal de desagüe en la Carretera PR-127. El proyecto consiste en la construcción de un canal de desagüe en la Carretera PR -127, entre el Parque Millino Rodríguez y el Cuartel de la Policía Municipal, como medida de control de inundaciones en el sector.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 175000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$175,000.00. Localización: X-156,391.0210; Y - 222,182.4356"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales, estatales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales y la Oficina del Alcalde en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=356",
+    "page": 356,
+    "page_end": 356,
+    "printed_page": "355",
+    "source_locator": "Tabla 75, PE-7",
+    "quote": "Construcción de un canal de desagüe en la Carretera PR-127. El proyecto consiste en la construcción de un canal de desagüe en la Carretera PR -127, entre el Parque Millino",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-8",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canal contra inundaciones en la PR-127",
+    "en": "Flood channel on PR-127",
+    "translated": "en"
+   },
+   "text": "Construcción de canal para mitigar inundaciones en la Carretera PR-127. El proyecto consiste en la construcción de un canal para mitigar el problema de inundaciones la Carretera PR -127, al costado oeste de la Iglesia Bautista y la entrada principal de la ciudad de Yauco, en la salida 200 de la Carretera PR -2",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, la estrategia fue aprobada por COR3 bajo los fondos de mitigación 404. Así pues, se mantiene en este Plan por ser necesaria su implementación. Se espera completar la medida durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000.00 Localización: X - 156,772.8090; Y - 222,164.0561"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=357",
+    "page": 357,
+    "page_end": 357,
+    "printed_page": "356",
+    "source_locator": "Tabla 75, PE-8",
+    "quote": "Construcción de canal para mitigar inundaciones en la Carretera PR-127. El proyecto consiste en la construcción de un canal para mitigar el problema de inundaciones la Carretera PR -127, al",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-9",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial subterráneo en la PR-335",
+    "en": "Underground storm drain on PR-335",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema pluvial subterráneo en la Carretera PR - 335. El proyecto consiste en la construcción de un Sistema Pluvial Subterráneo en la Carretera PR - 335, desde el Puente PR - 2 hasta la planta de tratamiento de aguas usadas. El mismo contará con una altura de siete (7) pies.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000.00 Localización: X - 156,531.0840; Y - 221,468.2210"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=358",
+    "page": 358,
+    "page_end": 358,
+    "printed_page": "357",
+    "source_locator": "Tabla 75, PE-9",
+    "quote": "Construcción de un sistema pluvial subterráneo en la Carretera PR - 335. El proyecto consiste en la construcción de un Sistema Pluvial Subterráneo en la Carretera PR - 335, desde",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-10",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Ampliar siete puentes y vados en la PR-335",
+    "en": "Widen seven bridges and fords on PR-335",
+    "translated": "en"
+   },
+   "text": "Ampliación de siete (7) estructuras de puentes y vados en la carretera PR - 335. El proyecto consiste en la ampliación de siete (7) estructuras, que consisten en Puentes y Vados localizados a lo largo de la carretera PR – 335, desde la Planta de Tratamiento hasta el sector La Joya en el barrio Barina.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$500,000.00 Localización: X - 156,480.9224; Y - 218,999.6894"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos federales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215305432",
+     "name": "Barina",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=358",
+    "page": 358,
+    "page_end": 358,
+    "printed_page": "357",
+    "source_locator": "Tabla 75, PE-10",
+    "quote": "Ampliación de siete (7) estructuras de puentes y vados en la carretera PR - 335. El proyecto consiste en la ampliación de siete (7) estructuras, que consisten en Puentes y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-11",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Nuevo puente frente a Jardines de Monte Blanco",
+    "en": "New bridge at Jardines de Monte Blanco",
+    "translated": "en"
+   },
+   "text": "Construcción de nuevo puente frente a la Urbanización Jardines de Monte Blanco. El proyecto consiste en la construcción de un nuevo puente, frente a la Urbanización Jardines de Monte Blanco. El mismo se localiza al costado de la Planta de Tratamiento de Aguas Usadas de Yauco.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$350,000.00 Localización: X - 153,759.9525; Y - 221,331.5156"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos municipales Se estima que la medida tiene un costo de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=359",
+    "page": 359,
+    "page_end": 359,
+    "printed_page": "358",
+    "source_locator": "Tabla 75, PE-11",
+    "quote": "Construcción de nuevo puente frente a la Urbanización Jardines de Monte Blanco. El proyecto consiste en la construcción de un nuevo puente, frente a la Urbanización Jardines de Monte Blanco.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-12",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-12",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puente en la carretera PR-368",
+    "en": "Bridge on road PR-368",
+    "translated": "en"
+   },
+   "text": "Construcción de puente en la Carretera PR – 368. El proyecto consiste en la construcción de un puente en la carretera PR-368, entre Villas del Cafetal I y Villas del Cafetal II, para proveer un acceso seguro ante eventos de desastres por inundación.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00 Localización: X - 153,785.2520; Y - 222,446.6610"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de asuntos federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=359",
+    "page": 359,
+    "page_end": 359,
+    "printed_page": "358",
+    "source_locator": "Tabla 75, PE-12",
+    "quote": "Construcción de puente en la Carretera PR – 368. El proyecto consiste en la construcción de un puente en la carretera PR-368, entre Villas del Cafetal I y Villas del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-13",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-13",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puente Arturo Lluveras",
+    "en": "Arturo Lluveras bridge",
+    "translated": "en"
+   },
+   "text": "Construcción del puente Arturo Lluveras, al costado oeste de Head Start. El proyecto consiste en la construcción del Puente Arturo Lluveras, al costado oeste del Head Start, localizado en el barrio Susúa Baja, para proveer un acceso seguro a sus usuarios, resistente a inundaciones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$350,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de asuntos federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215381155",
+     "name": "Susúa Baja",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=360",
+    "page": 360,
+    "page_end": 360,
+    "printed_page": "359",
+    "source_locator": "Tabla 75, PE-13",
+    "quote": "Construcción del puente Arturo Lluveras, al costado oeste de Head Start. El proyecto consiste en la construcción del Puente Arturo Lluveras, al costado oeste del Head Start, localizado en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-14",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-14",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puente en El Rocío (Bo. Almácigo Bajo)",
+    "en": "Bridge in El Rocío (Almácigo Bajo)",
+    "translated": "en"
+   },
+   "text": "Construcción de puente en el sector El Rocío, del barrio Almácigo Bajo. El proyecto consiste en la construcción de un nuevo Puente, en el sector El Rocío del barrio Almácigo Bajo, para atender el problema de accesos provocado por inundaciones en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$350,000.00. Localización: X - 154,424.2918; Y - 224,372.6932"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215302035",
+     "name": "Almácigo Bajo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=360",
+    "page": 360,
+    "page_end": 360,
+    "printed_page": "359",
+    "source_locator": "Tabla 75, PE-14",
+    "quote": "Construcción de puente en el sector El Rocío, del barrio Almácigo Bajo. El proyecto consiste en la construcción de un nuevo Puente, en el sector El Rocío del barrio Almácigo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-15",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-15",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial en El Tortugo (Bo. Collores)",
+    "en": "Storm drains in El Tortugo (Collores)",
+    "translated": "en"
+   },
+   "text": "Construcción de Sistemas Pluviales en el sector El Tortugo, del barrio Collores. El proyecto consiste en la construcción de un Sistema de Recogido de Aguas Pluviales en el sector El Tortugo, del barrio Collores, que tenga la capacidad de manejar las aguas que inundan recurrentemente el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 225000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$225,000.00. Localización: X - 152,472.3600; Y - 228,738.1000"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de asuntos federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215319407",
+     "name": "Collores",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=361",
+    "page": 361,
+    "page_end": 361,
+    "printed_page": "360",
+    "source_locator": "Tabla 75, PE-15",
+    "quote": "Construcción de Sistemas Pluviales en el sector El Tortugo, del barrio Collores. El proyecto consiste en la construcción de un Sistema de Recogido de Aguas Pluviales en el sector El",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-16",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-16",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sustituir un vado por un puente en Olivari",
+    "en": "Replace a ford with a bridge in Olivari",
+    "translated": "en"
+   },
+   "text": "Eliminación vado y sustitución por puente en el sector Olivari final, entre barrio Ranchera y barrio Rubias. El proyecto consiste en la eliminación del Vado existente en el Sector Olivari, al final entre el barrio Ranchera y el barrio Rubias, y su sustitución por un Puente Nuevo que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presentes de inundaciones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$500,000.00. Localización: X - 149,741.4100; Y - 233,169.8600"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215368814",
+     "name": "Ranchera",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215372684",
+     "name": "Rubias",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=361",
+    "page": 361,
+    "page_end": 361,
+    "printed_page": "360",
+    "source_locator": "Tabla 75, PE-16",
+    "quote": "Eliminación vado y sustitución por puente en el sector Olivari final, entre barrio Ranchera y barrio Rubias. El proyecto consiste en la eliminación del Vado existente en el Sector Olivari,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-17",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-17",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muros de gaviones entre Rubias y Ranchera",
+    "en": "Gabion walls between Rubias and Ranchera",
+    "translated": "en"
+   },
+   "text": "Construcción de Muros de Gaviones en las carreteras entre el barrio Rubias y el barrio Ranchera. El proyecto consiste en la construcción de muros de gaviones a lo largo de las carreteras entre el barrio Rubias y el barrio Ranchera, para atender la problemática de deslizamiento de terrenos recurrente en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00. Localización: X - 150,750.6139; Y - 234,077.5788"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215368814",
+     "name": "Ranchera",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215372684",
+     "name": "Rubias",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=362",
+    "page": 362,
+    "page_end": 362,
+    "printed_page": "361",
+    "source_locator": "Tabla 75, PE-17",
+    "quote": "Construcción de Muros de Gaviones en las carreteras entre el barrio Rubias y el barrio Ranchera. El proyecto consiste en la construcción de muros de gaviones a lo largo de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-18",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-18",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir dos puentes en Verde Abajo (Bo. Naranjo)",
+    "en": "Rebuild two bridges in Verde Abajo (Naranjo)",
+    "translated": "en"
+   },
+   "text": "Demolición y reconstrucción de dos (2) puentes, en sector Verde Abajo del barrio Naranjo. El proyecto consiste en la demolición de los dos (2) puentes existentes en sector Verde Abajo del barrio Naranjo, y en su lugar construir dos (2) puentes nuevos, que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presentes de constantes deslizamientos de terreno en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$500,000.00. Localización: X - 156,212.9100; Y - 229,739.2000"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215356430",
+     "name": "Naranjo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=362",
+    "page": 362,
+    "page_end": 362,
+    "printed_page": "361",
+    "source_locator": "Tabla 75, PE-18",
+    "quote": "Demolición y reconstrucción de dos (2) puentes, en sector Verde Abajo del barrio Naranjo. El proyecto consiste en la demolición de los dos (2) puentes existentes en sector Verde Abajo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-19",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-19",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir el puente de La Montaña (Bo. Río Prieto)",
+    "en": "Rebuild the La Montaña bridge (Río Prieto)",
+    "translated": "en"
+   },
+   "text": "Demolición y reconstrucción del puente en el sector La Montaña del barrio Río Prieto. El proyecto consiste en la demolición del puente existente en Sector La Montaña del Barrio Río Prieto, y construir un puente nuevo, que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presentes de constantes deslizamientos de terreno en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, el proyecto se encuentra radicado ante FEMA bajo un Project Worksheet. Se espera la demolición y reconstrucción para garantizar la seguridad de las comunidades del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00. Localización: X - 159,461.7143; Y - 233,588.8727"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215371652",
+     "name": "Río Prieto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=363",
+    "page": 363,
+    "page_end": 363,
+    "printed_page": "362",
+    "source_locator": "Tabla 75, PE-19",
+    "quote": "Demolición y reconstrucción del puente en el sector La Montaña del barrio Río Prieto. El proyecto consiste en la demolición del puente existente en Sector La Montaña del Barrio Río",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-20",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-20",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir el puente de El Burén (Bo. Sierra Alta)",
+    "en": "Rebuild the El Burén bridge (Sierra Alta)",
+    "translated": "en"
+   },
+   "text": "Demolición y reconstrucción del puente en el sector El Burén del barrio Sierra Alta. El proyecto consiste en la demolición del puente existente en el Sector El Burén del Barrio Sierra Alta, y construir en el lugar un puente nuevo, que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presentes de constantes deslizamientos de terreno en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, el proyecto se encuentra radicado ante FEMA bajo un Project Worksheet. Se espera la demolición y reconstrucción para garantizar la seguridad de las comunidades del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00. Localización: X - 159,484.5163; Y - 228,167.8425"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales en colaboración con la Oficina de Obras Públicas Municipal y Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215380166",
+     "name": "Sierra Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=364",
+    "page": 364,
+    "page_end": 364,
+    "printed_page": "363",
+    "source_locator": "Tabla 75, PE-20",
+    "quote": "Demolición y reconstrucción del puente en el sector El Burén del barrio Sierra Alta. El proyecto consiste en la demolición del puente existente en el Sector El Burén del Barrio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-21",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-21",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Revestir un talud en la PR-128",
+    "en": "Line a slope on PR-128",
+    "translated": "en"
+   },
+   "text": "Revestimiento de Talud en la carretera PR – 128, entre los barrios Vegas y Rubias. El proyecto consiste en la implementación de un sistema de revestimiento de taludes en la carretera PR-128, entre los barrios Vegas y Rubias, debido a la situación de peligro desprendimiento constante de piedras de gran tamaño en dichas vías en eventos de fuertes lluvias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$200,000.00. Localización: X - 153,811.4285; Y - 231,462.4166"
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=364",
+    "page": 364,
+    "page_end": 364,
+    "printed_page": "363",
+    "source_locator": "Tabla 75, PE-21",
+    "quote": "Revestimiento de Talud en la carretera PR – 128, entre los barrios Vegas y Rubias. El proyecto consiste en la implementación de un sistema de revestimiento de taludes en la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-22",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-22",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Revestir un talud en la PR-375",
+    "en": "Line a slope on PR-375",
+    "translated": "en"
+   },
+   "text": "Revestimiento de Talud en la carretera PR – 375, entre los Barrios Quebradas y Sierra Alta. El proyecto consiste en la implementación de un sistema de revestimiento de taludes para corregir la problemática de peligro que se da a causa del desprendimiento de piedras de gran tamaño durante eventos de lluvias fuertes en la carretera PR-375, entre los barrios Quebradas y Sierra Alta.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$200,000.00. Localización: X - 157,445.8509; Y - 224,426.0385"
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=365",
+    "page": 365,
+    "page_end": 365,
+    "printed_page": "364",
+    "source_locator": "Tabla 75, PE-22",
+    "quote": "Revestimiento de Talud en la carretera PR – 375, entre los Barrios Quebradas y Sierra Alta. El proyecto consiste en la implementación de un sistema de revestimiento de taludes para",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-23",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-23",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir el puente junto al Parque Diego Hernández Cotui",
+    "en": "Rebuild the bridge by the Diego Hernández Cotui park",
+    "translated": "en"
+   },
+   "text": "Demolición y reconstrucción del puente al costado sur del Parque Diego Hernández Cotui. El proyecto consiste en la demolición del puente existente al Costado Sur del Parque Diego Hernández Cotui, y construir en su lugar un puente nuevo, que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presentes de constantes deslizamientos de terreno en el área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00. Localización: X - 156,607.6678; Y - 225,178.9401"
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=366",
+    "page": 366,
+    "page_end": 366,
+    "printed_page": "365",
+    "source_locator": "Tabla 75, PE-23",
+    "quote": "Demolición y reconstrucción del puente al costado sur del Parque Diego Hernández Cotui. El proyecto consiste en la demolición del puente existente al Costado Sur del Parque Diego Hernández Cotui,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-24",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-24",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canal pluvial en Cerro Gordo (Bo. Caimito)",
+    "en": "Storm channel in Cerro Gordo (Caimito)",
+    "translated": "en"
+   },
+   "text": "Construcción de Canal Pluvial en el Sector Cerro Gordo del barrio Caimito. El proyecto consiste en la construcción de un Canal Pluvial en el Sector Cerro Gordo del Barrio Caimito, debido a la necesidad de atender el peligro al que se exponen treinta y ocho (38) familias residentes en el área, con eventos de fuertes lluvias que provocan inundaciones y deslizamientos de terreno.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$300,000.00. Localización: X - 154,460.7609; Y - 225,464.4092"
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215310764",
+     "name": "Caimito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=366",
+    "page": 366,
+    "page_end": 366,
+    "printed_page": "365",
+    "source_locator": "Tabla 75, PE-24",
+    "quote": "Construcción de Canal Pluvial en el Sector Cerro Gordo del barrio Caimito. El proyecto consiste en la construcción de un Canal Pluvial en el Sector Cerro Gordo del Barrio Caimito,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-25",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-25",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema de canales pluviales en la PR-128",
+    "en": "Storm channels on PR-128",
+    "translated": "en"
+   },
+   "text": "Construcción de Sistemas y Canales Pluviales en la PR-128. El proyectos consiste en la construcción de un sistema de canales pluviales en la periferia de la Iglesia Pentecostal localizada en la PR-128, a la altura del barrio Algarrobo, para atender la problemática de inundaciones y deslizamientos de terreno que afecta a los residentes de área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$200,000.00. Localización: X - 154,526.6670; Y - 227,278.5373"
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215301777",
+     "name": "Algarrobo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=367",
+    "page": 367,
+    "page_end": 367,
+    "printed_page": "366",
+    "source_locator": "Tabla 75, PE-25",
+    "quote": "Construcción de Sistemas y Canales Pluviales en la PR-128. El proyectos consiste en la construcción de un sistema de canales pluviales en la periferia de la Iglesia Pentecostal localizada en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-26",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-26",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial y gaviones en Paso Hondo (Bo. Quebradas)",
+    "en": "Storm drains and gabions in Paso Hondo (Quebradas)",
+    "translated": "en"
+   },
+   "text": "Construcción de un Sistema Pluvial e instalación de Gaviones, en el sector Paso Hondo del barrio Quebradas. El proyecto consiste en la construcción de un sistema pluvial e instalación de gaviones en el sector Paso Hondo del barrio Quebrada para atender la problemática de inundaciones y deslizamientos de terreno que afecta a los residentes del área.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$300,000.00. Localización: X - 157,588.9600; Y - 224,118.4200"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215367739",
+     "name": "Quebradas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=367",
+    "page": 367,
+    "page_end": 367,
+    "printed_page": "366",
+    "source_locator": "Tabla 75, PE-26",
+    "quote": "Construcción de un Sistema Pluvial e instalación de Gaviones, en el sector Paso Hondo del barrio Quebradas. El proyecto consiste en la construcción de un sistema pluvial e instalación de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-27",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-27",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sistema pluvial en Los Gatos (Bo. Sierra Alta)",
+    "en": "Storm drains in Los Gatos (Sierra Alta)",
+    "translated": "en"
+   },
+   "text": "Construcción de Sistema de Pluviales en el Sector Los Gatos del barrio Sierra Alta. El proyecto consiste en la construcción de un sistema pluvial en el sector Los Gatos del barrio Sierra Alta, el cual pueda disponer adecuadamente de las aguas tras el paso de ventos de fuertes lluvias que ocasionan deslizamientos de terreno en el área afectando el acceso vial y las residencias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, el proyecto se encuentra radicado ante FEMA bajo un Project Worksheet. Se espera la demolición y reconstrucción para garantizar la seguridad de las comunidades del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 175000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$175,000.00. Localización: X - 158,889.5463; Y - 227,399.8994"
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215380166",
+     "name": "Sierra Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=368",
+    "page": 368,
+    "page_end": 368,
+    "printed_page": "367",
+    "source_locator": "Tabla 75, PE-27",
+    "quote": "Construcción de Sistema de Pluviales en el Sector Los Gatos del barrio Sierra Alta. El proyecto consiste en la construcción de un sistema pluvial en el sector Los Gatos del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-28",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-28",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir el puente vado de El Cerro (Bo. Sierra Alta)",
+    "en": "Rebuild the El Cerro ford bridge (Sierra Alta)",
+    "translated": "en"
+   },
+   "text": "Demolición y reconstrucción puente vado, en el sector El Cerro del barrio Sierra Alta. El proyectos consiste en la demolición del puente vado existente en el sector El Cerro del barrio Sierra Alta para construir en el lugar un puente nuevo que cumpla con los estándares de seguridad y reglamentaciones actuales conforme al uso y problemas presente de constantes deslizamientos de terreno a causa de eventos de fuertes lluvias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Al presente, el proyecto se encuentra radicado ante FEMA bajo un Project Worksheet. Se espera la demolición y reconstrucción para garantizar la seguridad de las comunidades del municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00. Localización: X - 158,191.0108; Y - 229,383.1500"
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y municipales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal y la Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215380166",
+     "name": "Sierra Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=369",
+    "page": 369,
+    "page_end": 369,
+    "printed_page": "368",
+    "source_locator": "Tabla 75, PE-28",
+    "quote": "Demolición y reconstrucción puente vado, en el sector El Cerro del barrio Sierra Alta. El proyectos consiste en la demolición del puente vado existente en el sector El Cerro del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-29",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-29",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Siete muros de contención en Mogote (Bo. Sierra Alta)",
+    "en": "Seven retaining walls in Mogote (Sierra Alta)",
+    "translated": "en"
+   },
+   "text": "Construcción de siete (7) Muros de Contención en el sector Mogote del barrio Sierra Alta. El proyecto consiste en la construcción de un total de siete (7) muros de contención para atender los problemas de deslizamientos de terreno recurrentes provocados por eventos de fuertes lluvias, en el sector Mogote del barrio Sierra Alta.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 700000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$700,000.00. Localización: X - 158,565.8386; Y - 229,013.1630"
+   },
+   "funding": {
+    "sources_as_stated": "Federales Se estima que el costo de la medida es de",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022-2023",
+    "start": 2022,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7215380166",
+     "name": "Sierra Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=369",
+    "page": 369,
+    "page_end": 369,
+    "printed_page": "368",
+    "source_locator": "Tabla 75, PE-29",
+    "quote": "Construcción de siete (7) Muros de Contención en el sector Mogote del barrio Sierra Alta. El proyecto consiste en la construcción de un total de siete (7) muros de contención",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-30",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-30",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras a la represa de Yauco",
+    "en": "Improvements to the Yauco dam",
+    "translated": "en"
+   },
+   "text": "Realizar arreglos y mejoras a la represa que se encuentra ubicada en el Municipio de Yauco mediante acuerdos y colaboraciones inter agenciales entre el municipio y las agencias o departamento estatales.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se incluye esta medida por primera ocasión el Plan de Yauco con el propósito de salvaguardar la vida y propiedad en el municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Locales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=370",
+    "page": 370,
+    "page_end": 370,
+    "printed_page": "369",
+    "source_locator": "Tabla 75, PE-30",
+    "quote": "Realizar arreglos y mejoras a la represa que se encuentra ubicada en el Municipio de Yauco mediante acuerdos y colaboraciones inter agenciales entre el municipio y las agencias o departamento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:PE-31",
+   "plan": "yauco_hmp_2020",
+   "code": "PE-31",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Centros de acopio, cuartos seguros y centros de operaciones",
+    "en": "Supply centers, safe rooms and operations centers",
+    "translated": "en"
+   },
+   "text": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés), a través de las agencias o dependencias municipales correspondientes, para almacenar suministros no perecederos, incluyendo, pero sin limitarse a: alimentos, artículos de primera necesidad, artículos médicos para largo y corto plazo (incluyendo medicamentos), equipos de comunicación, entre otros.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1567000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,567,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que la medida para la construcción de los cuartos seguros es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal y Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=371",
+    "page": 371,
+    "page_end": 371,
+    "printed_page": "370",
+    "source_locator": "Tabla 75, PE-31",
+    "quote": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés), a través de las agencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:SE-1",
+   "plan": "yauco_hmp_2020",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de respuesta ante falla de la represa",
+    "en": "Response plan for a dam failure",
+    "translated": "en"
+   },
+   "text": "Desarrollar un Plan Operacional de Respuesta ante un evento de Falla de Represa.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior pero no pudo ser implementada por falta de fondos. Se espera completar la medida de mitigación durante la vigencia de este Plan.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Estatales y municipales Se estima que el costo por administración de la medidas es de",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=372",
+    "page": 372,
+    "page_end": 372,
+    "printed_page": "371",
+    "source_locator": "Tabla 76, SE-1",
+    "quote": "Desarrollar un Plan Operacional de Respuesta ante un evento de Falla de Represa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:SE-2",
+   "plan": "yauco_hmp_2020",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actualizar los planes de manejo de emergencias",
+    "en": "Update the emergency management plans",
+    "translated": "en"
+   },
+   "text": "Actualización del Plan de Manejo de Emergencias. En alianza con las agencias de gobierno estatal y federal, se actualizarán los Planes Operacionales de Manejo de Emergencias existentes en el Municipio de Yauco, tomando en consideración las evaluaciones de riesgo y la vulnerabilidad ante desastres naturales planteadas en este Plan de Mitigación. Los Planes Operacionales actualizados se validarán, utilizando la capacidad de respuesta del municipio ante cada evento, la cual será parte integral de los Planes.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "drought",
+    "earthquake",
+    "fire",
+    "flood",
+    "landslide",
+    "sea_level_rise",
+    "storm_surge",
+    "tsunami",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior y fue implementada durante su vigencia. Al presente, el Municipio de Yauco cuenta con un Plan Operacional de Emergencias actualizado. No obstante, se mantiene la medida durante la vigencia de este Plan, toda vez que el municipio pudiera enmendar el documento en armonía con las necesidades operacionales que se vayan identificando.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y municipales Se estima que el costo por administración de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=373",
+    "page": 373,
+    "page_end": 373,
+    "printed_page": "372",
+    "source_locator": "Tabla 76, SE-2",
+    "quote": "Actualización del Plan de Manejo de Emergencias. En alianza con las agencias de gobierno estatal y federal, se actualizarán los Planes Operacionales de Manejo de Emergencias existentes en el Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:ECP-1",
+   "plan": "yauco_hmp_2020",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de orientación a la comunidad",
+    "en": "Community outreach program",
+    "translated": "en"
+   },
+   "text": "Programa de Orientación y Educación a la Comunidad.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior y fue implementada parcialmente durante su vigencia. Se mantiene en este Plan para dar continuidad a los programas educativos que se ofrecen en el municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales y Privado Se estima que el costo por administración de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "private",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=374",
+    "page": 374,
+    "page_end": 374,
+    "printed_page": "373",
+    "source_locator": "Tabla 77, ECP-1",
+    "quote": "Programa de Orientación y Educación a la Comunidad",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "yauco_hmp_2020:ECP-2",
+   "plan": "yauco_hmp_2020",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitar al personal municipal en desastres",
+    "en": "Train municipal staff for disasters",
+    "translated": "en"
+   },
+   "text": "Capacitación de Personal Municipal que trabajará en los Procesos de Planificación, Respuesta y Recuperación ante el embate de un desastre natural.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida estaba incluida en el Plan anterior y fue implementada parcialmente durante su vigencia. Se mantiene en este Plan para dar continuidad a los programas educativos que se ofrecen en el municipio.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 75000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$75,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales, estatales y municipales. Se estima que el costo de administración de la medida es de",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf#page=375",
+    "page": 375,
+    "page_end": 375,
+    "printed_page": "374",
+    "source_locator": "Tabla 77, ECP-2",
+    "quote": "Capacitación de Personal Municipal que trabajará en los Procesos de Planificación, Respuesta y Recuperación ante el embate de un desastre natural",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-21",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-21",
+     "sha256": "5580dd60282eaa963fc140e8f643d9617431f4de72b9b4615cfec42c3fa5353a",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
