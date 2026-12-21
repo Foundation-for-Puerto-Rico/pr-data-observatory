@@ -36,64 +36,68 @@
 })('facilities', typeof window !== 'undefined' ? window : globalThis, function (root, dep) {
   'use strict';
   const { T, esc, num } = dep('text');
-  const TK = (s) => s;   // an English text translated where it is shown, with T() (the language tool reads it like T())
+  const TK = (s) => s;
+  // Every sequential layer here is shaded in the map's default ramp (sunset, Core.palettes.DEFAULT_RAMP; Francis, 2026-12-21), light to dark as the value rises;
+  // SEQ_REV for a measure where the low value is the dark one (the year homes were built: older is darker). Kinds (Opportunity Zones, districts, habitat),
+  // USGS's shaking colors and the diverging school change keep their own.
+  const { ramp, DEFAULT_RAMP } = dep('palettes'), SEQ = ramp(DEFAULT_RAMP), SEQ_REV = SEQ.slice().reverse();   // an English text translated where it is shown, with T() (the language tool reads it like T())
   const FPR_SOURCE = TK('FPR, Eastern Region baseline field survey ({date})');
   const LAYERS = {
     // decision 136, H1: the housing inventory, as a switch of its own in the Housing group. The same file and the same classes as the hexagon grid's "Housing units" measure (hexgrid.py).
     homes: { id: 'lyHomes', file: 'hex_grid.geojson', color: '#3182bd', icon: 'house', label: TK('Homes per km² (hexagons)'),
-      area: { prop: 'h', breaks: [25, 100, 250, 800], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('fewer than 25'), TK('25–99'), TK('100–249'), TK('250–799'), TK('800 or more')], title: TK('Housing units per km² (2020 Census)') },
+      area: { prop: 'h', breaks: [25, 100, 250, 800], colors: SEQ, labels: [TK('fewer than 25'), TK('25–99'), TK('100–249'), TK('250–799'), TK('800 or more')], title: TK('Housing units per km² (2020 Census)') },
       source: TK('Observatory hexagons of 1 km², all of equal area: housing units of the 2020 Census blocks'), attribution: TK('Homes: 2020 Census') },
     // decision 136, H2: persons per household by census tract, with people living alone (tract_layers.py: the published ACS tract values on the tracts' outlines).
-    // Two sequential ramps, one hue each, so the measure in view is not mistaken for another; a tract with no households is gray.
+    // A tract with no households is gray.
     hhsize: { id: 'lyHhSize', file: 'tract_layers.geojson', color: '#756bb1', icon: 'house', label: TK('Persons per household (census tracts)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'hs', d: 2, breaks: [2.2, 2.4, 2.6, 2.8], colors: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], labels: [TK('under 2.20'), TK('2.20–2.39'), TK('2.40–2.59'), TK('2.60–2.79'), TK('2.80 or more')], title: TK('Persons per household (average)') },
-        { prop: 'la', d: 1, breaks: [20, 27, 33, 40], colors: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], labels: [TK('under 20%'), TK('20–26.9%'), TK('27–32.9%'), TK('33–39.9%'), TK('40% or more')], title: TK('People living alone (% of households)') }] },
+        { prop: 'hs', d: 2, breaks: [2.2, 2.4, 2.6, 2.8], colors: SEQ, labels: [TK('under 2.20'), TK('2.20–2.39'), TK('2.40–2.59'), TK('2.60–2.79'), TK('2.80 or more')], title: TK('Persons per household (average)') },
+        { prop: 'la', d: 1, breaks: [20, 27, 33, 40], colors: SEQ, labels: [TK('under 20%'), TK('20–26.9%'), TK('27–32.9%'), TK('33–39.9%'), TK('40% or more')], title: TK('People living alone (% of households)') }] },
       source: TK('Census Bureau, American Community Survey 5-year estimates {window}, by 2020 census tract'), attribution: TK('Households: Census Bureau ACS') },
     // decision 136, H4, H5, E1, E2 and D5: more measures of the same file, one switch per topic group. fmt says how a value is written: 'usd' in dollars, 'year' as a calendar year.
     // Only measures that are less reliable in under half of the tracts are here (tract_layers.py stops the build otherwise; docs/tract-layers.md lists the ones left out).
     tracthome: { id: 'lyTractHome', file: 'tract_layers.geojson', color: '#3182bd', icon: 'house', label: TK('Home value, rent and age of homes (census tracts)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'hv', d: 0, breaks: [100000, 120000, 140000, 170000], fmt: 'usd', colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('under $100,000'), TK('$100,000–$119,999'), TK('$120,000–$139,999'), TK('$140,000–$169,999'), TK('$170,000 or more')], title: TK('Median home value (owner-occupied homes)') },
-        { prop: 'gr', d: 0, breaks: [450, 550, 650, 750], fmt: 'usd', colors: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'], labels: [TK('under $450'), TK('$450–$549'), TK('$550–$649'), TK('$650–$749'), TK('$750 or more')], title: TK('Median gross rent (per month)') },
-        { prop: 'yb', d: 0, breaks: [1970, 1976, 1982, 1988], fmt: 'year', colors: ['#045a8d', '#2b8cbe', '#74a9cf', '#bdc9e1', '#f1eef6'], labels: [TK('before 1970'), TK('1970–1975'), TK('1976–1981'), TK('1982–1987'), TK('1988 or later')], title: TK('Median year the homes were built') }] },
+        { prop: 'hv', d: 0, breaks: [100000, 120000, 140000, 170000], fmt: 'usd', colors: SEQ, labels: [TK('under $100,000'), TK('$100,000–$119,999'), TK('$120,000–$139,999'), TK('$140,000–$169,999'), TK('$170,000 or more')], title: TK('Median home value (owner-occupied homes)') },
+        { prop: 'gr', d: 0, breaks: [450, 550, 650, 750], fmt: 'usd', colors: SEQ, labels: [TK('under $450'), TK('$450–$549'), TK('$550–$649'), TK('$650–$749'), TK('$750 or more')], title: TK('Median gross rent (per month)') },
+        { prop: 'yb', d: 0, breaks: [1970, 1976, 1982, 1988], fmt: 'year', colors: SEQ_REV, labels: [TK('before 1970'), TK('1970–1975'), TK('1976–1981'), TK('1982–1987'), TK('1988 or later')], title: TK('Median year the homes were built') }] },
       source: TK('Census Bureau, American Community Survey 5-year estimates {window}, by 2020 census tract'), attribution: TK('Homes: Census Bureau ACS') },
     // hmda_tracts.py (decision 136, H8): home loans by census tract, the newest three years of HMDA together. Counts by tract; the average amount and the denial share
-    // have no value under 10 loans or decided applications (decision 107). One hue a measure, so the measure in view is not mistaken for another.
+    // have no value under 10 loans or decided applications (decision 107). The legend's title names the measure in view.
     tractloans: { id: 'lyTractLoans', file: 'hmda_tracts.geojson', color: '#238b45', icon: 'account_balance', label: TK('Home loans (census tracts)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'ln', d: 1, breaks: [5, 8, 11, 16], colors: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], labels: [TK('under 5'), TK('5–7.9'), TK('8–10.9'), TK('11–15.9'), TK('16 or more')], title: TK('Home loans made a year per 1,000 households') },
-        { prop: 'pu', d: 1, breaks: [4.5, 7, 10, 14], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('under 4.5'), TK('4.5–6.9'), TK('7–9.9'), TK('10–13.9'), TK('14 or more')], title: TK('Loans to buy a home a year per 1,000 households') },
-        { prop: 'am', d: 0, breaks: [110000, 125000, 140000, 180000], fmt: 'usd', colors: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], labels: [TK('under $110,000'), TK('$110,000–$124,999'), TK('$125,000–$139,999'), TK('$140,000–$179,999'), TK('$180,000 or more')], title: TK('Average amount of a home loan made') },
-        { prop: 'dn', d: 1, breaks: [15, 19, 23, 27], colors: ['#fef0d9', '#fdcc8a', '#fc8d59', '#e34a33', '#b30000'], labels: [TK('under 15%'), TK('15–18.9%'), TK('19–22.9%'), TK('23–26.9%'), TK('27% or more')], title: TK('Home loan applications denied (%)') }] },
+        { prop: 'ln', d: 1, breaks: [5, 8, 11, 16], colors: SEQ, labels: [TK('under 5'), TK('5–7.9'), TK('8–10.9'), TK('11–15.9'), TK('16 or more')], title: TK('Home loans made a year per 1,000 households') },
+        { prop: 'pu', d: 1, breaks: [4.5, 7, 10, 14], colors: SEQ, labels: [TK('under 4.5'), TK('4.5–6.9'), TK('7–9.9'), TK('10–13.9'), TK('14 or more')], title: TK('Loans to buy a home a year per 1,000 households') },
+        { prop: 'am', d: 0, breaks: [110000, 125000, 140000, 180000], fmt: 'usd', colors: SEQ, labels: [TK('under $110,000'), TK('$110,000–$124,999'), TK('$125,000–$139,999'), TK('$140,000–$179,999'), TK('$180,000 or more')], title: TK('Average amount of a home loan made') },
+        { prop: 'dn', d: 1, breaks: [15, 19, 23, 27], colors: SEQ, labels: [TK('under 15%'), TK('15–18.9%'), TK('19–22.9%'), TK('23–26.9%'), TK('27% or more')], title: TK('Home loan applications denied (%)') }] },
       source: TK('Home Mortgage Disclosure Act data {years} (FFIEC and CFPB), by 2020 census tract; households: Census Bureau ACS {window}'), attribution: TK('Home loans: HMDA (FFIEC and CFPB)') },
     // businesses_hex.py (decision 136, E7): Overture's business listings counted in the 1 km² hexagons of hexgrid.py, counts only; a hexagon with fewer than 3
     // businesses is not drawn. The four groups share one set of classes, so a color means the same count in every group.
     businesses: { id: 'lyBusinesses', file: 'businesses_hex.geojson', color: '#d94801', icon: 'storefront', label: TK('Businesses per km² (hexagons)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'b', d: 0, breaks: [5, 10, 25, 75], colors: ['#fff5eb', '#fdd0a2', '#fd8d3c', '#d94801', '#7f2704'], labels: [TK('3–4'), TK('5–9'), TK('10–24'), TK('25–74'), TK('75 or more')], title: TK('Businesses per km²') },
-        { prop: 'f', d: 0, breaks: [1, 3, 6, 15], colors: ['#fff5eb', '#fdd0a2', '#fd8d3c', '#d94801', '#7f2704'], labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Food and drink places per km²') },
-        { prop: 's', d: 0, breaks: [1, 3, 6, 15], colors: ['#fff5eb', '#fdd0a2', '#fd8d3c', '#d94801', '#7f2704'], labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Shops per km²') },
-        { prop: 'sv', d: 0, breaks: [1, 3, 6, 15], colors: ['#fff5eb', '#fdd0a2', '#fd8d3c', '#d94801', '#7f2704'], labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Services per km²') },
-        { prop: 'hc', d: 0, breaks: [1, 3, 6, 15], colors: ['#fff5eb', '#fdd0a2', '#fd8d3c', '#d94801', '#7f2704'], labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Health care places per km²') }] },
+        { prop: 'b', d: 0, breaks: [5, 10, 25, 75], colors: SEQ, labels: [TK('3–4'), TK('5–9'), TK('10–24'), TK('25–74'), TK('75 or more')], title: TK('Businesses per km²') },
+        { prop: 'f', d: 0, breaks: [1, 3, 6, 15], colors: SEQ, labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Food and drink places per km²') },
+        { prop: 's', d: 0, breaks: [1, 3, 6, 15], colors: SEQ, labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Shops per km²') },
+        { prop: 'sv', d: 0, breaks: [1, 3, 6, 15], colors: SEQ, labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Services per km²') },
+        { prop: 'hc', d: 0, breaks: [1, 3, 6, 15], colors: SEQ, labels: [TK('none'), TK('1–2'), TK('3–5'), TK('6–14'), TK('15 or more')], title: TK('Health care places per km²') }] },
       source: TK('Overture Maps Foundation, Places, release {release}: business listings counted in hexagons of 1 km²'), attribution: TK('Businesses: Overture Maps') },
     tractincome: { id: 'lyTractIncome', file: 'tract_layers.geojson', color: '#31a354', icon: 'work', label: TK('Income, poverty and work (census tracts)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'mi', d: 0, breaks: [19000, 22500, 27500, 36000], fmt: 'usd', colors: ['#edf8e9', '#bae4b3', '#74c476', '#31a354', '#006d2c'], labels: [TK('under $19,000'), TK('$19,000–$22,499'), TK('$22,500–$27,499'), TK('$27,500–$35,999'), TK('$36,000 or more')], title: TK('Median household income (per year)') },
-        { prop: 'pv', d: 1, breaks: [28, 38, 46, 54], colors: ['#fef0d9', '#fdcc8a', '#fc8d59', '#e34a33', '#b30000'], labels: [TK('under 28%'), TK('28–37.9%'), TK('38–45.9%'), TK('46–53.9%'), TK('54% or more')], title: TK('People below the poverty level (%)') },
-        { prop: 'em', d: 1, breaks: [33, 38, 42, 48], colors: ['#f0f9e8', '#bae4bc', '#7bccc4', '#43a2ca', '#0868ac'], labels: [TK('under 33%'), TK('33–37.9%'), TK('38–41.9%'), TK('42–47.9%'), TK('48% or more')], title: TK('Residents 16 and over who work (%)') }] },
+        { prop: 'mi', d: 0, breaks: [19000, 22500, 27500, 36000], fmt: 'usd', colors: SEQ, labels: [TK('under $19,000'), TK('$19,000–$22,499'), TK('$22,500–$27,499'), TK('$27,500–$35,999'), TK('$36,000 or more')], title: TK('Median household income (per year)') },
+        { prop: 'pv', d: 1, breaks: [28, 38, 46, 54], colors: SEQ, labels: [TK('under 28%'), TK('28–37.9%'), TK('38–45.9%'), TK('46–53.9%'), TK('54% or more')], title: TK('People below the poverty level (%)') },
+        { prop: 'em', d: 1, breaks: [33, 38, 42, 48], colors: SEQ, labels: [TK('under 33%'), TK('33–37.9%'), TK('38–41.9%'), TK('42–47.9%'), TK('48% or more')], title: TK('Residents 16 and over who work (%)') }] },
       source: TK('Census Bureau, American Community Survey 5-year estimates {window}, by 2020 census tract'), attribution: TK('Income: Census Bureau ACS') },
     tractschool: { id: 'lyTractSchool', file: 'tract_layers.geojson', color: '#8856a7', icon: 'school', label: TK('Adults with a bachelor\'s degree (census tracts)'),
-      area: { fill: .7, prop: 'ba', d: 1, breaks: [17, 23, 30, 38], colors: ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'], labels: [TK('under 17%'), TK('17–22.9%'), TK('23–29.9%'), TK('30–37.9%'), TK('38% or more')], title: TK('Adults 25 and over with a bachelor\'s degree or higher (%)') },
+      area: { fill: .7, prop: 'ba', d: 1, breaks: [17, 23, 30, 38], colors: SEQ, labels: [TK('under 17%'), TK('17–22.9%'), TK('23–29.9%'), TK('30–37.9%'), TK('38% or more')], title: TK('Adults 25 and over with a bachelor\'s degree or higher (%)') },
       source: TK('Census Bureau, American Community Survey 5-year estimates {window}, by 2020 census tract'), attribution: TK('Schooling: Census Bureau ACS') },
     // crece_layers.py (decision 136, D6): the share of public school students at proficient or above on CRECE, by municipio; the menu under the layer picks the subject.
     // One set of classes for the four subjects, so that the colors mean the same share whichever subject is picked
     crece: { id: 'lyCrece', file: 'crece_munis.geojson', color: '#8856a7', icon: 'school', label: TK('Test results by municipio (CRECE)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'sp', d: 1, breaks: [35, 45, 55, 65], colors: ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'], labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in Spanish (CRECE, 2024-25)') },
-        { prop: 'ma', d: 1, breaks: [35, 45, 55, 65], colors: ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'], labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in math (CRECE, 2024-25)') },
-        { prop: 'en', d: 1, breaks: [35, 45, 55, 65], colors: ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'], labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in English (CRECE, 2024-25)') },
-        { prop: 'sc', d: 1, breaks: [35, 45, 55, 65], colors: ['#edf8fb', '#b3cde3', '#8c96c6', '#8856a7', '#810f7c'], labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in science (CRECE, 2024-25)') }] },
+        { prop: 'sp', d: 1, breaks: [35, 45, 55, 65], colors: SEQ, labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in Spanish (CRECE, 2024-25)') },
+        { prop: 'ma', d: 1, breaks: [35, 45, 55, 65], colors: SEQ, labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in math (CRECE, 2024-25)') },
+        { prop: 'en', d: 1, breaks: [35, 45, 55, 65], colors: SEQ, labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in English (CRECE, 2024-25)') },
+        { prop: 'sc', d: 1, breaks: [35, 45, 55, 65], colors: SEQ, labels: [TK('under 35%'), TK('35–44.9%'), TK('45–54.9%'), TK('55–64.9%'), TK('65% or more')], title: TK('Students proficient in science (CRECE, 2024-25)') }] },
       source: TK('Departamento de Educación de Puerto Rico, Perfil Escolar, standardized tests (CRECE), school year 2024-25, by municipio'), attribution: TK('Test results: Departamento de Educación (CRECE)') },
     pubhousing: { id: 'lyPubHousing', file: 'public_housing.geojson', hazards: true, color: '#6A3D9A', icon: 'home_work', label: TK('Public housing developments'),
       source: TK('HUD, Public Housing Developments (date of coverage {date})'), attribution: TK('Public housing: HUD') },
@@ -120,8 +124,8 @@
     // school_measures.py (decision 136, D4): the open public schools colored by one of three measures; the legend's picker chooses it, as in the hexagon grid
     schoolmeasures: { id: 'lySchoolMeasures', file: 'school_measures.geojson', color: '#D1495B', icon: 'school', label: TK('Public schools by a measure'),
       sized: { r: 5.5, pick: 0, title: TK('Public schools by a measure'), measures: [
-        { prop: 'students', title: TK('Students'), breaks: [150, 250, 350, 500], colors: ['#fde0c5', '#f9b48a', '#f2855d', '#d1495b', '#7a2048'], labels: [TK('below 150'), '150–249', '250–349', '350–499', TK('500 or more')], none: TK('No count') },
-        { prop: 'ratio', title: TK('Students per teacher'), breaks: [8, 9, 10, 12], colors: ['#fde0c5', '#f9b48a', '#f2855d', '#d1495b', '#7a2048'], labels: [TK('below 8'), '8–8.9', '9–9.9', '10–11.9', TK('12 or more')], none: TK('No count') },
+        { prop: 'students', title: TK('Students'), breaks: [150, 250, 350, 500], colors: SEQ, labels: [TK('below 150'), '150–249', '250–349', '350–499', TK('500 or more')], none: TK('No count') },
+        { prop: 'ratio', title: TK('Students per teacher'), breaks: [8, 9, 10, 12], colors: SEQ, labels: [TK('below 8'), '8–8.9', '9–9.9', '10–11.9', TK('12 or more')], none: TK('No count') },
         { prop: 'change', title: TK('Change in students over five years'), breaks: [-30, -20, -10, 0], colors: ['#b35806', '#e08214', '#fdb863', '#fee0b6', '#8073ac'], labels: [TK('fell more than 30%'), TK('fell over 20% to 30%'), TK('fell over 10% to 20%'), TK('fell 10% or less'), TK('the same or more')], none: TK('Other grades, or no earlier count') },
       ] },
       source: TK('NCES, Common Core of Data school directory, school year {date} (Urban Institute Education Data API)'), attribution: TK('Public schools: NCES Common Core of Data') },
@@ -186,52 +190,52 @@
         hollow: { prop: 'status', value: 'unavailable', label: TK('temporarily unavailable'), fill: '#56B4E9' }, title: TK('Charging stations by the fastest charging; circle area by ports') },
       source: TK('US DOE Alternative Fuels Data Center, stations updated {date} (through the National Transportation Atlas Database)'), attribution: TK('EV charging: US DOE AFDC') },
     broadband: { id: 'lyBroadband', file: 'broadband_hex.geojson', color: '#c4452c', icon: 'wifi', label: TK('Broadband gaps (FCC hexagons)'),
-      area: { prop: 'below_pct', breaks: [1, 5, 15, 35], colors: ['#fbe9e7', '#f4b9a7', '#e57f63', '#c4452c', '#8a2312'] },   // the classes and colors of broadband.html's map (decision 99 (c))
+      area: { prop: 'below_pct', breaks: [1, 5, 15, 35], colors: SEQ },   // the classes and colors of broadband.html's map (decision 99 (c))
       source: TK('FCC, Broadband Data Collection: fixed broadband availability as of {date}; tiers as NTIA\'s BEAD program defines them'), attribution: TK('Broadband: FCC Broadband Data Collection') },
     hexgrid: { id: 'lyHexgrid', file: 'hex_grid.geojson', color: '#3182bd', icon: 'hexagon', label: TK('Hexagon grid (1 km²)'),
       area: { pick: 0, measures: [   // one grid, several measures: the legend's picker chooses which shades the hexagons (hexgrid.py; every cell is 1 km², so a count is a density)
-        { prop: 'p', breaks: [50, 200, 500, 1500], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('fewer than 50'), TK('50–199'), TK('200–499'), TK('500–1,499'), TK('1,500 or more')], title: TK('Residents per km² (2020 Census)') },
-        { prop: 'h', breaks: [25, 100, 250, 800], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('fewer than 25'), TK('25–99'), TK('100–249'), TK('250–799'), TK('800 or more')], title: TK('Housing units per km² (2020 Census)') },
-        { prop: 'b', breaks: [50, 150, 400, 1000], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('fewer than 50'), TK('50–149'), TK('150–399'), TK('400–999'), TK('1,000 or more')], title: TK('Buildings per km²') },
-        { prop: 'bf', breaks: [1, 2.5, 5, 15], colors: ['#eff3ff', '#bdd7e7', '#6baed6', '#3182bd', '#08519c'], labels: [TK('under 1%'), TK('1–2.4%'), TK('2.5–4.9%'), TK('5–14.9%'), TK('15% or more')], title: TK('Land under buildings (% of the hexagon)') },
-        { prop: 'pf', breaks: [1, 10, 50, 90], colors: ['#f7f7f7', '#c6dbef', '#6baed6', '#2171b5', '#08306b'], labels: [TK('under 1%'), TK('1–9%'), TK('10–49%'), TK('50–89%'), TK('90% or more')], title: TK('Residents in FEMA\'s 1% flood area (%)') },
-        { prop: 't', d: 1, breaks: [30, 33, 36, 40], colors: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], labels: [TK('under 30 °C'), TK('30–32.9 °C'), TK('33–35.9 °C'), TK('36–39.9 °C'), TK('40 °C or more')], title: TK('Surface temperature, summer mornings (Landsat, °C, median)') },
-        { prop: 'g', d: 2, breaks: [0.3, 0.5, 0.7, 0.8], colors: ['#ffffcc', '#c2e699', '#78c679', '#31a354', '#006837'], labels: [TK('under 0.30'), TK('0.30–0.49'), TK('0.50–0.69'), TK('0.70–0.79'), TK('0.80 or more')], title: TK('Greenness, summer (NDVI, Sentinel-2, median)') },
-        { prop: 's', d: 1, breaks: [5, 15, 30, 45], colors: ['#f6e8c3', '#dfc27d', '#bf812d', '#8c510a', '#543005'], labels: [TK('under 5%'), TK('5–14.9%'), TK('15–29.9%'), TK('30–44.9%'), TK('45% or more')], title: TK('Slope of the land (%, mean)') }] },
+        { prop: 'p', breaks: [50, 200, 500, 1500], colors: SEQ, labels: [TK('fewer than 50'), TK('50–199'), TK('200–499'), TK('500–1,499'), TK('1,500 or more')], title: TK('Residents per km² (2020 Census)') },
+        { prop: 'h', breaks: [25, 100, 250, 800], colors: SEQ, labels: [TK('fewer than 25'), TK('25–99'), TK('100–249'), TK('250–799'), TK('800 or more')], title: TK('Housing units per km² (2020 Census)') },
+        { prop: 'b', breaks: [50, 150, 400, 1000], colors: SEQ, labels: [TK('fewer than 50'), TK('50–149'), TK('150–399'), TK('400–999'), TK('1,000 or more')], title: TK('Buildings per km²') },
+        { prop: 'bf', breaks: [1, 2.5, 5, 15], colors: SEQ, labels: [TK('under 1%'), TK('1–2.4%'), TK('2.5–4.9%'), TK('5–14.9%'), TK('15% or more')], title: TK('Land under buildings (% of the hexagon)') },
+        { prop: 'pf', breaks: [1, 10, 50, 90], colors: SEQ, labels: [TK('under 1%'), TK('1–9%'), TK('10–49%'), TK('50–89%'), TK('90% or more')], title: TK('Residents in FEMA\'s 1% flood area (%)') },
+        { prop: 't', d: 1, breaks: [30, 33, 36, 40], colors: SEQ, labels: [TK('under 30 °C'), TK('30–32.9 °C'), TK('33–35.9 °C'), TK('36–39.9 °C'), TK('40 °C or more')], title: TK('Surface temperature, summer mornings (Landsat, °C, median)') },
+        { prop: 'g', d: 2, breaks: [0.3, 0.5, 0.7, 0.8], colors: SEQ, labels: [TK('under 0.30'), TK('0.30–0.49'), TK('0.50–0.69'), TK('0.70–0.79'), TK('0.80 or more')], title: TK('Greenness, summer (NDVI, Sentinel-2, median)') },
+        { prop: 's', d: 1, breaks: [5, 15, 30, 45], colors: SEQ, labels: [TK('under 5%'), TK('5–14.9%'), TK('15–29.9%'), TK('30–44.9%'), TK('45% or more')], title: TK('Slope of the land (%, mean)') }] },
       source: TK('Observatory hexagons of 1 km², all of equal area: 2020 Census blocks, building footprints (Overture, {release}), FEMA\'s flood hazard areas, Landsat surface temperature and Sentinel-2 greenness of the summers {summers}, and USGS 3DEP elevation. Contains modified Copernicus Sentinel data.'), attribution: TK('Hexagons: 2020 Census, Overture buildings, FEMA, USGS Landsat and 3DEP, Copernicus Sentinel-2') },
     birds: { id: 'lyBirds', file: 'birds_hex.geojson', color: '#31a354', icon: 'raven', label: TK('Birds reported (eBird, hexagons of 1 km²)'),
       area: { pick: 0, measures: [   // birds_hex.py: only hexagons with records from 3 or more eBird locations; listed species never counted (decision 130, step 2)
-        { prop: 'sp', breaks: [15, 25, 35, 50], colors: ['#ffffcc', '#c2e699', '#78c679', '#31a354', '#006837'], labels: [TK('fewer than 15'), TK('15–24'), TK('25–34'), TK('35–49'), TK('50 or more')], title: TK('Bird species reported, 2021–2025') },
-        { prop: 'cl', breaks: [5, 10, 20, 50], colors: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], labels: [TK('fewer than 5'), TK('5–9'), TK('10–19'), TK('20–49'), TK('50 or more')], title: TK('eBird checklists, 2021–2025') }] },
+        { prop: 'sp', breaks: [15, 25, 35, 50], colors: SEQ, labels: [TK('fewer than 15'), TK('15–24'), TK('25–34'), TK('35–49'), TK('50 or more')], title: TK('Bird species reported, 2021–2025') },
+        { prop: 'cl', breaks: [5, 10, 20, 50], colors: SEQ, labels: [TK('fewer than 5'), TK('5–9'), TK('10–19'), TK('20–49'), TK('50 or more')], title: TK('eBird checklists, 2021–2025') }] },
       source: TK('eBird Observation Dataset (Cornell Lab of Ornithology), through GBIF, CC BY 4.0: edition of {date}, records of {from} to {to}'), attribution: TK('Birds: eBird through GBIF') },
     oz: { id: 'lyOz', file: 'oz_tracts.geojson', color: '#5e3c99', icon: 'work', label: TK('Opportunity Zones 2.0'),
       area: { prop: 'c', breaks: [2], colors: ['#5e3c99', '#e66101'], labels: [TK('Zone, not rural'), TK('Zone, rural')], title: TK('Opportunity Zones 2.0, by rural status') },   // c: 1 not rural, 2 rural (opportunity_zones.py); purple and orange stay apart for color-blind readers, as on opportunity-zones.html
       source: TK('US Treasury, Qualified Opportunity Zones designated on {date} for {from} to {to}; 2020 census tracts'), attribution: TK('Opportunity Zones: US Treasury') },
     // program_areas.py (decision 136, P2 and E4): the census tracts two federal programs name. qct: HUD's Qualified Census Tracts (one class). nmtctracts: the
-    // CDFI Fund's low-income communities for the New Markets Tax Credit, c 1 with no distress mark, 2 severe distress, 3 deep distress (ColorBrewer YlOrBr)
+    // CDFI Fund's low-income communities for the New Markets Tax Credit, c 1 with no distress mark, 2 severe distress, 3 deep distress (classes 2, 4 and 5 of the default ramp)
     qct: { id: 'lyQct', file: 'qct_tracts.geojson', color: '#00796B', icon: 'home_work', label: TK('Qualified Census Tracts'),
       area: { prop: 'c', breaks: [], colors: ['#00796B'], labels: [TK('Qualified Census Tract')], title: TK('Qualified Census Tracts for the housing tax credit') },
       source: TK('HUD, Qualified Census Tracts for {date}; 2020 census tracts'), attribution: TK('Qualified Census Tracts: HUD') },
     nmtctracts: { id: 'lyNmtcTracts', file: 'nmtc_tracts.geojson', color: '#cc4c02', icon: 'work', label: TK('Low-income community tracts (New Markets Tax Credit)'),
-      area: { prop: 'c', breaks: [2, 3], colors: ['#fed98e', '#fe9929', '#993404'], labels: [TK('Low-income community'), TK('Severe distress'), TK('Deep distress')], title: TK('Low-income communities for the New Markets Tax Credit') },
+      area: { prop: 'c', breaks: [2, 3], colors: [SEQ[1], SEQ[3], SEQ[4]], labels: [TK('Low-income community'), TK('Severe distress'), TK('Deep distress')], title: TK('Low-income communities for the New Markets Tax Credit') },
       source: TK('US Treasury, CDFI Fund, New Markets Tax Credit low-income communities and distress; American Community Survey {date}; 2020 census tracts'), attribution: TK('Low-income communities: CDFI Fund') },
     // money_layers.py (decision 136, P4): four sums the observatory holds by municipio, in dollars per resident; the menu under the layer picks one.
     // Only money a source places in one municipio is in the file; the note says how much of the whole that is
     munimoney: { id: 'lyMuniMoney', file: 'money_munis.geojson', color: '#e6550d', icon: 'account_balance', label: TK('Public money per resident (municipios)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'cp', d: 0, breaks: [1000, 2500, 3500, 5000], fmt: 'usd', colors: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'], labels: [TK('under $1,000'), TK('$1,000–$2,499'), TK('$2,500–$3,499'), TK('$3,500–$4,999'), TK('$5,000 or more')], title: TK('Capital plan, fiscal years 2026 to 2029 (dollars per resident)') },
-        { prop: 'dr', d: 0, breaks: [15, 100, 300, 600], fmt: 'usd', colors: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'], labels: [TK('under $15'), TK('$15–$99'), TK('$100–$299'), TK('$300–$599'), TK('$600 or more')], title: TK('Disaster recovery grants (HUD CDBG-DR and CDBG-MIT), 2019 to 2025 (dollars per resident)') },
-        { prop: 'pa', d: 0, breaks: [1200, 1700, 2400, 5000], fmt: 'usd', colors: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'], labels: [TK('under $1,200'), TK('$1,200–$1,699'), TK('$1,700–$2,399'), TK('$2,400–$4,999'), TK('$5,000 or more')], title: TK('FEMA Public Assistance, 2017 to 2025 (dollars per resident)') },
-        { prop: 'cd', d: 0, breaks: [80, 95, 110, 130], fmt: 'usd', colors: ['#feedde', '#fdbe85', '#fd8d3c', '#e6550d', '#a63603'], labels: [TK('under $80'), TK('$80–$94'), TK('$95–$109'), TK('$110–$129'), TK('$130 or more')], title: TK('Yearly community development grants (HUD CDBG), 2019 to 2025 (dollars per resident)') }] },
+        { prop: 'cp', d: 0, breaks: [1000, 2500, 3500, 5000], fmt: 'usd', colors: SEQ, labels: [TK('under $1,000'), TK('$1,000–$2,499'), TK('$2,500–$3,499'), TK('$3,500–$4,999'), TK('$5,000 or more')], title: TK('Capital plan, fiscal years 2026 to 2029 (dollars per resident)') },
+        { prop: 'dr', d: 0, breaks: [15, 100, 300, 600], fmt: 'usd', colors: SEQ, labels: [TK('under $15'), TK('$15–$99'), TK('$100–$299'), TK('$300–$599'), TK('$600 or more')], title: TK('Disaster recovery grants (HUD CDBG-DR and CDBG-MIT), 2019 to 2025 (dollars per resident)') },
+        { prop: 'pa', d: 0, breaks: [1200, 1700, 2400, 5000], fmt: 'usd', colors: SEQ, labels: [TK('under $1,200'), TK('$1,200–$1,699'), TK('$1,700–$2,399'), TK('$2,400–$4,999'), TK('$5,000 or more')], title: TK('FEMA Public Assistance, 2017 to 2025 (dollars per resident)') },
+        { prop: 'cd', d: 0, breaks: [80, 95, 110, 130], fmt: 'usd', colors: SEQ, labels: [TK('under $80'), TK('$80–$94'), TK('$95–$109'), TK('$110–$129'), TK('$130 or more')], title: TK('Yearly community development grants (HUD CDBG), 2019 to 2025 (dollars per resident)') }] },
       source: TK('Puerto Rico Planning Board (PICA), USAspending and OpenFEMA, summed by municipio; residents: Census Bureau estimates of July 1, 2025'), attribution: TK('Public money: Planning Board, USAspending, OpenFEMA') },
     // fema_homes.py (decision 136, H9): homes where a FEMA inspector found damage after four disasters, by ZIP code area, per 100 housing units of the 2020 Census;
     // the menu under the layer picks the disaster. A count from 1 to 9 is never in the file (k_s: fewer than 10)
     femahomes: { id: 'lyFemaHomes', file: 'fema_homes_zip.geojson', color: '#de2d26', icon: 'house', label: TK('Homes FEMA inspected after disasters (ZIP codes)'),
       area: { pick: 0, fill: .7, measures: [
-        { prop: 'ma', d: 1, breaks: [12, 17, 25, 33], colors: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], labels: [TK('under 12'), TK('12 to under 17'), TK('17 to under 25'), TK('25 to under 33'), TK('33 or more')], title: TK('Hurricane María, 2017: homes with damage per 100 homes') },
-        { prop: 'fi', d: 1, breaks: [2, 3, 4.5, 6.5], colors: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], labels: [TK('under 2'), TK('2 to under 3'), TK('3 to under 4.5'), TK('4.5 to under 6.5'), TK('6.5 or more')], title: TK('Hurricane Fiona, 2022: homes with damage per 100 homes') },
-        { prop: 'eq', d: 1, breaks: [1.5, 3, 6, 9], colors: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], labels: [TK('under 1.5'), TK('1.5 to under 3'), TK('3 to under 6'), TK('6 to under 9'), TK('9 or more')], title: TK('Earthquakes, 2020: homes with damage per 100 homes') },
-        { prop: 'ir', d: 1, breaks: [0.5, 1, 3, 6], colors: ['#fee5d9', '#fcae91', '#fb6a4a', '#de2d26', '#a50f15'], labels: [TK('under 0.5'), TK('0.5 to under 1'), TK('1 to under 3'), TK('3 to under 6'), TK('6 or more')], title: TK('Hurricane Irene, 2011: homes with damage per 100 homes') }] },
+        { prop: 'ma', d: 1, breaks: [12, 17, 25, 33], colors: SEQ, labels: [TK('under 12'), TK('12 to under 17'), TK('17 to under 25'), TK('25 to under 33'), TK('33 or more')], title: TK('Hurricane María, 2017: homes with damage per 100 homes') },
+        { prop: 'fi', d: 1, breaks: [2, 3, 4.5, 6.5], colors: SEQ, labels: [TK('under 2'), TK('2 to under 3'), TK('3 to under 4.5'), TK('4.5 to under 6.5'), TK('6.5 or more')], title: TK('Hurricane Fiona, 2022: homes with damage per 100 homes') },
+        { prop: 'eq', d: 1, breaks: [1.5, 3, 6, 9], colors: SEQ, labels: [TK('under 1.5'), TK('1.5 to under 3'), TK('3 to under 6'), TK('6 to under 9'), TK('9 or more')], title: TK('Earthquakes, 2020: homes with damage per 100 homes') },
+        { prop: 'ir', d: 1, breaks: [0.5, 1, 3, 6], colors: SEQ, labels: [TK('under 0.5'), TK('0.5 to under 1'), TK('1 to under 3'), TK('3 to under 6'), TK('6 or more')], title: TK('Hurricane Irene, 2011: homes with damage per 100 homes') }] },
       source: TK('FEMA, Housing Assistance Program Data for owners and renters (OpenFEMA), read {date}; ZIP code areas and housing units of the 2020 Census'), attribution: TK('Inspected homes: FEMA (OpenFEMA)') },
     plants: { id: 'lyPlants', file: 'power_plants.geojson', hazards: true, color: '#E69F00', icon: 'bolt', label: TK('Power plants'),
       // Okabe-Ito colors (safe for color-vision deficiency), in the groups of power_plants.py TECH; circle area in proportion to MW (r = k * sqrt(MW) px, at least min)
@@ -311,7 +315,7 @@
     // subbarrios.py (geodatos MiPR plan, group C): the Census Bureau's subbarrios (subdivisions of a barrio; 145 in 30 barrios of 23 municipios, 72 in San Juan),
     // filled by residents per km² of land in the 2020 Census (c: 1 under 1,000 ... 5 at 10,000 or more; ColorBrewer Purples, sequential)
     subbarrios: { id: 'lySubbarrios', file: 'subbarrios.geojson', color: '#54278f', icon: 'holiday_village', label: TK('Subbarrios'),
-      area: { prop: 'c', breaks: [2, 3, 4, 5], colors: ['#f2f0f7', '#cbc9e2', '#9e9ac8', '#756bb1', '#54278f'], fill: .55, outline: '#3f007d',
+      area: { prop: 'c', breaks: [2, 3, 4, 5], colors: SEQ, fill: .55, outline: '#3f007d',
         labels: [TK('Under 1,000 residents per km²'), TK('1,000 to 2,499'), TK('2,500 to 4,999'), TK('5,000 to 9,999'), TK('10,000 or more')], title: TK('Subbarrios by residents per km² of land (2020 Census)') },
       source: TK('Census Bureau, TIGERweb subbarrios with 2020 Census counts (read {date})'),
       attribution: TK('Subbarrios: Census Bureau') },
