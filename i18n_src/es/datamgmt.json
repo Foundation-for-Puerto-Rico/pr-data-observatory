@@ -93,7 +93,6 @@
  "records": "registros",
  "observation units": "unidades de observación",
  "values": "valores",
- "data points, in {n} fields": "datos, en {n} campos",
  "documented items": "elementos documentados",
  "in the data dictionary": "en el diccionario de datos",
  "last update": "última actualización",
@@ -217,5 +216,8 @@
  "Legal reviewer": "Revisor legal",
  "Data owner": "Responsable de los datos",
  "Documented item": "Elemento documentado",
- "An entry of the data dictionary: one variable, category, method, map layer, table, measure or boundary, with its meaning, unit, source, coverage and any applicable cautions. The “documented items” figure counts every entry of the dictionary, including those that document no published file.": "Una entrada del diccionario de datos: una variable, una categoría, un método, una capa del mapa, una tabla, una medida o un límite, con su significado, unidad, fuente, cobertura y las precauciones que correspondan. La cifra de “elementos documentados” cuenta todas las entradas del diccionario, también las que no documentan ningún archivo publicado."
+ "An entry of the data dictionary: one variable, category, method, map layer, table, measure or boundary, with its meaning, unit, source, coverage and any applicable cautions. The “documented items” figure counts every entry of the dictionary, including those that document no published file.": "Una entrada del diccionario de datos: una variable, una categoría, un método, una capa del mapa, una tabla, una medida o un límite, con su significado, unidad, fuente, cobertura y las precauciones que correspondan. La cifra de “elementos documentados” cuenta todas las entradas del diccionario, también las que no documentan ningún archivo publicado.",
+ "Published file": "Archivo publicado",
+ "The files the table lists: every file published in the data folder and its geo subfolder, data and documentation alike, except registry.json and its DCAT and Data Package copies. Data files are the ones whose records, fields and values are counted.": "Los archivos que lista la tabla: cada archivo publicado en la carpeta de datos y en su subcarpeta geo, sean de datos o de documentación, excepto registry.json y sus copias en DCAT y en Data Package. Los archivos de datos son aquellos cuyos registros, campos y valores se cuentan.",
+ "data points, in <span data-gloss=\"field\">{n} fields</span>": "datos, en <span data-gloss=\"field\">{n} campos</span>"
 }
