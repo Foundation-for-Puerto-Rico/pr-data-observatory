@@ -1,0 +1,3827 @@
+{
+ "plan": "pr_state_hmp_2021",
+ "about": "Actions of Table 6-3. Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "pr_state_hmp_2021:1.1.1",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.1.1",
+   "type": "action",
+   "title": {
+    "en": "State agencies publish official hazard information on their websites",
+    "es": "Agencias estatales publican en sus sitios web la información oficial sobre peligros",
+    "translated": "es"
+   },
+   "text": "Promote and encourage State Government agencies to publish on their websites the official information they receive about the hazards that affect Puerto Rico, their vulnerability, and alternatives on how to mitigate them.",
+   "lang": "en",
+   "category": "Objective 1.1. Increase the State's capacity to implement and maintain mitigation programs by identifying and developing policies, programs, and regulations to support practical risk mitigation efforts.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds Non-Disaster Funds EMPG Funds State Funds",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; All-State Government Agencies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "334",
+    "source_locator": "Table 6-3, Action 1.1.1",
+    "quote": "Promote and encourage State Government agencies to publish on their websites the official information they receive about the hazards that affect Puerto Rico, their vulnerability, and alternatives on how to",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.1.2",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.1.2",
+   "type": "action",
+   "title": {
+    "en": "Guide state government to build hazard mitigation into routine work",
+    "es": "Guiar al gobierno estatal para integrar la mitigación en su trabajo rutinario",
+    "translated": "es"
+   },
+   "text": "Guide state governments to incorporate hazard mitigation principles into their routine work operations.",
+   "lang": "en",
+   "category": "Objective 1.1. Increase the State's capacity to implement and maintain mitigation programs by identifying and developing policies, programs, and regulations to support practical risk mitigation efforts.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds – (Planning) Non-Disaster Funds EMPG Funds State Funds",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "334",
+    "source_locator": "Table 6-3, Action 1.1.2",
+    "quote": "Guide state governments to incorporate hazard mitigation principles into their routine work operations.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.1.3",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.1.3",
+   "type": "action",
+   "title": {
+    "en": "Each agency of the Interagency Mitigation Committee updates its risk analysis and projects",
+    "es": "Cada agencia del Comité Interagencial de Mitigación actualiza su análisis de riesgo y sus proyectos",
+    "translated": "es"
+   },
+   "text": "Require each state agency participating in the Interagency Mitigation Committee to complete or update its risk analysis, hazard identification, and potential risk mitigation projects to reduce agency structures' vulnerability.",
+   "lang": "en",
+   "category": "Objective 1.1. Increase the State's capacity to implement and maintain mitigation programs by identifying and developing policies, programs, and regulations to support practical risk mitigation efforts.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds – (Planning) Non-Disaster Funds EMPG Funds State Funds",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; Agencies belonging to the Interagency Mitigation Committee"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "334",
+    "source_locator": "Table 6-3, Action 1.1.3",
+    "quote": "Require each state agency participating in the Interagency Mitigation Committee to complete or update its risk analysis, hazard identification, and potential risk mitigation projects to reduce agency structures' vulnerability.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.1.4",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.1.4",
+   "type": "action",
+   "title": {
+    "en": "Identify restoration or relocation projects for critical state facilities",
+    "es": "Identificar proyectos de restauración o reubicación de instalaciones estatales críticas",
+    "translated": "es"
+   },
+   "text": "Identify specific state critical facility restoration or relocation projects that can be undertaken before a disaster, with funding sources such as US Federal Highway Administration and FEMA paired with local funding or activated after a disaster with FEMA HMGP funding.",
+   "lang": "en",
+   "category": "Objective 1.1. Increase the State's capacity to implement and maintain mitigation programs by identifying and developing policies, programs, and regulations to support practical risk mitigation efforts.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Disaster Funds (4339 001 Code Enforcement) Non-Disaster Funds EMPG Funds State Funds PRPB-GIS WEB",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; FEMA"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "334",
+    "source_locator": "Table 6-3, Action 1.1.4",
+    "quote": "Identify specific state critical facility restoration or relocation projects that can be undertaken before a disaster, with funding sources such as US Federal Highway Administration and FEMA paired with local",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.1.5",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.1.5",
+   "type": "action",
+   "title": {
+    "en": "Hire more architects, engineers and planners in state government",
+    "es": "Aumentar los arquitectos, ingenieros y planificadores del gobierno estatal",
+    "translated": "es"
+   },
+   "text": "Increase the number of qualified personnel, such as architects, engineers, and planners, within the state government to evaluate and manage programs and projects that impact the hazard mitigation process.",
+   "lang": "en",
+   "category": "Objective 1.1. Increase the State's capacity to implement and maintain mitigation programs by identifying and developing policies, programs, and regulations to support practical risk mitigation efforts.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Disaster Funds Disaster Funds – 4339 001 Code Enforcement Project Code Adoption Project State Funds",
+    "programs": [
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "State Agencies related to project evaluation and approval. Among them: PRPB, OGPe, and DNER."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=379",
+    "page": 379,
+    "page_end": 379,
+    "printed_page": "335",
+    "source_locator": "Table 6-3, Action 1.1.5",
+    "quote": "Increase the number of qualified personnel, such as architects, engineers, and planners, within the state government to evaluate and manage programs and projects that impact the hazard mitigation process.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.2.6",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.2.6",
+   "type": "action",
+   "title": {
+    "en": "A system to collect historical data on hazard events",
+    "es": "Un sistema para recopilar datos históricos de eventos de peligro",
+    "translated": "es"
+   },
+   "text": "Establish a system for collecting historical data on events that occurred, which is necessary when preparing the BCA for mitigation projects included in local plans. Share information relevant to vulnerability and hazard analysis in Puerto Rico that is worked on by different sectors directly or indirectly related to the hazard mitigation process to disseminate information and systematically promote the need and benefits of hazard mitigation.",
+   "lang": "en",
+   "category": "Objective 1.2. Strengthen the relationship between state and local government and organizations to mitigate natural and non-natural hazards",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Disaster Funds Disaster Funds – 4339 001 Code Enforcement Project Code Adoption Project State Funds PRPB-GIS WEB CDBG-MIT",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRPB; FEMA; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=379",
+    "page": 379,
+    "page_end": 379,
+    "printed_page": "335",
+    "source_locator": "Table 6-3, Action 1.2.6",
+    "quote": "Establish a system for collecting historical data on events that occurred, which is necessary when preparing the BCA for mitigation projects included in local plans. Share information relevant to vulnerability",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.2.7",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.2.7",
+   "type": "action",
+   "title": {
+    "en": "Coordinate with coastal, water and weather agencies on climate change",
+    "es": "Coordinar con agencias costeras, de agua y del tiempo sobre el cambio climático",
+    "translated": "es"
+   },
+   "text": "Maintain communication and coordination with the Coastal Zone Management Program Office, DNER Water Resources and Climate Change Program, NWS, PRASA, and other relevant agencies to increase safety and guidance to coastal communities to integrate actions identified can be developed to mitigate the effects of climate change. Also, work with communities experiencing the impacts of risks caused by projected climate change.",
+   "lang": "en",
+   "category": "Objective 1.2. Strengthen the relationship between state and local government and organizations to mitigate natural and non-natural hazards",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=379",
+    "page": 379,
+    "page_end": 379,
+    "printed_page": "335",
+    "source_locator": "Table 6-3, Action 1.2.7",
+    "quote": "Maintain communication and coordination with the Coastal Zone Management Program Office, DNER Water Resources and Climate Change Program, NWS, PRASA, and other relevant agencies to increase safety and guidance to",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.3.8",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.3.8",
+   "type": "program",
+   "title": {
+    "en": "Inform nonprofits and residents about hazards and mitigation",
+    "es": "Informar a organizaciones sin fines de lucro y a la ciudadanía sobre peligros y mitigación",
+    "translated": "es"
+   },
+   "text": "Increase efforts and mechanisms to inform non-governmental organizations and citizens about natural and non-natural hazards, mitigation alternatives, and guides for responses to risks through websites of state agencies and local governments, social networks, workshops or educational campaigns, and the development of alliances with the media - press, radio, and television - to distribute the information, among others that can be identified.",
+   "lang": "en",
+   "category": "Objective 1.3. (*) Strengthen the capacity of Non-Governmental Organizations and citizens in general to mitigate natural and non-natural hazards.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Disaster Funds(Planning, 4339-007 Post Maria Beach Assessment) Non-Disaster Funds EMPG Funds NFIP Funds NOA Funds Fish & Wildlife Funds State Funds STATE Agencies Web",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "fema_nfip",
+     "noaa",
+     "state",
+     "usfws"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRPB; DNER; PRDoH (Vivienda); Other State Agencies and Organizations that collect information and perform analysis."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=380",
+    "page": 380,
+    "page_end": 380,
+    "printed_page": "336",
+    "source_locator": "Table 6-3, Action 1.3.8",
+    "quote": "Increase efforts and mechanisms to inform non-governmental organizations and citizens about natural and non-natural hazards, mitigation alternatives, and guides for responses to risks through websites of state agencies and local",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:1.3.9",
+   "plan": "pr_state_hmp_2021",
+   "code": "1.3.9",
+   "type": "program",
+   "title": {
+    "en": "Inform building professionals about mitigation and building codes",
+    "es": "Informar a profesionales de la construcción sobre mitigación y códigos de construcción",
+    "translated": "es"
+   },
+   "text": "Provide information on hazard mitigation measures to professional organizations related to the construction process - planners, architects, surveyors, and engineers, among others - to increase their knowledge in the area, encouraging them to include mitigation measures from the initial stages of the development of public and private plans and projects, and emphasizing the importance of using current building codes applicable in Puerto Rico, among other aspects.",
+   "lang": "en",
+   "category": "Objective 1.3. (*) Strengthen the capacity of Non-Governmental Organizations and citizens in general to mitigate natural and non-natural hazards.",
+   "goal": "Goal 1 - Develop a more disaster-resistant Puerto Rico, reducing vulnerability to future incidents of natural and non-natural hazards.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Disaster Funds Disaster Funds – (4339 001 Code Enforcement Project 4339 002 Code Adoption Project 4339 005 SMW Regulations) Non-Disaster Funds EMPG Funds USACE Funds NFIP Funds NOA Funds Fish & Wildlife Funds State Funds STATE Agencies Web CDBG-MIT",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "fema_nfip",
+     "noaa",
+     "state",
+     "usace",
+     "usfws"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRPB; DNER; PRDoH (Vivienda); Other State Agencies and Organizations that collect information and perform analysis."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=380",
+    "page": 380,
+    "page_end": 380,
+    "printed_page": "336",
+    "source_locator": "Table 6-3, Action 1.3.9",
+    "quote": "Provide information on hazard mitigation measures to professional organizations related to the construction process - planners, architects, surveyors, and engineers, among others - to increase their knowledge in the area,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.1.10",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.1.10",
+   "type": "action",
+   "title": {
+    "en": "Track the status of mitigation plans and projects of agencies and municipios",
+    "es": "Dar seguimiento al estado de los planes y proyectos de mitigación de agencias y municipios",
+    "translated": "es"
+   },
+   "text": "Maintain a communication process with agencies, municipalities, and organizations to know the implementation status of mitigation plans and projects and integrate them into future revisions of the PRSNHMP.",
+   "lang": "en",
+   "category": "Objective 2.1. - Strengthen the capacity of GAR and PREMA to manage available hazard mitigation programs effectively.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds (Planning Funds and 4339 001) EMPG Funds State Funds State Agencies Web PRPB - GIS WEB",
+    "programs": [
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=380",
+    "page": 380,
+    "page_end": 380,
+    "printed_page": "336",
+    "source_locator": "Table 6-3, Action 2.1.10",
+    "quote": "Maintain a communication process with agencies, municipalities, and organizations to know the implementation status of mitigation plans and projects and integrate them into future revisions of the PRSNHMP.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.2.11",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.2.11",
+   "type": "action",
+   "title": {
+    "en": "Committee coordinators take part in hearings and working groups",
+    "es": "Los coordinadores del Comité participan en vistas públicas y grupos de trabajo",
+    "translated": "es"
+   },
+   "text": "Promote the participation of the coordinators of the State Inter-Agency Mitigation Committee in available processes, such as public hearings and being an active member of committees and working groups, to analyze, comment, and ensure the consideration of integration of mitigation actions in projects, plans or other initiatives that are proposed and may affect vulnerability to hazards.",
+   "lang": "en",
+   "category": "Objective 2.2.Increase State emergency preparedness, response, and recovery by improving the State's ability to support emergency response and recovery operations.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds State Funds",
+    "programs": [
+     "fema_empg",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=381",
+    "page": 381,
+    "page_end": 381,
+    "printed_page": "337",
+    "source_locator": "Table 6-3, Action 2.2.11",
+    "quote": "Promote the participation of the coordinators of the State Inter-Agency Mitigation Committee in available processes, such as public hearings and being an active member of committees and working groups, to",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.2.12",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.2.12",
+   "type": "action",
+   "title": {
+    "en": "Keep vulnerability analyses of agency buildings up to date",
+    "es": "Mantener al día los análisis de vulnerabilidad de las estructuras de las agencias",
+    "translated": "es"
+   },
+   "text": "Promote the importance of maintaining updated vulnerability analyses of agency structures and facilities that are not regularly associated with hazard mitigation processes.",
+   "lang": "en",
+   "category": "Objective 2.2.Increase State emergency preparedness, response, and recovery by improving the State's ability to support emergency response and recovery operations.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339 0001) NOA Funds / Fish & Wildlife EMPG Funds UPR Project (4339 007) State Funds CDBG-MIT Funds - Planning",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "noaa",
+     "state",
+     "usfws"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PRPB; DNER; PREMB; UPR; PRDoH (Vivienda); Entity or Consultant that work it."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=381",
+    "page": 381,
+    "page_end": 381,
+    "printed_page": "337",
+    "source_locator": "Table 6-3, Action 2.2.12",
+    "quote": "Promote the importance of maintaining updated vulnerability analyses of agency structures and facilities that are not regularly associated with hazard mitigation processes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.13",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.13",
+   "type": "action",
+   "title": {
+    "en": "Assess the vulnerability of critical state facilities",
+    "es": "Evaluar la vulnerabilidad de las instalaciones estatales críticas",
+    "translated": "es"
+   },
+   "text": "Identify, evaluate, and estimate the vulnerability of critical state facilities to identified hazards, emphasizing flood, hurricane, landslide, and earthquake hazards, to identify mitigation alternatives (e.g., structural improvements or relocation) that reduce or eliminate the vulnerability of these facilities.",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339 0001) EMPG Funds State Funds CDBG-MIT Funds - Planning",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRDoH (Vivienda); State Agencies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=381",
+    "page": 381,
+    "page_end": 381,
+    "printed_page": "337",
+    "source_locator": "Table 6-3, Action 2.3.13",
+    "quote": "Identify, evaluate, and estimate the vulnerability of critical state facilities to identified hazards, emphasizing flood, hurricane, landslide, and earthquake hazards, to identify mitigation alternatives (e.g., structural improvements or relocation) that",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.14",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.14",
+   "type": "action",
+   "title": {
+    "en": "Keep vulnerability analyses of critical infrastructure (PRASA, PREPA, DTOP, telecom) up to date",
+    "es": "Mantener al día los análisis de vulnerabilidad de la infraestructura crítica (AAA, AEE, DTOP, telecomunicaciones)",
+    "translated": "es"
+   },
+   "text": "Promote the importance of maintaining updated vulnerability analyses of Puerto Rico's critical infrastructure, which are managed by the following agencies: PRASA, PREPA, DTOP, Telecommunications Bureau.",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds EMPG Funds State Funds CDBG-MIT Funds - Planning",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRDoH (Vivienda); State Agencies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "338",
+    "source_locator": "Table 6-3, Action 2.3.14",
+    "quote": "Promote the importance of maintaining updated vulnerability analyses of Puerto Rico's critical infrastructure, which are managed by the following agencies: PRASA, PREPA, DTOP, Telecommunications Bureau.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.15",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.15",
+   "type": "action",
+   "title": {
+    "en": "Share infrastructure vulnerability results and identify measures",
+    "es": "Compartir los resultados de vulnerabilidad de la infraestructura e identificar medidas",
+    "translated": "es"
+   },
+   "text": "Distribute the analysis results with agencies related to the planning process and mitigation and identify measures to mitigate critical infrastructure vulnerability.",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds CDBG-MIT Funds - Planning State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "338",
+    "source_locator": "Table 6-3, Action 2.3.15",
+    "quote": "Distribute the analysis results with agencies related to the planning process and mitigation and identify measures to mitigate critical infrastructure vulnerability.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.16",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.16",
+   "type": "project",
+   "title": {
+    "en": "Early warning system for dam failure",
+    "es": "Sistema de alerta temprana ante la rotura de represas",
+    "translated": "es"
+   },
+   "text": "Develop an Early Warning System to establish an alarm and notification system for the population of the area to be affected in a dam break or failure.",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339-012 Early Warning System) CDBG-MIT Funds EMPG Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA/Dam Safety Officer; PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "338",
+    "source_locator": "Table 6-3, Action 2.3.16",
+    "quote": "Develop an Early Warning System to establish an alarm and notification system for the population of the area to be affected in a dam break or failure.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.17",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.17",
+   "type": "action",
+   "title": {
+    "en": "Monitor dams with survey equipment when a risk of failure is found",
+    "es": "Vigilar represas con equipo de medición cuando se identifique riesgo de falla",
+    "translated": "es"
+   },
+   "text": "Monitor with survey equipment for reduction of operational levels when any potential risk of dam failure is identified.",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339-012) CDBG-MIT Funds EMPG Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA/Dam Safety Officer; PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "338",
+    "source_locator": "Table 6-3, Action 2.3.17",
+    "quote": "Monitor with survey equipment for reduction of operational levels when any potential risk of dam failure is identified.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.3.18",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.3.18",
+   "type": "action",
+   "title": {
+    "en": "24-hour surveillance plan at dams when a specific risk is found",
+    "es": "Plan de vigilancia de 24 horas en represas ante un riesgo específico",
+    "translated": "es"
+   },
+   "text": "Establish a 24-hour surveillance plan at the dam facilities or for as long as necessary if a specific risk is identified (e.g., caused by earthquakes).",
+   "lang": "en",
+   "category": "Objective 2.3. - Reduce the degree of vulnerability of critical and essential buildings and vital and critical state infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339-012 Early Warning System) CDBG-MIT Funds EMPG Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA/Dam Safety Officer; PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=382",
+    "page": 382,
+    "page_end": 382,
+    "printed_page": "338",
+    "source_locator": "Table 6-3, Action 2.3.18",
+    "quote": "Establish a 24-hour surveillance plan at the dam facilities or for as long as necessary if a specific risk is identified (e.g., caused by earthquakes).",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:2.4.19",
+   "plan": "pr_state_hmp_2021",
+   "code": "2.4.19",
+   "type": "project",
+   "title": {
+    "en": "Repair broken or obsolete water pipes to reduce water loss",
+    "es": "Reparar tuberías rotas u obsoletas para reducir la pérdida de agua",
+    "translated": "es"
+   },
+   "text": "Make improvements to obsolete, broken, or non-functioning infrastructure to reduce the amount of water lost annually due to broken pipes and damaged infrastructure.",
+   "lang": "en",
+   "category": "Objective 2.4. - Strengthen critical infrastructure.",
+   "goal": "Goal 2 - To achieve the rapid re-establishment of the State in case of disasters",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds(4339-012 Early Warning System ) CDBG-MIT Funds EMPG Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA; PREMB; PRDoH (Vivienda); LOCAL GOVERMENT"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=383",
+    "page": 383,
+    "page_end": 383,
+    "printed_page": "339",
+    "source_locator": "Table 6-3, Action 2.4.19",
+    "quote": "Make improvements to obsolete, broken, or non-functioning infrastructure to reduce the amount of water lost annually due to broken pipes and damaged infrastructure.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:3.1.20",
+   "plan": "pr_state_hmp_2021",
+   "code": "3.1.20",
+   "type": "action",
+   "title": {
+    "en": "Make hazard analysis a requirement in the review of public and private projects",
+    "es": "Exigir un análisis de peligros en la evaluación de proyectos públicos y privados",
+    "translated": "es"
+   },
+   "text": "Work with local government and state agencies related to the planning, evaluation, and approval process of projects to integrate hazard analysis as a requirement in the assessment of projects or developments, both public and private, to prevent them from affecting the vulnerability of the territory to specific hazards. Also, use the land use planning instruments stipulated in the PUT and POT as hazard mitigation mechanisms.",
+   "lang": "en",
+   "category": "Objective 3.1. - Use the land use instruments, rulings, laws, appropriate analysis tools, and preparation exercises available in different agencies, municipalities, or organizations to mitigate the identified dangers.",
+   "goal": "Goal 3 - Integrate risk mitigation and sustainable development into the foundation of land use planning initiatives.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds (Planning Funds and 4339 001 and 4339 002) CDBG-MIT Planning EMPG Funds State Funds State Agencies Web PRPB - GIS WEB Municipality Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "COR3; PREMB; PRPB; OGPe; PRDoH (Vivienda); Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=383",
+    "page": 383,
+    "page_end": 383,
+    "printed_page": "339",
+    "source_locator": "Table 6-3, Action 3.1.20",
+    "quote": "Work with local government and state agencies related to the planning, evaluation, and approval process of projects to integrate hazard analysis as a requirement in the assessment of projects or",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:3.1.21",
+   "plan": "pr_state_hmp_2021",
+   "code": "3.1.21",
+   "type": "program",
+   "title": {
+    "en": "Promote flood insurance in all communities exposed to flooding",
+    "es": "Promover el seguro de inundación en todas las comunidades expuestas",
+    "translated": "es"
+   },
+   "text": "Promote the acquisition of flood insurance in all communities exposed to flooding throughout the Island, from the NFIP coordinated by the PRPB's Flood Valley Administration and promote practices to mitigate flooding in these communities to reduce losses associated with this hazard.",
+   "lang": "en",
+   "category": "Objective 3.1. - Use the land use instruments, rulings, laws, appropriate analysis tools, and preparation exercises available in different agencies, municipalities, or organizations to mitigate the identified dangers.",
+   "goal": "Goal 3 - Integrate risk mitigation and sustainable development into the foundation of land use planning initiatives.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds NFIP Funds USACE Funds HMGP Funds CDBG-MIT Funds State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "fema_nfip",
+     "municipal",
+     "state",
+     "usace"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; PRPB; PRDoH (Vivienda); Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=383",
+    "page": 383,
+    "page_end": 383,
+    "printed_page": "339",
+    "source_locator": "Table 6-3, Action 3.1.21",
+    "quote": "Promote the acquisition of flood insurance in all communities exposed to flooding throughout the Island, from the NFIP coordinated by the PRPB's Flood Valley Administration and promote practices to mitigate",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:3.1.22",
+   "plan": "pr_state_hmp_2021",
+   "code": "3.1.22",
+   "type": "action",
+   "title": {
+    "en": "Promote the Land Use Plan's guidelines on hazard mitigation and climate adaptation",
+    "es": "Promover las guías del Plan de Uso de Terrenos sobre mitigación y adaptación al cambio climático",
+    "translated": "es"
+   },
+   "text": "Promote the Guidelines for the Mitigation of Hazards and Adaptation to Climate Change provided by the Puerto Rico Land Use Plan (PUT), complying with the PUT provision that indicates that any planning instrument submitted after its effective date must include measures to mitigate and adapt to climate change.",
+   "lang": "en",
+   "category": "Objective 3.1. - Use the land use instruments, rulings, laws, appropriate analysis tools, and preparation exercises available in different agencies, municipalities, or organizations to mitigate the identified dangers.",
+   "goal": "Goal 3 - Integrate risk mitigation and sustainable development into the foundation of land use planning initiatives.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds NFIP Funds USACE Funds HMGP Funds CDBG-MIT Funds State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "fema_nfip",
+     "municipal",
+     "state",
+     "usace"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; PRPB; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "340",
+    "source_locator": "Table 6-3, Action 3.1.22",
+    "quote": "Promote the Guidelines for the Mitigation of Hazards and Adaptation to Climate Change provided by the Puerto Rico Land Use Plan (PUT), complying with the PUT provision that indicates that",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.1.23",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.1.23",
+   "type": "action",
+   "title": {
+    "en": "Proper disposal of mixed disaster debris in sanitary landfills",
+    "es": "Disposición adecuada de escombros mixtos de desastres en rellenos sanitarios",
+    "translated": "es"
+   },
+   "text": "Proper disposal of comingled disaster debris in sanitary landfills.",
+   "lang": "en",
+   "category": "Objective 4.1 Incorporate mitigation measures to increase the useful life of landfills.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Funds CDBG-DR Funds CDBG-MIT State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_dr",
+     "cdbg_mit",
+     "epa",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; EPA; PRPB; PRDoH (Vivienda); Local Government (Municipalities) with landfills."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "340",
+    "source_locator": "Table 6-3, Action 4.1.23",
+    "quote": "Proper disposal of comingled disaster debris in sanitary landfills.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.1.24",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.1.24",
+   "type": "action",
+   "title": {
+    "en": "Reduce vegetative and soil debris at the source",
+    "es": "Reducir en su origen los escombros vegetativos y de suelo",
+    "translated": "es"
+   },
+   "text": "Source reduction of vegetative and soil debris.",
+   "lang": "en",
+   "category": "Objective 4.1 Incorporate mitigation measures to increase the useful life of landfills.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Funds FEMA-PPDR (Vegetative) Rural Development Grants State Funds CDBG-MIT Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "epa",
+     "fema_pdm",
+     "municipal",
+     "state",
+     "usda_rural_development"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "FEMA; DNER; AGRICULTURE; PRDoH"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "340",
+    "source_locator": "Table 6-3, Action 4.1.24",
+    "quote": "Source reduction of vegetative and soil debris.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.1.25",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.1.25",
+   "type": "program",
+   "title": {
+    "en": "Reuse and recycle building, vegetative and organic material",
+    "es": "Reutilizar y reciclar materiales de construcción, vegetativos y orgánicos",
+    "translated": "es"
+   },
+   "text": "Reuse and recycling of built environment, vegetative, and other organic material.",
+   "lang": "en",
+   "category": "Objective 4.1 Incorporate mitigation measures to increase the useful life of landfills.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Funds CDBG-MIT Rural Development Grants State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "epa",
+     "municipal",
+     "state",
+     "usda_rural_development"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; PRDoH (Vivienda); EPA; Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "340",
+    "source_locator": "Table 6-3, Action 4.1.25",
+    "quote": "Reuse and recycling of built environment, vegetative, and other organic material.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.1.26",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.1.26",
+   "type": "action",
+   "title": {
+    "en": "A disaster debris management plan for local governments",
+    "es": "Un plan de manejo de escombros de desastres para los gobiernos municipales",
+    "translated": "es"
+   },
+   "text": "Establish a disaster debris management plan for local governments.",
+   "lang": "en",
+   "category": "Objective 4.1 Incorporate mitigation measures to increase the useful life of landfills.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Funds CDBG-MIT Funds State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "epa",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; PRDoH (Vivienda); EPA; Local Government (Municipalities); PREMB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "341",
+    "source_locator": "Table 6-3, Action 4.1.26",
+    "quote": "Establish a disaster debris management plan for local governments.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.2.27",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.2.27",
+   "type": "program",
+   "title": {
+    "en": "Address illegal dumping to reduce flooding and landslides",
+    "es": "Atender los vertederos clandestinos para reducir inundaciones y deslizamientos",
+    "translated": "es"
+   },
+   "text": "Address illegal dumping through science to reduce impacts from flooding and landslides in Puerto Rico.",
+   "lang": "en",
+   "category": "Objective 4.2 Incentivize green infrastructure retrofits on existing developments and new construction.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Funds USACE Funds NFIP Funds CDBG Funds State Funds Municipalities Funds",
+    "programs": [
+     "epa",
+     "fema_nfip",
+     "municipal",
+     "state",
+     "usace"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; EPA; State and Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "341",
+    "source_locator": "Table 6-3, Action 4.2.27",
+    "quote": "Address illegal dumping through science to reduce impacts from flooding and landslides in Puerto Rico.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.3.28",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.3.28",
+   "type": "program",
+   "title": {
+    "en": "Assistance programs for renewable energy microgrids",
+    "es": "Programas de asistencia para microrredes de energía renovable",
+    "translated": "es"
+   },
+   "text": "Establish assistance programs to support the implementation of renewable energy/alternative energy microgrids.",
+   "lang": "en",
+   "category": "Objective 4.3 Encourage the use of renewable energy in new infrastructure developments.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds CDBG-MIT Funds EPA Funds State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "epa",
+     "fema_hmgp",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA; EPA; PRDoH (Vivienda); State and Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "341",
+    "source_locator": "Table 6-3, Action 4.3.28",
+    "quote": "Establish assistance programs to support the implementation of renewable energy/alternative energy microgrids.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:4.3.29",
+   "plan": "pr_state_hmp_2021",
+   "code": "4.3.29",
+   "type": "action",
+   "title": {
+    "en": "Workforce projections for healthy buildings, renewables, efficiency and debris work",
+    "es": "Proyecciones de la fuerza laboral para edificios saludables, renovables, eficiencia y manejo de escombros",
+    "translated": "es"
+   },
+   "text": "Workforce projections for the deployment of healthy buildings, energy renewables, energy efficiency, demolition, and debris handling and processing activities.",
+   "lang": "en",
+   "category": "Objective 4.3 Encourage the use of renewable energy in new infrastructure developments.",
+   "goal": "Goal 4 - Preserve, enhance, and restore aspects of the natural environment that are beneficial for risk mitigation.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available HMGP Funds PPDR Funds CDBG-MIT Funds State Funds Municipalities Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA; EPA; PR Labor Department; DDEC; State and Local Government (Municipalities)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "341",
+    "source_locator": "Table 6-3, Action 4.3.29",
+    "quote": "Workforce projections for the deployment of healthy buildings, energy renewables, energy efficiency, demolition, and debris handling and processing activities.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.1.30",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.1.30",
+   "type": "program",
+   "title": {
+    "en": "Train municipios and CERT teams for evacuation drills after oil or chemical releases",
+    "es": "Capacitar a municipios y equipos CERT en simulacros de desalojo tras derrames de petróleo o químicos",
+    "translated": "es"
+   },
+   "text": "Capacity building for Municipalities and Community Emergency Response Team (CERT) preparedness to design and implement drills for community evacuation plans after possible release of oil and chemicals after disasters.",
+   "lang": "en",
+   "category": "Objective 5.1. Develop effective educational programs that focus on increasing the public's knowledge of the hazards and their associated risks.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds State Funds",
+    "programs": [
+     "fema_empg",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuous",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; OMME; DNER"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": "342",
+    "source_locator": "Table 6-3, Action 5.1.30",
+    "quote": "Capacity building for Municipalities and Community Emergency Response Team (CERT) preparedness to design and implement drills for community evacuation plans after possible release of oil and chemicals after disasters.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.2.31",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.2.31",
+   "type": "action",
+   "title": {
+    "en": "Bring hazard mitigation into architecture, engineering and planning curricula",
+    "es": "Incluir la mitigación de peligros en los currículos de arquitectura, ingeniería y planificación",
+    "translated": "es"
+   },
+   "text": "Coordinate educational institutions' efforts to incorporate natural and technological hazard mitigation issues into architecture, engineering, and planning curricula.",
+   "lang": "en",
+   "category": "Objective 5.2 Increase the general population's knowledge and understanding of the natural hazards/risks that threaten Puerto Rico and the appropriate risk mitigation elements to counteract their effects.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds HMGP Funds (Initiative & Planning) Educational Funds CDBG-MIT Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2-3 years after approval of the PRSNHMP.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; COR3; Academia"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": "342",
+    "source_locator": "Table 6-3, Action 5.2.31",
+    "quote": "Coordinate educational institutions' efforts to incorporate natural and technological hazard mitigation issues into architecture, engineering, and planning curricula.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.2.32",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.2.32",
+   "type": "action",
+   "title": {
+    "en": "Model house plans that resist wind, landslides and earthquakes",
+    "es": "Planos modelo de viviendas resistentes a vientos, deslizamientos y terremotos",
+    "translated": "es"
+   },
+   "text": "Prepare and distribute simple model building plans for single-family homes that incorporate protection measures against high winds, landslides, and earthquakes, and promote the importance of including these home construction measures.",
+   "lang": "en",
+   "category": "Objective 5.2 Increase the general population's knowledge and understanding of the natural hazards/risks that threaten Puerto Rico and the appropriate risk mitigation elements to counteract their effects.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "Marked (*): partially or not completed in the 2016 plan and carried into this update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds Earthquake Funds HMGp Funds (Initiative & Planning) CDBG Funds State Funds Municipalities Funds",
+    "programs": [
+     "earthquake_program",
+     "fema_empg",
+     "fema_hmgp",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "1-2 years after approval of the PRSNHMP.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; COR3; PRPB"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": "342",
+    "source_locator": "Table 6-3, Action 5.2.32",
+    "quote": "Prepare and distribute simple model building plans for single-family homes that incorporate protection measures against high winds, landslides, and earthquakes, and promote the importance of including these home construction measures.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.3.33",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.3.33",
+   "type": "program",
+   "title": {
+    "en": "Encourage property and flood insurance in communities",
+    "es": "Fomentar el seguro de propiedad y de inundación en las comunidades",
+    "translated": "es"
+   },
+   "text": "Orient and encourage the community to obtain property insurance, flood insurance (property and contents), and insurance against other possible disasters.",
+   "lang": "en",
+   "category": "Objective 5.3 Enhance the capacity building at the community level to ensure the efficient management of the water resources.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available NFIP Funds EMPG Funds HMGP Funds(planning) CDBG-MIT State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "fema_nfip",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; PRDoH (Vivienda); Local Government; Non Profit Agencies"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "343",
+    "source_locator": "Table 6-3, Action 5.3.33",
+    "quote": "Orient and encourage the community to obtain property insurance, flood insurance (property and contents), and insurance against other possible disasters.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.3.34",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.3.34",
+   "type": "program",
+   "title": {
+    "en": "A circuit rider program for community water systems",
+    "es": "Un programa de asistencia itinerante para sistemas comunitarios de agua",
+    "translated": "es"
+   },
+   "text": "Establish a local circuit rider program to build technical, managerial, and financial capacity at self-serve community water systems to support the long-term resilience of drinking water service in rural communities.",
+   "lang": "en",
+   "category": "Objective 5.3 Enhance the capacity building at the community level to ensure the efficient management of the water resources.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA competitive funds CDBG funds CDBG-MIT",
+    "programs": [
+     "cdbg_mit",
+     "epa"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "1-2 years after approval of the PRSNHMP.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; EPA; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "343",
+    "source_locator": "Table 6-3, Action 5.3.34",
+    "quote": "Establish a local circuit rider program to build technical, managerial, and financial capacity at self-serve community water systems to support the long-term resilience of drinking water service in rural communities.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:5.3.35",
+   "plan": "pr_state_hmp_2021",
+   "code": "5.3.35",
+   "type": "action",
+   "title": {
+    "en": "Water management districts or compacts for septic system resilience",
+    "es": "Distritos o acuerdos de manejo de agua para la resiliencia de los pozos sépticos",
+    "translated": "es"
+   },
+   "text": "Create effective water management districts, inter-jurisdictional commissions, compacts, or other approaches to build the resilience of septic systems in communities.",
+   "lang": "en",
+   "category": "Objective 5.3 Enhance the capacity building at the community level to ensure the efficient management of the water resources.",
+   "goal": "Goal 5- Create organized and disaster-resistant communities.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EPA Competitive Funds CDBG Funds CDBG-MIT State Funds",
+    "programs": [
+     "cdbg_mit",
+     "epa",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "1-2 years after approval of the PRSNHMP.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; EPA; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "343",
+    "source_locator": "Table 6-3, Action 5.3.35",
+    "quote": "Create effective water management districts, inter-jurisdictional commissions, compacts, or other approaches to build the resilience of septic systems in communities.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.1.36",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.1.36",
+   "type": "action",
+   "title": {
+    "en": "Databases for each natural or human-made risk",
+    "es": "Bases de datos para cada riesgo natural o antropogénico",
+    "translated": "es"
+   },
+   "text": "Create databases that specialize in each natural and/or anthropogenic risk to speed up the analysis processes and ensure their quality.",
+   "lang": "en",
+   "category": "Objective 6.1 - Centralization of the data generated to address information gaps in searching, using, and analyzing data and tools for risk management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "EMPG Funds CDBG-MIT Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; COR3; PRDoH (Vivienda); Entity or Consultant that work it."
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "343",
+    "source_locator": "Table 6-3, Action 6.1.36",
+    "quote": "Create databases that specialize in each natural and/or anthropogenic risk to speed up the analysis processes and ensure their quality.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.1.37",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.1.37",
+   "type": "action",
+   "title": {
+    "en": "Update the water resources status database",
+    "es": "Actualizar la base de datos del estado de los recursos de agua",
+    "translated": "es"
+   },
+   "text": "Update the water resources status database to ensure that all available information is correct.",
+   "lang": "en",
+   "category": "Objective 6.1 - Centralization of the data generated to address information gaps in searching, using, and analyzing data and tools for risk management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds CDBG-MIT State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREPA; EPA; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.1.37",
+    "quote": "Update the water resources status database to ensure that all available information is correct.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.1.38",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.1.38",
+   "type": "action",
+   "title": {
+    "en": "Metadata for the data used in the risk analysis",
+    "es": "Metadatos para los datos del análisis de riesgo",
+    "translated": "es"
+   },
+   "text": "Create metadata of the data used in the risk analysis to validate its legitimacy and recognize its nature.",
+   "lang": "en",
+   "category": "Objective 6.1 - Centralization of the data generated to address information gaps in searching, using, and analyzing data and tools for risk management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds CDBG-MIT State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "DNER; AGRICULTURE; PRPB; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.1.38",
+    "quote": "Create metadata of the data used in the risk analysis to validate its legitimacy and recognize its nature.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.1.39",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.1.39",
+   "type": "action",
+   "title": {
+    "en": "New information on the effects of the 2019-2020 southwest earthquakes",
+    "es": "Nueva información sobre los efectos de los terremotos del suroeste de 2019-2020",
+    "translated": "es"
+   },
+   "text": "Create new sources of information that consider the effects of the severe seismic activity in late 2019 and early 2020 in the southwestern area of Puerto Rico.",
+   "lang": "en",
+   "category": "Objective 6.1 - Centralization of the data generated to address information gaps in searching, using, and analyzing data and tools for risk management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds Earthquake Funds HMGP Funds CDBG-MIT Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "earthquake_program",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; COR3; PRDoH (Vivienda); PR Seismic Network"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.1.39",
+    "quote": "Create new sources of information that consider the effects of the severe seismic activity in late 2019 and early 2020 in the southwestern area of Puerto Rico.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.1.40",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.1.40",
+   "type": "action",
+   "title": {
+    "en": "A GIS layer of regulated environmental facilities",
+    "es": "Una capa SIG de instalaciones ambientales reguladas",
+    "translated": "es"
+   },
+   "text": "Establish a GIS database/mapping layer to inventory formal facility locations (Environmental Regulated Facilities.",
+   "lang": "en",
+   "category": "Objective 6.1 - Centralization of the data generated to address information gaps in searching, using, and analyzing data and tools for risk management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds HMGP Funds(4339-001) CDBG_MIT Funds State Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; PRPB; PR Seismic Network; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.1.40",
+    "quote": "Establish a GIS database/mapping layer to inventory formal facility locations (Environmental Regulated Facilities.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.2.41",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.2.41",
+   "type": "action",
+   "title": {
+    "en": "Require metadata and raw data from GIS contractors",
+    "es": "Exigir metadatos y datos crudos a los contratistas de SIG",
+    "translated": "es"
+   },
+   "text": "Require that all organizations and contractors in charge of generating information under the geographic information system must contain metadata (and raw data) with specific fields.",
+   "lang": "en",
+   "category": "Objective 6.2 - Creation and establishment of public policy mechanisms to promote public funds' administrative transparency and management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds HMGP Funds(4339-001) CDBG-MIT Funds",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMB; PRPB; PRDoH (Vivienda); Private Contractor"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.2.41",
+    "quote": "Require that all organizations and contractors in charge of generating information under the geographic information system must contain metadata (and raw data) with specific fields.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "pr_state_hmp_2021:6.2.42",
+   "plan": "pr_state_hmp_2021",
+   "code": "6.2.42",
+   "type": "action",
+   "title": {
+    "en": "Identify funds to keep hazard research going",
+    "es": "Identificar fondos para dar continuidad a la investigación de peligros",
+    "translated": "es"
+   },
+   "text": "Identify funds and establish the necessary mechanisms to guarantee continuity in research and determine changes in the sequences of natural events' impacts.",
+   "lang": "en",
+   "category": "Objective 6.2 - Creation and establishment of public policy mechanisms to promote public funds' administrative transparency and management.",
+   "goal": "Goal 6 – Reduce uncertainty and distrust in data analysis processes for the development of mitigation plans.",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_of": "2021-08",
+    "as_stated": "New or continuing action of the 2021 update."
+   },
+   "cost": {
+    "usd": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "According to the available EMPG Funds CDBG-MIT Funds HMGP Funds(Planning) State Funds o",
+    "programs": [
+     "cdbg_mit",
+     "fema_empg",
+     "fema_hmgp",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "PREMA; COR3; PRDoH (Vivienda)"
+   },
+   "places": [
+    {
+     "level": "island",
+     "geoid": "72",
+     "name": "Puerto Rico",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/DSP/Avisos%20Publicos/2021%20PR%20State%20Hazard%20Mitigation%20Plan%20Aug%202021.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "344",
+    "source_locator": "Table 6-3, Action 6.2.42",
+    "quote": "Identify funds and establish the necessary mechanisms to guarantee continuity in research and determine changes in the sequences of natural events' impacts.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_state_hmp.py",
+    "date": "2026-12-18",
+    "note": "Sideways table cells read with pdfplumber; titles and kinds added by Claude (AI) from the plan's own words. Table 6-3 gives no cost and no priority level for each action."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "ee66e63c18c9011516e76a0448dc2fb017ab735c407cad7ba674e6139da664e3",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

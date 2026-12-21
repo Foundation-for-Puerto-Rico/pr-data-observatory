@@ -38,6 +38,7 @@
     ] },
     { id: 'economy', en: 'Economy', es: 'Economía', icon: 'work', rows: [
       { id: 'lyTractIncome', domain: 'economy', also: ['population'], key: 'tractincome', en: 'Income, poverty and work (census tracts)', es: 'Ingreso, pobreza y trabajo (sectores censales)', src: { en: 'Census ACS', es: 'Censo, ACS' }, views: B },   // decision 136, E1 and E2 (tract_layers.py)
+      { id: 'lyBusinesses', domain: 'economy', key: 'businesses', en: 'Businesses per km² (hexagons)', es: 'Negocios por km² (hexágonos)', src: 'Overture Maps', views: B },   // businesses_hex.py (decision 136, E7)
       { id: 'lyOz', domain: 'economy', also: ['communities', 'public-money'], key: 'oz', en: 'Opportunity Zones 2.0', es: 'Zonas de Oportunidad 2.0', src: { en: 'US Treasury', es: 'Tesoro de EE. UU.' }, views: B },
       { id: 'lyNmtcTracts', domain: 'economy', also: ['communities', 'public-money'], key: 'nmtctracts', en: 'Low-income community tracts (New Markets Tax Credit)', es: 'Sectores de comunidades de bajos ingresos (Crédito Contributivo por Nuevos Mercados)', src: 'CDFI Fund', views: B },   // program_areas.py (decision 136)
     ] },
@@ -91,18 +92,23 @@
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
+      { id: 'lyAir', domain: 'hazards', also: ['health', 'environment'], key: 'air', en: 'Air quality monitors', es: 'Monitores de calidad del aire', src: 'EPA', views: B },   // air_quality.py (wanted row air-quality)
+      { id: 'lyTides', domain: 'hazards', also: ['environment'], key: 'tides', en: 'Tide gauges', es: 'Mareógrafos', src: 'NOAA', views: B },   // tide_gauges.py (wanted row tides)
       { id: 'lyQuakes', domain: 'hazards', key: 'quakes', en: 'Earthquakes', es: 'Sismos', src: 'USGS', views: B },
       { id: 'lyShaking', domain: 'hazards', key: 'shaking', en: 'Shaking of the strongest earthquakes', es: 'Sacudida de los sismos más fuertes', src: 'USGS', views: B },
     ] },
     { id: 'infrastructure', en: 'Infrastructure and mobility', es: 'Infraestructura y movilidad', icon: 'commute', rows: [
       { head: { en: 'Communications', es: 'Comunicaciones' } },
       { id: 'lyBroadband', domain: 'infrastructure', also: ['economy'], key: 'broadband', en: 'Broadband gaps (FCC hexagons)', es: 'Brechas de banda ancha (hexágonos de la FCC)', src: 'FCC', views: B },
+      { id: 'lyTowers', domain: 'infrastructure', key: 'towers', en: 'Antenna towers', es: 'Torres de antenas', src: 'FCC', views: B },   // antenna_towers.py (wanted row towers)
       { head: { en: 'Energy', es: 'Energía' } },
       { id: 'lyPowerLines', domain: 'infrastructure.energy', also: ['hazards'], key: 'powerlines', en: 'Transmission lines', es: 'Líneas de transmisión', src: OSM, views: B },
       { id: 'lyPlants', domain: 'infrastructure.energy', also: ['environment'], key: 'plants', en: 'Power plants', es: 'Plantas de energía', src: 'EIA', views: B },
+      { id: 'lyTurbines', domain: 'infrastructure.energy', also: ['environment'], key: 'turbines', en: 'Wind turbines', es: 'Turbinas de viento', src: 'USWTDB', views: B },   // wind_turbines.py (wanted row uswtdb)
       { head: { en: 'Mobility and transit', es: 'Movilidad y transporte' } },
       { id: 'lyRoutes', domain: 'infrastructure.mobility', key: 'routes', en: 'Transit routes', es: 'Rutas de transporte colectivo', src: { en: 'ATI, municipal systems, OpenStreetMap', es: 'ATI, sistemas municipales, OpenStreetMap' }, views: B },
       { id: 'lyFprRoutes', domain: 'infrastructure.mobility', key: 'fprroutes', en: 'Municipal routes mapped by FPR', es: 'Rutas municipales trazadas por FPR', src: 'FPR', views: B },
+      { id: 'lyNtmStops', domain: 'infrastructure.mobility', key: 'ntmstops', en: 'Municipal bus stops without a timetable', es: 'Paradas municipales sin horario', src: { en: 'National Transit Map', es: 'National Transit Map' }, views: B },   // ntm_stops.py (wanted row ntm-stops)
       { id: 'lyPublicos', domain: 'infrastructure.mobility', key: 'publicos', en: 'Público routes (2020 list)', es: 'Rutas de públicos (lista de 2020)', src: { en: 'Instituto de Estadísticas, ACT', es: 'Instituto de Estadísticas, ACT' }, views: B },
       { id: 'lyTraffic', domain: 'infrastructure.mobility', key: 'traffic', en: 'Traffic on the main roads', es: 'Tránsito en las carreteras principales', src: 'FHWA HPMS', views: B },
       { id: 'lyCommute', domain: 'infrastructure.mobility', also: ['population'], key: 'commute', en: 'Workers on the roads (estimate)', es: 'Trabajadores en las carreteras (estimado)', src: 'FPR, Census Bureau', views: B },

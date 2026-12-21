@@ -68,7 +68,7 @@ function ecRender() {
   ecStepDrop();   // Layer by layer: a changed stack ends it
   E.gridClasses(EC.layers);   // two shaded datasets: groups of the year shown, unless chosen
   if (EC.ix) ecIxApply(EC.ix, false);   // the composite follows the year control: its inputs are read again
-  ecEval(); ecRenderMap(); ecRenderLegend(); ecRenderLayers(); ecSyncBrowse(); ecRenderBench(); if (EC.side) ecSideDraw(); ecWriteHash();
+  ecEval(); ecRenderMap(); ecRenderLegend(); ecRenderLayers(); ecRenderSources(); ecSyncBrowse(); ecRenderBench(); if (EC.side) ecSideDraw(); ecWriteHash();
   const n = EC.layers.length, s = $('#ecStatus'); if (s) s.textContent = n ? Tn(n, '{n} layer on the map', '{n} layers on the map') : T('No layers on the map');
   Core.activelayers.changed();   // the "layers on" chip
   document.body.classList.toggle('econ-on', EC.layers.some(l => l.visible)); document.body.classList.toggle('econ-fill', EC.layers.some(l => l.visible && l.mode === 'fill')); document.body.classList.toggle('econ-active', ecClaims());
@@ -351,7 +351,7 @@ function ecSkeleton() {
 }
 function ecRenderPresets() {
   // the Analysis tab's ready-made views: every dataset shaded, as the Map Gallery's (decision 133, step 1; the same choices, docs/adding-data.md "presets" and tests/presets.test.js)
-  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'fill', { norm: 'per1000' }]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }]], ['lyCommute']], [T('Long commutes'), [['commute_45plus_pct', 'fill', {}], ['workers_16plus', 'fill', { norm: 'per1000' }]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Tourism economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }]], ['lyPlaces']]];   // the visitor economy last, as everywhere
+  const P = [[T('Jobs and pay'), [['qcew_avg_pay', 'fill', {}], ['qcew_jobs', 'fill', { norm: 'per1000' }]]], [T('Poverty and unemployment'), [['poverty_pct', 'fill', {}], ['laus_unemp_rate', 'fill', {}]]], [T('Home and work'), [['daytime_change_pct', 'fill', { ramp: 'purple' }]], ['lyCommute']], [T('Long commutes'), [['commute_45plus_pct', 'fill', {}], ['workers_16plus', 'fill', { norm: 'per1000' }]]], [T('Public money'), [['fed_awards_total', 'fill', { norm: 'perCapita' }]]], [T('Government and self-employment'), [['gov_job_share_pct', 'fill', {}], ['self_employed_pct', 'fill', {}]]], [T('Visitor economy'), [['tourism_jobs', 'fill', { norm: 'shareJobs' }]], ['lyPlaces']]];   // the visitor economy last, as everywhere
   $('#ecPresets').innerHTML = P.map((p, i) => `<button type="button" class="chip" data-preset="${i}" style="background:#BDE0F2;color:#205D7B">${esc(p[0])}</button>`).join('');
   $('#ecPresets').onclick = e => { const b = e.target.closest('[data-preset]'); if (!b) return; const p = P[+b.dataset.preset]; ecIxApply(null); EC.layers = []; p[1].forEach(([k, m, o]) => { if (EC.V[k]) ecAdd(k, m, o); }); ecSetContext(p[2] || []); ecRender(); toast(Tn(EC.layers.length, '{name}: {n} layer. Click the map to see them all at a place.', '{name}: {n} layers. Click the map to see them all at a place.', { name: p[0] }), 5000); };
 }
@@ -420,9 +420,18 @@ function ecContextSync() {
   document.querySelectorAll('#ecContext [data-proxy]').forEach(c => { const el = $('#' + c.dataset.proxy); if (el) c.checked = el.checked; });
   if (typeof Facilities !== 'undefined' && Facilities.commute) Facilities.commute.tool();   // the workers-on-the-roads picker under the list (js/facilities.js), when that layer is on
 }
-function ecRenderSources() {
-  const used = new Set(); Object.values(EC.V).forEach(v => (v.sources || []).forEach(s => used.add(s)));
-  $('#ecSources').innerHTML = [...used].map(id => EC.sources[id]).filter(Boolean).map(s => `<div class="src"><b>${esc(s.name)}</b><span>${esc(s.license || '')}</span><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>${(s.extra || []).map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join('')}</div>`).join('');
+function ecRenderSources() {   // one short line per dataset on the map: its source, the year shown and a link to its entry in the data dictionary, which holds the full sources, licenses and how to cite (2026-12-19: the full list of every source was too much for the panel)
+  const box = $('#ecSources'); if (!box) return;
+  const seen = new Set();
+  const rows = EC.layers.filter(L => EC.V[L.key] && !seen.has(L.key) && seen.add(L.key)).map(L => {
+    const v = EC.V[L.key], ev = EC.eval && EC.eval[L.id], id = E.dictId(L.key);
+    const names = [...new Set((v.sources || []).map(s => EC.sources[s]).filter(Boolean).map(s => s.name))].join('; ');
+    const year = ev && ev.y != null ? E.period(v, ev.y) : '';
+    const what = [names, year].filter(Boolean).join(', ');
+    return `<div class="ec-src"><b>${esc(T(v.label))}</b>${what ? ': ' + esc(what) : ''}${id ? ` · <a href="dictionary.html#${esc(id)}">${esc(T('Dictionary entry'))}</a>` : ''}</div>`;
+  });
+  box.innerHTML = rows.length ? rows.join('') + `<div class="note">${Th('Licenses and how to cite each source are in the <a href="dictionary.html">data dictionary</a>.')}</div>`
+    : `<div class="note">${Th('The source of each layer on the map shows here. The sources, licenses and how to cite every dataset are in the <a href="dictionary.html">data dictionary</a>.')}</div>`;
 }
 function ecInitYear() {
   const ys = ecYears(), max = ys[ys.length - 1], min = ys[0];

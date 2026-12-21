@@ -15,6 +15,8 @@ const T = Core.text.T;
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'profile.js'), 'utf8');
 const FIRST = JSON.parse(src.match(/const FIRST = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));
+const LEFT_OUT = JSON.parse(src.match(/const LEFT_OUT = (\[[^\]]*\]);/)[1].replace(/'/g, '"'));   // files the profile never fetches
+const ALL = Core.datasets.FILES.map(f => f.name).filter(n => !LEFT_OUT.includes(n));
 const page = new Function('P', 'Core', 'T', src.slice(src.indexOf('const E = () => P.E;'), src.indexOf('function spark(')) + '\nreturn { rowOf, peersOf };');
 
 function profile(names) {   // what profLoad() and profRest() set up, with the files named
@@ -41,7 +43,7 @@ test('FIRST names files of js/core/datasets.js, with every required one', () => 
 });
 
 test('the first field and the similar municipios are the same with the first files as with every file, for each municipio', () => {
-  const part = profile(FIRST), full = profile(Core.datasets.FILES.map(f => f.name)), pr = full.P.E.geo.pr;
+  const part = profile(FIRST), full = profile(ALL), pr = full.P.E.geo.pr;
   assert.deepStrictEqual(part.P.E.geo.names, full.P.E.geo.names);
   for (let i = 0; i < pr; i++) {
     const name = full.P.E.geo.names[i], a = firstField(part, i), b = firstField(full, i);
@@ -53,7 +55,7 @@ test('the first field and the similar municipios are the same with the first fil
 });
 
 test('a municipio with no value in the latest year of a dataset gets its own latest year, and the rank is of that year', () => {
-  const p = profile(Core.datasets.FILES.map(f => f.name)), X = p.P.E, pr = X.geo.pr;
+  const p = profile(ALL), X = p.P.E, pr = X.geo.pr;
   let older = 0;
   for (const v of X.list().filter(v => /^muni_/.test(v.key))) {
     const last = X.values(v.key, {});
@@ -72,7 +74,7 @@ test('a municipio with no value in the latest year of a dataset gets its own lat
 });
 
 test('only the Comptroller series (muni_*) fall back to an older year; every other row is of its dataset\'s latest year', () => {
-  const p = profile(Core.datasets.FILES.map(f => f.name)), X = p.P.E, pr = X.geo.pr;
+  const p = profile(ALL), X = p.P.E, pr = X.geo.pr;
   let rows = 0;
   for (const v of X.list().filter(v => !/^muni_/.test(v.key) && !v.static)) {
     const last = X.values(v.key, {}); if (!last) continue;

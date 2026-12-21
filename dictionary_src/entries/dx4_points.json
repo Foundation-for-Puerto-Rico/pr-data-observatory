@@ -1,0 +1,308 @@
+[
+  {
+    "id": "layers.tide_gauges",
+    "name": "Tide gauges (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "environment"
+    ],
+    "group": "Tide gauges",
+    "plain": "A map layer of the stations where NOAA measures the level of the sea around Puerto Rico, with a link to each station's live readings.",
+    "definition": "tide_gauges.geojson: one point per NOAA water-level station in Puerto Rico (13 in Snapshot 2026-12) with id (NOAA station id), name, municipio and geoid (its 5-digit Census code), k (T: NOAA predicts tides there; W: water level only) and est (year established). Its notes give the counts.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "Stations are added rarely. The build checks NOAA's count of water-level stations every 90 days (refresh unit tide_gauges)."
+    },
+    "method": "tide_gauges.py reads NOAA CO-OPS's list of water-level stations and each one's details, keeps those in Puerto Rico, and places each in the municipio whose 2020 Census outline holds it, or the nearest one for a gauge at sea. The 2D map and the 3D view draw it from core/facilities.js, with a legend and a pop-up that links to NOAA's page for the station.",
+    "sources": [
+      "noaa_coops",
+      "census_tiger"
+    ],
+    "source_detail": "NOAA CO-OPS metadata API, https://api.tidesandcurrents.noaa.gov/mdapi/prod/webapi/stations.json?type=waterlevels, read 2026-12-19.",
+    "how_to_read": "13 stations. Seven have tide predictions and long records: Magueyes Island in Lajas (since 1954), San Juan (1962), Fajardo (1964), Mayagüez (1975), Culebra, Esperanza in Vieques (2005) and Mona Island (2006). Six were added from 2022 to 2023 and measure water level only. Click a station for the link to its readings now.",
+    "caveats": [
+      "The map shows where the gauges are; the readings are on NOAA's pages, not in the observatory's file.",
+      "A gauge measures the sea at one place. A storm surge can be higher or lower a few kilometers away.",
+      "The newer stations have too short a record for tide predictions or a sea-level trend."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "tide_gauges.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Hazards",
+          "href": "index.html#l=tides"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "tide gauges",
+        "sea level stations",
+        "water level stations",
+        "tides"
+      ],
+      "es": [
+        "mareografos",
+        "estaciones de nivel del mar",
+        "mareas"
+      ]
+    }
+  },
+  {
+    "id": "layers.antenna_towers",
+    "name": "Antenna towers (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "infrastructure",
+    "domains": [
+      "infrastructure"
+    ],
+    "group": "Antenna towers",
+    "plain": "A map layer of the antenna towers and other antenna structures registered with the FCC and built, colored by the kind of structure.",
+    "definition": "antenna_towers.geojson: one point per constructed structure of the FCC's Antenna Structure Registration in Puerto Rico (768 in Snapshot 2026-12) with reg (registration number), municipio and geoid (its 5-digit Census code), type (monopole, lattice, guyed, tower, building, other) and code (the FCC's structure type), h (height above the ground, m), elev (ground elevation, m) and built (year). Its notes give the counts by type and municipio.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "The FCC remakes its file every week. The build checks its date every 90 days (refresh unit antenna_towers)."
+    },
+    "method": "antenna_towers.py reads the FCC's weekly full extract of the ASR, keeps the current registrations in Puerto Rico whose status is Constructed and not dismantled, takes each one's coordinates from the CO table, groups the FCC's structure codes into six classes and places each in the municipio whose 2020 Census outline holds it. It never reads the table of owners and contacts, and blanks the signer's name and the site's address before it caches anything.",
+    "sources": [
+      "fcc_asr",
+      "census_tiger"
+    ],
+    "source_detail": "FCC Antenna Structure Registration, weekly full extract https://data.fcc.gov/download/pub/uls/complete/r_tower.zip (file of 2026-12-13), read 2026-12-19.",
+    "how_to_read": "768 structures: 308 towers whose kind the registration does not give, 161 monopoles, 153 lattice towers, 43 on buildings, 15 guyed towers and 88 poles, masts and others. Half are taller than 58 m; the tallest is 333 m. Click a structure for its height, ground elevation and year built.",
+    "caveats": [
+      "Only structures taller than 200 feet (61 m), or near an airport, must be registered, so many small cell sites on rooftops and poles are missing.",
+      "A tower is not coverage: what it serves depends on the antennas on it, which this file does not describe.",
+      "Owners, contacts and addresses are not published."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "antenna_towers.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Infrastructure and mobility",
+          "href": "index.html#l=towers"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "antenna towers",
+        "cell towers",
+        "communication towers",
+        "radio towers"
+      ],
+      "es": [
+        "torres de antenas",
+        "torres de celulares",
+        "torres de comunicacion",
+        "antenas"
+      ]
+    }
+  },
+  {
+    "id": "layers.wind_turbines",
+    "name": "Wind turbines (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "infrastructure.energy",
+    "domains": [
+      "infrastructure.energy",
+      "environment"
+    ],
+    "group": "Wind turbines",
+    "plain": "A map layer of every wind turbine in Puerto Rico, with its project, capacity and size.",
+    "definition": "wind_turbines.geojson: one point per turbine of the US Wind Turbine Database in Puerto Rico (63 in Snapshot 2026-12) with id (USWTDB case id), project, municipio and geoid (its 5-digit Census code), year (project online), kw (rated capacity), hh (hub height, m), rd (rotor diameter, m), th (height to the blade tip, m), maker, model, ptn and pmw (the project's turbines and MW), loc (location confidence, 1 to 3), img (date of the image checked) and retro and retro_yr (repowering). Its notes give the projects.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "USWTDB publishes a release about every quarter. The build checks the list of Puerto Rico turbines every 30 days (refresh unit wind_turbines)."
+    },
+    "method": "wind_turbines.py reads the USWTDB API for Puerto Rico and places each turbine in the municipio whose 2020 Census outline holds it. The 2D map and the 3D view draw it from core/facilities.js, with a pop-up.",
+    "sources": [
+      "usgs_uswtdb",
+      "census_tiger"
+    ],
+    "source_detail": "US Wind Turbine Database API, https://energy.usgs.gov/api/uswtdb/v1/turbines?t_state=eq.PR (release V9_1_20260928), read 2026-12-19.",
+    "how_to_read": "63 turbines in 5 projects, 128.5 MW: Santa Isabel (44 turbines, 101.2 MW), Punta Lima in Naguabo (13, 26 MW, repowered in 2024), Fort Buchanan in Guaynabo (3), Bacardí in Cataño (2) and one in San Juan whose project is not known. Click a turbine for its capacity, hub height, rotor and maker.",
+    "caveats": [
+      "Capacity is what a turbine can produce in a strong wind, not what it produces. EIA-923 reports what the wind plants generate.",
+      "Small turbines on homes and businesses are mostly not in the database."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "wind_turbines.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Infrastructure and mobility",
+          "href": "index.html#l=turbines"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "wind turbines",
+        "wind farms",
+        "wind power"
+      ],
+      "es": [
+        "turbinas de viento",
+        "molinos de viento",
+        "parques eolicos",
+        "energia eolica"
+      ]
+    }
+  },
+  {
+    "id": "layers.air_monitors",
+    "name": "Air quality monitors (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "hazards",
+    "domains": [
+      "hazards",
+      "health",
+      "environment"
+    ],
+    "group": "Air quality monitors",
+    "plain": "A map layer of the places where air pollution is measured in Puerto Rico, with each one's latest yearly figures and how many days its municipio's air was good, moderate or unhealthy.",
+    "definition": "air_monitors.geojson: one point per EPA monitoring site in Puerto Rico that reported a criteria pollutant in 2021-2025 (16 in Snapshot 2026-12) with id (AQS site id), municipio and geoid, pol (pollutants measured in its last year), last (that year), c (pm25, so2 or other: the map's color), pm25 with pm25y and pm25ok (yearly mean of PM2.5 in µg/m³ by the 2024 annual standard, its year, 1 when the year is complete), so2 with so2y and so2ok (99th percentile of the daily highest hour of SO2 in ppb), and the municipio's AQI days in its latest year: aqiy, days, good, mod, usg. Its notes give the counts.",
+    "geography": "Puerto Rico",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2021,
+      "last": 2025,
+      "frequency": "EPA regenerates the yearly files about twice a year. The build looks for a new year every 30 days (refresh unit air_quality)."
+    },
+    "method": "air_quality.py downloads EPA AirData's annual_conc_by_monitor and annual_aqi_by_county files for the last five whole years, keeps the Puerto Rico rows of the criteria pollutants without exceptional events (or with them excluded), and places each site in the municipio whose 2020 Census outline holds it. For PM2.5 and SO2 it keeps the latest year, a complete monitor before an incomplete one. The 2D map and the 3D view draw it from core/facilities.js, with a legend and a pop-up.",
+    "sources": [
+      "epa_airdata",
+      "census_tiger"
+    ],
+    "source_detail": "EPA AirData pre-generated files, https://aqs.epa.gov/aqsweb/airdata/download_files.html, years 2021-2025, read 2026-12-19.",
+    "how_to_read": "16 sites in 12 municipios reported in 2021-2025: 7 have a yearly mean of fine particles (PM2.5) and 4 a figure for sulfur dioxide (SO2). At the five PM2.5 monitors with a complete 2025, the yearly mean was 5.6 to 6.7 µg/m³, below EPA's standard of 9.0. In 2025 Cataño had 136 moderate days of 345 with an AQI, the most; Mayagüez had 4 days unhealthy for sensitive groups or worse. Click a site for its figures.",
+    "caveats": [
+      "Most municipios have no monitor: no point means no measurement, not clean air.",
+      "The AQI days are for the whole municipio (EPA's county), from the day's highest reading among its monitors.",
+      "An incomplete year has too few samples to compare with EPA's standards; the pop-up says so.",
+      "Saharan dust raises particle readings some summer days; EPA can flag those days as exceptional events."
+    ],
+    "see_also": [],
+    "where": {
+      "files": [
+        "air_monitors.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Hazards",
+          "href": "index.html#l=air"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "air quality",
+        "air pollution",
+        "air monitors",
+        "pm2.5",
+        "sulfur dioxide",
+        "aqi"
+      ],
+      "es": [
+        "calidad del aire",
+        "contaminacion del aire",
+        "monitores de aire",
+        "dioxido de azufre"
+      ]
+    }
+  },
+  {
+    "id": "layers.ntm_stops",
+    "name": "Municipal bus stops without a timetable (map layer)",
+    "kind": "layer",
+    "value_type": "geometry",
+    "unit": "points (longitude and latitude, WGS 84)",
+    "added": "2026-12-19",
+    "domain": "infrastructure.mobility",
+    "domains": [
+      "infrastructure.mobility"
+    ],
+    "group": "Connections between municipios",
+    "plain": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
+    "definition": "ntm_stops.geojson: one point per stop (1,554 in Snapshot 2026-12) with id (the stop's id in its feed), name, op (the municipio whose service it is), municipio and geoid (where the point lies), and wc (1 wheelchair boarding possible, 2 not possible; absent when the feed does not say). Its notes give the stops by operator and the National Transit Map's download date.",
+    "geography": "Puerto Rico (12 municipal services)",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "BTS reloads the agencies' feeds a few times a year. The build checks the download date every 90 days (refresh unit ntm_stops)."
+    },
+    "method": "ntm_stops.py asks the National Transit Map stops layer for the stops in Puerto Rico's box and keeps those of the municipal operators that operators.json lists with no feed of their own, so no stop the observatory already draws from a timetable feed is drawn twice. It keeps boarding points only and places each in the municipio whose 2020 Census outline holds it. The 2D map and the 3D view draw it from core/facilities.js.",
+    "sources": [
+      "bts_ntm",
+      "census_tiger"
+    ],
+    "source_detail": "NTAD National Transit Map Stops feature service, Puerto Rico's box, stops downloaded from the agencies on 2026-09-23, read 2026-12-19.",
+    "how_to_read": "1,554 stops of 12 municipal services that publish no timetable feed: Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186, Camuy 136, Toa Baja 134, Cataño 114, Gurabo 66, Cayey 31, Añasco 22, Hormigueros 22, Aguada 9. 539 stops say whether a wheelchair can board. Some stops are outside the municipio that runs the service (Mayagüez's service reaches Añasco; Cataño's reaches Bayamón and Toa Baja).",
+    "caveats": [
+      "No timetable: a stop on this layer says where a bus or trolley can stop, not when, or whether the service still runs.",
+      "These stops are not counted in the transit access measures, which use timetable feeds only.",
+      "The stops come from files the municipios gave the Federal Transit Administration; the observatory could not find a public timetable feed for any of these services."
+    ],
+    "see_also": [
+      "layers.publicos",
+      "layers.transit_links"
+    ],
+    "where": {
+      "files": [
+        "ntm_stops.geojson:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Infrastructure and mobility",
+          "href": "index.html#l=ntmstops"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "bus stops",
+        "municipal bus",
+        "trolley stops",
+        "national transit map"
+      ],
+      "es": [
+        "paradas de guagua",
+        "guagua municipal",
+        "paradas del trolley"
+      ]
+    }
+  }
+]

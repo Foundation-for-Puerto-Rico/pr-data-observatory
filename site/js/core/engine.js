@@ -174,7 +174,7 @@
       const out = [];
       String(str || '').split(',').forEach(t => {
         const f = t.split('.'), [key, m, n, ramp, cl, vis, fixed, real, op, col] = f, br = f.slice(10).join('.'); if (!E.V[key]) return;   // the limits come last and may hold decimal points (1.79~2.6): everything after the tenth field is theirs
-        const opts = { norm: n, ramp: ramp && !Object.prototype.hasOwnProperty.call(palettes.RAMPS, ramp) ? 'blue' : ramp, classes: Object.prototype.hasOwnProperty.call(CLASS_NAME, cl) ? CLASS_NAME[cl] : undefined, visible: vis !== '0', fixed: fixed == null || fixed === '' ? undefined : fixed !== '0', real: real === '1', opacity: (+op || 80) / 100, color: palettes.SYMBOLS[+col] || undefined, breaks: br ? br.replace(/~/g, ', ') : undefined };
+        const opts = { norm: n, ramp: ramp && !Object.prototype.hasOwnProperty.call(palettes.RAMPS, ramp) ? palettes.DEFAULT_RAMP : ramp, classes: Object.prototype.hasOwnProperty.call(CLASS_NAME, cl) ? CLASS_NAME[cl] : undefined, visible: vis !== '0', fixed: fixed == null || fixed === '' ? undefined : fixed !== '0', real: real === '1', opacity: (+op || 80) / 100, color: palettes.SYMBOLS[+col] || undefined, breaks: br ? br.replace(/~/g, ', ') : undefined };
         if (m === 'b') opts.level = 'barrio';
         out.push({ key, mode: m === 's' ? 'symbol' : 'fill', opts });
       });

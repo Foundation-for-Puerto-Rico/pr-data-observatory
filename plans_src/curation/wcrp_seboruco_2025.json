@@ -1,0 +1,63 @@
+{
+ "about": "What a person adds to the actions tools/plans/extract_wcrp.py finds in this WCRP community resilience plan: a short title in Spanish and English for each action (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), its kind, and actions to leave out (skip: a heading the tool reads that is not an action, such as a cross-reference in a list of funders, or a continuation page of a card). Codes ending in -b are a second action the plan prints under a number it already used.",
+ "items": {
+  "1.1.1": {
+   "type": "action",
+   "es": "Programa colectivo de manejo de residuos",
+   "en": "Shared waste management program"
+  },
+  "1.1.2": {
+   "type": "action",
+   "es": "Infraestructura eléctrica más segura",
+   "en": "Safer power infrastructure"
+  },
+  "1.2.1": {
+   "type": "action",
+   "es": "Grupo para reportar vehículos abandonados",
+   "en": "Group to report abandoned vehicles"
+  },
+  "1.3.1": {
+   "type": "action",
+   "es": "Participar en el inventario municipal de propiedades en desuso",
+   "en": "Take part in the municipal inventory of unused properties"
+  },
+  "2.1.1": {
+   "type": "action",
+   "es": "Censo de vulnerabilidades de viviendas y residentes",
+   "en": "Census of home and resident vulnerabilities"
+  },
+  "2.2.1": {
+   "type": "action",
+   "es": "Orientación sobre titularidad, tenencia e impuestos",
+   "en": "Guidance on titles, tenure and property tax"
+  },
+  "3.1.1": {
+   "type": "action",
+   "es": "Mecanismo para dar seguimiento a las iniciativas de resiliencia",
+   "en": "A body to follow up on resilience initiatives"
+  },
+  "3.2.1": {
+   "type": "action",
+   "es": "Rehabilitar la escuela Emilio Castelar como centro resiliente",
+   "en": "Rehabilitate the Emilio Castelar school as a resilience hub"
+  },
+  "3.2.1-b": {
+   "skip": true
+  },
+  "3.3.1": {
+   "type": "action",
+   "es": "Grupo para controlar la construcción y el desplazamiento",
+   "en": "Group to address construction and displacement"
+  },
+  "3.3.2": {
+   "type": "action",
+   "es": "Programa de animales realengos y palomas",
+   "en": "Program for stray animals and pigeons"
+  },
+  "3.4.1": {
+   "type": "action",
+   "es": "Convivencia entre residentes y comerciantes",
+   "en": "Relations between residents and businesses"
+  }
+ }
+}

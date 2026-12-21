@@ -212,7 +212,7 @@ test('a value written is encoded, so it cannot add a key; { raw } passes an addr
 
 test('palettes.ramp and the engine\'s classes look up own names only (a link\'s ramp or class "constructor")', () => {
   const P = require(path.join(SITE, 'js', 'core', 'palettes.js'));
-  for (const h of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) assert.strictEqual(P.ramp(h), P.RAMPS.blue, h);
+  for (const h of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) assert.strictEqual(P.ramp(h), P.RAMPS[P.DEFAULT_RAMP], h);   // the default ramp (sunset since 2026-12-19)
   assert.match(read('js/core/engine.js'), /classes: Object\.prototype\.hasOwnProperty\.call\(CLASS_NAME, cl\) \? CLASS_NAME\[cl\] : undefined/);
 });
 
@@ -220,7 +220,7 @@ test('palettes.ramp and the engine\'s classes look up own names only (a link\'s 
 test('3D follows the chip\'s x and "Turn all off" (change events that do not bubble): its change listener captures; a ramp not offered is written as drawn; a broken % on the WCRP and Data management pages throws nothing', () => {
   assert.match(read('js/twin3d.js'), /document\.addEventListener\('change', e => \{ if \(VS\.ready && e\.target\.closest && e\.target\.closest\('#panel'\)\) writeState\(\); \}, true\);/);
   assert.match(read('js/core/activelayers.js'), /new Event\('change'\)/, 'the chip fires a change that does not bubble (so 2D listeners in the bubble phase are not reached)');
-  assert.match(read('js/core/engine.js'), /ramp: ramp && !Object\.prototype\.hasOwnProperty\.call\(palettes\.RAMPS, ramp\) \? 'blue' : ramp/);
+  assert.match(read('js/core/engine.js'), /ramp: ramp && !Object\.prototype\.hasOwnProperty\.call\(palettes\.RAMPS, ramp\) \? palettes\.DEFAULT_RAMP : ramp/);
   assert.match(read('js/wcrp.js'), /try \{ id = decodeURIComponent\(/); assert.match(read('js/datamgmt.js'), /try \{ h = decodeURIComponent\(location\.hash\.slice\(1\)\); \} catch/);
   assert.ok(+/js\/wcrp\.js\?v=(\d+)/.exec(read('wcrp.html'))[1] >= 10, 'wcrp.js at v=10 or later'); assert.ok(+/js\/datamgmt\.js\?v=(\d+)/.exec(read('data-management.html'))[1] >= 2, 'datamgmt.js at v=2 or later');
 });

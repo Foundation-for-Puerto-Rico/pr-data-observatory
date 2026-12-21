@@ -1,0 +1,4229 @@
+{
+ "plan": "naguabo_hmp_2021",
+ "about": "Items of the action plan (Tabla 69 to Tabla 74). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "naguabo_hmp_2021:P-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Participar en el Community Rating System del NFIP",
+    "en": "Join the NFIP Community Rating System",
+    "translated": "en"
+   },
+   "text": "Se solicitará formalmente la participación en el Community Rating System (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones a la misma vez que se reducen las primas del seguro del NFIP. Plan 2015, Actividad 19",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente, a fondos asignados. La Oficina de Asuntos Federales lo trabajara en conjunto con Oficina de Finanzas. También necesitará el apoyo de la JP que es la representante ante FEMA del NFIP y la Administración de los Valles Inundables. El ser admitido a dicho programa ayudará a reducir la prima de la tasa de seguro contra inundaciones por lo que facilitará que más personas se acojan al mismo.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Estatales (JP) Federales (FEMA)",
+    "programs": [
+     "federal_unspecified",
+     "fema",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El cumplimiento de éstos redundará en una reducción en las tasas de seguro contra inundación en el municipio de Naguabo."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Asuntos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 69, P-1",
+    "quote": "Se solicitará formalmente la participación en el Community Rating System (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones a la misma vez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-2",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Vigilar el uso del suelo en zonas inundables",
+    "en": "Monitor land use in flood zones",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naguabo tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el cumplimiento del Reglamento de Planificación Núm. 13 de la Junta de Planificación de PR y las leyes ambientales del USEPA, USACE y DRNA que protegen los cuerpos de agua, humedales y otras áreas naturales. Plan 2015, Actividad 21",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Status 2015. Esta actividad fue completada satisfactoriamente. Actualmente dichas funciones recaen en la nueva Oficina de Gerencia de Permisos (antes ARPE) y en la Junta de Planificación de Puerto Rico. La OMMEAD del Municipio Naguabo dará apoyo a dichas agencias según sea necesario informándoles de violaciones e ilegalidades cuando tenga conocimiento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "haciendo cumplir las regulaciones y leyes establecidas se protege vida, propiedad y recursos naturales del municipio."
+   },
+   "timeframe": {
+    "as_stated": "Completado Plan 2015.",
+    "start": 2015,
+    "end": 2015
+   },
+   "lead": {
+    "as_stated": "Oficina Asuntos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 69, P-2",
+    "quote": "El Municipio de Naguabo tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-3",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de multas por obstruir ríos y quebradas",
+    "en": "Ordinance fining those who block rivers and streams",
+    "translated": "en"
+   },
+   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas, reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas. Plan 2015, Actividad 22",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "dropped",
+    "as_stated": "Descartada en Plan 2015, pero el municipio reevaluarla si se continua perseguir la ordenanza con la legislatura, ya que hay ciudadanos realizando rellenos ilegales cercanos a cuerpos de agua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operaciones",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "La adherencia a los reglamentos protege la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 69, P-3",
+    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-4",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de moratoria de reconstrucción tras un desastre",
+    "en": "Ordinance for a rebuilding moratorium after a disaster",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naguabo a través de su Asamblea Municipal aprobará una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán o inundación de gran magnitud se implanten moratorias de construcción y reconstrucción de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos incluyendo las áreas de humedales y zonas inundables que presentan problemas recurrentes de inundación. Plan 2015, Actividad 24",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "La nueva administración se encuentra evaluando que ordenanzas existen, y determinar la manera de atender este asunto.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La adherencia a los reglamentos protege la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 69, P-4",
+    "quote": "El Municipio de Naguabo a través de su Asamblea Municipal aprobará una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-5",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudios de los puentes y puentes de vado",
+    "en": "Studies of bridges and low-water crossings",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naguabo gestionará la obtención de fondos para hacer los estudios detallados que indiquen la naturaleza específica de las obras necesarias para mejorar las condiciones de los puentes, incluyendo los puentes de vado, a través del municipio. Se peticionarán fondos al “Hazard Mitigation Grant Program” (HMGP) y el “Flood Mitigation Assistance” (FMA) de FEMA para financiar el costo de implantar las medidas más costo-efectivas para mejorar los puentes. Plan 2015, Actividad 26",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "El Municipio ha sometido 68 proyectos bajo el Programa de Sección 406, en el cual ya se encuentran fondos a signados a varios de estos puentes. La Oficina de Asuntos federales continúa con el proceso de completar esta acción.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Legislatura de Puerto Rico, DRNA FEMA-Hazard Mitigation Grant Program (HMGP), Flood Mitigation Assistance Program (FMA)",
+    "programs": [
+     "dnrea",
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mantener la seguridad y la comunicación entre las diferentes comunidades."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina de Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 69, P-5",
+    "quote": "El Municipio de Naguabo gestionará la obtención de fondos para hacer los estudios detallados que indiquen la naturaleza específica de las obras necesarias para mejorar las condiciones de los puentes,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-6",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza para construir puentes y vados en atarjea",
+    "en": "Ordinance to build bridges and crossings as box culverts",
+    "translated": "en"
+   },
+   "text": "EI Municipio de Naguabo a través de su Asamblea aprobará una ordenanza municipal para establecer como política pública del Municipio de Naguabo que todo puente o vado que se construya se reconstruya o se repare sea hecho en atarjea para evitar que durante un evento de lluvias fuertes acompañado de inundaciones no se repita la situación de puentes obstruidos, sedimentados y colapsados como comúnmente ocurre con los vados de tubo corrugado. Además, este diseño mantendrá la funcionalidad del puente durante un evento de inundación y evita los daños recurrentes a los que son sometidos los puentes vados. Plan 2015, Actividad 27",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "La nueva administración se encuentra evaluando que ordenanzas existen, y determinar la manera de atender este asunto.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mantener el acceso entre las diferentes comunidades de forma segura antes, durante y después de un evento de peligro."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 69, P-6",
+    "quote": "EI Municipio de Naguabo a través de su Asamblea aprobará una ordenanza municipal para establecer como política pública del Municipio de Naguabo que todo puente o vado que se construya",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-7",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular la construcción en el Plan de Ordenamiento Territorial",
+    "en": "Regulate construction through the land-use plan (POT)",
+    "translated": "en"
+   },
+   "text": "Se regulará la construcción mediante reglamentación que será incorporada dentro del contexto del Plan de Ordenamiento Territorial (POT) del municipio. Para ello, se necesita completar el proceso de aprobación del POT y asegurarse incluir el análisis de riesgos y sirva de guía para evitar construcciones en áreas de alto riesgo, además de promover la implementación de acciones de mitigación en áreas de moderado y alto riesgo. Plan 2015, Actividad 3 , 11 , 16 , 28 , 33 , 38 , 42",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Al 18 de mayo de 2021, se confirmó con la JP que el POT se encuentra en la Fase de aprobación final. La Oficina de Asuntos Federales en conjunto con Secretaría darán seguimiento a la persona designada para completar este proceso en coordinación con la JP.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través del Plan de Ordenamiento Territorial y su incorporación del Plan de Mitigación se consolida el esfuerzo municipal para la mitigación contra peligros naturales."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Asuntos Federales / Secretaría"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "342",
+    "source_locator": "Tabla 69, P-7",
+    "quote": "Se regulará la construcción mediante reglamentación que será incorporada dentro del contexto del Plan de Ordenamiento Territorial (POT) del municipio. Para ello, se necesita completar el proceso de aprobación del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-8",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de la erosión costera y mapa de susceptibilidad",
+    "en": "Coastal erosion study and susceptibility map",
+    "translated": "en"
+   },
+   "text": "Se preparará un estudio científico detallado para determinar las causas, tasas de erosión costera y soluciones. Se creará un mapa detallado de susceptibilidad que permita refinar el análisis de vulnerabilidad para así desarrollar estrategias de mitigación adicionales de acuerdo al impacto potencial en la costa y la infraestructura. Se evaluará la implantación de medidas de control estructural y no-estructural en los lugares vulnerables. Se incorporará dentro del Plan de Ordenamiento Territorial, reglamentación específica para el manejo de la zona costera de acuerdo a las recomendaciones del estudio. Plan 2015, Actividad 41",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La Oficina de Asuntos Federales se encargará de designar a una persona para investigar el estado de esta acción y darle seguimiento. Una vez completado el estudio, se incorporarán resultados y reglamentación pertinente al POT.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 35000,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "$35,000 (costo estimado del estudio e inventario, Plan 2015), lo que a junio 2021 representan $40,689.24."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Coastal Zone Management Program - USGS - FEMA - Hazard Mitigation Grant Program",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 69, P-8",
+    "quote": "Se preparará un estudio científico detallado para determinar las causas, tasas de erosión costera y soluciones. Se creará un mapa detallado de susceptibilidad que permita refinar el análisis de vulnerabilidad",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:P-9",
+   "plan": "naguabo_hmp_2021",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Prohibir obras sin permiso en la costa y vigilar las playas",
+    "en": "Ban unpermitted works on the coast and patrol the beaches",
+    "translated": "en"
+   },
+   "text": "Se prohibirá la instalación de muelles, estructuras, rellenos o cualquier obra que se construya en la costa sin los permisos requeridos para ello. Se mantendrá vigilancia en las playas y costas del litoral del municipio de Naguabo para impedir la extracción ilegal de arena, alteraciones en la desembocadura de los ríos y quebradas, rellenos en manglares, caños, playas, lagunas y costas. Se prevendrá cualquier daño a los arrecifes incluyendo su remoción, destrucción y contaminación de las aguas que le nutren a fin de mitigar cualquier condición que incremente el potencial de erosión costera. Plan 2015, Actividad 43.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "La Policía Municipal junto con la Oficina de obras Pública se mantienen vigilantes de hacer cumplir con la regulación correspondiente para la protección de los recursos naturales de Naguabo, y se encargar de notificar a cualquier otra agencia o entidad que tenga injerencia.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mitigar los daños que potencialmente estás pueden causar a la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naguabo - Policía Municipal - OMMEAD - Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 69, P-9",
+    "quote": "Se prohibirá la instalación de muelles, estructuras, rellenos o cualquier obra que se construya en la costa sin los permisos requeridos para ello. Se mantendrá vigilancia en las playas y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Continuar la implantación del plan de mitigación",
+    "en": "Keep implementing the mitigation plan",
+    "translated": "en"
+   },
+   "text": "Continuar la implantación del Plan de Mitigación Contra Peligros Naturales Múltiples para el Municipio de Naguabo a través del Comité de planificación, lo cual incluye incorporar los hallazgos de este en todos los planes operacionales del municipio. Se unen Actividades 1 y 2 del Plan 2015",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se encuentran como anejos en el Borrador Plan Emergencia: Plan de Escombros Plan de Continuación Plan de Emergencia Plan de Terremoto y tsunami",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (OMME) (fondos operacionales), AEMEAD (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La Implantación de este Plan promueve la seguridad y el bienestar general de los residentes y sus propiedades del municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 70, PP-1",
+    "quote": "Continuar la implantación del Plan de Mitigación Contra Peligros Naturales Múltiples para el Municipio de Naguabo a través del Comité de planificación, lo cual incluye incorporar los hallazgos de este",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-2",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Políticas de mitigación en áreas expuestas a peligros",
+    "en": "Mitigation policies in hazard-exposed areas",
+    "translated": "en"
+   },
+   "text": "Implantar políticas de mitigación de riesgo en las áreas que ya están expuestas al efecto de los peligros naturales múltiples, así como en las áreas que puedan agravar las condiciones de peligrosidad de los mismos. Plan 2015, Actividad 4",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "OMME servirá de coordinador y enlace con las demás oficinas de gobierno municipal para identificar estas áreas y promover la educación a los residentes de las mismas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operaciones)",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para evitar la incomunicación de comunidades, así como de facilitar restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 70, PP-2",
+    "quote": "Implantar políticas de mitigación de riesgo en las áreas que ya están expuestas al efecto de los peligros naturales múltiples, así como en las áreas que puedan agravar las condiciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-3",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir un sistema de información geográfica (GIS)",
+    "en": "Acquire a geographic information system (GIS)",
+    "translated": "en"
+   },
+   "text": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS) ArcView. Se proveerá adiestramiento en el uso del sistema de GIS y GPS al menos a dos personas de la OMMEAD, Oficina de Planificación y/o Obras Públicas Municipal. Plan 2015, Actividad 5",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "OMME en conjunto la Oficina de asuntos Federales hará la coordinación necesaria para adquirir el equipo adecuado y el debido adiestramiento a sus usuarios. Nótese que esta actividad impacta directamente las actividades del municipio para georeferenciar propiedades y recursos naturales.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales del Municipio de Naguabo Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La información que provee el sistema facilita el proceso de hacer reclamaciones para la obtención de fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 70, PP-3",
+    "quote": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-4",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Reuniones en comunidades vulnerables y comités de acción",
+    "en": "Meetings in vulnerable communities and action committees",
+    "translated": "en"
+   },
+   "text": "Celebrar reuniones informativas en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales y configurar un Comité de Acción para ayudar a mitigar los efectos adversos de estos fenómenos en la comunidad. Plan 2015, Actividad 8",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La Oficina de la Alcaldesa promueve un programa llamado “la Alcaldía en tu comunidad” donde se reúne con las diferentes comunidades para poder recopilar información de las necesidades y estas sean incluidas en los programas pertinentes para lograr la solución.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo, OMMEAD (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mantener una comunicación abierta entre los residentes de Naguabo y la Administración municipal para identificar las vulnerabilidades de cada comunidad y asignar los recursos adecuadamente para la mitigación de los peligros."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de la Alcaldesa"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "348",
+    "source_locator": "Tabla 70, PP-4",
+    "quote": "Celebrar reuniones informativas en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales y configurar un Comité de Acción para ayudar a mitigar los efectos adversos de estos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-5",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Proteger instalaciones críticas (tormenteras, generadores)",
+    "en": "Protect critical facilities (storm shutters, generators)",
+    "translated": "en"
+   },
+   "text": "Se identificarán y protegerán todas las instalaciones críticas proveyéndole de tormenteras, generadores de energía y otros recursos necesarios para reducir su vulnerabilidad de estos, y mantener los servicios a la ciudadanía después de un evento de peligro. Esto incluye, pero no se limita a refugios, centros de salud, edificios gubernamentales y demás instalaciones críticas identificadas. Esta actividad ha sido modificada. Originalmente viene del Plan 2015, Actividades número 10 y 53. Se añaden números de LOIs sometidos en el 2020.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "El Municipio y su nueva administración se encuentra en el proceso de actualización de identificación de activos críticos y recursos disponibles (Tormenteras, generadores, etc). Varias Cartas de Intención (LOIs) fueron emitidas en el 2020. Se mencionan los números de LOIs sometidos: Para tormenteras: 1444, 1469, 1694, 1705, 2340, 2368, 2397, 2401, 2439, 2479 Para generadores: 1469, 1542, 2331, 2333, 2359, 2376, 2385, 2400, 2426, 2474, 2698, 2705, 2749, 2730 (paneles solares)",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipales Estatales Federales FEMA: Hazard Mitigation Grant Program Pre-Disaster Hazard Mitigation Grant Program Fondos Operacionales del Municipio de Naguabo",
+    "programs": [
+     "federal_unspecified",
+     "fema_pdm",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir su vulnerabilidad a daños el viento y la lluvia. Refiérase al Apéndice B.6.2 para el resumen de descripción y costos de los LOIs."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "349",
+    "source_locator": "Tabla 70, PP-5",
+    "quote": "Se identificarán y protegerán todas las instalaciones críticas proveyéndole de tormenteras, generadores de energía y otros recursos necesarios para reducir su vulnerabilidad de estos, y mantener los servicios a la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-6",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario georreferenciado de viviendas vulnerables",
+    "en": "Georeferenced inventory of vulnerable homes",
+    "translated": "en"
+   },
+   "text": "Se preparará un inventario georreferenciado de las viviendas más vulnerables (casas de madera y de construcción mixta) y demás instalaciones que presentan riesgo potencial significativo en caso de huracán. Se determinará su condición estructural y evaluará la costo-efectividad de rehabilitarlas contra los efectos de los huracanes. Aquellas cuya rehabilitación sea viable y costo-efectiva, si otros factores lo permiten (esto es, que no esté en zona inundable o en terrenos inestables), podrán ser rehabilitadas estructuralmente a partir de sus elementos más vulnerables. Plan 2015, Actividad 12, 31 , 32 , 35",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Como parte del Plan de Terremotos y tsunami a ser aprobado en el verano 2021, se encuentra un inventario de residencias vulnerables. La Oficina de Obras Públicas estará a cargo de coordinar los esfuerzos para tomar el inventario de activos de municipio e identificar su vulnerabilidad para cada uno de los peligros naturales. Es importante mencionar, que esta actividad está atada a la implementación de la Actividad PP-3.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Operacionales del Municipio de Naguabo Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La información que provee el sistema facilita el proceso de hacer reclamaciones para la obtención de fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "350",
+    "source_locator": "Tabla 70, PP-6",
+    "quote": "Se preparará un inventario georreferenciado de las viviendas más vulnerables (casas de madera y de construcción mixta) y demás instalaciones que presentan riesgo potencial significativo en caso de huracán. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-7",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Soterrar el sistema eléctrico del pueblo",
+    "en": "Bury the town center's power and communication lines",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naguabo iniciará esfuerzos junto con la AEE y la Directoría de Urbanismo (para la renovación de los centros urbanos) adscrita al Departamento de Transportación y Obras Públicas con el fin de soterrar el sistema eléctrico y de comunicaciones a través del pueblo de Naguabo. Procurará además que el proveedor de energía eléctrica cumpla efectivamente con las actividades de desganche y poda con el fin de proteger las líneas de energía eléctrica contra el efecto de los vientos huracanados. Plan 2015, Actividad 14",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La Oficina de Obras Públicas, en conjunto con OMME, se encargarán de gestionar la coordinación de los mantenimientos pertinentes.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Autoridad de Energía Eléctrica Directoria de Urbanismo - DTOP FEMA - Hazard Mitigation Grant Program",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mitigar los daños que potencialmente estás pueden causar a la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "pueblo de Naguabo"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "351",
+    "source_locator": "Tabla 70, PP-7",
+    "quote": "El Municipio de Naguabo iniciará esfuerzos junto con la AEE y la Directoría de Urbanismo (para la renovación de los centros urbanos) adscrita al Departamento de Transportación y Obras Públicas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-8",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Mantenimiento de cauces en el llano costero",
+    "en": "Maintenance of channels on the coastal plain",
+    "translated": "en"
+   },
+   "text": "Se mejorará la eficiencia hidráulica y se dará mantenimiento a los cauces que discurren a través del llano aluvial costero del municipio de Naguabo. Plan 2015, Actividad 15",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La Oficina de Obras Publicas en conjunto con OMME se encargar de gestionar los permisos necesarios con DRNA para dar los mantenimientos pertinentes.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) DRNA",
+    "programs": [
+     "dnrea",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mitigar los daños que potencialmente estás pueden causar a la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "352",
+    "source_locator": "Tabla 70, PP-8",
+    "quote": "Se mejorará la eficiencia hidráulica y se dará mantenimiento a los cauces que discurren a través del llano aluvial costero del municipio de Naguabo. Plan 2015, Actividad 15",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-9",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Vivienda permanente antes de la moratoria de reconstrucción",
+    "en": "Permanent housing before a rebuilding moratorium",
+    "translated": "en"
+   },
+   "text": "Desarrollar estrategias con apoyo inter-agencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales después de un desastre mayor. Las mismas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio incluyendo el valor en el mercado de cada una de éstas. Plan 2015, Actividad 25",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Comité de recuperación municipal se encuentra a cargo de esta tarea. La nueva administración se encuentra evaluando que ordenanzas existen, y determinar la manera de atender este asunto.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Departamento de la Vivienda Disaster Recovery and Enhancement Fund (DREF) FEMA-Hazard Mitigation Grant Program (HMGP), Flood Mitigation Assistance Program (FMA) Municipio de Naguabo (fondos operacionales) Legislatura de Puerto Rico",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protección da la vida al evitar se construya en lugares de riesgo."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de la Alcaldesa"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "352",
+    "source_locator": "Tabla 70, PP-9",
+    "quote": "Desarrollar estrategias con apoyo inter-agencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-10",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Mitigación no estructural en edificios municipales",
+    "en": "Non-structural mitigation in municipal buildings",
+    "translated": "en"
+   },
+   "text": "Se requerirá que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio incorporen medidas de mitigación no estructural en todos los componentes mobiliarios. Se desarrollará una estrategia para implantar estas medidas en el resto de las estructuras municipales existentes. Plan 2015, Actividad 30",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El Comité de Planificación ha propuesto identificar un recurso que se dedique a crear un itinerario de trabajo para cubrir todos los activos municipales e implementar adiestramientos recurrentes para educar al personal en identificar y mantener medidas de mitigación no estructurales en sus áreas de trabajo. Como parte del itinerario de trabajo, se incluirá el crear auditorias esporádicas para asegurar la implementación de las mismas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 38500,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "sum_of_parts",
+    "as_stated": "Costo estimado Plan 2015: $36,000 mitigación no estructural en instalaciones críticas $2,500 adiestramiento, lo que a junio 2021 representan $41,851.79, mas $ 2,906.37 en adiestramientos."
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) Municipio de Naguabo (fondos operacionales)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de recursos humanos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=355",
+    "page": 355,
+    "page_end": 355,
+    "printed_page": "353",
+    "source_locator": "Tabla 70, PP-10",
+    "quote": "Se requerirá que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio incorporen medidas de mitigación no estructural en todos los componentes mobiliarios. Se desarrollará una estrategia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-11",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio geológico de deslizamientos y erosión",
+    "en": "Geological study of landslides and erosion",
+    "translated": "en"
+   },
+   "text": "Se efectuará un estudio geológico del problema de deslizamientos y erosión que afectan las laderas de la zona montañosa del municipio y en los márgenes de los ríos. Este examinará los patrones y condiciones geológicas y antropogénicas que inestabilizan las pendientes de las laderas y bancos de los ríos incluyendo también los cortes y rellenos de las carreteras. Plan 2015, Actividad 37",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "La nueva administración se encuentra evaluando el estatus de esta actividad para continuar su implementación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "$40,000 (costo estimado del estudio e inventario, Plan 2015), lo que a junio 2021 representan $46,501.99."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) USGS - National Landslide Hazard Program - Map-ED - FEMA - Hazard Mitigation Grant Program",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=356",
+    "page": 356,
+    "page_end": 356,
+    "printed_page": "354",
+    "source_locator": "Tabla 70, PP-11",
+    "quote": "Se efectuará un estudio geológico del problema de deslizamientos y erosión que afectan las laderas de la zona montañosa del municipio y en los márgenes de los ríos. Este examinará",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PP-12",
+   "plan": "naguabo_hmp_2021",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Equipo para remover derrumbes y escombros",
+    "en": "Equipment to clear landslides and debris",
+    "translated": "en"
+   },
+   "text": "Adquisición de equipo necesario para remoción de derrumbes, escombros y corta de árboles por parte de municipio.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad o acción es nueva en esta actualización.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Facilita y agiliza el proceso de limpieza y acceso de la comunidad por las vías públicas."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "OPM, OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=356",
+    "page": 356,
+    "page_end": 356,
+    "printed_page": "354",
+    "source_locator": "Tabla 70, PP-12",
+    "quote": "Adquisición de equipo necesario para remoción de derrumbes, escombros y corta de árboles por parte de municipio.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PRN-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Ampliar las áreas naturales protegidas",
+    "en": "Expand protected natural areas",
+    "translated": "en"
+   },
+   "text": "Incrementar el acervo de áreas naturales protegidas en el Municipio de Naguabo a base de la adquisición, restricción en el uso o protección de zonas inundables, susceptibles a marejadas, tsunamis, y deslizamientos. Se unen la Actividad 9 y 23 del Plan 2015,",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta actividad se mantiene como una actividad de forma continua. Específicamente el municipio de Naguabo tiene numerosos terrenos protegidos en la vertiente meridional Sierra de Luquillo en la cuenca del Río Blanco y Río Sabana. Hay áreas ya preservadas como el Sector Corcho, Tropical y porciones del litoral costero protegido por el Departamento de Recursos Naturales y Ambientales. En el municipio de Naguabo existen porciones de tres “Áreas con Prioridad de Conservación” (APC) que comprenden Playa Fajardo - Cayo Algodones, El Yunque y Lagunas de Humacao según definidas bajo el Programa de Patrimonio Natural. El DRNA preparó el Plan de Manejo Reserva Natural El Pantano, Bosque de Pterocarpus y Lagunas Mandry y Santa Teresa en Humacao que incluyen las “APC” de Naguabo. Mediante el \"Disaster Recovery Enhancement Fund\" (DREF) ya se han adquirido varias propiedades en áreas de alto riesgo en el pasado, y el Municipio continuara desarrollando esta actividad.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales) Asignaciones legislativas DRNA, US Forest Service Fideicomiso de Conservación de Puerto Rico US Fish and Wildlife Service Departamento de Agricultura Estatales Federales",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Preservar el suelo rústico y aumentar las áreas naturales protegidas en el municipio de Naguabo, a fines de garantizar la función natural y los beneficios relativos a la mitigación de peligros naturales que de éste se derivan."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Asuntos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=357",
+    "page": 357,
+    "page_end": 357,
+    "printed_page": "355",
+    "source_locator": "Tabla 71, PRN-1",
+    "quote": "Incrementar el acervo de áreas naturales protegidas en el Municipio de Naguabo a base de la adquisición, restricción en el uso o protección de zonas inundables, susceptibles a marejadas, tsunamis,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Escuelas sismorresistentes",
+    "en": "Earthquake-resistant schools",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las construidas antes de 1987 que estén ubicadas en áreas identificadas como de alto riesgo y otras que así lo requieran. Plan 2015, Actividad 29",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "La nueva administración se encuentra evaluando el estatus de esta actividad para continuar su implementación. Se mantiene en comunicación con el Departamento de Educación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) Municipio de Naguabo (fondos operacionales",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El cumplimiento con los estándares vigentes de construcción protege la vida y propiedad en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de la Alcaldesa"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=358",
+    "page": 358,
+    "page_end": 358,
+    "printed_page": "356",
+    "source_locator": "Tabla 72, PE-1",
+    "quote": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las construidas antes de 1987 que estén ubicadas en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-2",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Vallas de seguridad en el puente del sector Rincón, Maizales",
+    "en": "Guardrails on the Sector Rincón bridge, Maizales",
+    "translated": "en"
+   },
+   "text": "Instalar 78 pies lineales de vallas de seguridad ( “Traffic Barrier W Beam Galvanized Guardrail” en ambos flancos del puente que da acceso al Sector Rincón del Barrio Maizales que fueron destruidas por las inundaciones que recurrentemente afectan la zona. Plan 2015, Actividad 44, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Las inundaciones que ocurren en tramo de carretera que conecta al Sector Rincón con la PR-970 representan un asunto de seguridad en el puente que discurre sobre la llanura inundable de una de las quebradas tributarias del Río Blanco. El puente tiene una longitud de 39 pies y un ancho de 14 pies. La altura del pavimento del puente sobre el nivel del lecho del río es de 9 pies.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protección a la vida y propiedad. Los vehículos de motor que transitan por dicha carretera pueden caer hacia la quebrada estrepitosamente debido a la ausencia de vayas. También pueden ser arrastrados con facilidad durante las inundaciones."
+   },
+   "timeframe": {
+    "as_stated": "Completada",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sector Rincón"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=358",
+    "page": 358,
+    "page_end": 358,
+    "printed_page": "356",
+    "source_locator": "Tabla 72, PE-2",
+    "quote": "Instalar 78 pies lineales de vallas de seguridad ( “Traffic Barrier W Beam Galvanized Guardrail” en ambos flancos del puente que da acceso al Sector Rincón del Barrio Maizales que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-3",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Atarjea en la carretera del sector Rincón, Maizales",
+    "en": "Box culvert on the Sector Rincón road, Maizales",
+    "translated": "en"
+   },
+   "text": "Construir una atarjea (“box culvert”) de 14 pies de ancho, 26 pies de largo y 4 pies de alto para facilitar el drenaje a una quebrada intermitente que recurrentemente inunda la carretera que da acceso al Sector Rincón del Barrio Maizales. Plan 2015, Actividad 45, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará la búsqueda a ser completada. Las inundaciones ocurren como consecuencia de un drenaje pluvial (tubo de hormigón) que ha colapsado y además está parcialmente bloqueado por raíces de árboles, escombros y sedimentos que reducen aún más su capacidad hidráulica. Esto provoca el desbordamiento frecuente de la quebrada sobre la calle dejando incomunicadas a unas veinte familias durante una o dos horas varias veces al año. Una vivienda está a unos 10 metros del drenaje es la que se afecta directamente con mayor frecuencia.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 9363,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $9,363.00, lo que a junio 2021 representan $10,660.04"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sector Rincón"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=359",
+    "page": 359,
+    "page_end": 359,
+    "printed_page": "357",
+    "source_locator": "Tabla 72, PE-3",
+    "quote": "Construir una atarjea (“box culvert”) de 14 pies de ancho, 26 pies de largo y 4 pies de alto para facilitar el drenaje a una quebrada intermitente que recurrentemente inunda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-4",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Atarjea en la PR-31 (R-970), Maizales",
+    "en": "Box culvert on PR-31 (R-970), Maizales",
+    "translated": "en"
+   },
+   "text": "Construir una atarjea (“box culvert”) de 18 pies de ancho, 21 pies de largo y 6 pies de alto en la calle del parque final, carretera PR-31, R-970 km.2 h.3 interior, en el Barrio Maizales. Plan 2015, Actividad 46, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará la búsqueda de ser completada. Esto es necesario para facilitar el drenaje a través de un puente de vado que tiene un tubo de metal corrugado de 48\" que ha colapsado y provocado el hundimiento de la porción noroeste del pavimento de asfalto. Además, la erosión provocada por la corriente intermitente que discurre a través del tubo corrugado lo ha desprendido y ha removido el relleno de piedra y tierra que sostiene el puente de vado. La erosión continua y prontamente colapsará todo el pavimento dejando incomunicados a más de una decena de familias.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 8753,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $8,753.00, lo que a junio 2021 representan $9,965.53"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=360",
+    "page": 360,
+    "page_end": 360,
+    "printed_page": "358",
+    "source_locator": "Tabla 72, PE-4",
+    "quote": "en el Barrio Maizales. Plan 2015, Actividad 46, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-5",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en la PR-31 (R-970), Maizales",
+    "en": "Retaining wall on PR-31 (R-970), Maizales",
+    "translated": "en"
+   },
+   "text": "Construir un muro de contención para estabilizar un talud que se desliza recurrentemente sobre la carretera PR-31 - R-970 km.2 h.2 interior del Barrio Maizales. Plan 2015, Actividad 47, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se instalaron unas vallas de seguridad en el lugar. Se continuará la búsqueda de ser completada. El talud tiene una longitud de 167 pies a lo largo de lado noroeste de la carretera y presenta una altura variable de 7 a 10 pies. El deslizamiento se activa recurrentemente cada vez que hay períodos prolongados de lluvia y ha inutilizado el encintado, sepultado la calle, agrietado el pavimento en numerosas ocasiones por lo que, ha habido que reconstruir la infraestructura afectada igual número de veces a través de los años. Los deslizamientos que aquí ocurren no solo presentan una amenaza potencial a las personas que transitan por esta calle, cuando ocurren lluvias prolongadas, sino que han bloqueado el tránsito dejando aisladas a decenas de familia.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 26281,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $26,281.00, lo que a junio 2021 representan $29,921.65"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=361",
+    "page": 361,
+    "page_end": 361,
+    "printed_page": "359",
+    "source_locator": "Tabla 72, PE-5",
+    "quote": ". Plan 2015, Actividad 47, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-6",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Tres atarjeas en la comunidad Maizales",
+    "en": "Three box culverts in the Maizales community",
+    "translated": "en"
+   },
+   "text": "Construir tres atarjeas del tipo “box culvert” para mitigar las inundaciones causadas por la falta de capacidad hidráulica de tres puentes de vado ubicados a lo largo de un tramo de 120 metros en la Comunidad Maizales del Barrio del mismo nombre desde […] hasta la carretera PR-669 (18°,14.00‘, 73\" N y 65°, 45.51', 00\" W). Plan 2015, Actividad 50-A, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se instalaron unos gaviones en el lugar. Se continuará la búsqueda de ser completada. La primera atarjea que se construirá debe ser del tipo “box culvert”, de 8 pies de ancho, 26 pies de largo y 5 pies de alto, en la carretera PR-31, R-970 km.1.9 he -1 en el Barrio Maizales. Esto es necesario para facilitar el drenaje a través de un puente de vado que tiene un solo tubo de hormigón de 48\" y que carece de suficiente capacidad hidráulica para disponer de las escorrentías pluviales. Además, el tubo está parcialmente sedimentado. Cada vez que llueve las aguas sobrepasan el puente de vado ya que dos tubos pluviales de 48\" desaguan en el que discurre bajo el vado. Esto impide el tránsito e inunda las propiedades de los vecinos colindantes. Dependiendo de la duración e intensidad de la lluvia las propiedades pueden quedar parcialmente inundadas durante varias horas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 8752,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $8,752.00, lo que a junio 2021 representan $9,964.40"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Comunidad Maizales"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=362",
+    "page": 362,
+    "page_end": 363,
+    "printed_page": "360",
+    "source_locator": "Tabla 72, PE-6",
+    "quote": "hasta la carretera PR-669 (18°,14.00‘, 73\" N y 65°, 45.51', 00\" W). Plan 2015, Actividad 50-A, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-7",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Segunda atarjea en Maizales",
+    "en": "Second box culvert in Maizales",
+    "translated": "en"
+   },
+   "text": "La segunda atarjea que se construirá debe ser del tipo “box culvert”, de 18 pies de ancho, 42 pies de largo y 4 pies de alto y estará ubicada en la latitud 18°,14.02‘, 78\" N y 65°, 45.50', 00\" W. en el Barrio Maizales. Plan 2015, Actividad 49, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se instalaron unos gaviones en el lugar. Se continuará la búsqueda de ser completada. Esto es necesario para facilitar el drenaje a través de un puente de vado que tiene dos tubos de hormigón de 48\" y que carece de suficiente capacidad hidráulica para disponer de las escorrentías pluviales. Además, el tubo está parcialmente sedimentado. Cada vez que llueve las aguas sobrepasan el puente de vado impidiendo el tránsito e inundando las propiedades de los vecinos colindantes. Dependiendo de la duración e intensidad de la lluvia las propiedades pueden quedar parcialmente inundadas durante varias horas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 15732,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $15,732.00, lo que a junio 2021 representan $17,911.32"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=363",
+    "page": 363,
+    "page_end": 363,
+    "printed_page": "361",
+    "source_locator": "Tabla 72, PE-7",
+    "quote": "La segunda atarjea que se construirá debe ser del tipo “box culvert”, de 18 pies de ancho, 42 pies de largo y 4 pies de alto y estará ubicada en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-8",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Tercera atarjea en Maizales",
+    "en": "Third box culvert in Maizales",
+    "translated": "en"
+   },
+   "text": "La tercera atarjea que se contruirá debe ser del tipo “box culvert”, de 13 pies de ancho, 15 pies de largo y 4 pies de alto y estará ubicada en la latitud 18°,14.00‘, 81\" N y 65°, 45.50', 99\" W. en el Barrio Maizales. Plan 2015, Actividad 50 (site 5-C), Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará la búsqueda a ser completada. Esto es necesario para facilitar el drenaje a través de un puente de vado que solamente tiene un tubo de hormigón de 48\" y que carece de suficiente capacidad hidráulica para disponer de las escorrentías pluviales. Además, el tubo está parcialmente sedimentado. Cada vez que llueve las aguas sobrepasan el puente de vado impidiendo el acceso a las residencias contiguas. Dependiendo de la duración e intensidad de la lluvia las propiedades pueden quedar parcialmente inundadas durante varias horas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 3650,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $3,650.00, lo que a junio 2021 representan $4,155.63"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210349163",
+     "name": "Maizales",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=364",
+    "page": 364,
+    "page_end": 364,
+    "printed_page": "362",
+    "source_locator": "Tabla 72, PE-8",
+    "quote": "La tercera atarjea que se contruirá debe ser del tipo “box culvert”, de 13 pies de ancho, 15 pies de largo y 4 pies de alto y estará ubicada en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-9",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en el río Blanco (PR-191)",
+    "en": "Retaining wall on the Río Blanco (PR-191)",
+    "translated": "en"
+   },
+   "text": "Construir un muro de contención de hormigón a lo largo del banco oriental del cauce del sistema del Río Blanco para proteger contra la erosión fluvial el carril occidental de la PR-191 cuyo muro protector contra la erosión en el banco del río ha colapsado amenazando los carriles de la carretera que ya está siendo erosionada y socavada. Plan 2015, Actividad 51, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "El muro fue construido.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 85961,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $85,961.00 Beneficio: Mas de 50 familias se beneficiaron de esta acción, protegiendo vida y propiedad."
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP Costo a 2015 $85,961.00",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mas de 50 familias se beneficiaron de esta acción, protegiendo vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Completada",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Río Blanco",
+    "PR-191"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=365",
+    "page": 365,
+    "page_end": 365,
+    "printed_page": "363",
+    "source_locator": "Tabla 72, PE-9",
+    "quote": "Construir un muro de contención de hormigón a lo largo del banco oriental del cauce del sistema del Río Blanco para proteger contra la erosión fluvial el carril occidental de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-10",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones en un tributario del río Blanco (PR-191)",
+    "en": "Gabion wall on a Río Blanco tributary (PR-191)",
+    "translated": "en"
+   },
+   "text": "Instalar un muro de gaviones a lo largo del banco occidental del cauce de uno de los tributarios del Río Blanco para proteger contra la erosión fluvial a uno de los carriles del ramal norte de la carretera PR-191 que ya está siendo erosionada y socavada. Plan 2015, Actividad 52, Refiérase al Apéndice B.6.1: Detalles de Proyectos sometidos en el Plan 2015.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará la búsqueda de ser completada. El río en su movimiento serpenteante a través de la llanura aluvial se ha desplazado hacia el oeste erosionando el carril oriental de dicha carretera. Es urgente la estabilización del banco mediante la instalación de gaviones a lo largo de 145 pies de largo paralelo al río y a una altura de 15 pies desde el cimiento hasta la carretera. De no proceder con urgencia más de 50 familias perderían el acceso más corto a la PR-191 principal. Además, no hay vayas de seguridad ni muros de protección que impidan que los vehículos caigan directamente al cauce del río en caso de accidente.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 64575,
+    "usd_high": null,
+    "dollars_of": 2015,
+    "kind": "estimate",
+    "as_stated": "Costo a 2015 $64,575.00, lo que a junio 2021 representan $73,520.43"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA – HMGP",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021 - 2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Río Blanco",
+    "PR-191"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=366",
+    "page": 366,
+    "page_end": 366,
+    "printed_page": "364",
+    "source_locator": "Tabla 72, PE-10",
+    "quote": "Instalar un muro de gaviones a lo largo del banco occidental del cauce de uno de los tributarios del Río Blanco para proteger contra la erosión fluvial a uno de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-11",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-11",
+   "printed_code": "PP-11",
+   "type": "project",
+   "title": {
+    "es": "Espigón sumergido y alimentación de arena en la playa",
+    "en": "Submerged breakwater and beach nourishment",
+    "translated": "en"
+   },
+   "text": "Naguabo propone la construcción de un sistema de espigón sumergido, cubriendo la zona costera y alimentando de arena en la playa. También, la instalación de una cubierta flotante para uso de los pescadores. LOI no. 1572",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "coastal_erosion",
+    "flood",
+    "storm_surge",
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Sector La Ola, forma parte de Húcares Beach Ward. El sector consta de 18 residencias y un complejo de apartamentos. Erosión costera debido a la fuerza de acción de las olas y los efectos del cambio climático. La costa ha perdido aprox. 20 pies en los últimos años arriesgando la seguridad de las residencias y vidas. La rampa de los pescadores está prácticamente cubierta por agua de mar. Durante María, todas las residencias se inundaron y los ciudadanos evacuados.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado 2020: 1,200,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Sector La Ola"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=367",
+    "page": 367,
+    "page_end": 367,
+    "printed_page": "365",
+    "source_locator": "Tabla 72, PP-11",
+    "quote": "Naguabo propone la construcción de un sistema de espigón sumergido, cubriendo la zona costera y alimentando de arena en la playa. También, la instalación de una cubierta flotante para uso",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-12",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-12",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Inundaciones en la comunidad Tropical Beach (PR-901)",
+    "en": "Flooding in the Tropical Beach community (PR-901)",
+    "translated": "en"
+   },
+   "text": "Comunidad Tropical Beach – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-901. La comunidad de Tropical Beach está situada a unos 60 metros de la costa y se compone principalmente de 75 residencias y más de 10 pequeñas empresas, la mayoría estructuras de un piso. Situado a lo largo de la carretera PR-3, esta comunidad es muy visitada durante todo el año los fines de semana, y la temporada alta. Debido a la topografía, la proximidad al Mar Caribe y los deltas fluviales tanto para el río Blanco como para el río Santiago, esta área es muy propensa a las inundaciones y tiene un alto riesgo de tsunami. (LOI no. 1612)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Este proyecto es muy importante para el Municipio donde busca mejorar la seguridad de los residentes de la comunidad Tropical Beach, y el centenar de visitantes que visitan la zona para disfrutar de la playa, la pesca, las reservas de preservación natural y los restaurantes comienza en la zona.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1600000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado 2020: 1,600,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Comunidad Tropical Beach"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=368",
+    "page": 368,
+    "page_end": 368,
+    "printed_page": "366",
+    "source_locator": "Tabla 72, PE-12",
+    "quote": "Comunidad Tropical Beach – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-901. La comunidad de Tropical Beach está situada a unos 60 metros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-13",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-13",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Inundaciones en la comunidad Río Blanco Heights (PR-31)",
+    "en": "Flooding in the Río Blanco Heights community (PR-31)",
+    "translated": "en"
+   },
+   "text": "Comunidad río Blanco Heights – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-31. (LOI no. 1594)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Rio Blanco Heights Urb. está cerca de Río Blanco y tiene un arroyo detrás de una de sus calles. Desde que se construyó un proyecto urbano más nuevo junto a él, los residentes de Rio Blanco Heights sufren inundaciones crónicas recurrentes durante los períodos de fuertes lluvias. Parte del arroyo ahora corre dentro de tubos bajo Vistas de Ríos. El flujo de agua excede la capacidad de los tubos y reflujos en el sistema pluvial de Rio Blanco Heights y de allí a las calles y propiedades. Proyecto por fases con estudio H&H, separar el sistema de captación de aguas pluviales existente y desviarlo directamente a Río Blanco.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 885000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado 2020: $885,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Comunidad Río Blanco Heights"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=369",
+    "page": 369,
+    "page_end": 369,
+    "printed_page": "367",
+    "source_locator": "Tabla 72, PE-13",
+    "quote": "Comunidad río Blanco Heights – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-31. (LOI no. 1594)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-14",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-14",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Inundaciones en las comunidades Mariana y Las Malangas",
+    "en": "Flooding in the Mariana and Las Malangas communities",
+    "translated": "en"
+   },
+   "text": "Comunidad Mariana y las Malangas – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la comunidad. (LOI no. 1582)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "coastal_erosion",
+    "flood",
+    "storm_surge",
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. En el Sector Mariana y Las Malangas se han desarrollado muchas viviendas residenciales desde la década de 1970. El Municipio quiere abordar el problema de las inundaciones después de una fuerte lluvia que ocurre varias veces al año. Debido a la topografía; esta zona es muy susceptible a inundaciones que causan un alto riesgo para las viviendas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1220000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado 2020: $1,220,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Comunidad Mariana",
+    "Las Malangas"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=370",
+    "page": 370,
+    "page_end": 370,
+    "printed_page": "368",
+    "source_locator": "Tabla 72, PE-14",
+    "quote": "Comunidad Mariana y las Malangas – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la comunidad. (LOI no. 1582)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-15",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-15",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Inundaciones en la comunidad Diplo III (PR-901)",
+    "en": "Flooding in the Diplo III community (PR-901)",
+    "translated": "en"
+   },
+   "text": "Comunidad Diplo III – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-901. (LOI no. 1548)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Diplo III Urb. se ve continuamente afectado por inundaciones durante las fuertes lluvias causadas por los canales de riego cercanos y el desbordamiento de los ríos cercanos. Los residentes de la calle Flamboyán fueron evacuados durante el huracán María debido a más de 4 pies de inundación. Algunos de los residentes no han regresado a sus hogares por temor a revivir este evento que pone en peligro su vida. El municipio propone un proyecto escalonado que incluye un estudio H&H para desviar el canal de riego a un estanque de retención para uso agrícola y reinsertarlo en un punto adecuado aguas abajo río Santiago.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 520000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado 2020: $520,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Comunidad Diplo III"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=371",
+    "page": 371,
+    "page_end": 371,
+    "printed_page": "369",
+    "source_locator": "Tabla 72, PE-15",
+    "quote": "Comunidad Diplo III – Evaluar y desarrollar trabajos necesarios para atender el problema de inundaciones severas en la PR-901. (LOI no. 1548)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-16",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-16",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Construcción de cuartos seguros",
+    "en": "Construction of safe rooms",
+    "translated": "en"
+   },
+   "text": "Construcción de cuartos seguros",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Históricamente, muchos de los principales huracanes ingresan a la costa este de PR (generalmente cerca o a través de Naguabo) arriesgando a nuestros ciudadanos. El huracán María produjo heridos y muchas pérdidas de vidas. Los proyectos propuestos por el municipio consideran el uso, pero no se limita a construir los mismos en el Centro Comunal Santiago y Lima (LOI no 2618), la Cancha de baloncesto de Maizales (LOI no. 2612), en la comunidad de Daguao (LOI no. 2622), en la comunidad Duque (LOI no. 2632), en la comunidad Florida (LOI no. 2637) en Peña Pobre (LOI no. 2646) y en Mariana (LOI no. 2655).",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias. Refiérase al Apéndice B.6.4 para el resumen de descripción y costos de los LOIs."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=372",
+    "page": 372,
+    "page_end": 372,
+    "printed_page": "370",
+    "source_locator": "Tabla 72, PE-16",
+    "quote": "Construcción de cuartos seguros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:PE-17",
+   "plan": "naguabo_hmp_2021",
+   "code": "PE-17",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Planta de tratamiento de aguas residuales protegida contra inundaciones",
+    "en": "Flood-protected wastewater treatment plant",
+    "translated": "en"
+   },
+   "text": "Este proyecto completará una planta de tratamiento de aguas residuales, barrera contra inundaciones para evitar que los sedimentos y otros contaminantes entren en los arroyos cercanos. Esta planta de tratamiento de agua se endurecerá para soportar eventos de tormenta y el equipo mecánico eléctrico se elevará por encima de la llanura de inundación. Este proyecto mitigará la contaminación, las aguas residuales, las enfermedades y las posibles muertes. Instalación de una planta de tratamiento de aguas residuales, sistema de barrera contra inundaciones y otros componentes LOI no 6594",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. Este proyecto resolverá el problema de la contaminación del agua dulce. Esta planta de tratamiento de aguas residuales es la de mayor prioridad de Naguabo y permitirá a los residentes vadear con seguridad en el agua dulce y a lo largo de las playas de Naguabo.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 5200000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo: 5,200,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Programas Federales, Municipio de Naguabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=373",
+    "page": 373,
+    "page_end": 373,
+    "printed_page": "371",
+    "source_locator": "Tabla 72, PE-17",
+    "quote": "Este proyecto completará una planta de tratamiento de aguas residuales, barrera contra inundaciones para evitar que los sedimentos y otros contaminantes entren en los arroyos cercanos. Esta planta de tratamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:SE-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mapas georreferenciados de áreas inundables",
+    "en": "Georeferenced maps of flood-prone areas",
+    "translated": "en"
+   },
+   "text": "Se prepararán mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables o potencialmente inundables que no aparecen en los mapas de FEMA (“Flood Insurance Rate Maps”, (FIRM)) o de la Junta de Planificación. También se identificarán detalladamente todas las cuencas, micro-cuencas y la hidrografía del municipio. Plan 2015, Actividad 20",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "dropped",
+    "as_stated": "Se recomienda eliminar. Ya se hicieron ABFE’s luego del paso del Huracán María. En Puerto Rico existen dos (2) tipos de mapas de inundación, los FIRM (2009) que se usan únicamente para las tasas de seguro por inundación y los ABFEs (2018) los cuales se utilizan para regular las construcciones en la Isla.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "No aplica.",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Cancelar",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naguabo (Obras Públicas y OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=374",
+    "page": 374,
+    "page_end": 374,
+    "printed_page": "372",
+    "source_locator": "Tabla 73, SE-1",
+    "quote": "Se prepararán mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:SE-2",
+   "plan": "naguabo_hmp_2021",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema de aviso de tsunami con la Red Sísmica",
+    "en": "Tsunami warning system with the Seismic Network",
+    "translated": "en"
+   },
+   "text": "El Municipio apoyará y se asegurará de formar parte del Programa de la Red Sísmica para proveer un sistema de aviso en caso de tsunami en la costa del Municipio de Naguabo. Plan 2015, Actividad 39",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esto se efectuó luego de cumplir con todos los requisitos y acciones necesarias para operacionalizar dicho programa que está adscrito a la Red Sísmica de Puerto Rico. Se establecieron los sistemas de aviso, se rotularon las zonas de entrada y salida de la zona de tsunami y se preparó un mapa de desalojo con las rutas a seguir hacia los puntos de encuentro de los residentes en caso de alerta de tsunami. Durante el huracán Maria, letreros y alarmas fueron dañados, pero el Municipio a través de la OMME está actualizando todos los elementos de trabajo necesarios para mantener al día dicha certificación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio Autónomo de Naguabo (fondos operacionales) Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Poseer las guías y mantener las directrices para la protección de la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=375",
+    "page": 375,
+    "page_end": 375,
+    "printed_page": "373",
+    "source_locator": "Tabla 73, SE-2",
+    "quote": "El Municipio apoyará y se asegurará de formar parte del Programa de la Red Sísmica para proveer un sistema de aviso en caso de tsunami en la costa del Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:SE-3",
+   "plan": "naguabo_hmp_2021",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Sensores y alarmas en los ríos Sabana, Prieto e Icacos",
+    "en": "Sensors and alarms on the Sabana, Prieto and Icacos rivers",
+    "translated": "en"
+   },
+   "text": "El municipio ha identificado tres (3) puntos donde ubicar sensores para el cambio de flujo de la corriente en las represas de los ríos Sabana, Prieto e Icacos. Estos sensores activarían dos (2) alarmas ubicadas en el Rio Sabana y en el Rio Cubuy (en el charco El Hippie) para avisar a la población de posibles golpes de agua.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. El Municipio coordinara con la AEE (LUMA) para la ubicación de los sensores en las represas propiedades de la AEE.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio Autónomo de Naguabo (fondos operacionales) Estatales Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Poseer las herramientas para brindar advertencia rápida a la población de un posible impacto de inundación causado por una creciente, brindando protección de la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Río Sabana",
+    "Río Prieto",
+    "Río Icacos",
+    "Río Cubuy"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=376",
+    "page": 376,
+    "page_end": 376,
+    "printed_page": "374",
+    "source_locator": "Tabla 73, SE-3",
+    "quote": "El municipio ha identificado tres (3) puntos donde ubicar sensores para el cambio de flujo de la corriente en las represas de los ríos Sabana, Prieto e Icacos. Estos sensores",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:ECP-1",
+   "plan": "naguabo_hmp_2021",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Educación sobre los peligros naturales",
+    "en": "Public education on natural hazards",
+    "translated": "en"
+   },
+   "text": "Se educará a la población en torno al riesgo a la vida, propiedad y recursos naturales que presentan los peligros naturales para Naguabo mediante la preparación de charlas educativas, folletos y un portal de internet que será desarrollado para mantener a los ciudadanos de Naguabo informados. Se presentará información a los residentes en cuanto a las medidas específicas para reforzar y proteger sus hogares y pertenencias, posibles rutas de evacuación y áreas de mayor peligro en caso de un evento de peligro. Se unen Actividades 6 , 13 , 17 , 34 y 40 del Plan 2015.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta actividad está siendo completada satisfactoriamente. Al presente la Oficina de Comunicación y Prensa ha estado utilizando las redes sociales y otros medios locales y regionales para educar a la ciudadanía. La OMME y los grupos CERT llevan rutinariamente charlas a las comunidades y escuelas sobre peligros naturales.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo, OMMEAD (fondos operacionales). Estatales Federales (FEMA)",
+    "programs": [
+     "federal_unspecified",
+     "fema",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Prensa y comunicación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=377",
+    "page": 377,
+    "page_end": 377,
+    "printed_page": "375",
+    "source_locator": "Tabla 74, ECP-1",
+    "quote": "Se educará a la población en torno al riesgo a la vida, propiedad y recursos naturales que presentan los peligros naturales para Naguabo mediante la preparación de charlas educativas, folletos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:ECP-2",
+   "plan": "naguabo_hmp_2021",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Promover el seguro contra inundaciones (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del “National Flood Insurance Program” (NFIP). Plan 2015, Actividad 18",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Como parte de sus actividades educativas, estará promoviendo el NFIP para que los residentes del municipio puedan adquirirlo y así en cualquier evento de lluvia puedan beneficiarse de la cubierta. Esta actividad está encaminada a lograr que cada residente en el municipio adquiera el Seguro Nacional contra Inundaciones como medida adicional de mitigación, para que en caso de cualquier evento (aún los no declarados desastres) puedan reclamar sus pérdidas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operacionales), FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Involucrar a la ciudadanía en los esfuerzos de mitigación se reducen los costos del municipio."
+   },
+   "timeframe": {
+    "as_stated": "06/2015 en adelante",
+    "start": 2015,
+    "end": 2015
+   },
+   "lead": {
+    "as_stated": "Oficina de la Alcadesa"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=378",
+    "page": 378,
+    "page_end": 378,
+    "printed_page": "376",
+    "source_locator": "Tabla 74, ECP-2",
+    "quote": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del “National Flood Insurance Program” (NFIP). Plan 2015, Actividad 18",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:ECP-3",
+   "plan": "naguabo_hmp_2021",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Informar a compradores e inquilinos sobre los peligros",
+    "en": "Inform buyers and renters about hazards",
+    "translated": "en"
+   },
+   "text": "Educar a los compradores y arrendatarios mediante la distribución de material educativo impreso, así como a través del portal de Internet de mitigación contra desastres en el municipio de Naguabo, para que en toda transacción de compraventa o alquiler se les provea información en torno a los peligros naturales que pueden afectar su propiedad y las estrategias de mitigación disponibles. Se unen Actividades 7 y 36 del Plan 2015.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium_high",
+    "as_stated": "Moderada a alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El Municipio mantendrá el acceso en la plataforma de comunicaciones al análisis de riesgo para que los ciudadanos puedan identificar que peligros naturales afectan o podrían afectar adversamente el área donde residen o mantienen propiedades.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naguabo (fondos operaciones) Hazard Mitigation Grant Program Auspicio privado proveniente de instituciones bancadas, financieras, empresas y clubes cívicos.",
+    "programs": [
+     "private"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Prensa y comunicaciones"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=379",
+    "page": 379,
+    "page_end": 379,
+    "printed_page": "377",
+    "source_locator": "Tabla 74, ECP-3",
+    "quote": "Educar a los compradores y arrendatarios mediante la distribución de material educativo impreso, así como a través del portal de Internet de mitigación contra desastres en el municipio de Naguabo,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naguabo_hmp_2021:EPC-4",
+   "plan": "naguabo_hmp_2021",
+   "code": "EPC-4",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Campañas de reciclaje",
+    "en": "Recycling campaigns",
+    "translated": "en"
+   },
+   "text": "Campañas para promover y fomentar el reciclaje en el municipio para minimizar los desperdicios sólidos; en cumplimiento con la Ley 411 del 8 de octubre de 2000.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta actividad es nueva en esta actualización. No hay vertedero en Naguabo. El Municipio de Naguabo mantiene Programa de Reciclaje.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "ADS, EPA, USDA, Programa de Recuperación Municipal, FEMA",
+    "programs": [
+     "epa",
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar el impacto negativo de los desperdicios sólidos en el municipio. Manejo sustentable de materiales para una economía ambientalmente estable."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Reciclaje"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72103",
+     "name": "Naguabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf#page=380",
+    "page": 380,
+    "page_end": 380,
+    "printed_page": "378",
+    "source_locator": "Tabla 74, EPC-4",
+    "quote": "Campañas para promover y fomentar el reciclaje en el municipio para minimizar los desperdicios sólidos; en cumplimiento con la Ley 411 del 8 de octubre de 2000.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-18",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-18",
+     "sha256": "142fe2dc66945c4688d1c3bf0e50fedbab5926c9358da30363b157a63433c658",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

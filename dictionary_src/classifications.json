@@ -1738,6 +1738,26 @@
    ]
   },
   {
+   "id": "fcc_asr_structure_types",
+   "name": {
+    "en": "Antenna structure types (FCC ASR), grouped",
+    "es": "Tipos de estructura de antena (ASR de la FCC), agrupados"
+   },
+   "sources": [
+    "fcc_asr"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "antenna_towers.geojson",
+     "fields": [
+      "type",
+      "code"
+     ]
+    }
+   ]
+  },
+  {
    "id": "faa_site_types",
    "name": {
     "en": "Airport site types, use and ownership (FAA)",

@@ -1,27 +1,27 @@
 {
- "built": "2026-12-18",
+ "built": "2026-12-21",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 173935180,
+ "total_bytes": 177941894,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
   "plan_at_fraction": 0.6
  },
- "used_fraction": 0.166,
+ "used_fraction": 0.17,
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 272,
-  "bytes": 173935180,
-  "records": 11828425,
-  "fields": 3363,
-  "values": 16457118,
-  "items": 1522,
-  "vertices": 4731853,
-  "counted_files": 227,
-  "documenting_items": 1071,
+  "files": 283,
+  "bytes": 177941894,
+  "records": 11836399,
+  "fields": 3578,
+  "values": 16617748,
+  "items": 1555,
+  "vertices": 4747582,
+  "counted_files": 238,
+  "documenting_items": 1103,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-18"
+  "last_updated": "2026-12-21"
  },
  "history": [
   {
@@ -575,12 +575,30 @@
   },
   {
    "date": "2026-12-18",
-   "files": 272,
-   "bytes": 173935180,
-   "records": 11828425,
-   "fields": 3363,
-   "values": 16457118,
-   "items": 1522
+   "files": 273,
+   "bytes": 174566021,
+   "records": 11830635,
+   "fields": 3370,
+   "values": 16472588,
+   "items": 1523
+  },
+  {
+   "date": "2026-12-19",
+   "files": 274,
+   "bytes": 175283242,
+   "records": 11830981,
+   "fields": 3439,
+   "values": 16486398,
+   "items": 1524
+  },
+  {
+   "date": "2026-12-20",
+   "files": 283,
+   "bytes": 177941894,
+   "records": 11836399,
+   "fields": 3578,
+   "values": 16617748,
+   "items": 1555
   }
  ],
  "domain_names": {
@@ -738,8 +756,8 @@
   {
    "file": "acs_barrio.json",
    "title": "Housing, income, work, age and household variables by five-year window, 901 barrios (Census ACS)",
-   "bytes": 1491016,
-   "gzip_bytes": 552402,
+   "bytes": 1677829,
+   "gzip_bytes": 619531,
    "loaded_by": [],
    "title_es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 901 barrios (Censo, ACS)",
    "domains": [
@@ -751,24 +769,24 @@
    "tier": "medium",
    "geography": "barrio",
    "time": "window",
-   "datasets": 40,
-   "built": "2026-11-14",
+   "datasets": 45,
+   "built": "2026-12-19",
    "kind": "data",
    "records": 3604,
-   "fields": 80,
-   "values": 275392,
+   "fields": 90,
+   "values": 308908,
    "vertices": null,
    "first_published": "2026-10-14",
-   "last_updated": "2026-11-14",
-   "versions": 4,
-   "documented_by": 40,
+   "last_updated": "2026-12-20",
+   "versions": 5,
+   "documented_by": 45,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
     "e": "acs_disability_pct",
-    "n": 40
+    "n": 45
    }
   },
   {
@@ -788,7 +806,7 @@
    "geography": "block-group",
    "time": "window",
    "datasets": 13,
-   "built": "2026-11-14",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 10220,
    "fields": 26,
@@ -810,8 +828,8 @@
   {
    "file": "acs_tract.json",
    "title": "Housing, income, work, age and household variables by five-year window, 981 census tracts (Census ACS)",
-   "bytes": 1616546,
-   "gzip_bytes": 579817,
+   "bytes": 1825140,
+   "gzip_bytes": 653762,
    "loaded_by": [],
    "title_es": "Variables de vivienda, ingresos, trabajo, edad y hogares por período de cinco años, 981 sectores censales (Censo, ACS)",
    "domains": [
@@ -823,24 +841,24 @@
    "tier": "medium",
    "geography": "tract",
    "time": "window",
-   "datasets": 40,
-   "built": "2026-11-14",
+   "datasets": 45,
+   "built": "2026-12-19",
    "kind": "data",
    "records": 3924,
-   "fields": 80,
-   "values": 294265,
+   "fields": 90,
+   "values": 329809,
    "vertices": null,
    "first_published": "2026-10-14",
-   "last_updated": "2026-11-14",
-   "versions": 4,
-   "documented_by": 40,
+   "last_updated": "2026-12-20",
+   "versions": 5,
+   "documented_by": 45,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
     "e": "acs_disability_pct",
-    "n": 40
+    "n": 45
    }
   },
   {
@@ -985,6 +1003,39 @@
    }
   },
   {
+   "file": "air_monitors.geojson",
+   "title": "Air quality monitors: EPA AirData monitoring sites, points",
+   "bytes": 4520,
+   "gzip_bytes": 1034,
+   "loaded_by": [],
+   "title_es": "Monitores de calidad del aire: lugares de monitoreo de EPA AirData, puntos",
+   "domains": [
+    "hazards",
+    "health",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 16,
+   "fields": 17,
+   "values": 204,
+   "vertices": 16,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "air"
+   }
+  },
+  {
    "file": "air_routes.json",
    "title": "Air routes of Puerto Rico by year, 1990 to 2026: passengers both ways, seats, flights and the number of airlines on each route (BTS T-100)",
    "bytes": 157148,
@@ -1084,6 +1135,37 @@
    },
    "map": {
     "l": "airports"
+   }
+  },
+  {
+   "file": "antenna_towers.geojson",
+   "title": "Antenna towers: constructed structures of the FCC Antenna Structure Registration, points",
+   "bytes": 168524,
+   "gzip_bytes": 20589,
+   "loaded_by": [],
+   "title_es": "Torres de antenas: estructuras construidas del registro de estructuras de antenas de la FCC, puntos",
+   "domains": [
+    "infrastructure"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 768,
+   "fields": 8,
+   "values": 6137,
+   "vertices": 768,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "towers"
    }
   },
   {
@@ -1631,6 +1713,39 @@
    }
   },
   {
+   "file": "businesses_hex.geojson",
+   "title": "Businesses by hexagon of 1 km²: all, food and drink, shops, services and health care (Overture Maps places), map layer",
+   "bytes": 622060,
+   "gzip_bytes": 92969,
+   "loaded_by": [],
+   "title_es": "Negocios por hexágono de 1 km²: todos, comida y bebida, tiendas, servicios y salud (lugares de Overture Maps), capa del mapa",
+   "domains": [
+    "economy"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "polygon",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 2210,
+   "fields": 7,
+   "values": 15470,
+   "vertices": 15470,
+   "first_published": "2026-12-18",
+   "last_updated": "2026-12-18",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": [
+     "counts-only"
+    ]
+   },
+   "map": {
+    "l": "businesses"
+   }
+  },
+  {
    "file": "cancer_types.json",
    "title": "Cancer by type in Puerto Rico: new cases (2019-2023) and deaths (2020-2024) per 100,000, by sex, with the United States (NCI State Cancer Profiles)",
    "bytes": 20662,
@@ -1721,8 +1836,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 37803,
-   "gzip_bytes": 11226,
+   "bytes": 38335,
+   "gzip_bytes": 11398,
    "loaded_by": [
     {
      "route": "map",
@@ -1756,8 +1871,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-18",
-   "versions": 515,
+   "last_updated": "2026-12-21",
+   "versions": 530,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1781,8 +1896,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 37084,
-   "gzip_bytes": 9043,
+   "bytes": 37916,
+   "gzip_bytes": 9233,
    "loaded_by": [
     {
      "route": "profile",
@@ -1804,8 +1919,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 62,
+   "last_updated": "2026-12-20",
+   "versions": 65,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -1815,8 +1930,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 175468,
-   "gzip_bytes": 45117,
+   "bytes": 178613,
+   "gzip_bytes": 45842,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -1827,15 +1942,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1181,
+   "items": 1212,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 124,
+   "last_updated": "2026-12-20",
+   "versions": 126,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1845,8 +1960,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 354684,
-   "gzip_bytes": 60315,
+   "bytes": 370324,
+   "gzip_bytes": 63470,
    "loaded_by": [
     {
      "route": "data",
@@ -1862,15 +1977,15 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1400,
+   "items": 1432,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 155,
+   "last_updated": "2026-12-20",
+   "versions": 159,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1880,8 +1995,8 @@
   {
    "file": "catalog_views.json",
    "title": "Catalog: the ready-made views of each topic",
-   "bytes": 15102,
-   "gzip_bytes": 4921,
+   "bytes": 15104,
+   "gzip_bytes": 4925,
    "loaded_by": [
     {
      "route": "explore",
@@ -1903,8 +2018,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-05",
-   "last_updated": "2026-12-11",
-   "versions": 15,
+   "last_updated": "2026-12-19",
+   "versions": 16,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2055,8 +2170,8 @@
   {
    "file": "colleges.geojson",
    "title": "Colleges and universities (NCES IPEDS), points sized by fall students",
-   "bytes": 36733,
-   "gzip_bytes": 5028,
+   "bytes": 43877,
+   "gzip_bytes": 7189,
    "loaded_by": [],
    "title_es": "Colegios y universidades (NCES IPEDS), puntos según los estudiantes de otoño",
    "domains": [
@@ -2068,12 +2183,12 @@
    "time": "snapshot",
    "kind": "data",
    "records": 123,
-   "fields": 10,
-   "values": 1108,
+   "fields": 16,
+   "values": 1714,
    "vertices": 123,
    "first_published": "2026-12-15",
-   "last_updated": "2026-12-15",
-   "versions": 1,
+   "last_updated": "2026-12-20",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2537,8 +2652,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 89028,
-   "gzip_bytes": 23063,
+   "bytes": 109567,
+   "gzip_bytes": 26062,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2554,8 +2669,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-18",
-   "versions": 26,
+   "last_updated": "2026-12-20",
+   "versions": 30,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2794,8 +2909,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 189347,
-   "gzip_bytes": 37427,
+   "bytes": 191341,
+   "gzip_bytes": 37915,
    "loaded_by": [
     {
      "route": "governance",
@@ -2820,8 +2935,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-17",
-   "versions": 31,
+   "last_updated": "2026-12-20",
+   "versions": 32,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2831,8 +2946,8 @@
   {
    "file": "data_facts.json",
    "title": "Facts from the source: every figure compared with its publisher",
-   "bytes": 1283177,
-   "gzip_bytes": 104763,
+   "bytes": 1321065,
+   "gzip_bytes": 107601,
    "loaded_by": [],
    "title_es": "Datos de la fuente: cada cifra comparada con su publicador",
    "domains": [
@@ -2848,8 +2963,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-17",
-   "versions": 18,
+   "last_updated": "2026-12-20",
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2859,8 +2974,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 22010,
-   "gzip_bytes": 6810,
+   "bytes": 22045,
+   "gzip_bytes": 6827,
    "loaded_by": [
     {
      "route": "governance",
@@ -2885,8 +3000,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-17",
-   "versions": 33,
+   "last_updated": "2026-12-20",
+   "versions": 41,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2986,8 +3101,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7191215,
-   "gzip_bytes": 1499971,
+   "bytes": 7445452,
+   "gzip_bytes": 1535334,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -2997,16 +3112,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
-   "items": 1522,
+   "built": "2026-12-21",
+   "items": 1555,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-18",
-   "versions": 379,
+   "last_updated": "2026-12-20",
+   "versions": 388,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3016,8 +3131,8 @@
   {
    "file": "dictionary_detail_communities.json",
    "title": "Data dictionary page: the full entries of the Communities domain, read when one is opened",
-   "bytes": 135544,
-   "gzip_bytes": 22146,
+   "bytes": 137096,
+   "gzip_bytes": 22245,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Comunidades, que se leen al abrir una",
    "domains": [
@@ -3034,8 +3149,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-17",
-   "versions": 11,
+   "last_updated": "2026-12-19",
+   "versions": 12,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3074,8 +3189,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 1117988,
-   "gzip_bytes": 185746,
+   "bytes": 1131828,
+   "gzip_bytes": 187959,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -3085,15 +3200,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 333,
+   "items": 335,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 51,
+   "last_updated": "2026-12-20",
+   "versions": 55,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3103,8 +3218,8 @@
   {
    "file": "dictionary_detail_economy_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Economy domain, read when one is opened",
-   "bytes": 135357,
-   "gzip_bytes": 26980,
+   "bytes": 135698,
+   "gzip_bytes": 27222,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Economía, que se lee al abrir una",
    "domains": [
@@ -3114,15 +3229,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 251,
+   "items": 252,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 23,
+   "last_updated": "2026-12-20",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3132,8 +3247,8 @@
   {
    "file": "dictionary_detail_education.json",
    "title": "Data dictionary page: the full entries of the Education domain, read when one is opened",
-   "bytes": 103874,
-   "gzip_bytes": 19417,
+   "bytes": 115766,
+   "gzip_bytes": 21717,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Educación, que se leen al abrir una",
    "domains": [
@@ -3143,15 +3258,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 41,
+   "items": 44,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 24,
+   "last_updated": "2026-12-20",
+   "versions": 26,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3161,8 +3276,8 @@
   {
    "file": "dictionary_detail_education_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Education domain, read when one is opened",
-   "bytes": 5870,
-   "gzip_bytes": 2076,
+   "bytes": 6577,
+   "gzip_bytes": 2376,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Educación, que se lee al abrir una",
    "domains": [
@@ -3172,15 +3287,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 13,
+   "items": 14,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-17",
-   "versions": 7,
+   "last_updated": "2026-12-20",
+   "versions": 8,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3190,8 +3305,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 330286,
-   "gzip_bytes": 66600,
+   "bytes": 334602,
+   "gzip_bytes": 67030,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3208,8 +3323,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 43,
+   "last_updated": "2026-12-19",
+   "versions": 44,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3248,8 +3363,8 @@
   {
    "file": "dictionary_detail_hazards.json",
    "title": "Data dictionary page: the full entries of the Hazards domain, read when one is opened",
-   "bytes": 265484,
-   "gzip_bytes": 50282,
+   "bytes": 276705,
+   "gzip_bytes": 53470,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Riesgos, que se leen al abrir una",
    "domains": [
@@ -3259,15 +3374,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 95,
+   "items": 98,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-17",
-   "versions": 25,
+   "last_updated": "2026-12-20",
+   "versions": 29,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3277,8 +3392,8 @@
   {
    "file": "dictionary_detail_hazards_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Hazards domain, read when one is opened",
-   "bytes": 13830,
-   "gzip_bytes": 4266,
+   "bytes": 15070,
+   "gzip_bytes": 4822,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Riesgos, que se lee al abrir una",
    "domains": [
@@ -3288,15 +3403,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 39,
+   "items": 42,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-15",
-   "versions": 10,
+   "last_updated": "2026-12-20",
+   "versions": 12,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3306,8 +3421,8 @@
   {
    "file": "dictionary_detail_health.json",
    "title": "Data dictionary page: the full entries of the Health domain, read when one is opened",
-   "bytes": 226522,
-   "gzip_bytes": 32709,
+   "bytes": 229086,
+   "gzip_bytes": 32853,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Salud, que se leen al abrir una",
    "domains": [
@@ -3324,8 +3439,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
-   "versions": 17,
+   "last_updated": "2026-12-19",
+   "versions": 18,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3364,8 +3479,8 @@
   {
    "file": "dictionary_detail_housing.json",
    "title": "Data dictionary page: the full entries of the Housing domain, read when one is opened",
-   "bytes": 325602,
-   "gzip_bytes": 62635,
+   "bytes": 329118,
+   "gzip_bytes": 62919,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Vivienda, que se leen al abrir una",
    "domains": [
@@ -3382,8 +3497,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-17",
-   "versions": 29,
+   "last_updated": "2026-12-19",
+   "versions": 30,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3422,8 +3537,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 569414,
-   "gzip_bytes": 139386,
+   "bytes": 586034,
+   "gzip_bytes": 143298,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3433,15 +3548,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 244,
+   "items": 248,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-18",
-   "versions": 52,
+   "last_updated": "2026-12-20",
+   "versions": 54,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3451,8 +3566,8 @@
   {
    "file": "dictionary_detail_infrastructure_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 51342,
-   "gzip_bytes": 15505,
+   "bytes": 53047,
+   "gzip_bytes": 16201,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Infraestructura y movilidad, que se lee al abrir una",
    "domains": [
@@ -3462,15 +3577,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 145,
+   "items": 149,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-15",
-   "versions": 21,
+   "last_updated": "2026-12-20",
+   "versions": 22,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3480,8 +3595,8 @@
   {
    "file": "dictionary_detail_population.json",
    "title": "Data dictionary page: the full entries of the Population and households domain, read when one is opened",
-   "bytes": 166370,
-   "gzip_bytes": 26577,
+   "bytes": 214448,
+   "gzip_bytes": 30920,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Población y hogares, que se leen al abrir una",
    "domains": [
@@ -3491,15 +3606,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 51,
+   "items": 71,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-15",
-   "versions": 17,
+   "last_updated": "2026-12-20",
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3509,8 +3624,8 @@
   {
    "file": "dictionary_detail_population_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Population and households domain, read when one is opened",
-   "bytes": 5111,
-   "gzip_bytes": 1828,
+   "bytes": 8024,
+   "gzip_bytes": 2499,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Población y hogares, que se lee al abrir una",
    "domains": [
@@ -3520,15 +3635,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 13,
+   "items": 28,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-11-04",
-   "versions": 2,
+   "last_updated": "2026-12-20",
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3538,8 +3653,8 @@
   {
    "file": "dictionary_detail_public-money.json",
    "title": "Data dictionary page: the full entries of the Public money domain, read when one is opened",
-   "bytes": 312044,
-   "gzip_bytes": 51749,
+   "bytes": 314381,
+   "gzip_bytes": 51889,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Dinero público, que se leen al abrir una",
    "domains": [
@@ -3556,8 +3671,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-16",
-   "versions": 29,
+   "last_updated": "2026-12-19",
+   "versions": 30,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3596,8 +3711,8 @@
   {
    "file": "dictionary_detail_system.json",
    "title": "Data dictionary page: the full entries of the Observatory system domain, read when one is opened",
-   "bytes": 904845,
-   "gzip_bytes": 247102,
+   "bytes": 909309,
+   "gzip_bytes": 247951,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Sistema del observatorio, que se leen al abrir una",
    "domains": [
@@ -3607,15 +3722,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 349,
+   "items": 350,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-18",
-   "versions": 174,
+   "last_updated": "2026-12-20",
+   "versions": 179,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3625,8 +3740,8 @@
   {
    "file": "dictionary_detail_system_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Observatory system domain, read when one is opened",
-   "bytes": 96395,
-   "gzip_bytes": 22805,
+   "bytes": 96620,
+   "gzip_bytes": 22820,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Sistema del observatorio, que se lee al abrir una",
    "domains": [
@@ -3636,15 +3751,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 321,
+   "items": 322,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-16",
-   "versions": 81,
+   "last_updated": "2026-12-20",
+   "versions": 84,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3654,8 +3769,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2444609,
-   "gzip_bytes": 540151,
+   "bytes": 2561417,
+   "gzip_bytes": 553481,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3670,16 +3785,16 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
-   "items": 1522,
+   "built": "2026-12-21",
+   "items": 1555,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-18",
-   "versions": 288,
+   "last_updated": "2026-12-20",
+   "versions": 294,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3689,8 +3804,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 529163,
-   "gzip_bytes": 144391,
+   "bytes": 580000,
+   "gzip_bytes": 151535,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3705,15 +3820,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-18",
-   "versions": 144,
+   "last_updated": "2026-12-20",
+   "versions": 149,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3723,8 +3838,8 @@
   {
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
-   "bytes": 1538,
-   "gzip_bytes": 593,
+   "bytes": 1573,
+   "gzip_bytes": 603,
    "loaded_by": [
     {
      "route": "governance",
@@ -3739,15 +3854,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-17",
-   "versions": 212,
+   "last_updated": "2026-12-20",
+   "versions": 216,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3757,8 +3872,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1639819,
-   "gzip_bytes": 420737,
+   "bytes": 1673096,
+   "gzip_bytes": 428368,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3773,15 +3888,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-18",
-   "versions": 126,
+   "last_updated": "2026-12-20",
+   "versions": 132,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4076,6 +4191,36 @@
    "map": {
     "e": "he_inst",
     "n": 7
+   }
+  },
+  {
+   "file": "eia923_pr.json",
+   "title": "Electricity generation by fuel and by plant, monthly (EIA-923)",
+   "bytes": 16970,
+   "gzip_bytes": 5817,
+   "loaded_by": [],
+   "title_es": "Generación de electricidad por combustible y por planta, mensual (EIA-923)",
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-12-19",
+   "kind": "data",
+   "records": 465,
+   "fields": 13,
+   "values": 2214,
+   "vertices": null,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
@@ -7136,8 +7281,8 @@
   {
    "file": "licences.json",
    "title": "Licenses and reuse of the sources with conditions",
-   "bytes": 51534,
-   "gzip_bytes": 14739,
+   "bytes": 71277,
+   "gzip_bytes": 16010,
    "loaded_by": [
     {
      "route": "governance",
@@ -7158,8 +7303,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-17",
-   "versions": 7,
+   "last_updated": "2026-12-20",
+   "versions": 9,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -7262,7 +7407,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4808,
+   "gzip_bytes": 4810,
    "loaded_by": [
     {
      "route": "map",
@@ -7955,10 +8100,70 @@
    }
   },
   {
+   "file": "nps_visits.json",
+   "title": "Visits to San Juan National Historic Site, monthly (National Park Service)",
+   "bytes": 10370,
+   "gzip_bytes": 3764,
+   "loaded_by": [],
+   "title_es": "Visitas al Sitio Histórico Nacional de San Juan, mensuales (Servicio de Parques Nacionales)",
+   "domains": [
+    "economy.visitor-economy"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "period",
+   "built": "2026-12-19",
+   "kind": "data",
+   "records": 564,
+   "fields": 2,
+   "values": 1128,
+   "vertices": null,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
+   "file": "ntm_stops.geojson",
+   "title": "Municipal bus stops without a timetable (National Transit Map), points",
+   "bytes": 316439,
+   "gzip_bytes": 32769,
+   "loaded_by": [],
+   "title_es": "Paradas municipales sin horario (National Transit Map), puntos",
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 1554,
+   "fields": 6,
+   "values": 8309,
+   "vertices": 1554,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "ntmstops"
+   }
+  },
+  {
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
-   "bytes": 98558,
-   "gzip_bytes": 18699,
+   "bytes": 98557,
+   "gzip_bytes": 18702,
    "loaded_by": [
     {
      "route": "map",
@@ -7973,15 +8178,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "kind": "data",
    "records": 484,
    "fields": 38,
    "values": 3500,
    "vertices": 362,
    "first_published": "2026-10-02",
-   "last_updated": "2026-12-15",
-   "versions": 12,
+   "last_updated": "2026-12-19",
+   "versions": 13,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -8114,6 +8319,49 @@
    }
   },
   {
+   "file": "pep_age_series.json",
+   "title": "Population by age group, yearly estimates 2010-2025, by municipio",
+   "bytes": 103183,
+   "gzip_bytes": 38173,
+   "loaded_by": [
+    {
+     "route": "compare",
+     "when": "later"
+    }
+   ],
+   "title_es": "Población por grupo de edad, estimados anuales 2010-2025, por municipio",
+   "domains": [
+    "population"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "vintage",
+   "datasets": 15,
+   "years": [
+    2010,
+    2025
+   ],
+   "built": "2026-12-19",
+   "kind": "data",
+   "records": 1264,
+   "fields": 15,
+   "values": 18960,
+   "vertices": null,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 15,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "e": "pep_age25to44",
+    "n": 15
+   }
+  },
+  {
    "file": "place_access.json",
    "title": "Access of tourism places to transit stops with a current timetable (columns)",
    "bytes": 626119,
@@ -8216,6 +8464,258 @@
    }
   },
   {
+   "file": "plan_items.json",
+   "title": "What published plans say they will do (pilot)",
+   "bytes": 1655323,
+   "gzip_bytes": 169891,
+   "loaded_by": [],
+   "title_es": "Lo que dicen los planes publicados que van a hacer (piloto)",
+   "domains": [
+    "hazards",
+    "economy"
+   ],
+   "licence_class": "unstated",
+   "tier": "medium",
+   "geography": "municipio",
+   "time": "snapshot",
+   "built": "2026-12-20",
+   "items": 883,
+   "kind": "data",
+   "records": 924,
+   "fields": 71,
+   "values": 31768,
+   "vertices": 0,
+   "first_published": "2026-12-19",
+   "last_updated": "2026-12-20",
+   "versions": 2,
+   "documented_by": 1,
+   "review": {
+    "status": "open",
+    "flags": [
+     "licence-unstated"
+    ],
+    "licence_from": [
+     {
+      "id": "trujillo_alto_hmp_2021",
+      "en": "Trujillo Alto hazard mitigation plan",
+      "es": "Plan de mitigación de Trujillo Alto"
+     },
+     {
+      "id": "aguadilla_hmp_2024",
+      "en": "Aguadilla hazard mitigation plan",
+      "es": "Plan de mitigación de Aguadilla"
+     },
+     {
+      "id": "guaynabo_hmp_2022",
+      "en": "Guaynabo hazard mitigation plan",
+      "es": "Plan de mitigación de Guaynabo"
+     },
+     {
+      "id": "naguabo_hmp_2021",
+      "en": "Naguabo hazard mitigation plan",
+      "es": "Plan de mitigación de Naguabo"
+     },
+     {
+      "id": "pr_state_hmp_2021",
+      "en": "PR state hazard mitigation plan",
+      "es": "Plan estatal de mitigación de peligros"
+     },
+     {
+      "id": "pr_recovery_plan_2018",
+      "en": "2018 recovery plan",
+      "es": "Plan de recuperación de 2018"
+     },
+     {
+      "id": "wcrp_tiburones_2025",
+      "en": "Tiburones community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Tiburones (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_villa_canona_2025",
+      "en": "Villa Cañona community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Villa Cañona (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_montes_llanos_2025",
+      "en": "Montes Llanos community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Montes Llanos (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_ceiba_carmelita_2025",
+      "en": "Ceiba Carmelita community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Ceiba Carmelita (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_playita_2025",
+      "en": "Playita community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Playita (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_juan_asencio_2025",
+      "en": "Juan Asencio community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Juan Asencio (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_el_tuque_2025",
+      "en": "El Tuque community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de El Tuque (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_villa_borinquen_2025",
+      "en": "Villa Borinquen community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Villa Borinquen (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_limon_2025",
+      "en": "Limón community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Limón (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_paso_palma_2025",
+      "en": "Paso Palma community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Paso Palma (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_punta_santiago_2025",
+      "en": "Punta Santiago community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Punta Santiago (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_punta_tuna_2025",
+      "en": "Punta Tuna community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Punta Tuna (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_tumbao_2025",
+      "en": "Tumbao community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Tumbao (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_verde_mar_2025",
+      "en": "Verde Mar community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Verde Mar (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_seboruco_2025",
+      "en": "Seboruco community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Seboruco (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_rio_blanco_2025",
+      "en": "Río Blanco community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Río Blanco (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_mariana_2025",
+      "en": "Mariana community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Mariana (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_buena_vista_2025",
+      "en": "Buena Vista community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Buena Vista (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_juan_martin_2025",
+      "en": "Juan Martín community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Juan Martín (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_playa_guayanes_2025",
+      "en": "Playa Guayanes community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Playa Guayanes (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_tropical_beach_2025",
+      "en": "Tropical Beach community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Tropical Beach (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_4ta_seccion_de_levittown_2025",
+      "en": "4ta Sección de Levittown community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de 4ta Sección de Levittown (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_lagos_de_plata_2025",
+      "en": "Lagos de Plata community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Lagos de Plata (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_centro_urbano_de_coamo_2025",
+      "en": "Centro Urbano de Coamo community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Centro Urbano de Coamo (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_san_jose_2025",
+      "en": "San José community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de San José (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_esperanza_2025",
+      "en": "Esperanza community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Esperanza (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_siberia_2025",
+      "en": "Siberia community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Siberia (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_penuelas_2025",
+      "en": "Peñuelas community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Peñuelas (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_canta_sapo_2025",
+      "en": "Canta Sapo community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Canta Sapo (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_jardines_de_berwind_2025",
+      "en": "Jardines de Berwind community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Jardines de Berwind (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_villas_del_sol_2025",
+      "en": "Villas del Sol community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Villas del Sol (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_ingenio_2025",
+      "en": "Ingenio community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Ingenio (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_villa_calma_1_2025",
+      "en": "Villa Calma 1 community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Villa Calma 1 (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_villa_calma_2_2025",
+      "en": "Villa Calma 2 community resilience plan (WCRP), 2025",
+      "es": "Plan de resiliencia comunitaria de Villa Calma 2 (WCRP), 2025"
+     },
+     {
+      "id": "wcrp_centro_urbano_de_yauco_2026",
+      "en": "Centro Urbano de Yauco community resilience plan (WCRP), 2026",
+      "es": "Plan de resiliencia comunitaria de Centro Urbano de Yauco (WCRP), 2026"
+     }
+    ],
+    "open": [
+     {
+      "type": "compliance",
+      "summary": {
+       "en": "Plan items name federal grant programs as possible funding sources; wording to be reviewed before a page shows them.",
+       "es": "Las partidas de los planes nombran programas de subvenciones federales como posibles fuentes de fondos; la redacción se revisa antes de mostrarlas en una página."
+      },
+      "opened": "2026-12-18",
+      "owner": "compliance-reviewer",
+      "due": "2027-03-18"
+     }
+    ]
+   }
+  },
+  {
    "file": "police_stations.geojson",
    "title": "Police stations (OpenStreetMap), points",
    "bytes": 34376,
@@ -8266,7 +8766,7 @@
    "geography": "municipio",
    "time": "window",
    "datasets": 54,
-   "built": "2026-11-14",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 7844,
    "fields": 140,
@@ -8322,8 +8822,8 @@
   {
    "file": "population_series.json",
    "title": "Population, age groups, households, veterans, disability, health insurance and schooling by five-year window, 78 municipalities (Census ACS)",
-   "bytes": 115934,
-   "gzip_bytes": 43524,
+   "bytes": 141827,
+   "gzip_bytes": 52935,
    "loaded_by": [
     {
      "route": "profile",
@@ -8344,28 +8844,28 @@
    "tier": "small",
    "geography": "municipio",
    "time": "window",
-   "datasets": 30,
+   "datasets": 37,
    "years": [
     2021,
     2024
    ],
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 316,
-   "fields": 60,
-   "values": 18427,
+   "fields": 74,
+   "values": 22851,
    "vertices": null,
    "first_published": "2026-10-14",
-   "last_updated": "2026-12-16",
-   "versions": 5,
-   "documented_by": 30,
+   "last_updated": "2026-12-20",
+   "versions": 6,
+   "documented_by": 37,
    "review": {
     "status": "none",
     "flags": []
    },
    "map": {
     "e": "acs_disability_pct",
-    "n": 30
+    "n": 37
    }
   },
   {
@@ -8403,8 +8903,8 @@
   {
    "file": "power_plants.geojson",
    "title": "Power plants (EIA-860M), points",
-   "bytes": 23427,
-   "gzip_bytes": 4757,
+   "bytes": 24998,
+   "gzip_bytes": 5089,
    "loaded_by": [],
    "title_es": "Plantas de energía (EIA-860M), puntos",
    "domains": [
@@ -8417,12 +8917,12 @@
    "time": "snapshot",
    "kind": "data",
    "records": 72,
-   "fields": 31,
-   "values": 945,
+   "fields": 34,
+   "values": 1086,
    "vertices": 72,
    "first_published": "2026-11-14",
-   "last_updated": "2026-12-13",
-   "versions": 4,
+   "last_updated": "2026-12-20",
+   "versions": 5,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -8825,8 +9325,8 @@
   {
    "file": "reach15.json",
    "title": "15-minute reach: the weekday 5:00 p.m. timetable and the San Juan metro area",
-   "bytes": 65103,
-   "gzip_bytes": 21483,
+   "bytes": 65051,
+   "gzip_bytes": 21467,
    "loaded_by": [
     {
      "route": "reach",
@@ -8841,15 +9341,15 @@
    "tier": "small",
    "geography": "point",
    "time": "snapshot",
-   "built": "2026-12-14",
+   "built": "2026-12-19",
    "kind": "data",
-   "records": 3073,
+   "records": 3069,
    "fields": 9,
-   "values": 9839,
+   "values": 9827,
    "vertices": 919,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-14",
-   "versions": 2,
+   "last_updated": "2026-12-19",
+   "versions": 3,
    "documented_by": 2,
    "review": {
     "status": "unstated",
@@ -9118,10 +9618,39 @@
    }
   },
   {
+   "file": "scorecard_pr.json",
+   "title": "College outcomes and costs by institution (College Scorecard)",
+   "bytes": 18272,
+   "gzip_bytes": 5067,
+   "loaded_by": [],
+   "title_es": "Resultados y costos de las universidades por institución (College Scorecard)",
+   "domains": [
+    "education"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "island",
+   "time": "snapshot",
+   "built": "2026-12-19",
+   "kind": "data",
+   "records": 137,
+   "fields": 10,
+   "values": 1141,
+   "vertices": null,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "series_counts.json",
    "title": "What each series of the map counts",
-   "bytes": 15201,
-   "gzip_bytes": 3704,
+   "bytes": 15373,
+   "gzip_bytes": 3738,
    "loaded_by": [],
    "title_es": "Qué cuenta cada serie del mapa",
    "domains": [
@@ -9137,8 +9666,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-15",
-   "last_updated": "2026-12-17",
-   "versions": 2,
+   "last_updated": "2026-12-20",
+   "versions": 3,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -10288,6 +10817,38 @@
    }
   },
   {
+   "file": "tide_gauges.geojson",
+   "title": "Tide gauges: NOAA water-level stations, points",
+   "bytes": 2913,
+   "gzip_bytes": 829,
+   "loaded_by": [],
+   "title_es": "Mareógrafos: estaciones de nivel del agua de NOAA, puntos",
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 13,
+   "fields": 6,
+   "values": 78,
+   "vertices": 13,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "tides"
+   }
+  },
+  {
    "file": "timetabled_links.geojson",
    "title": "Pairs of municipios joined by a current timetabled route, each as the stretch of its busiest route between the two municipios (transit-links.html map)",
    "bytes": 34830,
@@ -10490,7 +11051,7 @@
    "file": "tract_layers.geojson",
    "title": "Households, homes, income and schooling by census tract (Census ACS), map layers",
    "bytes": 1366984,
-   "gzip_bytes": 310851,
+   "gzip_bytes": 310847,
    "loaded_by": [],
    "title_es": "Hogares, viviendas, ingreso y escolaridad por sector censal (Censo, ACS), capas del mapa",
    "domains": [
@@ -10509,8 +11070,8 @@
    "values": 21181,
    "vertices": 50514,
    "first_published": "2026-12-14",
-   "last_updated": "2026-12-15",
-   "versions": 3,
+   "last_updated": "2026-12-20",
+   "versions": 4,
    "documented_by": 4,
    "review": {
     "status": "none",
@@ -10644,7 +11205,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25800,
+   "gzip_bytes": 25791,
    "loaded_by": [
     {
      "route": "treach",
@@ -10659,15 +11220,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-18",
-   "versions": 24,
+   "last_updated": "2026-12-21",
+   "versions": 28,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10686,8 +11247,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 721962,
-   "gzip_bytes": 147858,
+   "bytes": 708599,
+   "gzip_bytes": 145743,
    "loaded_by": [
     {
      "route": "3d",
@@ -10705,11 +11266,11 @@
    "kind": "data",
    "records": 169,
    "fields": 17,
-   "values": 2313,
-   "vertices": 31398,
+   "values": 2308,
+   "vertices": 30761,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 20,
+   "last_updated": "2026-12-19",
+   "versions": 21,
    "documented_by": 14,
    "review": {
     "status": "unstated",
@@ -10728,8 +11289,8 @@
   {
    "file": "transit_supply.json",
    "title": "Transit supply: scheduled service by stop pattern, route and stop, hour by hour",
-   "bytes": 874685,
-   "gzip_bytes": 81189,
+   "bytes": 874691,
+   "gzip_bytes": 81179,
    "loaded_by": [],
    "title_es": "Oferta de transporte colectivo: servicio programado por patrón de paradas, ruta y parada, hora por hora",
    "domains": [
@@ -10739,15 +11300,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 5362,
    "fields": 44,
    "values": 167972,
    "vertices": null,
    "first_published": "2026-10-09",
-   "last_updated": "2026-12-15",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10767,7 +11328,7 @@
    "file": "transport.json",
    "title": "Transit stops, stations, taxi stands, EV charging",
    "bytes": 1561501,
-   "gzip_bytes": 129874,
+   "gzip_bytes": 129869,
    "loaded_by": [],
    "title_es": "Paradas, estaciones, paradas de taxi y carga de vehículos eléctricos",
    "domains": [
@@ -10783,8 +11344,8 @@
    "values": 58764,
    "vertices": 4486,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 11,
+   "last_updated": "2026-12-19",
+   "versions": 12,
    "documented_by": 21,
    "review": {
     "status": "unstated",
@@ -10949,8 +11510,8 @@
   {
    "file": "trips.json",
    "title": "Transit timetables (weekday)",
-   "bytes": 1515650,
-   "gzip_bytes": 288322,
+   "bytes": 1494727,
+   "gzip_bytes": 282573,
    "loaded_by": [
     {
      "route": "3d",
@@ -10965,15 +11526,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-15",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 3562,
    "fields": 8,
    "values": 177132,
-   "vertices": 20780,
+   "vertices": 20021,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-15",
-   "versions": 10,
+   "last_updated": "2026-12-19",
+   "versions": 11,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -10992,8 +11553,8 @@
   {
    "file": "trips_sa.json",
    "title": "Transit timetables (Saturday)",
-   "bytes": 803011,
-   "gzip_bytes": 144428,
+   "bytes": 782438,
+   "gzip_bytes": 138537,
    "loaded_by": [],
    "title_es": "Horarios de transporte (sábado)",
    "domains": [
@@ -11003,15 +11564,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-11-24",
+   "built": "2026-12-19",
    "kind": "data",
    "records": 1741,
    "fields": 8,
    "values": 103184,
-   "vertices": 9615,
+   "vertices": 8856,
    "first_published": "2026-10-02",
-   "last_updated": "2026-11-24",
-   "versions": 6,
+   "last_updated": "2026-12-19",
+   "versions": 7,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11469,8 +12030,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 252201,
-   "gzip_bytes": 74094,
+   "bytes": 259713,
+   "gzip_bytes": 76670,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -11480,15 +12041,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "items": 207,
+   "items": 208,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-17",
-   "versions": 97,
+   "last_updated": "2026-12-20",
+   "versions": 100,
    "documented_by": 3,
    "review": {
     "status": "none",
@@ -11782,6 +12343,38 @@
      "compliance",
      "licence"
     ]
+   }
+  },
+  {
+   "file": "wind_turbines.geojson",
+   "title": "Wind turbines of the US Wind Turbine Database, points",
+   "bytes": 22272,
+   "gzip_bytes": 1763,
+   "loaded_by": [],
+   "title_es": "Turbinas de viento de la base de datos de turbinas de EE. UU., puntos",
+   "domains": [
+    "infrastructure.energy",
+    "environment"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "point",
+   "time": "snapshot",
+   "kind": "data",
+   "records": 63,
+   "fields": 17,
+   "values": 1007,
+   "vertices": 63,
+   "first_published": "2026-12-20",
+   "last_updated": "2026-12-20",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
+   },
+   "map": {
+    "l": "turbines"
    }
   },
   {

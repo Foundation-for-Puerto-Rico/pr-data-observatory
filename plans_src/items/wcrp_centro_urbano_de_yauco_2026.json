@@ -1,0 +1,1557 @@
+{
+ "plan": "wcrp_centro_urbano_de_yauco_2026",
+ "about": "Resilience actions of the Centro Urbano de Yauco community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:1.1.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Formalizar la organización comunitaria",
+    "en": "Formalize the community organization",
+    "translated": "en"
+   },
+   "text": "Formalizar la organización comunitaria que le darán seguimiento a las iniciativas de resiliencia.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Formalizar la organización comunitaria que le darán seguimiento a las iniciativas de resiliencia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:1.1.2",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "1.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Censo de personas y viviendas vulnerables",
+    "en": "Census of vulnerable people and homes",
+    "translated": "en"
+   },
+   "text": "Realizar un censo para identificar individuos vulnerables en la comunidad, incluyendo viviendas en mal estado y personas dependientes de equipos medicos o tratamientos especiales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "unit_cost",
+    "as_stated": "$ 3,500 aprox., $110 aprox. recurrente por la"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "health",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.2 (card)",
+    "quote": "Realizar un censo para identificar individuos vulnerables en la comunidad, incluyendo viviendas en mal estado y personas dependientes de equipos medicos o tratamientos especiales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:1.1.3",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "1.1.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres y simulacros de emergencia",
+    "en": "Emergency workshops and drills",
+    "translated": "en"
+   },
+   "text": "Organizar talleres y simulacros regulares sobre temas como desalojo, uso de extintores, primeros auxilios y manejo de crisis, con el apoyo de agencias municipales y expertos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "unit_cost",
+    "as_stated": "$1,200 por simulacro para facilitadores, materiales"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.3 (card)",
+    "quote": "Organizar talleres y simulacros regulares sobre temas como desalojo, uso de extintores, primeros auxilios y manejo de crisis, con el apoyo de agencias municipales y expertos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:2.1.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de revitalización histórica y resiliencia",
+    "en": "Committee for historic revitalization and resilience",
+    "translated": "en"
+   },
+   "text": "Establecer un comité multisectorial de revitalización histórica y resiliencia que pueda diagnosticar y categorizar los edificios en estado de abandono, desuso o deterioradas.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": 15000,
+    "dollars_of": 2026,
+    "kind": "estimate",
+    "as_stated": "Entre $5,000 – $15,000, dependerá del alcance del"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (card)",
+    "quote": "Establecer un comité multisectorial de revitalización histórica y resiliencia que pueda diagnosticar y categorizar los edificios en estado de abandono, desuso o deterioradas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:2.2.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reutilizar edificios históricos para comercio",
+    "en": "Reuse historic buildings for business",
+    "translated": "en"
+   },
+   "text": "Formalizar acuerdos con el Municipio de Yauco para promover una reutilización optima de los edificios históricos para actividades comerciales mediante incentivos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": 2300,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "estimate",
+    "as_stated": "$2,300 para materiales y logística de reuniones,"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=45",
+    "page": 45,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Formalizar acuerdos con el Municipio de Yauco para promover una reutilización optima de los edificios históricos para actividades comerciales mediante incentivos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:2.2.2",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "2.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de emprendimiento con espacio colaborativo",
+    "en": "Entrepreneurship program with a shared workspace",
+    "translated": "en"
+   },
+   "text": "Desarrollar con el apoyo de las agencias pertinentes un Programa de Emprendimiento / Negocios que incluya un espacio colaborativo resiliente para apoyar a los pequeños comerciantes de manera continua y durante evento especiales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "estimate",
+    "as_stated": "$80,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco, Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=46",
+    "page": 46,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.2 (card)",
+    "quote": "Desarrollar con el apoyo de las agencias pertinentes un Programa de Emprendimiento / Negocios que incluya un espacio colaborativo resiliente para apoyar a los pequeños comerciantes de manera continua y durante evento especiales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:2.2.3",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "2.2.3",
+   "printed_code": "2.2.1",
+   "type": "action",
+   "title": {
+    "es": "Señalización de vías y atractivos turísticos",
+    "en": "Signs for roads and tourist sites",
+    "translated": "en"
+   },
+   "text": "Abogar porque el Municipio de Yauco incorpore un proyecto de señalización en las vías y activos turísticos en el Centro Urbano.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": 2000,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "estimate",
+    "as_stated": "$2,000 para apoyo en el diseño y redacción de"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco, Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=48",
+    "page": 48,
+    "page_end": 48,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Abogar porque el Municipio de Yauco incorpore un proyecto de señalización en las vías y activos turísticos en el Centro Urbano.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:3.1.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incentivos para que comercios adopten tecnologías resilientes",
+    "en": "Incentives for businesses to adopt resilient technology",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Yauco por la creación de un programa de incentivos municipales para que los pequeños y medianos comerciantes adopten tecnologías resilientes.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": 2500,
+    "usd_high": 5000,
+    "dollars_of": 2026,
+    "kind": "estimate",
+    "as_stated": "Entre $2,500 - $5,000, para fase de abogacía, que"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco, Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=49",
+    "page": 49,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Abogar al Municipio de Yauco por la creación de un programa de incentivos municipales para que los pequeños y medianos comerciantes adopten tecnologías resilientes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:3.1.2",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "3.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centro comunitario resiliente",
+    "en": "Community resilience hub",
+    "translated": "en"
+   },
+   "text": "Identificar un espacio y desarrollar un centro comunitario resiliente que sirva de centro de emergencia ante crisis energéticas y eventos naturales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco, Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=50",
+    "page": 50,
+    "page_end": 50,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.2 (card)",
+    "quote": "Identificar un espacio y desarrollar un centro comunitario resiliente que sirva de centro de emergencia ante crisis energéticas y eventos naturales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:4.1.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Voluntarios que informen y verifiquen a adultos mayores",
+    "en": "Volunteers to inform and check on older adults",
+    "translated": "en"
+   },
+   "text": "Formar equipos de voluntarios responsables de transmitir información crítica puerta a puerta y verificar el estado de los adultos mayores en situaciones de emergencia.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (2-4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=52",
+    "page": 52,
+    "page_end": 52,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Formar equipos de voluntarios responsables de transmitir información crítica puerta a puerta y verificar el estado de los adultos mayores en situaciones de emergencia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:4.2.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "4.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rondas preventivas de la policía municipal",
+    "en": "Preventive patrols by the municipal police",
+    "translated": "en"
+   },
+   "text": "Coordinar con el Municipio de Yauco aumentar las rondas preventivas que realiza la policía municipal e identificar y evaluar alternativas que fortalezcan la infraestructura de alumbrado de la comunidad, promoviendo un paisaje urbano más acogedor y seguro, mejorando su resiliencia.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2026,
+    "kind": "unit_cost",
+    "as_stated": "Entre $3,000 – $5,000 mensuales en el presupuesto"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (0-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco, Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=53",
+    "page": 53,
+    "page_end": 53,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (card)",
+    "quote": "Coordinar con el Municipio de Yauco aumentar las rondas preventivas que realiza la policía municipal e identificar y evaluar alternativas que fortalezcan la infraestructura de alumbrado de la comunidad, promoviendo un paisaje urbano más acogedor y seguro, mejorando su resiliencia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:1.2.1",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sombra y arborización urbana",
+    "en": "Shade and urban trees",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Yauco para considerar infraestructura que promueva estructuras de sombra y/o arborización urbana en espacios urbanos.",
+   "lang": "es",
+   "category": "Reutilización y preservación de las estructuras históricas y de los espacios urbanos.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=64",
+    "page": 64,
+    "page_end": 64,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (list of actions)",
+    "quote": "Abogar al Municipio de Yauco para considerar infraestructura que promueva estructuras de sombra y/o arborización urbana en espacios urbanos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:1.2.6",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "1.2.6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centro de visitantes para el turismo",
+    "en": "Visitor center for tourism",
+    "translated": "en"
+   },
+   "text": "Abogar por un centro dirigido a los visitantes con la finalidad de desarrollar turismo con los diversos recursos con los que cuenta Yauco.",
+   "lang": "es",
+   "category": "Reutilización y preservación de las estructuras históricas y de los espacios urbanos.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=65",
+    "page": 65,
+    "page_end": 65,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.6 (list of actions)",
+    "quote": "Abogar por un centro dirigido a los visitantes con la finalidad de desarrollar turismo con los diversos recursos con los que cuenta Yauco.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:2.1.3",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "2.1.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Microrredes para estructuras esenciales del centro urbano",
+    "en": "Microgrids for key buildings in the town center",
+    "translated": "en"
+   },
+   "text": "Abogar al Municipio de Yauco y a las agencias pertinentes por el desarrollo de microredes en el Centro Urbano, que alimenten estructuras de importancia para los servicios básicos de la comunidad.",
+   "lang": "es",
+   "category": "Promover una infraestructura de servicios básicos resiliente.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=65",
+    "page": 65,
+    "page_end": 65,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.3 (list of actions)",
+    "quote": "Abogar al Municipio de Yauco y a las agencias pertinentes por el desarrollo de microredes en el Centro Urbano, que alimenten estructuras de importancia para los servicios básicos de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:4.1.2",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "4.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Superficies permeables para absorber la lluvia",
+    "en": "Permeable surfaces to absorb rain",
+    "translated": "en"
+   },
+   "text": "Abogar porque el Municipio de Yauco contemple el uso de superficies permeables para la absorción de agua de lluvia.",
+   "lang": "es",
+   "category": "Promover un entorno urbano más seguro.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo de la Comunidad del Centro Urbano de Yauco y Municipio de Yauco"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=66",
+    "page": 66,
+    "page_end": 66,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.2 (card)",
+    "quote": "Abogar porque el Municipio de Yauco contemple el uso de superficies permeables para la absorción de agua de lluvia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:4.1.3",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "4.1.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Áreas verdes",
+    "en": "Green areas",
+    "translated": "en"
+   },
+   "text": "Abogar porque el Municipio de Yauco identifique espacios para la creación de áreas verdes.",
+   "lang": "es",
+   "category": "Promover un entorno urbano más seguro.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=67",
+    "page": 67,
+    "page_end": 67,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.3 (list of actions)",
+    "quote": "Abogar porque el Municipio de Yauco identifique espacios para la creación de áreas verdes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_centro_urbano_de_yauco_2026:4.1.4",
+   "plan": "wcrp_centro_urbano_de_yauco_2026",
+   "code": "4.1.4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Convenio para revisar drenajes y alcantarillado",
+    "en": "Agreement to inspect drains and sewers",
+    "translated": "en"
+   },
+   "text": "Establecimiento de Convenio entre el Municipio de Yauco y el Centro Urbano para de manera recurrente corroborar estado del sistema de drenaje y alcantarillado y optimizar el servicio de recogido de basura de manera recurrente.",
+   "lang": "es",
+   "category": "Promover un entorno urbano más seguro.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2026-01-15"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72153",
+     "name": "Yauco",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Centro Urbano de Yauco",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2026-01-15-PLN_WCRP_CRP_FinalPlan_Yauco_v2.pdf#page=67",
+    "page": 67,
+    "page_end": 67,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.4 (list of actions)",
+    "quote": "Establecimiento de Convenio entre el Municipio de Yauco y el Centro Urbano para de manera recurrente corroborar estado del sistema de drenaje y alcantarillado y optimizar el servicio de recogido de basura de manera recurrente.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "b144e89c8cfd273a04b85909a56f0563b943a3b56e00b6b320aa9a4c6773097f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
