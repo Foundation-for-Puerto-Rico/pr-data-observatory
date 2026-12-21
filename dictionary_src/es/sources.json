@@ -252,15 +252,15 @@
   }
  },
  "uber": {
-  "access": "FPR leyó la página de Uber y escribió a mano en el observatorio los nombres de los municipios que aparecen en ella (57 nombres, verificados el 1 de octubre de 2026). El observatorio no se conecta a los servidores de Uber.",
+  "access": "FPR leyó la página de Uber y escribió a mano en el observatorio los nombres de los municipios que aparecen en ella (58 nombres, verificados el 17 de diciembre de 2026). El observatorio no se conecta a los servidores de Uber.",
   "cadence": "Uber puede cambiar su página en cualquier momento. La lista del observatorio es un corte fechado que FPR actualiza a mano.",
   "used_for": "El sí o no de 'Uber indica servicio' (si el municipio aparece en la página de ciudades de Uber) para cada municipio (municipalities.json) y la nota sobre el transporte por aplicación en la pestaña Transporte.",
-  "terms_note": "La página enumera pueblos y vecindarios e indica que el servicio de Uber llega más allá de los lugares enumerados, así que 'no aparece' no significa que Uber no opere allí. Solo se registra un sí o un no por municipio; el observatorio no copia nada más de la página. El 4 de octubre de 2026, la página enlazaba 167 lugares. Si se cuentan por el municipio que aparece en la dirección de cada enlace, la página incluye lugares en 58 de los 78 municipios. La lista del observatorio, verificada el 1 de octubre de 2026, tiene 57 nombres. El 4 de octubre de 2026, la página también incluía Maunabo, que el observatorio muestra como no incluido.",
+  "terms_note": "La página enumera pueblos y vecindarios e indica que el servicio de Uber llega más allá de los lugares enumerados, así que 'no aparece' no significa que Uber no opere allí. Solo se registra un sí o un no por municipio; el observatorio no copia nada más de la página. El 4 de octubre de 2026, la página enlazaba 167 lugares. Si se cuentan por el municipio que aparece en la dirección de cada enlace, la página incluye lugares en 58 de los 78 municipios. El 4 de octubre de 2026, la página también incluía Maunabo, que la lista del observatorio del 1 de octubre (57 nombres) dejaba fuera. El 17 de diciembre de 2026, la página seguía enlazando 167 lugares en los mismos 58 municipios, y Maunabo se añadió a la lista.",
   "_en": {
-   "access": "40690894",
+   "access": "9620f0cb",
    "cadence": "7328e47c",
    "used_for": "5907f5b7",
-   "terms_note": "a2421f70"
+   "terms_note": "5f644893"
   }
  },
  "jp_put2015": {
@@ -1109,6 +1109,594 @@
    "cadence": "2cbfb694",
    "used_for": "8a376dd0",
    "terms_note": "71072191"
+  }
+ },
+ "trujillo_alto_hmp_2021": {
+  "access": "PDF público en el sitio de documentos del Gobierno de Puerto Rico, capítulo 6, tablas 70 a 75. No requiere clave.",
+  "cadence": "Se actualiza cada cinco años según las reglas de FEMA; esta es la actualización de 2021.",
+  "used_for": "Acciones y proyectos de mitigación planificados en Trujillo Alto, con costo, fondos que se buscan, responsable y estado (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "59939504",
+   "cadence": "47cc7f33",
+   "used_for": "3b520ce3",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "pr_state_hmp_2021": {
+  "access": "PDF público en el sitio de documentos del Gobierno de Puerto Rico, capítulo 6, tabla 6-3. No requiere clave.",
+  "cadence": "Se actualiza cada cinco años según las reglas de FEMA; esta es la actualización de 2021.",
+  "used_for": "Acciones de mitigación planificadas para toda la isla, con agencias responsables, posibles fuentes de fondos y período (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "b54be17a",
+   "cadence": "47cc7f33",
+   "used_for": "fd9d64cb",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "pr_recovery_plan_2018": {
+  "access": "PDF público (copia que publica el Fideicomiso de Ciencia, Tecnología e Investigación de Puerto Rico; la dirección propia de COR3 ya no responde), cursos de acción del sector económico. No requiere clave.",
+  "cadence": "Un solo plan, sometido al Congreso el 8 de agosto de 2018. No se actualiza.",
+  "used_for": "Acciones planificadas de recuperación económica, con costo estimado, posibles financiadores y responsables (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "0c30ad6f",
+   "cadence": "327b9f74",
+   "used_for": "9973fb40",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "aguadilla_hmp_2024": {
+  "access": "PDF público en el sitio de documentos del Gobierno de Puerto Rico, capítulo 6, tablas 81 a 86. No requiere clave.",
+  "cadence": "Se actualiza cada cinco años según las reglas de FEMA; esta es la actualización de 2024.",
+  "used_for": "Acciones y proyectos de mitigación planificados en Aguadilla, con costo, fondos que se buscan, responsable y estado (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "0ee9aa70",
+   "cadence": "4b3d6624",
+   "used_for": "10c125c1",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "naguabo_hmp_2021": {
+  "access": "PDF público en el sitio de documentos del Gobierno de Puerto Rico, capítulo 6, tablas 69 a 74. No requiere clave.",
+  "cadence": "Se actualiza cada cinco años según las reglas de FEMA; esta es la actualización de 2021.",
+  "used_for": "Acciones y proyectos de mitigación planificados en Naguabo, con costo, fondos que se buscan, responsable y estado (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "a766e937",
+   "cadence": "47cc7f33",
+   "used_for": "fc92c130",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "guaynabo_hmp_2022": {
+  "access": "PDF público en el sitio de documentos del Gobierno de Puerto Rico, capítulo 6, tablas 75 a 80. No requiere clave.",
+  "cadence": "Se actualiza cada cinco años según las reglas de FEMA; esta es la actualización de 2022.",
+  "used_for": "Acciones y proyectos de mitigación planificados en Guaynabo, con costo, fondos que se buscan, responsable y estado (partidas de planes).",
+  "terms_note": "El documento no indica una licencia ni términos de reutilización. La dirección de los términos es la página principal de quien lo publica, que tampoco los indica; el PDF del plan es demasiado grande para leerlo cada mañana.",
+  "_en": {
+   "access": "a0416401",
+   "cadence": "822f9607",
+   "used_for": "50637808",
+   "terms_note": "aa8bc0a4"
+  }
+ },
+ "usgs_uswtdb": {
+  "access": "La API de la USWTDB, sin clave: 63 turbinas en Puerto Rico el 2026-12-19 (versión V9_1_20260928). wind_turbines.py las lee todas.",
+  "cadence": "La USWTDB publica una versión nueva cerca de cada trimestre; la verificación de actualidad lee cada 30 días la lista de turbinas de Puerto Rico (unidad wind_turbines).",
+  "used_for": "La capa Turbinas de viento del mapa (wind_turbines.geojson): el proyecto, la capacidad, la altura del buje, el diámetro del rotor, el fabricante de cada turbina y cuán segura está la base de datos de su ubicación.",
+  "terms_note": "La capacidad es la producción nominal de una turbina con viento fuerte, no lo que produce. La USWTDB coteja cada ubicación con imágenes aéreas y anota cuán segura está (1 a 3).",
+  "_en": {
+   "access": "a8b292e6",
+   "cadence": "6b90831f",
+   "used_for": "32ba5db9",
+   "terms_note": "78d66db5"
+  }
+ },
+ "fcc_asr": {
+  "access": "El extracto completo semanal del ASR, sin clave (37.9 MB el 2026-12-13). antenna_towers.py lee solo sus tablas de registro (RA) y coordenadas (CO), conserva las estructuras vigentes y construidas en Puerto Rico (768) y nunca lee la tabla de dueños y contactos (EN).",
+  "cadence": "La FCC rehace el extracto cada semana; la verificación de actualidad lee su fecha cada 90 días (unidad antenna_towers).",
+  "used_for": "La capa Torres de antenas del mapa (antenna_towers.geojson): el tipo de cada estructura registrada, su altura sobre el suelo, la elevación del terreno y el año en que se construyó.",
+  "terms_note": "Solo las estructuras de más de 200 pies (61 m) o cercanas a un aeropuerto deben registrarse, así que faltan muchas antenas celulares pequeñas. La tabla de registro también nombra a la persona que firmó cada solicitud; el proceso borra esos campos antes de guardar nada y no publica dueños, contactos ni direcciones.",
+  "_en": {
+   "access": "8a2c2796",
+   "cadence": "54e91bdb",
+   "used_for": "3a69b7c1",
+   "terms_note": "02f5b17a"
+  }
+ },
+ "noaa_coops": {
+  "access": "La API de metadatos de CO-OPS, sin clave: la lista de estaciones de nivel del agua (13 en Puerto Rico el 2026-12-19) y los detalles de cada estación. tide_gauges.py las lee; las mediciones se quedan en las páginas de NOAA de cada estación, a las que enlaza el mapa.",
+  "cadence": "Se añaden estaciones pocas veces (seis desde 2022); la verificación de actualidad lee cada 90 días el total nacional de estaciones de nivel del agua (unidad tide_gauges).",
+  "used_for": "La capa Mareógrafos del mapa (tide_gauges.geojson): dónde mide NOAA el nivel del mar alrededor de Puerto Rico, desde cuándo y si predice mareas allí.",
+  "terms_note": "Las estaciones más recientes (desde 2022) tienen un registro demasiado corto para predecir mareas o calcular la tendencia del nivel del mar.",
+  "_en": {
+   "access": "1e96ca00",
+   "cadence": "2b7c24cc",
+   "used_for": "ae77b4db",
+   "terms_note": "d82d426c"
+  }
+ },
+ "epa_airdata": {
+  "access": "Archivos zip anuales, sin clave: annual_conc_by_monitor_AAAA.zip (una fila por monitor, contaminante y norma) y annual_aqi_by_county_AAAA.zip (días en cada categoría del AQI por condado). air_quality.py lee los últimos cinco años completos y conserva las filas de Puerto Rico: 16 lugares de monitoreo en 12 municipios para 2021-2025.",
+  "cadence": "La EPA regenera los archivos cerca de dos veces al año y revisa el año más reciente a medida que las agencias certifican sus datos; la verificación de actualidad busca un año nuevo cada 30 días (unidad air_quality).",
+  "used_for": "La capa Monitores de calidad del aire del mapa (air_monitors.geojson): dónde se mide la contaminación del aire en Puerto Rico, el promedio anual más reciente de PM2.5 y las horas altas de SO2, y los días de aire bueno, moderado y dañino del municipio.",
+  "terms_note": "Monitores operados por el Departamento de Recursos Naturales y Ambientales: solo 12 municipios tuvieron uno en 2021-2025, así que un municipio sin punto no tiene medición, lo que no quiere decir que su aire esté limpio. El archivo del año en curso cubre solo los meses transcurridos y no se usa.",
+  "_en": {
+   "access": "40066f9d",
+   "cadence": "644b5481",
+   "used_for": "4d810050",
+   "terms_note": "f6377b7d"
+  }
+ },
+ "eia_923": {
+  "access": "Un zip por año (sin clave), f923_AAAA.zip (los años anteriores en archive/xls/); eia923.py lee solo la hoja 'Page 1 Puerto Rico' del libro de los anejos 2-5: id y nombre de la planta, combustible informado y la generación neta de cada mes. Nunca guarda el nombre del operador; el libro se borra tras leerlo.",
+  "cadence": "La EIA añade un mes cerca de cada mes (septiembre de 2026 era el más reciente el 2026-12-19) y revisa el año anterior a final una vez al año. La verificación de actualidad lee la página de EIA-923 cada 30 días (unidad eia923).",
+  "used_for": "eia923_pr.json: la generación neta mensual de Puerto Rico por combustible desde 2017, los totales anuales y la proporción renovable, y la generación anual de cada planta; la línea «Generó ... GWh» y el factor de capacidad en la ventana de Plantas de energía (power_plants.geojson: gen, gen_y, cf).",
+  "terms_note": "La EIA dice que los datos de Puerto Rico pueden estar incompletos o tener errores y no son un censo completo de sus plantas: informan las plantas de 1 MW o más, no las placas solares en techos. La planta 99999 es el estimado de la EIA para las plantas que informan una vez al año: está en los totales, no es una planta.",
+  "_en": {
+   "access": "9ff5ab6e",
+   "cadence": "466603b5",
+   "used_for": "494839b5",
+   "terms_note": "6b807f71"
+  }
+ },
+ "college_scorecard": {
+  "access": "Un zip en la página de datos (sin clave; unos 24 MB, un CSV de 100 MB con unas 3,400 columnas, una fila por institución). scorecard.py guarda solo las filas de Puerto Rico y 17 columnas (id, nombre, si opera, estudiantes subgraduados, terminación, retención, proporción con beca Pell, precio neto, costo, ingresos y deuda); el CSV nunca se escribe en disco.",
+  "cadence": "El Departamento rehace el archivo varias veces al año (el más reciente era del 2 de noviembre de 2026 el 2026-12-19). La verificación de actualidad lee la página de datos cada 30 días (unidad scorecard).",
+  "used_for": "scorecard_pr.json: tasas de terminación y retención, proporción con beca Pell, precio neto, costo, mediana de ingresos y mediana de deuda de las instituciones en operación de Puerto Rico; las líneas del College Scorecard en la ventana de Colegios y universidades (colleges.geojson: comp, ret, pell, np, earn, debt).",
+  "terms_note": "La página de datos no indica licencia; los archivos son obra del Departamento de Educación de EE. UU., así que aplica la regla de derechos de autor del Gobierno de EE. UU. (el listado anterior de data.gov daba CC0). Los ingresos y la deuda se cuentan para toda la institución bajo un número de ayuda federal, así que los recintos de una universidad comparten la cifra. El Departamento suprime las cifras de grupos pequeños; el archivo entonces no tiene ninguna.",
+  "_en": {
+   "access": "1d51651d",
+   "cadence": "dd933518",
+   "used_for": "deb72526",
+   "terms_note": "9ae1e67c"
+  }
+ },
+ "nps_stats": {
+  "access": "El servicio web de visitas del NPS (sin clave), una petición para la unidad SAJU desde enero de 1979 hasta el año en curso. nps_visits.py guarda el año, el mes y las visitas recreativas de cada fila.",
+  "cadence": "El NPS añade cada mes unas semanas después de que termina y finaliza el año en la primavera. La verificación de actualidad lee el año más reciente que devuelve el servicio cada 30 días (unidad nps_visits).",
+  "used_for": "nps_visits.json: visitas recreativas mensuales y anuales al Sitio Histórico Nacional de San Juan (El Morro, San Cristóbal y las murallas), de 1979 a 2025.",
+  "terms_note": "El servicio no indica licencia; los conteos son obra del Servicio de Parques Nacionales, así que aplica la regla de derechos de autor del Gobierno de EE. UU. El NPS cuenta visitas, no personas: quien entra a dos fuertes el mismo día puede contar dos veces, y el método de conteo cambió con los años. El Yunque (Servicio Forestal de EE. UU.) y los parques del Gobierno de Puerto Rico no están.",
+  "_en": {
+   "access": "90905f09",
+   "cadence": "9c16db3f",
+   "used_for": "73338c2b",
+   "terms_note": "658835d4"
+  }
+ },
+ "bts_ntm": {
+  "access": "La capa de paradas del National Transit Map, un servicio de ArcGIS (sin clave), consultada para las paradas dentro del recuadro de Puerto Rico, 2,000 a la vez. ntm_stops.py guarda nueve campos (id del operador, id del archivo, id de la parada, nombre, punto, tipo, abordaje en silla de ruedas, fecha de descarga) y publica solo las paradas de los operadores municipales sin archivo en el observatorio.",
+  "cadence": "El BTS recarga los archivos de las agencias varias veces al año (las paradas se descargaron el 2026-09-23). La verificación de actualidad lee la fecha de descarga más reciente cada 90 días (unidad ntm_stops).",
+  "used_for": "La capa del mapa Paradas municipales sin horario (ntm_stops.geojson): 1,554 paradas de 12 servicios municipales que no publican un archivo de horarios propio.",
+  "terms_note": "El National Transit Map tiene lo que las agencias entregaron a la Administración Federal de Tránsito; un servicio puede haber cambiado o dejado de operar desde entonces. Estas paradas no tienen horarios aquí, así que no se cuentan en las medidas de acceso al transporte.",
+  "_en": {
+   "access": "02367f69",
+   "cadence": "7d20622c",
+   "used_for": "dc8ee540",
+   "terms_note": "400e7eee"
+  }
+ },
+ "wcrp_tiburones_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Tiburones (Ponce) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "06138291",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_villa_canona_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Villa Cañona (Loíza) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "cb953f27",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_montes_llanos_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Montes Llanos (Ponce) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "78885a00",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_ceiba_carmelita_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Ceiba Carmelita (Vega Alta) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "41eaa3aa",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_playita_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Playita (San Juan) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "9e9e3e25",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_juan_asencio_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Juan Asencio (Aguas Buenas) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "60fe4323",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_el_tuque_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de El Tuque (Ponce) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "b8fc9f79",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_villa_borinquen_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Villa Borinquen (Vieques) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "b0dd3d92",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_limon_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Limón (Utuado) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "df39c688",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_paso_palma_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Paso Palma (Utuado) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "10be722c",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_punta_santiago_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Punta Santiago (Humacao) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "ec05d0ca",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_punta_tuna_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Punta Tuna (Maunabo) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "935d604e",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_tumbao_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Tumbao (Maunabo) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "a25b6bdc",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_verde_mar_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Verde Mar (Humacao) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "746f666d",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_seboruco_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Seboruco (San Juan) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "e58c3df3",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_rio_blanco_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Río Blanco (Naguabo) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "cedaca1d",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_mariana_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Mariana (Humacao) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "12beecd2",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_buena_vista_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Buena Vista (Humacao) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "8bd36e46",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_juan_martin_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Juan Martín (Yabucoa) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "e803e36e",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_playa_guayanes_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Playa Guayanes (Yabucoa) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "08401403",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_tropical_beach_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Tropical Beach (Naguabo) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "6f66285e",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_4ta_seccion_de_levittown_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de 4ta Sección de Levittown (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "4589689d",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_lagos_de_plata_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Lagos de Plata (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "f1452bcf",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_centro_urbano_de_coamo_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Centro Urbano de Coamo (Coamo) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "77d6c5a6",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_san_jose_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de San José (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "f81a8575",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_esperanza_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Esperanza (Guánica) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "e2234f6b",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_siberia_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Siberia (Guánica) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "ed584829",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_penuelas_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Peñuelas (Santa Isabel) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "e7430bd4",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_canta_sapo_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Canta Sapo (Santa Isabel) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "85014314",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_jardines_de_berwind_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Jardines de Berwind (San Juan) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "1e1bcb25",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_villas_del_sol_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Villas del Sol (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "17dff831",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_ingenio_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Ingenio (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "b21a9f0e",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_villa_calma_1_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Villa Calma 1 (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "5a4cd0f3",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_villa_calma_2_2025": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2025) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Villa Calma 2 (Toa Baja) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "0e7d546f",
+   "used_for": "e955a1ac",
+   "terms_note": "d7ce3a7f"
+  }
+ },
+ "wcrp_centro_urbano_de_yauco_2026": {
+  "access": "PDF público en el sitio del programa de Planificación para la Resiliencia de Comunidades Completas (WCRP) de Vivienda, sección de acciones de resiliencia. No requiere clave.",
+  "cadence": "Un plan comunitario aprobado (2026) que no cambia; una versión nueva sería una fuente nueva.",
+  "used_for": "Las acciones de resiliencia que la comunidad de Centro Urbano de Yauco (Yauco) fijó en su plan, con costo y tiempo donde el plan los indica (partidas de planes y la capa de comunidades WCRP del mapa).",
+  "terms_note": "El plan no indica una licencia. Foundation for Puerto Rico, que administra el programa WCRP con Vivienda, tiene el acuerdo de Vivienda para reutilizar públicamente el contenido de los planes aprobados (confirmado por la dirección del proyecto en FPR el 2026-12-19). El observatorio republica las acciones del plan con citas cortas, no el documento.",
+  "_en": {
+   "access": "0a943ca7",
+   "cadence": "fcac2960",
+   "used_for": "ca921d22",
+   "terms_note": "d7ce3a7f"
   }
  }
 }

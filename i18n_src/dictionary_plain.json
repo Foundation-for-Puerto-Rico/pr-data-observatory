@@ -1573,8 +1573,8 @@
   "es": "Cuántos puntos de carga de vehículos eléctricos han registrado personas voluntarias en OpenStreetMap dentro del municipio. En el corte de datos de 2026-10 el total de la isla es de solo 11, así que un 0 no demuestra que el municipio no tenga cargadores."
  },
  "municipalities.uber_listed": {
-  "en": "Whether Uber's own Puerto Rico cities page names the municipality, as Foundation for Puerto Rico (FPR) recorded it on 2026-10-01. It is a yes/no listing, not coverage: it does not show that a driver is nearby.",
-  "es": "Si la página de ciudades de Puerto Rico del propio Uber nombra el municipio, según lo registró Foundation for Puerto Rico (FPR) el 2026-10-01. Es un listado de sí o no, no de cobertura: no indica que haya una persona conductora cerca."
+  "en": "Whether Uber's own Puerto Rico cities page names the municipality, as Foundation for Puerto Rico (FPR) recorded it on 2026-12-17. It is a yes/no listing, not coverage: it does not show that a driver is nearby.",
+  "es": "Si la página de ciudades de Puerto Rico del propio Uber nombra el municipio, según lo registró Foundation for Puerto Rico (FPR) el 2026-12-17. Es un listado de sí o no, no de cobertura: no indica que haya una persona conductora cerca."
  },
  "municipalities.places_near_transit": {
   "en": "How many of the municipality's tourism places stand within 400 m (a quarter mile), in a straight line, of any mapped stop, station or terminal: one in a timetable (even a timetable that has ended) or one that volunteers mapped. It does not show that vehicles run.",
@@ -5219,5 +5219,133 @@
  "layers.subbarrios": {
   "en": "A map layer of the Census Bureau's subbarrios: the parts some barrios are divided into, mostly in San Juan. Each is colored by how many people live in it for each square kilometer of land, from the 2020 Census.",
   "es": "Una capa del mapa con los subbarrios del Negociado del Censo: las partes en que se dividen algunos barrios, sobre todo en San Juan. Cada uno tiene un color según cuántas personas viven en él por cada km² de tierra, con datos del Censo 2020."
+ },
+ "hazards.plan_items": {
+  "en": "Actions, projects and programs that public plans propose, with cost, funding sought, who leads them, where and their status, each linked to its page.",
+  "es": "Acciones, proyectos y programas que proponen los planes públicos, con su costo, los fondos que se buscan, quién los dirige, dónde y en qué estado están, cada uno enlazado a su página."
+ },
+ "classes.fcc_asr_structure_types": {
+  "en": "Which edition of the list “Antenna structure types (FCC ASR), grouped” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Tipos de estructura de antena (ASR de la FCC), agrupados» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "layers.tide_gauges": {
+  "en": "A map layer of the stations where NOAA measures the level of the sea around Puerto Rico, with a link to each station's live readings.",
+  "es": "Una capa del mapa con las estaciones donde NOAA mide el nivel del mar alrededor de Puerto Rico, con un enlace a las lecturas en vivo de cada estación."
+ },
+ "layers.antenna_towers": {
+  "en": "A map layer of the antenna towers and other antenna structures registered with the FCC and built, colored by the kind of structure.",
+  "es": "Una capa del mapa con las torres de antenas y otras estructuras de antenas registradas en la FCC y construidas, con un color según el tipo de estructura."
+ },
+ "layers.wind_turbines": {
+  "en": "A map layer of every wind turbine in Puerto Rico, with its project, capacity and size.",
+  "es": "Una capa del mapa con cada turbina de viento de Puerto Rico, con su proyecto, su capacidad y su tamaño."
+ },
+ "pep_age.pep_age0to4": {
+  "en": "How many children under 5 live in each municipio, every year since 2010.",
+  "es": "Cuántos niños menores de 5 años viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age0to4_pct": {
+  "en": "The share of each municipio's residents who are children under 5, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son niños menores de 5 años, cada año desde 2010."
+ },
+ "pep_age.pep_age5to17": {
+  "en": "How many children 5 to 17 live in each municipio, every year since 2010.",
+  "es": "Cuántos niños y jóvenes de 5 a 17 años viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age5to17_pct": {
+  "en": "The share of each municipio's residents who are children 5 to 17, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son niños y jóvenes de 5 a 17 años, cada año desde 2010."
+ },
+ "pep_age.pep_age18to24": {
+  "en": "How many young adults 18 to 24 live in each municipio, every year since 2010.",
+  "es": "Cuántos jóvenes adultos de 18 a 24 años viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age18to24_pct": {
+  "en": "The share of each municipio's residents who are young adults 18 to 24, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son jóvenes adultos de 18 a 24 años, cada año desde 2010."
+ },
+ "pep_age.pep_age25to44": {
+  "en": "How many adults 25 to 44 live in each municipio, every year since 2010.",
+  "es": "Cuántos adultos de 25 a 44 años viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age25to44_pct": {
+  "en": "The share of each municipio's residents who are adults 25 to 44, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son adultos de 25 a 44 años, cada año desde 2010."
+ },
+ "pep_age.pep_age45to64": {
+  "en": "How many adults 45 to 64 live in each municipio, every year since 2010.",
+  "es": "Cuántos adultos de 45 a 64 años viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age45to64_pct": {
+  "en": "The share of each municipio's residents who are adults 45 to 64, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son adultos de 45 a 64 años, cada año desde 2010."
+ },
+ "pep_age.pep_age65plus": {
+  "en": "How many people 65 and over live in each municipio, every year since 2010.",
+  "es": "Cuántos personas de 65 años o más viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age65plus_pct": {
+  "en": "The share of each municipio's residents who are people 65 and over, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son personas de 65 años o más, cada año desde 2010."
+ },
+ "pep_age.pep_age85plus": {
+  "en": "How many people 85 and over live in each municipio, every year since 2010.",
+  "es": "Cuántos personas de 85 años o más viven en cada municipio, cada año desde 2010."
+ },
+ "pep_age.pep_age85plus_pct": {
+  "en": "The share of each municipio's residents who are people 85 and over, every year since 2010.",
+  "es": "La proporción de los residentes de cada municipio que son personas de 85 años o más, cada año desde 2010."
+ },
+ "pep_age.pep_median_age": {
+  "en": "The age that splits each municipio's residents into a younger half and an older half, every year since 2010.",
+  "es": "La edad que divide a los residentes de cada municipio en una mitad más joven y una más vieja, cada año desde 2010."
+ },
+ "layers.air_monitors": {
+  "en": "A map layer of the places where air pollution is measured in Puerto Rico, with each one's latest yearly figures and how many days its municipio's air was good, moderate or unhealthy.",
+  "es": "Una capa del mapa con los lugares donde se mide la contaminación del aire en Puerto Rico, con las cifras anuales más recientes de cada uno y cuántos días el aire de su municipio fue bueno, moderado o dañino."
+ },
+ "energy.eia923": {
+  "en": "How much electricity Puerto Rico's power plants produced each month since 2017, by fuel, and how much each plant produced each year, as the plants report it to the US Energy Information Administration.",
+  "es": "Cuánta electricidad produjeron las plantas de Puerto Rico cada mes desde 2017, por combustible, y cuánta produjo cada planta cada año, según lo informan a la Administración de Información de Energía de EE. UU."
+ },
+ "population.acs_graduate_pct": {
+  "en": "Out of every 100 adults 25 and older, how many have a master's, a professional school degree (such as law or medicine) or a doctorate.",
+  "es": "De cada 100 adultos de 25 años o más, cuántos tienen una maestría, un grado de escuela profesional (como derecho o medicina) o un doctorado."
+ },
+ "population.acs_private_k12_pct": {
+  "en": "Out of every 100 children and young people in kindergarten to 12th grade, how many go to a private school.",
+  "es": "De cada 100 niños y jóvenes matriculados de kínder a duodécimo grado, cuántos van a una escuela privada."
+ },
+ "population.acs_hispanic_pct": {
+  "en": "Out of every 100 people, how many say they are Hispanic or Latino, of any race.",
+  "es": "De cada 100 personas, cuántas dicen ser hispanas o latinas, de cualquier raza."
+ },
+ "population.acs_white_alone_pct": {
+  "en": "Out of every 100 people, how many report one race only, White.",
+  "es": "De cada 100 personas, cuántas informan una sola raza, blanca."
+ },
+ "population.acs_black_alone_pct": {
+  "en": "Out of every 100 people, how many report one race only, Black or African American.",
+  "es": "De cada 100 personas, cuántas informan una sola raza, negra o afroamericana."
+ },
+ "population.acs_other_race_alone_pct": {
+  "en": "Out of every 100 people, how many report one race only, Some Other Race: the answer when none of the listed races fits.",
+  "es": "De cada 100 personas, cuántas informan una sola raza, alguna otra raza: la respuesta cuando ninguna de las razas de la lista aplica."
+ },
+ "population.acs_two_or_more_races_pct": {
+  "en": "Out of every 100 people, how many report two or more races.",
+  "es": "De cada 100 personas, cuántas informan dos o más razas."
+ },
+ "education.scorecard": {
+  "en": "For each college and university in Puerto Rico, how many students finish, how many come back after the first year, what a year costs after aid, and what former students earn and owe, as the US Department of Education reports it.",
+  "es": "Para cada colegio y universidad de Puerto Rico, cuántos estudiantes terminan, cuántos vuelven tras el primer año, cuánto cuesta un año después de la ayuda y cuánto ganan y deben sus antiguos estudiantes, según lo informa el Departamento de Educación de EE. UU."
+ },
+ "economy.nps_visits": {
+  "en": "How many visits the forts and walls of Old San Juan, run by the National Park Service, receive each month since 1979.",
+  "es": "Cuántas visitas reciben cada mes desde 1979 los fuertes y las murallas del Viejo San Juan que administra el Servicio de Parques Nacionales."
+ },
+ "layers.ntm_stops": {
+  "en": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
+  "es": "Una capa del mapa con las paradas de guaguas y trolleys de los servicios municipales que no publican horarios, según las lista el National Transit Map."
  }
 }

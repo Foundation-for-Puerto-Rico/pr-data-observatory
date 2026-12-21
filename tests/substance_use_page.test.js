@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'substance_use_page.js'));
-const { best, firstIndex, peakIndex, ageLabel, niceTop } = globalThis.SubstanceUsePage;
+const { best, firstIndex, peakIndex, ageLabel } = globalThis.SubstanceUsePage;
 const SITE = path.join(__dirname, '..', 'site');
 const FILE = path.join(SITE, 'data', 'substance_use.json');
 
@@ -15,12 +15,11 @@ test("CDC's estimate where it gives one, else the count reported so far", () => 
   assert.deepStrictEqual(best([null], [null]), [null]);
 });
 
-test('the first value, the peak and the round top of an axis', () => {
+test('the first value and the peak', () => {
   assert.strictEqual(firstIndex([null, null, 4]), 2);
   assert.strictEqual(firstIndex([null]), -1);
   assert.strictEqual(peakIndex([null, 5, 9, 9, 2]), 2, 'the first of two equal peaks');
   assert.strictEqual(peakIndex([null, null]), -1);
-  assert.deepStrictEqual([0, 0.7, 3, 12, 180, 861].map(niceTop), [1, 1, 5, 20, 200, 1000]);
 });
 
 test('age groups in words', () => {

@@ -4,6 +4,7 @@ view (core/facilities.js draws it: circle area by capacity, color by main techno
     python power_plants.py              # build site/data/power_plants.geojson (downloads EIA-860M only when cache/energy/ has no copy)
     python power_plants.py --refresh    # download the newest EIA-860M file again
     python power_plants.py --check      # rebuild from the cache and exit 1 when the published file is not what the cache gives (no network, nothing written)
+    python power_plants.py --generation # put the newest EIA-923 generation (site/data/eia923_pr.json) in the published file, with no other change
 
 Source, no key: EIA-860M, the Monthly Update to the Annual Electric Generator Report (https://www.eia.gov/electricity/data/eia860m/; US government data,
 public domain), the newest monthly file that answers. Puerto Rico has its own sheets: Operating_PR (generators operating, on standby or out of service) and
@@ -24,6 +25,8 @@ One point per plant (EIA's point; all of a plant's generators share it), placed 
   units    operating generators; y0, y1: the first and last operating year among them
   plan     {technology: MW} planned or under construction; plan_ym: the earliest planned month (YYYY-MM)
   status   "op" (at least one operating generator), "planned", or "built" (an added plant, below)
+  gen, gen_y, cf   the plant's net generation in the last whole year of EIA-923 (GWh, from site/data/eia923_pr.json, which eia923.py writes), that
+           year, and the capacity factor: gen as a share of what mw would give running the whole year (%); only for operating plants EIA-923 lists
 
 Added plants (energy_src/plants_added.json, kept by hand with a source for each): solar plants of 1 MW or more that are built but not yet in EIA-860M,
 because they are not yet in commercial operation (CIRO One, the two Marahú farms, Yabucoa Solar in November 2026). Each gets status "built", no eia id, and
@@ -173,6 +176,7 @@ def build(refresh=False, check=False):
         feats.append(fac.feature(p["lon"], p["lat"], p["name"], "Power plant", geoid, M, **extra))
     built, absorbed = added(plants, M)
     feats += built
+    with_generation(feats)
     feats.sort(key=lambda f: (-(f["properties"]["mw"] or f["properties"].get("bat_mw", 0)), f["properties"].get("eia") or "", f["properties"]["name"]))
     opf = [f["properties"] for f in feats if f["properties"]["status"] == "op"]
     if len(opf) < FLOOR:
@@ -197,6 +201,37 @@ def build(refresh=False, check=False):
     log(f"wrote {OUT.name}: {notes['plants']} plants in {notes['municipios']} municipios, {notes['mw']:,} MW without batteries, {notes['battery_mw']} MW of batteries, "
         f"{notes['renewable_mw']} MW renewable; {notes['planned_plants']} planned plants ({notes['planned_mw']} MW planned in all); "
         f"{len(built)} built plants added ({notes['built_mw']} MW){'; now in EIA, no longer added: ' + ', '.join(absorbed) if absorbed else ''}; {len(left_out)} left out; {len(text) // 1024} KB")
+    return 0
+
+
+GEN = ROOT / "site" / "data" / "eia923_pr.json"
+
+
+def with_generation(feats):
+    """Add gen, gen_y and cf to the operating plants that EIA-923 lists (in place); a plant it does not list keeps none."""
+    if not GEN.exists():
+        return
+    g = json.loads(GEN.read_text(encoding="utf-8"))
+    y = str(g["years"][-1])
+    for f in feats:
+        p = f["properties"]
+        for k in ("gen", "gen_y", "cf"):
+            p.pop(k, None)
+        row = g["plants"].get(p.get("eia") or "")
+        if p.get("status") != "op" or not row or y not in row["gwh"]:
+            continue
+        p.update(gen=round(row["gwh"][y], 1), gen_y=int(y))
+        if p.get("mw"):
+            p["cf"] = round(100 * row["gwh"][y] * 1000 / (p["mw"] * (8784 if int(y) % 4 == 0 else 8760)), 1)
+
+
+def generation():
+    """--generation: the published file with the newest EIA-923 generation and nothing else changed."""
+    d = json.loads(OUT.read_text(encoding="utf-8"))
+    with_generation(d["features"])
+    OUT.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    n = sum(1 for f in d["features"] if "gen" in f["properties"])
+    log(f"power_plants.geojson: EIA-923 generation for {n} plants")
     return 0
 
 
@@ -228,4 +263,4 @@ def added(plants, M):
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))
+    raise SystemExit(generation() if "--generation" in sys.argv else build("--refresh" in sys.argv, "--check" in sys.argv))

@@ -45,6 +45,7 @@
         "roads.js",
         "plan.js",
         "app.js",
+        "wcrp_plans.js",
         "network.js",
         "econ_shell.js",
         "chat.js",
@@ -1808,12 +1809,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "substance_use",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "substance_use_page.js",
         "health_deaths.js",
         "substance_deaths.js",
@@ -3013,6 +3016,25 @@
     },
     {
       "file": "netmig_age_series.json",
+      "paths": [
+        "vars[].group"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "pep_age_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].unit"
+      ],
+      "pages": [
+        "map"
+      ]
+    },
+    {
+      "file": "pep_age_series.json",
       "paths": [
         "vars[].group"
       ],

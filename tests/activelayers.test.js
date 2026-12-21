@@ -291,3 +291,14 @@ test('2D: the panel\'s buttons come from the Economy tab: Side by side with two 
   a[0].run(); assert.deepStrictEqual([runs, q.adapter.actions()[0].on], [1, true], 'pressed: the button says it is on');
   assert.deepStrictEqual(AL.combine({ list: () => [] }, { list: () => [], actions: () => [{ label: 'x' }] }).actions().map(x => x.label), ['x'], 'parts without actions add none');
 });
+
+test('every icon written in a page is in that page\'s icon font (Map tools showed COMPARE as text on Land cover change, 2026-12-19)', () => {
+  const fs = require('fs'), path = require('path'), dir = path.join(__dirname, '..', 'site');
+  for (const f of fs.readdirSync(dir).filter(n => n.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(dir, f), 'utf8');
+    const fonts = [...html.matchAll(/icon_names=([a-z0-9_,]+)/g)].map(m => m[1].split(','));
+    if (!fonts.length) continue;
+    const used = new Set([...html.matchAll(/class="ms-icon"[^>]*>([a-z0-9_]+)</g)].map(m => m[1]));
+    for (const font of fonts) for (const i of used) assert.ok(font.includes(i), `${f}: add ${i} to icon_names (the font link and its noscript copy)`);
+  }
+});

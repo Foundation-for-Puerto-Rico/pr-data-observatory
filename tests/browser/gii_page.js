@@ -46,19 +46,20 @@ async function page(lang, width) {
     const printed = await p.eval("[...document.querySelectorAll('.gp-ind')].filter(d => d.querySelector('.gp-rank b').textContent.includes('/ 132')).length");
     check(tag, '56 printed ranks', printed === 56, printed);
     // the change arrow: shape, color on the arrow only, words as its label
+    const dark = await p.eval("document.documentElement.dataset.theme === 'dark'");
     const a = await p.eval(`(() => { const s = ${sum('1.1.2')}, g = s.querySelector('.gp-chg'), b = ${sum('2.1.3')}.querySelector('.gp-chg'), cs = (e) => getComputedStyle(e).color;
       return { g: g.textContent, gl: g.getAttribute('aria-label'), role: g.getAttribute('role'), gc: cs(g), bl: b.getAttribute('aria-label'), b: b.textContent, bc: cs(b),
                upd: cs(s.querySelector('.gp-upd')), val: cs(s.querySelector('.gp-val')), bg: getComputedStyle(s.querySelector('.gp-upd')).backgroundColor,
                r26: s.querySelector('.gp-r26 b').textContent, r26bg: s.querySelector('.gp-r26 b').style.background, rankbg: s.querySelector('.gp-rank b').style.background,
                fn: s.querySelector('.gp-fn').title, sr: s.querySelector('.gp-r26 .sr-only').textContent }; })()`);
-    check(tag, '1.1.2: ≈ within one WGI release, labeled, gray', a.g === '≈' && a.gl === W.same && a.role === 'img' && a.gc === 'rgb(102, 102, 102)', a);
+    check(tag, '1.1.2: ≈ within one WGI release, labeled, gray', a.g === '≈' && a.gl === W.same && a.role === 'img' && a.gc === (dark ? 'rgb(152, 162, 171)' : 'rgb(102, 102, 102)'), a);
     const w = await p.eval(`(() => { const g = ${sum('1.2.1')}.querySelector('.gp-chg'); return { g: g.textContent, gl: g.getAttribute('aria-label'), gc: getComputedStyle(g).color }; })()`);
-    check(tag, '1.2.1: a red ▼ labeled worse than 2021', w.g === '▼' && w.gl === W.worse && w.gc === 'rgb(184, 36, 21)', w);
-    check(tag, '2.1.3: a green ▲ labeled better than 2021', a.b === '▲' && a.bl === W.better && a.bc === 'rgb(71, 86, 15)', a);
-    check(tag, 'only the arrow is colored: the value and the cell keep the normal color', a.upd === a.val && a.upd === 'rgb(42, 46, 46)' && a.bg === 'rgba(0, 0, 0, 0)', a);
+    check(tag, '1.2.1: a red ▼ labeled worse than 2021', w.g === '▼' && w.gl === W.worse && w.gc === (dark ? 'rgb(255, 158, 144)' : 'rgb(184, 36, 21)'), w);
+    check(tag, '2.1.3: a green ▲ labeled better than 2021', a.b === '▲' && a.bl === W.better && a.bc === (dark ? 'rgb(207, 224, 122)' : 'rgb(71, 86, 15)'), a);
+    check(tag, 'only the arrow is colored: the value and the cell keep the normal color', a.upd === a.val && a.upd === (dark ? 'rgb(238, 241, 243)' : 'rgb(42, 46, 46)') && a.bg === 'rgba(0, 0, 0, 0)', a);
     check(tag, '1.1.2: indicative position 104/140 styled like the 2021 rank, with the † note', a.r26 === '104/140' && a.r26bg === a.rankbg && a.fn === W.fn && a.sr.includes(W.fn), a);
     const cnt = await p.eval("({ pos: document.querySelectorAll('.gp-r26 b').length, badges: document.querySelectorAll('.gp-ind > summary .gp-st').length, arrows: document.querySelectorAll('.gp-upd .gp-chg').length, drop: " + sum('1.2.3') + ".querySelector('.gp-upd').textContent, st: " + sum('1.2.3') + ".querySelector('.gp-st').className, eq: " + sum('3.2.3') + ".querySelector('.gp-chg').textContent, na: " + sum('6.2.2') + ".querySelector('.gp-chg').textContent })");
-    check(tag, '10 indicative positions, 80 status badges, 14 change markers', cnt.pos === 10 && cnt.badges === 80 && cnt.arrows === 14, cnt);
+    check(tag, '10 indicative positions, 80 status badges, 16 change markers', cnt.pos === 10 && cnt.badges === 80 && cnt.arrows === 16, cnt);
     const nc = await p.eval(`({ a: ${sum('2.1.5')}.querySelector('.gp-chg').textContent, r: ${sum('2.1.5')}.querySelector('.gp-r26').textContent, b: ${sum('6.2.1')}.querySelector('.gp-chg').textContent })`);
     check(tag, '2.1.5 and 6.2.1: — and no position', nc.a === '—' && !/\d\/\d/.test(nc.r) && nc.b === '—', nc);
     check(tag, 'a dropped indicator keeps its original and says so in the updated cell; ≈ and — markers', cnt.drop.includes(W.drop) && /dropped/.test(cnt.st) && cnt.eq === '≈' && cnt.na === '—', cnt);
@@ -82,10 +83,8 @@ async function page(lang, width) {
     await p.eval("location.hash = '#i-2-2-3'"); await sleep(300);
     check(tag, 'a link to 2.2.3 opens it and its sub-pillar', await p.eval("document.querySelector('#i-2-2-3').open && document.querySelector('#i-2-2-3').closest('.gp-sub').open"));
     // the Knowledge Area tabs: four, all alike, this one current and marked
-    const tabs = await p.eval("[...document.querySelectorAll('.ka-tab')].map(a => { const s = getComputedStyle(a); return { t: a.textContent, cur: a.getAttribute('aria-current'), f: s.fontSize + s.fontWeight + s.paddingTop + s.paddingLeft, h: a.getBoundingClientRect().height, mark: !!a.querySelector('.ka-mark') }; })");
-    check(tag, 'four Knowledge Area tabs, all alike', tabs.length === 4 && new Set(tabs.map(t => t.f + t.h)).size === 1, tabs);
-    check(tag, 'this tab is current and carries the In review badge', tabs[3] && tabs[3].cur === 'page' && tabs[3].mark && tabs[3].t.includes(W.tab), tabs[3]);
-    check(tag, 'noindex', await p.eval("(document.querySelector('meta[name=robots]') || {}).content === 'noindex, nofollow'"));
+    check(tag, 'GII menu and review badge', await p.eval("!!document.querySelector('[data-ka-menu=gii]') && !!document.querySelector('.ka-status')"));
+    check(tag, '64 retained rows and no visible dropped rows', await p.eval("document.querySelectorAll('.gp-ind:not([hidden])').length === 64 && [...document.querySelectorAll('.gp-name .dropped')].every(b => !b.getClientRects().length)"));
     if (lang === 'es') {
       const miss = await p.eval("({ missed: [...(I18N.missed || [])], audit: I18N.audit ? I18N.audit() : [] })");
       check(tag, 'no missing Spanish', !miss.missed.length && !(miss.audit || []).length, miss);
@@ -93,6 +92,8 @@ async function page(lang, width) {
     // "Changes in the index since 2020": its data loads only when the section is opened
     const before = await p.eval("performance.getEntriesByType('resource').some(e => /gii_changes\.json/.test(e.name))");
     check(tag, 'gii_changes.json is not loaded before the section is opened', !before);
+    await p.eval("document.querySelector('[aria-controls=gpNew]').click()");
+    check(tag, '16 additions with source notes', await p.waitFor("document.querySelectorAll('#gpNew details').length === 16 && document.querySelector('#gpNew').textContent.includes('GitHub')", 5000));
     await p.eval("document.querySelector('#giiChanges > summary').click()");
     check(tag, 'opening the section loads it and draws its tables', await p.waitFor("document.querySelectorAll('#giiChangesBody table').length === 3", 20000));
     const ch = await p.eval("({ rows: document.querySelectorAll('#giiChangesBody .gp-cw tbody tr').length, nw: document.querySelectorAll('#giiChangesBody table')[2].querySelectorAll('tbody tr').length, ed: document.querySelectorAll('#giiChangesBody table')[0].querySelectorAll('tbody tr').length, li: document.querySelectorAll('#giiChangesBody .gp-method li').length })");

@@ -14,6 +14,7 @@ import power_plants as pp  # noqa: E402
 
 FILE = ROOT / "site" / "data" / "power_plants.geojson"
 KEYS = {"name", "type", "municipio", "geoid", "eia", "tech", "mw", "bat_mw", "bat_mwh", "by", "sb", "out", "units", "y0", "y1", "plan", "plan_ym", "status",
+        "gen", "gen_y", "cf",   # EIA-923's last whole year (eia923.py)
         "stage", "as_of", "src", "url", "osm"}   # the last five: a built plant added from energy_src/plants_added.json
 
 

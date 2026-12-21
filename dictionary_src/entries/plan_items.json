@@ -1,0 +1,85 @@
+[
+ {
+  "id": "hazards.plan_items",
+  "name": "What published plans say they will do",
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "economy",
+   "public-money"
+  ],
+  "group": "Plans and studies",
+  "kind": "table",
+  "plain": "Actions, projects and programs that public plans propose, with cost, funding sought, who leads them, where and their status, each linked to its page.",
+  "definition": "One record for each action, project or program of a published plan, as the plan states it: the plan's own code, a short title, the text, its kind, status as of the plan's date, priority, estimated cost, possible funding sources, lead agency or office, timeframe, the municipios and barrios it names, the WCRP communities it is linked to, and the page, table and a short quote where the plan says it.",
+  "unit": "items (costs in US dollars of the plan's year)",
+  "value_type": "level",
+  "geography": "Municipio and barrio (island-wide items have no place)",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2018,
+   "last": 2026,
+   "frequency": "When a plan is added or updated"
+  },
+  "method": "Tables and cards read from each plan's PDF by the scripts in tools/plans/, with titles, kinds and places added from the plan's own words. tools/plans/verify.py finds every quote and every cost on its cited page. plans.py checks the register and the items and writes the file.",
+  "sources": [
+   "trujillo_alto_hmp_2021",
+   "aguadilla_hmp_2024",
+   "guaynabo_hmp_2022",
+   "naguabo_hmp_2021",
+   "pr_state_hmp_2021",
+   "pr_recovery_plan_2018",
+   "wcrp_tiburones_2025",
+   "wcrp_villa_canona_2025",
+   "wcrp_montes_llanos_2025",
+   "wcrp_ceiba_carmelita_2025",
+   "wcrp_playita_2025",
+   "wcrp_juan_asencio_2025",
+   "wcrp_el_tuque_2025",
+   "wcrp_villa_borinquen_2025",
+   "wcrp_limon_2025",
+   "wcrp_paso_palma_2025",
+   "wcrp_punta_santiago_2025",
+   "wcrp_punta_tuna_2025",
+   "wcrp_tumbao_2025",
+   "wcrp_verde_mar_2025",
+   "wcrp_seboruco_2025",
+   "wcrp_rio_blanco_2025",
+   "wcrp_mariana_2025",
+   "wcrp_buena_vista_2025",
+   "wcrp_juan_martin_2025",
+   "wcrp_playa_guayanes_2025",
+   "wcrp_tropical_beach_2025",
+   "wcrp_4ta_seccion_de_levittown_2025",
+   "wcrp_lagos_de_plata_2025",
+   "wcrp_centro_urbano_de_coamo_2025",
+   "wcrp_san_jose_2025",
+   "wcrp_esperanza_2025",
+   "wcrp_siberia_2025",
+   "wcrp_penuelas_2025",
+   "wcrp_canta_sapo_2025",
+   "wcrp_jardines_de_berwind_2025",
+   "wcrp_villas_del_sol_2025",
+   "wcrp_ingenio_2025",
+   "wcrp_villa_calma_1_2025",
+   "wcrp_villa_calma_2_2025",
+   "wcrp_centro_urbano_de_yauco_2026"
+  ],
+  "source_detail": "The hazard mitigation plans of Trujillo Alto (2021, Tables 70 to 75), Aguadilla (2024, Tables 81 to 86), Guaynabo (2022, Tables 75 to 80) and Naguabo (2021, Tables 69 to 74); 2021 Puerto Rico State Natural Hazard Mitigation Plan, Table 6-3; 2018 Economic and Disaster Recovery Plan, Economic sector courses of action. The community resilience plans of 35 WCRP communities (2025 and 2026), their resilience actions.",
+  "how_to_read": "Each item is what a plan intended on its date, not what happened since. A status of done or funding approved is what the plan itself said. Compare costs only within one plan: plans use dollars of different years and estimate in different ways.",
+  "caveats": [
+   "Pilot: 41 plans: four municipal hazard mitigation plans, the state plan, the 2018 recovery plan and 35 community resilience plans of the WCRP program. Items were drafted with AI assistance and are marked reviewed=false until a person reads each one against its page.",
+   "Possible funding sources are what a plan hoped to use, not money awarded.",
+   "A place is the municipio or barrio the plan names; communities and sectors are kept as the plan writes them. Names of residents and the places of their homes are left out. A place the plan describes without naming its municipio is marked inferred.",
+   "A WCRP community is linked to the actions of its own plan, to items of other plans that name a place with its name in its municipio, and to items placed in a barrio its outline covers. A link by name or barrio says where an item may apply, not that the plan meant that community."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "plan_items.json:*"
+   ],
+   "view": []
+  },
+  "added": "2026-12-18"
+ }
+]

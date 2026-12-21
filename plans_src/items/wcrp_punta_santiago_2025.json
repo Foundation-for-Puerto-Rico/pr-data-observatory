@@ -1,0 +1,2596 @@
+{
+ "plan": "wcrp_punta_santiago_2025",
+ "about": "Resilience actions of the Punta Santiago community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_punta_santiago_2025:1.1.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Registro de daños y reparaciones pendientes en las viviendas",
+    "en": "Record of damage and pending repairs to homes",
+    "translated": "en"
+   },
+   "text": "Crear un registro de daños y reparaciones pendientes en las viviendas de la comunidad, para facilitar su rehabilitación mediante la identificación de recursos en programas y agencias gubernamentales, y la formalización de acuerdos colaborativos con organizaciones que agilicen los trabajos y fortalezcan la seguridad de las viviendas.",
+   "lang": "es",
+   "category": "Promover la estabilidad residencial y garantizar el acceso a viviendas seguras y asequibles en la comunidad.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2-3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Crear un registro de daños y reparaciones pendientes en las viviendas de la comunidad, para facilitar su rehabilitación mediante la identificación de recursos en programas y agencias gubernamentales, y la formalización de acuerdos colaborativos con organizaciones que agilicen los trabajos y fortalezcan la seguridad de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:1.2.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Grupo de trabajo sobre seguros asequibles contra inundaciones",
+    "en": "Working group on affordable flood insurance",
+    "translated": "en"
+   },
+   "text": "Establecer un grupo de trabajo comunitario para explorar opciones de cobertura de seguros accesibles para zonas de alto riesgo de inundación, a través de negociaciones con agencias gubernamentales y otros actores relevantes.",
+   "lang": "es",
+   "category": "Promover la estabilidad residencial y garantizar el acceso a viviendas seguras y asequibles en la comunidad.",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (2-3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=42",
+    "page": 42,
+    "page_end": 42,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (card)",
+    "quote": "Establecer un grupo de trabajo comunitario para explorar opciones de cobertura de seguros accesibles para zonas de alto riesgo de inundación, a través de negociaciones con agencias gubernamentales y otros actores relevantes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.1.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Uso y mantenimiento de los solares baldíos",
+    "en": "Use and upkeep of vacant lots",
+    "translated": "en"
+   },
+   "text": "Establecer acuerdos colaborativos formales con el municipio y agencias pertinentes para el uso productivo y mantenimiento regular de los solares baldíos e identificar organizaciones que provean a la comunidad herramientas para la creación de propuestas.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante emergencias.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (card)",
+    "quote": "Establecer acuerdos colaborativos formales con el municipio y agencias pertinentes para el uso productivo y mantenimiento regular de los solares baldíos e identificar organizaciones que provean a la comunidad herramientas para la creación de propuestas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.2.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fondos para placas solares para quienes más lo necesitan",
+    "en": "Funds for solar panels for residents most in need",
+    "translated": "en"
+   },
+   "text": "Identificar programas y recursos económicos y colaborativos para otorgar fondos destinados a la instalación de placas solares, especialmente para los residentes con mayor necesidad.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante emergencias.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=45",
+    "page": 45,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Identificar programas y recursos económicos y colaborativos para otorgar fondos destinados a la instalación de placas solares, especialmente para los residentes con mayor necesidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.2.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre sistemas de agua de lluvia",
+    "en": "Workshops on rainwater systems",
+    "translated": "en"
+   },
+   "text": "Identificar organizaciones, propuestas y fuentes de financiamiento especializadas en sistemas de recolección de agua de lluvia, para luego organizar talleres de capacitación sobre la implementación y manejo eficiente de estos sistemas, incluyendo técnicas de conservación y uso responsable de las reservas de agua.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante emergencias.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=47",
+    "page": 47,
+    "page_end": 48,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.2 (card)",
+    "quote": "Identificar organizaciones, propuestas y fuentes de financiamiento especializadas en sistemas de recolección de agua de lluvia, para luego organizar talleres de capacitación sobre la implementación y manejo eficiente de estos sistemas, incluyendo técnicas de conservación y uso responsable de las reservas de agua.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.3.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitación y equipo de salvamento",
+    "en": "Training and rescue equipment",
+    "translated": "en"
+   },
+   "text": "Identificar fondos, organizaciones y agencias que provean capacitación y recursos sobre la utilización de equipo de salvamento en caso de una emergencia.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante emergencias.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000 (Para la adquisición de equipo de salvamento en casos de emergenci"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=49",
+    "page": 49,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.1 (card)",
+    "quote": "Identificar fondos, organizaciones y agencias que provean capacitación y recursos sobre la utilización de equipo de salvamento en caso de una emergencia.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.4.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.4.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Brigadas comunitarias de mantenimiento de drenajes y vías",
+    "en": "Community maintenance crews for drains and roads",
+    "translated": "en"
+   },
+   "text": "Formar y capacitar 'Brigadas Comunitarias de Mantenimiento' que realicen inspecciones regulares y mantenimiento básico de alcantarillas, sistemas de drenaje y vías públicas para prevenir inundaciones.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante emergencias.",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 1500,
+    "usd_high": 3000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$1,500 a $3,000 (Para la adquisición de equipo y materiales de"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago y Municipio de Humacao"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "infrastructure",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=50",
+    "page": 50,
+    "page_end": 50,
+    "printed_page": null,
+    "source_locator": "Acción 2.4.1 (card)",
+    "quote": "Formar y capacitar 'Brigadas Comunitarias de Mantenimiento' que realicen inspecciones regulares y mantenimiento básico de alcantarillas, sistemas de drenaje y vías públicas para prevenir inundaciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.1.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Formar un equipo comunitario de respuesta a emergencias",
+    "en": "Form a community emergency response team",
+    "translated": "en"
+   },
+   "text": "Formar un Equipo Comunitario de Respuesta ante Emergencias",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y desastres.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=51",
+    "page": 51,
+    "page_end": 51,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (card)",
+    "quote": "Formar un Equipo Comunitario de Respuesta ante Emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.2.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Acondicionar una estructura como centro resiliente",
+    "en": "Fit out a building as a resilience hub",
+    "translated": "en"
+   },
+   "text": "Abogar e identificar fondos o programas disponibles que apoyen a la comunidad en acondicionar una estructura existente como centro resiliente, equipado con suministros básicos, sistemas de comunicación alternativos, un comedor comunitario y otros recursos que promuevan el desarrollo y fortalecimiento comunitario.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y desastres.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 3000,
+    "usd_high": 5000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000 a $5,000 (Para la adquisición de suministros, equipos de cocina,"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=52",
+    "page": 52,
+    "page_end": 53,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.1 (card)",
+    "quote": "Abogar e identificar fondos o programas disponibles que apoyen a la comunidad en acondicionar una estructura existente como centro resiliente, equipado con suministros básicos, sistemas de comunicación alternativos, un comedor comunitario y otros recursos que promuevan el desarrollo y fortalecimiento comunitario.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.3.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Red comunitaria de suministros y respuesta médica en emergencias",
+    "en": "Community network for supplies and medical response in emergencies",
+    "translated": "en"
+   },
+   "text": "Formar una red comunitaria para eventos de emergencia, que garantice la distribución eficiente de suministros esenciales y la respuesta médica, con especial atención a adultos mayores y personas con diversidad funcional.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y desastres.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=54",
+    "page": 54,
+    "page_end": 55,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.1 (card)",
+    "quote": "Formar una red comunitaria para eventos de emergencia, que garantice la distribución eficiente de suministros esenciales y la respuesta médica, con especial atención a adultos mayores y personas con diversidad funcional.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.1.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema comunitario de alerta temprana de inundaciones",
+    "en": "Community flood early warning system",
+    "translated": "en"
+   },
+   "text": "Establecer un sistema de alerta temprana de inundaciones a nivel comunitario, formando y capacitando un equipo de observadores locales para monitorear los niveles de agua en puntos críticos durante lluvias intensas.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia económica y social.",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": 10000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$5,000 a $10,000 (Para la adquisición de equipo para monitorear"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=56",
+    "page": 56,
+    "page_end": 57,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (card)",
+    "quote": "Establecer un sistema de alerta temprana de inundaciones a nivel comunitario, formando y capacitando un equipo de observadores locales para monitorear los niveles de agua en puntos críticos durante lluvias intensas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.2.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre soluciones basadas en la naturaleza: dunas y siembra",
+    "en": "Workshops on nature-based solutions: dunes and planting",
+    "translated": "en"
+   },
+   "text": "Desarrollar un calendario anual de actividades que incluya talleres educativos sobre la reducción de riesgos naturales mediante estrategias y soluciones basadas en la naturaleza, como la creación de dunas y la siembra de mangles, en colaboración con organizaciones especializadas.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia económica y social.",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto Plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=58",
+    "page": 58,
+    "page_end": 58,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (card)",
+    "quote": "Desarrollar un calendario anual de actividades que incluya talleres educativos sobre la reducción de riesgos naturales mediante estrategias y soluciones basadas en la naturaleza, como la creación de dunas y la siembra de mangles, en colaboración con organizaciones especializadas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:5.1.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "5.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Agricultura urbana, compostaje y huerto comunitario",
+    "en": "Urban farming, composting and a community garden",
+    "translated": "en"
+   },
+   "text": "Implementar un programa integral de capacitación en agricultura urbana y compostaje comunitario, culminando con el establecimiento y gestión de un huerto comunitario y un sistema de compostaje operados por los residentes.",
+   "lang": "es",
+   "category": "Fortalecer la cohesión social y el bienestar comunitario a través de la educación, la participación",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 1000,
+    "usd_high": 3000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$1,000 a $3,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "mediano plazo (1-3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=59",
+    "page": 59,
+    "page_end": 60,
+    "printed_page": null,
+    "source_locator": "Acción 5.1.1 (card)",
+    "quote": "Implementar un programa integral de capacitación en agricultura urbana y compostaje comunitario, culminando con el establecimiento y gestión de un huerto comunitario y un sistema de compostaje operados por los residentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:5.2.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "5.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre oportunidades de negocio sostenibles",
+    "en": "Workshops on sustainable business opportunities",
+    "translated": "en"
+   },
+   "text": "Organizar talleres para identificar oportunidades de negocio sostenibles basadas en los recursos locales.",
+   "lang": "es",
+   "category": "Fortalecer la cohesión social y el bienestar comunitario a través de la educación, la participación",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano Plazo (2 – 3 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo; comunidad de Punta Santiago"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=61",
+    "page": 61,
+    "page_end": 61,
+    "printed_page": null,
+    "source_locator": "Acción 5.2.1 (card)",
+    "quote": "Organizar talleres para identificar oportunidades de negocio sostenibles basadas en los recursos locales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:5.3.1",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "5.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de actividades comunitarias con la asociación recreativa",
+    "en": "Community activities program with the recreation association",
+    "translated": "en"
+   },
+   "text": "En colaboración con la asociación recreativa, diseñar un programa diverso de actividades comunitarias que incluya cine foros, mercados, ferias de salud, relatos históricos y celebraciones tradicionales, con el fin de fortalecer los lazos sociales y preservar la identidad cultural de la comunidad.",
+   "lang": "es",
+   "category": "Fortalecer la cohesión social y el bienestar comunitario a través de la educación, la participación",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": 500,
+    "usd_high": 1000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$500 a $1,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1-2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Comité de Implementación y Monitoreo, comunidad de Punta Santiago y la Asociación Recreativa"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=62",
+    "page": 62,
+    "page_end": 62,
+    "printed_page": null,
+    "source_locator": "Acción 5.3.1 (card)",
+    "quote": "En colaboración con la asociación recreativa, diseñar un programa diverso de actividades comunitarias que incluya cine foros, mercados, ferias de salud, relatos históricos y celebraciones tradicionales, con el fin de fortalecer los lazos sociales y preservar la identidad cultural de la comunidad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:1.1.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "1.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recursos para proteger viviendas de deslizamientos e inundaciones",
+    "en": "Resources to protect homes from landslides and floods",
+    "translated": "en"
+   },
+   "text": "Identificar programas y organizaciones que provean recursos y ayudas para implementar medidas de mitigación que reduzcan la vulnerabilidad de las viviendas ante deslizamientos e inundaciones, especialmente en aquellas ubicadas en zonas de mayor riesgo por su cercanía a cuerpos de agua.",
+   "lang": "es",
+   "category": "Promover la estabilidad residencial y garantizar el acceso a viviendas seguras y",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "housing"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=76",
+    "page": 76,
+    "page_end": 76,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.2 (list of actions)",
+    "quote": "Identificar programas y organizaciones que provean recursos y ayudas para implementar medidas de mitigación que reduzcan la vulnerabilidad de las viviendas ante deslizamientos e inundaciones, especialmente en aquellas ubicadas en zonas de mayor riesgo por su cercanía a cuerpos de agua.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.2.3",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.2.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigar inundaciones en la escuela de PECES y el Centro Benito Ubiles",
+    "en": "Reduce flooding at the PECES school and the Benito Ubiles center",
+    "translated": "en"
+   },
+   "text": "Buscar recursos de apoyo para identificar y aplicar medidas de mitigación de inundaciones en la Escuela Superior Alternativa de Proyecto P.E.C.E.S., Inc. y en el Centro Comunitario Benito Ubiles, incluyendo mejoras en el sistema de drenaje y estrategias de protección contra inundaciones.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=77",
+    "page": 77,
+    "page_end": 77,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.3 (list of actions)",
+    "quote": "Buscar recursos de apoyo para identificar y aplicar medidas de mitigación de inundaciones en la Escuela Superior Alternativa de Proyecto P.E.C.E.S., Inc. y en el Centro Comunitario Benito Ubiles, incluyendo mejoras en el sistema de drenaje y estrategias de protección contra inundaciones.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.4.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.4.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Comité de seguimiento de obras comunitarias",
+    "en": "Committee to follow up on public works",
+    "translated": "en"
+   },
+   "text": "Establecer un comité de seguimiento de obras comunitarias para fortalecer la colaboración con organizaciones y autoridades pertinentes.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=77",
+    "page": 77,
+    "page_end": 77,
+    "printed_page": null,
+    "source_locator": "Acción 2.4.2 (list of actions)",
+    "quote": "Establecer un comité de seguimiento de obras comunitarias para fortalecer la colaboración con organizaciones y autoridades pertinentes.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.1.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Completar y ampliar el plan de emergencia",
+    "en": "Complete and expand the emergency plan",
+    "translated": "en"
+   },
+   "text": "Completar y ampliar el Plan de Emergencia de Punta Santiago, incorporando puntos de encuentro, recursos clave de la comunidad, y servicios específicos para las poblaciones más vulnerables.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=78",
+    "page": 78,
+    "page_end": 78,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.2 (list of actions)",
+    "quote": "Completar y ampliar el Plan de Emergencia de Punta Santiago, incorporando puntos de encuentro, recursos clave de la comunidad, y servicios específicos para las poblaciones más vulnerables.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.3.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Red comunitaria para emergencias (lista de acciones)",
+    "en": "Community emergency network (list of actions)",
+    "translated": "en"
+   },
+   "text": "Formar una red comunitaria para eventos de emergencia, que garantice la distribución eficiente de suministros esenciales y la respuesta médica, con especial atención a adultos mayores y personas con diversidad funcional.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=78",
+    "page": 78,
+    "page_end": 78,
+    "printed_page": null,
+    "source_locator": "Acción 3.3.2 (list of actions)",
+    "quote": "Formar una red comunitaria para eventos de emergencia, que garantice la distribución eficiente de suministros esenciales y la respuesta médica, con especial atención a adultos mayores y personas con diversidad funcional.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.4.3",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.4.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Censo de personas encamadas, mayores o con condiciones críticas",
+    "en": "Census of bedridden, older and critically ill residents",
+    "translated": "en"
+   },
+   "text": "Realizar un censo comunitario para identificar y registrar las residencias con personas encamadas, adultos mayores o individuos con condiciones críticas de salud, determinando simultáneamente sus necesidades específicas y los servicios esenciales requeridos para su atención y seguridad.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "health"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=79",
+    "page": 79,
+    "page_end": 79,
+    "printed_page": null,
+    "source_locator": "Acción 3.4.3 (list of actions)",
+    "quote": "Realizar un censo comunitario para identificar y registrar las residencias con personas encamadas, adultos mayores o individuos con condiciones críticas de salud, determinando simultáneamente sus necesidades específicas y los servicios esenciales requeridos para su atención y seguridad.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:3.4.4",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "3.4.4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fondo comunitario de emergencia para residentes sin seguro",
+    "en": "Community emergency fund for uninsured residents",
+    "translated": "en"
+   },
+   "text": "Desarrollar un fondo comunitario de emergencia para asistir a residentes sin seguro en caso de daños por inundaciones, incluyendo estrategias de recaudación de fondos y criterios de distribución.",
+   "lang": "es",
+   "category": "Fortalecer la preparación y capacidad de respuesta comunitaria ante emergencias y",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=79",
+    "page": 79,
+    "page_end": 79,
+    "printed_page": null,
+    "source_locator": "Acción 3.4.4 (list of actions)",
+    "quote": "Desarrollar un fondo comunitario de emergencia para asistir a residentes sin seguro en caso de daños por inundaciones, incluyendo estrategias de recaudación de fondos y criterios de distribución.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.1.2",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alerta temprana de inundaciones (lista de acciones)",
+    "en": "Flood early warning (list of actions)",
+    "translated": "en"
+   },
+   "text": "Establecer un sistema de alerta temprana de inundaciones a nivel comunitario, formando y capacitando un equipo de observadores locales para monitorear los niveles de agua en puntos críticos durante lluvias intensas.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards",
+    "infrastructure.mobility"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=80",
+    "page": 80,
+    "page_end": 80,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.2 (list of actions)",
+    "quote": "Establecer un sistema de alerta temprana de inundaciones a nivel comunitario, formando y capacitando un equipo de observadores locales para monitorear los niveles de agua en puntos críticos durante lluvias intensas.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.2.3",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.2.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ciencia ciudadana para monitorear la erosión costera",
+    "en": "Citizen science to monitor coastal erosion",
+    "translated": "en"
+   },
+   "text": "Capacitar a la comunidad bajo “ciencia ciudadana” para que adquieran los conocimientos de cómo monitorear la erosión costera.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=81",
+    "page": 81,
+    "page_end": 81,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.3 (list of actions)",
+    "quote": "Capacitar a la comunidad bajo “ciencia ciudadana” para que adquieran los conocimientos de cómo monitorear la erosión costera.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:2.1.1-b",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "2.1.1-b",
+   "printed_code": "2.1.1",
+   "type": "action",
+   "title": {
+    "es": "Registro de propiedades abandonadas para nuevos usos",
+    "en": "Register of abandoned properties for new uses",
+    "translated": "en"
+   },
+   "text": "Actualizar y ampliar el registro de propiedades abandonadas en la comunidad para promover su rehabilitación y nuevos usos con fines comunitarios, colaborando con la comunidad, el municipio y organizaciones especializadas en transformar estorbos públicos en activos comunitarios.",
+   "lang": "es",
+   "category": "Fortalecer la infraestructura crítica para mejorar la capacidad de respuesta ante",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=76",
+    "page": 76,
+    "page_end": 76,
+    "printed_page": null,
+    "source_locator": "Acción 2.1.1 (list of actions)",
+    "quote": "Actualizar y ampliar el registro de propiedades abandonadas en la comunidad para promover su rehabilitación y nuevos usos con fines comunitarios, colaborando con la comunidad, el municipio y organizaciones especializadas en transformar estorbos públicos en activos comunitarios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.1.1-b",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.1.1-b",
+   "printed_code": "4.1.1",
+   "type": "action",
+   "title": {
+    "es": "Comité de abogacía para restaurar el muelle y la playa",
+    "en": "Advocacy committee to restore the pier and the beach",
+    "translated": "en"
+   },
+   "text": "Constituir y empoderar un Comité de Abogacía Comunitaria para impulsar y supervisar la restauración integral del muelle y la playa de Punta Santiago.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=80",
+    "page": 80,
+    "page_end": 80,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (list of actions)",
+    "quote": "Constituir y empoderar un Comité de Abogacía Comunitaria para impulsar y supervisar la restauración integral del muelle y la playa de Punta Santiago.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:4.2.1-b",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "4.2.1-b",
+   "printed_code": "4.2.1",
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre micro-jardines de lluvia",
+    "en": "Workshops on small rain gardens",
+    "translated": "en"
+   },
+   "text": "Diseñar un programa de talleres prácticos para capacitar a los residentes en la creación y mantenimiento de micro-jardines de lluvia, con el fin de mejorar el manejo de aguas pluviales y reducir el riesgo de inundaciones locales.",
+   "lang": "es",
+   "category": "Restaurar y proteger los activos comunitarios para fortalecer la resiliencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards",
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=81",
+    "page": 81,
+    "page_end": 81,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (list of actions)",
+    "quote": "Diseñar un programa de talleres prácticos para capacitar a los residentes en la creación y mantenimiento de micro-jardines de lluvia, con el fin de mejorar el manejo de aguas pluviales y reducir el riesgo de inundaciones locales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_punta_santiago_2025:5.3.1-b",
+   "plan": "wcrp_punta_santiago_2025",
+   "code": "5.3.1-b",
+   "printed_code": "5.3.1",
+   "type": "action",
+   "title": {
+    "es": "Mercado de artesanos y productores locales",
+    "en": "Market for local artisans and producers",
+    "translated": "en"
+   },
+   "text": "Crear un \"Mercado de Artesanos y Productores Locales\" Fomentar el emprendimiento y la autosuficiencia comunitaria.",
+   "lang": "es",
+   "category": "Fortalecer la cohesión social y el bienestar comunitario a través de la educación, la",
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-04-30"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72069",
+     "name": "Humacao",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "Punta Santiago",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-04-30_PLN_WCRP_Plan_Resiliencia_Comunitaria_Punta_Santiago_vfinal.pdf#page=82",
+    "page": 82,
+    "page_end": 82,
+    "printed_page": null,
+    "source_locator": "Acción 5.3.1 (card)",
+    "quote": "Crear un \"Mercado de Artesanos y Productores Locales\" Fomentar el emprendimiento y la autosuficiencia comunitaria.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "689a449b0af65528e99dfb0ac0a02df7fc35c2d4029712920eafbed8c88c09bb",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

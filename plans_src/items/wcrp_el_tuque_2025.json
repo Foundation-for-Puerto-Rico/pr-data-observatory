@@ -1,0 +1,1468 @@
+{
+ "plan": "wcrp_el_tuque_2025",
+ "about": "Resilience actions of the El Tuque community resilience plan (WCRP), drafted by tools/plans/extract_wcrp.py and plans_src/curation; not yet reviewed by a person.",
+ "items": [
+  {
+   "id": "wcrp_el_tuque_2025:1.1.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "1.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres para preparar planes de emergencia",
+    "en": "Workshops to prepare emergency plans",
+    "translated": "en"
+   },
+   "text": "Realizar talleres de capacitación para el desarrollo de planes de emergencia, enfocándose en la identificación de poblaciones vulnerables y la planificación para su atención durante emergencias",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": 2000,
+    "usd_high": 4000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$2,000 - $4,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=45",
+    "page": 45,
+    "page_end": 45,
+    "printed_page": null,
+    "source_locator": "Acción 1.1.1 (card)",
+    "quote": "Realizar talleres de capacitación para el desarrollo de planes de emergencia, enfocándose en la identificación de poblaciones vulnerables y la planificación para su atención durante emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:1.2.2",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "1.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Censo de poblaciones vulnerables",
+    "en": "Census of vulnerable residents",
+    "translated": "en"
+   },
+   "text": "Crear un censo comunitario para identificar y registrar a las poblaciones vulnerables en El Tuque (adultos mayores, personas con movilidad limitada, niños, etc.), priorizando su atención en emergencias.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.2 (list of actions)",
+    "quote": "Crear un censo comunitario para identificar y registrar a las poblaciones vulnerables en El Tuque (adultos mayores, personas con movilidad limitada, niños, etc.), priorizando su atención en emergencias.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:2.2.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "2.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Colaboración entre comerciantes para prácticas sostenibles",
+    "en": "Collaboration among merchants on sustainable practices",
+    "translated": "en"
+   },
+   "text": "Fortalecer la colaboración y comunicación entre los comerciantes de El Tuque para promover prácticas comerciales responsables y sostenibles.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (list of actions)",
+    "quote": "Fortalecer la colaboración y comunicación entre los comerciantes de El Tuque para promover prácticas comerciales responsables y sostenibles.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:2.3.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "2.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Fortalecer la organización comunitaria con enfoque cooperativista",
+    "en": "Strengthen community organization with a cooperative approach",
+    "translated": "en"
+   },
+   "text": "Fortalecer la organización comunitaria y promover un enfoque cooperativista para la obtención de fondos y servicios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": 10000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$5,000 a $10,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=49",
+    "page": 49,
+    "page_end": 49,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.1 (card)",
+    "quote": "Fortalecer la organización comunitaria y promover un enfoque cooperativista para la obtención de fondos y servicios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:2.1.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "2.1.1",
+   "printed_code": "2.2.1",
+   "type": "action",
+   "title": {
+    "es": "Mercados urbanos y ferias locales",
+    "en": "Street markets and local fairs",
+    "translated": "en"
+   },
+   "text": "Organizar mercados urbanos y ferias locales",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": 3000,
+    "usd_high": 5000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000 a $5,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (3 a 4 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=44",
+    "page": 44,
+    "page_end": 44,
+    "printed_page": null,
+    "source_locator": "Acción 2.2.1 (card)",
+    "quote": "Organizar mercados urbanos y ferias locales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:1.2.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "1.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alianzas para un plan de emergencia inclusivo",
+    "en": "Partnerships for an inclusive emergency plan",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas con entidades locales para el desarrollo de un plan de emergencia inclusivo.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": 2025,
+    "kind": "unit_cost",
+    "as_stated": "$5,000 a $10,000 / vivienda"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=46",
+    "page": 46,
+    "page_end": 46,
+    "printed_page": null,
+    "source_locator": "Acción 1.2.1 (card)",
+    "quote": "Establecer alianzas con entidades locales para el desarrollo de un plan de emergencia inclusivo.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:2.3.2",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "2.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actividades recreativas y deportivas para todas las edades",
+    "en": "Recreation and sports for all ages",
+    "translated": "en"
+   },
+   "text": "Organizar actividades recreativas y deportivas para la niñez, jóvenes y adultos mayores, como torneos, clases de baile y talleres de manualidades, etc.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": 2000,
+    "usd_high": 3000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$2,000 a $3,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Mediano plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=43",
+    "page": 43,
+    "page_end": 43,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.2 (card)",
+    "quote": "Organizar actividades recreativas y deportivas para la niñez, jóvenes y adultos mayores, como torneos, clases de baile y talleres de manualidades, etc.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:2.3.3",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "2.3.3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Formar líderes que administren las instalaciones",
+    "en": "Train leaders to run the facilities",
+    "translated": "en"
+   },
+   "text": "Alianzas para crear herramientas de educación o capacitación para desarrollar lideres que administren las instalaciones",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=40",
+    "page": 40,
+    "page_end": 40,
+    "printed_page": null,
+    "source_locator": "Acción 2.3.3 (list of actions)",
+    "quote": "Alianzas para crear herramientas de educación o capacitación para desarrollar lideres que administren las instalaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:4.2.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "4.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Talleres sobre energía renovable",
+    "en": "Renewable energy workshops",
+    "translated": "en"
+   },
+   "text": "Organizar talleres y actividades educativas sobre el uso de energías renovables en hogares y negocios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "economy",
+    "education",
+    "housing",
+    "infrastructure.energy"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 4.2.1 (list of actions)",
+    "quote": "Organizar talleres y actividades educativas sobre el uso de energías renovables en hogares y negocios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:4.1.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "4.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Espacios públicos para huertos comunitarios",
+    "en": "Public spaces for community gardens",
+    "translated": "en"
+   },
+   "text": "Identificar y preparar espacios públicos para la gestión de huertos comunitarios.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 4.1.1 (list of actions)",
+    "quote": "Identificar y preparar espacios públicos para la gestión de huertos comunitarios.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:3.2.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "3.2.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reorganizar el consejo de seguridad vecinal",
+    "en": "Reorganize the neighborhood safety council",
+    "translated": "en"
+   },
+   "text": "Reorganizar el consejo de seguridad vecinal con los actores clave de la comunidad y las autoridades locales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "prioritized",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": 3000,
+    "usd_high": 5000,
+    "dollars_of": 2025,
+    "kind": "estimate",
+    "as_stated": "$3,000 - $5,000"
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Corto plazo (1 a 2 años)",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=47",
+    "page": 47,
+    "page_end": 47,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.1 (card)",
+    "quote": "Reorganizar el consejo de seguridad vecinal con los actores clave de la comunidad y las autoridades locales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:3.2.2",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "3.2.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reuniones trimestrales con las autoridades locales",
+    "en": "Quarterly meetings with local authorities",
+    "translated": "en"
+   },
+   "text": "Organizar reuniones trimestrales entre el consejo de seguridad vecinal y las autoridades locales.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 3.2.2 (list of actions)",
+    "quote": "Organizar reuniones trimestrales entre el consejo de seguridad vecinal y las autoridades locales.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:3.1.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "3.1.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Diagnóstico de iluminación y señalización en espacios públicos",
+    "en": "Assessment of lighting and signs in public spaces",
+    "translated": "en"
+   },
+   "text": "Realizar un diagnóstico participativo de los espacios públicos que requieren mejoras en iluminación y señalización.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.1 (list of actions)",
+    "quote": "Realizar un diagnóstico participativo de los espacios públicos que requieren mejoras en iluminación y señalización.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:3.1.2",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "3.1.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Alianzas para mejorar la iluminación y la señalización",
+    "en": "Partnerships to improve lighting and signs",
+    "translated": "en"
+   },
+   "text": "Establecer alianzas con entidades gubernamentales y organizaciones sin fines de lucro para implementar mejoras en la infraestructura de iluminación y señalización..",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "infrastructure"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 3.1.2 (list of actions)",
+    "quote": "Establecer alianzas con entidades gubernamentales y organizaciones sin fines de lucro para implementar mejoras en la infraestructura de iluminación y señalización..",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:4.3.1",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "4.3.1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Programa de educación sobre reciclaje",
+    "en": "Recycling education program",
+    "translated": "en"
+   },
+   "text": "Crear un programa de educación y concientización sobre reciclaje.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "education",
+    "environment"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 4.3.1 (list of actions)",
+    "quote": "Crear un programa de educación y concientización sobre reciclaje.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "wcrp_el_tuque_2025:4.3.2",
+   "plan": "wcrp_el_tuque_2025",
+   "code": "4.3.2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Puntos de recolección de reciclables",
+    "en": "Recycling drop-off points",
+    "translated": "en"
+   },
+   "text": "Instalar puntos de recolección y manejo de materiales reciclables en la comunidad mediante acuerdos colaborativos.",
+   "lang": "es",
+   "category": null,
+   "hazards": [],
+   "priority": {
+    "value": "unknown",
+    "as_stated": null
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": null,
+    "as_of": "2025-03-13"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": null,
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": null,
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": null
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72113",
+     "name": "Ponce",
+     "basis": "stated"
+    }
+   ],
+   "communities": [
+    {
+     "wcrp": "El Tuque",
+     "basis": "plan"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "communities"
+   ],
+   "citation": {
+    "source": "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-03-13_PLN_WCRP_CRP_El_Tuque_vfinal.pdf#page=41",
+    "page": 41,
+    "page_end": 41,
+    "printed_page": null,
+    "source_locator": "Acción 4.3.2 (list of actions)",
+    "quote": "Instalar puntos de recolección y manejo de materiales reciclables en la comunidad mediante acuerdos colaborativos.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_wcrp.py",
+    "date": "2026-12-19",
+    "note": "Actions found by their number in the plan's text; cost, time and parties responsible read from the action's card; titles, kinds and domains added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-19",
+     "sha256": "117ec22343103582dc77d86a51d37b9f53681e9d27271e1f9237f0ca23d62e3e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

@@ -222,6 +222,12 @@ def probe(src, http, today=None, last=None):
         if r.status_code != 200:
             raise ProbeError(f"HTTP {r.status_code}")
         found = re.findall(p["pattern"], r.text)
+        if p.get("quarterly_inventory"):
+            # Track additions even if filenames sort before the previous release.
+            # Older reports roll off the first page. Keep the quarterly review due.
+            if ".pdf" not in r.text.lower():
+                raise ProbeError("missing agency report links")
+            return f"{today.year}-Q{(today.month - 1)//3 + 1} " + ", ".join(sorted(set(found)))
         if not found:
             raise ProbeError("the pattern matches nothing: the page may have changed")
         return max(found)

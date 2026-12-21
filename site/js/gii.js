@@ -47,7 +47,57 @@
       [String(A.compared_count), T('with an indicative position among the GII 2026 economies')],
     ].map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join('');
 
+    // Availability is shown separately from performance; every bar has the same 0–100% scale.
+    const words = (en, es) => tx({ en, es });
+    document.getElementById('giiCoverage').innerHTML = D.pillars.map(p => {
+      const rows = D.indicators.filter(r => r.pillar === p.code);
+      const updated = rows.filter(r => r.upd_value != null).length;
+      const compared = rows.filter(r => r.c26_pos != null).length;
+      return `<div class="gp-coverage"><b>${esc(tx(p.name))}</b><meter min="0" max="${rows.length}" value="${updated}" aria-label="${esc(tx(p.name) + ': ' + words('updated indicators', 'indicadores actualizados'))}">${updated}/${rows.length}</meter><span>${updated}/${rows.length} ${esc(words('updated', 'actualizados'))}; ${compared}/${rows.length} ${esc(words('with a comparison', 'con comparación'))}</span></div>`;
+    }).join('');
+
+    document.getElementById('giiBenchmarks').innerHTML = D.indicators.filter(r => r.c26_pos != null).map(r => {
+      // Include PR and quartiles in the plotted extent, with padding; never imply a shared unit.
+      const lo = Math.min(r.c26_q1, r.c26_pr_value), hi = Math.max(r.c26_q3, r.c26_pr_value);
+      const span = hi - lo || 1, x = v => 8 + 84 * (v - lo) / span;
+      const label = words('PR value used', 'Valor de PR utilizado');
+      const median = words('Peer median', 'Mediana de las economías');
+      const middle = words('Middle 50%', '50% central');
+      return `<article class="gp-benchmark"><h4><a href="#${anchor(r.code)}">${esc(r.code)} · ${esc(tx(TX[r.code].name))}</a></h4>
+        <p>${esc(tx(TX[r.code].source_printed))}</p>
+        <div class="gp-distribution" aria-hidden="true"><span class="gp-band" style="left:${x(r.c26_q1)}%;width:${x(r.c26_q3)-x(r.c26_q1)}%"></span><span class="gp-median" style="left:${x(r.c26_median)}%"></span><span class="gp-dot" style="left:${x(r.c26_pr_value)}%"></span></div>
+        <dl><div><dt>${esc(label)}</dt><dd><b>${esc(num(r.c26_pr_value))}</b> (${esc(r.c26_pr_year)})</dd></div><div><dt>${esc(median)}</dt><dd>${esc(num(r.c26_median))}</dd></div><div><dt>${esc(middle)}</dt><dd>${esc(num(r.c26_q1))} – ${esc(num(r.c26_q3))}</dd></div></dl>
+        <p>${esc(words('Economies with data', 'Economías con datos'))}: ${r.c26_n} · ${esc(words('Most common peer year', 'Año más común de las economías'))}: ${esc(r.c26_year)}.</p>
+        <p>${esc(words('Indicative position', 'Posición indicativa'))}: <b>${r.c26_pos}/${r.c26_of}</b> · ${esc(IND())}.</p>
+        ${String(r.upd_year) !== String(r.c26_pr_year) || r.upd_value !== r.c26_pr_value ? `<p class="gp-comparison-note">${esc(words('The comparison uses a different year or averaging period from the updated value. See the indicator details.', 'La comparación usa un año o período de promedio distinto al valor actualizado. Consulte el detalle del indicador.'))}</p>` : ''}
+      </article>`;
+    }).join('');
+
     // ── One indicator ──
+    const example = D.indicators.find(r => r.code === '2.1.3');
+    const link = document.getElementById('gpExample');
+    link.textContent = tx(TX[example.code].name);
+    link.previousElementSibling.textContent = example.c26_pos + '/' + example.c26_of + '†';
+    const status = document.getElementById('gpStatus');
+    status.innerHTML = ['same', 'renamed', 'redefined'].map(k =>
+      `<span class="gp-st ${k}">${esc(T(STATUS[k]))} · ${A.status_count[k]}</span>`).join('') +
+      `<button class="gp-btn" aria-expanded="false" aria-controls="gpNew">${words('Added in 2026', 'Añadidos en 2026')} · ${A.new_2026}</button>
+       <button class="gp-btn" aria-expanded="false" aria-controls="gpMore">${words('How to read the symbols', 'Cómo leer los símbolos')}</button>
+       <div id="gpNew" hidden></div>`;
+    status.querySelectorAll('button').forEach(button => button.onclick = () => {
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      panel.hidden = !panel.hidden;
+      button.setAttribute('aria-expanded', String(!panel.hidden));
+      if (panel.id !== 'gpNew' || panel.hidden || panel.dataset.ready) return;
+      panel.textContent = T('Loading…');
+      getChanges().then(C => {
+        panel.innerHTML = C.new_2026.map(e => `<details><summary><b>${esc(short(e.c26))}</b> ${esc(tx(e.name))}</summary>
+          <p>${esc(tx(e.pr_note))} ${e.pr_est ? esc(num(e.pr_est.value) + '% (' + e.pr_est.year + ') · ' + T('FPR estimate')) : ''}</p>
+          <p>${esc(T('Source'))} · ${esc(e.source)}</p></details>`).join('');
+        panel.dataset.ready = '1';
+      }, e => { panel.textContent = T('This section could not be loaded ({error}). Close it and open it again.', {error: e.message}); });
+    });
+
     function indicator(r, color) {
       const t = TX[r.code] || {};
       const marks = (r.star ? '<sup class="gp-star" title="' + esc(T('Higher values mean poorer outcomes')) + '">*</sup>' : '') +
@@ -100,7 +150,7 @@
 
       const notes = (t.note ? `<p class="note caution gp-note">${esc(tx(t.note))}</p>` : '') +
         (t.proprietary ? `<p class="note gp-note">${esc(T('Proprietary source ({name}): the value is shown as FPR published it in 2021 and is not updated here.', { name: t.proprietary }))}</p>` : '');
-      return `<details class="gp-ind" id="${anchor(r.code)}">${head}<div class="gp-body">${notes}<dl>` +
+      return `<details class="gp-ind" ${r.c26_status === 'dropped' ? 'hidden' : ''} id="${anchor(r.code)}">${head}<div class="gp-body">${notes}<dl>` +
         row(T('What it measures'), what) + row(T('Original (FPR, 2021, GII 2020 method)'), orig) + row(T('Updated value'), updated) + row(T('GII 2026'), g26) +
         '</dl></div></details>';
     }
@@ -138,6 +188,7 @@
       const el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
       if (!el || !el.matches('.gp-ind')) return;
       for (let d = el; d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+      el.hidden = false;
       el.scrollIntoView({ block: 'start' });
     }
     addEventListener('hashchange', reveal); reveal();
@@ -149,9 +200,14 @@
   sec.addEventListener('toggle', () => { if (sec.open && !loaded) { loaded = true; if (profile) changes(); else wantChanges = true; } });
   if (location.hash === '#changes') sec.open = true;
 
+  let changeRequest;
+  function getChanges() {
+    return changeRequest ||= fetchJson('data/gii_changes.json').catch(e => { changeRequest = null; throw e; });
+  }
+
   function changes() {
     body.innerHTML = `<p class="gp-loading">${esc(T('Loading…'))}</p>`;
-    fetchJson('data/gii_changes.json').then((C) => {
+    getChanges().then((C) => {
       const D = profile, A = D.about, src = Object.fromEntries(C.sources.map(s => [s.id, s]));
       const cite = (id) => src[id] ? ` <a href="${esc(src[id].url)}" target="_blank" rel="noopener" title="${esc(src[id].name)}">[${esc(T('source'))}]</a>` : '';
       const name = (code) => tx((D.texts[code] || {}).name);

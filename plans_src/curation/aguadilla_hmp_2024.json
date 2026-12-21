@@ -1,0 +1,414 @@
+{
+ "about": "What a person adds to the extracted rows of the Aguadilla plan: a short title in Spanish and English (the English is a translation), the kind of item, the places the plan names (only barrios it names; other places as written) and how to read a cost cell that is not one total. tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "program",
+   "es": "Adquisición y realojo de residentes en áreas de alto riesgo",
+   "en": "Buyout and relocation of residents in high-risk areas"
+  },
+  "P-2": {
+   "type": "project",
+   "es": "Reubicar el cuartel de la Policía Municipal",
+   "en": "Relocate the Municipal Police station"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Inventario de materiales y estado de las estructuras",
+   "en": "Inventory of building materials and the condition of structures",
+   "cost": {
+    "kind": "unit_cost"
+   }
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Censo de población con necesidades especiales y procedimientos de desalojo",
+   "en": "Census of people with special needs and evacuation procedures"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Mapas detallados de áreas inundables",
+   "en": "Detailed maps of flood-prone areas"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Equipos y materiales para la respuesta de emergencia",
+   "en": "Equipment and materials for emergency response",
+   "cost": {
+    "kind": "sum_of_parts"
+   }
+  },
+  "PP-1": {
+   "type": "program",
+   "es": "Proteger instalaciones críticas (tormenteras, generadores)",
+   "en": "Protect critical facilities (storm shutters, generators)"
+  },
+  "PRN-1": {
+   "type": "project",
+   "es": "Restauración ecológica de un predio junto a la PR-115",
+   "en": "Ecological restoration of a lot next to PR-115",
+   "named": [
+    "PR-115"
+   ],
+   "cost": {
+    "kind": "unit_cost"
+   }
+  },
+  "PRN-2": {
+   "type": "program",
+   "es": "Restauración de manglares y dunas (Vida Marina, UPR Aguadilla)",
+   "en": "Mangrove and dune restoration (Vida Marina, UPR Aguadilla)"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Conector de la calle Burns con la PR-110",
+   "en": "Connector from Calle Burns to PR-110",
+   "named": [
+    "Calle Burns",
+    "PR-110"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Reparar y mejorar las rutas de desalojo por tsunami",
+   "en": "Repair and improve the tsunami evacuation routes"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Pared de concreto en la ruta de desalojo La Cambija",
+   "en": "Concrete wall on the La Cambija evacuation route",
+   "named": [
+    "La Cambija"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Ensanche y muros en el camino Los Concepción, Victoria",
+   "en": "Widening and walls on Camino Los Concepción, Victoria",
+   "named": [
+    "Camino Los Concepción"
+   ],
+   "barrios": [
+    "Victoria"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Control de deslizamiento en la avenida San Carlos (PR-2R)",
+   "en": "Landslide control on Avenida San Carlos (PR-2R)",
+   "named": [
+    "Avenida San Carlos",
+    "barrio Pueblo"
+   ],
+   "place_note": "The plan says 'Bo. Pueblo', the barrio-pueblo, which the Census names Aguadilla barrio-pueblo; the item is placed in the municipio."
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Control de inundaciones del río Culebrinas",
+   "en": "Río Culebrinas flood control project",
+   "named": [
+    "Río Culebrinas",
+    "Aguada"
+   ],
+   "place_note": "The project is on the river between Aguadilla and Aguada; the plan is Aguadilla's."
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Drenaje en el Cruce La Victoria (PR-111)",
+   "en": "Drainage at Cruce La Victoria (PR-111)",
+   "named": [
+    "Cruce La Victoria"
+   ],
+   "barrios": [
+    "Victoria"
+   ]
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Drenaje en la calle Juan Yuyo Santos, Victoria",
+   "en": "Drainage on Calle Juan Yuyo Santos, Victoria",
+   "barrios": [
+    "Victoria"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Drenaje pluvial en la calle Tulipán, Victoria",
+   "en": "Storm drainage at Calle Tulipán, Victoria",
+   "barrios": [
+    "Victoria"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Dragado de los caños La Cacula, Monte Brujo y Madre Vieja",
+   "en": "Dredging of the La Cacula, Monte Brujo and Madre Vieja channels",
+   "named": [
+    "Caño La Cacula",
+    "Caño Monte Brujo",
+    "Caño Madre Vieja"
+   ],
+   "barrios": [
+    "Victoria"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Drenaje frente al parque industrial (PR-459 y PR-110), Montaña",
+   "en": "Drainage by the industrial park (PR-459 and PR-110), Montaña",
+   "named": [
+    "Villa Linda"
+   ],
+   "barrios": [
+    "Montaña"
+   ],
+   "cost": {
+    "kind": "sum_of_parts"
+   }
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Drenaje en la PR-459 y la calle Interamericana, Montaña",
+   "en": "Drainage at PR-459 and Calle Interamericana, Montaña",
+   "named": [
+    "Urb. Villa Linda"
+   ],
+   "barrios": [
+    "Montaña"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Drenaje en la calle Los Pinos, Poblado San Antonio",
+   "en": "Drainage on Calle Los Pinos, Poblado San Antonio",
+   "named": [
+    "Poblado San Antonio"
+   ],
+   "barrios": [
+    "Montaña"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Drenaje pluvial en la calle Palau, Poblado San Antonio",
+   "en": "Storm drainage on Calle Palau, Poblado San Antonio",
+   "named": [
+    "Poblado San Antonio"
+   ],
+   "barrios": [
+    "Montaña"
+   ]
+  },
+  "PE-15": {
+   "type": "action",
+   "es": "Limpieza de sumideros en Nuevo San Antonio y Cristal",
+   "en": "Cleaning sinkholes in Nuevo San Antonio and Cristal",
+   "named": [
+    "Urb. Nuevo San Antonio",
+    "Urb. Cristal"
+   ],
+   "barrios": [
+    "Montaña",
+    "Corrales"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Drenaje en la calle El Cobo, Camaceyes",
+   "en": "Drainage on Calle El Cobo, Camaceyes",
+   "named": [
+    "Sector Los Cobos"
+   ],
+   "barrios": [
+    "Camaceyes"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Drenaje pluvial en la calle Malezas, Camaceyes",
+   "en": "Storm drainage on Calle Malezas, Camaceyes",
+   "barrios": [
+    "Camaceyes"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Drenaje y charca de retención en la PR-107 Int., Camaceyes",
+   "en": "Drainage and retention pond on PR-107 Int., Camaceyes",
+   "barrios": [
+    "Camaceyes"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Drenaje pluvial en el camino Los Medina, Camaceyes",
+   "en": "Storm drainage on Camino Los Medina, Camaceyes",
+   "barrios": [
+    "Camaceyes"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Charca de retención en Jardines de Guerrero",
+   "en": "Retention pond in Jardines de Guerrero",
+   "named": [
+    "Jardines de Guerrero"
+   ],
+   "barrios": [
+    "Guerrero"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Drenaje pluvial en la PR-443 y calle Las Bambúas, Palmar",
+   "en": "Storm drainage on PR-443 and Calle Las Bambúas, Palmar",
+   "barrios": [
+    "Palmar"
+   ]
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Drenaje pluvial en la calle Betances, centro urbano",
+   "en": "Storm drainage on Calle Betances, town center",
+   "named": [
+    "Centro Urbano",
+    "barrio Pueblo"
+   ],
+   "place_note": "The plan says 'barrio Pueblo', the barrio-pueblo, which the Census names Aguadilla barrio-pueblo; the item is placed in the municipio."
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Protección de la carretera PR-440, centro urbano",
+   "en": "Protection of road PR-440, town center",
+   "named": [
+    "Centro Urbano",
+    "barrio Pueblo"
+   ],
+   "place_note": "The plan says 'barrio Pueblo', the barrio-pueblo, which the Census names Aguadilla barrio-pueblo; the item is placed in the municipio."
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Drenaje en la calle Macetazo, Borinquen",
+   "en": "Drainage on Calle Macetazo, Borinquen",
+   "barrios": [
+    "Borinquen"
+   ]
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Drenaje pluvial en la PR-107 Int., sector Playuela",
+   "en": "Storm drainage on PR-107 Int., sector Playuela",
+   "named": [
+    "Sector Playuela"
+   ],
+   "barrios": [
+    "Borinquen"
+   ]
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Dragado de la charca de retención de Paseos Reales",
+   "en": "Dredging the Paseos Reales retention pond",
+   "named": [
+    "Urb. Paseos Reales"
+   ],
+   "barrios": [
+    "Arenales"
+   ]
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Drenaje pluvial en la PR-459 junto a la escuela Juan Suárez",
+   "en": "Storm drainage on PR-459 by the Juan Suárez school",
+   "barrios": [
+    "Ceiba Alta"
+   ]
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Soterrado de cables en la calle Progreso",
+   "en": "Burying utility lines on Calle Progreso",
+   "named": [
+    "Calle Progreso"
+   ]
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Estudios y planos de la extensión de la PR-22 (Hatillo-Aguadilla)",
+   "en": "Studies and plans for the PR-22 extension (Hatillo to Aguadilla)",
+   "named": [
+    "PR-22",
+    "Hatillo"
+   ]
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Refugios de desalojo vertical",
+   "en": "Vertical evacuation shelters"
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Control de erosión en Paseo Real Marina",
+   "en": "Erosion control at Paseo Real Marina",
+   "named": [
+    "Paseo Real Marina"
+   ]
+  },
+  "SE-1": {
+   "type": "project",
+   "es": "Centro de operaciones de emergencia con área de refugio",
+   "en": "Emergency operations center with shelter area"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Habilitar centros comunales como lugares de recuperación",
+   "en": "Fit out community centers as recovery sites"
+  },
+  "SE-3": {
+   "type": "project",
+   "es": "Reparar y ampliar el sistema de alerta de tsunami",
+   "en": "Repair and expand the tsunami warning system"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Equipos para la educación sobre tsunamis",
+   "en": "Equipment for tsunami education"
+  },
+  "ECP-1": {
+   "type": "program",
+   "es": "Educación sobre el manejo de aguas de escorrentía",
+   "en": "Education on stormwater runoff"
+  },
+  "ECP-2": {
+   "type": "program",
+   "es": "Educación sobre cómo proteger estructuras de inundaciones",
+   "en": "Education on floodproofing structures"
+  },
+  "ECP-3": {
+   "type": "program",
+   "es": "Educación sobre el refuerzo sísmico de edificios",
+   "en": "Education on seismic retrofitting of buildings"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Publicar mapas de riesgo del centro urbano y la costa",
+   "en": "Publish hazard maps of the town center and the coast"
+  },
+  "ECP-5": {
+   "type": "program",
+   "es": "Programa de prevención de incendios urbanos",
+   "en": "Urban fire prevention program"
+  },
+  "ECP-6": {
+   "type": "action",
+   "es": "Rótulos de advertencia de inundación (río Culebrinas)",
+   "en": "Flood warning signs (Río Culebrinas)",
+   "named": [
+    "PR-111",
+    "Avenida Victoria"
+   ],
+   "cost": {
+    "kind": "unit_cost"
+   }
+  }
+ }
+}

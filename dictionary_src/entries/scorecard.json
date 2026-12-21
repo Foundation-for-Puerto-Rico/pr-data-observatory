@@ -1,0 +1,69 @@
+[
+  {
+    "id": "education.scorecard",
+    "name": "College outcomes and costs (College Scorecard)",
+    "kind": "table",
+    "value_type": "level",
+    "unit": "% of students; US dollars (not adjusted for inflation)",
+    "added": "2026-12-19",
+    "domain": "education",
+    "domains": [
+      "education"
+    ],
+    "group": "Education layers",
+    "plain": "For each college and university in Puerto Rico, how many students finish, how many come back after the first year, what a year costs after aid, and what former students earn and owe, as the US Department of Education reports it.",
+    "definition": "scorecard_pr.json: release (the date of the Department's file) and institutions ({IPEDS unitid: name, ug undergraduates, comp % of first-time full-time students who finished within 150% of the normal time, ret % who came back for a second year, pell % of undergraduates with a Pell grant, np average yearly net price for students with federal aid in $, cost average yearly cost of attendance in $, earn median earnings 10 years after starting in $, debt median federal loan debt of those who finished in $}). A figure the Department suppresses or does not publish is left out. Its notes count the institutions with each figure.",
+    "geography": "Puerto Rico; each institution that takes part in federal student aid",
+    "coverage": {
+      "timeline": "snapshot",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "The Department remakes the file a few times a year. The build checks the data page every 30 days (refresh unit scorecard)."
+    },
+    "method": "scorecard.py downloads the Most Recent Institution-Level Data zip (no key), keeps the rows whose state is Puerto Rico and 17 columns, and leaves out the institutions the Department lists as not operating. Completion and retention use the four-year column for four-year institutions and the less-than-four-year column for the others; net price uses the public or the private column. colleges.py puts six of the figures in the Colleges and universities pop-up by IPEDS unitid.",
+    "sources": [
+      "college_scorecard"
+    ],
+    "source_detail": "College Scorecard, Most-Recent-Cohorts-Institution_11022026.zip (columns UNITID, INSTNM, STABBR, CURROPER, PREDDEG, UGDS, C150_4, C150_L4, RET_FT4, RET_FTL4, PCTPELL, NPT4_PUB, NPT4_PRIV, COSTT4_A, COSTT4_P, MD_EARN_WNE_P10, GRAD_DEBT_MDN), read 2026-12-19.",
+    "how_to_read": "The release of 2 November 2026 has 137 operating institutions in Puerto Rico. Half of those with a figure have median earnings 10 years after starting under $27,979, from $17,252 to $50,437 (Universidad Politécnica de Puerto Rico); the medians are $31,231 at public campuses, $27,895 at private nonprofit ones and $23,336 at for-profit ones. The University of Puerto Rico at Río Piedras: 49.7% finished within 150% of the normal time, 77.2% came back for a second year, 72.9% of undergraduates have a Pell grant, net price $11,860 a year, median earnings $38,928.",
+    "caveats": [
+      "Earnings and debt are counted for the whole institution under one federal aid number, so the branch campuses of a university share its figure.",
+      "Earnings are of students who received federal aid, measured 10 years after they started, whether or not they finished.",
+      "Completion and retention count first-time full-time students only; part-time and transfer students are not in them.",
+      "The Department suppresses figures of small groups, so many small schools have no earnings, debt or completion figure.",
+      "Dollars are of the years each measure covers and are not adjusted for inflation; the cohorts differ by measure."
+    ],
+    "see_also": [
+      "layers.colleges",
+      "degrees.deg_total"
+    ],
+    "where": {
+      "files": [
+        "scorecard_pr.json:*"
+      ],
+      "view": [
+        {
+          "label": "Map, Layers tab: Colleges and universities (pop-up)",
+          "href": "index.html#l=colleges"
+        }
+      ]
+    },
+    "ask": {
+      "en": [
+        "college scorecard",
+        "graduation rate",
+        "college earnings",
+        "net price",
+        "student debt",
+        "retention rate"
+      ],
+      "es": [
+        "tasa de graduacion",
+        "ingresos de egresados",
+        "precio neto",
+        "deuda estudiantil",
+        "retencion universitaria"
+      ]
+    }
+  }
+]

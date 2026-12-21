@@ -568,7 +568,7 @@ function renderAbout() {
 // ── Shareable state: #Municipality&c=lat,lng,zoom&l=layers&s=shading ──────────
 // The schema is shared with the 3D view (js/core/viewstate.js, docs/view-state.md): what this map does not use (the 3D camera's b= and p=, a layer or a measure
 // of the 3D view only, a key of a later version) is kept as it came, and the 3D link carries the whole address.
-const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', landchange: 'lyLandcoverChange', treeloss: 'lyTreeLoss', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney', femahomes: 'lyFemaHomes', privateschools: 'lyPrivateSchools', schoolmeasures: 'lySchoolMeasures', crece: 'lyCrece', tractloans: 'lyTractLoans' };
+const LAYER_KEYS = { surfheat: 'lySurfHeat', places: 'lyPlaces', flood: 'lyFlood', slr: 'lySlr', tides: 'lyTides', air: 'lyAir', routes: 'lyRoutes', stops: 'lyStops', hubs: 'lyHubs', taxi: 'lyTaxi', prot: 'lyProt', landuse: 'lyLanduse', soil: 'lySoil', slide: 'lySlide', slope: 'lySlope', contours: 'lyContours', landcover: 'lyLandcover', landchange: 'lyLandcoverChange', treeloss: 'lyTreeLoss', watersheds: 'lyWatersheds', comunidades: 'lyComunidades', wcrp: 'lyWcrp', oz: 'lyOz', habitat: 'lyHabitat', dams: 'lyDams', subbarrios: 'lySubbarrios', pubhousing: 'lyPubHousing', lihtc: 'lyLihtc', reservoirs: 'lyReservoirs', broadband: 'lyBroadband', towers: 'lyTowers', hexgrid: 'lyHexgrid', powerlines: 'lyPowerLines', plants: 'lyPlants', turbines: 'lyTurbines', ntmstops: 'lyNtmStops', rivers: 'lyRivers', groundwater: 'lyGroundwater', rain: 'lyRain', fire: 'lyFire', police: 'lyPolice', libraries: 'lyLibraries', schools: 'lySchools', historic: 'lyHistoric', townhalls: 'lyTownhalls', dumping: 'lyDumping', fprroutes: 'lyFprRoutes', publicos: 'lyPublicos', links: 'lyLinks', traffic: 'lyTraffic', commute: 'lyCommute', bridges: 'lyBridges', airports: 'lyAirports', ferries: 'lyFerries', evcharge: 'lyEvCharge', quakes: 'lyQuakes', shaking: 'lyShaking', barrios: 'lyBarrios', muni: 'lyMuni', rings: 'walkRings', now: 'lyNow', gaps: 'lyGaps', xfer: 'lyXfer', districts: 'lyDistricts', birds: 'lyBirds', homes: 'lyHomes', hhsize: 'lyHhSize', tracthome: 'lyTractHome', tractincome: 'lyTractIncome', tractschool: 'lyTractSchool', assisted: 'lyAssisted', colleges: 'lyColleges', closedschools: 'lyClosedSchools', qct: 'lyQct', nmtctracts: 'lyNmtcTracts', munimoney: 'lyMuniMoney', femahomes: 'lyFemaHomes', privateschools: 'lyPrivateSchools', schoolmeasures: 'lySchoolMeasures', crece: 'lyCrece', tractloans: 'lyTractLoans', businesses: 'lyBusinesses' };
 let hashTimer = null, ready = false;
 // The base map the viewer chose (bm=<a name of OPTIONS in js/core/basemap.js>, which loads after ready, so the names are listed here too: a test keeps them
 // equal), carried in the address and in the 3D link; null: none chosen, so each view opens on the viewer's default kept in this browser, or on its own
@@ -685,8 +685,8 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=47')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
-const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'subbarrios', 'dams', 'homes', 'hhsize', 'tracthome', 'tractloans', 'tractincome', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'crece', 'historic', 'townhalls', 'reservoirs', 'broadband', 'hexgrid', 'powerlines', 'plants', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'districts', 'shaking', 'birds'];
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=52')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'subbarrios', 'dams', 'homes', 'hhsize', 'tracthome', 'tractloans', 'tractincome', 'businesses', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'crece', 'historic', 'townhalls', 'reservoirs', 'broadband', 'towers', 'hexgrid', 'powerlines', 'plants', 'turbines', 'ntmstops', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'tides', 'air', 'districts', 'shaking', 'birds'];
 FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
 let helpP = null, helpJs = null;
@@ -808,22 +808,34 @@ async function loadComunidades() {
   }
   if ($('#lyComunidades').checked) ceLayer.addTo(map);
 }
+// What the plans say about a WCRP community: the card's code is in js/wcrp_plans.js (docs/plans.md).
+let planItemsP = null;   // plan_items.json and js/wcrp_plans.js (the card's code, off the map's first load): both load with the first click on a community
+const planItems = () => planItemsP || (planItemsP = Promise.all([fetchJson('data/plan_items.json'), typeof wcrpPlansHtml === 'function' ? null : addJs('js/wcrp_plans.js?v=1')]).then(([doc]) => doc).catch(e => { planItemsP = null; throw e; }));
+function wcrpPopupEl(list) {
+  const el = document.createElement('div');
+  el.innerHTML = wcrpPopup(list) + `<div class="pop plan-acts" aria-live="polite"><div class="meta">${esc(T('Loading what the plans say…'))}</div></div>`;
+  planItems().then(doc => { el.querySelector('.plan-acts').innerHTML = wcrpPlansHtml(list, doc); })
+    .catch(() => { el.querySelector('.plan-acts').innerHTML = `<div class="meta">${esc(T('The plan actions could not be loaded.'))}</div>`; });
+  return el;
+}
 const WCRP_PIN = Object.fromEntries([['done', 'img/wcrp-pin.svg'], ['open', 'img/wcrp-pin-open.svg']].map(([k, url]) => [k, L.icon({ iconUrl: url, iconSize: [26, 33], iconAnchor: [13, 31] })]));
 async function loadWcrp() {
   if (!wcrpLayer) {
     const [fc, outlines] = await Promise.all([getJson('data/wcrp.geojson', T('WCRP communities')), fetchJson('data/wcrp_poligonos.geojson').catch(() => null)]);
     if (wcrpLayer) return;
     const at = new Map();   // group plans that share a point, so every one of them can be clicked
+    const byName = Object.fromEntries(fc.features.map(f => [f.properties.comunidad, f.properties]));
     fc.features.forEach(f => { const k = f.geometry.coordinates.join(); at.set(k, [...(at.get(k) || []), f.properties]); });
     wcrpLayer = L.layerGroup([...at].map(([k, list]) => {
       // the center figure of the WCRP logo: solid for an approved plan, an outline for a plan in progress
       const [lng, lat] = k.split(',').map(Number), names = list.map(p => p.comunidad).join(' · ');
       return L.marker([lat, lng], { icon: list.some(p => p.estado === 'plan_aprobado') ? WCRP_PIN.done : WCRP_PIN.open, alt: names, zIndexOffset: 1000 })
-        .bindTooltip(names, { direction: 'top', offset: [0, -28] }).bindPopup(() => wcrpPopup(list), { maxWidth: 320, offset: [0, -24] });
+        .bindTooltip(names, { direction: 'top', offset: [0, -28] }).bindPopup(() => wcrpPopupEl(list), { maxWidth: 340, offset: [0, -24] });
     }), { attribution: T('WCRP communities: Foundation for Puerto Rico') });
     // the area each plan's map draws (wcrp.py, wcrp_poligonos.geojson), under the pins; a community without one keeps only its pin
     if (outlines) wcrpLayer.addLayer(L.geoJSON(outlines, { style: f => ({ color: '#0F6E5C', weight: 1.6, fillColor: '#0F6E5C', fillOpacity: f.properties.estado === 'plan_aprobado' ? .18 : .08, dashArray: f.properties.estado === 'plan_aprobado' ? null : '4 3' }),
-      onEachFeature: (f, l) => l.bindTooltip(esc(f.properties.comunidad), { sticky: true }) }));
+      // clicking the area opens the same card as its pin
+      onEachFeature: (f, l) => { l.bindTooltip(esc(f.properties.comunidad), { sticky: true }); const p = byName[f.properties.comunidad]; if (p) l.bindPopup(() => wcrpPopupEl([p]), { maxWidth: 340 }); } }));
   }
   if ($('#lyWcrp').checked) wcrpLayer.addTo(map);
 }
