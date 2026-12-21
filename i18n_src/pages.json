@@ -1957,12 +1957,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "electricity_bill",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "electricity_bill_page.js",
         "chatboot.js"
       ],
