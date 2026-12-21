@@ -56,7 +56,9 @@ Checked on 2026-12-14: 49 sampling points; 14,049 enterococci results from 2008-
 
 ## Where it is
 
-The Data page (download) and the data dictionary ("Beach water sampling points"). It is not a layer of the map and not in the workbench yet. A map layer must show the date of each point's last sample and must not color a point as safe.
+The map, Layers tab, under Environment: "Beach water sampling points (past samples)" (`beachwater`, off by default, in the 2D and 3D views). Also the Data page (download) and the data dictionary ("Beach water sampling points").
+
+The layer follows two rules. Every point has the same color, so no point is drawn as safe or unsafe. The pop-up leads with the date of the point's last sample and ends with "A record of past samples, not a notice about the water today." A count the file does not hold is left out of the pop-up; it is never shown as 0.
 
 ## Build and checks
 
