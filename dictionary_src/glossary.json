@@ -8284,8 +8284,8 @@
   "term_es": "Archivo publicado",
   "expansion": "",
   "expansion_es": "",
-  "plain": "A file the observatory publishes in its data folder or its geo subfolder: the data files plus the documentation (the dictionary, the catalog, the build information, the wish list) and the place-name index. Records, fields and values are counted in the data files only. The inventory itself (registry.json and its DCAT and Data Package copies) is not listed.",
-  "plain_es": "Archivo que el observatorio publica en su carpeta de datos o en su subcarpeta geo: los archivos de datos y, además, la documentación (el diccionario, el catálogo, la información de la compilación, la lista de deseos) y el índice de nombres de lugares. Los registros, campos y valores se cuentan solo en los archivos de datos. El propio inventario (registry.json y sus copias en DCAT y en Data Package) no se lista.",
+  "plain": "A file the observatory publishes in its data folder or its geo subfolder: the data files plus the documentation (including the dictionary, the catalog, the build information, the wish list) and the place-name index. Records, fields and values are counted in the data files only. The inventory itself (registry.json and its DCAT and Data Package copies) is not listed.",
+  "plain_es": "Archivo que el observatorio publica en su carpeta de datos o en su subcarpeta geo: los archivos de datos y, además, la documentación (entre ellos, el diccionario, el catálogo, la información de la compilación, la lista de deseos) y el índice de nombres de lugares. Los registros, campos y valores se cuentan solo en los archivos de datos. El propio inventario (registry.json y sus copias en DCAT y en Data Package) no se lista.",
   "source": {
    "name": "PR Data Observatory, Data management: Definitions (Published file)",
    "name_es": "Observatorio de Datos de PR, Gestión de datos: Definiciones (Archivo publicado)",
@@ -8315,8 +8315,8 @@
   "term_es": "Tamaño (de un archivo)",
   "expansion": "",
   "expansion_es": "",
-  "plain": "The bytes of a file as published, with each line end counted as one byte; 1 MB = 1,048,576 bytes. The size of the site adds every published file and is compared with 1,000 MB, the limit taken for a GitHub Pages site.",
-  "plain_es": "Los bytes de un archivo tal como se publica, con cada fin de línea contado como un byte; 1 MB = 1,048,576 bytes. El tamaño del sitio suma todos los archivos publicados y se compara con 1,000 MB, el límite que se toma para un sitio de GitHub Pages.",
+  "plain": "The bytes of a file as published, with each line end counted as one byte; 1 MB = 1,048,576 bytes. The total size of the listed files is compared with 1,000 MB, the limit taken for a GitHub Pages site.",
+  "plain_es": "Los bytes de un archivo tal como se publica, con cada fin de línea contado como un byte; 1 MB = 1,048,576 bytes. El tamaño total de los archivos listados se compara con 1,000 MB, el límite que se toma para un sitio de GitHub Pages.",
   "source": {
    "name": "PR Data Observatory, Data management: Definitions (Size)",
    "name_es": "Observatorio de Datos de PR, Gestión de datos: Definiciones (Tamaño)",
