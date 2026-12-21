@@ -8248,6 +8248,37 @@
   ]
  },
  {
+  "id": "documented-item",
+  "term": "Documented item",
+  "term_es": "Elemento documentado",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "An entry of the observatory's data dictionary: one variable, category, method, map layer, table, measure or boundary, with its meaning, unit, source, coverage and cautions. The Data management page counts every entry; a file's \"Documented by\" counts the entries that describe its fields.",
+  "plain_es": "Entrada del diccionario de datos del observatorio: una variable, una categoría, un método, una capa del mapa, una tabla, una medida o un límite, con su significado, unidad, fuente, cobertura y precauciones. La página de Gestión de datos cuenta todas las entradas; el «Documentado por» de un archivo cuenta las entradas que describen sus campos.",
+  "source": {
+   "name": "PR Data Observatory, Data management: Definitions (Documented item)",
+   "name_es": "Observatorio de Datos de PR, Gestión de datos: Definiciones (Elemento documentado)",
+   "url": "https://observatory.foundationpr.org/data-management.html#def-item",
+   "checked": "2026-12-21"
+  },
+  "match": {
+   "en": [
+    "documented item",
+    "documented items"
+   ],
+   "es": [
+    "elemento documentado",
+    "elementos documentados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "data.records_fields_values"
+  ]
+ },
+ {
   "id": "vertex",
   "term": "Vertex",
   "term_es": "Vértice",
