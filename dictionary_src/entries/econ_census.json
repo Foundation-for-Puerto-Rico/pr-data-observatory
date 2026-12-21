@@ -306,6 +306,7 @@
   "see_also": [
    "econ_census.ecn_emp_21",
    "econ_census.ecn_sales_21",
+   "econ_census.ecn_pay_21",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -360,6 +361,7 @@
   "see_also": [
    "econ_census.ecn_estab_21",
    "econ_census.ecn_sales_21",
+   "econ_census.ecn_pay_21",
    "economy.ecn_employees",
    "economy.jobs_naics_21"
   ],
@@ -415,6 +417,7 @@
   "see_also": [
    "econ_census.ecn_estab_21",
    "econ_census.ecn_emp_21",
+   "econ_census.ecn_pay_21",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -429,6 +432,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_21",
+  "name": "Annual payroll: Mining and quarrying (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in mining and quarrying in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in mining, quarrying, and oil and gas extraction (NAICS 21) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 21 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 21, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $8.8 million in 2017 and $16.7 million in 2022. In 2022 the highest are Guaynabo ($2.9 million), Ponce ($521,000) and San Juan ($285,000). 3 of the 78 municipalities have a figure for 2022 and 1 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_21",
+   "econ_census.ecn_emp_21",
+   "econ_census.ecn_sales_21",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_21"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_21.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_22",
@@ -467,6 +525,7 @@
   "see_also": [
    "econ_census.ecn_emp_22",
    "econ_census.ecn_sales_22",
+   "econ_census.ecn_pay_22",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -521,6 +580,7 @@
   "see_also": [
    "econ_census.ecn_estab_22",
    "econ_census.ecn_sales_22",
+   "econ_census.ecn_pay_22",
    "economy.ecn_employees",
    "economy.jobs_naics_22"
   ],
@@ -576,6 +636,7 @@
   "see_also": [
    "econ_census.ecn_estab_22",
    "econ_census.ecn_emp_22",
+   "econ_census.ecn_pay_22",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -590,6 +651,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_22",
+  "name": "Annual payroll: Utilities (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in utilities in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in utilities (NAICS 22) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 22 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 22, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $21.8 million in 2017 and $264.1 million in 2022. In 2022 the highest are San Juan ($238.7 million), Caguas ($3.6 million) and Bayamón ($379,000). 5 of the 78 municipalities have a figure for 2022 and 1 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_22",
+   "econ_census.ecn_emp_22",
+   "econ_census.ecn_sales_22",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_22"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_22.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_23",
@@ -628,6 +744,7 @@
   "see_also": [
    "econ_census.ecn_emp_23",
    "econ_census.ecn_sales_23",
+   "econ_census.ecn_pay_23",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -682,6 +799,7 @@
   "see_also": [
    "econ_census.ecn_estab_23",
    "econ_census.ecn_sales_23",
+   "econ_census.ecn_pay_23",
    "economy.ecn_employees",
    "economy.jobs_naics_23"
   ],
@@ -737,6 +855,7 @@
   "see_also": [
    "econ_census.ecn_estab_23",
    "econ_census.ecn_emp_23",
+   "econ_census.ecn_pay_23",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -751,6 +870,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_23",
+  "name": "Annual payroll: Construction (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in construction in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in construction (NAICS 23) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 23 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 23, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $450.3 million in 2017 and $843.3 million in 2022. In 2022 the highest are San Juan ($258.6 million), Guaynabo ($106.6 million) and Caguas ($39.6 million). 74 of the 78 municipalities have a figure for 2022 and 70 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_23",
+   "econ_census.ecn_emp_23",
+   "econ_census.ecn_sales_23",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_23"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_23.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_31_33",
@@ -789,6 +963,7 @@
   "see_also": [
    "econ_census.ecn_emp_31_33",
    "econ_census.ecn_sales_31_33",
+   "econ_census.ecn_pay_31_33",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -843,6 +1018,7 @@
   "see_also": [
    "econ_census.ecn_estab_31_33",
    "econ_census.ecn_sales_31_33",
+   "econ_census.ecn_pay_31_33",
    "economy.ecn_employees",
    "economy.jobs_naics_31_33"
   ],
@@ -898,6 +1074,7 @@
   "see_also": [
    "econ_census.ecn_estab_31_33",
    "econ_census.ecn_emp_31_33",
+   "econ_census.ecn_pay_31_33",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -912,6 +1089,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_31_33",
+  "name": "Annual payroll: Manufacturing (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in manufacturing in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in manufacturing (NAICS 31-33) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 31-33 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 31-33, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $2.9 billion in 2017 and $3.3 billion in 2022. In 2022 the highest are Juncos ($364.7 million), Carolina ($193.9 million) and Barceloneta ($170.0 million). 73 of the 78 municipalities have a figure for 2022 and 59 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_31_33",
+   "econ_census.ecn_emp_31_33",
+   "econ_census.ecn_sales_31_33",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_31_33"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_31_33.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_42",
@@ -950,6 +1182,7 @@
   "see_also": [
    "econ_census.ecn_emp_42",
    "econ_census.ecn_sales_42",
+   "econ_census.ecn_pay_42",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1004,6 +1237,7 @@
   "see_also": [
    "econ_census.ecn_estab_42",
    "econ_census.ecn_sales_42",
+   "econ_census.ecn_pay_42",
    "economy.ecn_employees",
    "economy.jobs_naics_42"
   ],
@@ -1059,6 +1293,7 @@
   "see_also": [
    "econ_census.ecn_estab_42",
    "econ_census.ecn_emp_42",
+   "econ_census.ecn_pay_42",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1073,6 +1308,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_42",
+  "name": "Annual payroll: Wholesale trade (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in wholesale trade in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in wholesale trade (NAICS 42) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 42 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 42, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $1.1 billion in 2017 and $1.4 billion in 2022. In 2022 the highest are San Juan ($324.5 million), Guaynabo ($231.1 million) and Bayamón ($214.6 million). 62 of the 78 municipalities have a figure for 2022 and 56 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_42",
+   "econ_census.ecn_emp_42",
+   "econ_census.ecn_sales_42",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_42"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_42.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_44_45",
@@ -1111,6 +1401,7 @@
   "see_also": [
    "econ_census.ecn_emp_44_45",
    "econ_census.ecn_sales_44_45",
+   "econ_census.ecn_pay_44_45",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1165,6 +1456,7 @@
   "see_also": [
    "econ_census.ecn_estab_44_45",
    "econ_census.ecn_sales_44_45",
+   "econ_census.ecn_pay_44_45",
    "economy.ecn_employees",
    "economy.jobs_naics_44_45"
   ],
@@ -1220,6 +1512,7 @@
   "see_also": [
    "econ_census.ecn_estab_44_45",
    "econ_census.ecn_emp_44_45",
+   "econ_census.ecn_pay_44_45",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1234,6 +1527,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_44_45",
+  "name": "Annual payroll: Retail trade (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in retail trade in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in retail trade (NAICS 44-45) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 44-45 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 44-45, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $2.4 billion in 2017 and $3.1 billion in 2022. In 2022 the highest are San Juan ($628.7 million), Bayamón ($274.7 million) and Caguas ($244.6 million). All 78 municipalities have a figure in both years. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_44_45",
+   "econ_census.ecn_emp_44_45",
+   "econ_census.ecn_sales_44_45",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_44_45"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_44_45.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_48_49",
@@ -1272,6 +1620,7 @@
   "see_also": [
    "econ_census.ecn_emp_48_49",
    "econ_census.ecn_sales_48_49",
+   "econ_census.ecn_pay_48_49",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1326,6 +1675,7 @@
   "see_also": [
    "econ_census.ecn_estab_48_49",
    "econ_census.ecn_sales_48_49",
+   "econ_census.ecn_pay_48_49",
    "economy.ecn_employees",
    "economy.jobs_naics_48_49"
   ],
@@ -1381,6 +1731,7 @@
   "see_also": [
    "econ_census.ecn_estab_48_49",
    "econ_census.ecn_emp_48_49",
+   "econ_census.ecn_pay_48_49",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1395,6 +1746,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_48_49",
+  "name": "Annual payroll: Transportation and warehousing (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in transportation and warehousing in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in transportation and warehousing (NAICS 48-49) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 48-49 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 48-49, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $424.6 million in 2017 and $599.6 million in 2022. In 2022 the highest are Carolina ($155.0 million), San Juan ($118.8 million) and Guaynabo ($81.6 million). 66 of the 78 municipalities have a figure for 2022 and 55 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_48_49",
+   "econ_census.ecn_emp_48_49",
+   "econ_census.ecn_sales_48_49",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_48_49"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_48_49.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_51",
@@ -1433,6 +1839,7 @@
   "see_also": [
    "econ_census.ecn_emp_51",
    "econ_census.ecn_sales_51",
+   "econ_census.ecn_pay_51",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1487,6 +1894,7 @@
   "see_also": [
    "econ_census.ecn_estab_51",
    "econ_census.ecn_sales_51",
+   "econ_census.ecn_pay_51",
    "economy.ecn_employees",
    "economy.jobs_naics_51"
   ],
@@ -1542,6 +1950,7 @@
   "see_also": [
    "econ_census.ecn_estab_51",
    "econ_census.ecn_emp_51",
+   "econ_census.ecn_pay_51",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1556,6 +1965,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_51",
+  "name": "Annual payroll: Information (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in information in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in information (NAICS 51) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 51 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 51, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $842.0 million in 2017 and $865.9 million in 2022. In 2022 the highest are San Juan ($367.2 million), Guaynabo ($279.4 million) and Caguas ($53.3 million). 42 of the 78 municipalities have a figure for 2022 and 35 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_51",
+   "econ_census.ecn_emp_51",
+   "econ_census.ecn_sales_51",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_51"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_51.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_52",
@@ -1594,6 +2058,7 @@
   "see_also": [
    "econ_census.ecn_emp_52",
    "econ_census.ecn_sales_52",
+   "econ_census.ecn_pay_52",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1648,6 +2113,7 @@
   "see_also": [
    "econ_census.ecn_estab_52",
    "econ_census.ecn_sales_52",
+   "econ_census.ecn_pay_52",
    "economy.ecn_employees",
    "economy.jobs_naics_52"
   ],
@@ -1703,6 +2169,7 @@
   "see_also": [
    "econ_census.ecn_estab_52",
    "econ_census.ecn_emp_52",
+   "econ_census.ecn_pay_52",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1717,6 +2184,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_52",
+  "name": "Annual payroll: Finance and insurance (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in finance and insurance in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in finance and insurance (NAICS 52) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 52 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 52, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $1.4 billion in 2017 and $2.0 billion in 2022. In 2022 the highest are San Juan ($1.4 billion), Guaynabo ($237.1 million) and Caguas ($36.4 million). 63 of the 78 municipalities have a figure for 2022 and 63 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_52",
+   "econ_census.ecn_emp_52",
+   "econ_census.ecn_sales_52",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_52"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_52.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_53",
@@ -1755,6 +2277,7 @@
   "see_also": [
    "econ_census.ecn_emp_53",
    "econ_census.ecn_sales_53",
+   "econ_census.ecn_pay_53",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1809,6 +2332,7 @@
   "see_also": [
    "econ_census.ecn_estab_53",
    "econ_census.ecn_sales_53",
+   "econ_census.ecn_pay_53",
    "economy.ecn_employees",
    "economy.jobs_naics_53"
   ],
@@ -1864,6 +2388,7 @@
   "see_also": [
    "econ_census.ecn_estab_53",
    "econ_census.ecn_emp_53",
+   "econ_census.ecn_pay_53",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -1878,6 +2403,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_53",
+  "name": "Annual payroll: Real estate and rental and leasing (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in real estate and rental and leasing in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in real estate and rental and leasing (NAICS 53) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 53 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 53, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $322.4 million in 2017 and $362.7 million in 2022. In 2022 the highest are San Juan ($132.4 million), Ponce ($34.3 million) and Carolina ($32.0 million). 68 of the 78 municipalities have a figure for 2022 and 58 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_53",
+   "econ_census.ecn_emp_53",
+   "econ_census.ecn_sales_53",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_53"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_53.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_54",
@@ -1916,6 +2496,7 @@
   "see_also": [
    "econ_census.ecn_emp_54",
    "econ_census.ecn_sales_54",
+   "econ_census.ecn_pay_54",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -1970,6 +2551,7 @@
   "see_also": [
    "econ_census.ecn_estab_54",
    "econ_census.ecn_sales_54",
+   "econ_census.ecn_pay_54",
    "economy.ecn_employees",
    "economy.jobs_naics_54"
   ],
@@ -2025,6 +2607,7 @@
   "see_also": [
    "econ_census.ecn_estab_54",
    "econ_census.ecn_emp_54",
+   "econ_census.ecn_pay_54",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2039,6 +2622,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_54",
+  "name": "Annual payroll: Professional, scientific and technical services (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in professional, scientific and technical services in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in professional, scientific, and technical services (NAICS 54) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 54 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 54, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $1.2 billion in 2017 and $1.8 billion in 2022. In 2022 the highest are San Juan ($904.0 million), Guaynabo ($299.0 million) and Caguas ($104.2 million). 73 of the 78 municipalities have a figure for 2022 and 70 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_54",
+   "econ_census.ecn_emp_54",
+   "econ_census.ecn_sales_54",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_54"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_54.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_55",
@@ -2077,6 +2715,7 @@
   "see_also": [
    "econ_census.ecn_emp_55",
    "econ_census.ecn_sales_55",
+   "econ_census.ecn_pay_55",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2131,6 +2770,7 @@
   "see_also": [
    "econ_census.ecn_estab_55",
    "econ_census.ecn_sales_55",
+   "econ_census.ecn_pay_55",
    "economy.ecn_employees",
    "economy.jobs_naics_55"
   ],
@@ -2186,6 +2826,7 @@
   "see_also": [
    "econ_census.ecn_estab_55",
    "econ_census.ecn_emp_55",
+   "econ_census.ecn_pay_55",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2200,6 +2841,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_55",
+  "name": "Annual payroll: Management of companies (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in management of companies in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in management of companies and enterprises (NAICS 55) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 55 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 55, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $343.0 million in 2017 and $501.7 million in 2022. In 2022 the highest are San Juan ($346.8 million), Cataño ($69.1 million) and Guaynabo ($33.8 million). 7 of the 78 municipalities have a figure for 2022 and 5 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_55",
+   "econ_census.ecn_emp_55",
+   "econ_census.ecn_sales_55",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_55"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_55.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_56",
@@ -2238,6 +2934,7 @@
   "see_also": [
    "econ_census.ecn_emp_56",
    "econ_census.ecn_sales_56",
+   "econ_census.ecn_pay_56",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2292,6 +2989,7 @@
   "see_also": [
    "econ_census.ecn_estab_56",
    "econ_census.ecn_sales_56",
+   "econ_census.ecn_pay_56",
    "economy.ecn_employees",
    "economy.jobs_naics_56"
   ],
@@ -2347,6 +3045,7 @@
   "see_also": [
    "econ_census.ecn_estab_56",
    "econ_census.ecn_emp_56",
+   "econ_census.ecn_pay_56",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2361,6 +3060,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_56",
+  "name": "Annual payroll: Administrative, support and waste services (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in administrative, support and waste services in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in administrative and support and waste management and remediation services (NAICS 56) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 56 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 56, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $1.4 billion in 2017 and $1.7 billion in 2022. In 2022 the highest are San Juan ($567.0 million), Guaynabo ($191.0 million) and Carolina ($132.2 million). 68 of the 78 municipalities have a figure for 2022 and 59 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_56",
+   "econ_census.ecn_emp_56",
+   "econ_census.ecn_sales_56",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_56"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_56.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_61",
@@ -2399,6 +3153,7 @@
   "see_also": [
    "econ_census.ecn_emp_61",
    "econ_census.ecn_sales_61",
+   "econ_census.ecn_pay_61",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2453,6 +3208,7 @@
   "see_also": [
    "econ_census.ecn_estab_61",
    "econ_census.ecn_sales_61",
+   "econ_census.ecn_pay_61",
    "economy.ecn_employees",
    "economy.jobs_naics_61"
   ],
@@ -2508,6 +3264,7 @@
   "see_also": [
    "econ_census.ecn_estab_61",
    "econ_census.ecn_emp_61",
+   "econ_census.ecn_pay_61",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2522,6 +3279,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_61",
+  "name": "Annual payroll: Educational services (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in educational services in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in educational services (NAICS 61) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 61 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 61, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $149.7 million in 2017 and $195.0 million in 2022. In 2022 the highest are San Juan ($65.8 million), Caguas ($26.5 million) and Bayamón ($18.3 million). 32 of the 78 municipalities have a figure for 2022 and 27 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_61",
+   "econ_census.ecn_emp_61",
+   "econ_census.ecn_sales_61",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_61"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_61.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_62",
@@ -2560,6 +3372,7 @@
   "see_also": [
    "econ_census.ecn_emp_62",
    "econ_census.ecn_sales_62",
+   "econ_census.ecn_pay_62",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2614,6 +3427,7 @@
   "see_also": [
    "econ_census.ecn_estab_62",
    "econ_census.ecn_sales_62",
+   "econ_census.ecn_pay_62",
    "economy.ecn_employees",
    "economy.jobs_naics_62"
   ],
@@ -2669,6 +3483,7 @@
   "see_also": [
    "econ_census.ecn_estab_62",
    "econ_census.ecn_emp_62",
+   "econ_census.ecn_pay_62",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2683,6 +3498,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_62",
+  "name": "Annual payroll: Health care and social assistance (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in health care and social assistance in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in health care and social assistance (NAICS 62) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 62 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 62, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $2.1 billion in 2017 and $2.7 billion in 2022. In 2022 the highest are San Juan ($650.5 million), Ponce ($217.2 million) and Bayamón ($192.7 million). 77 of the 78 municipalities have a figure for 2022 and 77 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_62",
+   "econ_census.ecn_emp_62",
+   "econ_census.ecn_sales_62",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_62"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_62.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_71",
@@ -2721,6 +3591,7 @@
   "see_also": [
    "econ_census.ecn_emp_71",
    "econ_census.ecn_sales_71",
+   "econ_census.ecn_pay_71",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2775,6 +3646,7 @@
   "see_also": [
    "econ_census.ecn_estab_71",
    "econ_census.ecn_sales_71",
+   "econ_census.ecn_pay_71",
    "economy.ecn_employees",
    "economy.jobs_naics_71"
   ],
@@ -2830,6 +3702,7 @@
   "see_also": [
    "econ_census.ecn_estab_71",
    "econ_census.ecn_emp_71",
+   "econ_census.ecn_pay_71",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -2844,6 +3717,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_71",
+  "name": "Annual payroll: Arts, entertainment and recreation (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in arts, entertainment and recreation in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in arts, entertainment, and recreation (NAICS 71) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 71 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 71, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $67.2 million in 2017 and $104.2 million in 2022. In 2022 the highest are San Juan ($41.9 million), Carolina ($7.3 million) and Canóvanas ($7.0 million). 38 of the 78 municipalities have a figure for 2022 and 33 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_71",
+   "econ_census.ecn_emp_71",
+   "econ_census.ecn_sales_71",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_71"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_71.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_72",
@@ -2882,6 +3810,7 @@
   "see_also": [
    "econ_census.ecn_emp_72",
    "econ_census.ecn_sales_72",
+   "econ_census.ecn_pay_72",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -2936,6 +3865,7 @@
   "see_also": [
    "econ_census.ecn_estab_72",
    "econ_census.ecn_sales_72",
+   "econ_census.ecn_pay_72",
    "economy.ecn_employees",
    "economy.jobs_naics_72"
   ],
@@ -2991,6 +3921,7 @@
   "see_also": [
    "econ_census.ecn_estab_72",
    "econ_census.ecn_emp_72",
+   "econ_census.ecn_pay_72",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -3005,6 +3936,61 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_72",
+  "name": "Annual payroll: Accommodation and food services (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in accommodation and food services in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in accommodation and food services (NAICS 72) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 72 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 72, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $1.1 billion in 2017 and $1.4 billion in 2022. In 2022 the highest are San Juan ($421.2 million), Carolina ($105.9 million) and Bayamón ($75.4 million). All 78 municipalities have a figure in both years. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_72",
+   "econ_census.ecn_emp_72",
+   "econ_census.ecn_sales_72",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_72"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_72.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  },
  {
   "id": "econ_census.ecn_estab_81",
@@ -3043,6 +4029,7 @@
   "see_also": [
    "econ_census.ecn_emp_81",
    "econ_census.ecn_sales_81",
+   "econ_census.ecn_pay_81",
    "economy.ecn_establishments"
   ],
   "where": {
@@ -3097,6 +4084,7 @@
   "see_also": [
    "econ_census.ecn_estab_81",
    "econ_census.ecn_sales_81",
+   "econ_census.ecn_pay_81",
    "economy.ecn_employees",
    "economy.jobs_naics_81"
   ],
@@ -3152,6 +4140,7 @@
   "see_also": [
    "econ_census.ecn_estab_81",
    "econ_census.ecn_emp_81",
+   "econ_census.ecn_pay_81",
    "economy.ecn_receipts"
   ],
   "where": {
@@ -3166,5 +4155,60 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.ecn_pay_81",
+  "name": "Annual payroll: Other services (except public administration) (Economic Census)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census by sector",
+  "kind": "variable",
+  "plain": "How much the businesses with employees in other services (except public administration) in each municipality paid their employees during 2017 and during 2022.",
+  "definition": "Annual payroll of the establishments with paid employees in other services (except public administration) (NAICS 81) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed. Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.",
+  "unit": "US dollars (not adjusted for inflation)",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Two census years: 2017 and 2022. The Economic Census is taken every five years; the next is for 2027."
+  },
+  "method": "econ_census.py (`python econ_census.py`) reads the Bureau's files for tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) and takes the row of NAICS 81 for each municipio and for Puerto Rico. A municipio with no row, or a figure with the flag S (2017), is left empty. Dollar figures are in thousands in the files and are published in dollars. The build stops when a sector has no row for Puerto Rico or when the municipios have more establishments than Puerto Rico.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "U.S. Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017) (Geographic Area Statistics: Summary Statistics for Puerto Rico), rows of NAICS 81, read 2026-12-21.",
+  "how_to_read": "Puerto Rico: $250.7 million in 2017 and $339.1 million in 2022. In 2022 the highest are San Juan ($120.8 million), Bayamón ($27.6 million) and Guaynabo ($25.0 million). 74 of the 78 municipalities have a figure for 2022 and 72 for 2017; the others show no value, which is not zero: the Census Bureau published none. Dollars of each census year, not adjusted for inflation.",
+  "caveats": [
+   "A municipality with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its publication standards. It is not zero.",
+   "Puerto Rico's figure is the Bureau's own. It is larger than the sum of the municipalities shown when some of them have no published figure.",
+   "Only businesses with paid employees. Farms, government and the self-employed with no employees are not counted.",
+   "The two censuses are separate counts, each on the industry classification of its year (NAICS 2017, NAICS 2022). A change from 2017 to 2022 can come from a business that opened, closed, moved or was classified differently, as well as from growth. The year 2017 includes the months after Hurricanes Irma and María (September 2017).",
+   "The Census Bureau adds statistical noise to this figure so no single business can be worked out. The municipalities whose figure carries the Bureau's high noise flag are listed in the file (econ_census_series.json, notes.high_noise).",
+   "Payroll is what the businesses paid their employees, counted where the establishment is. It is not the income of the municipio's residents, and it leaves out the self-employed, farms and government. It is in dollars of each census year, not adjusted for inflation: part of any rise from 2017 to 2022 is prices.",
+   "Counted where the establishment is, not where its owner or workers live."
+  ],
+  "see_also": [
+   "econ_census.ecn_estab_81",
+   "econ_census.ecn_emp_81",
+   "econ_census.ecn_sales_81",
+   "economy.ecn_payroll"
+  ],
+  "where": {
+   "files": [
+    "econ_census_series.json:ecn_pay_81"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · Economic Census by sector): shade municipalities by this value",
+     "href": "index.html#e=ecn_pay_81.f.value&ey=2022"
+    }
+   ]
+  },
+  "added": "2026-12-21"
  }
 ]

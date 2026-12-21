@@ -15,13 +15,14 @@ Added 2026-12-09 (2022, all sectors). On 2026-12-14 the 2017 census and the 18 s
 
 All are the row "Total for all sectors" of each municipio and of Puerto Rico.
 
-**Each sector**, 2017 and 2022, in `site/data/econ_census_series.json`, group "Jobs and employers · Economic Census by sector": 54 series, three for each of the 18 sectors.
+**Each sector**, 2017 and 2022, in `site/data/econ_census_series.json`, group "Jobs and employers · Economic Census by sector": 72 series, four for each of the 18 sectors.
 
 | Key | What it is |
 |---|---|
 | `ecn_estab_<sector>` | Establishments with paid employees in the sector |
 | `ecn_emp_<sector>` | Their paid employees in the pay period that includes March 12 |
 | `ecn_sales_<sector>` | Their sales, value of shipments or revenue, in dollars of the census year |
+| `ecn_pay_<sector>` | Their annual payroll (wages, salaries, bonuses and paid leave before deductions), in dollars of the census year |
 
 `<sector>` is the NAICS sector code, with an underscore where the code has a dash: `23`, `31_33`, `44_45`, `48_49`, `72`.
 
@@ -89,7 +90,6 @@ The Bureau protects single businesses by adding statistical noise to dollar and 
 
 ## Not built yet
 
-- Payroll by sector.
 - The industries below the sector (three to five digits of NAICS). The files hold them.
 
 ## Tests
