@@ -182,14 +182,15 @@ else (() => {
   function renderTiles() {
     const r = S.reg, t = r.totals || {};
     // gl: a glossary term (dictionary_src/glossary.json) for the label, so pointing at it, focusing it or tapping it shows its definition (core/glossary.js)
-    const tile = (v, l, s, gl) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l"${gl ? ` data-gloss="${gl}"` : ''}>${esc(l)}</div>${s ? `<div class="s">${esc(s)}</div>` : ''}</div>`;
+    // s is plain text, or { html } built with Th when a word of it is marked on its own (the fields of the values tile)
+    const tile = (v, l, s, gl) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l"${gl ? ` data-gloss="${gl}"` : ''}>${esc(l)}</div>${s ? `<div class="s">${s.html || esc(s)}</div>` : ''}</div>`;
     $('#dmTiles').innerHTML = [
-      tile(fmt(t.files), T('published files'), Tn(t.counted_files, '{n} data file counted', '{n} data files counted')),
-      tile(sizeText(r.total_bytes), T('size'), T('{pct}% of the 1 GB GitHub Pages limit', { pct: fmt(r.total_bytes / r.limits.site_bytes * 100, 1) })),
+      tile(fmt(t.files), T('published files'), Tn(t.counted_files, '{n} data file counted', '{n} data files counted'), 'published-file'),
+      tile(sizeText(r.total_bytes), T('size'), T('{pct}% of the 1 GB GitHub Pages limit', { pct: fmt(r.total_bytes / r.limits.site_bytes * 100, 1) }), 'size-of-a-file'),
       tile(fmt(t.records), T('records'), T('observation units'), 'record'),
-      tile(fmt(t.values), T('values'), T('data points, in {n} fields', { n: fmt(t.fields) }), 'value-data-point'),
+      tile(fmt(t.values), T('values'), { html: Th('data points, in <span data-gloss="field">{n} fields</span>', { n: fmt(t.fields) }) }, 'value-data-point'),
       tile(fmt(t.items), T('documented items'), T('in the data dictionary'), 'documented-item'),
-      tile(t.last_updated || '—', T('last update'), t.first_published ? T('first data published {date}', { date: t.first_published }) : ''),
+      tile(t.last_updated || '—', T('last update'), t.first_published ? T('first data published {date}', { date: t.first_published }) : '', 'last-updated'),
     ].join('');
     $('#filesLede').textContent = T('{n} files, {size}. Sort with “Sort by” or on any column heading, filter by text, category, kind or review, and download what is shown as CSV. A file name downloads the file; “Documented by” opens its entries in the data dictionary; “Show on the map”, under the title of a file the map draws, opens the map with its data.', { n: fmt(t.files), size: sizeText(r.total_bytes) });
   }
