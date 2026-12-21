@@ -57,7 +57,7 @@
     if (d.broadband) A.seriesFile(E, d.broadband, { dict: 'broadband.', group: '', time: P.JUN30 });   // fixed broadband by June release (FCC BDC; BEAD tiers and fiber); barrio file; docs/broadband.md
     if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
     if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // vegetation fire detections by year and the last 12 months (NASA FIRMS, NOAA-20; docs/fires.md)
-    if (d.sargassum) A.seriesFile(E, d.sargassum, { dict: 'sargassum.', group: '', time: P.CAL, times: { sarg_coast_mh_now: P.SNAP } });   // days with medium or high sargassum risk on the coast by year, and the latest map (NOAA CoastWatch SIR; docs/sargassum.md)
+    if (d.sargassum) A.seriesFile(E, d.sargassum, { dict: 'sargassum.', group: '', time: P.CAL, times: { sarg_coast_mh_now: P.SNAP } });   // NOAA sargassum risk (docs/sargassum.md)
     if (d.landcover) A.seriesFile(E, d.landcover, { dict: 'landcover.', group: '', time: P.CAL });   // land cover shares by year (Impact Observatory 10 m; docs/land-cover.md)
     if (d.treeloss) A.seriesFile(E, d.treeloss, { dict: 'treeloss.', group: '', time: P.CAL });   // docs/tree-cover-loss.md
     if (d.medi) A.seriesFile(E, d.medi, { dict: 'health.', group: 'Health care · ', time: P.CAL });   // Medicare enrollment every year since 2013, from CMS (docs/health.md)

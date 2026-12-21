@@ -15,9 +15,7 @@
   'use strict';
   const { T, esc, num } = dep('text'), stats = dep('stats'), reliability = dep('reliability');
 
-  /* With a place (ev, i) a shaded layer's mark takes that place's color on the map, the class of its value, so a municipio in the first class is not marked
-     with the layer's darker color; without a place it is the layer's own color. */
-  const swatch = (E, L, ev, i) => {
+  const swatch = (E, L, ev, i) => {   // with a place, its color on the map
     if (L.mode === 'symbol') return `<span class="sw" style="background:${L.color};border-radius:50%"></span>`;
     let c = E.ramp(L)[3];
     if (ev && ev.a && i != null && E.breaks) { const b = E.breaks(L, ev.y), k = dep('classify').classOf(b, ev.a[i]); c = k < 0 ? dep('palettes').NOVAL : (b.div ? dep('palettes').diverging(L.ramp) : E.ramp(L))[k]; }

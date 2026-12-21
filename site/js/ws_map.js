@@ -76,11 +76,6 @@
     years = tlYears(); ready = years.length > 0; TL.sig = tlSig();
     const many = years.length > 1, r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !many;
     ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !many; });
-    // The sargassum datasets (sargassum.py) have half of 2025 and 2026: no change between dates to play, so the timeline is hidden while they are the only
-    // datasets on the map, and the map shows their latest year. With any other dataset on the map the timeline is back, as for every other dataset.
-    const shown = state().layers.filter(l => l.visible !== false), onlySarg = shown.length > 0 && shown.every(l => /^sarg_/.test(l.key));
-    if (document.body.classList.contains('ws-notime') !== onlySarg) { document.body.classList.toggle('ws-notime', onlySarg); requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }   // css/ws.css gives the map the timeline's room
-    if (onlySarg) { tlStop(); if (state().year != null) a.setYear(null); }
     // The datasets changed. Each is drawn only at a year it holds, so when the chosen year is not one they all hold the map goes to "Latest" (tlLatest): the
     // latest year they share (2022 for the 2022 farm figures beside a series that runs to 2024) or, with no shared year, each dataset's own last year.
     const y = state().year, want = tlLatest();
@@ -106,7 +101,7 @@
     const moving = st.layers.filter(l => l.visible !== false), box = el('wtLayers');
     if (!engine()) box.innerHTML = `<span class="wt-hint">${html(T('Put a dataset on the map to use the timeline.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else if (!moving.length) box.innerHTML = `<span class="wt-hint">${html(T('No dataset on the map yet. The timeline sets the year of every dataset you add.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
-    else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
+    else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" data-k="${l.key}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
       + (one ? `<span class="wt-hint">${html(T('The data on the map has one year, so the timeline stays on it.'))}</span>` : '')
       + (lab.each ? `<span class="wt-hint">${html(T('Each dataset shows its own last year. At a year you choose, only the datasets with data for it are drawn.'))}</span>` : '')
       + (moving.some(l => { const p = period(l.key); return p && p.kind === 'none'; }) ? `<span class="wt-hint">${html(T('A dataset is drawn only at a year it has data for. Nothing is carried over or estimated between years.'))}</span>` : '');
