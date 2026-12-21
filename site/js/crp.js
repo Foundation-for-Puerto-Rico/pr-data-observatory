@@ -25,18 +25,14 @@
   box.addEventListener('toggle',open);
   open();
 
-  function download(name, rows) {
-    function cell(x) {
-      let s = String(x ?? '');
-      if (/^\s*[=+@-]/.test(s)) s = "'" + s;
-      return '"' + s.replace(/"/g,'""') + '"';
-    }
-    const csv = rows.map(row => row.map(cell).join(',')).join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
-    a.download = name + '.csv';
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href),30000);
+  function download(name, rows, ids) {
+    return saveFile({
+      name: name + '.csv', rows: rows,
+      from: ['wcrp.geojson', 'wcrp_poligonos.geojson', ...ids],
+      note: t('Datos de planificación. Ejecución y fondos pendientes de validación.', 'Planning data. Implementation and funding await validation.')
+    }).catch(() => {
+      find('crpCount').textContent = t('No se pudo descargar. Inténtalo de nuevo.', 'Download failed. Please retry.');
+    });
   }
 
   function render(doc,geo) {
@@ -121,11 +117,11 @@
     find('crpInventory').onclick=()=>download('WCRP-inventario',[
       ['geoid','municipio','comunidad','estado_lista_FPR','subrecipiente','poligono_aprox','fuente_limite','error_estimado_m','planes_indexados','acciones_indexadas','id_vivienda','limite_oficial_url','fecha_validacion'],
       ...profiles.map(({c,g,ids})=>[c.geoid,c.municipio,c.comunidad,c.estado,c.subrecipiente,g?'sí':'no',g?.fuente,g?.error_estimado_m,ids.join('|'),rows.filter(r=>ids.includes(r.plan)).length,'','',''])
-    ]);
+    ], [...owners.keys()]);
     find('crpExport').onclick=()=>download('WCRP-acciones',[
       ['id','municipio','comunidad','accion_es','action_en','temas','estado_plan','fecha_plan','responsable_plan','plazo_plan','costo_citado','fondos_citados','fuente','pagina','revision_humana','estado_ejecucion','fondos_confirmados_usd','indicador','unidad','linea_base','fecha_base','meta','valor_actual','fecha_medicion','evidencia','entidad_validadora','fecha_validacion'],
       ...filtered.map(r=>[r.id,owners.get(r.plan).municipio,owners.get(r.plan).comunidad,r.title_es,r.title_en,r.domains.join('|'),r.status,plans.get(r.plan).date,r.lead,r.timeframe,r.cost_as_stated,r.funding_as_stated,r.source,r.page,r.reviewed?'sí':'pendiente',...Array(12).fill('')])
-    ]);
+    ], unique(filtered.map(r=>r.plan)));
     options();
   }
 })();
