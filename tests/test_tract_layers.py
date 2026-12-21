@@ -123,7 +123,7 @@ class TestHousingSwitches(unittest.TestCase):
         js = (SITE / "js" / "core" / "facilities.js").read_text(encoding="utf-8")
         homes = re.search(r"homes: \{ id: 'lyHomes', file: 'hex_grid\.geojson'.*?area: \{ prop: 'h', breaks: \[([\d, ]+)\]", js, re.S)
         self.assertTrue(homes)
-        grid = re.search(r"\{ prop: 'h', breaks: \[([\d, ]+)\], colors: (\[[^\]]+\]).*?title: TK\('Housing units per km² \(2020 Census\)'\) \},", js)
+        grid = re.search(r"\{ prop: 'h', breaks: \[([\d, ]+)\], colors: (\[[^\]]+\]|SEQ(?:_REV)?).*?title: TK\('Housing units per km² \(2020 Census\)'\) \},", js)
         self.assertEqual(homes.group(1), grid.group(1), "the Homes switch keeps the classes of the hexagon grid's Housing units measure")
         feats = [f["properties"] for f in layer()["features"]]
         drawn = []
