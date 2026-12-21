@@ -76,6 +76,11 @@
     years = tlYears(); ready = years.length > 0; TL.sig = tlSig();
     const many = years.length > 1, r = el('wtRange'); r.min = 0; r.max = Math.max(0, years.length - 1); r.step = 1; r.disabled = !many;
     ['wtPrev', 'wtNext', 'wtPlay', 'wtLatest', 'wtSpeed'].forEach(id => { el(id).disabled = !many; });
+    // The sargassum datasets (sargassum.py) have half of 2025 and 2026: no change between dates to play, so the timeline is hidden while they are the only
+    // datasets on the map, and the map shows their latest year. With any other dataset on the map the timeline is back, as for every other dataset.
+    const shown = state().layers.filter(l => l.visible !== false), onlySarg = shown.length > 0 && shown.every(l => /^sarg_/.test(l.key));
+    if (document.body.classList.contains('ws-notime') !== onlySarg) { document.body.classList.toggle('ws-notime', onlySarg); requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); }   // css/ws.css gives the map the timeline's room
+    if (onlySarg) { tlStop(); if (state().year != null) a.setYear(null); }
     // The datasets changed. Each is drawn only at a year it holds, so when the chosen year is not one they all hold the map goes to "Latest" (tlLatest): the
     // latest year they share (2022 for the 2022 farm figures beside a series that runs to 2024) or, with no shared year, each dataset's own last year.
     const y = state().year, want = tlLatest();

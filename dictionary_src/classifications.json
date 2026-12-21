@@ -1272,6 +1272,26 @@
    ]
   },
   {
+   "id": "sargassum_risk_levels",
+   "name": {
+    "en": "Sargassum inundation risk levels (NOAA SIR)",
+    "es": "Niveles de riesgo de llegada de sargazo (NOAA SIR)"
+   },
+   "sources": [
+    "noaa_sir"
+   ],
+   "revision": null,
+   "uses": [
+    {
+     "file": "sargassum_series.json",
+     "fields": [
+      "vars",
+      "notes.risk_codes"
+     ]
+    }
+   ]
+  },
+  {
    "id": "put2015",
    "name": {
     "en": "Land-use plan classes and groups (PUT 2015)",

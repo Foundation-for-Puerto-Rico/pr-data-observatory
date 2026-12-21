@@ -1775,6 +1775,35 @@
   "added": "2026-12-14"
  },
  {
+  "id": "classes.sargassum_risk_levels",
+  "name": "Sargassum inundation risk levels (NOAA SIR)",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Lists of classes",
+  "kind": "category",
+  "plain": "Which edition of the list “Sargassum inundation risk levels (NOAA SIR)” the observatory uses, where it comes from and which files hold it.",
+  "definition": "A list of classes the published data use: Sargassum inundation risk levels (NOAA SIR). Source: NOAA CoastWatch — Sargassum Inundation Risk (SIR v1.5, experimental). The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the date of that release. Held in sargassum_series.json (vars, notes.risk_codes).",
+  "unit": "class",
+  "value_type": "code",
+  "geography": "As in each file that uses the list",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Follows the source's releases"
+  },
+  "method": "The observatory keeps the source's codes as they are.",
+  "sources": [
+   "noaa_sir"
+  ],
+  "source_detail": "dictionary_src/classifications.json",
+  "how_to_read": "The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for different things in each, so compare them only class by class through a table that moves one edition to the other.",
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-14"
+ },
+ {
   "id": "classes.put2015",
   "name": "Land-use plan classes and groups (PUT 2015)",
   "domain": "system.docs",

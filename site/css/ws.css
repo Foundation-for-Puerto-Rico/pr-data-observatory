@@ -173,6 +173,8 @@ body.ws-map.chat-open { --ws-right-w: var(--chat-w); }
 body.ws-map.ws-modes { --ws-time-h: 114px; }
 body.ws-map #map { top: calc(var(--ws-top) + var(--ws-bar-h)); right: var(--ws-right-w); bottom: calc(var(--ws-foot) + var(--ws-time-h) + var(--ws-bench)); }
 body.ws-map.clean-view { --ws-bar-h: 0px; --ws-time-h: 0px; --ws-right-w: 0px; }
+body.ws-map.ws-notime, body.ws-map.ws-notime.ws-modes { --ws-time-h: 0px; }   /* only sargassum on the map: no timeline (js/ws_map.js) */
+body.ws-map.ws-notime .ws-time { display: none; }
 body.ws-map.clean-view .ws-bar, body.ws-map.clean-view .ws-time, body.ws-map.clean-view .ws-right, body.ws-map.clean-view .ws-grip { display: none; }
 body.ws-map .econ-bench, body.ws-map #luBench { left: var(--ws-x0); right: var(--ws-right-w); bottom: var(--ws-foot); box-shadow: none; border-top: 1px solid var(--ws-line); }
 

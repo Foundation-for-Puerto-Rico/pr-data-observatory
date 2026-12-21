@@ -175,6 +175,7 @@ class Probes(unittest.TestCase):
         vep = {"probe": {"kind": "calendar", "rule": "month", "from_day": 11}}   # FPR's VEP model: the final monthly run is on the 10th
         self.assertEqual([F.probe(vep, h, date(2026, 12, 10)), F.probe(vep, h, date(2026, 12, 11)), F.probe(vep, h, date(2027, 1, 3))], ["2026-11", "2026-12", "2026-12"])
         self.assertEqual(F.probe({"probe": {"kind": "calendar", "rule": "month"}}, h, date(2026, 12, 1)), "2026-12")
+        self.assertEqual(F.probe({"probe": {"kind": "calendar", "rule": "week"}}, h, date(2026, 12, 21)), "2026-W52")   # sargassum risk: the ISO week
         su = {"probe": {"kind": "calendar", "rule": "summer"}}   # surface heat (heat.py): a summer is complete once October begins
         self.assertEqual([F.probe(su, h, date(2026, 9, 30)), F.probe(su, h, date(2026, 10, 1)), F.probe(su, h, date(2027, 3, 1))], ["summer-2025", "summer-2026", "summer-2026"])
         import heat

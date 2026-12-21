@@ -1,0 +1,255 @@
+[
+ {
+  "id": "sargassum.sarg_days_high",
+  "name": "Days with high sargassum risk on the coast (NOAA)",
+  "ask": {
+   "en": [
+    "sargassum",
+    "seaweed",
+    "sargassum risk",
+    "sargassum days"
+   ],
+   "es": [
+    "sargazo",
+    "algas",
+    "riesgo de sargazo",
+    "días de sargazo"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Environment · Sargassum (NOAA CoastWatch)",
+  "kind": "variable",
+  "plain": "How many days in the year NOAA's daily map put part of the area's coast at high risk of sargassum arriving.",
+  "definition": "The number of days in the year on which NOAA's Sargassum Inundation Risk map marks at least one stretch of the area's coast at high risk (the highest of four levels). For Puerto Rico, days with high risk anywhere on its coast.",
+  "unit": "days a year",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2026,
+   "frequency": "Rebuilt weekly from NOAA's daily maps (refresh unit sargassum)."
+  },
+  "method": "sargassum.py downloads NOAA's daily Sargassum Inundation Risk map (KMZ, no key) for every day since 2025-07-01 and keeps the lines of coastline inside the Puerto Rico box. Each line is cut at its points; each piece belongs to the municipio of the barrio that holds its middle, or the nearest within about 3 km (NOAA's coastline is coarse). Risk codes, from the map's colours: 0 low, 1 warning, 2 medium, 3 high. A day counts for a municipio when at least one of its pieces is at that level. Days are the days with a map: 533 from 2025-07-01 to 2026-12-20; 3 days have no map and 2 maps (2025-10-26 and -27) cover only part of the coast and are left out. Checks at every build: no map over 1,600 km of coastline in the box, at most 2% partial maps, at least 40 coastal municipios reached, maps for at least 90% of the days.",
+  "sources": [
+   "noaa_sir",
+   "census_tiger"
+  ],
+  "source_detail": "NOAA/AOML, NOAA CoastWatch and USF, Sargassum Inundation Risk (SIR v1.5, experimental), https://cwcgom.aoml.noaa.gov/SIR/, daily KMZ maps 2025-07-01 to 2026-12-20. CC0 1.0; credit: Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF. Barrio outlines: Census (crosswalk).",
+  "how_to_read": "In 2026 (to December 20), NOAA's map put part of Puerto Rico's coast at high risk on 290 of 351 days. The west had the most days: Mayagüez (273), Cabo Rojo (252) and Rincón (231); the north the fewest: Barceloneta (72), Vega Alta (87) and Manatí (88). In the east, Vieques had 178 and Fajardo 166.",
+  "caveats": [
+   "NOAA's map is a risk, not an observation: it says sargassum seen by satellite is near and could reach the shore in the coming days, not that it is on the beach. It is an experimental product and not a forecast.",
+   "Satellites do not see sargassum under clouds, so a cloudy week can lower the risk shown.",
+   "NOAA's coastline is coarse: a stretch goes to the nearest barrio within about 3 km, so a stretch near a municipal line can fall in the neighbour.",
+   "The archive starts on 2025-07-01, so 2025 has half a year: compare years with the share of days, not the count.",
+   "43 municipios have a stretch of NOAA's coastline; the rest have no value."
+  ],
+  "see_also": [
+   "sargassum.sarg_share_high",
+   "sargassum.sarg_days_mh",
+   "sargassum.sarg_coast_mh_now"
+  ],
+  "where": {
+   "files": [
+    "sargassum_series.json:sarg_days_high"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Sargassum (NOAA CoastWatch)): shade municipalities by",
+     "href": "index.html#e=sarg_days_high.f.value.orange.j.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-21"
+ },
+ {
+  "id": "sargassum.sarg_share_high",
+  "name": "Share of days with high sargassum risk on the coast (NOAA)",
+  "ask": {
+   "en": [
+    "sargassum share of days",
+    "how often sargassum"
+   ],
+   "es": [
+    "proporción de días con sargazo",
+    "frecuencia del sargazo"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Environment · Sargassum (NOAA CoastWatch)",
+  "kind": "variable",
+  "plain": "Of the days NOAA published a map, the share on which part of the area's coast was at high risk of sargassum.",
+  "definition": "Of the days in the year with a NOAA map, the share on which at least one stretch of the area's coast is at high risk of sargassum. It compares years with different numbers of maps (2025 starts on July 1).",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2026,
+   "frequency": "Rebuilt weekly from NOAA's daily maps (refresh unit sargassum)."
+  },
+  "method": "sargassum.py downloads NOAA's daily Sargassum Inundation Risk map (KMZ, no key) for every day since 2025-07-01 and keeps the lines of coastline inside the Puerto Rico box. Each line is cut at its points; each piece belongs to the municipio of the barrio that holds its middle, or the nearest within about 3 km (NOAA's coastline is coarse). Risk codes, from the map's colours: 0 low, 1 warning, 2 medium, 3 high. A day counts for a municipio when at least one of its pieces is at that level. Days are the days with a map: 533 from 2025-07-01 to 2026-12-20; 3 days have no map and 2 maps (2025-10-26 and -27) cover only part of the coast and are left out. Checks at every build: no map over 1,600 km of coastline in the box, at most 2% partial maps, at least 40 coastal municipios reached, maps for at least 90% of the days.",
+  "sources": [
+   "noaa_sir",
+   "census_tiger"
+  ],
+  "source_detail": "NOAA/AOML, NOAA CoastWatch and USF, Sargassum Inundation Risk (SIR v1.5, experimental), https://cwcgom.aoml.noaa.gov/SIR/, daily KMZ maps 2025-07-01 to 2026-12-20. CC0 1.0; credit: Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF. Barrio outlines: Census (crosswalk).",
+  "how_to_read": "Puerto Rico: 94.0% of the days with a map in July to December 2025 and 82.6% in 2026. By municipio in 2026, from 20.5% (Barceloneta) to 77.8% (Mayagüez); Fajardo 47.3%, Vieques 50.7%.",
+  "caveats": [
+   "NOAA's map is a risk, not an observation: it says sargassum seen by satellite is near and could reach the shore in the coming days, not that it is on the beach. It is an experimental product and not a forecast.",
+   "Satellites do not see sargassum under clouds, so a cloudy week can lower the risk shown.",
+   "NOAA's coastline is coarse: a stretch goes to the nearest barrio within about 3 km, so a stretch near a municipal line can fall in the neighbour.",
+   "The archive starts on 2025-07-01, so 2025 has half a year: compare years with the share of days, not the count.",
+   "43 municipios have a stretch of NOAA's coastline; the rest have no value."
+  ],
+  "see_also": [
+   "sargassum.sarg_days_high",
+   "sargassum.sarg_days_mh"
+  ],
+  "where": {
+   "files": [
+    "sargassum_series.json:sarg_share_high"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Sargassum (NOAA CoastWatch)): shade municipalities by",
+     "href": "index.html#e=sarg_share_high.f.value.orange.j.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-21"
+ },
+ {
+  "id": "sargassum.sarg_days_mh",
+  "name": "Days with medium or high sargassum risk on the coast (NOAA)",
+  "ask": {
+   "en": [
+    "sargassum medium risk"
+   ],
+   "es": [
+    "sargazo riesgo medio"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Environment · Sargassum (NOAA CoastWatch)",
+  "kind": "variable",
+  "plain": "How many days in the year NOAA's daily map put part of the area's coast at medium or high risk of sargassum arriving.",
+  "definition": "The number of days in the year on which NOAA's map marks at least one stretch of the area's coast at medium or high risk of sargassum. For Puerto Rico, days with medium or high risk anywhere on its coast.",
+  "unit": "days a year",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2025,
+   "last": 2026,
+   "frequency": "Rebuilt weekly from NOAA's daily maps (refresh unit sargassum)."
+  },
+  "method": "sargassum.py downloads NOAA's daily Sargassum Inundation Risk map (KMZ, no key) for every day since 2025-07-01 and keeps the lines of coastline inside the Puerto Rico box. Each line is cut at its points; each piece belongs to the municipio of the barrio that holds its middle, or the nearest within about 3 km (NOAA's coastline is coarse). Risk codes, from the map's colours: 0 low, 1 warning, 2 medium, 3 high. A day counts for a municipio when at least one of its pieces is at that level. Days are the days with a map: 533 from 2025-07-01 to 2026-12-20; 3 days have no map and 2 maps (2025-10-26 and -27) cover only part of the coast and are left out. Checks at every build: no map over 1,600 km of coastline in the box, at most 2% partial maps, at least 40 coastal municipios reached, maps for at least 90% of the days.",
+  "sources": [
+   "noaa_sir",
+   "census_tiger"
+  ],
+  "source_detail": "NOAA/AOML, NOAA CoastWatch and USF, Sargassum Inundation Risk (SIR v1.5, experimental), https://cwcgom.aoml.noaa.gov/SIR/, daily KMZ maps 2025-07-01 to 2026-12-20. CC0 1.0; credit: Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF. Barrio outlines: Census (crosswalk).",
+  "how_to_read": "Medium or high risk is on most days on most of the coast: in 2026, Puerto Rico 341 of 351 days, and every coastal municipio from 249 (Vega Baja) to 315 (Mayagüez). Days at high risk tell the municipios apart better.",
+  "caveats": [
+   "NOAA's map is a risk, not an observation: it says sargassum seen by satellite is near and could reach the shore in the coming days, not that it is on the beach. It is an experimental product and not a forecast.",
+   "Satellites do not see sargassum under clouds, so a cloudy week can lower the risk shown.",
+   "NOAA's coastline is coarse: a stretch goes to the nearest barrio within about 3 km, so a stretch near a municipal line can fall in the neighbour.",
+   "The archive starts on 2025-07-01, so 2025 has half a year: compare years with the share of days, not the count.",
+   "43 municipios have a stretch of NOAA's coastline; the rest have no value."
+  ],
+  "see_also": [
+   "sargassum.sarg_days_high"
+  ],
+  "where": {
+   "files": [
+    "sargassum_series.json:sarg_days_mh"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Sargassum (NOAA CoastWatch)): shade municipalities by",
+     "href": "index.html#e=sarg_days_mh.f.value.orange.j.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-21"
+ },
+ {
+  "id": "sargassum.sarg_coast_mh_now",
+  "name": "Share of the coast at medium or high sargassum risk, latest map (NOAA)",
+  "ask": {
+   "en": [
+    "sargassum today",
+    "sargassum now"
+   ],
+   "es": [
+    "sargazo hoy",
+    "sargazo ahora"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Environment · Sargassum (NOAA CoastWatch)",
+  "kind": "variable",
+  "plain": "On NOAA's latest daily map, how much of the area's coast is at medium or high risk of sargassum arriving.",
+  "definition": "Of the length of the area's coast in NOAA's latest daily map, the share marked at medium or high risk of sargassum. The date of the map is in the dataset's definition.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2026,
+   "last": 2026,
+   "frequency": "Rebuilt weekly from NOAA's daily maps (refresh unit sargassum)."
+  },
+  "method": "sargassum.py downloads NOAA's daily Sargassum Inundation Risk map (KMZ, no key) for every day since 2025-07-01 and keeps the lines of coastline inside the Puerto Rico box. Each line is cut at its points; each piece belongs to the municipio of the barrio that holds its middle, or the nearest within about 3 km (NOAA's coastline is coarse). Risk codes, from the map's colours: 0 low, 1 warning, 2 medium, 3 high. A day counts for a municipio when at least one of its pieces is at that level. Days are the days with a map: 533 from 2025-07-01 to 2026-12-20; 3 days have no map and 2 maps (2025-10-26 and -27) cover only part of the coast and are left out. Checks at every build: no map over 1,600 km of coastline in the box, at most 2% partial maps, at least 40 coastal municipios reached, maps for at least 90% of the days.",
+  "sources": [
+   "noaa_sir",
+   "census_tiger"
+  ],
+  "source_detail": "NOAA/AOML, NOAA CoastWatch and USF, Sargassum Inundation Risk (SIR v1.5, experimental), https://cwcgom.aoml.noaa.gov/SIR/, daily KMZ maps 2025-07-01 to 2026-12-20. CC0 1.0; credit: Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF. Barrio outlines: Census (crosswalk).",
+  "how_to_read": "On the map of 2026-12-20, 78% of Puerto Rico's coast in NOAA's map (875 of 1,122 km) was at medium or high risk. The north and east coasts were at 100% in most municipios; the south coast from Ponce to Maunabo at 0%.",
+  "caveats": [
+   "NOAA's map is a risk, not an observation: it says sargassum seen by satellite is near and could reach the shore in the coming days, not that it is on the beach. It is an experimental product and not a forecast.",
+   "Satellites do not see sargassum under clouds, so a cloudy week can lower the risk shown.",
+   "NOAA's coastline is coarse: a stretch goes to the nearest barrio within about 3 km, so a stretch near a municipal line can fall in the neighbour.",
+   "The archive starts on 2025-07-01, so 2025 has half a year: compare years with the share of days, not the count.",
+   "43 municipios have a stretch of NOAA's coastline; the rest have no value."
+  ],
+  "see_also": [
+   "sargassum.sarg_days_high"
+  ],
+  "where": {
+   "files": [
+    "sargassum_series.json:sarg_coast_mh_now"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Sargassum (NOAA CoastWatch)): shade municipalities by",
+     "href": "index.html#e=sarg_coast_mh_now.f.value.orange.j.1.1.0.85.0"
+    }
+   ]
+  },
+  "added": "2026-12-21"
+ }
+]

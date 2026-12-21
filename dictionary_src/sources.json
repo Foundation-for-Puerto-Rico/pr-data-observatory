@@ -159,6 +159,36 @@
   },
   "authority": "authoritative"
  },
+ "noaa_sir": {
+  "id": "noaa_sir",
+  "kind": "data",
+  "name": "NOAA CoastWatch — Sargassum Inundation Risk (SIR v1.5, experimental)",
+  "publisher": "NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), NOAA CoastWatch Caribbean/Gulf of Mexico node, and the University of South Florida (USF) Optical Oceanography Lab",
+  "url": "https://cwcgom.aoml.noaa.gov/SIR/",
+  "more_links": [
+   {
+    "label": "Daily map files (KMZ), one per day since 2025-07-01",
+    "url": "https://cwcgom.aoml.noaa.gov/SIR/KMZ/sargassum_risk_20261220.kmz"
+   },
+   {
+    "label": "NOAA CoastWatch products",
+    "url": "https://coastwatch.noaa.gov/cwn/products.html"
+   }
+  ],
+  "licence": "CC0 1.0 Universal Public Domain Dedication; credit asked: \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\"",
+  "licence_class": "open",
+  "licence_url": "https://cwcgom.aoml.noaa.gov/SIR/",
+  "credit": "Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF",
+  "access": "The build downloads NOAA's daily KMZ map (public, no key) for every day since 2025-07-01 and keeps only the lines inside the Puerto Rico box in its cache. Only figures by municipio are published. The site never calls NOAA.",
+  "cadence": "A new map every day. The observatory rebuilds weekly (refresh unit sargassum).",
+  "used_for": "Days with medium or high sargassum risk on the coast by municipio for each year since July 2025, their share of the days with a map, and the share of the coast at medium or high risk on the latest map (sargassum_series.json).",
+  "terms_note": "The SIR page says the product is free for any legal use under CC0 1.0 and asks for the credit line \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\"; it may not be used to state or imply NOAA endorsement or affiliation, and modified data may not be called original NOAA data. It is an experimental product, refreshed daily, and not a forecast: it estimates the potential for sargassum seen by satellite to wash ashore.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
+ },
  "fema_nfhl": {
   "id": "fema_nfhl",
   "kind": "data",
