@@ -8279,6 +8279,97 @@
   ]
  },
  {
+  "id": "data-source",
+  "term": "Data source",
+  "term_es": "Fuente de datos",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A dataset, survey or service from which the observatory builds its data files, published by an entity such as a federal agency, a Puerto Rico government office or an open-data portal. The dictionary's Sources and licenses lists each one with the license or terms it states, how the observatory gets the data and, where available, the credit line and how often it changes. Base maps, code libraries and tools are listed apart.",
+  "plain_es": "Conjunto de datos, encuesta o servicio a partir del cual el observatorio construye sus archivos de datos, publicado por una entidad como una agencia federal, una oficina del Gobierno de Puerto Rico o un portal de datos abiertos. La sección Fuentes y licencias del diccionario enumera cada una con la licencia o los términos que declara, cómo el observatorio obtiene los datos y, cuando estén disponibles, la línea de crédito y la frecuencia con que cambian. Los mapas base, las bibliotecas de código y las herramientas se enumeran aparte.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Sources and licenses",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Fuentes y licencias",
+   "url": "https://observatory.foundationpr.org/dictionary.html#sources",
+   "checked": "2026-12-21"
+  },
+  "match": {
+   "en": [
+    "data source",
+    "data sources"
+   ],
+   "es": [
+    "fuente de datos",
+    "fuentes de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "data.registry_files"
+  ]
+ },
+ {
+  "id": "published-file",
+  "term": "Published file",
+  "term_es": "Archivo publicado",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A file the observatory publishes in its data folder or its geo subfolder: the data files plus the documentation (including the dictionary, the catalog, the build information, the wish list) and the place-name index. Records, fields and values are counted in the data files only. The inventory itself (registry.json and its DCAT and Data Package copies) is not listed.",
+  "plain_es": "Archivo que el observatorio publica en su carpeta de datos o en su subcarpeta geo: los archivos de datos y, además, la documentación (entre ellos, el diccionario, el catálogo, la información de la compilación, la lista de deseos) y el índice de nombres de lugares. Los registros, campos y valores se cuentan solo en los archivos de datos. El propio inventario (registry.json y sus copias en DCAT y en Data Package) no se lista.",
+  "source": {
+   "name": "PR Data Observatory, Data management: Definitions (Published file)",
+   "name_es": "Observatorio de Datos de PR, Gestión de datos: Definiciones (Archivo publicado)",
+   "url": "https://observatory.foundationpr.org/data-management.html#def-file",
+   "checked": "2026-12-21"
+  },
+  "match": {
+   "en": [
+    "published file",
+    "published files"
+   ],
+   "es": [
+    "archivo publicado",
+    "archivos publicados"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "data.registry_files"
+  ]
+ },
+ {
+  "id": "size-of-a-file",
+  "term": "Size (of a file)",
+  "term_es": "Tamaño (de un archivo)",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The bytes of a file as published, with each line end counted as one byte; 1 MB = 1,048,576 bytes. The total size of the listed files is compared with 1,000 MB, the limit taken for a GitHub Pages site.",
+  "plain_es": "Los bytes de un archivo tal como se publica, con cada fin de línea contado como un byte; 1 MB = 1,048,576 bytes. El tamaño total de los archivos listados se compara con 1,000 MB, el límite que se toma para un sitio de GitHub Pages.",
+  "source": {
+   "name": "PR Data Observatory, Data management: Definitions (Size)",
+   "name_es": "Observatorio de Datos de PR, Gestión de datos: Definiciones (Tamaño)",
+   "url": "https://observatory.foundationpr.org/data-management.html#def-size",
+   "checked": "2026-12-21"
+  },
+  "match": {
+   "en": [
+    "file size"
+   ],
+   "es": [
+    "tamaño del archivo"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "data.registry_files"
+  ]
+ },
+ {
   "id": "vertex",
   "term": "Vertex",
   "term_es": "Vértice",
