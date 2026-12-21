@@ -1541,12 +1541,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "birds",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "birds_page.js",
         "chatboot.js"
       ],
