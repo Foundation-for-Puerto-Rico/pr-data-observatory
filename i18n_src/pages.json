@@ -1867,6 +1867,33 @@
         }
       }
     },
+    "cropsbyregion": {
+      "file": "crops-by-region.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "cropsbyregion",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
     "firstat": {
       "file": "first-at.html",
       "scopes": [

@@ -134,8 +134,11 @@ Region 1 - Utuado has 7,130 of the coffee cuerdas and Region 7 - Lares 6,553.
 The build stops when a table is not the one expected, when a region is missing, or when the regions of a row with nothing withheld do not add up to
 Puerto Rico's figure (within rounding).
 
-**Where it is.** The Data page and the data dictionary ("Crops by agricultural region"). There is no page or map view of the regions yet: the map shades
-municipios, and a regional figure must not be drawn on a municipio as if it were its own.
+**Where it is.** The page "Crops by agricultural region" of the Knowledge Area (`site/crops-by-region.html`, since 2026-12-21), the Data page and the data
+dictionary ("Crops by agricultural region"). The page is tables only: one for each crop, with a row for Puerto Rico and one for each region, and the
+list of each region's municipios. A withheld figure reads "withheld" and one that is not available reads "not available"; neither is ever a zero.
+`docs/analysis/crops-by-region-2026-12/make_page.py` writes the page and its Spanish from the file, and stops if a figure has no value and no flag.
+There is no map view of the regions: the map shades municipios, and a regional figure must not be drawn on a municipio as if it were its own.
 
 **Not read:** Table 62 (fruits and coconuts together), and Tables 79 to 81 (vegetables, nursery crops and grasses), which hold several crops each.
 

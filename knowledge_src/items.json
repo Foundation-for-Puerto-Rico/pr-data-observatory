@@ -256,6 +256,13 @@
       "kind": "analysis", "domains": ["infrastructure.energy", "economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "The electricity bill of Puerto Rico taken apart: what each charge pays for, each charge month by month since May 2019, what homes and businesses pay on average since 2015 beside the United States, and what moves the price (fuel, purchased power, the rate review, pensions and the old debt), with a bill calculator. From the Energy Bureau's orders, the tariff books and EIA.", "es": "La factura de luz de Puerto Rico parte por parte: para qué es cada cargo, cada cargo mes a mes desde mayo de 2019, cuánto pagan en promedio los hogares y los negocios desde 2015 frente a Estados Unidos, y qué mueve el precio (el combustible, la compra de energía, la revisión tarifaria, las pensiones y la deuda vieja), con una calculadora de la factura. De las órdenes del Negociado de Energía, los libros de tarifas y la EIA." },
       "datasets": ["electricity_bill"], "related": ["energy", "inflation"], "reviewer": []
+    },
+    {
+      "id": "cropsbyregion", "label": { "en": "Crops by region", "es": "Cultivos por región" }, "icon": "table_view", "page": "crops-by-region.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Crops by agricultural region", "es": "Cultivos por región agrícola" },
+      "kind": "analysis", "domains": ["economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "The Census of Agriculture publishes each crop for Puerto Rico and for eight agricultural regions, never for a municipio. Tables of the farms, the cuerdas and the harvest of 34 crops in the censuses of 2018 and 2022, with the figures USDA withholds named as withheld, never shown as zero.", "es": "El Censo de Agricultura publica cada cultivo para Puerto Rico y para ocho regiones agrícolas, nunca para un municipio. Tablas de las fincas, las cuerdas y la cosecha de 34 cultivos en los censos de 2018 y 2022, con las cifras que el USDA retiene nombradas como retenidas, nunca mostradas como cero." },
+      "datasets": ["ag_regions"], "related": [], "reviewer": []
     }
   ]
 }
