@@ -162,7 +162,9 @@ async function loadRegistry() {
 
 function renderStats() {
   const d = D.data, data = Object.values(D.sources).filter(s => s.kind === 'data').length;
-  $('#dStats').innerHTML = [[D.entries.length, T('documented items')], [data, T('data sources')], [d.glossary.length, T('glossary terms')], ...(D.reg.files.length ? [[D.reg.files.length, D.reg.total_bytes ? T('published data files, {size}', { size: sizeText(D.reg.total_bytes) }) : T('published data files')]] : [])].map(([v, l]) => `<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${esc(l)}</div></div>`).join('');
+  // the third value of a tile is a glossary term: pointing at, focusing or tapping its label shows the definition (core/glossary.js). The files tile counts every
+  // published file (data and documentation, as the Data management page lists them), so it says "published files", not "data files".
+  $('#dStats').innerHTML = [[D.entries.length, T('documented items'), 'documented-item'], [data, T('data sources'), 'data-source'], [d.glossary.length, T('glossary terms')], ...(D.reg.files.length ? [[D.reg.files.length, D.reg.total_bytes ? T('published files, {size}', { size: sizeText(D.reg.total_bytes) }) : T('published files'), 'published-file']] : [])].map(([v, l, gl]) => `<div class="kpi"><div class="v">${fmt(v)}</div><div class="l"${gl ? ` data-gloss="${gl}"` : ''}>${esc(l)}</div></div>`).join('');
 }
 
 // ── Filters and list ─────────────────────────────────────────────────────────
