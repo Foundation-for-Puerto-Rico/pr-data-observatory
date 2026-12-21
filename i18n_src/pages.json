@@ -1329,12 +1329,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "energy",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "energy_page.js",
         "chatboot.js"
       ],
