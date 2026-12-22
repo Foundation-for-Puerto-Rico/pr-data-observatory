@@ -159,6 +159,36 @@
   },
   "authority": "authoritative"
  },
+ "noaa_sir": {
+  "id": "noaa_sir",
+  "kind": "data",
+  "name": "NOAA CoastWatch — Sargassum Inundation Risk (SIR v1.5, experimental)",
+  "publisher": "NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), NOAA CoastWatch Caribbean/Gulf of Mexico node, and the University of South Florida (USF) Optical Oceanography Lab",
+  "url": "https://cwcgom.aoml.noaa.gov/SIR/",
+  "more_links": [
+   {
+    "label": "Daily map files (KMZ), one per day since 2025-07-01",
+    "url": "https://cwcgom.aoml.noaa.gov/SIR/KMZ/sargassum_risk_20261220.kmz"
+   },
+   {
+    "label": "NOAA CoastWatch products",
+    "url": "https://coastwatch.noaa.gov/cwn/products.html"
+   }
+  ],
+  "licence": "CC0 1.0 Universal Public Domain Dedication; credit asked: \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\"",
+  "licence_class": "open",
+  "licence_url": "https://cwcgom.aoml.noaa.gov/SIR/",
+  "credit": "Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF",
+  "access": "The build downloads NOAA's daily KMZ map (public, no key) for every day since 2025-07-01 and keeps only the lines inside the Puerto Rico box in its cache. Only figures by municipio are published. The site never calls NOAA.",
+  "cadence": "A new map every day. The observatory rebuilds weekly (refresh unit sargassum).",
+  "used_for": "Days with medium or high sargassum risk on the coast by municipio for each year since July 2025, their share of the days with a map, and the share of the coast at medium or high risk on the latest map (sargassum_series.json).",
+  "terms_note": "The SIR page says the product is free for any legal use under CC0 1.0 and asks for the credit line \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\"; it may not be used to state or imply NOAA endorsement or affiliation, and modified data may not be called original NOAA data. It is an experimental product, refreshed daily, and not a forecast: it estimates the potential for sargassum seen by satellite to wash ashore.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
+ },
  "fema_nfhl": {
   "id": "fema_nfhl",
   "kind": "data",
@@ -7267,6 +7297,573 @@
   "authority": "authoritative",
   "lineage": {
    "en": "The community wrote the plan with the program's planners; PRDOH approved it. The observatory takes each numbered resilience action as printed, with its card's cost and time where it has one."
+  }
+ },
+ "camuy_hmp_2024": {
+  "id": "camuy_hmp_2024",
+  "kind": "data",
+  "name": "Municipio de Camuy • Plan de Mitigación contra Peligros Naturales (2024)",
+  "publisher": "Municipio de Camuy and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Camuy hazard mitigation plan",
+   "es": "Plan de mitigación de Camuy"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Camuy, Plan de Mitigación contra Peligros Naturales (2024), Tables 80 to 85.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 80 to 85. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2024 plan.",
+  "used_for": "Planned mitigation actions and projects in Camuy, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "canovanas_hmp_2021": {
+  "id": "canovanas_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de Canóvanas • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de Canóvanas and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Canóvanas hazard mitigation plan",
+   "es": "Plan de mitigación de Canóvanas"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Canóvanas, Plan de Mitigación contra Peligros Naturales (2021), Tables 72 to 77.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 72 to 77. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in Canóvanas, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "coamo_hmp_2021": {
+  "id": "coamo_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de Coamo • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de Coamo and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Coamo hazard mitigation plan",
+   "es": "Plan de mitigación de Coamo"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Coamo, Plan de Mitigación contra Peligros Naturales (2021), Tables 65 to 66.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 65 to 66. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in Coamo, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "guanica_hmp_2024": {
+  "id": "guanica_hmp_2024",
+  "kind": "data",
+  "name": "Municipio de Guánica • Plan de Mitigación contra Peligros Naturales (2024)",
+  "publisher": "Municipio de Guánica and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Guánica hazard mitigation plan",
+   "es": "Plan de mitigación de Guánica"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Guánica, Plan de Mitigación contra Peligros Naturales (2024), Tables 72 to 77.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 72 to 77. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2024 plan.",
+  "used_for": "Planned mitigation actions and projects in Guánica, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "isabela_hmp_2020": {
+  "id": "isabela_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Isabela • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Isabela and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Isab-Approved-HMP-210119.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Isabela hazard mitigation plan",
+   "es": "Plan de mitigación de Isabela"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Isabela, Plan de Mitigación contra Peligros Naturales (2020), Tables 73 to 78.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 73 to 78. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Isabela, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "lajas_hmp_2021": {
+  "id": "lajas_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de Lajas • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de Lajas and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Lajas hazard mitigation plan",
+   "es": "Plan de mitigación de Lajas"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Lajas, Plan de Mitigación contra Peligros Naturales (2021), Tables 87 to 92.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 87 to 92. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in Lajas, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "las_piedras_hmp_2024": {
+  "id": "las_piedras_hmp_2024",
+  "kind": "data",
+  "name": "Municipio de Las Piedras • Plan de Mitigación contra Peligros Naturales (2024)",
+  "publisher": "Municipio de Las Piedras and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Las Piedras hazard mitigation plan",
+   "es": "Plan de mitigación de Las Piedras"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Las Piedras, Plan de Mitigación contra Peligros Naturales (2024), Tables 71 to 76.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 71 to 76. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2024 plan.",
+  "used_for": "Planned mitigation actions and projects in Las Piedras, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "loiza_hmp_2021": {
+  "id": "loiza_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de Loíza • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de Loíza and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Loiz-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Loíza hazard mitigation plan",
+   "es": "Plan de mitigación de Loíza"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Loíza, Plan de Mitigación contra Peligros Naturales (2021), Tables 79 to 84.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 79 to 84. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in Loíza, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "luquillo_hmp_2020": {
+  "id": "luquillo_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Luquillo • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Luquillo and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Luquillo hazard mitigation plan",
+   "es": "Plan de mitigación de Luquillo"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Luquillo, Plan de Mitigación contra Peligros Naturales (2020), Tables 76 to 78.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 76 to 78. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Luquillo, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "maunabo_hmp_2021": {
+  "id": "maunabo_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de Maunabo • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de Maunabo and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Maunabo hazard mitigation plan",
+   "es": "Plan de mitigación de Maunabo"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Maunabo, Plan de Mitigación contra Peligros Naturales (2021), Tables 76 to 81.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 76 to 81. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in Maunabo, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "naranjito_hmp_2020": {
+  "id": "naranjito_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Naranjito • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Naranjito and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Naranjito hazard mitigation plan",
+   "es": "Plan de mitigación de Naranjito"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Naranjito, Plan de Mitigación contra Peligros Naturales (2020), Tables 71 to 72.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 71 to 72. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Naranjito, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "ponce_hmp_2020": {
+  "id": "ponce_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Ponce • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Ponce and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Ponce hazard mitigation plan",
+   "es": "Plan de mitigación de Ponce"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Ponce, Plan de Mitigación contra Peligros Naturales (2020), Tables 79 to 84.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 79 to 84. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Ponce, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "rio_grande_hmp_2020": {
+  "id": "rio_grande_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Río Grande • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Río Grande and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Río Grande hazard mitigation plan",
+   "es": "Plan de mitigación de Río Grande"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Río Grande, Plan de Mitigación contra Peligros Naturales (2020), Tables 73 to 74.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 73 to 74. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Río Grande, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "san_german_hmp_2020": {
+  "id": "san_german_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de San Germán • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de San Germán and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "San Germán hazard mitigation plan",
+   "es": "Plan de mitigación de San Germán"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de San Germán, Plan de Mitigación contra Peligros Naturales (2020), Tables 67 to 72.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 67 to 72. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in San Germán, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "san_juan_hmp_2021": {
+  "id": "san_juan_hmp_2021",
+  "kind": "data",
+  "name": "Municipio de San Juan • Plan de Mitigación contra Peligros Naturales (2021)",
+  "publisher": "Municipio de San Juan and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/SaJu-Plan-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "San Juan hazard mitigation plan",
+   "es": "Plan de mitigación de San Juan"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de San Juan, Plan de Mitigación contra Peligros Naturales (2021), Tables 77 to 82.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 77 to 82. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2021 plan.",
+  "used_for": "Planned mitigation actions and projects in San Juan, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "santa_isabel_hmp_2019": {
+  "id": "santa_isabel_hmp_2019",
+  "kind": "data",
+  "name": "Municipio de Santa Isabel • Plan de Mitigación contra Peligros Naturales (2019)",
+  "publisher": "Municipio de Santa Isabel and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Santa Isabel hazard mitigation plan",
+   "es": "Plan de mitigación de Santa Isabel"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Santa Isabel, Plan de Mitigación contra Peligros Naturales (2019), Table 75.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Table 75. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2019 plan.",
+  "used_for": "Planned mitigation actions and projects in Santa Isabel, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "toa_alta_hmp_2020": {
+  "id": "toa_alta_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Toa Alta • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Toa Alta and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Toa Alta hazard mitigation plan",
+   "es": "Plan de mitigación de Toa Alta"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Toa Alta, Plan de Mitigación contra Peligros Naturales (2020), Tables 65 to 70.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 65 to 70. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Toa Alta, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "toa_baja_hmp_2024": {
+  "id": "toa_baja_hmp_2024",
+  "kind": "data",
+  "name": "Municipio de Toa Baja • Plan de Mitigación contra Peligros Naturales (2024)",
+  "publisher": "Municipio de Toa Baja and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/TBAJ-FinalHMP_Approved.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Toa Baja hazard mitigation plan",
+   "es": "Plan de mitigación de Toa Baja"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Toa Baja, Plan de Mitigación contra Peligros Naturales (2024), Tables 80 to 85.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 80 to 85. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2024 plan.",
+  "used_for": "Planned mitigation actions and projects in Toa Baja, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "vieques_hmp_2020": {
+  "id": "vieques_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Vieques • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Vieques and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Vieques hazard mitigation plan",
+   "es": "Plan de mitigación de Vieques"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Vieques, Plan de Mitigación contra Peligros Naturales (2020), Tables 72 to 77.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 72 to 77. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Vieques, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "yabucoa_hmp_2020": {
+  "id": "yabucoa_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Yabucoa • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Yabucoa and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Yabucoa hazard mitigation plan",
+   "es": "Plan de mitigación de Yabucoa"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Yabucoa, Plan de Mitigación contra Peligros Naturales (2020), Tables 82 to 86.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 82 to 86. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Yabucoa, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+  }
+ },
+ "yauco_hmp_2020": {
+  "id": "yauco_hmp_2020",
+  "kind": "data",
+  "name": "Municipio de Yauco • Plan de Mitigación contra Peligros Naturales (2020)",
+  "publisher": "Municipio de Yauco and the Puerto Rico Planning Board (Junta de Planificación)",
+  "url": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf",
+  "licence": "No reuse license stated in the document",
+  "licence_class": "unstated",
+  "short": {
+   "en": "Yauco hazard mitigation plan",
+   "es": "Plan de mitigación de Yauco"
+  },
+  "licence_url": "https://jp.pr.gov/",
+  "credit": "Municipio de Yauco, Plan de Mitigación contra Peligros Naturales (2020), Tables 72 to 77.",
+  "access": "Public PDF on the Government of Puerto Rico's document site, chapter 6, Tables 72 to 77. No key required.",
+  "cadence": "Updated every five years under FEMA's rules; this is the 2020 plan.",
+  "used_for": "Planned mitigation actions and projects in Yauco, with cost, funding sought, lead and status (plan items, and the WCRP communities layer of the map).",
+  "terms_note": "The document states no license or terms of reuse. The terms address is the publisher's home page, which states none either; the plan's own PDF is too large to read every morning.",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
   }
  }
 }

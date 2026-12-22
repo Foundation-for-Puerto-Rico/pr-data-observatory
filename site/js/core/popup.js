@@ -15,7 +15,12 @@
   'use strict';
   const { T, esc, num } = dep('text'), stats = dep('stats'), reliability = dep('reliability');
 
-  const swatch = (E, L) => L.mode === 'symbol' ? `<span class="sw" style="background:${L.color};border-radius:50%"></span>` : `<span class="sw" style="background:${E.ramp(L)[3]}"></span>`;
+  const swatch = (E, L, ev, i) => {   // with a place, its color on the map
+    if (L.mode === 'symbol') return `<span class="sw" style="background:${L.color};border-radius:50%"></span>`;
+    let c = E.ramp(L)[3];
+    if (ev && ev.a && i != null && E.breaks) { const b = E.breaks(L, ev.y), k = dep('classify').classOf(b, ev.a[i]); c = k < 0 ? dep('palettes').NOVAL : (b.div ? dep('palettes').diverging(L.ramp) : E.ramp(L))[k]; }
+    return `<span class="sw" style="background:${c}"></span>`;
+  };
 
   function rank(E, a, i, m) {   // with margins: the ranks the place could hold (stats.rankRange)
     const r = stats.rank(a, i, E.geo.pr), g = r && stats.rankRange(a, m, i, E.geo.pr);
@@ -43,7 +48,7 @@
     let anyFlag = false;
     const rows = layers.filter(l => l.visible).map(L => {
       const ev = evals[L.id], r = value(E, L, ev, i), p = value(E, L, ev, pr), v = E.V[L.key], chip = E.chip(L, ev); if (r.flagged) anyFlag = true;
-      return `<tr><th scope="row">${swatch(E, L)}<button type="button" class="linklike" data-ecinfo="${esc(L.key)}">${esc(T(v.label))}</button><small>${esc(E.title(L, r.y).replace(T(v.label), '').replace(/^ · /, ''))}${chip ? ' · ' + esc(chip) : ''}</small></th><td class="num${r.flagged ? ' unrel' : ''}${r.miss ? ' miss' : ''}"><b>${esc(r.txt)}</b>${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''} ${r.moe ? `<span class="moe">${esc(r.moe)}</span>` : ''}${r.rank ? `<small class="rk">${esc(r.rank)}</small>` : ''}</td>${compact ? '' : `<td class="num">${esc(p.txt)}</td><td class="sp">${spark(E, L, ev, i)}</td>`}</tr>`;
+      return `<tr><th scope="row">${swatch(E, L, ev, i)}<button type="button" class="linklike" data-ecinfo="${esc(L.key)}">${esc(T(v.label))}</button><small>${esc(E.title(L, r.y).replace(T(v.label), '').replace(/^ · /, ''))}${chip ? ' · ' + esc(chip) : ''}</small></th><td class="num${r.flagged ? ' unrel' : ''}${r.miss ? ' miss' : ''}"><b>${esc(r.txt)}</b>${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''} ${r.moe ? `<span class="moe">${esc(r.moe)}</span>` : ''}${r.rank ? `<small class="rk">${esc(r.rank)}</small>` : ''}</td>${compact ? '' : `<td class="num">${esc(p.txt)}</td><td class="sp">${spark(E, L, ev, i)}</td>`}</tr>`;
     }).join('');
     return `<div class="ec-insp"><h4>${esc(name)}</h4>${rows ? `<table class="ec-tbl"><thead><tr><th scope="col">${esc(T('Layer'))}</th><th scope="col" class="num">${esc(name)}</th>${compact ? '' : `<th scope="col" class="num">Puerto Rico</th><th scope="col">${esc(T('Trend'))}<small class="th-sub">${esc(T('years shown; dot = chosen year'))}</small></th>`}</tr></thead><tbody>${rows}</tbody></table>${anyFlag ? `<div class="note rel-note">${esc(reliability.flagKey())}</div>` : ''}` : `<div class="note">${esc(T('No visible layers. Add a dataset from Home.'))}</div>`}${footer ? footer(i) : ''}</div>`;
   }
@@ -56,7 +61,7 @@
     return x ? `<div class="eh-biv"><span class="sw" style="background:${dep('palettes').BIVARIATE[x[0]][x[1]]}"></span>${esc(st.bivWords(E, f[0], f[1], x[0], x[1]))}${E.within ? ` <small>${esc(T('within {name}', { name: E.within.name }))}</small>` : ''}</div>` : '';
   }
   function hover(E, layers, evals, i) {
-    const rows = layers.filter(l => l.visible).map(L => { const r = value(E, L, evals[L.id], i); return `<div class="eh-row">${swatch(E, L)}<span>${esc(T(E.V[L.key].label))}</span><b${r.flagged || r.miss ? ` class="${[r.flagged ? 'unrel' : '', r.miss ? 'miss' : ''].filter(Boolean).join(' ')}"` : ''}>${esc(r.txt)}${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''}</b></div>`; }).join('');
+    const rows = layers.filter(l => l.visible).map(L => { const r = value(E, L, evals[L.id], i); return `<div class="eh-row">${swatch(E, L, evals[L.id], i)}<span>${esc(T(E.V[L.key].label))}</span><b${r.flagged || r.miss ? ` class="${[r.flagged ? 'unrel' : '', r.miss ? 'miss' : ''].filter(Boolean).join(' ')}"` : ''}>${esc(r.txt)}${r.flagged ? `<span class="sr-only"> (${esc(reliability.lessReliable())})</span>` : ''}</b></div>`; }).join('');
     return `<b>${esc(E.geo.names[i])}</b>${group(E, layers, evals, i)}${rows}`;
   }
 

@@ -1,0 +1,2555 @@
+{
+ "plan": "naranjito_hmp_2020",
+ "about": "Items of the action plan (Tabla 71 to Tabla 72). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "naranjito_hmp_2020:P-1",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Convocar al comité del plan de mitigación",
+    "en": "Convene the mitigation plan committee",
+    "translated": "en"
+   },
+   "text": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales Múltiples para el Municipio de Naranjito para iniciar los trabajos de Todos implantación de las estrategias y acciones recomendadas en este.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue completada satisfactoriamente. Se mantiene en esta actualización por ser una actividad de naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo tener personal municipal adiestrado en riesgos naturales, manejo de emergencias y operaciones municipales, así como miembros de la comunidad que puedan mantener la población del municipio al tanto en cuanto a los riesgos naturales que se enfrentan y las acciones de mitigación referente a los mismos."
+   },
+   "timeframe": {
+    "as_stated": "2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – Oficina del Alcalde, Oficina Municipal para el Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Planificación, Oficina de Obras Públicas Municipales (OOPM), Oficina de Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=275",
+    "page": 275,
+    "page_end": 275,
+    "printed_page": "274",
+    "source_locator": "Tabla 71, P-1",
+    "quote": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales Múltiples para el Municipio de Naranjito para iniciar los trabajos de Todos implantación de las estrategias y acciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-2",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Naranjito en los planes de preparación, respuesta y Todos recuperación dentro del contexto de mitigación contra los peligros naturales múltiples.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta medida se encuentra incluida en el Plan y anterior y fue completada satisfactoriamente. Se mantiene en esta actualización por ser una actividad de naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - OMMEAD, fondos operacionales, AEMEAD",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo usar la información adquirida en este Plan para actualizar los documentos de manejo de riesgos y emergencias existentes en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – OMMEAD, Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=275",
+    "page": 275,
+    "page_end": 275,
+    "printed_page": "274",
+    "source_locator": "Tabla 71, P-2",
+    "quote": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Naranjito en los planes de preparación, respuesta y Todos recuperación dentro del contexto de mitigación contra los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-3",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema de información geográfica (GIS)",
+    "en": "Geographic information system (GIS)",
+    "translated": "en"
+   },
+   "text": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS, por sus siglas Todos en inglés) ArcView. Se proveerá adiestramiento en el uso del sistema de GIS y GPS a dos personas de la OMMEAD y/o Oficina de Planificación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue parcialmente completada. Se adquirió un sistema de información geográfica. Queda pendiente la renovación de la licencia para el sistema GIS ArcView. También está pendiente el adiestramiento para el uso de los sistemas GIS y GPS. Esta medida se mantiene en esta actualización en la eventualidad de que los recursos estén disponibles en el periodo de vigencia del Plan Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 35000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$35,000.00 Costo aproximado (Plan 2020) - $39,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA - Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Un sistema de información geográfica es una herramienta muy útil que permitiría al municipio recolectar información importante al momento de tomar decisiones de manejo de emergencia. Esta medida tiene como objetivo crear una base de datos geográficos municipal donde se puedan identificar qué áreas en el municipio son afectadas por riesgo específico. Costo aproximado (Plan 2014) - $35,000.00 Costo aproximado (Plan 2020) - $39,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – OMMEAD, Oficina Municipal de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=276",
+    "page": 276,
+    "page_end": 276,
+    "printed_page": "275",
+    "source_locator": "Tabla 71, P-3",
+    "quote": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-4",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Controlar el uso del suelo en zonas de riesgo",
+    "en": "Control land use in hazard zones",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naranjito tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el cumplimiento del Reglamento de Planificación Núm. 13 de la Junta de Planificación de PR y las leyes ambientales del USEPA, USACE y DRNA que protegen los cuerpos de agua, humedales y otras áreas naturales sensitivas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y se mantiene en esta actualización por ser una actividad de naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo evitar el desarrollo de áreas propensas a inundación. Actualmente dichas funciones recaen en la Oficina de Gerencia de Permisos (OGPe) y en Junta de Planificación (JP). La Oficina de Planificación del Municipio Naranjito dará apoyo a dichas agendas según sea necesario informándoles de violaciones e ilegalidades cuando tenga conocimiento."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OMMEAD, Policía Municipal; Junta de Planificación (JP); Oficina de Gerencia de Permisos (OGPe)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=277",
+    "page": 277,
+    "page_end": 277,
+    "printed_page": "276",
+    "source_locator": "Tabla 71, P-4",
+    "quote": "El Municipio de Naranjito tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-5",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de multas por obstruir cuerpos de agua",
+    "en": "Ordinance fining those who block waterways",
+    "translated": "en"
+   },
+   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,, reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought",
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue completada en su totalidad. El municipio seguirá velando que la comunidad no deseche basura y/o escombros en dichas áreas. La medida de mantiene en esta actualización por su naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito-fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo evitar las descargas de basura en áreas indebidas. Dichas descargas no solo pudiesen obstruir el flujo natural de cuerpos de agua, también son un detrimento para los recursos naturales del municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – Asamblea Municipal, Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=278",
+    "page": 278,
+    "page_end": 278,
+    "printed_page": "277",
+    "source_locator": "Tabla 71, P-5",
+    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-6",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mapas georreferenciados de zonas de riesgo",
+    "en": "Georeferenced hazard maps",
+    "translated": "en"
+   },
+   "text": "Se prepararán mapas georeferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables o potencialmente inundables que no aparecen en los mapas de Inundación FEMA (Flood Insurance Rate Maps, “FIRM”) o de la Junta de Planificación. También se identificarán detalladamente los parteaguas de todas las cuencas y microcuencas de captación, así como la hidrografía del municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. No se ha completado debido a la falta de recursos económicos y por no estar en el tope de las prioridades dentro del Municipio. Si bien se adquirió un sistema de información geográfica (GIS) el mismo no está siendo usado por falta de recursos económicos y personal adiestrado en la Oficina de Planificación. Esta medida se mantiene en esta actualización en la eventualidad de que los recursos estén disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 45000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$45,000.00 Costo aproximado (Plan 2020) - $50,100.00"
+   },
+   "funding": {
+    "sources_as_stated": "FEMA: Flood Mitigation Assistance (FMA), HGMP, Pre-Disaster Mitigation (PDM); Natural Resources Conservation Service (NRCS) - Watershed Protection and Flood Prevention",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "usda_nrcs"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Un sistema de información geográfica es una herramienta muy útil que permitiría al municipio recolectar información importante al momento de tomar decisiones de manejo de emergencia. Esta medida tiene como objetivo crear una base de datos geográficos municipal donde se puedan identificar qué áreas en el municipio son afectadas por el riesgo de inundación y no han sido identificadas en los mapas FIRM o ABFE. Costo aproximado (Plan 2014) - $45,000.00 Costo aproximado (Plan 2020) - $50,100.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – Oficina de Planificación, OMMEAD, OOPM; Departamento de Recursos Naturales (DNRA); Universidad de Puerto Rico; FEMA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=279",
+    "page": 279,
+    "page_end": 279,
+    "printed_page": "278",
+    "source_locator": "Tabla 71, P-6",
+    "quote": "Se prepararán mapas georeferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-7",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Solicitar entrar al Community Rating System del NFIP",
+    "en": "Apply to join the NFIP Community Rating System",
+    "translated": "en"
+   },
+   "text": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas del seguro del NFIP.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. El municipio está tramitando una oficina de permisos, necesaria para ser una comunidad CRS, mediante integración al Consorcio ABC de la Montaña. Falta la aprobación de la JP y el Gobierno. La medida se mantiene en esta actualización con el fin de ser completada. Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo aumentar las protecciones contra el peligro de inundación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – Oficina de Planificación; Junta de Planificación; FEMA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=280",
+    "page": 280,
+    "page_end": 280,
+    "printed_page": "279",
+    "source_locator": "Tabla 71, P-7",
+    "quote": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-8",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de las cuencas de los ríos Guadiana y Mavillas",
+    "en": "Watershed plan for the Guadiana and Mavillas rivers",
+    "translated": "en"
+   },
+   "text": "Se creará un comité para el desarrollo de un plan integral de manejo de la cuenca hidrográfica del Río Guadiana, Río Mavillas y Río Canas incluyéndolos tributarios que crean problemas de inundación y golpes de agua en los márgenes de los ríos. Se focalizará en los aspectos de mitigación contra inundaciones, particularmente los sistemas de Deslizamiento avisos contra golpes de agua que potencialmente amenazan la vida y propiedad. El plan integral incluirá además otros fenómenos relacionados como el control de la erosión, los usos inadecuados de la tierra, y el control y mitigación de los deslizamientos y otros movimientos de masa.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Al presente el Municipio no tiene el poder de convocatoria legal para lograr esta acción a menos que los demás municipios de la cuenca hidrográfica así lo quieran. Esta medida se mantiene en esta actualización en la eventualidad de que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene objetivo preservar el suelo rustico y aumentar las áreas naturales protegidas en el municipio, a fines de garantizar la función natural y los beneficios relativos a la mitigación de peligros naturales que de este se derivan."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=281",
+    "page": 281,
+    "page_end": 281,
+    "printed_page": "280",
+    "source_locator": "Tabla 71, P-8",
+    "quote": "Se creará un comité para el desarrollo de un plan integral de manejo de la cuenca hidrográfica del Río Guadiana, Río Mavillas y Río Canas incluyéndolos tributarios que crean problemas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-9",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+    "en": "Ordinance for rebuilding moratoriums after a disaster",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naranjito, a través de su Asamblea Municipal, aprobara una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán o inundación de gran magnitud se implanten moratorias de construcción y reconstrucción de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos incluyendo las áreas de humedales y zonas inundables que presentan problemas recurrentes de inundación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Esta medida se mantiene en esta actualización en la eventualidad de que los recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene objetivo proteger la vida y propiedad de los residentes a la misma vez que se promueve la protección de importantes áreas naturales en el Municipio de Naranjito, a fin de garantizar la valiosa función ambiental y los beneficios relativos a la mitigación de peligros naturales que de estos se derivan. Estas áreas incluyen los suelos rústicos especialmente protegidos."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Asamblea Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=282",
+    "page": 282,
+    "page_end": 282,
+    "printed_page": "281",
+    "source_locator": "Tabla 71, P-9",
+    "quote": "El Municipio de Naranjito, a través de su Asamblea Municipal, aprobara una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-10",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Obtener los permisos de obras de control de inundaciones",
+    "en": "Obtain permits for flood control works",
+    "translated": "en"
+   },
+   "text": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el control de inundaciones para el pueblo de Naranjito, así como el financiamiento de este.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue parcialmente completada. Se completó la canalización del Río el estacionamiento. El diseño final del puente sobre el rio Guadiana en la Carr. 825, se encuentra en proceso. El DTOP presento al alcalde un modelo conceptual del proyecto y este fue incluido como prioridad por la agencia estatal. La medida se mantiene en esta actualización por en la eventualidad que estén disponibles los fondos para ser completada. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; Legislatura de Puerto Rico; FEMA – HGMP, PDM, FMA; Departamento de Transportación y Obras Públicas",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger la vida y propiedad de los residentes y comerciantes que periódicamente se ven afectados y promover el desarrollo económico del casco del pueblo mediante la construcción de un espacio adicional de estacionamiento que estar ubicado sobre la atarjea que será construida."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, Asamblea Municipal, OOPM; JP; OGPe"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=283",
+    "page": 283,
+    "page_end": 283,
+    "printed_page": "282",
+    "source_locator": "Tabla 71, P-10",
+    "quote": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el control de inundaciones para el pueblo de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-11",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de licuación sísmica",
+    "en": "Regulate building in seismic liquefaction zones",
+    "translated": "en"
+   },
+   "text": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento Territorial del Municipio. Se desarrollarán además estrategias de recuperación y reconstrucción después de un terremoto, incluyendo la implantación de medidas de mitigación como moratorias de construcción en las áreas de alto riesgo. Se velará por el fiel cumplimiento de los estándares vigentes de construcción sismo-resistente según establecido en el International Building Code y por OGPe.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. Al presente la responsabilidad de implantar los códigos de construcción de las edificaciones recae sobre la OPGe. La medida se mantiene en esta actualización por ser una actividad de naturaleza continua. Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo mantener los requerimientos de construcción y reconstrucción de estructuras estipulados en los códigos de construcción vigentes. De esta manera de espera tener estructuras resistentes y/o resilientes al riesgo de terremoto."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=284",
+    "page": 284,
+    "page_end": 284,
+    "printed_page": "283",
+    "source_locator": "Tabla 71, P-11",
+    "quote": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-12",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular la construcción en zonas de deslizamiento",
+    "en": "Regulate building in landslide zones",
+    "translated": "en"
+   },
+   "text": "Se regulará la construcción en zonas que presenten riesgos significativos de deslizamientos u otros movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. Deslizamiento No se permitirá la construcción en las zonas identificadas como de alto o muy alto riesgo a menos que se tomen medidas especiales de mitigación y solo cuando sea estrictamente necesario.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. El municipio le solicitó a la JP comenzar el proceso de revisión Plan de Ordenamiento Territorial Municipal. La misma se mantiene en esta actualización para ser completada en el evento de que se actualice el Plan de Ordenamiento Territorial. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito-fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo evitar la construcción de nuevos edificios en zonas de alto riesgo a deslizamiento. Esto para prevenir la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación; Junta de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=285",
+    "page": 285,
+    "page_end": 285,
+    "printed_page": "284",
+    "source_locator": "Tabla 71, P-12",
+    "quote": "Se regulará la construcción en zonas que presenten riesgos significativos de deslizamientos u otros movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. Deslizamiento No",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-13",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+    "en": "Inventory of buildings in landslide-prone places",
+    "translated": "en"
+   },
+   "text": "Se preparará un inventario georreferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las residencias y propiedades en las áreas de Deslizamiento riesgo, así como la localización de los deslizamientos, despeños y otros movimientos de masa y los daños provocados por estos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. No se ha completado debido a la falta de recursos económicos y por no estar en el tope de las prioridades dentro del Municipio. Si bien se adquirió un sistema de información geográfica (GIS) el mismo no está siendo usado por falta de recursos económicos y personal adiestrado en la Oficina de Planificación. La medida se mantiene en esta actualización en la eventualidad que se encuentren fondos y recursos disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito-fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Un sistema de información geográfica es una herramienta muy útil que permitiría al municipio recolectar información importante al momento de tomar decisiones de manejo de emergencia. Esta medida tiene como objetivo crear una base de datos geográficos municipal donde se puedan identificar qué áreas, estructuras y poblaciones en el municipio son afectadas por el riesgo deslizamiento."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – OMMEAD, Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=286",
+    "page": 286,
+    "page_end": 286,
+    "printed_page": "285",
+    "source_locator": "Tabla 71, P-13",
+    "quote": "Se preparará un inventario georreferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-14",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio geológico de deslizamientos y erosión de laderas",
+    "en": "Geologic study of landslides and slope erosion",
+    "translated": "en"
+   },
+   "text": "Efectuar un estudio geológico-geográfico del problema de deslizamientos y de erosión que afecta las laderas de las zonas potencialmente inestables del municipio. Mediante este estudio se deberán examinar los patrones y condiciones geológicas y Deslizamiento antropogénicos que inestabilizan la pendiente de las laderas, incluyendo también los cortes y rellenos en las carreteras, caminos y comunidades.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Esta actividad no se ha iniciado por falta de fondos y por no estar dentro de los asuntos más urgentes de mitigación. La misma se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA – HGMP",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo establecer recomendaciones de diseño, estabilización y mantenimiento de los taludes de corte y rellenos que se construyen para ubicar viviendas en pendientes pronunciadas. Los resultados de este estudio ayudaran a reducir la incidencia de deslizamientos y otros movimientos de masa que caracteriza al municipio."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=287",
+    "page": 287,
+    "page_end": 287,
+    "printed_page": "286",
+    "source_locator": "Tabla 71, P-14",
+    "quote": "Efectuar un estudio geológico-geográfico del problema de deslizamientos y de erosión que afecta las laderas de las zonas potencialmente inestables del municipio. Mediante este estudio se deberán examinar los patrones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:P-15",
+   "plan": "naranjito_hmp_2020",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de contingencia para sequía",
+    "en": "Drought contingency plans",
+    "translated": "en"
+   },
+   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y de racionamientos de agua. El municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y la Oficina de Planificación se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los EE. UU. (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio incluyendo los lugares afectados, sus características, impactos y costos. Se desarrollará un formulario que sirva de guía para el levantamiento científico y sistemático de dicha información.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue completada en su totalidad de forma satisfactoria. La medida se mantiene en esta actualización por ser una actividad de naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA – HGMP",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo mantener los planes de contingencia vigentes, así como al personal incumbente informado. De esta manera el municipio estaría actuando de manera proactiva y preparado para un escenario de sequía de antemano."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OOPM, OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=288",
+    "page": 288,
+    "page_end": 288,
+    "printed_page": "287",
+    "source_locator": "Tabla 71, P-15",
+    "quote": "Se mantendrán actualizados los planes de contingencia en caso de sequía y de racionamientos de agua. El municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-1",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+    "en": "Land-use policies to build in safe places",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada Todos no se vea afectada por los factores agravantes asociados a los diversos peligros naturales identificados en este documento.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue completada. El Municipio de Naranjito y su Legislatura Municipal, aprobaron el Plan de Ordenamiento Territorial para poder reglamentar el uso de suelos para el desarrollo y que este no se vea afectado por diversos peligros naturales identificados. El POT fue aprobado por la Junta de Planificación el 20 de diciembre de 2012 y aprobado mediante orden ejecutiva por el Gobernador Luis G. Fortuño el 27 de diciembre de 2012. Al presente la responsabilidad de implantar los códigos de construcción de las edificaciones recae sobre la OPGe. La medida se mantiene en esta actualización por ser una actividad de naturaleza continua. Implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo evitar la pérdida de vida y propiedad mediante la regulación y/o prohibición de desarrollo urbano en ciertas áreas propensas a riesgos naturales. Además, la medida busca preservar recursos naturales en el municipio, específicamente el recurso de suelo."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=289",
+    "page": 289,
+    "page_end": 289,
+    "printed_page": "288",
+    "source_locator": "Tabla 72, PP-1",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada Todos no",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-2",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vivienda permanente para familias antes de las moratorias",
+    "en": "Permanent housing for families before moratoriums",
+    "translated": "en"
+   },
+   "text": "Desarrollar estrategias con apoyo Interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales. Las mismas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio incluyendo el valor en el mercado de cada una de estas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HUD - Fondos Community Development Block Grant (CDBG); FEMA – HMG, PDM",
+    "programs": [
+     "fema_pdm",
+     "hud"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger la vida y propiedad de los residentes a la misma vez que se promueve la protección de importantes áreas naturales en el municipio de Naranjito, a fin de garantizar la valiosa función ambiental y los beneficios relativos a la mitigación de peligros naturales que de estos se derivan."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Asamblea Municipal, Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=290",
+    "page": 290,
+    "page_end": 290,
+    "printed_page": "289",
+    "source_locator": "Tabla 72, PP-2",
+    "quote": "Desarrollar estrategias con apoyo Interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-3",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en instalaciones críticas nuevas",
+    "en": "Non-structural mitigation in new critical facilities",
+    "translated": "en"
+   },
+   "text": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se desarrollará una estrategia para implantar estas medidas en el resto de las estructuras de gobierno existentes. Se adiestrará al personal de mantenimiento para que ellos mismos realicen el trabajo de mitigación dentro de las edificaciones municipales.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 38500,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$38,500.00 Costo aproximado (Plan 2020) - $42,850.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA – HGMP, PDM",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo implantar medidas de mitigación no estructural para proteger los contenidos y se proveerá información y orientación a los ciudadanos, comerciantes y empresas sobre cómo reducir las pérdidas a los contenidos y a las estructuras en caso de terremoto. Además, se proveerá adiestramiento a todo el personal de mantenimiento que haga labores de carpintería, electricidad y reparaciones generales en el Municipio para educarles sobre las acciones y técnicas de mitigación no estructural contra terremoto. Costo aproximado (Plan 2014) - $38,500.00 Costo aproximado (Plan 2020) - $42,850.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "290",
+    "source_locator": "Tabla 72, PP-3",
+    "quote": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-4",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de mitigación no estructural contra terremotos",
+    "en": "Non-structural earthquake mitigation program",
+    "translated": "en"
+   },
+   "text": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda afectar funciones esenciales, como las facilidades de la AAA, facilidades de salud pública, energía eléctrica, comunicaciones, gobierno, escuelas, manejo de emergencias, bomberos, policía y otros. Luego el mismo será extendido a la industria, el comercio y la ciudadanía general.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$40,000.00 Costo aproximado (Plan 2020) - $44,500.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA – HGMP, PDM",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como propósito hacer arreglos no estructurales que eviten y/o mitiguen la pérdida de vida y propiedad en el municipio. Costo aproximado (Plan 2014) - $40,000.00 Costo aproximado (Plan 2020) - $44,500.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – OMMEAD, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "291",
+    "source_locator": "Tabla 72, PP-4",
+    "quote": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-5",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estabilizar el deslizamiento que afecta a diez familias en El Cuco",
+    "en": "Stabilize the landslide affecting ten families in El Cuco",
+    "translated": "en"
+   },
+   "text": "Estabilizar de forma permanente el deslizamiento que ha afectado a diez familias de la comunidad el Cuco, en el Barrio Achiote, mediante la construcción de un muro de retención de 300 pies de largo que restituya el sostén lateral critico perdido como resultado de un corte pronunciado de la parte inferior y media de la ladera asociado a una cantera.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior no ha sido completada. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00 Costo aproximado (Plan 2020) - $2,225,300.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; Departamento de Transportación y Obras Públicas; FEMA – HGMP",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo controlar y/o evitar el riesgo de deslizamiento que ha afectado a familias mencionadas en la comunidad el Cuco. Costo aproximado (Plan 2014) - $2,000,000.00 Costo aproximado (Plan 2020) - $2,225,300.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210500315",
+     "name": "Achiote",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "292",
+    "source_locator": "Tabla 72, PP-5",
+    "quote": "Estabilizar de forma permanente el deslizamiento que ha afectado a diez familias de la comunidad el Cuco, en el Barrio Achiote, mediante la construcción de un muro de retención de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-6",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evaluación y diseño de estabilización de laderas",
+    "en": "Assessment and design for slope stabilization",
+    "translated": "en"
+   },
+   "text": "Evaluación, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para obtención de Deslizamiento fondos para la reconstrucción y/o estabilización de todos los casos a través del municipio que presentan problemas de inestabilidad y deslizamiento de terrenos que afectan carreteras y propiedades.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior no ha sido completada. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito – fondos operacionales; FEMA – FMA, HGMP, PDM; NRCS - Watershed Protection and Flood Prevention",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "usda_nrcs"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo establecer recomendaciones de diseño, estabilización y mantenimiento de los taludes de corte y rellenos que se construyen para ubicar viviendas en pendientes pronunciadas. Los resultados de este estudio ayudaran a reducir la incidencia de deslizamientos y otros movimientos de masa que caracteriza al municipio."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito – Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "293",
+    "source_locator": "Tabla 72, PP-6",
+    "quote": "Evaluación, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para obtención de Deslizamiento fondos para la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-7",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio geológico y diseño de estabilización de laderas",
+    "en": "Geologic study and design for slope stabilization",
+    "translated": "en"
+   },
+   "text": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para, obtener fondos para la reconstrucción y/o estabilización del parque de pelota Primitivo Colon y la carretera PR-152 a la altura del Barrio Cerro Abajo al lado de Gasolinera Shell.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. El municipio realizó medidas de mitigación para mejorar drenajes del Parque Primitivo Rolón. El Departamento de Recursos Naturales y Ambientales realizó mitigación y limpieza de un cuerpo de agua colindante a la PR-152, para mejorar drenajes. Sin embargo, esta carretera estatal debe ser atendida por DTOP. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los recursos estén disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Naranjito - fondos operacionales; FEMA – FMA, HGMP, PDM; NRCS - Watershed Protection and Flood Prevention",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "usda_nrcs"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo establecer recomendaciones de diseño, estabilización y mantenimiento del terreno en una sección de la PR-152. Este tramo en la carretera ha sufrido hundimiento de terreno debido a las escorrentías causadas por una quebrada aledaña. Los resultados de este estudio ayudaran a reducir la incidencia de deslizamientos y otros movimientos de masa que caracteriza al municipio."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=295",
+    "page": 295,
+    "page_end": 295,
+    "printed_page": "294",
+    "source_locator": "Tabla 72, PP-7",
+    "quote": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para, obtener fondos para la reconstrucción",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-8",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en instalaciones críticas",
+    "en": "Storm shutters for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de tormenteras en instalaciones críticas o vulnerables. Esta medida busca proteger instalaciones críticas de vientos fuertes e incluye, pero Vientos Fuertes no se limita a, instalaciones como la Casa Alcaldía, el Centro de Bellas Artes (COE alterno) y el nuevo Centro de Operaciones de Emergencia.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo VIII). Además, fue sometida en la carta de intención a los fondos FEMA 404 (LOI 2791). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 190000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$190,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger instalaciones críticas del riesgo de vientos fuertes, de manera que el municipio pueda seguir operando, de la mejor manera posible, después de un huracán o tormenta tropical. Costo aproximado (Plan 2020) - $190,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=296",
+    "page": 296,
+    "page_end": 296,
+    "printed_page": "295",
+    "source_locator": "Tabla 72, PP-8",
+    "quote": "Instalación de tormenteras en instalaciones críticas o vulnerables. Esta medida busca proteger instalaciones críticas de vientos fuertes e incluye, pero Vientos Fuertes no se limita a, instalaciones como la Casa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-9",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir y demoler propiedades en sector La Marina (Bo. Guadiana)",
+    "en": "Buy out and demolish properties in La Marina (Guadiana)",
+    "translated": "en"
+   },
+   "text": "Adquirir y demoler propiedades en el sector La Marina del barrio Guadiana. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa la inundación. Se identificaron alrededor de 24 familias viviendo dentro de la zona de inundación del Río Guadiana. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo XIII). Además, fue sometida en la carta de intención a los fondos FEMA 404 (LOI 2752). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2225000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,225,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger la vida sacando de la zona de riesgo a familias dentro de la zona de inundación. Costo aproximado (Plan 2020) - $2,225,000,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210530673",
+     "name": "Guadiana",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=296",
+    "page": 296,
+    "page_end": 296,
+    "printed_page": "295",
+    "source_locator": "Tabla 72, PP-9",
+    "quote": "Adquirir y demoler propiedades en el sector La Marina del barrio Guadiana. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa la inundación. Se identificaron",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-10",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir y demoler propiedades en sector La Galvana (Bo. Achiote)",
+    "en": "Buy out and demolish properties in La Galvana (Achiote)",
+    "translated": "en"
+   },
+   "text": "Adquirir y demoler propiedades en el sector La Galvana del barrio Achiote. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa una falla en el muro de Deslizamiento, contención. Dicha falla causó daños estructurales en las residencias ancladas en el muro. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo XIV). Además, fue sometida en la carta de intención a los fondos FEMA 404 (LOI 2667). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$250,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger la vida sacando de la zona de riesgo a familias que se encuentran en áreas propensas a deslizamientos y terremotos. Costo aproximado (Plan 2020) - $250,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7210500315",
+     "name": "Achiote",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=297",
+    "page": 297,
+    "page_end": 297,
+    "printed_page": "296",
+    "source_locator": "Tabla 72, PP-10",
+    "quote": "Adquirir y demoler propiedades en el sector La Galvana del barrio Achiote. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa una falla en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-11",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Impermeabilizar techos de edificios municipales",
+    "en": "Waterproof municipal building roofs",
+    "translated": "en"
+   },
+   "text": "Impermeabilizar techos en los edificios municipales. Esta medida propone reemplazar los sistemas de impermeabilización de techo dañados para evitar la humedad, intrusión de agua y deterioro estructural en los techos existentes. Esta, impermeabilización de techos, Vientos Fuertes además, características adicionales del sistema de impermeabilización como lo son resistencia al viento, pendiente, desagües, soportes de equipos, acceso al techo, estipulaciones de garantías, etc.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo XV). Además, fue sometida en la carta de intención a los fondos FEMA 404 (LOI 2613). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 650000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$650,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo proteger edificios municipales de los riesgos de inundación y vientos fuertes, de manera que el municipio pueda seguir operando, de la mejor manera posible, después de lluvias, un huracán o tormenta tropical. Costo aproximado (Plan 2020) - $650,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=297",
+    "page": 297,
+    "page_end": 297,
+    "printed_page": "296",
+    "source_locator": "Tabla 72, PP-11",
+    "quote": "Impermeabilizar techos en los edificios municipales. Esta medida propone reemplazar los sistemas de impermeabilización de techo dañados para evitar la humedad, intrusión de agua y deterioro estructural en los techos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-12",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Rehabilitar el Coliseo Municipal para emergencias",
+    "en": "Rehabilitate the municipal coliseum for emergencies",
+    "translated": "en"
+   },
+   "text": "Rehabilitación de Coliseo Municipal de Naranjito. Esta medida propone rehabilitar el Coliseo Municipal para proporcionar los servicios necesarios en situaciones de emergencia. El Coliseo tiene Todos espacio para crear en un centro de recuperación por desastre, refugio para desastres, punto de distribución (POD) y centro de operaciones de emergencias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo XVI). Además, fue sometida en la carta de intención a los fondos FEMA 404 (LOI 2863). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 400000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$400,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo crear un centro de emergencia donde se puedan acceder todos los servicios de ayuda en una sola facilidad. Costo aproximado (Plan 2020) - $400,000.00"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=298",
+    "page": 298,
+    "page_end": 298,
+    "printed_page": "297",
+    "source_locator": "Tabla 72, PP-12",
+    "quote": "Rehabilitación de Coliseo Municipal de Naranjito. Esta medida propone rehabilitar el Coliseo Municipal para proporcionar los servicios necesarios en situaciones de emergencia. El Coliseo tiene Todos espacio para crear en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "naranjito_hmp_2020:PP-13",
+   "plan": "naranjito_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar viviendas contra terremotos en la comunidad El Cerro",
+    "en": "Earthquake retrofit of homes in El Cerro",
+    "translated": "en"
+   },
+   "text": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Cerro para ser sismo-resistentes. Esta comunidad fue construida en una montaña sin la planificación adecuada y las estructuras son vulnerables a derrumbarse ante actividad sísmica.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta medida es nueva en esta actualización del Plan. La medida fue sometida en la carta de intención, como parte de los proyectos del municipio, a los fondos HUD, CDBG-DR/MIT (Anejo XVIII). No ha sido implementada",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HUD – CDBG-DR/MIT; FEMA – HGMP, PDM",
+    "programs": [
+     "cdbg_dr",
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Esta medida tiene como objetivo prevenir la pérdida de vida y propiedad, en casa de terremoto, mediante mejoras estructurales a las residencias del sector El Cerro."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de Naranjito - OMMEAD, Oficina de Fondos Federales, Oficina de Planificación, OOPM"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72105",
+     "name": "Naranjito",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "El Cerro"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf#page=298",
+    "page": 298,
+    "page_end": 298,
+    "printed_page": "297",
+    "source_locator": "Tabla 72, PP-13",
+    "quote": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Cerro para ser sismo-resistentes. Esta comunidad fue",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

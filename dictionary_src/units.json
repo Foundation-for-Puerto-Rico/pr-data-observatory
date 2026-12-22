@@ -231,6 +231,18 @@
    }
   },
   {
+   "id": "days",
+   "kind": "time",
+   "name": {
+    "en": "days",
+    "es": "días"
+   },
+   "definition": {
+    "en": "Calendar days.",
+    "es": "Días del calendario."
+   }
+  },
+  {
    "id": "weeks",
    "kind": "time",
    "name": {
@@ -1225,6 +1237,9 @@
    "unit": "count",
    "counts": "fire_detections"
   },
+  "days a year": {
+   "unit": "days"
+  },
   "detections per 100 km² a year": {
    "unit": "ratio",
    "counts": "fire_detections",
@@ -2131,6 +2146,12 @@
   "route_compare.other_operators": {
    "unit": "count",
    "counts": "operators"
+  },
+  "sargassum.sarg_days_high": {
+   "unit": "days"
+  },
+  "sargassum.sarg_days_mh": {
+   "unit": "days"
   }
  }
 }
