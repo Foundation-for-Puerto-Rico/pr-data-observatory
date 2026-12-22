@@ -1,0 +1,5 @@
+/* Crops by agricultural region (crops-by-region.html; docs/agriculture.md): a figure given in words (withheld, not available) and the list of municipios of a region. */
+.cr-none { color:var(--color-text-muted); font-style:italic; }
+.cr-regions td:last-child { min-width:16em; }
+.cr-crop { margin-top:8px; }
+.cr-crop summary { font-weight:600; }
