@@ -17,7 +17,7 @@
   ];
   /* what the model splits each group by, and what that is: m model data, p a proxy, a an assumption */
   const BASIS = {
-    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Rooms of the non-endorsed places the model follows', 'm'],
+    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Placeholder room counts of the non-endorsed places, until real counts exist', 'a'],
     STR: ['Seasonal housing units in each region (Census, 2020-2024)', 'p'], VFR: ['Residents of each region (Census, 2020-2024)', 'p'],
     CRUISE: ['All in the Metro region, where the port of San Juan is', 'a'],
   };
@@ -98,7 +98,7 @@
       R.regions.map(r => { const q = by[r.id] || { v: null, cls: 0 }, lab = name(r) + ': ' + fmt(S.stat, q.v);
         return `<path class="vr-reg" d="${r.d}" fill="${RAMP[q.cls]}" data-id="${r.id}" tabindex="0" role="button" aria-pressed="${r.id === S.region}" aria-label="${esc(lab)}" data-tip="${esc(tip(r, q))}"/>`; }).join('')}
       <path class="vr-sel" d="${region(S.region).d}"/>
-      ${R.regions.map(r => `<text class="vr-lab" x="${r.at[0]}" y="${r.at[1] - 8}" text-anchor="middle"><tspan class="n" x="${r.at[0]}">${esc(T(r.plain))}</tspan><tspan x="${r.at[0]}" dy="42">${esc(fmt(S.stat, (by[r.id] || {}).v))}</tspan></text>`).join('')}</svg>`;
+      ${R.regions.map(r => `<text class="vr-lab" x="${r.at[0]}" y="${r.at[1] - 8}" text-anchor="middle"><tspan class="n" x="${r.at[0]}">${esc(T(r.plain))}</tspan><tspan x="${r.at[0]}" dy="42">${esc(fmt(S.stat, (by[r.id] || {}).v).replace(' millones', ' M'))}</tspan></text>`).join('')}</svg>`;
     const vs = rows.map(r => r.v), lo = st[3] ? 0 : Math.min(...vs), hi = Math.max(...vs);
     $('#vrLegend').innerHTML = `<span>${esc(fmt(S.stat, lo))}</span><span class="sw">${RAMP.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>${esc(fmt(S.stat, hi))}</span>`;
 
@@ -119,6 +119,9 @@
       V.ui.tile(T('Visitor nights'), compact(g('nights', y))) +
       cmp(T('Average stay, in nights'), nf(g('stay', y), 1), esc(T('Puerto Rico: {v}', { v: nf(isl('stay'), 1) }))) +
       cmp(T('Spending per overnight visitor per day'), '$' + nf(g('day', y)), esc(T('Puerto Rico: {v}', { v: '$' + nf(isl('day')) })));
+    const what = proj ? T('{y} projection', { y }) : T('{y} estimate', { y });
+    V.ui.cite($('#vrCite'), T('How to cite this region.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.', { r: name(r), what, date: V.ui.citeDate(R.read) }), '#regions',
+      r.id === 'reg-mar' ? T('It covers the estimate by region only. The East study below has its own figures and its own citation.') : '');
     $('#vrSplit').innerHTML = V.ui.split(C, y, 'visitor_spend_total', true);
 
     /* what each part of the estimate rests on */

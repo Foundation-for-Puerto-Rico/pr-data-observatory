@@ -652,6 +652,7 @@ map.on('click', e => {
   if ($('#lyProt').checked && S.prot) featuresAt(S.prot, e.latlng, () => true, 2).forEach(f => sections.push(protPopup(f.properties, false)));
   if ($('#lyLanduse').checked && S.landuse) featuresAt(S.landuse, e.latlng, f => !['water', 'road'].includes(f.properties.group) && luShown(f.properties), 1).forEach(f => sections.push(landusePopup(f.properties, false)));
   if (S.soil && $('#lySoil').checked) sections.push(...soilAt(e.latlng));   // js/soil.js
+  if (window.elevationAt && $('#lyContours').checked) sections.push(...elevationAt(e.latlng));
   if (window.slopeAt && $('#lySlope').checked) sections.push(...slopeAt(e.latlng));   // js/terrain.js
   if (window.landcoverAt && $('#lyLandcover').checked) sections.push(...landcoverAt(e.latlng));   // js/landcover.js
   if (window.landcoverChangeAt && $('#lyLandcoverChange').checked) sections.push(...landcoverChangeAt(e.latlng));
@@ -793,7 +794,7 @@ $('#lySoil').onchange = guarded(async e => { $('#soilLegend').style.display = e.
 $('#lySlide').onchange = guarded(async e => { $('#slideLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await soilLoad(); slideOn(); } else if (typeof slideOff === 'function') slideOff(); });
 // Slope and Contour lines: js/terrain.js, loaded on first use (GIS tools step 2; docs/slope.md)
 let terrP = null;
-const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=4')]).catch(e => { terrP = null; throw e; }));
+const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=5')]).catch(e => { terrP = null; throw e; }));
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 // Land cover: js/landcover.js, loaded on first use (GeoAI sources step B; docs/land-cover.md)
 let lcLoadP = null;

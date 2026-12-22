@@ -44,7 +44,9 @@ ranges of spending, so 2026 beside 2025 can look like a fall that did not happen
 airlines report them the same way every month.
 
 **How to cite.** The line under the headline figures (`#veCite`) names the model, the year chosen and if it is a projection, the day the model was read (`read`
-in the data file) and the public address, `https://observatory.foundationpr.org/visitor-economy.html`. It says "draft" while the Knowledge Area is in review:
+in the data file) and the public address, `https://observatory.foundationpr.org/visitor-economy.html`. Section 4 has two
+more: one for the region selected (`#vrCite`, the estimate by region) and one for the East study (`#veRegCite`), because the East has two sets of figures and a
+reader must know which one was used. Each has a button that copies it. They say "draft" while the Knowledge Area is in review:
 remove that word, there and in the Sources note, when the review ends.
 
 ## What is published, and what is not
@@ -149,7 +151,7 @@ averages standing in for regional data until those are found. The page shows wha
 | Group | Split among the regions by | Basis |
 |---|---|---|
 | Hotels and endorsed lodging | Endorsed rooms (`gold_prtc_hotels`, latest inventory) | Model data |
-| Non-endorsed lodging | Rooms of the non-endorsed places (`dim_non_endorsed_hotels`) | Model data |
+| Non-endorsed lodging | Room counts of the non-endorsed places (`dim_non_endorsed_hotels`): placeholders, not real counts | Assumption |
 | Short-term rentals | Seasonal housing units, ACS 2020-2024 | Proxy |
 | With family or friends | Residents, ACS 2020-2024 | Proxy |
 | Cruise passengers in transit | All in the Metro region | Assumption |
@@ -160,7 +162,7 @@ averages standing in for regional data until those are found. The page shows wha
   without Mona and Desecheo). The measure behind a share (a region's rooms) is not published, and no room count of any place.
 - **How the file is made.** `python visitor_economy.py` reads `ve_regions_yoy` with the other tables. Until the semantic model carries that table, run the
   notebook's calculation outside Fabric and pass its rows: `python visitor_economy.py --regions-rows rows.json`. The outline needs `shapely`.
-- **Still missing by region.** Rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
+- **Still missing by region.** Real room counts of the non-endorsed places; rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
   room rates and the part of non-resident guests; cruise passengers by port. Each one replaces a proxy or an island average.
 - **The East has two sets of figures.** The East study (`ve_region_yoy`) has its own length of stay and non-resident share and counts day visitors. The regional
   estimate uses the island's averages. Spending is close in both; visitors are not. The page keeps the study inside section 4.
