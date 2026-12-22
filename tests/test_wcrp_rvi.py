@@ -386,7 +386,7 @@ class Page(unittest.TestCase):
             self.assertRegex(m.group(2), r"^<h[2-4]>.*</h[2-4]>$", "a summary is a heading")
             self.assertRegex(m.group(1), r'id="\w+"', "a link can open it")
         ids = re.findall(r'<details\b[^>]*id="(\w+)"', self.html)
-        self.assertEqual(sorted(ids), sorted(["socialAbout", "socialNotes", "ceAbout", "care", "method", "compare", "sources"]))
+        self.assertEqual(sorted(ids), sorted(["crp", "socialAbout", "socialNotes", "ceAbout", "care", "method", "compare", "sources"]))
 
     def test_one_legend_for_the_levels_in_the_maps_colours(self):
         key = re.search(r'<div class="wm-key".*?</div>\s*</div>', self.html, re.S).group(0)

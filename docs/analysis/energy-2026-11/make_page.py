@@ -75,6 +75,7 @@ JS = [   # the strings of site/js/energy_page.js
     ("Line chart: average residential price of electricity in Puerto Rico and the United States, every month from {a} to {b}: {pr} and {us} cents per kWh in the last month.",
      "Gráfico de líneas: el precio residencial promedio de la electricidad en Puerto Rico y en Estados Unidos, cada mes de {a} a {b}: {pr} y {us} centavos por kWh en el último mes."),
     ("Puerto Rico (the utility)", "Puerto Rico (la empresa eléctrica)"), ("United States", "Estados Unidos"),
+    ("Month", "Mes"), ("Year", "Año"),   # the shared charts' tables (js/core/charts.js)
     ("Transmission lines inside FEMA flood hazard areas, as drawn on the map (simplified)", "Líneas de transmisión dentro de las zonas de riesgo de inundación de FEMA, como se dibujan en el mapa (simplificadas)"),
     ("Voltage", "Voltaje"), ("Km mapped", "Km mapeados"), ("Km in the 1% flood area", "Km en la zona de inundación del 1 %"), ("Share", "Proporción"), ("Km in coastal V zones", "Km en zonas costeras V"),
     ("{n} of the {all} plants with an operating generator ({mw} of {allmw} MW) stand inside the 1% flood area. The largest:",
@@ -184,7 +185,9 @@ def build():
     km38 = D["lines_km"]["38"]
     heat = (ROOT / "site" / "broadband.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 113   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
+    I18N_V = 114   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join
@@ -204,7 +207,8 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/broadband.css?v={ver("css/broadband.css")}">
-<link rel="stylesheet" href="css/energy.css?v=4">
+<link rel="stylesheet" href="css/energy.css?v=5">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="energy"></script>
@@ -322,7 +326,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/energy_page.js?v=3"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/energy_page.js?v=4"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

@@ -1,0 +1,127 @@
+// Join only actions from the community's own plan. Load on demand.
+(() => {
+  const box = document.getElementById('crp'), body = document.getElementById('crpBody');
+  const lang = I18N.lang === 'es' ? 'es' : 'en';
+  const t = (es, en) => lang === 'es' ? es : en;
+  const find = id => body.querySelector('#' + id);
+  const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const key = c => c.geoid + ':' + c.comunidad;
+  const unique = a => [...new Set(a)].sort((a,b) => a.localeCompare(b,lang));
+  document.getElementById('crpTitle').textContent = t('Explorar acciones de los CRP y descargar datos', 'Explore CRP actions and download data');
+  let loading = false;
+  async function open() {
+    if (!box.open || loading) return;
+    loading = true;
+    body.textContent = t('Cargando planes…','Loading plans…');
+    try {
+      const [,doc,geo] = await Promise.all([W.coreP, fetchJson('data/plan_items.json'), fetchJson('data/wcrp_poligonos.geojson')]);
+      render(doc,geo);
+    } catch (error) {
+      console.error(error);
+      loading = false;
+      body.textContent = t('Cierre y vuelva a abrir para reintentar.', 'Close and reopen to retry.');
+    }
+  }
+  box.addEventListener('toggle',open);
+  open();
+
+  function download(name, rows, ids) {
+    return saveFile({
+      name: name + '.csv', rows: rows,
+      from: ['wcrp.geojson', 'wcrp_poligonos.geojson', ...ids],
+      note: t('Datos de planificación. Ejecución y fondos pendientes de validación.', 'Planning data. Implementation and funding await validation.')
+    }).catch(() => {
+      find('crpCount').textContent = t('No se pudo descargar. Inténtelo de nuevo.', 'Download failed. Please retry.');
+    });
+  }
+
+  function render(doc,geo) {
+    const outlines = new Map(geo.features.map(f => [key(f.properties),f.properties]));
+    const communities = W.comm.features.map(f => f.properties);
+    const plans = new Map(doc.plans.filter(p => p.kind === 'community_resilience').map(p => [p.id,p]));
+    const owners = new Map();
+    const profiles = communities.map(c => {
+      const ids = doc.by_wcrp_community.find(b => b.municipio === c.geoid && b.comunidad === c.comunidad)?.plans.filter(id => plans.has(id)) || [];
+      ids.forEach(id => owners.set(id,c));
+      return {c,ids,g:outlines.get(key(c))};
+    });
+    const rows = doc.items.filter(r => owners.has(r.plan));
+    const domains = {
+      environment:t('Ambiente','Environment'), hazards:t('Amenazas','Hazards'), education:t('Educación','Education'),
+      communities:t('Comunidad','Community'), housing:t('Vivienda','Housing'), economy:t('Economía','Economy'),
+      infrastructure:t('Infraestructura','Infrastructure'), 'infrastructure.mobility':t('Movilidad','Mobility'),
+      'infrastructure.energy':t('Energía','Energy'), health:t('Salud','Health')
+    };
+    const status = r => doc.vocab.statuses[r.status][lang];
+    const opts = (list,label = x => x) => list.map(x => `<option value="${esc(x)}">${esc(label(x))}</option>`).join('');
+    const all = `<option value="">${t('Todos','All')}</option>`, allF = `<option value="">${t('Todas','All')}</option>`;   // Comunidad is feminine
+    body.innerHTML = `
+      <p>${t('Catálogo de acciones','Action catalog')} · ${esc(doc.built)} · <b>${owners.size} CRP</b> · ${rows.length} ${t('acciones','actions')}</p>
+      <p>${t('Los planes describen intenciones. La ejecución y los fondos quedan por verificar. Las extracciones con IA pendientes de revisión humana se cotejaron automáticamente con la página citada.','Plans describe intentions. Implementation and funding remain unverified. AI extractions awaiting human review were checked automatically against the cited page.')}</p>
+      <div class="crp-grid">
+        <label>${t('Municipio','Municipality')}<select id="crpM">${all}${opts(unique(communities.map(c=>c.municipio)))}</select></label>
+        <label>${t('Comunidad','Community')}<select id="crpC"></select></label>
+        <label>${t('Tema','Topic')}<select id="crpD">${all}${opts(unique(rows.flatMap(r=>r.domains)),x=>domains[x]||x)}</select></label>
+        <label>${t('Según el plan','In the plan')}<select id="crpS">${all}${opts(unique(rows.map(r=>r.status)),x=>doc.vocab.statuses[x][lang])}</select></label>
+      </div>
+      <div class="crp-tools"><label>${t('Buscar en acciones','Search actions')} <input id="crpQ" type="search"></label>
+      <button id="crpReset">${t('Limpiar filtros','Clear filters')}</button></div>
+      <div id="crpProfile"></div>
+      <div class="crp-tools"><strong id="crpCount" role="status"></strong>
+      <button id="crpExport">${t('Seguimiento filtrado','Filtered tracker')} CSV</button>
+      <button id="crpInventory">${t('Inventario completo','Full inventory')} CSV</button></div>
+      <p>${t('El inventario incluye todas las comunidades geográficas. Los campos de seguimiento se dejan en blanco para validación. No sume costos de distintos planes.','The inventory includes all geographic communities. Tracking fields are blank for validation. Do not add costs across plans.')}</p>
+      <div id="crpList"></div><button id="crpMore">${t('Ver más','Show more')}</button>`;
+    const m=find('crpM'), csel=find('crpC'), d=find('crpD'), s=find('crpS'), q=find('crpQ');
+    let filtered, limit;
+    function options() {
+      csel.innerHTML = allF + opts(communities.filter(c=>!m.value || c.municipio===m.value).map(key), x=>x.split(':').slice(1).join(':'));
+      refresh();
+    }
+    function refresh() {
+      const selected = profiles.filter(({c})=>(!m.value || m.value===c.municipio) && (!csel.value || key(c)===csel.value));
+      const ids = new Set(selected.flatMap(p=>p.ids));
+      const term = norm(q.value.trim());
+      filtered = rows.filter(r=>ids.has(r.plan) && (!d.value || r.domains.includes(d.value)) && (!s.value || s.value===r.status) &&
+        norm([r.title_es,r.title_en,r.text,r.category,r.lead,r.code,r.printed_code].join(' ')).includes(term));
+      const count = selected.filter(p=>p.g).length;
+      const matches = new Set(filtered.map(r=>r.plan)).size;
+      find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')} · ${selected.length} &nbsp; | &nbsp; ${t('Polígonos aproximados','Approximate boundaries')} · ${count} &nbsp; | &nbsp; ${t('Planes indexados','Indexed plans')} · ${ids.size}</p>`;
+      if (selected.length===1) {
+        const {c,g} = selected[0];
+        find('crpProfile').innerHTML += `<h3>${esc(c.comunidad)} · ${esc(c.municipio)}</h3>
+          <p>${esc(c.subrecipiente || '')} · ${c.estado==='plan_aprobado'?t('Plan aprobado','Plan approved'):t('Plan en proceso','Plan in progress')}</p>
+          <p>${g ? esc(g.fuente) : t('Sin polígono disponible','Boundary unavailable')}</p>
+          ${[...ids].map(id=>`<a target="_blank" rel="noopener" href="${esc(plans.get(id).url)}">${esc(plans.get(id).short[lang])} ↗</a>`).join(' ')}`;
+      }
+      find('crpCount').textContent = !ids.size ? t('Sin acciones indexadas para esta selección.','No actions indexed for this selection.') :
+        filtered.length + (filtered.length===1?t(' acción en ',' action in '):t(' acciones en ',' actions in ')) + matches + ' CRP';
+      find('crpExport').disabled = !filtered.length;
+      limit=10;
+      list();
+    }
+    function list() {
+      find('crpList').innerHTML = filtered.slice(0,limit).map(r=>{
+        const c=owners.get(r.plan);
+        return `<details><summary>${esc(r['title_'+lang])}<small>${esc(c.comunidad)} · ${esc(c.municipio)} · ${esc(status(r))} · ${esc(r.status_as_of || plans.get(r.plan).date)}</small></summary>
+          <p lang="es">${esc(r.text)}</p>
+          ${[[t('Responsable','Lead'),r.lead],[t('Plazo','Timeframe'),r.timeframe],[t('Costo','Cost'),r.cost_as_stated],[t('Financiamiento citado','Funding mentioned'),r.funding_as_stated]].filter(x=>x[1]).map(([k,v])=>`<p><b>${k}</b> · ${esc(String(v))}</p>`).join('')}
+          <a target="_blank" rel="noopener" href="${esc(r.source)}">PDF · ${esc(r.printed_code || r.code)} · p. ${r.page} ↗</a> · ${r.reviewed?t('Revisada','Reviewed'):t('Pendiente de cotejo humano','Awaiting human review')}</details>`;
+      }).join('');
+      find('crpMore').hidden = filtered.length<=limit;
+    }
+    m.onchange=options;
+    csel.onchange=d.onchange=s.onchange=q.oninput=refresh;
+    find('crpReset').onclick=()=>{m.value=d.value=s.value=q.value=''; options();};
+    find('crpMore').onclick=()=>{limit+=10;list();};
+    find('crpInventory').onclick=()=>download('WCRP-inventario',[
+      ['geoid','municipio','comunidad','estado_lista_FPR','subrecipiente','poligono_aprox','fuente_limite','error_estimado_m','planes_indexados','acciones_indexadas','id_vivienda','limite_oficial_url','fecha_validacion'],
+      ...profiles.map(({c,g,ids})=>[c.geoid,c.municipio,c.comunidad,c.estado,c.subrecipiente,g?'sí':'no',g?.fuente,g?.error_estimado_m,ids.join('|'),rows.filter(r=>ids.includes(r.plan)).length,'','',''])
+    ], [...owners.keys()]);
+    find('crpExport').onclick=()=>download('WCRP-acciones',[
+      ['id','municipio','comunidad','accion_es','action_en','temas','estado_plan','fecha_plan','responsable_plan','plazo_plan','costo_citado','fondos_citados','fuente','pagina','revision_humana','estado_ejecucion','fondos_confirmados_usd','indicador','unidad','linea_base','fecha_base','meta','valor_actual','fecha_medicion','evidencia','entidad_validadora','fecha_validacion'],
+      ...filtered.map(r=>[r.id,owners.get(r.plan).municipio,owners.get(r.plan).comunidad,r.title_es,r.title_en,r.domains.join('|'),r.status,plans.get(r.plan).date,r.lead,r.timeframe,r.cost_as_stated,r.funding_as_stated,r.source,r.page,r.reviewed?'sí':'pendiente',...Array(12).fill('')])
+    ], unique(filtered.map(r=>r.plan)));
+    options();
+  }
+})();

@@ -92,6 +92,31 @@ function marching(h, N, step) {
   }
   return out;
 }
+// Samples live on their canvas and are released with the Leaflet tile.
+let tintElevation = false;
+const elevationColors = [0x167d78, 0x78b588, 0xede19b, 0xd49254, 0x894746];
+function paintElevation(cx, h) {
+  const pixels = cx.createImageData(256, 256), d = pixels.data;
+  for (let i = 0; i < h.length; i++) {
+    const m = h[i], p = i * 4;
+    if (!(m > 0)) continue;
+    const color = elevationColors[m < 100 ? 0 : m < 300 ? 1 : m < 600 ? 2 : m < 900 ? 3 : 4];
+    d[p] = color >> 16; d[p + 1] = (color >> 8) & 255; d[p + 2] = color & 255; d[p + 3] = 145;
+  }
+  cx.putImageData(pixels, 0, 0);
+}
+function sampleElevation(layer, point, z) {
+  const x = Math.floor(point.x), y = Math.floor(point.y);
+  const tile = layer._tiles[Math.floor(x / 256) + ':' + Math.floor(y / 256) + ':' + z];
+  const m = tile && tile.el.samples && tile.el.samples[(y % 256) * 256 + x % 256];
+  return m > 0 ? Math.round(m) : null;
+}
+function elevationAt(ll) {
+  const z = Math.min(TERRAIN_MAX_Z, Math.round(map.getZoom()));
+  if (!contourLayer || z < 9 || !map.hasLayer(contourLayer)) return [];
+  const m = sampleElevation(contourLayer, map.project(ll, z), z);
+  return m === null ? [] : [`<div class="pop-sec"><b>${esc(T('Approximate elevation'))}</b> · ${m || '&lt;1'} m<br><small>AWS Terrain Tiles · USGS 3DEP</small></div>`];
+}
 const ContourLayer = L.GridLayer.extend({
   createTile(coords, done) {
     const tile = document.createElement('canvas'), ratio = Math.min(2, window.devicePixelRatio || 1);
@@ -99,7 +124,13 @@ const ContourLayer = L.GridLayer.extend({
     const img = new Image(); img.crossOrigin = 'anonymous';
     img.onload = () => {
       try {
-        const step = contourStep(coords.z), segs = marching(heights(img), 256, step), cx = tile.getContext('2d');
+        const step = contourStep(coords.z), segs = marching(tile.samples = heights(img), 256, step), cx = tile.getContext('2d');
+        if (tintElevation) {
+          const fill = document.createElement('canvas');
+          fill.width = fill.height = 256;
+          paintElevation(fill.getContext('2d'), tile.samples);
+          cx.drawImage(fill, 0, 0, tile.width, tile.height);
+        }
         cx.scale(ratio, ratio); cx.lineCap = 'round';
         for (const major of [false, true]) {
           cx.beginPath();
@@ -127,6 +158,15 @@ function contourLegend() {
     : `<div class="legend-title">${esc(T('Contour lines'))}</div><div class="row"><span class="sw line" style="border-top:1px solid rgba(92,51,20,.6)"></span>${esc(T('Every {m} m of height at this zoom', { m: step }))}</div>`
       + `<div class="row"><span class="sw line" style="border-top:2px solid rgba(92,51,20,.85)"></span>${esc(T('Every {m} m (thicker)', { m: step * 5 }))}</div>`
       + `<div class="note">${esc(T('Drawn in your browser from the terrain tiles of the 3D view (USGS 3DEP elevation in Puerto Rico). Zoom in for closer lines.'))}</div>`;
+  if (z < 9) return;
+  $('#contourLegend').insertAdjacentHTML('beforeend', `<label><input type="checkbox" id="elevationTint" ${tintElevation ? 'checked' : ''}> ${esc(T('Color by elevation (m)'))}</label>
+    <div id="elevationScale" ${tintElevation ? '' : 'hidden'}>${elevationColors.map((color, i) => `<div class="row"><span class="sw" style="background:#${color.toString(16)}"></span>${['&gt;0 – &lt;100','100 – &lt;300','300 – &lt;600','600 – &lt;900','≥900'][i]} m</div>`).join('')}</div>
+    <div class="note">${esc(T('Click for approximate elevation. Only heights above zero are shown. Values vary with zoom.'))}</div>`);
+  $('#elevationTint').onchange = e => {
+    tintElevation = e.target.checked;
+    $('#elevationScale').hidden = !tintElevation;
+    contourLayer.redraw();
+  };
 }
 // ── Watersheds (watersheds.py; GIS tools step 3, docs/watersheds.md) ─────────
 // The USGS subwatersheds (HUC-12) as outlines, and the main streams (5 km² or more of drainage) wider for larger rivers. The pop-up names the subwatershed
@@ -168,4 +208,4 @@ function shedAt(ll) {
   return [`<div class="pop-sec"><b>${esc(T('Subwatershed'))}</b>: ${esc(p.name)} <small translate="no">HUC ${esc(p.huc12)}</small><br>${esc(T('Subbasin'))}: ${esc(p.basin)}<br>${esc(T('{km2} km², {n} residents (Census 2020)', { km2: fmt(p.km2, 1), n: fmt(p.residents, 0) }))}</div>`];
 }
 window.shedAt = shedAt; window.shedsOn = shedsOn; window.shedsOff = shedsOff;
-if (typeof module === 'object' && module.exports) module.exports = { marching, contourStep };
+if (typeof module === 'object' && module.exports) module.exports = { marching, contourStep, sampleElevation, paintElevation };
