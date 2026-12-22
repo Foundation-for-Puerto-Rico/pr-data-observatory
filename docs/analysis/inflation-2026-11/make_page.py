@@ -84,7 +84,7 @@ def bills(D):
 
 JS = [
     ("The data could not be loaded ({error}). Check your connection and reload.", "No se pudieron cargar los datos ({error}). Verifique su conexión y vuelva a cargar la página."),
-    ("Projection", "Proyección"), ("Puerto Rico", "Puerto Rico"), ("United States", "Estados Unidos"), ("projected", "proyectado"),
+    ("Puerto Rico", "Puerto Rico"), ("United States", "Estados Unidos"), ("80% band", "banda de 80 %"), ("95% band", "banda de 95 %"), ("Month", "Mes"),
     ("Line chart: 12-month inflation in Puerto Rico and the United States from {from} to {to}, then the projection to {end} with bands. Latest: Puerto Rico {pr}, United States {us}.",
      "Gráfico de líneas: inflación de 12 meses en Puerto Rico y en Estados Unidos desde {from} hasta {to}, y luego la proyección hasta {end} con bandas. Lo más reciente: Puerto Rico {pr}, Estados Unidos {us}."),
     ("Bar chart: average inflation of each calendar year in Puerto Rico and the United States; lighter bars are projected, with their 80% range",
@@ -130,6 +130,8 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "inflation.json").read_text(encoding="utf-8"))
     L, h, P = D["latest"], D["headline"], D["projection"]
     bt, ar, pw, inc, co = D["backtest"], D["ardl"], D["power"], D["income"], D["cola"]
@@ -171,10 +173,11 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=2">
-<link rel="stylesheet" href="css/inflation.css?v=4">
+<link rel="stylesheet" href="css/inflation.css?v=5">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=76" data-page="inflation"></script>
+<script src="js/i18n.js?v=77" data-page="inflation"></script>
 </head>
 <body class="research">
 <a class="skip" href="#headline">{t("Skip to the content", "Ir al contenido")}</a>
@@ -218,7 +221,6 @@ def build():
       <button type="button" class="btn" id="inCsv"><span class="ms-icon" aria-hidden="true">download</span>{t("Download CSV", "Descargar CSV")}</button>
     </div>
     <div class="card pm-chart"><div id="inMain"></div>
-      <div class="pm-legend"><span><i class="in-key" style="background:#2A2E2E"></i>{t("Puerto Rico (DTRH)", "Puerto Rico (DTRH)")}</span><span><i class="in-key" style="background:#205D7B"></i>{t("United States (BLS CPI-U)", "Estados Unidos (CPI-U del BLS)")}</span><span><i class="in-key in-dash"></i>{t("projected", "proyectado")}</span><span><i class="in-key in-band"></i>{t("80% and 95% bands", "bandas de 80 % y 95 %")}</span></div>
     </div>
     <p class="pm-small">{t(f"12-month change of the consumer price index, by month: Puerto Rico from January 2000 to {men(lpr)}, the United States to {men(lus)}. BLS did not publish October 2025, so the US rate for October 2026 is not shown. The bands are how far this method's forecasts have missed in the past (see The projection).", f"Cambio de 12 meses del índice de precios al consumidor, por mes: Puerto Rico desde enero de 2000 hasta {mes(lpr)}, Estados Unidos hasta {mes(lus)}. El BLS no publicó octubre de 2025, así que la tasa de EE. UU. de octubre de 2026 no aparece. Las bandas muestran cuánto han fallado en el pasado los pronósticos de este método (vea La proyección).")}</p>
     <div class="note"><b>{t("In short.", "En resumen.")}</b> {t(f"For most of the last 25 years Puerto Rico's measured inflation ran below the US rate: on average {p_en(h['avg2007']['pr'], 2)} a year against {p_en(h['avg2007']['us'], 2)} since the end of 2006. The two move together, because Puerto Rico uses the dollar, shares the Federal Reserve's policy and imports most of what it consumes. In {above} of the last 12 months, Puerto Rico's rate was the higher one, led by transportation ({p_en(tr['pr_yoy'])} over 12 months).", f"Durante la mayor parte de los últimos 25 años, la inflación medida de Puerto Rico estuvo por debajo de la de EE. UU.: en promedio {p_es(h['avg2007']['pr'], 2)} al año frente a {p_es(h['avg2007']['us'], 2)} desde finales de 2006. Las dos se mueven juntas, porque Puerto Rico usa el dólar, comparte la política de la Reserva Federal e importa la mayor parte de lo que consume. En {above} de los últimos 12 meses, la tasa de Puerto Rico fue la más alta, impulsada por la transportación ({p_es(tr['pr_yoy'])} en 12 meses).")}</div>
@@ -235,8 +237,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">pie_chart</span>{t("2 · What drives it", "2 · Qué la mueve")}</h2>
     <p class="pm-p">{t(f"The 8 major groups of each index. Since January 2020, housing prices rose {p_en(ho['pr_since2020'])} in Puerto Rico and {p_en(ho['us_since2020'])} in the United States; food, {p_en(fo['pr_since2020'])} and {p_en(fo['us_since2020'])}. Housing is where the two indexes differ most, and also where they measure most differently: the US index gives rent and the rent-equivalent of owned homes about a third of its weight.", f"Los 8 grupos principales de cada índice. Desde enero de 2020, los precios del alojamiento subieron {p_es(ho['pr_since2020'])} en Puerto Rico y {p_es(ho['us_since2020'])} en Estados Unidos; los alimentos, {p_es(fo['pr_since2020'])} y {p_es(fo['us_since2020'])}. El alojamiento es donde los dos índices difieren más, y también donde miden de forma más distinta: el índice de EE. UU. le da al alquiler y al alquiler equivalente de la vivienda propia cerca de un tercio de su peso.")}</p>
     <div class="card pm-tablebox" id="inGroups"></div>
-    <div class="card pm-chart"><div id="inGroupBars"></div>
-      <div class="pm-legend"><span><i class="in-key" style="background:#2A2E2E"></i>{t("Puerto Rico", "Puerto Rico")}</span><span><i class="in-key" style="background:#205D7B"></i>{t("United States", "Estados Unidos")}</span></div></div>
+    <div class="card pm-chart"><div id="inGroupBars"></div></div>
     <p class="pm-small">{t(f"The weights are the shares of spending in DTRH's basket (survey of 2000-01, the base of December 2006 = 100). The US groups are BLS's major groups of the CPI-U; their names match DTRH's, their contents are close but not identical. US 12-month changes are to {men(D['groups'][0]['us_yoy_month'])}.", f"Los pesos son las proporciones del gasto en la canasta del DTRH (encuesta de 2000-01, la base de diciembre de 2006 = 100). Los grupos de EE. UU. son los grupos principales del CPI-U del BLS; sus nombres coinciden con los del DTRH y su contenido es parecido, pero no idéntico. Los cambios de 12 meses de EE. UU. son a {mes(D['groups'][0]['us_yoy_month'])}.")}</p>
   </section>
 
@@ -307,7 +308,9 @@ def build():
 <script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
-<script src="js/inflation.js?v=2"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/inflation.js?v=4"></script>
 <script src="js/chatboot.js?v=71"></script>
 </body>
 </html>

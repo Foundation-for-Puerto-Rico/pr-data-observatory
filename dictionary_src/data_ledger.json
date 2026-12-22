@@ -352,10 +352,10 @@
   },
   "catalog.json": {
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-21",
-   "versions": 529,
+   "last_updated": "2026-12-22",
+   "versions": 531,
    "kind": "documentation",
-   "hash": "j86713c5fb8abf95a",
+   "hash": "je37f249a023b7c38",
    "bytes": 38335,
    "records": null,
    "fields": null,
@@ -391,7 +391,7 @@
   },
   "catalog_index.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 160,
    "kind": "documentation",
    "hash": "jbd7529a6f4eea012",
@@ -597,7 +597,7 @@
   },
   "credits.json": {
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 31,
    "kind": "documentation",
    "hash": "jc640cfe141f49f95",
@@ -745,7 +745,7 @@
   },
   "dictionary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 395,
    "kind": "documentation",
    "hash": "j5b9cb5cc1f2fafcf",
@@ -1044,7 +1044,7 @@
   },
   "dictionary_list.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 301,
    "kind": "documentation",
    "hash": "ja1daae043fa72737",
@@ -1057,7 +1057,7 @@
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 150,
    "kind": "documentation",
    "hash": "j11630466caabf771",
@@ -1070,7 +1070,7 @@
   },
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 220,
    "kind": "documentation",
    "hash": "jaa0e6d5ab47b6035",
@@ -1096,10 +1096,10 @@
   },
   "drought_series.json": {
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-08",
-   "versions": 5,
+   "last_updated": "2026-12-22",
+   "versions": 6,
    "kind": "data",
-   "hash": "j8cb5fb82b4bd7bb0",
+   "hash": "j7fb696d30c070ffa",
    "bytes": 25058,
    "records": 2133,
    "fields": 3,
@@ -2013,7 +2013,7 @@
   },
   "licences.json": {
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 10,
    "kind": "documentation",
    "hash": "j181301a371b7940a",
@@ -2327,7 +2327,7 @@
   },
   "plan_items.json": {
    "first_published": "2026-12-19",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 3,
    "kind": "data",
    "hash": "j91aeb962aa876b69",
@@ -3084,10 +3084,10 @@
   },
   "transit_reach.json": {
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-21",
-   "versions": 28,
+   "last_updated": "2026-12-22",
+   "versions": 29,
    "kind": "data",
-   "hash": "ja4d7a3e23d1ea77d",
+   "hash": "j4b007e54ff1351fe",
    "bytes": 74760,
    "records": 979,
    "fields": 28,
@@ -3096,15 +3096,15 @@
   },
   "transit_routes.geojson": {
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-19",
-   "versions": 21,
+   "last_updated": "2026-12-22",
+   "versions": 22,
    "kind": "data",
-   "hash": "j7176d61ef20362c4",
-   "bytes": 708599,
+   "hash": "jca04914620d76242",
+   "bytes": 707447,
    "records": 169,
    "fields": 17,
    "values": 2308,
-   "vertices": 30761
+   "vertices": 30707
   },
   "transit_supply.json": {
    "first_published": "2026-10-09",
@@ -3336,7 +3336,7 @@
   },
   "wanted.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 101,
    "kind": "documentation",
    "hash": "ja0c47cf0fff29ed0",
@@ -4025,7 +4025,16 @@
   {
    "date": "2026-12-21",
    "files": 283,
-   "bytes": 180249601,
+   "bytes": 177956803,
+   "records": 11836399,
+   "fields": 3578,
+   "values": 16617748,
+   "items": 1555
+  },
+  {
+   "date": "2026-12-22",
+   "files": 283,
+   "bytes": 180248449,
    "records": 11837445,
    "fields": 3578,
    "values": 16658791,

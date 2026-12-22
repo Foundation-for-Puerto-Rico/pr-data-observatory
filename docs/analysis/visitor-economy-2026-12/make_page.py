@@ -40,7 +40,15 @@ JS = [
     ("Other spending, per visitor per day", "Otros gastos, por visitante por día"), ("Total spending, per visitor per day", "Gasto total, por visitante por día"), ("Visitor spending", "Gasto de los visitantes"),
     # tiles and controls
     ("projection", "proyección"), ("Year", "Año"),
-    # how to cite the figures of the year chosen
+    # how to cite the figures of the year chosen: the island, one region, the East study
+    ("How to cite this region.", "Cómo citar esta región."), ("How to cite the East study.", "Cómo citar el estudio del Este."),
+    ("Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.",
+     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estimado por región turística, {r}, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
+    ("Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what} (draft), model results of {date}. PR Data Observatory.",
+     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estudio del Este, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
+    ("It covers the estimate by region only. The East study below has its own figures and its own citation.", "Cubre solo el estimado por región. El estudio del Este, más abajo, tiene sus propias cifras y su propia cita."),
+    ("It covers the figures of the East study only, not the estimate by region.", "Cubre solo las cifras del estudio del Este, no el estimado por región."),
+    ("Copy the citation", "Copiar la cita"), ("Citation copied.", "Cita copiada."), ("This browser did not allow the copy: select the text instead.", "Este navegador no permitió copiar: seleccione el texto."),
     ("How to cite these figures.", "Cómo citar estas cifras."), ("{y} projection", "proyección de {y}"), ("{y} estimate", "estimado de {y}"),
     ("Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.",
      "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
@@ -144,7 +152,7 @@ def build():
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 74   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 75   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
@@ -165,7 +173,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/visitor_economy.css?v=12">
+<link rel="stylesheet" href="css/visitor_economy.css?v=13">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -257,6 +265,7 @@ def build():
     <h3 class="ve-h3 vr-h" id="vrTitle" data-t="skip" aria-live="polite"></h3>
     <p class="pm-small" id="vrMunis" data-t="skip"></p>
     <div class="ve-tiles vr-tiles" id="vrTiles" data-t="skip"></div>
+    <div class="note ve-cite" id="vrCite" data-t="skip"></div>
     <div class="card ve-card"><h3>{t("Who spends in the region", "Quiénes gastan en la región")}</h3><p class="pm-small">{t("Each group's part of the visitor spending in the region.", "La parte de cada grupo en el gasto de los visitantes en la región.")}</p><div id="vrSplit" data-t="skip"></div></div>
     <h3 class="ve-h3" style="margin-top:16px">{t("What the estimate rests on", "En qué se basa el estimado")}</h3>
     <p class="pm-small">{t("For each group: what it spends in the region, the region's part of what that group spends in Puerto Rico, and the measure the model splits the island's figure by. A proxy takes the place of data that do not exist yet by region.", "Para cada grupo: lo que gasta en la región, la parte de la región en lo que ese grupo gasta en Puerto Rico, y la medida con la que el modelo reparte la cifra de la isla. Un indicador sustituto ocupa el lugar de datos que todavía no existen por región.")}</p>
@@ -269,6 +278,7 @@ def build():
       <p class="pm-p">{t("A separate study of the East, the 15 municipios of the Eastern Region, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Un estudio aparte del Este, los 15 municipios de la Región Este, que son los mismos de la región turística Porta del Mar. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
       <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
+      <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
       <div class="ve-grid2">
         <div class="card ve-card"><h3>{t("Who spends in the East", "Quiénes gastan en el Este")}</h3><p class="pm-small">{t("Each group's part of the visitor spending in the East.", "La parte de cada grupo en el gasto de los visitantes en el Este.")}</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>{t("The East's part of the island, by group", "La parte del Este en la isla, por grupo")}</h3><p class="pm-small">{t("Of what each group spends in Puerto Rico, the part spent in the East.", "De lo que cada grupo gasta en Puerto Rico, la parte que se gasta en el Este.")}</p><div id="veRegShare" data-t="skip"></div></div>
@@ -346,9 +356,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=6"></script>
+<script src="js/visitor_economy.js?v=7"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=2"></script>
+<script src="js/visitor_regions.js?v=3"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

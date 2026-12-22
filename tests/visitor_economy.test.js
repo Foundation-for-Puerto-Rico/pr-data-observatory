@@ -65,7 +65,7 @@ test('no figure of the model is compared with the year before, and the page says
     assert.doesNotMatch(js, /signed\((?!v, d = 1\))|\bchange\(|from \{y\}|\+y - 1/, f + ' shows no change between years');
   }
   assert.match(fs.readFileSync(path.join(SITE, 'js', 'visitor_economy.js'), 'utf8'), /https:\/\/observatory\.foundationpr\.org\/visitor-economy\.html/);
-  assert.match(html, /id="veCite"/);
+  for (const id of ['veCite', 'vrCite', 'veRegCite']) assert.match(html, new RegExp(`id="${id}"`), id + ': the island, the region selected and the East study each have a citation');
   assert.match(D.read, /^\d{4}-\d{2}-\d{2}$/, 'the citation gives the day the model was read');
   assert.ok(html.includes('https://observatory.foundationpr.org/visitor-economy.html'), 'the Sources note gives the public address');
 });
