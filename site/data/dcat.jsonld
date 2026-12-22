@@ -777,6 +777,48 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_notices",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_notices",
+     "title": {
+      "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer",
+      "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa"
+     },
+     "description": {
+      "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer. 40 records and 8 fields.",
+      "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa. 40 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_notices.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 8429,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_water",
      "@type": "dcat:Dataset",
      "identifier": "beach_water",
@@ -4314,8 +4356,8 @@
       ]
      },
      "issued": "2026-10-12",
-     "modified": "2026-12-08",
-     "version": "5",
+     "modified": "2026-12-22",
+     "version": "6",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2026",
@@ -4333,7 +4375,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/health_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 24016,
+       "byteSize": 24045,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11891,6 +11933,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The DRNA's own inventory of protected natural areas, the PACAT inventory brought up to September 2024: the areas the DRNA manages are updated, the others are as PACAT left them in 2018. It replaces the 2018 records that PAD-US carries. Its federal refuges and forests are left out, because PAD-US has them from the federal agencies."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "DRNA — Notices of the beach monitoring program (Notificaciones Ambientales, Programa de Monitoría de Playas y Notificación Pública)"
+   },
+   "publisherName": "Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA), Programa de Monitoría de Playas y Notificación Pública",
+   "page": "https://www.drna.pr.gov/cat/programas-y-proyectos/monitoria-de-playas/notificaciones-ambientales/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated. Public notices on DRNA's website; the program's page and the notices read on 2026-12-22 give no terms of use"
+    },
+    "page": "https://www.drna.pr.gov/programas-y-proyectos/monitoria-de-playas/programa-de-monitoria-de-playas/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "DRNA's beach monitoring program takes the samples and writes the notice. The observatory copies, from the page of each notice, the date it was posted, the days of the samples it reports and the beaches it names. Nothing is corrected: a row that does not match the sampling point of its station code is kept as written and marked."
     }
    }
   },
