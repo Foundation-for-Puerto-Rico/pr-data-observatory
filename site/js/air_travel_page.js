@@ -15,7 +15,8 @@
   // a count of passengers with its noun: Spanish says "millones de pasajeros"
   const pax = (v) => v != null && isFinite(v) && Math.abs(v) >= 1e6 ? tr('{v} million passengers', { v: fmt(v / 1e6, 1) }) : tr('{v} passengers', { v: fmt(v) });
   const big = (v) => v == null || !isFinite(v) ? '—' : Math.abs(v) >= 1e6 ? tr('{v} million', { v: fmt(v / 1e6, 1) }) : fmt(v);
-  const compact = (v) => new Intl.NumberFormat(loc(), { notation: 'compact', maximumFractionDigits: 1 }).format(v);
+  // an axis number in short form: 8M, 100k (Spanish puts a no-break space before the letter, which the axis would split; it is dropped)
+  const compact = (v) => new Intl.NumberFormat(loc(), { notation: 'compact', maximumFractionDigits: 1 }).format(v).replace(/\s/g, '');
   const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const monthName = (ym) => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 15).toLocaleDateString(loc(), { month: 'long', year: 'numeric' });
   const REGION = { mainland: 'United States (mainland)', usvi: 'US Virgin Islands', caribbean: 'Rest of the Caribbean', latin: 'Latin America', canada: 'Canada', europe: 'Europe', other: 'Other countries' };
@@ -55,13 +56,7 @@
   }
   /** Passengers on each side over the seats on each side, in percent (null without seats). */
   const filled = (pax, seats) => seats > 0 ? 100 * pax / seats : null;
-  /** A round top for an axis over the largest value: 1, 2 or 5 times a power of ten. */
-  function niceTop(m) {
-    if (!(m > 0)) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p;
-    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
-  }
-  root.AirTravelPage = { sum12, byYear, routeRows, filled, niceTop, REGION };
+  root.AirTravelPage = { sum12, byYear, routeRows, filled, REGION };
   if (!doc || !$('#atTrend')) return;
 
   let D, R, S = { ap: 'ALL', view: 'y12', rap: 'ALL', year: null, region: 'all', all: false };
@@ -91,47 +86,22 @@
       : tr('From {m0} to {m1}, {i} flew into Puerto Rico from outside the island and {o} flew out: {c} fewer than in the 12 months before. The busiest full year on record was {y}, with {t} both ways.', p);
   }
 
-  /** A line chart: labels on the x axis (every n-th shown), series [{cls, values, name}], values formatted by f. */
-  function lineChart(el, title, labels, series, every, f, aria) {
-    const W = 720, H = 300, L = 54, Rm = 14, Tp = 14, B = 30, all = series.flatMap(s => s.values).filter(v => v != null);
-    const lo = Math.min(0, ...all), hi = niceTop(Math.max(...all) * 1.02), x = (k) => L + (W - L - Rm) * k / Math.max(1, labels.length - 1), y = (v) => Tp + (H - Tp - B) * (1 - (v - lo) / (hi - lo));
-    const ticks = []; for (let i = 0; i <= 4; i++) ticks.push(lo + (hi - lo) * i / 4);
-    const path = (vals) => { let d = '', pen = false; vals.forEach((v, k) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(v).toFixed(1); pen = true; }); return d; };
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${lo < 0 ? `<line x1="${L}" x2="${W - Rm}" y1="${y(0)}" y2="${y(0)}" class="at-zero"/>` : ''}
-      ${labels.map((l, k) => k % every ? '' : `<text class="tick" x="${x(k)}" y="${H - 8}" text-anchor="middle">${esc_(l)}</text>`).join('')}
-      ${series.map(s => `<path class="${s.cls}" d="${path(s.values)}"/>`).join('')}</svg>
-      <p class="hc-key">${series.map(s => `<span><i class="${s.cls}-k"></i>${esc_(s.name)}</span>`).join('')}</p>`;
-  }
-  /** Bars by year, side by side for each series; negative values go below the zero line. */
-  function barChart(el, title, years, series, f, aria) {
-    const W = 720, H = 280, L = 54, Rm = 10, Tp = 14, B = 30, all = series.flatMap(s => s.values);
-    const top = niceTop(Math.max(0, ...all)), bot = Math.min(0, ...all) < 0 ? -niceTop(-Math.min(...all)) : 0;
-    const y = (v) => Tp + (H - Tp - B) * (top - v) / (top - bot), slot = (W - L - Rm) / years.length, bw = Math.max(1, slot * 0.8 / series.length);
-    const ticks = []; for (let i = 0; i <= 4; i++) ticks.push(bot + (top - bot) * i / 4);
-    const every = years.length > 24 ? 5 : years.length > 12 ? 2 : 1;
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${series.map((s, j) => s.values.map((v, k) => `<rect class="${s.cls}${v < 0 ? ' neg' : ''}" x="${(L + slot * k + slot * 0.1 + bw * j).toFixed(1)}" y="${Math.min(y(v), y(0)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.abs(y(v) - y(0)).toFixed(1)}"><title>${esc_(s.name + ', ' + years[k] + ': ' + f(v))}</title></rect>`).join('')).join('')}
-      <line x1="${L}" x2="${W - Rm}" y1="${y(0)}" y2="${y(0)}" class="at-zero"/>
-      ${years.map((yr, k) => (years.length - 1 - k) % every ? '' : `<text class="tick" x="${(L + slot * (k + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join('')}</svg>
-      <p class="hc-key">${series.map(s => `<span><i class="${s.cls}-k"></i>${esc_(s.name)}</span>`).join('')}</p>`;
-  }
+  // The charts are the shared ones (js/core/charts.js; docs/visualization.md): a tooltip and the arrow keys read each period, and each chart keeps its numbers in a table and a CSV.
+  const CSV = { name: 'air-travel.csv', from: ['air_travel.json'] };
+  const chart = (type, el, spec) => root.Core.charts[type](el, Object.assign({ csv: CSV }, spec));
   const full = (rows) => rows.filter(r => r.months === 12);
 
   function renderTrend() {
     const s = D.monthly[S.ap], ap = D.airports.find(a => a.code === S.ap), where = ap ? apName(ap) : tr('Puerto Rico, every airport');
     const y12 = S.view === 'y12', k0 = y12 ? 11 : 0, months = D.months.slice(k0);
     const v = (a) => y12 ? months.map((_, j) => sum12(a, j + k0)) : a.slice(k0);
-    const labels = months.map(m => m.slice(0, 4)), every = 12 * 5, first = labels.findIndex(l => +l % 5 === 0);
-    const lab = labels.map((l, k) => (k - first) % every === 0 && k >= first ? l : '');
-    const series = [{ cls: 'at-in', values: v(s.in), name: tr('Arriving from outside Puerto Rico') }, { cls: 'at-out', values: v(s.out), name: tr('Leaving for outside Puerto Rico') }];
-    if (s.island.some(x => x > 0)) series.push({ cls: 'at-isl', values: v(s.island), name: tr('Flights within Puerto Rico') });
-    lineChart($('#atTrend'), y12 ? tr('{where}: passengers in the 12 months to each month', { where }) : tr('{where}: passengers each month', { where }),
-      lab.map(x => x || ''), series, 1, compact, tr('Passengers arriving and leaving by air, {a} to {b}', { a: monthName(D.months[0]), b: monthName(D.latest) }));
-    // the x labels: only years ending in 0 or 5 are kept (lab is '' elsewhere)
-    $('#atTrend').querySelectorAll('svg text.tick[text-anchor="middle"]').forEach(t => { if (!t.textContent) t.remove(); });
+    const series = [{ role: 'pr', values: v(s.in), name: tr('Arriving from outside Puerto Rico') }, { color: 'var(--ch-5)', values: v(s.out), name: tr('Leaving for outside Puerto Rico') }];
+    if (s.island.some(x => x > 0)) series.push({ role: 'ref', values: v(s.island), name: tr('Flights within Puerto Rico') });
+    chart('line', $('#atTrend'), { title: y12 ? tr('{where}: passengers in the 12 months to each month', { where }) : tr('{where}: passengers each month', { where }),
+      aria: tr('Passengers arriving and leaving by air, {a} to {b}', { a: monthName(D.months[0]), b: monthName(D.latest) }), labels: months, series,
+      // the axis prints January of years ending in 0 or 5; the tooltip and the table name the month
+      tick: (m) => m.endsWith('-01') && +m.slice(0, 4) % 5 === 0, short: (m) => m.slice(0, 4), tip: (k) => monthName(months[k]),
+      head: y12 ? tr('12 months to') : tr('Month'), format: (v) => fmt(v), axis: compact });
     const yrs = byYear(D.months, s.in).map((r, k) => ({ year: r.year, months: r.months, in: r.value, out: byYear(D.months, s.out)[k].value, isl: byYear(D.months, s.island)[k].value }));
     $('#atRead').textContent = ap && ap.first > D.months[0] ? tr('The first passengers of {code} in the data are of {m}.', { code: ap.code, m: monthName(ap.first) }) : '';
     $('#atYears').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc_(tr('{where}: passengers by year', { where }))}</caption><thead><tr><th scope="col">${esc_(tr('Year'))}</th><th scope="col" class="num">${esc_(tr('Arriving'))}</th><th scope="col" class="num">${esc_(tr('Leaving'))}</th><th scope="col" class="num">${esc_(tr('Arriving minus leaving'))}</th><th scope="col" class="num">${esc_(tr('Within Puerto Rico'))}</th></tr></thead><tbody>${
@@ -140,10 +110,9 @@
 
   function renderNet() {
     const a = D.monthly.ALL, ins = full(byYear(D.months, a.in)), outs = full(byYear(D.months, a.out)), years = ins.map(r => r.year), net = ins.map((r, k) => r.value - outs[k].value);
-    barChart($('#atNet'), tr('Passengers arriving minus passengers leaving, each full year, {a} to {b}', { a: years[0], b: years[years.length - 1] }), years,
-      [{ cls: 'at-net', values: net, name: tr('Arriving minus leaving') }], (v) => (v > 0 ? '+' : '') + compact(v), tr('Arriving minus leaving by year'));
-    // the key: one colour for each sign of the bar (rect.at-net and rect.at-net.neg)
-    $('#atNet .hc-key').innerHTML = [['at-in-k', tr('More passengers arriving than leaving')], ['at-out-k', tr('More passengers leaving than arriving')]].map(([c, n]) => `<span><i class="${c}"></i>${esc_(n)}</span>`).join('');
+    chart('bar', $('#atNet'), { title: tr('Passengers arriving minus passengers leaving, each full year, {a} to {b}', { a: years[0], b: years[years.length - 1] }), aria: tr('Arriving minus leaving by year'),
+      labels: years.map(String), series: [{ role: 'pr', values: net, name: tr('Arriving minus leaving') }], head: tr('Year'),
+      format: (v) => (v > 0 ? '+' : '') + fmt(v), axis: (v) => (v > 0 ? '+' : '') + compact(v) });
     const neg = net.filter(v => v < 0).length, k = net.length - 1;
     $('#atNetRead').textContent = tr('In {n} of the {t} full years, more passengers left Puerto Rico by air than arrived. In {y}, the difference was {v}.', { n: neg, t: net.length, y: years[k], v: (net[k] > 0 ? '+' : '') + fmt(net[k]) });
   }
@@ -152,7 +121,8 @@
     const a = D.monthly.ALL, ys = full(byYear(D.months, a.seats_in)), years = ys.map(r => r.year);
     const get = (key) => { const m = new Map(byYear(D.months, a[key]).map(r => [r.year, r.value])); return years.map(y => m.get(y)); };
     const seats = years.map((_, k) => get('seats_in')[k] + get('seats_out')[k]), pax = years.map((_, k) => get('in')[k] + get('out')[k]);
-    barChart($('#atSeats'), tr('Seats on flights to and from Puerto Rico, each full year'), years, [{ cls: 'at-seat', values: seats, name: tr('Seats') }, { cls: 'at-in', values: pax, name: tr('Passengers') }], compact, tr('Seats and passengers by year'));
+    chart('bar', $('#atSeats'), { title: tr('Seats on flights to and from Puerto Rico, each full year'), aria: tr('Seats and passengers by year'), labels: years.map(String),
+      series: [{ color: 'var(--ch-ref)', values: seats, name: tr('Seats') }, { role: 'pr', values: pax, name: tr('Passengers') }], head: tr('Year'), format: (v) => fmt(v), axis: compact });
     const fl = years.map((_, k) => filled(pax[k], seats[k])), k = years.length - 1, best = fl.reduce((p, v, j) => (v > fl[p] ? j : p), 0);
     $('#atSeatsRead').textContent = tr('In {y}, {f} of the seats were filled; the highest share was {b} in {yb}.', { y: years[k], f: pct(fl[k]), b: pct(fl[best]), yb: years[best] });
     $('#atSeatsTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc_(tr('Seats, passengers and the share of seats filled by year'))}</caption><thead><tr><th scope="col">${esc_(tr('Year'))}</th><th scope="col" class="num">${esc_(tr('Seats'))}</th><th scope="col" class="num">${esc_(tr('Passengers'))}</th><th scope="col" class="num">${esc_(tr('Seats filled'))}</th><th scope="col" class="num">${esc_(tr('Flights'))}</th></tr></thead><tbody>${
@@ -161,8 +131,8 @@
 
   function renderCargo() {
     const a = D.monthly.ALL, ci = full(byYear(D.months, a.cargo_in)), co = full(byYear(D.months, a.cargo_out)), years = ci.map(r => r.year), mlb = (v) => v / 1e6;
-    barChart($('#atCargo'), tr('Freight and mail by air, millions of pounds, each full year'), years,
-      [{ cls: 'at-in', values: ci.map(r => mlb(r.value)), name: tr('Arriving') }, { cls: 'at-out', values: co.map(r => mlb(r.value)), name: tr('Leaving') }], (v) => fmt(v, 0), tr('Freight and mail by year'));
+    chart('bar', $('#atCargo'), { title: tr('Freight and mail by air, millions of pounds, each full year'), aria: tr('Freight and mail by year'), labels: years.map(String),
+      series: [{ role: 'pr', values: ci.map(r => mlb(r.value)), name: tr('Arriving') }, { color: 'var(--ch-5)', values: co.map(r => mlb(r.value)), name: tr('Leaving') }], head: tr('Year'), format: (v) => fmt(v, 1), axis: (v) => fmt(v, 0) });
     const k = years.length - 1;
     $('#atCargoRead').textContent = tr('In {y}, {i} million pounds of freight and mail arrived by air and {o} million left: about {t} metric tons both ways.', { y: years[k], i: fmt(mlb(ci[k].value), 0), o: fmt(mlb(co[k].value), 0), t: fmt((ci[k].value + co[k].value) * 0.45359237 / 1000, 0) });
   }
