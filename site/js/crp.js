@@ -19,7 +19,7 @@
     } catch (error) {
       console.error(error);
       loading = false;
-      body.textContent = t('Cierra y vuelve a abrir para reintentar.', 'Close and reopen to retry.');
+      body.textContent = t('Cierre y vuelva a abrir para reintentar.', 'Close and reopen to retry.');
     }
   }
   box.addEventListener('toggle',open);
@@ -31,7 +31,7 @@
       from: ['wcrp.geojson', 'wcrp_poligonos.geojson', ...ids],
       note: t('Datos de planificación. Ejecución y fondos pendientes de validación.', 'Planning data. Implementation and funding await validation.')
     }).catch(() => {
-      find('crpCount').textContent = t('No se pudo descargar. Inténtalo de nuevo.', 'Download failed. Please retry.');
+      find('crpCount').textContent = t('No se pudo descargar. Inténtelo de nuevo.', 'Download failed. Please retry.');
     });
   }
 
@@ -54,7 +54,7 @@
     };
     const status = r => doc.vocab.statuses[r.status][lang];
     const opts = (list,label = x => x) => list.map(x => `<option value="${esc(x)}">${esc(label(x))}</option>`).join('');
-    const all = `<option value="">${t('Todos','All')}</option>`;
+    const all = `<option value="">${t('Todos','All')}</option>`, allF = `<option value="">${t('Todas','All')}</option>`;   // Comunidad is feminine
     body.innerHTML = `
       <p>${t('Catálogo de acciones','Action catalog')} · ${esc(doc.built)} · <b>${owners.size} CRP</b> · ${rows.length} ${t('acciones','actions')}</p>
       <p>${t('Los planes describen intenciones. La ejecución y los fondos quedan por verificar. Las extracciones con IA pendientes de revisión humana se cotejaron automáticamente con la página citada.','Plans describe intentions. Implementation and funding remain unverified. AI extractions awaiting human review were checked automatically against the cited page.')}</p>
@@ -70,12 +70,12 @@
       <div class="crp-tools"><strong id="crpCount" role="status"></strong>
       <button id="crpExport">${t('Seguimiento filtrado','Filtered tracker')} CSV</button>
       <button id="crpInventory">${t('Inventario completo','Full inventory')} CSV</button></div>
-      <p>${t('El inventario incluye todas las comunidades geográficas. Los campos de seguimiento se dejan en blanco para validación. No sumes costos de distintos planes.','The inventory includes all geographic communities. Tracking fields are blank for validation. Do not add costs across plans.')}</p>
+      <p>${t('El inventario incluye todas las comunidades geográficas. Los campos de seguimiento se dejan en blanco para validación. No sume costos de distintos planes.','The inventory includes all geographic communities. Tracking fields are blank for validation. Do not add costs across plans.')}</p>
       <div id="crpList"></div><button id="crpMore">${t('Ver más','Show more')}</button>`;
     const m=find('crpM'), csel=find('crpC'), d=find('crpD'), s=find('crpS'), q=find('crpQ');
     let filtered, limit;
     function options() {
-      csel.innerHTML = all + opts(communities.filter(c=>!m.value || c.municipio===m.value).map(key), x=>x.split(':').slice(1).join(':'));
+      csel.innerHTML = allF + opts(communities.filter(c=>!m.value || c.municipio===m.value).map(key), x=>x.split(':').slice(1).join(':'));
       refresh();
     }
     function refresh() {
@@ -83,7 +83,7 @@
       const ids = new Set(selected.flatMap(p=>p.ids));
       const term = norm(q.value.trim());
       filtered = rows.filter(r=>ids.has(r.plan) && (!d.value || r.domains.includes(d.value)) && (!s.value || s.value===r.status) &&
-        norm([r.title_es,r.title_en,r.text,r.category,r.lead,r.code].join(' ')).includes(term));
+        norm([r.title_es,r.title_en,r.text,r.category,r.lead,r.code,r.printed_code].join(' ')).includes(term));
       const count = selected.filter(p=>p.g).length;
       const matches = new Set(filtered.map(r=>r.plan)).size;
       find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')} · ${selected.length} &nbsp; | &nbsp; ${t('Polígonos aproximados','Approximate boundaries')} · ${count} &nbsp; | &nbsp; ${t('Planes indexados','Indexed plans')} · ${ids.size}</p>`;
@@ -106,7 +106,7 @@
         return `<details><summary>${esc(r['title_'+lang])}<small>${esc(c.comunidad)} · ${esc(c.municipio)} · ${esc(status(r))} · ${esc(r.status_as_of || plans.get(r.plan).date)}</small></summary>
           <p lang="es">${esc(r.text)}</p>
           ${[[t('Responsable','Lead'),r.lead],[t('Plazo','Timeframe'),r.timeframe],[t('Costo','Cost'),r.cost_as_stated],[t('Financiamiento citado','Funding mentioned'),r.funding_as_stated]].filter(x=>x[1]).map(([k,v])=>`<p><b>${k}</b> · ${esc(String(v))}</p>`).join('')}
-          <a target="_blank" rel="noopener" href="${esc(r.source)}">PDF · ${esc(r.code)} · p. ${r.page} ↗</a> · ${r.reviewed?t('Revisada','Reviewed'):t('Pendiente de cotejo humano','Awaiting human review')}</details>`;
+          <a target="_blank" rel="noopener" href="${esc(r.source)}">PDF · ${esc(r.printed_code || r.code)} · p. ${r.page} ↗</a> · ${r.reviewed?t('Revisada','Reviewed'):t('Pendiente de cotejo humano','Awaiting human review')}</details>`;
       }).join('');
       find('crpMore').hidden = filtered.length<=limit;
     }
