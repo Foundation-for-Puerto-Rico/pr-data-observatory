@@ -19,10 +19,31 @@ One point for each of the 35 places where Puerto Rico's beach monitoring program
 | `highest` | The highest result in the period |
 | `above` | Results above 70 colonies per 100 mL |
 | `unquantified` | Results the laboratory reported with no number (left out when there are none) |
+| `by_year` | The point's results, results above 70 and highest result in each calendar year since 2020 (added 2026-12-22) |
 
 The file's `vintage` and `as_of` are the date of the newest sample. `notes.period` gives the period, `notes.left_out` the 14 sampling points of the source with no result in the period (their last samples are from 2012, 2015 and 2017).
 
 In the period the file has 2,008 results; 390 were above 70.
+
+### Each year since 2020
+
+`by_year` goes back to 2020, the first year in which every result of the source has a number. The 35 points of the file have 5,431 results from 2020 to 2025 (`notes.history`):
+
+| Year | Results | Above 70 |
+|---|---|---|
+| 2020 | 584 | 70 |
+| 2021 | 908 | 79 |
+| 2022 | 981 | 187 |
+| 2023 | 950 | 154 |
+| 2024 | 1,035 | 201 |
+| 2025 | 973 | 189 |
+
+Read the years with care:
+
+- **A year with fewer results was sampled less.** 2020 has about 40% fewer results than the later years. Fewer results above 70 in 2020 do not show that the water was cleaner.
+- **The count of results above 70 depends on when and how often the program sampled**, and the program may sample again after a high result. The file does not say that the water got worse or better.
+- **Read the lowest and the highest values in the file with care.** From 2020 to 2025 the lowest value in the file is 10 (3,279 results) and the highest is 24,196 (nine results); the method named by the source for all 5,431 is "Enterolert Test Kit Procedure". The source does not say whether these are the limits of what the test can count, so a result at either value may stand for "that much or less" or "that much or more". The source does not flag them. This does not change the count above 70.
+- The history adds no point. The point's own `results`, `above` and `highest` are still those of the period (2024 and 2025).
 
 ## The value of 70
 
@@ -52,7 +73,7 @@ Checked on 2026-12-14: 49 sampling points; 14,049 enterococci results from 2008-
 
 - **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory. Checked again on 2026-12-21: the site answers, and its application page (`/ords/beacon2/r/beacon_apex/beacon2/`) says "This application is currently unavailable at this time." Still blocked; no way around was tried.
 - **DRNA's own notices** are not in this file. Since 2026-12-22 they are copied in `beach_notices.json` (docs/beach-notices.md), and the pop-up of the layer shows the newest one beside the past samples.
-- **Years before 2024.** The source has results since 2008, but 3,123 of the older ones have no number (the laboratory reported only "below" or "above" what it could count). They need the laboratory's limits to be read well, and are not in this file. Looked at again on 2026-12-21, in the copy downloaded on 2026-12-14: all 3,123 are from 2008 to 2019, and every result of 2020 to 2023 (3,423 results) has a number. The file could therefore go back to 2020 with no result left unread; the years before 2020 still need the laboratory's limits, which are in another profile of the portal. Neither was built on 2026-12-21, because the portal answered that day with a certificate that did not match its name, and the build does not skip that check.
+- **Years before 2020.** The source has results since 2008, but 3,123 of those from 2008 to 2019 have no number (the laboratory reported only "below" or "above" what it could count, or nothing), and it has no result from 2013 or 2014. They need the laboratory's limits to be read well, which are in another profile of the portal, and are not in this file. 2020 to 2023 were added on 2026-12-22 as `by_year`: on 2026-12-21 the portal had answered with a certificate that did not match its name, and the build does not skip that check; on 2026-12-22 it answered correctly, with the same 14,049 results as on 2026-12-14.
 - **Samples after 2025-12-16.** Checked on 2026-12-21: the Water Quality Portal returns no enterococci result of `PR_BEACH_WQX` dated 2025-12-17 or later. The file is therefore rebuilt by hand, not on a schedule (`refresh/sources.json`, `wqp_pr_beach`): a scheduled rebuild would find nothing new. Check again each quarter.
 
 ## Where it is

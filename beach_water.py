@@ -25,6 +25,11 @@ What this file is not (docs/beach-water.md):
 - A result with no number (reported only as below or above what the laboratory can count) is counted in
   ``unquantified`` and never as below the value.
 
+Each point also carries ``by_year``: the same counts for each calendar year since 2020 in which the point has
+a result. 2020 is the first year in which every result of the source has a number; from 2008 to 2019 more
+than 3,000 do not, and those years are not read. The history adds no point: a point with no result in the
+period stays out, whatever it has in earlier years.
+
     python beach_water.py            build from the cache (downloads when missing)
     python beach_water.py --refresh  download again
     python beach_water.py --check    compare the published file with the cache; writes nothing
@@ -47,6 +52,7 @@ PAGE = "https://www.waterqualitydata.us/"
 BAV = 70          # colonies per 100 mL: the program's Beach Action Value for enterococci
 BAV_URL = "https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica"
 YEARS_KEPT = 2    # calendar years, counted back from the year of the newest sample
+HISTORY_FROM = 2020   # by_year starts here: the first year in which every result of the source has a number
 FLOOR = 20        # 35 sampling points had a result in 2024-2025
 UNITS = {"cfu/100mL", "#/100mL", "MPN/100mL"}   # all are counts per 100 mL
 log = hs.log
@@ -81,6 +87,19 @@ def number(s):
         return None
 
 
+def yearly(year, values):
+    """One calendar year of a point. A count that is zero because nothing was counted is left out."""
+    nums = [v for v in values if v is not None]
+    row = {"year": year, "results": len(values), "above": sum(1 for v in nums if v > BAV)}
+    if nums:
+        row["highest"] = max(nums)
+    else:
+        del row["above"]      # no result of the year has a number: how many were above is not known
+    if len(nums) < len(values):
+        row["unquantified"] = len(values) - len(nums)
+    return row
+
+
 def compute(stations, results, M):
     st = {r["MonitoringLocationIdentifier"]: r for r in csv.DictReader(io.StringIO(stations))}
     rows = [r for r in csv.DictReader(io.StringIO(results)) if r["CharacteristicName"] == "Enterococcus" and r["ActivityStartDate"]]
@@ -89,16 +108,23 @@ def compute(stations, results, M):
     newest = max(r["ActivityStartDate"] for r in rows)
     first_year = int(newest[:4]) - YEARS_KEPT + 1
     start = f"{first_year}-01-01"
-    by, older = {}, set()
+    by, older, hist = {}, set(), {}
     for r in rows:
         k = r["MonitoringLocationIdentifier"]
-        if r["ActivityStartDate"] < start:
+        day, year = r["ActivityStartDate"], int(r["ActivityStartDate"][:4])
+        if day < start and year < HISTORY_FROM:
             older.add(k)
             continue
         unit = r["ResultMeasure/MeasureUnitCode"]
-        if number(r["ResultMeasureValue"]) is not None and unit not in UNITS:
+        v = number(r["ResultMeasureValue"])
+        if v is not None and unit not in UNITS:
             raise SystemExit(f"beach_water: a result in a unit the build does not know: {unit!r}")
-        by.setdefault(k, []).append((r["ActivityStartDate"], number(r["ResultMeasureValue"])))
+        if year >= HISTORY_FROM:
+            hist.setdefault(k, {}).setdefault(year, []).append(v)
+        if day < start:
+            older.add(k)
+            continue
+        by.setdefault(k, []).append((day, v))
     feats, left_out = [], sorted(older - set(by))
     for k, rs in by.items():
         s = st.get(k)
@@ -117,14 +143,31 @@ def compute(stations, results, M):
         name = " ".join(s["MonitoringLocationName"].split())
         feats.append(fac.feature(lon, lat, name, "Beach water sampling point", geoid, M, wqp=k, results=len(rs), first=rs[0][0], last=last_day,
                                  last_value=max(last_vals) if last_vals else None, highest=max(vals) if vals else None,
-                                 above=sum(1 for v in vals if v > BAV), unquantified=len(rs) - len(vals) or None))
+                                 above=sum(1 for v in vals if v > BAV), unquantified=len(rs) - len(vals) or None,
+                                 by_year=[yearly(y, vs) for y, vs in sorted(hist.get(k, {}).items())] or None))
     feats.sort(key=lambda f: f["properties"]["wqp"])
     p = [f["properties"] for f in feats]
     notes = {"points": len(p), "municipios": len({x["geoid"] for x in p}), "results": sum(x["results"] for x in p), "above": sum(x["above"] for x in p),
              "period": [start, newest], "years": sorted({int(start[:4]), int(newest[:4])}), "action_value": BAV, "action_value_unit": "colonies per 100 mL", "action_value_source": BAV_URL,
-             "left_out": left_out,
+             "left_out": left_out, "history": history(p),
              "not_a_notice": "A record of past samples, not a notice about the water today. The newest sample is of the date in 'vintage'."}
     return feats, notes, newest
+
+
+def history(points):
+    """The yearly counts of the points of the file, added up. Not the island: only the points sampled in the period."""
+    years = {}
+    for x in points:
+        for r in x.get("by_year") or []:
+            t = years.setdefault(r["year"], {"year": r["year"], "points": 0, "results": 0, "above": None})
+            t["points"] += 1
+            t["results"] += r["results"]
+            if r.get("above") is not None:   # a point's year with no numeric result has no "above": it is unknown, not 0 (review of PR 344)
+                t["above"] = (t["above"] or 0) + r["above"]
+            if r.get("unquantified"):
+                t["unquantified"] = t.get("unquantified", 0) + r["unquantified"]
+    return {"from": HISTORY_FROM, "years": [years[y] for y in sorted(years)],
+            "note": "Counts of the points in this file only. A year with fewer results was sampled less. Fewer results above 70 in such a year do not show that the water was cleaner. A year with no numeric result has no count above 70 (null), not 0."}
 
 
 def build(refresh=False, check=False):

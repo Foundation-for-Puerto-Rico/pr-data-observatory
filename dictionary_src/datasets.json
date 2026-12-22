@@ -9660,7 +9660,7 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
+   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. Each point also has 'by_year': its results, results above 70 and highest result in each calendar year since 2020, the first year in which every result of the source has a number (5,431 results from 2020 to 2025). A year with fewer results was sampled less. Fewer results above 70 in such a year do not show that the water was cleaner. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
   },
   {
    "id": "beach_notices",
