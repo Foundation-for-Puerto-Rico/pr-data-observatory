@@ -173,7 +173,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=3">
+<link rel="stylesheet" href="css/health_conditions.css?v=4">
 <link rel="stylesheet" href="css/visitor_economy.css?v=13">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=8">
