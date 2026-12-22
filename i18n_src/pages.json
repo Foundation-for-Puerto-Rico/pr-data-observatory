@@ -1266,12 +1266,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "reservoirs",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "reservoirs_page.js",
         "chatboot.js"
       ],

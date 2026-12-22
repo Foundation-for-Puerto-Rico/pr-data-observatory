@@ -168,7 +168,7 @@
         let a, b, x0;
         if (st) { x0 = mid(k) - bw / 2; if (v >= 0) { a = up; b = up += v; } else { a = dn; b = dn += v; } } else { x0 = L + slot * k + slot * 0.1 + (bw + (m > 1 ? 1 : 0)) * i; a = 0; b = v; }
         const top = Math.min(y(a), y(b)), h = Math.abs(y(a) - y(b));
-        marks += `<rect class="ch-bar${projected(spec, k) ? ' ch-proj' : ''}" ${sty} x="${fix(x0)}" y="${fix(top)}" width="${fix(bw)}" height="${fix(Math.max(h, v ? 0.5 : 0))}"/>`;
+        marks += `<rect class="ch-bar${projected(spec, k) ? ' ch-proj' : ''}${bw < 3 ? ' ch-thin' : ''}" ${sty} x="${fix(x0)}" y="${fix(top)}" width="${fix(bw)}" height="${fix(Math.max(h, v ? 0.5 : 0))}"/>`;
         if (!st && s.lo && s.hi && finite(s.lo[k]) && finite(s.hi[k])) { const cx = fix(x0 + bw / 2); marks += `<path class="ch-whisker" d="M${cx},${fix(y(s.hi[k]))}V${fix(y(s.lo[k]))}M${fix(cx - 3)},${fix(y(s.hi[k]))}h6M${fix(cx - 3)},${fix(y(s.lo[k]))}h6"/>`; }
         if (spec.values && !st && bw >= String(fmtOf(spec)(v)).length * 5.6) marks += `<text class="ch-val" x="${fix(x0 + bw / 2)}" y="${fix(v >= 0 ? top - 4 : top + h + 12)}" text-anchor="middle">${E(fmtOf(spec)(v))}</text>`;
       });

@@ -58,7 +58,10 @@ JS = [
     ("See it on the map", "Verlo en el mapa"), ("AAA's alert level for this reservoir", "Nivel de alerta de la AAA para este embalse"),
     ("{name}: daily level over the last {n} days, over its usual range for each week", "{name}: nivel diario de los últimos {n} días, sobre su rango usual de cada semana"),
     ("m above mean sea level", "m sobre el nivel medio del mar"), ("Daily level", "Nivel diario"),
-    ("Usual range for the week (10th to 90th percentile, 2011-2025)", "Rango usual de la semana (percentil 10 a 90, 2011-2025)"), ("Latest reading", "Lectura más reciente"),
+    ("Usual range for the week (10th to 90th percentile, 2011-2025)", "Rango usual de la semana (percentil 10 a 90, 2011-2025)"), ("Date", "Fecha"), ("Month", "Mes"),
+    ("Daily level and the usual range for the week (10th to 90th percentile, 2011-2025)", "Nivel diario y rango usual de la semana (percentil 10 a 90, 2011-2025)"),
+    ("Mean level of the month", "Nivel medio del mes"), ("Lowest 2011-2025", "Más bajo de 2011-2025"),
+    ("Below their usual level for the month", "Bajo su nivel usual para el mes"), ("No reservoir with data", "Ningún embalse con datos"),
     ("{v} m", "{v} m"), ("Usual: {a} to {b} m", "Usual: de {a} a {b} m"),
     ("{month} in every year since {y0}", "{month} de cada año desde {y0}"),
     ("{name}: mean level in {month} of each year since {y0}; the last dot is this month so far", "{name}: nivel promedio de {month} de cada año desde {y0}; el último punto es este mes hasta ahora"),
@@ -106,6 +109,8 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "reservoir_history.json").read_text(encoding="utf-8"))
     y0, y1 = D["years"]
     n, n_aaa = len(D["reservoirs"]), sum(r["aaa"] for r in D["reservoirs"])
@@ -113,7 +118,7 @@ def build():
     other = n - n_aaa
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 65   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 66   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "water", "water_drop", "arrow_downward", "arrow_upward", "check", "remove", "open_in_new", "show_chart", "history", "park", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>
@@ -132,7 +137,8 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
-<link rel="stylesheet" href="css/reservoirs.css?v=3">
+<link rel="stylesheet" href="css/reservoirs.css?v=4">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="reservoirs"></script>
@@ -225,7 +231,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/reservoirs_page.js?v=2"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/reservoirs_page.js?v=3"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
