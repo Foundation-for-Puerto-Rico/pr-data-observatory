@@ -1,0 +1,311 @@
+{
+ "about": "What a person adds to the extracted rows of the Yauco plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Plan de área para viviendas en zonas muy vulnerables",
+   "en": "Area plan for homes in highly vulnerable zones"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Inventario de estorbos públicos",
+   "en": "Inventory of derelict buildings"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Adquirir y reubicar 15 viviendas en la Comunidad Galarza",
+   "en": "Buy out and relocate 15 homes in Galarza"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Adquirir y reubicar 14 viviendas en Urb. Lucchetti",
+   "en": "Buy out and relocate 14 homes in Urb. Lucchetti"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Reubicar 14 familias del Sector El Pozo",
+   "en": "Relocate 14 families from El Pozo"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Reubicar 22 familias de la Calle Santo Domingo",
+   "en": "Relocate 22 families from Santo Domingo street"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Reubicar 40 familias del Sector Nueva Vida",
+   "en": "Relocate 40 families from Nueva Vida",
+   "barrios": [
+    "Susúa Baja"
+   ]
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Reubicar 8 familias de La Joya (Bo. Barinas) para un canal",
+   "en": "Relocate 8 families from La Joya (Barinas) for a channel",
+   "barrios": [
+    "Barina"
+   ]
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Cuartos seguros en viviendas vulnerables a vientos",
+   "en": "Safe rooms in homes vulnerable to high winds"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Modificar instalaciones críticas vulnerables",
+   "en": "Modify vulnerable critical facilities"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Generadores y placas solares en instalaciones críticas",
+   "en": "Generators and solar panels for critical facilities"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Charca de retención ecológica contra inundaciones",
+   "en": "Eco-friendly retention pond against flooding"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Proteger las cuencas hidrográficas",
+   "en": "Protect the watersheds"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Ampliar el plan de manejo de escorrentías",
+   "en": "Expand the runoff management plan"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Inventario de cuerpos de agua no registrados",
+   "en": "Inventory of unmapped waterways"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Canalizar la Quebrada Berrenchín",
+   "en": "Channel the Berrenchín stream",
+   "barrios": [
+    "Barina"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Ampliar el camino de Limas a San Rafael",
+   "en": "Widen the road from Limas to San Rafael"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Canalizar la quebrada de la Barriada Arturo Lluveras",
+   "en": "Channel the Arturo Lluveras stream"
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Canal pluvial entre la Avenida Barbosa y la PR-335",
+   "en": "Storm channel between Barbosa Avenue and PR-335"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Sistema pluvial subterráneo",
+   "en": "Underground storm drain"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Recogido de aguas pluviales en el centro urbano",
+   "en": "Storm drainage in the town center"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Canal de desagüe en la PR-127",
+   "en": "Drainage channel on PR-127"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Canal contra inundaciones en la PR-127",
+   "en": "Flood channel on PR-127"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Sistema pluvial subterráneo en la PR-335",
+   "en": "Underground storm drain on PR-335"
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Ampliar siete puentes y vados en la PR-335",
+   "en": "Widen seven bridges and fords on PR-335",
+   "barrios": [
+    "Barina"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Nuevo puente frente a Jardines de Monte Blanco",
+   "en": "New bridge at Jardines de Monte Blanco"
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Puente en la carretera PR-368",
+   "en": "Bridge on road PR-368"
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Puente Arturo Lluveras",
+   "en": "Arturo Lluveras bridge",
+   "barrios": [
+    "Susúa Baja"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Puente en El Rocío (Bo. Almácigo Bajo)",
+   "en": "Bridge in El Rocío (Almácigo Bajo)",
+   "barrios": [
+    "Almácigo Bajo"
+   ]
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Sistema pluvial en El Tortugo (Bo. Collores)",
+   "en": "Storm drains in El Tortugo (Collores)",
+   "barrios": [
+    "Collores"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Sustituir un vado por un puente en Olivari",
+   "en": "Replace a ford with a bridge in Olivari",
+   "barrios": [
+    "Ranchera",
+    "Rubias"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Muros de gaviones entre Rubias y Ranchera",
+   "en": "Gabion walls between Rubias and Ranchera",
+   "barrios": [
+    "Ranchera",
+    "Rubias"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Reconstruir dos puentes en Verde Abajo (Bo. Naranjo)",
+   "en": "Rebuild two bridges in Verde Abajo (Naranjo)",
+   "barrios": [
+    "Naranjo"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Reconstruir el puente de La Montaña (Bo. Río Prieto)",
+   "en": "Rebuild the La Montaña bridge (Río Prieto)",
+   "barrios": [
+    "Río Prieto"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Reconstruir el puente de El Burén (Bo. Sierra Alta)",
+   "en": "Rebuild the El Burén bridge (Sierra Alta)",
+   "barrios": [
+    "Sierra Alta"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Revestir un talud en la PR-128",
+   "en": "Line a slope on PR-128"
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Revestir un talud en la PR-375",
+   "en": "Line a slope on PR-375"
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Reconstruir el puente junto al Parque Diego Hernández Cotui",
+   "en": "Rebuild the bridge by the Diego Hernández Cotui park"
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Canal pluvial en Cerro Gordo (Bo. Caimito)",
+   "en": "Storm channel in Cerro Gordo (Caimito)",
+   "barrios": [
+    "Caimito"
+   ]
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Sistema de canales pluviales en la PR-128",
+   "en": "Storm channels on PR-128",
+   "barrios": [
+    "Algarrobo"
+   ]
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Sistema pluvial y gaviones en Paso Hondo (Bo. Quebradas)",
+   "en": "Storm drains and gabions in Paso Hondo (Quebradas)",
+   "barrios": [
+    "Quebradas"
+   ]
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Sistema pluvial en Los Gatos (Bo. Sierra Alta)",
+   "en": "Storm drains in Los Gatos (Sierra Alta)",
+   "barrios": [
+    "Sierra Alta"
+   ]
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Reconstruir el puente vado de El Cerro (Bo. Sierra Alta)",
+   "en": "Rebuild the El Cerro ford bridge (Sierra Alta)",
+   "barrios": [
+    "Sierra Alta"
+   ]
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Siete muros de contención en Mogote (Bo. Sierra Alta)",
+   "en": "Seven retaining walls in Mogote (Sierra Alta)",
+   "barrios": [
+    "Sierra Alta"
+   ]
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Mejoras a la represa de Yauco",
+   "en": "Improvements to the Yauco dam"
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Centros de acopio, cuartos seguros y centros de operaciones",
+   "en": "Supply centers, safe rooms and operations centers"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Plan de respuesta ante falla de la represa",
+   "en": "Response plan for a dam failure"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Actualizar los planes de manejo de emergencias",
+   "en": "Update the emergency management plans"
+  },
+  "ECP-1": {
+   "type": "program",
+   "es": "Programa de orientación a la comunidad",
+   "en": "Community outreach program"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Capacitar al personal municipal en desastres",
+   "en": "Train municipal staff for disasters"
+  }
+ }
+}

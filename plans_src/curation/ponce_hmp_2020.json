@@ -1,0 +1,278 @@
+{
+ "about": "What a person adds to the extracted rows of the Ponce plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Intervenir áreas propensas a deslizamientos",
+   "en": "Act on landslide-prone areas"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Inventario de puentes y vados",
+   "en": "Inventory of bridges and fords"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Plan para viviendas en zonas de alta vulnerabilidad",
+   "en": "Plan for homes in highly vulnerable zones"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Eliminar estorbos públicos",
+   "en": "Remove derelict buildings"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Registro estandarizado de eventos y daños",
+   "en": "Standard record of events and damage"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Rehabilitar viviendas para cumplir los códigos",
+   "en": "Rehabilitate homes to meet building codes"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Mejoras pluviales en el área urbana",
+   "en": "Storm drain improvements in the urban area"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Cuartos seguros en viviendas vulnerables a vientos",
+   "en": "Safe rooms in homes vulnerable to high winds"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Mejoras pluviales junto a la PR-1 cerca del aeropuerto Mercedita",
+   "en": "Storm drainage along PR-1 near Mercedita airport"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Plan de limpieza de obras pluviales y canales",
+   "en": "Cleaning plan for storm drains and channels"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Estabilizar taludes en caminos municipales",
+   "en": "Stabilize slopes on municipal roads"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Reubicar la Comunidad Las 40 (Bo. San Patricio)",
+   "en": "Relocate the Las 40 community (San Patricio)",
+   "barrios": [
+    "San Patricio"
+   ]
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Generadores en estaciones de bombeo",
+   "en": "Generators for pump stations"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Reducción de inundaciones y manejo de escorrentías",
+   "en": "Flood reduction and runoff management"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Mitigación en el Estadio Francisco Montaner",
+   "en": "Mitigation at the Francisco Montaner stadium"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Mitigación en San José, La Guancha y el Auditorio Pachín Vicens",
+   "en": "Mitigation in San José, La Guancha and the Pachín Vicens auditorium"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Refuerzo de estructuras (retrofit)",
+   "en": "Structural retrofit"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Mejoras al Parque Pasivo Enrique González",
+   "en": "Improvements to the Enrique González park"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Cisternas de agua de lluvia en Tibes, Teatro La Perla y otros",
+   "en": "Rainwater cisterns at Tibes, Teatro La Perla and others"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Tormenteras en la biblioteca, el teatro y el centro de convenciones",
+   "en": "Storm shutters for the library, theater and convention center"
+  },
+  "PP-16": {
+   "type": "action",
+   "es": "Iluminación resistente a viento y agua",
+   "en": "Wind- and water-resistant lighting"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Proteger las cuencas hidrográficas",
+   "en": "Protect the watersheds"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Ampliar el plan de manejo de escorrentías",
+   "en": "Expand the runoff management plan"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Inventario de cuerpos de agua no registrados",
+   "en": "Inventory of unmapped waterways"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Sembrar mangle rojo en la costa (proyecto piloto)",
+   "en": "Plant red mangroves on the coast (pilot)"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Acueducto para la zona rural norte",
+   "en": "Water system for the rural north"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Canalizar el antiguo cauce del Río Portugués",
+   "en": "Channel the old bed of the Portugués River"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Muro de tierra reforzada en el Río Pastillo",
+   "en": "Reinforced earth wall on the Pastillo River"
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Muro de gaviones en el canal de Mameyes y Tibes",
+   "en": "Gabion wall on the Mameyes and Tibes channel"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Alcantarilla de cajón en la Avenida Miramar",
+   "en": "Box culvert along Miramar Avenue"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Reconstruir la carretera PR-132 y reforzar taludes",
+   "en": "Rebuild road PR-132 and reinforce slopes"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Nueva carretera de cuatro carriles",
+   "en": "New four-lane road"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Muro de gaviones y limpieza del Río Canas",
+   "en": "Gabion wall and cleanup of the Canas River"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Reparar centros de depósito comunitarios",
+   "en": "Repair community storage centers"
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Rehabilitar los diques de Ponce",
+   "en": "Rehabilitate Ponce's levees"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Plan de respuesta ante falla de la Represa Portugués",
+   "en": "Response plan for a Portugués Dam failure"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Rutas de escape para tsunami, marejada y falla de represa",
+   "en": "Escape routes for tsunami, storm surge and dam failure"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Rótulos de rutas de escape",
+   "en": "Escape route signs"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Refugios para muchas personas",
+   "en": "Large shelters"
+  },
+  "SE-5": {
+   "type": "action",
+   "es": "Actualizar los planes de emergencia",
+   "en": "Update the emergency plans"
+  },
+  "SE-6": {
+   "type": "action",
+   "es": "Proteger instalaciones críticas",
+   "en": "Protect critical facilities"
+  },
+  "SE-7": {
+   "type": "action",
+   "es": "Generadores o placas solares en estructuras municipales",
+   "en": "Generators or solar panels for municipal buildings"
+  },
+  "SE-8": {
+   "type": "action",
+   "es": "Centro Regional de Operaciones de Emergencia",
+   "en": "Regional emergency operations center"
+  },
+  "SE-9": {
+   "type": "action",
+   "es": "Plan de recogido de escombros",
+   "en": "Debris removal plan"
+  },
+  "EPC-1": {
+   "type": "action",
+   "es": "Campañas educativas multi-riesgo",
+   "en": "Multi-hazard public campaigns"
+  },
+  "EPC-2": {
+   "type": "action",
+   "es": "Guías para suelos expansivos",
+   "en": "Guides for expansive soils"
+  },
+  "EPC-3": {
+   "type": "program",
+   "es": "Programa sobre planes de emergencia familiares",
+   "en": "Program on family emergency plans"
+  },
+  "EPC-4": {
+   "type": "action",
+   "es": "Orientar sobre los códigos de construcción",
+   "en": "Teach about building codes"
+  },
+  "EPC-5": {
+   "type": "action",
+   "es": "Orientar a comunidades muy vulnerables sobre mitigación",
+   "en": "Teach highly vulnerable communities about mitigation"
+  },
+  "EPC-6": {
+   "type": "action",
+   "es": "Capacitar al personal municipal en desastres",
+   "en": "Train municipal staff for disasters"
+  },
+  "EPC-7": {
+   "type": "action",
+   "es": "Talleres sobre daños por arcillas expansivas",
+   "en": "Workshops on damage from expansive clays"
+  },
+  "EPC-8": {
+   "type": "action",
+   "es": "Concienciar sobre la disposición de desperdicios",
+   "en": "Raise awareness on waste disposal"
+  },
+  "EPC-9": {
+   "type": "action",
+   "es": "Certificar a personal de respuesta y planificación",
+   "en": "Certify response and planning staff"
+  },
+  "EPC-10": {
+   "type": "action",
+   "es": "Campañas de reciclaje",
+   "en": "Recycling campaigns"
+  }
+ }
+}

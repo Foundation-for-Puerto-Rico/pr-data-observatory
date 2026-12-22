@@ -406,13 +406,14 @@
   // every reservoir's latest reading in one request (keyless; made by the visitor's browser), at most once every ten minutes; on failure the file's levels stand
   // GAUGE[k]: the USGS parameter the layer reads live and what turns its unit into the file's (reservoirs: meters already; rivers: cubic feet per second to m³/s; groundwater: feet below the ground to meters)
   // more: the other readings some gauges of the layer report, each asked only for the gauges that have it in the file ([parameter, the file's key, the factor])
-  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true }, airports: { file: 'data/air_airports.json' }, quakes: { quakes: true, first: true } };   // sum: no single reading means much, so liveRain adds them up; file: not a gauge, a small file read when the layer is shown (the airports' passengers of the last 12 months, air_travel.py, decision 120);
+  const GAUGE = { reservoirs: { code: '72376', k: 1 }, rivers: { code: '00060', k: 0.0283168, more: [['00065', 'stage', 0.3048], ['00010', 'temp', 1]] }, groundwater: { code: '72019', k: 0.3048 }, rain: { code: '00045', k: 25.4, sum: true }, airports: { file: 'data/air_airports.json' }, beachwater: { file: 'data/beach_notices.json', into: 'notices' }, quakes: { quakes: true, first: true } };   // sum: no single reading means much, so liveRain adds them up; file: not a gauge, a small file read when the layer is shown (the airports' passengers of the last 12 months, air_travel.py, decision 120);
   // first: read before the layer is drawn, because it adds points (the earthquakes of the last 30 days, decision 121); the renderers then draw the file with them
+  const SIDE = {};   // the small file of a layer once read, by layer (GAUGE[k].file); into: the key of the layer's data it is handed to (beach_notices.json, beach_notices.py: d.notices)
   let AIR = null;   // data/air_airports.json once read: { from, latest, airports: { FAA code: [in, out, within Puerto Rico, in and out the 12 months before] } }
   async function live(k, d) {
     const g = GAUGE[k];
     if (!g || (d.liveAt && Date.now() - d.liveAt < 6e5)) return;
-    if (g.file) { if (!AIR) try { const r = await fetch(g.file); if (r.ok) AIR = await r.json(); } catch { /* the pop-up goes without the passengers */ } d.liveAt = Date.now(); return; }
+    if (g.file) { if (!SIDE[k]) try { const r = await fetch(g.file); if (r.ok) { SIDE[k] = await r.json(); if (k === 'airports') AIR = SIDE[k]; } } catch { /* the pop-up goes without the passengers, or without DRNA's notices */ } if (g.into) d[g.into] = SIDE[k] || null; d.liveAt = Date.now(); return; }
     if (g.sum) return liveRain(d, g);
     if (g.quakes) return liveQuakes(d);
     const ctl = typeof AbortController === 'function' ? new AbortController() : null, timer = ctl && setTimeout(() => ctl.abort(), 10000);
@@ -796,15 +797,35 @@
   }
   // ── Tide gauges (tide_gauges.py), antenna towers (antenna_towers.py), wind turbines (wind_turbines.py) ──
   // Beach water (beach_water.py): the date of the last sample comes first, and the pop-up says it is not a notice, and gives the count of each year since 2020. A count that is missing is left out, never shown as 0
+  // DRNA's notices (beach_notices.py, docs/beach-notices.md), newest first. The pop-up says whether the newest notice names this point, and how old that notice is.
+  // A point the notice does not name is never called safe: the notice does not say which beaches were sampled. A row the build marked as different from the sampling
+  // point (no wqp) is not attached to a point. After BEACH_OLD days the notice is called old, because DRNA posts about one a week
+  const BEACH_NOTICES = 'https://www.drna.pr.gov/cat/programas-y-proyectos/monitoria-de-playas/notificaciones-ambientales/', BEACH_OLD = 14;
+  const prToday = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Puerto_Rico' });
+  function beachNotice(p, N, today) {
+    const list = N && N.notices || [], top = list[0];
+    if (!top || !top.posted) return null;
+    const named = (x) => (x.beaches || []).some(b => b.wqp && b.wqp === p.wqp), is = named(top), times = list.filter(named).length;
+    const age = Math.round((Date.parse((today || prToday()) + 'T12:00:00Z') - Date.parse(top.posted + 'T12:00:00Z')) / 864e5), old = !(age <= BEACH_OLD);
+    const days = (top.sampled || []).map(ozDay).join(', ');
+    const html = `<div class="beach-notice">${is
+      ? `<b>${esc(T('DRNA notice of {d}: not suitable for bathers', { d: ozDay(top.posted) }))}</b>${days ? ' · ' + esc(T('samples of {d}', { d: days })) : ''}`
+      : esc(T('DRNA\'s notice of {d} does not name this beach. That does not show the water is safe: the notice does not say which beaches were sampled.', { d: ozDay(top.posted) }))}</div>`
+      + (old ? `<div class="meta"><b>${esc(T('That notice is {n} days old. Look for a newer one on DRNA\'s page.', { n: num(age) }))}</b></div>` : '')
+      + `<div class="meta">${esc(T('Named in {k} of the last {n} notices, since {f}.', { k: num(times), n: num(list.length), f: ozDay(list[list.length - 1].posted) }))} <a href="${esc(N.page || BEACH_NOTICES)}" target="_blank" rel="noopener">${esc(T('Current notices (DRNA)'))}</a></div>`
+      + `<div class="meta">${esc(T('The counts above are a record of past samples.'))}</div>`;
+    return { is, old, age, times, html };
+  }
   function beachPopup(p, d) {
     const n = d.notes || {}, v = n.action_value || 70;
+    const nt = beachNotice(p, d.notices, d.today);
     const yrs = (p.by_year || []).filter(y => y && y.results != null && y.above != null);   // each year since 2020 with a sample at this point; a year with none is not listed, and is not 0
     return `<div class="pop"><h4>${ic('beachwater')}${esc(p.name || T('No name recorded'))}</h4><div class="meta">${esc(T('Beach water sampling point'))} · ${esc(p.municipio)}</div>`
       + `<div><b>${esc(T('Last sample: {d}', { d: ozDay(p.last) }))}</b>${p.last_value != null ? ' · ' + esc(T('{n} colonies per 100 mL', { n: num(p.last_value) })) : ''}</div>`
       + (p.results != null && p.above != null ? `<div>${esc(T('{a} of {n} samples from {f} to {l} were above {v} colonies per 100 mL', { a: num(p.above), n: num(p.results), f: ozDay(p.first), l: ozDay(p.last), v: num(v) }))}</div>` : '')
       + (p.highest != null ? `<div class="meta">${esc(T('Highest result: {n} colonies per 100 mL', { n: num(p.highest) }))}</div>` : '')
       + (yrs.length ? `<div class="meta">${esc(T('Samples above {v}, by year', { v: num(v) }))}: ${yrs.map(y => esc(T('{y}: {a} of {n}', { y: y.year, a: num(y.above), n: num(y.results) }))).join(' · ')}. ${esc(T('A year with fewer samples was sampled less; it is not cleaner water.'))}</div>` : '')
-      + `<div class="meta">${esc(T('A record of past samples, not a notice about the water today.'))}</div>`
+      + (nt ? nt.html : `<div class="meta">${esc(T('A record of past samples, not a notice about the water today.'))} <a href="${BEACH_NOTICES}" target="_blank" rel="noopener">${esc(T('Current notices (DRNA)'))}</a></div>`)
       + `<div class="src">${esc(T(LAYERS.beachwater.source, { date: ozDay(d.vintage) }))} · <span translate="no">${esc(p.wqp)}</span></div></div>`;
   }
   function tidePopup(p, d) {
@@ -1279,7 +1300,7 @@
     if (k === 'nmtctracts') { const n = d.notes || {}; return T('{n} of the {m} census tracts in the list are low-income communities: {a} with no distress mark, {b} in severe distress and {c} in deep distress. The other {x} tracts are not drawn.', { n: num(n.low_income_community), m: num(n.tracts_in_file), a: num(n.no_distress_mark || 0), b: num(n.severe_distress_only || 0), c: num(n.deep_distress || 0), x: num(n.not_low_income_community || 0) }); }
     if (k === 'oz') { const n = d.notes || {}; return T('{n} census tracts designated for {from} to {to}: {u} not rural, {r} rural, of {e} eligible. The Opportunity Zones page shows the eligible tracts that were not designated.', { n: num(n.designated), from: (n.starts || '').slice(0, 4), to: (n.ends || '').slice(0, 4), u: num(n.non_rural), r: num(n.rural), e: num(n.eligible) }); }
     if (k === 'habitat') { const n = d.notes || {}; return T('{n} species with final critical habitat in Puerto Rico, read {date}: {l} km² of land ({p}% of the island\'s) and {w} km² of water. Explore has the land in critical habitat by municipio and barrio.', { n: num(n.species || d.features.length), date: ozDay(d.vintage), l: num(n.habitat_land_km2, 0), p: num(n.habitat_land_pct, 1), w: num(n.habitat_water_km2, 0) }); }
-    if (k === 'beachwater') { const n = d.notes || {}, pd = n.period || []; return T('{p} sampling points in {m} municipios, with {r} results from {f} to {l}; {a} were above {v} colonies per 100 mL. Past samples, not a notice about the water today.', { p: num(n.points || d.features.length), m: num(n.municipios), r: num(n.results), f: ozDay(pd[0]), l: ozDay(pd[1]), a: num(n.above), v: num(n.action_value || 70) }); }
+    if (k === 'beachwater') { const n = d.notes || {}, pd = n.period || []; return T('{p} sampling points in {m} municipios, with {r} results from {f} to {l}; {a} were above {v} colonies per 100 mL. Past samples, not a notice about the water today.', { p: num(n.points || d.features.length), m: num(n.municipios), r: num(n.results), f: ozDay(pd[0]), l: ozDay(pd[1]), a: num(n.above), v: num(n.action_value || 70) }) + (d.notices && d.notices.notices && d.notices.notices[0] ? ' ' + T('DRNA\'s newest notice in this copy, of {d}, names {n} beaches; a beach it does not name is not shown to be safe.', { d: ozDay(d.notices.notices[0].posted), n: num(d.notices.notices[0].beaches.length) }) : ''); }
     if (k === 'tides') { const n = d.notes || {}; return T('{n} water-level stations of NOAA, {t} with tide predictions. The oldest record starts in {y}.', { n: num(n.stations || d.features.length), t: num(n.tidal || 0), y: n.oldest || '—' }); }
     if (k === 'air') { const n = d.notes || {}; return T('{n} monitoring sites in {m} municipios reported to the EPA in {a} to {b}: {p} with a yearly mean of fine particles (PM2.5), {s} with a figure for sulfur dioxide (SO2).', { n: num(n.sites || d.features.length), m: num(n.municipios), a: (n.years || [])[0] || '—', b: (n.years || [])[1] || '—', p: num(n.with_pm25 || 0), s: num(n.with_so2 || 0) }); }
     if (k === 'towers') { const n = d.notes || {}; return T('{n} constructed antenna structures registered with the FCC (file of {date}). Half are taller than {m} m; the tallest is {t} m.', { n: num(n.structures || d.features.length), date: ozDay(n.asr_made || d.vintage), m: num(n.median_height_m, 0), t: num(n.tallest_m, 0) }); }
