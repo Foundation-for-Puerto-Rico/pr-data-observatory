@@ -86,3 +86,47 @@ test('what drains here: the walk upstream follows dn and the minor branches (via
   const at = S.locate(fc.features.map(x => x.geometry));
   assert.strictEqual(at(-65.0, 18.0), -1, 'the sea is in no catchment');
 });
+
+test('elevation tint skips sea and uses the five legend bands', () => {
+  const { paintElevation } = load();
+  let pixels;
+  paintElevation({ createImageData: () => ({data: new Uint8ClampedArray(32)}), putImageData: image => { pixels = image.data; } },
+    [-1, 0, 99, 100, 300, 600, 900, 1338]);
+  assert.deepStrictEqual(Array.from(pixels.filter((_, i) => i % 4 === 0)), [0,0,22,120,237,212,137,137]);
+  assert.equal(pixels[7], 0);
+  assert.equal(pixels[11], 145);
+});
+
+test('elevation reads the displayed tile at the requested zoom and ignores missing or ocean pixels', () => {
+  const { sampleElevation } = load();
+  const samples = new Float32Array(65536);
+  samples[256] = 421.8;
+  const layer = { _tiles: { '2:3:15': { el: { samples } } } };
+  const point = { x: 512.3, y: 769.5 };
+  assert.equal(sampleElevation(layer, point, 15), 422);
+  assert.equal(sampleElevation(layer, point, 14), null);
+  assert.equal(sampleElevation(layer, {x:511.9,y:769}, 15), null);
+  assert.equal(sampleElevation(layer, {x:512,y:768}, 15), null);
+});
+
+test('contour legend keeps the tint on zoom and clicks use native zoom above 15', () => {
+  const ui = { '#contourLegend': { insertAdjacentHTML(_, html) { this.innerHTML += html; } },
+    '#elevationTint': {}, '#elevationScale': {} };
+  const pane = { style: {} };
+  let draws = 0, zoom = 10;
+  const map = { createPane() {}, getPane: () => pane, getZoom: () => zoom, hasLayer: () => true,
+    project(ll, z) { assert.equal(z, 15); return {x:0, y:0}; } };
+  const ctx = { map, L: {GridLayer:{extend: o => o}}, $: id => ui[id], esc: s => s, T: s => s,
+    layer: {redraw() { draws++; }, _tiles: {'0:0:15': {el: {samples:[132.5]}}}} };
+  ctx.window = ctx;
+  vm.runInNewContext(read('js/terrain.js') + '\ncontourLayer = layer; contourLegend();', ctx);
+  ui['#elevationTint'].onchange({target:{checked:true}});
+  assert.equal(draws, 1);
+  assert.equal(ui['#elevationScale'].hidden, false);
+  zoom = 18;
+  ctx.contourLegend();
+  assert.match(ui['#contourLegend'].innerHTML, /id="elevationTint" checked/);
+  assert.match(ctx.elevationAt({})[0], /133 m/);
+  zoom = 8;
+  assert.equal(ctx.elevationAt({}).length, 0);
+});
