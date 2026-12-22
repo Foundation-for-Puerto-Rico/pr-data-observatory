@@ -994,12 +994,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "public_money",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "public_money.js",
         "chatboot.js"
       ],
