@@ -1179,12 +1179,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "inflation",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "inflation.js",
         "chatboot.js"
       ],
