@@ -9564,6 +9564,38 @@
    "review": []
   },
   {
+   "id": "econ_census_industries",
+   "file": "econ_census_industries.json",
+   "title": {
+    "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "point",
+    "first": 2017,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "econ_census_2022",
+    "econ_census_2017"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The level below the sector: for each municipio and Puerto Rico, in 2017 and 2022, each three-digit NAICS subsector with a published row (econ_census_industries.py), with its establishments, employees, sales and payroll. A table for download, not map series. A subsector that is not listed for a municipio has no published row: it is not zero. A null is a figure the Bureau held back in 2017 (flag S). Puerto Rico's row is the Bureau's own figure, not a sum of the municipios. NAICS 2022 renumbered subsectors of retail trade and information, so 21 codes are in only one of the two years (notes.only_one_year): do not read them as industries that appeared or disappeared. Dollars are those of the census year.",
+   "review": []
+  },
+  {
    "id": "beach_water",
    "file": "beach_water.geojson",
    "title": {

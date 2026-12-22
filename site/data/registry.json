@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 177955651,
+ "total_bytes": 178135518,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,14 +11,14 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 283,
-  "bytes": 177955651,
+  "files": 284,
+  "bytes": 178135518,
   "records": 11836399,
   "fields": 3578,
   "values": 16617748,
   "items": 1555,
   "vertices": 4747528,
-  "counted_files": 238,
+  "counted_files": 239,
   "documenting_items": 1103,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-22"
@@ -611,8 +611,8 @@
   },
   {
    "date": "2026-12-22",
-   "files": 283,
-   "bytes": 177955651,
+   "files": 284,
+   "bytes": 178135518,
    "records": 11836399,
    "fields": 3578,
    "values": 16617748,
@@ -1854,8 +1854,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38335,
-   "gzip_bytes": 11395,
+   "bytes": 38391,
+   "gzip_bytes": 11419,
    "loaded_by": [
     {
      "route": "map",
@@ -1890,7 +1890,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-22",
-   "versions": 531,
+   "versions": 533,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2670,8 +2670,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 109567,
-   "gzip_bytes": 26062,
+   "bytes": 109637,
+   "gzip_bytes": 26070,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2687,8 +2687,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-20",
-   "versions": 30,
+   "last_updated": "2026-12-22",
+   "versions": 31,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2993,7 +2993,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 22045,
-   "gzip_bytes": 6827,
+   "gzip_bytes": 6826,
    "loaded_by": [
     {
      "route": "governance",
@@ -3018,8 +3018,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-20",
-   "versions": 41,
+   "last_updated": "2026-12-22",
+   "versions": 42,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3119,8 +3119,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7450674,
-   "gzip_bytes": 1536778,
+   "bytes": 7456957,
+   "gzip_bytes": 1537447,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3138,8 +3138,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
-   "versions": 394,
+   "last_updated": "2026-12-22",
+   "versions": 396,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3879,8 +3879,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
-   "versions": 219,
+   "last_updated": "2026-12-22",
+   "versions": 220,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3994,6 +3994,35 @@
    },
    "map": {
     "l": "quakes"
+   }
+  },
+  {
+   "file": "econ_census_industries.json",
+   "title": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+   "bytes": 173458,
+   "gzip_bytes": 50495,
+   "loaded_by": [],
+   "title_es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)",
+   "domains": [
+    "economy"
+   ],
+   "licence_class": "open",
+   "tier": "small",
+   "geography": "municipio",
+   "time": "point",
+   "built": "2026-12-22",
+   "kind": "data",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-12-22",
+   "last_updated": "2026-12-22",
+   "versions": 1,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
