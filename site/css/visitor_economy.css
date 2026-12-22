@@ -19,6 +19,10 @@ html[data-theme=dark] { --ve-1:#3987e5; --ve-2:#d95926; --ve-3:#199e70; --ve-4:#
 .ve-tile .sp-now { fill:var(--ve-ink); }
 .ve-badge { display:inline-block; font-size:11px; font-weight:600; padding:1px 7px; border-radius:999px; border:1px dashed var(--color-text-muted); color:var(--color-text-muted); vertical-align:2px; margin-left:6px; white-space:nowrap; }
 
+.ve-cite a { overflow-wrap:anywhere; }
+.ve-cite button { font:inherit; padding:3px 10px; min-height:26px; border:1px solid var(--ws-n-line); border-radius:999px; background:none; color:var(--ws-n-ink); cursor:pointer; }
+.ve-cite button:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+
 /* segmented buttons (year, growth rates) */
 .ve-seg { display:inline-flex; flex-wrap:wrap; gap:0; border:1px solid var(--ws-n-line); border-radius:999px; overflow:hidden; background:var(--color-surface); }
 .ve-seg button { font:inherit; font-size:13px; padding:5px 13px; border:0; background:none; color:var(--ws-n-ink); cursor:pointer; min-height:30px; }
@@ -123,7 +127,6 @@ html[data-theme=dark] .vt-legend i.b.p { background:color-mix(in srgb, var(--vt-
 .ve-matrix thead th i { display:inline-block; width:10px; height:10px; border-radius:3px; background:var(--c); margin-right:5px; }
 .ve-matrix tr.grp th { background:var(--ws-n-paper); font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--color-text-muted); }
 .ve-matrix td.num { min-width:104px; }
-.ve-matrix td.num small { display:block; font-size:11.5px; color:var(--color-text-muted); }
 .ve-matrix td.num .cb { display:block; height:4px; margin-top:3px; border-radius:2px; background:var(--ws-n-line2); }
 .ve-matrix td.num .cb i { display:block; height:100%; border-radius:2px; background:var(--c); }
 .ve-matrix td.tot, .ve-matrix th.tot { font-weight:700; border-left:2px solid var(--ws-n-line); }
@@ -172,8 +175,6 @@ details.vr-east { margin-top:14px; } details.vr-east > summary { font-weight:600
 .ve-jobs td.num { white-space:nowrap; }
 .ve-jobs .hb { display:flex; align-items:center; gap:8px; }
 .ve-jobs .hb span { position:relative; flex:1; height:12px; background:var(--ws-n-line2); border-radius:0 4px 4px 0; }
-.ve-jobs .hb em { position:absolute; top:-3px; bottom:-3px; width:3px; margin-left:-1px; background:var(--color-text); border-radius:1px; }
-.ve-key i.ve-mark { width:3px; height:14px; border-radius:1px; background:var(--color-text); }
 .ve-jobs tfoot th, .ve-jobs tfoot td { font-weight:700; border-top:2px solid var(--ws-n-line); }
 .ve-find { font:inherit; font-size:13px; padding:5px 9px; border-radius:6px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:var(--ws-n-ink); min-height:30px; min-width:min(260px, 100%); }
 #vaOrigins, #vlMuni, #vlList { max-height:440px; }
@@ -193,4 +194,4 @@ details.vr-east { margin-top:14px; } details.vr-east > summary { font-weight:600
   .ve-tile .v { font-size:26px; }
   .ve-jobs td.barc { min-width:120px; }
 }
-@media print { .ve-seg button[aria-pressed="false"], .ve-tip { display:none; } }
+@media print { .ve-cite button, .ve-seg button[aria-pressed="false"], .ve-tip { display:none; } }

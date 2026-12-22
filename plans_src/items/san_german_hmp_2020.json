@@ -1,0 +1,4829 @@
+{
+ "plan": "san_german_hmp_2020",
+ "about": "Items of the action plan (Tabla 67 to Tabla 72). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "san_german_hmp_2020:P-1",
+   "plan": "san_german_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de evacuación para personas con necesidades especiales",
+    "en": "Evacuation plans for people with special needs",
+    "translated": "en"
+   },
+   "text": "Identificar las \"necesidades especiales\" de los ciudadanos y desarrollar los procedimientos de evacuación y rescate de esta población.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 33110,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $33,110.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=245",
+    "page": 245,
+    "page_end": 245,
+    "printed_page": "244",
+    "source_locator": "Tabla 67, P-1",
+    "quote": "Identificar las \"necesidades especiales\" de los ciudadanos y desarrollar los procedimientos de evacuación y rescate de esta población",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:P-2",
+   "plan": "san_german_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Equipo y programas de GIS",
+    "en": "GIS equipment and software",
+    "translated": "en"
+   },
+   "text": "Compra de equipo y programas de GIS para mejorar la generación e interpretación de información geográfica.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 20000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $20,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=245",
+    "page": 245,
+    "page_end": 245,
+    "printed_page": "244",
+    "source_locator": "Tabla 67, P-2",
+    "quote": "Compra de equipo y programas de GIS para mejorar la generación e interpretación de información geográfica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-1",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger instalaciones críticas contra viento e inundación",
+    "en": "Protect critical facilities from wind and flooding",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $40,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=245",
+    "page": 245,
+    "page_end": 245,
+    "printed_page": "244",
+    "source_locator": "Tabla 68, PP-1",
+    "quote": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-2",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores y refuerzo en centros comunitarios",
+    "en": "Generators and retrofits for community centers",
+    "translated": "en"
+   },
+   "text": "Proveer a los centros comunitarios un generador eléctrico y reacondicionar las estructuras para que sean resistentes a sismos y huracanes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 68, PP-2",
+    "quote": "Proveer a los centros comunitarios un generador eléctrico y reacondicionar las estructuras para que sean resistentes a sismos y huracanes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-3",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Microrred eléctrica en el pueblo",
+    "en": "Electric microgrid in the town center",
+    "translated": "en"
+   },
+   "text": "Compra e instalación de un generador de motor reciprocante de 1CHP, con todos los componentes necesarios para crear una micro-red de distribución eléctrica en el área del Pueblo de San German a través de las líneas eléctricas soterradas. Esta micro-red debe poder operar continuamente por 365 días, para poder continuar continuidad de operaciones en las facilidades críticas y proveer servicios esenciales a las comunidades.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1800000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $1,800,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=246",
+    "page": 246,
+    "page_end": 246,
+    "printed_page": "245",
+    "source_locator": "Tabla 68, PP-3",
+    "quote": "Compra e instalación de un generador de motor reciprocante de 1CHP, con todos los componentes necesarios para crear una micro-red de distribución eléctrica en el área del Pueblo de San",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-4",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Protección contra tormentas en el Teatro Sol",
+    "en": "Storm protection for Teatro Sol",
+    "translated": "en"
+   },
+   "text": "Instalación de sistemas de protección contra tormenta en el Teatro Sol, para incrementar la resiliencia del edificio en caso de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=247",
+    "page": 247,
+    "page_end": 247,
+    "printed_page": "246",
+    "source_locator": "Tabla 68, PP-4",
+    "quote": "Instalación de sistemas de protección contra tormenta en el Teatro Sol, para incrementar la resiliencia del edificio en caso de un evento de peligro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-5",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Protección contra tormentas en Obras Públicas",
+    "en": "Storm protection for the public works building",
+    "translated": "en"
+   },
+   "text": "Instalación de sistemas de protección contra tormenta en el edificio del Departamento de Obras Publicas del Municipio de San German, para incrementar la resiliencia del edificio en caso de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=247",
+    "page": 247,
+    "page_end": 247,
+    "printed_page": "246",
+    "source_locator": "Tabla 68, PP-5",
+    "quote": "Instalación de sistemas de protección contra tormenta en el edificio del Departamento de Obras Publicas del Municipio de San German, para incrementar la resiliencia del edificio en caso de un",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-6",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Protección contra tormentas en la antigua alcaldía",
+    "en": "Storm protection for the old city hall",
+    "translated": "en"
+   },
+   "text": "Instalación de sistemas de protección contra tormenta en la antigua Alcaldía, para incrementar la resiliencia del edificio en caso de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $40,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=247",
+    "page": 247,
+    "page_end": 247,
+    "printed_page": "246",
+    "source_locator": "Tabla 68, PP-6",
+    "quote": "Instalación de sistemas de protección contra tormenta en la antigua Alcaldía, para incrementar la resiliencia del edificio en caso de un evento de peligro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-7",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Protección contra tormentas en el centro de convenciones",
+    "en": "Storm protection for the convention center",
+    "translated": "en"
+   },
+   "text": "Instalación de sistemas de protección contra tormenta en el centro de convenciones Santiago R. Palmer, para incrementar la resiliencia del edificio en caso de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $40,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=248",
+    "page": 248,
+    "page_end": 248,
+    "printed_page": "247",
+    "source_locator": "Tabla 68, PP-7",
+    "quote": "Instalación de sistemas de protección contra tormenta en el centro de convenciones Santiago R. Palmer, para incrementar la resiliencia del edificio en caso de un evento de peligro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-8",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Protección contra tormentas en la Plaza del Mercado",
+    "en": "Storm protection for the market building",
+    "translated": "en"
+   },
+   "text": "Instalación de sistemas de protección contra tormenta en el edificio de la Plaza del Mercado, para incrementar la resiliencia del edificio en caso de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=248",
+    "page": 248,
+    "page_end": 248,
+    "printed_page": "247",
+    "source_locator": "Tabla 68, PP-8",
+    "quote": "Instalación de sistemas de protección contra tormenta en el edificio de la Plaza del Mercado, para incrementar la resiliencia del edificio en caso de un evento de peligro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-9",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador eléctrico para una instalación (sitio 1)",
+    "en": "Generator for a facility (site 1)",
+    "translated": "en"
+   },
+   "text": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=248",
+    "page": 248,
+    "page_end": 248,
+    "printed_page": "247",
+    "source_locator": "Tabla 68, PP-9",
+    "quote": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-10",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador eléctrico para una instalación (sitio 2)",
+    "en": "Generator for a facility (site 2)",
+    "translated": "en"
+   },
+   "text": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=249",
+    "page": 249,
+    "page_end": 249,
+    "printed_page": "248",
+    "source_locator": "Tabla 68, PP-10",
+    "quote": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-11",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador eléctrico para una instalación (sitio 3)",
+    "en": "Generator for a facility (site 3)",
+    "translated": "en"
+   },
+   "text": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=249",
+    "page": 249,
+    "page_end": 249,
+    "printed_page": "248",
+    "source_locator": "Tabla 68, PP-11",
+    "quote": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-12",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador eléctrico para una instalación (sitio 4)",
+    "en": "Generator for a facility (site 4)",
+    "translated": "en"
+   },
+   "text": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 70000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=249",
+    "page": 249,
+    "page_end": 249,
+    "printed_page": "248",
+    "source_locator": "Tabla 68, PP-12",
+    "quote": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-13",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador eléctrico para una instalación (sitio 5)",
+    "en": "Generator for a facility (site 5)",
+    "translated": "en"
+   },
+   "text": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $80,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=250",
+    "page": 250,
+    "page_end": 250,
+    "printed_page": "249",
+    "source_locator": "Tabla 68, PP-13",
+    "quote": "Instalación de un generador de electricidad para proveer servicio eléctrico en caso de pérdida de conectividad a causa de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-14",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en una instalación crítica (sitio 1)",
+    "en": "Storm shutters for a critical facility (site 1)",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=250",
+    "page": 250,
+    "page_end": 250,
+    "printed_page": "249",
+    "source_locator": "Tabla 68, PP-14",
+    "quote": "del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-15",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en una instalación crítica (sitio 2)",
+    "en": "Storm shutters for a critical facility (site 2)",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=251",
+    "page": 251,
+    "page_end": 251,
+    "printed_page": "250",
+    "source_locator": "Tabla 68, PP-15",
+    "quote": "del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-16",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en una instalación crítica (sitio 3)",
+    "en": "Storm shutters for a critical facility (site 3)",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=251",
+    "page": 251,
+    "page_end": 251,
+    "printed_page": "250",
+    "source_locator": "Tabla 68, PP-16",
+    "quote": "del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-17",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en una instalación crítica (sitio 4)",
+    "en": "Storm shutters for a critical facility (site 4)",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 68, PP-17",
+    "quote": "del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-18",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-18",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en una instalación crítica (sitio 5)",
+    "en": "Storm shutters for a critical facility (site 5)",
+    "translated": "en"
+   },
+   "text": "Proveer instalaciones críticas del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 68, PP-18",
+    "quote": "del Municipio con medidas de protección en contra de vientos fuertes e inundación, para que sean más resilientes en caso de un evento de peligro. Instalar tormenteras en instalaciones críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-19",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-19",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cuarto seguro con generador",
+    "en": "Safe room with a generator",
+    "translated": "en"
+   },
+   "text": "Construcción de un cuarto seguro con generador eléctrico que sea resistente a sismos y huracanes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 68, PP-19",
+    "quote": "Construcción de un cuarto seguro con generador eléctrico que sea resistente a sismos y huracanes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PP-20",
+   "plan": "san_german_hmp_2020",
+   "code": "PP-20",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cuarto seguro con generador en el coliseo Arquelio Torres",
+    "en": "Safe room with a generator at the Arquelio Torres coliseum",
+    "translated": "en"
+   },
+   "text": "Construcción de un cuarto seguro con generador eléctrico que sea resistente a sismos y huracanes en el coliseo Arquelio Torres",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $300,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "A determinarse: Por ser una medida nueva, se está evaluando; sujeto a la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina Municipal de Manejo de Emergencias y Administración de Desastres (OMMEAD), Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 68, PP-20",
+    "quote": "Construcción de un cuarto seguro con generador eléctrico que sea resistente a sismos y huracanes en el coliseo Arquelio Torres",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PRN-1",
+   "plan": "san_german_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sembrar vetiver para estabilizar laderas",
+    "en": "Plant vetiver grass to stabilize slopes",
+    "translated": "en"
+   },
+   "text": "Sembrar Chrysopogon zizanioides (Vetiveria Zizanoides), entre otras especies de vegetación, para estabilizar laderas de terreno y prevenir deslizamientos, erosión de laderas, y sedimentación de cuerpos de agua.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 20000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $20,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 69, PRN-1",
+    "quote": "Sembrar Chrysopogon zizanioides (Vetiveria Zizanoides), entre otras especies de vegetación, para estabilizar laderas de terreno y prevenir deslizamientos, erosión de laderas, y sedimentación de cuerpos de agua",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-1",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reemplazar el puente vado del camino Los Brujos (Bo. Guama)",
+    "en": "Replace the Los Brujos ford bridge (Guama)",
+    "translated": "en"
+   },
+   "text": "Control de Inundación y Reemplazo de Puente Vado Camino Los Brujos Carr 362 KM 5.2 Bo Guama.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 310000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $310,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212530802",
+     "name": "Guamá",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 70, PE-1",
+    "quote": "Control de Inundación y Reemplazo de Puente Vado Camino Los Brujos Carr 362 KM 5.2 Bo Guama",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-2",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en la carr. 362 km 6.2",
+    "en": "Landslide control on road 362 km 6.2",
+    "translated": "en"
+   },
+   "text": "Control Deslizamientos de tierra Carr 362 km 6.2 Bo Guama.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 90000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $90,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212530802",
+     "name": "Guamá",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 70, PE-2",
+    "quote": "Control Deslizamientos de tierra Carr 362 km 6.2 Bo Guama",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-3",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en la carr. 362 km 6.2 (segundo sitio)",
+    "en": "Landslide control on road 362 km 6.2 (second site)",
+    "translated": "en"
+   },
+   "text": "Control Deslizamientos de tierra Carr 362 km 6.2 Bo Guama (área distinta a la estrategia anterior, coordenadas 18.07.13 N - 67.01.16 W).",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $200,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212530802",
+     "name": "Guamá",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 70, PE-3",
+    "quote": "Control Deslizamientos de tierra Carr 362 km 6.2 Bo Guama (área distinta a la estrategia anterior, coordenadas 18.07.13 N - 67.01.16 W)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-4",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y control de agua en sector El Hoyo",
+    "en": "Gutters and runoff control in El Hoyo",
+    "translated": "en"
+   },
+   "text": "Control de Inundación Construcción de cuentones y control de agua de lluvia Carr 361 km 5 Sector El Hoyo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $40,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-4",
+    "quote": "Control de Inundación Construcción de cuentones y control de agua de lluvia Carr 361 km 5 Sector El Hoyo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-5",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en calle Aguamarina (Pueblo Nuevo)",
+    "en": "Landslide control on Aguamarina street (Pueblo Nuevo)",
+    "translated": "en"
+   },
+   "text": "Control de deslizamientos de tierra Calle Aguamarina Pueblo Nuevo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 90000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $90,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-5",
+    "quote": "Control de deslizamientos de tierra Calle Aguamarina",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-6",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en calle Aguamarina, segundo sitio",
+    "en": "Landslide control on Aguamarina street, second site",
+    "translated": "en"
+   },
+   "text": "Control de deslizamientos de tierra Calle Aguamarina Pueblo Nuevo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 90000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $90,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-6",
+    "quote": "Control de deslizamientos de tierra Calle Aguamarina",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-7",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en Urb. Salamanca",
+    "en": "Landslide control in Urb. Salamanca",
+    "translated": "en"
+   },
+   "text": "Control de deslizamientos de tierra Urb Salamanca calle Sevilla.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 170000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $170,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-7",
+    "quote": "Control de deslizamientos de tierra Urb Salamanca calle Sevilla",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-8",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y control de agua en Bo. Sabana Eneas",
+    "en": "Gutters and runoff control in Sabana Eneas",
+    "translated": "en"
+   },
+   "text": "Control de Inundación Construcción de cuentones y control de agua Calle B Bo Sabana Eneas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212573415",
+     "name": "Sabana Eneas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-8",
+    "quote": "Control de Inundación Construcción de cuentones y control de agua Calle B",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-9",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y control de agua en Café Madrid (Bo. Hoconuco)",
+    "en": "Gutters and runoff control at Café Madrid (Hoconuco)",
+    "translated": "en"
+   },
+   "text": "Control de Inundación Construcción de cuentones y control de agua Café Madrid Bo Hoconuco.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 230000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $230,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-9",
+    "quote": "Control de Inundación Construcción de cuentones y control de agua Café Madrid Bo Hoconuco",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-10",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en Bo. Rosario Alto",
+    "en": "Landslide control in Rosario Alto",
+    "translated": "en"
+   },
+   "text": "Control de Deslizamientos de tierra Bo Rosario Alto.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212572426",
+     "name": "Rosario Alto",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 70, PE-10",
+    "quote": "Control de Deslizamientos de tierra Bo Rosario Alto",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-11",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de deslizamientos en Bo. Duey",
+    "en": "Landslide control in Duey",
+    "translated": "en"
+   },
+   "text": "Control de deslizamientos de tierra Bo Duey.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 90000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $90,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Duey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-11",
+    "quote": "Control de deslizamientos de tierra Bo Duey",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-12",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-12",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y alcantarillas en Bo. Duey",
+    "en": "Gutters and culverts in Duey",
+    "translated": "en"
+   },
+   "text": "Control de inundación construcción de cuentones, alcantarillas en Bo Duey.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Duey"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-12",
+    "quote": "Control de inundación construcción de cuentones, alcantarillas en Bo Duey",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-13",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-13",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y control de agua en Café Madrid",
+    "en": "Gutters and runoff control at Café Madrid",
+    "translated": "en"
+   },
+   "text": "Control de Inundación Construcción de cuentones y control de agua Café Madrid.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-13",
+    "quote": "Control de Inundación Construcción de cuentones y control de agua Café Madrid",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-14",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-14",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canalizar aguas en Urb. Santa María",
+    "en": "Channel runoff in Urb. Santa María",
+    "translated": "en"
+   },
+   "text": "Canalización de aguas en la Urb. Santa María para prevenir inundaciones y daños a propiedad e infraestructura.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 125000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $125,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-14",
+    "quote": "Canalización de aguas en la Urb. Santa María para prevenir inundaciones y daños a propiedad e infraestructura",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-15",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-15",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 1)",
+    "en": "Storm sewer (site 1)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 10000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $10,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-15",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-16",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-16",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 2)",
+    "en": "Storm sewer (site 2)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 70, PE-16",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-17",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-17",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 3)",
+    "en": "Storm sewer (site 3)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $50,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 70, PE-17",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-18",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-18",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención contra deslizamientos (sitio 1)",
+    "en": "Retaining wall against landslides (site 1)",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 52000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $52,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 70, PE-18",
+    "quote": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-19",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-19",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 4)",
+    "en": "Storm sewer (site 4)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $60,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 70, PE-19",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-20",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-20",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención contra deslizamientos (sitio 2)",
+    "en": "Retaining wall against landslides (site 2)",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 60000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $60,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 70, PE-20",
+    "quote": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-21",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-21",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención contra deslizamientos (sitio 3)",
+    "en": "Retaining wall against landslides (site 3)",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 70000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 70, PE-21",
+    "quote": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-22",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-22",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 5)",
+    "en": "Storm sewer (site 5)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 220000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $220,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 70, PE-22",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-23",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-23",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en la quebrada Trujillo",
+    "en": "Retaining wall on the Trujillo stream",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos en la quebrada Trujillo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $300,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 70, PE-23",
+    "quote": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos en la quebrada Trujillo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-24",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-24",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en la quebrada de Urb. La Salamanca",
+    "en": "Retaining wall on the La Salamanca stream",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos en la quebrada de la urbanización La Salamanca.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 700000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $700,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 70, PE-24",
+    "quote": "Construcción de un muro de contención para estabilizar el terreno y prevenir deslizamientos en la quebrada de la urbanización La Salamanca",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-25",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-25",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Canalizar aguas en la extensión Paseo del Estudiante",
+    "en": "Channel runoff on the Paseo del Estudiante extension",
+    "translated": "en"
+   },
+   "text": "Construir sistemas de canalización de agua en la extensión Paseo del Estudiante, en la calle José Luis Rodriguez.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $2,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 70, PE-25",
+    "quote": "Construir sistemas de canalización de agua en la extensión Paseo del Estudiante, en la calle José Luis Rodriguez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-26",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-26",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Alcantarillado pluvial (sitio 6)",
+    "en": "Storm sewer (site 6)",
+    "translated": "en"
+   },
+   "text": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 70, PE-26",
+    "quote": "Construcción de un sistema de alcantarillado de tormenta para canalizar las aguas de lluvia, prevenir erosión y mejorar la resiliencia de los sistemas de control de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-27",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-27",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en Poblado Rosario (Urb. San Florencio)",
+    "en": "Retaining wall in Poblado Rosario (San Florencio)",
+    "translated": "en"
+   },
+   "text": "Muro de contención en Poblado Rosario, Urb. San Florencio, Calle Rosaura - Para evitar erosión del terreno por quebrada aledaña.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 70000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP - FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 70, PE-27",
+    "quote": "Muro de contención en Poblado Rosario, Urb. San Florencio, Calle Rosaura - Para evitar erosión del terreno por quebrada aledaña",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:PE-28",
+   "plan": "san_german_hmp_2020",
+   "code": "PE-28",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de contención en la carr. 3363 (Bo. Minillas Alto)",
+    "en": "Retaining wall on road 3363 (Minillas Alto)",
+    "translated": "en"
+   },
+   "text": "Muro de Contención en Carr. 3363 Bo. Minillas Alto - para evitar erosión de camino municipal aledaño a dos residencias..",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderado"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Estrategia de Mitigación Nueva para el Plan de 2020",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 70000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $70,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Municipales, Fondos HMGP – FEMA",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7212553248",
+     "name": "Minillas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 70, PE-28",
+    "quote": "Muro de Contención en Carr. 3363 Bo. Minillas Alto - para evitar erosión de camino municipal aledaño a dos residencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:EPC-1",
+   "plan": "san_german_hmp_2020",
+   "code": "EPC-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Orientar sobre cómo evitar incendios urbanos y forestales",
+    "en": "Teach how to prevent urban fires and wildfires",
+    "translated": "en"
+   },
+   "text": "Orientar ciudadanía sobre cómo evitar la ocurrencia de fuego urbano y forestal, todo el Municipio de San Germán",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "fire"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de San Germán - Fondos Municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - director OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=260",
+    "page": 260,
+    "page_end": 260,
+    "printed_page": "259",
+    "source_locator": "Tabla 72, EPC-1",
+    "quote": "Orientar ciudadanía sobre cómo evitar la ocurrencia de fuego urbano y forestal, todo el Municipio de San Germán",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "san_german_hmp_2020:EPC-2",
+   "plan": "san_german_hmp_2020",
+   "code": "EPC-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Charlas para prepararse para huracanes",
+    "en": "Talks on preparing for hurricanes",
+    "translated": "en"
+   },
+   "text": "Charlas sobre cómo prepararse para la temporada de vientos fuertes (Huracanes) en todo el Municipio de San Germán",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Proyecto no completado, se incluye nuevamente en el Plan",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $30,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de San Germán - Fondos Municipales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de San Germán - director OMMEAD"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72125",
+     "name": "San Germán",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf#page=260",
+    "page": 260,
+    "page_end": 260,
+    "printed_page": "259",
+    "source_locator": "Tabla 72, EPC-2",
+    "quote": "Charlas sobre cómo prepararse para la temporada de vientos fuertes (Huracanes) en todo el Municipio de San Germán",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db793199d966fec8f5467a8881691d089f3643d22319beb05079a4635a7ec602",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

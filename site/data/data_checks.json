@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-19",
- "series": 746,
+ "changed": "2026-12-22",
+ "series": 768,
  "places": 79,
  "rules": [
   {
@@ -1679,8 +1679,8 @@
   }
  ],
  "facts": {
-  "facts": 1059,
-  "agree": 1059,
+  "facts": 1095,
+  "agree": 1095,
   "topics": [
    {
     "id": "population",
@@ -1699,8 +1699,8 @@
      "es": "Economía",
      "en": "Economy"
     },
-    "series": 185,
-    "facts": 161,
+    "series": 203,
+    "facts": 179,
     "no_figure": 24,
     "done": "2026-12-05"
    },
@@ -1765,9 +1765,9 @@
      "es": "Riesgos",
      "en": "Hazards"
     },
-    "series": 123,
+    "series": 127,
     "facts": 19,
-    "no_figure": 104,
+    "no_figure": 108,
     "done": "2026-12-08"
    },
    {
@@ -3476,6 +3476,40 @@
     "why": {
      "en": "The US Fish and Wildlife Service publishes each designation as an outline, with its species and Federal Register rule, not areas by municipio or barrio. The land in critical habitat and the species counts are made by the observatory: it lays the outlines over the 2020 Census barrios and measures them (critical_habitat.py; docs/critical-habitat.md). No publisher states the result.",
      "es": "El Servicio de Pesca y Vida Silvestre de EE. UU. publica cada designación como un contorno, con su especie y la regla del Registro Federal, no áreas por municipio o barrio. La tierra en hábitat crítico y los conteos de especies los hace el observatorio: superpone los contornos a los barrios del Censo 2020 y los mide (critical_habitat.py; docs/critical-habitat.md). Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Sargassum risk on the coast, NOAA CoastWatch (4 series)",
+     "es": "Riesgo de sargazo en la costa, NOAA CoastWatch (4 series)"
+    },
+    "series": [
+     "sarg_days_high",
+     "sarg_share_high",
+     "sarg_days_mh",
+     "sarg_coast_mh_now"
+    ],
+    "labels": [
+     {
+      "en": "Days with high sargassum risk on the coast (NOAA)",
+      "es": "Días con riesgo alto de sargazo en la costa (NOAA)"
+     },
+     {
+      "en": "Share of days with high sargassum risk on the coast (NOAA)",
+      "es": "Proporción de días con riesgo alto de sargazo en la costa (NOAA)"
+     },
+     {
+      "en": "Days with medium or high sargassum risk on the coast (NOAA)",
+      "es": "Días con riesgo medio o alto de sargazo en la costa (NOAA)"
+     },
+     {
+      "en": "Share of the coast at medium or high sargassum risk, latest map (NOAA)",
+      "es": "Proporción de la costa con riesgo medio o alto de sargazo, mapa más reciente (NOAA)"
+     }
+    ],
+    "why": {
+     "en": "NOAA's daily map colours stretches of coastline by risk; it gives no figure by municipio or for Puerto Rico. The observatory counts the days and the length of coast by municipio (sargassum.py).",
+     "es": "El mapa diario de NOAA colorea tramos de costa según el riesgo; no da cifras por municipio ni para Puerto Rico. El observatorio cuenta los días y la longitud de costa por municipio (sargassum.py)."
     }
    },
    {

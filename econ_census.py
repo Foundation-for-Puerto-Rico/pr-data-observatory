@@ -80,6 +80,8 @@ MEASURES = [
      "Paid employees of the establishments in {sector} (NAICS {code}) in the pay period that includes March 12 of the census year, by the municipio where the establishment is (where people work, not where they live)."),
     ("ecn_sales", "RCPTOT", 1000, "Sales", "$", "total$",
      "Sales, value of shipments or revenue of the establishments with paid employees in {sector} (NAICS {code}) in the census year, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is. It is money taken in, not profit and not value added."),
+    ("ecn_pay", "PAYANN", 1000, "Annual payroll", "$", "total$",
+     "Annual payroll of the establishments with paid employees in {sector} (NAICS {code}) in the census year: wages, salaries, bonuses and paid leave before deductions, in dollars of that year (not adjusted for inflation), by the municipio where the establishment is (where people work, not where they live). It is not the income of residents, and it leaves out the self-employed."),
 ]
 COMMON = (" Census years: 2017 and 2022. A municipio with no value has no published figure: the Census Bureau publishes no row for the sector there, or, in 2017, held the figure back because it did not meet its"
           " publication standards. It is not zero. Each census is a separate count, on the industry classification of its year. Businesses with paid employees only; farms, government and businesses with no employees are not in it.")

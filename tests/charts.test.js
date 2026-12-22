@@ -136,3 +136,35 @@ test('every page that draws a shared chart loads the module, its text helper fir
     assert.ok(html.indexOf('js/core/text.js') > -1 && html.indexOf('js/core/text.js') < html.indexOf('js/core/charts.js'), `${f} loads core/text.js before core/charts.js`);
   }
 });
+
+test('a projection: a shaded area from spec.from with its name, the line dashed after it, lighter bars, an outer band, and "(projected)" in the tooltip and the table', () => {
+  const s = { labels: ['2023', '2024', '2025', '2026'], from: 2, interval: '80%', interval2: '90%',
+    series: [{ name: 'PR', role: 'pr', values: [1, 2, 3, 4], lo: [null, null, 2.5, 3], hi: [null, null, 3.5, 5], lo2: [null, null, 2, 2], hi2: [null, null, 4, 6] }] };
+  const l = C.render('line', s, 600).html;
+  assert.match(l, /class="ch-projarea"/);
+  assert.match(l, /class="ch-projlab"[^>]*>Projection</);
+  assert.strictEqual((l.match(/ch-projline/g) || []).length, 1, 'one dashed piece for the projected values');
+  assert.match(l, /class="ch-band ch-band2"/);
+  assert.match(l, /2025 \(projected\)/, 'the table marks projected rows');
+  assert.match(C.tipHtml(s, 3), /2026 \(projected\)[\s\S]*80%: 3 to 5; 90%: 2 to 6/);
+  assert.match(C.tipHtml(s, 1), /<b class="ch-tiph">2024<\/b>/);
+  assert.deepStrictEqual(C.rowsOf(s)[0], ['', 'PR', 'PR, low', 'PR, high', 'PR, wider low', 'PR, wider high']);
+  assert.strictEqual(C.extent(s.series)[1], 6, 'the outer band is inside the scale');
+  const b = C.render('bar', { labels: ['a', 'b', 'c'], from: 1, series: [{ name: 'x', values: [1, 2, 3] }, { name: 'y', values: [1, 2, 3] }] }, 600).html;
+  assert.strictEqual((b.match(/class="ch-bar ch-proj"/g) || []).length, 4);
+  assert.match(b, /ch-projkey/, 'the key names the projection');
+  assert.doesNotMatch(C.render('line', spec(), 600).html, /ch-proj/, 'no projection without spec.from');
+});
+
+test('bars thinner than 3 px lose their edge, so many months still show', () => {
+  const labels = Array.from({ length: 300 }, (_, k) => String(k));
+  const h = C.render('bar', { labels, series: [{ name: 'x', values: labels.map(() => 1) }] }, 600).html;
+  assert.strictEqual((h.match(/class="ch-bar ch-thin"/g) || []).length, 300);
+});
+
+test('dots: two series in a row sit on lines of their own, so their intervals never hide each other', () => {
+  const h = C.render('dots', { labels: ['a'], series: [{ name: 'x', values: [5], lo: [4], hi: [6] }, { name: 'y', values: [5], lo: [4], hi: [6] }] }, 600).html;
+  const ys = [...h.matchAll(/class="ch-pt"[^>]*cy="([\d.]+)"/g)].map(m => +m[1]);
+  assert.strictEqual(ys.length, 2);
+  assert.ok(Math.abs(ys[0] - ys[1]) >= 10);
+});

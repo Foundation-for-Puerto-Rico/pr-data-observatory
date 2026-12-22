@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-21",
+   "modified": "2026-12-22",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -772,6 +772,48 @@
        "downloadURL": "https://observatory.foundationpr.org/data/barrios.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 1094159,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_notices",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_notices",
+     "title": {
+      "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer",
+      "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa"
+     },
+     "description": {
+      "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer. 40 records and 8 fields.",
+      "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa. 40 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_notices.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 8429,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -2497,8 +2539,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-12-08",
-     "version": "5",
+     "modified": "2026-12-22",
+     "version": "6",
      "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2562,16 +2604,56 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_industries",
+     "@type": "dcat:Dataset",
+     "identifier": "econ_census_industries",
+     "title": {
+      "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+     },
+     "description": {
+      "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 4,284 records and 8 fields.",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 4,284 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/econ_census_industries.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 173458,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_series",
      "@type": "dcat:Dataset",
      "identifier": "econ_census_series",
      "title": {
-      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
-      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+      "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
      },
      "description": {
-      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 54 fields.",
-      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 54 campos."
+      "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 72 fields.",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 72 campos."
      },
      "keyword": {
       "en": [
@@ -2582,8 +2664,8 @@
       ]
      },
      "issued": "2026-12-17",
-     "modified": "2026-12-17",
-     "version": "1",
+     "modified": "2026-12-22",
+     "version": "2",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2017",
@@ -2601,7 +2683,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/econ_census_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 111956,
+       "byteSize": 156113,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4314,8 +4396,8 @@
       ]
      },
      "issued": "2026-10-12",
-     "modified": "2026-12-08",
-     "version": "5",
+     "modified": "2026-12-22",
+     "version": "6",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2026",
@@ -4333,7 +4415,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/health_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 24016,
+       "byteSize": 24045,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6827,8 +6909,8 @@
       "es": "Lo que dicen los planes publicados que van a hacer (piloto)"
      },
      "description": {
-      "en": "What published plans say they will do (pilot). 924 records and 71 fields.",
-      "es": "Lo que dicen los planes publicados que van a hacer (piloto). 924 registros y 71 campos."
+      "en": "What published plans say they will do (pilot). 1,970 records and 71 fields.",
+      "es": "Lo que dicen los planes publicados que van a hacer (piloto). 1,970 registros y 71 campos."
      },
      "keyword": {
       "en": [
@@ -6841,8 +6923,8 @@
       ]
      },
      "issued": "2026-12-19",
-     "modified": "2026-12-20",
-     "version": "2",
+     "modified": "2026-12-22",
+     "version": "3",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6888,14 +6970,35 @@
       "https://observatory.foundationpr.org/dictionary.html#src-wcrp_ingenio_2025",
       "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_1_2025",
       "https://observatory.foundationpr.org/dictionary.html#src-wcrp_villa_calma_2_2025",
-      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_yauco_2026"
+      "https://observatory.foundationpr.org/dictionary.html#src-wcrp_centro_urbano_de_yauco_2026",
+      "https://observatory.foundationpr.org/dictionary.html#src-camuy_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-canovanas_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-coamo_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-guanica_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-isabela_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-lajas_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-las_piedras_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-loiza_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-luquillo_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-maunabo_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-naranjito_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-ponce_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-rio_grande_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-san_german_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-san_juan_hmp_2021",
+      "https://observatory.foundationpr.org/dictionary.html#src-santa_isabel_hmp_2019",
+      "https://observatory.foundationpr.org/dictionary.html#src-toa_alta_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-toa_baja_hmp_2024",
+      "https://observatory.foundationpr.org/dictionary.html#src-vieques_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-yabucoa_hmp_2020",
+      "https://observatory.foundationpr.org/dictionary.html#src-yauco_hmp_2020"
      ],
      "distribution": [
       {
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1655323,
+       "byteSize": 3838536,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7843,6 +7946,56 @@
        "downloadURL": "https://observatory.foundationpr.org/data/route_compare.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 68125,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#sargassum_series",
+     "@type": "dcat:Dataset",
+     "identifier": "sargassum_series",
+     "title": {
+      "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch)",
+      "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch)"
+     },
+     "description": {
+      "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch). 88 records and 4 fields.",
+      "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch). 88 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2025",
+      "endDate": "2026"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-noaa_sir",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/sargassum_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10353,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9558,8 +9711,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-21",
-     "version": "28",
+     "modified": "2026-12-22",
+     "version": "29",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9603,8 +9756,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-19",
-     "version": "21",
+     "modified": "2026-12-22",
+     "version": "22",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9620,7 +9773,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_routes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 708599,
+       "byteSize": 707447,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -11195,6 +11348,50 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-camuy_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Camuy • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Camuy and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-canovanas_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Canóvanas • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Canóvanas and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-cdc_brfss",
    "@type": "prov:Entity",
    "title": {
@@ -11610,6 +11807,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-coamo_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Coamo • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Coamo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/COAM-ApprovedHMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-college_scorecard",
    "@type": "prov:Entity",
    "title": {
@@ -11754,6 +11973,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "The DRNA's own inventory of protected natural areas, the PACAT inventory brought up to September 2024: the areas the DRNA manages are updated, the others are as PACAT left them in 2018. It replaces the 2018 records that PAD-US carries. Its federal refuges and forests are left out, because PAD-US has them from the federal agencies."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "DRNA — Notices of the beach monitoring program (Notificaciones Ambientales, Programa de Monitoría de Playas y Notificación Pública)"
+   },
+   "publisherName": "Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA), Programa de Monitoría de Playas y Notificación Pública",
+   "page": "https://www.drna.pr.gov/cat/programas-y-proyectos/monitoria-de-playas/notificaciones-ambientales/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license stated. Public notices on DRNA's website; the program's page and the notices read on 2026-12-22 give no terms of use"
+    },
+    "page": "https://www.drna.pr.gov/programas-y-proyectos/monitoria-de-playas/programa-de-monitoria-de-playas/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "DRNA's beach monitoring program takes the samples and writes the notice. The observatory copies, from the page of each notice, the date it was posted, the days of the samples it reports and the beaches it names. Nothing is corrected: a row that does not match the sampling point of its station code is kept as written and marked."
     }
    }
   },
@@ -12612,6 +12853,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-guanica_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Guánica • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Guánica and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-guaynabo_hmp_2022",
    "@type": "prov:Entity",
    "title": {
@@ -12918,6 +13181,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-isabela_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Isabela • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Isabela and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Isab-Approved-HMP-210119.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-jp_comunidades_especiales",
    "@type": "prov:Entity",
    "title": {
@@ -12971,6 +13256,72 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-lajas_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Lajas • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Lajas and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Lajas-Approved-HMP-201208.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-las_piedras_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Las Piedras • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Las Piedras and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LHMP-LPIE-Approved-240820.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-loiza_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Loíza • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Loíza and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Loiz-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-luma_bureau",
    "@type": "prov:Entity",
    "title": {
@@ -12989,6 +13340,50 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "LUMA's own figures, as it files them with the Puerto Rico Energy Bureau; read from the Bureau's case pages. Rooftop solar comes from here; the power plants come from EIA's list of generators, and the residential price from EIA's sales report."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-luquillo_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Luquillo • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Luquillo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/LUQU-ApprovedHMP-210730.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-maunabo_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Maunabo • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de Maunabo and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
     }
    }
   },
@@ -13022,6 +13417,28 @@
    },
    "publisherName": "Municipio de Naguabo and the Puerto Rico Planning Board (Junta de Planificación)",
    "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Nagu-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-naranjito_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Naranjito • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Naranjito and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Naranjito-Approved-HMP.pdf",
    "rights": {
     "@type": "dcterms:RightsStatement",
     "label": {
@@ -13262,6 +13679,22 @@
      "en": "Public domain: 'The information on government servers are in the public domain, unless specifically annotated otherwise' (CO-OPS disclaimers); NOS asks for attribution"
     },
     "page": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_sir",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "NOAA CoastWatch — Sargassum Inundation Risk (SIR v1.5, experimental)"
+   },
+   "publisherName": "NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), NOAA CoastWatch Caribbean/Gulf of Mexico node, and the University of South Florida (USF) Optical Oceanography Lab",
+   "page": "https://cwcgom.aoml.noaa.gov/SIR/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC0 1.0 Universal Public Domain Dedication; credit asked: \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\""
+    },
+    "page": "https://cwcgom.aoml.noaa.gov/SIR/"
    }
   },
   {
@@ -13564,6 +13997,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-ponce_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Ponce • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Ponce and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Ponc-Plan-Approved-210729.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-ppr_type1",
    "@type": "prov:Entity",
    "title": {
@@ -13690,6 +14145,28 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-rio_grande_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Río Grande • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Río Grande and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-samhsa_nsumhss",
    "@type": "prov:Entity",
    "title": {
@@ -13703,6 +14180,72 @@
      "en": "Public domain: the directories carry SAMHSA's Public Domain Notice (they may be reproduced or copied without permission; citation is appreciated; they may not be reproduced or distributed for a fee without SAMHSA's written authorization)"
     },
     "page": "https://www.samhsa.gov/data/sites/default/files/reports/rpt57010/National_Directory_MH_facilities_2025.pdf"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-san_german_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de San Germán • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de San Germán and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Sger-Plan-ApprovedHMP-201204.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-san_juan_hmp_2021",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de San Juan • Plan de Mitigación contra Peligros Naturales (2021)"
+   },
+   "publisherName": "Municipio de San Juan and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/SaJu-Plan-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-santa_isabel_hmp_2019",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Santa Isabel • Plan de Mitigación contra Peligros Naturales (2019)"
+   },
+   "publisherName": "Municipio de Santa Isabel and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
    }
   },
   {
@@ -13750,6 +14293,50 @@
      "en": "US Government work; no copyright in the United States"
     },
     "page": "https://www.ssa.gov/agency/disclaimer.html"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-toa_alta_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Toa Alta • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Toa Alta and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-toa_baja_hmp_2024",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Toa Baja • Plan de Mitigación contra Peligros Naturales (2024)"
+   },
+   "publisherName": "Municipio de Toa Baja and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/TBAJ-FinalHMP_Approved.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
    }
   },
   {
@@ -14366,6 +14953,28 @@
      "en": "US Government work, public domain; USGS asks for credit"
     },
     "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-vieques_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Vieques • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Vieques and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/VIEQ-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
    }
   },
   {
@@ -15277,6 +15886,50 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "Puerto Rico's beach monitoring program takes the samples and reports the results under the organization PR_BEACH_WQX. The Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency serves them as the program submitted them, and the observatory reads them there. The program is the publisher of record."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-yabucoa_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Yabucoa • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Yabucoa and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Resumen%20Ejecutivo/Yabu-Approved-HMP-1.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-yauco_hmp_2020",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipio de Yauco • Plan de Mitigación contra Peligros Naturales (2020)"
+   },
+   "publisherName": "Municipio de Yauco and the Puerto Rico Planning Board (Junta de Planificación)",
+   "page": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/YAUC-Approved-HMP.pdf",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No reuse license stated in the document"
+    },
+    "page": "https://jp.pr.gov/"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
     }
    }
   }

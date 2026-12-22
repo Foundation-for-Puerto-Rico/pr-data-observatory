@@ -97,21 +97,21 @@
   // Real words that are one edit from a topic word: never corrected ("tienes" is not "trenes", "Guayabal" is not Guayama, "Cidral" is not Cidra). tests/ask_words.js
   // writes them: common Spanish and English words, the observatory's own texts, every name of the gazetteer and of the barrios that the correction would change.
   /* PROTECTED-BEGIN (tests/ask_words.js) */
-  const PROTECTED = new Set(('abandonaron acercan adjusts adulta adultas ageing alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches berrios bimbas bonito ' +
-    'boquern botija botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe caridad carlos ' +
-    'carola carolinas casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cidras cierra cifra codificacion ' +
-    'colina colleagues collective combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos cosechadas ' +
-    'crecen crecer cresta critically cuales cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desarrollar desserts divida diving ' +
-    'dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantil estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran garage generativa ' +
-    'generative gentle gravel grazes guaonica guayabo guayabos guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes ' +
-    'islanders jaguas juntas juntos landfall landing landuse lanes latas leaking legislature liability lijas lindas lineal listan listar llanos llegan llenar llenas llevar lucero lylibraries ' +
-    'maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestras naranjo negron neighbourhood ' +
-    'numera nutricion nutritional obrera occupation oceano padilla pagada pagadas pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos ' +
-    'pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polite polluters ponche portales prados preciso precisos principles propia proyectados ' +
-    'puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers router ' +
-    'sabalos scopes seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden tiernas toledo ' +
-    'topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo vuelto writes writing ' +
-    'yaguez').split(' '));
+  const PROTECTED = new Set(('abandonaron acercan adjusts adulta adultas ageing alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches bateria baterias berrios ' +
+    'bimbas bonito boquern botija botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe ' +
+    'caridad carlos carola carolinas casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cidras cierra ' +
+    'cifra codificacion colina colleagues collective combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections ' +
+    'cortos cosechadas crecen crecer cresta critically cuales cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desarrollar desserts ' +
+    'divida diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantil estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran ' +
+    'garage generativa generative gentle gravel grazes guaonica guayabo guayabos guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions ' +
+    'inundarian irlandes islanders jaguas juntas juntos landfall landing landuse lanes latas leaking legislature liability lijas lindas lineal listan listar llanos llegan llenar llenas llevar ' +
+    'lucero lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestrelo muestrelos ' +
+    'naranjo negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet ' +
+    'paseos pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polite polluters ponche portales posadas prados preciso precisos ' +
+    'principles propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera ' +
+    'rivero roofers router sabalos scopes seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination ' +
+    'tienden tiernas toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo ' +
+    'vuelto writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────
@@ -258,6 +258,7 @@
     ['landfills', 'vertedero*|basura|desperdicios|reciclaje|relleno sanitario|rellenos sanitarios', 'landfill*|garbage|trash|recycling|dump*', 'epa_landfills_open|epa_landfills', ''],
     ['superfund', 'superfondo*', 'superfund*', 'epa_npl', ''],
     ['protected', 'areas protegidas|area protegida|parques|parque|bosque*|reserva|reservas|reservas naturales|el yunque|refugio de vida silvestre|parques nacionales|areas verdes|zonas verdes|espacios verdes', 'protected areas|parks|park|forest*|reserve*|nature reserve*|national park*|wildlife refuge*|green spaces|green areas', 'protected_land_pct|exp_protected_pop', 'lyProt', { domain: 'environment.land' }],
+    ['beach_water', 'calidad del agua de las playas|calidad del agua de la playa|agua de las playas|enterococos|bacterias en las playas', 'beach water quality|beach water|enterococci|beach bacteria', '', 'lyBeachWater'],   // beach_water.py (docs/beach-water.md): past samples, not a notice
     ['beaches', 'playa|playas|balneario*|acceso a la playa|acceso a playas', 'beach|beaches|beach access', '', '', { missing: { es: 'el observatorio no tiene una capa de playas ni de su acceso (el buscador del mapa encuentra playas por nombre)', en: 'the observatory has no layer of beaches or of their access (the map search finds beaches by name)' }, related: 'lySlr', near: 'exp_slr_3ft_pop' }],
     ['mangroves', 'manglar|manglares|mangle|mangles', 'mangrove|mangroves', 'mangrove_km2|wetland_pct', ''],
     ['wetlands', 'humedal*|manglar*|cienaga*|estuario*', 'wetland*|mangrove*|marsh*|swamp*|estuar*', 'wetland_pct|mangrove_km2|wetland_km2', ''],

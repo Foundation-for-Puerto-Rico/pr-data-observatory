@@ -704,12 +704,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "women_labor",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "women_labor.js",
         "chatboot.js"
       ],
@@ -994,12 +996,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "public_money",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "public_money.js",
         "chatboot.js"
       ],
@@ -1179,12 +1183,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "inflation",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "inflation.js",
         "chatboot.js"
       ],
@@ -1264,12 +1270,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "reservoirs",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "reservoirs_page.js",
         "chatboot.js"
       ],
@@ -1359,12 +1367,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "power",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "power_reliability_page.js",
         "chatboot.js"
       ],
@@ -1783,12 +1793,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "health_conditions",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "core/units.js",
         "health_page.js",
         "health_deaths.js",
@@ -2673,6 +2685,21 @@
     },
     {
       "file": "fires_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "sargassum_series.json",
       "paths": [
         "vars[].label",
         "vars[].group",
