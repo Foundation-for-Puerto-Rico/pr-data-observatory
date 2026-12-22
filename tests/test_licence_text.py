@@ -38,6 +38,7 @@ CONTRACT = {
     "vegetation_series.json": {"copernicus_sentinel2_l2a": "copernicus_sentinel2_l2a", "census_tiger": "census_tiger"},
     "buildings_series.json": {"overture_buildings": "overture_buildings", "census_tiger": "census_tiger"},
     "fires_series.json": {"nasa_firms": "nasa_firms", "census_tiger": "census_tiger"},
+    "sargassum_series.json": {"noaa_sir": "noaa_sir", "census_tiger": "census_tiger"},
     "night_heat_series.json": {"nasa_ecostress_lste": "nasa_ecostress_lste", "census_tiger": "census_tiger"},
     "climb_series.json": {"usgs_3dep_13": "usgs_3dep_13", "census_tiger": "census_tiger"},
     "slope_series.json": {"usgs_3dep_13": "usgs_3dep_13", "census_tiger": "census_tiger"},

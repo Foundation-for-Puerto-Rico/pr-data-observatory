@@ -101,7 +101,7 @@
     const moving = st.layers.filter(l => l.visible !== false), box = el('wtLayers');
     if (!engine()) box.innerHTML = `<span class="wt-hint">${html(T('Put a dataset on the map to use the timeline.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
     else if (!moving.length) box.innerHTML = `<span class="wt-hint">${html(T('No dataset on the map yet. The timeline sets the year of every dataset you add.'))} <button type="button" class="linklike" id="wtChoose">${html(T('Choose a dataset'))}</button></span>`;
-    else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
+    else box.innerHTML = moving.map(l => { const p = period(l.key), v = meta(l.key); return p ? `<span class="wt-chip ${p.kind}" data-k="${l.key}" title="${html(T(v.label))}: ${html(p.text)}"><b>${html(T(v.label))}</b> ${html(p.text)}</span>` : ''; }).join('')
       + (one ? `<span class="wt-hint">${html(T('The data on the map has one year, so the timeline stays on it.'))}</span>` : '')
       + (lab.each ? `<span class="wt-hint">${html(T('Each dataset shows its own last year. At a year you choose, only the datasets with data for it are drawn.'))}</span>` : '')
       + (moving.some(l => { const p = period(l.key); return p && p.kind === 'none'; }) ? `<span class="wt-hint">${html(T('A dataset is drawn only at a year it has data for. Nothing is carried over or estimated between years.'))}</span>` : '');
