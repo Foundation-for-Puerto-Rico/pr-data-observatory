@@ -793,7 +793,7 @@ $('#lySoil').onchange = guarded(async e => { $('#soilLegend').style.display = e.
 $('#lySlide').onchange = guarded(async e => { $('#slideLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await soilLoad(); slideOn(); } else if (typeof slideOff === 'function') slideOff(); });
 // Slope and Contour lines: js/terrain.js, loaded on first use (GIS tools step 2; docs/slope.md)
 let terrP = null;
-const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=4')]).catch(e => { terrP = null; throw e; }));
+const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=6')]).catch(e => { terrP = null; throw e; }));
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 // Land cover: js/landcover.js, loaded on first use (GeoAI sources step B; docs/land-cover.md)
 let lcLoadP = null;
