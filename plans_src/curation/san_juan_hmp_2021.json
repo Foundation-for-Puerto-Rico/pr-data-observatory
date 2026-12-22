@@ -1,0 +1,558 @@
+{
+ "about": "What a person adds to the extracted rows of the San Juan plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "recode": {
+  "491:PP-8": "PP-8b"
+ },
+ "recode_note": {
+  "PP-8b": "The plan prints this code twice; the second one is a different action."
+ },
+ "redact": {
+  "PE-20": [
+   [
+    " núm\\. \\d+",
+    ""
+   ]
+  ],
+  "PE-31": [
+   [
+    " #\\d+",
+    ""
+   ]
+  ],
+  "PE-32": [
+   [
+    " #\\d+",
+    ""
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Implementar el plan de mitigación",
+   "en": "Carry out the mitigation plan"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en el plan territorial y de emergencia",
+   "en": "Build the mitigation plan into the land-use and emergency plans",
+   "quote_words": 21
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Estudio de viabilidad de estructuras de refugio contra tsunami",
+   "en": "Feasibility study for tsunami refuge structures"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "No permitir construir en zonas de marejada (VE)",
+   "en": "No building in storm surge zones (VE)"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Controlar la erosión costera",
+   "en": "Control coastal erosion"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Políticas de mitigación en áreas ya expuestas a peligros",
+   "en": "Mitigation policies for areas already exposed to hazards"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Nuevas edificaciones conforme a los códigos de construcción",
+   "en": "New buildings to meet building codes"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Inventario digital de estructuras vulnerables a vientos",
+   "en": "Digital inventory of buildings vulnerable to wind"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Proteger estructuras municipales vulnerables a vientos",
+   "en": "Protect municipal buildings vulnerable to wind"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Estrategias de recuperación después de un terremoto",
+   "en": "Recovery strategies after an earthquake"
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Escuelas e instalaciones críticas sismo-resistentes",
+   "en": "Earthquake-resistant schools and critical facilities"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Inventario digital de instalaciones críticas a reforzar",
+   "en": "Digital inventory of critical facilities to retrofit"
+  },
+  "P-16": {
+   "type": "action",
+   "es": "Inventario digital de viviendas vulnerables a terremotos",
+   "en": "Digital inventory of homes vulnerable to earthquakes"
+  },
+  "P-17": {
+   "type": "action",
+   "es": "Controlar inundaciones mediante el plan territorial",
+   "en": "Control flooding through the land-use plan"
+  },
+  "P-18": {
+   "type": "action",
+   "es": "Ordenanza de multas por obstruir cuerpos de agua",
+   "en": "Ordinance fining those who block waterways"
+  },
+  "P-19": {
+   "type": "action",
+   "es": "Evaluar gaviones y muros para estabilizar taludes",
+   "en": "Assess gabions and walls to stabilize slopes"
+  },
+  "P-20": {
+   "type": "action",
+   "es": "Evaluar medidas contra inundaciones por lluvia (primera)",
+   "en": "Assess measures against rain flooding (first)"
+  },
+  "P-21": {
+   "type": "action",
+   "es": "Evaluar medidas contra inundaciones por lluvia (segunda)",
+   "en": "Assess measures against rain flooding (second)"
+  },
+  "P-22": {
+   "type": "action",
+   "es": "Evaluar medidas contra inundaciones por lluvia (tercera)",
+   "en": "Assess measures against rain flooding (third)"
+  },
+  "P-23": {
+   "type": "action",
+   "es": "Vigilar el uso del suelo en zonas inundables",
+   "en": "Monitor land use in flood zones"
+  },
+  "P-24": {
+   "type": "action",
+   "es": "Promover el Community Rating System del NFIP",
+   "en": "Promote the NFIP Community Rating System"
+  },
+  "P-25": {
+   "type": "action",
+   "es": "Obras estructurales según los estudios geológicos",
+   "en": "Structural works based on geologic studies"
+  },
+  "P-26": {
+   "type": "action",
+   "es": "Estudio geológico de deslizamientos y erosión de laderas",
+   "en": "Geologic study of landslides and slope erosion"
+  },
+  "P-27": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "P-28": {
+   "type": "action",
+   "es": "Estudios sobre el cambio climático en el municipio",
+   "en": "Studies on climate change in the municipio"
+  },
+  "P-29": {
+   "type": "action",
+   "es": "Recoger y conservar agua de lluvia",
+   "en": "Collect and conserve rainwater"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Coordinar para que las instalaciones críticas resistan peligros",
+   "en": "Coordinate so critical facilities withstand hazards"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Inventario georreferenciado de estructuras en GIS",
+   "en": "Georeferenced inventory of buildings in GIS"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Identificar estructuras en áreas de alto riesgo",
+   "en": "Identify buildings in high-risk areas"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas nuevas",
+   "en": "Non-structural mitigation in new critical facilities"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Promover el seguro contra inundaciones (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Medidas de mitigación no estructural",
+   "en": "Non-structural mitigation measures"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Rehabilitación sísmica de edificios municipales",
+   "en": "Seismic retrofit of municipal buildings"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Inventario y mejoras de puentes y vados",
+   "en": "Inventory and repair of bridges and fords"
+  },
+  "PP-8b": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones críticas",
+   "en": "Storm shutters for critical facilities"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Vegetación y gaviones para retener el terreno",
+   "en": "Plants and gabions to hold soil"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Proteger las fuentes de agua superficial y subterránea",
+   "en": "Protect surface and groundwater supplies"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Ampliar las áreas naturales protegidas",
+   "en": "Expand protected natural areas"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Limpiar escombros de ríos y quebradas",
+   "en": "Clear debris from rivers and streams"
+  },
+  "PRN-5": {
+   "type": "action",
+   "es": "Ampliar el acceso a fuentes de agua",
+   "en": "Widen access to water sources"
+  },
+  "PE-1": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "project",
+   "es": "Actualizar los sistemas pluviales",
+   "en": "Upgrade storm drain systems"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Canalizar el Río Puerto Nuevo",
+   "en": "Channel the Puerto Nuevo River"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Rehabilitar y construir muros de contención",
+   "en": "Rehabilitate and build retaining walls"
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Rehabilitar puentes",
+   "en": "Rehabilitate bridges"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Rehabilitar estructuras municipales",
+   "en": "Rehabilitate municipal buildings"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 1)",
+   "en": "Storm drain improvements in Santurce (area 1)",
+   "barrios": [
+    "Santurce"
+   ]
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 2)",
+   "en": "Storm drain improvements in Santurce (area 2)",
+   "barrios": [
+    "Santurce"
+   ]
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 3)",
+   "en": "Storm drain improvements in Santurce (area 3)",
+   "barrios": [
+    "Santurce"
+   ],
+   "named": [
+    "Playita",
+    "Seboruco"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 4)",
+   "en": "Storm drain improvements in Santurce (area 4)",
+   "barrios": [
+    "Santurce"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 5)",
+   "en": "Storm drain improvements in Santurce (area 5)",
+   "barrios": [
+    "Santurce"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Mejoras pluviales en Santurce (sector 6)",
+   "en": "Storm drain improvements in Santurce (area 6)",
+   "barrios": [
+    "Santurce"
+   ],
+   "named": [
+    "Playita"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Mejoras pluviales en Sector Obrero (Santurce)",
+   "en": "Storm drain improvements in Sector Obrero (Santurce)",
+   "barrios": [
+    "Santurce"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Mejoras pluviales en Las Monjas (Hato Rey Central)",
+   "en": "Storm drain improvements in Las Monjas (Hato Rey Central)",
+   "barrios": [
+    "Hato Rey Central"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Mejoras pluviales en sector Borinquen (Oriente)",
+   "en": "Storm drain improvements in Borinquen (Oriente)",
+   "barrios": [
+    "Oriente"
+   ]
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Mejoras pluviales en Puerto Nuevo (Hato Rey Norte)",
+   "en": "Storm drain improvements in Puerto Nuevo (Hato Rey Norte)",
+   "barrios": [
+    "Hato Rey Norte"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Mejoras pluviales en Eleanor Roosevelt (Hato Rey Norte)",
+   "en": "Storm drain improvements in Eleanor Roosevelt (Hato Rey Norte)",
+   "barrios": [
+    "Hato Rey Norte"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Mejoras pluviales en Martín Peña (Hato Rey Norte)",
+   "en": "Storm drain improvements in Martín Peña (Hato Rey Norte)",
+   "barrios": [
+    "Hato Rey Norte"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Reconstruir el alcantarillado pluvial de El Vedado",
+   "en": "Rebuild the El Vedado storm sewer",
+   "barrios": [
+    "Hato Rey Norte"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Reconstruir el alcantarillado pluvial de Hyde Park",
+   "en": "Rebuild the Hyde Park storm sewer",
+   "barrios": [
+    "Hato Rey Sur"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Urb. Milaville",
+   "en": "Replace a sewer pipe in Urb. Milaville"
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Parque de San Ignacio",
+   "en": "Replace a sewer pipe in Parque de San Ignacio"
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Estudio y mejoras al Canal Juan Méndez",
+   "en": "Study and improve the Juan Méndez channel",
+   "barrios": [
+    "Oriente",
+    "Universidad"
+   ]
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Mejorar la bomba contra inundaciones de Punta Las Marías",
+   "en": "Improve the Punta Las Marías flood pump"
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Drenaje de la Quebrada Sabana Llana (Urb. Monte Carlo)",
+   "en": "Drainage of the Sabana Llana stream (Monte Carlo)"
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Estudio y mejoras a los canales Doña Ana y Josefina",
+   "en": "Study and improve the Doña Ana and Josefina channels",
+   "barrios": [
+    "Gobernador Piñero"
+   ]
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Control de inundaciones en la Comunidad Cantera",
+   "en": "Flood control in the Cantera community"
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Drenaje de la Quebrada Los Muertos (Hyde Park)",
+   "en": "Drainage of the Los Muertos stream (Hyde Park)"
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Mejorar la bomba contra inundaciones de la Ave. Rexach",
+   "en": "Improve the Rexach Avenue flood pump"
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Reemplazar la bomba contra inundaciones de Buena Vista",
+   "en": "Replace the Buena Vista flood pump"
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Control de inundaciones en Puerto Nuevo Norte",
+   "en": "Flood control in Puerto Nuevo Norte"
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Urb. Altamira",
+   "en": "Replace a sewer pipe in Urb. Altamira"
+  },
+  "PE-32": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Urb. Altamesa",
+   "en": "Replace a sewer pipe in Urb. Altamesa"
+  },
+  "PE-33": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Urb. Bucaré",
+   "en": "Replace a sewer pipe in Urb. Bucaré"
+  },
+  "PE-34": {
+   "type": "project",
+   "es": "Reemplazar tubería sanitaria en Mansiones de San Martín",
+   "en": "Replace a sewer pipe in Mansiones de San Martín"
+  },
+  "PE-35": {
+   "type": "project",
+   "es": "Mejoras sanitarias en La Colectora (Santurce)",
+   "en": "Sewer improvements in La Colectora (Santurce)"
+  },
+  "PE-36": {
+   "type": "project",
+   "es": "Muro de contención en Urb. Alvernia",
+   "en": "Retaining wall in Urb. Alvernia"
+  },
+  "PE-37": {
+   "type": "project",
+   "es": "Soterrar líneas eléctricas y telefónicas",
+   "en": "Bury power and phone lines"
+  },
+  "PE-38": {
+   "type": "project",
+   "es": "Nueva subestación eléctrica en el CDT San José",
+   "en": "New power substation at CDT San José"
+  },
+  "PE-39": {
+   "type": "project",
+   "es": "Mejoras a las bombas de la subestación del CDT San José",
+   "en": "Pump improvements at the CDT San José substation"
+  },
+  "PE-40": {
+   "type": "project",
+   "es": "Nueva subestación para el Hospital Municipal",
+   "en": "New substation for the municipal hospital"
+  },
+  "PE-41": {
+   "type": "project",
+   "es": "Reemplazar subestación en el expreso Kennedy",
+   "en": "Replace a substation on the Kennedy expressway"
+  },
+  "PE-42": {
+   "type": "project",
+   "es": "Centros de acopio, cuartos seguros y centros de operaciones",
+   "en": "Supply centers, safe rooms and operations centers"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Generadores en instalaciones críticas",
+   "en": "Generators for critical facilities"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Nuevo generador para el Hospital Municipal",
+   "en": "New generator for the municipal hospital",
+   "barrios": [
+    "Monacillo"
+   ]
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Nuevo generador para el CDT San José",
+   "en": "New generator for CDT San José"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Mantener la certificación Tsunami Ready y las sirenas",
+   "en": "Keep Tsunami Ready certification and sirens"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Campañas educativas sobre riesgos naturales",
+   "en": "Public campaigns on natural hazards"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Educar para evitar incendios de pastos",
+   "en": "Teach how to prevent grass fires"
+  },
+  "ECP-3": {
+   "type": "program",
+   "es": "Programa educativo sobre erosión costera",
+   "en": "Education program on coastal erosion"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Talleres comunitarios sobre la sequía",
+   "en": "Community workshops on drought"
+  },
+  "ECP-5": {
+   "type": "action",
+   "es": "Capacitar a profesionales en diseño verde",
+   "en": "Train professionals in green design"
+  },
+  "ECP-6": {
+   "type": "action",
+   "es": "Concienciar sobre la disposición de desperdicios",
+   "en": "Raise awareness on waste disposal"
+  }
+ }
+}

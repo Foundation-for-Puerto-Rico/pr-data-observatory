@@ -1,0 +1,283 @@
+{
+ "about": "What a person adds to the extracted rows of the Canóvanas plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Convocar al comité del plan de mitigación",
+   "en": "Convene the mitigation plan committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Mitigación de riesgos en el Plan de Ordenamiento Territorial",
+   "en": "Hazard mitigation in the land-use plan"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Adiestrar al personal en GIS y GPS",
+   "en": "Train staff in GIS and GPS"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Reglamentar el manejo de escorrentías en construcciones nuevas",
+   "en": "Regulate runoff from new construction"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Liderar la mitigación en todas las comunidades",
+   "en": "Lead mitigation work in every community"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Gestionar con el DRNA las obras de control de inundaciones",
+   "en": "Work with DRNA on the flood control works"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de licuación y amplificación sísmica",
+   "en": "Regulate building in liquefaction and seismic amplification zones"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de riesgo",
+   "en": "Regulate building in high-risk zones"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía y racionamiento de agua",
+   "en": "Drought and water rationing contingency plans"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Plan de preservación histórica (Central Azucarera, Puente Villarán)",
+   "en": "Historic preservation plan (sugar mill, Villarán bridge)"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Código de urbanismo para el centro urbano",
+   "en": "Urban design code for the town center"
+  },
+  "P-14": {
+   "type": "program",
+   "es": "Programa de mitigación agrícola del Centro de Captación Agrícola",
+   "en": "Agricultural mitigation program of the farm business center"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Plan de recuperación municipal",
+   "en": "Municipal recovery plan"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP) en zonas inundables",
+   "en": "Promote flood insurance (NFIP) in flood zones"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Solicitar entrar al Community Rating System del NFIP",
+   "en": "Apply to join the NFIP Community Rating System"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+   "en": "Ordinance for rebuilding moratoriums after a disaster"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Vivienda permanente para familias antes de las moratorias",
+   "en": "Permanent housing for families before moratoriums"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Tormenteras en refugios, centros de salud e instalaciones críticas",
+   "en": "Storm shutters for shelters, clinics and critical facilities"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Escuelas sismo-resistentes",
+   "en": "Earthquake-resistant schools"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas nuevas",
+   "en": "Non-structural mitigation in new critical facilities"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Mitigación en edificios gubernamentales",
+   "en": "Mitigation in government buildings"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Microrred en el centro urbano para instalaciones críticas",
+   "en": "Microgrid in the town center for critical facilities"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Readaptar edificios municipales para riesgos múltiples",
+   "en": "Retrofit municipal buildings for multiple hazards"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Ordenanza de multas por obstruir cuerpos de agua",
+   "en": "Ordinance fining those who block waterways"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Ampliar las áreas naturales protegidas",
+   "en": "Expand protected natural areas"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Proteger el agua subterránea en el ordenamiento territorial",
+   "en": "Protect groundwater through land-use rules"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Cumplir el programa de aguas pluviales (Storm Water)",
+   "en": "Enforce the storm water program"
+  },
+  "PRN-5": {
+   "type": "action",
+   "es": "Techos verdes",
+   "en": "Green roofs"
+  },
+  "PRN-6": {
+   "type": "action",
+   "es": "Parque de humedal en el centro urbano",
+   "en": "Wetland park in the town center"
+  },
+  "PRN-7": {
+   "type": "action",
+   "es": "Estanques de retención en el Río Canóvanas",
+   "en": "Retention ponds on the Canóvanas River"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Muro de gaviones de 75 metros en un talud",
+   "en": "75-meter gabion wall on a slope",
+   "quote_words": 10
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Muro de gaviones junto al complejo deportivo de Campo Rico",
+   "en": "Gabion wall next to the sports complex"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Cajón de hormigón (box culvert)",
+   "en": "Concrete box culvert",
+   "barrios": [
+    "Lomas"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Muro de gaviones junto al cajón de hormigón de PE-3",
+   "en": "Gabion wall beside the PE-3 box culvert",
+   "named": [
+    "Cubuy"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Cajón de hormigón (box culvert), segundo sitio",
+   "en": "Concrete box culvert, second site"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Mejoras al sistema pluvial para controlar inundaciones",
+   "en": "Storm drain improvements for flood control"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Estabilizar taludes con infraestructura verde",
+   "en": "Stabilize slopes with green infrastructure"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Fortalecer el Coliseo Carlos Miguel Mangual",
+   "en": "Strengthen the Carlos Miguel Mangual coliseum"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Fortalecer las estaciones de comunicación",
+   "en": "Harden the communication stations"
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Estación de trasbordo de escombros y reciclables",
+   "en": "Transfer station for debris and recyclables"
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Agua y energía comunitaria en Las 400tas",
+   "en": "Community water and power in Las 400tas"
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Dique contra inundaciones en Las Villas y Monte Verde",
+   "en": "Flood levee for Las Villas and Monte Verde"
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Tanques de biorretención en el Río Canovanillas",
+   "en": "Bioretention tanks on the Canovanillas River"
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Reemplazar el puente Moreno y estabilizar el talud",
+   "en": "Replace the Moreno bridge and stabilize the slope"
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Mejor drenaje en Country View",
+   "en": "Better drainage in Country View"
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Más capacidad pluvial en Villa Tiro",
+   "en": "More storm drain capacity in Villa Tiro"
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Drenaje y cuencas de infiltración en Campo Rico",
+   "en": "Drainage and infiltration basins in Campo Rico"
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Ampliar la alcantarilla de la carretera PR-962",
+   "en": "Enlarge the box culvert on PR-962"
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Cuartos seguros en centros comunitarios y deportivos",
+   "en": "Safe rooms in community and sports centers"
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Fortalecer la oficina de emergencias y la policía municipal",
+   "en": "Strengthen the emergency office and municipal police"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Sistema de alerta comunitaria multi-riesgo",
+   "en": "Multi-hazard community warning system",
+   "quote_words": 22
+  },
+  "EPC-1": {
+   "type": "action",
+   "es": "Educar al público sobre los peligros naturales",
+   "en": "Teach the public about natural hazards"
+  }
+ }
+}

@@ -14,10 +14,10 @@
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/urban_heat.css?v=4">
-<link rel="stylesheet" href="css/health_conditions.css?v=3">
+<link rel="stylesheet" href="css/health_conditions.css?v=4">
 <link rel="stylesheet" href="css/visitor_economy.css?v=13">
 <link rel="stylesheet" href="css/chat.css?v=5">
-<link rel="stylesheet" href="css/ws.css?v=9">
+<link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v=76" data-page="visitoreconomy"></script>
 </head>
 <body class="research">
@@ -63,11 +63,11 @@
     <h2><span class="ms-icon" aria-hidden="true">show_chart</span>1 · Visitors and spending over time</h2>
     <div class="card pm-chart ve-chart ve-trend">
       <h3>PR Visitor Economy - Overnight Visitor Arrivals &amp; Spend</h3>
-      <p class="sub">Non-Resident Overnight Visitors &amp; Non-Resident Visitor Spending from 2004-2025 with Projections through 2030</p>
+      <p class="sub">Non-Resident Overnight Visitors &amp; Non-Resident Visitor Spending from 2014-2025 with Projections through 2030</p>
       <div id="veTrend" data-t="skip"></div>
       <ul class="vt-legend"><li><i class="b"></i><span>Non-Resident Overnight Visitors</span></li><li><i class="b p"></i><span>Non-Resident Overnight Visitors (Projection)</span></li><li><i class="l"></i><span>Non-Resident Visitor Spending</span></li><li><i class="l p"></i><span>Non-Resident Visitor Spending (Projection)</span></li></ul>
       <div class="ve-slicers"><div id="veGs" data-t="skip"></div><div id="veGv" data-t="skip"></div></div>
-      <p class="ve-foot">Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). The three options for each are shown side by side on the Growth Scenarios page. 2014 to 2023 are from the Excel model (spend from Tourism Economics).</p>
+      <p class="ve-foot">Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). 2014 to 2023 are from the Excel model (spend from Tourism Economics).</p>
     </div>
     <p class="sr-only" id="veTrendRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>See the figures as a table</summary><div class="card pm-tablebox" id="veTrendTable" data-t="skip"></div></details>
@@ -118,7 +118,7 @@
     <div class="note caution"><b>How to read the regions.</b> This is a first estimate. Every region uses the island's averages: the nights of a stay, the people in a room, the part of the guests who do not live in Puerto Rico and the spending per day of each group. So the average stay and the spending per day differ between regions only because each region has a different mix of groups. The seven regions add up to the figures of Puerto Rico.</div>
     <div class="note"><b>What the regional figures still lack.</b> Real room counts of the non-endorsed places. Rental nights by municipio. Where visitors who stay with family or friends sleep. Visitors who spend the day in one region and sleep in another. The length of stay, the room rates and the part of non-resident guests of each region. Cruise passengers by port. When one of these arrives, it replaces a placeholder, a proxy or an island average, and the figures of every region change.</div>
     <details class="hc-more vr-east" id="east"><summary>The East study: the East with its own inputs</summary>
-      <p class="pm-p">A separate study of the East, the 15 municipios of the Eastern Region, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
+      <p class="pm-p">FPR's official figures for the East come from this separate study of its 15 municipios, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
       <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
       <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
@@ -129,7 +129,7 @@
       <details class="hc-more"><summary>See all the figures of the East</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
       <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.</div>
       <p class="pm-small"><a href="profile.html?region=ersv">Open the regional profile of the East: its 15 municipios</a></p>
-      <div class="note"><b>Why the East has two sets of figures.</b> The study gives the East its own length of stay and its own part of non-resident guests, and it counts day visitors. The estimate by region uses the island's averages for every region, so that the regions add up to Puerto Rico, and has no day visitors. Visitor spending is close in the two. The number of visitors is not.</div>
+      <div class="note"><b>Why the East has two sets of figures.</b> The study has the official figures for the East. It gives the East its own length of stay and its own part of non-resident guests, and it counts day visitors. The estimate by region is for comparing regions: it uses the island's averages for every region, so that the regions add up to Puerto Rico, and has no day visitors. Visitor spending is close in the two. The number of visitors is not.</div>
     </details>
   </section>
 
@@ -143,7 +143,7 @@
     <p class="pm-small">Where the dark bar is longer than the light one, a dollar spent there supports more workers than the average dollar.</p>
     <div class="card pm-chart ve-range" style="margin-top:12px"><h3 class="ve-h3">Counting more than the direct jobs</h3><p class="pm-small">The businesses visitors use buy from suppliers, and workers spend their pay. Counting those adds workers. Each line goes from the low to the high estimate; the dot is the central one.</p><div id="veMult" data-t="skip"></div>
     <details class="hc-more"><summary>See the figures as a table</summary><div class="pm-tablebox" id="veMultTable" data-t="skip"></div></details></div>
-    <div class="note caution"><b>How to read the jobs.</b> This is an estimate, not a count of workers. The Census covers businesses with employees, so self-employed people and contractors, such as many drivers, guides, musicians and rental hosts, are left out: the result is a floor. Jobs supported by residents' spending are held at an earlier estimate that is under review.</div>
+    <div class="note caution"><b>How to read the jobs.</b> This is an estimate, not a count of workers. The Census covers businesses with employees, so self-employed people and contractors, such as many drivers, guides, musicians and rental hosts, are left out: the result is a floor. Jobs supported by residents' spending are an earlier estimate, from 2024, that is under review; the total of workers includes them.</div>
   </section>
 
   <section class="block" id="air">
@@ -199,9 +199,9 @@
 <script src="js/core/knowledge.js?v=54"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/visitor_economy.js?v=8"></script>
+<script src="js/visitor_economy.js?v=9"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=4"></script>
+<script src="js/visitor_regions.js?v=5"></script>
 <script src="js/chatboot.js?v=124"></script>
 </body>
 </html>

@@ -1,0 +1,3809 @@
+{
+ "plan": "maunabo_hmp_2021",
+ "about": "Items of the action plan (Tabla 76 to Tabla 81). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "maunabo_hmp_2021:P-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Continuar el plan de mitigación con el comité",
+    "en": "Keep carrying out the mitigation plan with the committee",
+    "translated": "en"
+   },
+   "text": "Continuar la implantación del Plan de Mitigación Contra Peligros Naturales Múltiples para el Municipio de Maunabo a través del Comité de Mitigación. Plan 2014, Actividad 1.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Oficina del Alta Alcalde"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se desarrolla de manera continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La Implantación de este Plan promueve la seguridad y el bienestar general de los residentes y sus propiedades del municipio."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=302",
+    "page": 302,
+    "page_end": 302,
+    "printed_page": "300",
+    "source_locator": "Tabla 76, P-1",
+    "quote": "Continuar la implantación del Plan de Mitigación Contra Peligros Naturales Múltiples para el Municipio de Maunabo a través del Comité de Mitigación. Plan 2014, Actividad 1",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación en los planes de preparación, respuesta y recuperación dentro del contexto de mitigación contra los peligros naturales múltiples. Plan 2014, Actividad2.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta OMME"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio estará actualizando los planes existentes, como por ejemplo, pero sin limitarse al Plan de manejo de emergencias e integrando los hallazgos y recomendaciones del Plan de Mitigación 2021.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal (Fondos administrativos y operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La Implantación de este Plan promueve la seguridad y el bienestar general de los residentes del municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=302",
+    "page": 302,
+    "page_end": 302,
+    "printed_page": "300",
+    "source_locator": "Tabla 76, P-2",
+    "quote": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación en los planes de preparación, respuesta y recuperación dentro del contexto de mitigación contra los peligros naturales múltiples. Plan 2014,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-3",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+    "en": "Land-use policies to build in safe places",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo guías para que el desarrollo se efectúe en lugares seguros, de manera que la nueva infraestructura pública y privada no se vea afectada por los factores agravantes asociados a los diversos peligros naturales identificados en este Plan. Plan 2014, Actividad3.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El POT del municipio fue se encuentra en la FASE III-Plan Final al día del 31 de diciembre de 2019. Dentro del POT se establecerá el tipo, localización y densidad de desarrollo de acuerdo al tipo de suelo. Esta actividad se realizará mediante la implantación del Plan Territorial y los reglamentos de zonificación que incluyan zonas de amortiguamiento y reglamentación para nuevos proyectos. Los terrenos que presentan el mayor grado de peligro han sido considerados como suelo rústico especialmente protegido, y sólo se permitirán usos de la tierra cónsonos con el carácter de estos lugares.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal HMGP PDM",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través del Plan de Ordenamiento Territorial y su incorporación al Plan de Mitigación se consolida el esfuerzo municipal para la mitigación contra peligros naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=303",
+    "page": 303,
+    "page_end": 303,
+    "printed_page": "301",
+    "source_locator": "Tabla 76, P-3",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo guías para que el desarrollo se efectúe en lugares seguros, de manera que la nueva infraestructura pública y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-4",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de riesgo",
+    "en": "Regulate building in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Reglamentar la construcción en aquellas zonas que presenten riesgos significativos asociados a los riesgos naturales que el Municipio está expuesto mediante reglamentación. Plan 2014, Actividad 4.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El POT incluirá la restricción de los terrenos susceptibles a peligros naturales.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través del Plan de Ordenamiento Territorial y su incorporación al Plan de Mitigación se consolida el esfuerzo municipal para la mitigación contra peligros naturales."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=304",
+    "page": 304,
+    "page_end": 304,
+    "printed_page": "302",
+    "source_locator": "Tabla 76, P-4",
+    "quote": "Reglamentar la construcción en aquellas zonas que presenten riesgos significativos asociados a los riesgos naturales que el Municipio está expuesto mediante reglamentación. Plan 2014, Actividad 4",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-5",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalaciones públicas resistentes a peligros",
+    "en": "Hazard-resistant public facilities",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán iniciativas interagenciales para asegurarse de que las facilidades publicas sean resistentes a los diferentes riesgos naturales desarrollando estrategias para identificar estructuras que lo requieran. Plan 2014, Actividad 5.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio creara un listado de las diferentes agencias dueñas de facilidades públicas ubicadas en el municipio de Maunabo, particularmente aquellas que se identifican pueden verse afectadas por eventos de peligros naturales y se asegurará que sus planes de mantenimiento se encuentran vigentes.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales"
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=305",
+    "page": 305,
+    "page_end": 305,
+    "printed_page": "303",
+    "source_locator": "Tabla 76, P-5",
+    "quote": "Se desarrollarán iniciativas interagenciales para asegurarse de que las facilidades publicas sean resistentes a los diferentes riesgos naturales desarrollando estrategias para identificar estructuras que lo requieran. Plan 2014, Actividad 5",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-6",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario GIS de instalaciones críticas a rehabilitar",
+    "en": "GIS inventory of critical facilities to rehabilitate",
+    "translated": "en"
+   },
+   "text": "Utilizar el Sistema de Información Geográfica (GIS) para obtener el inventario geo-referenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y luego establecer las viviendas que necesitan ser eliminadas o reforzadas, por el riesgo que presentan en caso de un evento natural. Plan 2014, Actividad 6.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio cuenta con el Sistema de Información Geográfica el cuál será utilizado para mantener información geo-referenciada de todos los lugares donde ocurren daños causados por peligros naturales y emergencias que afectan al municipio. Se mantendrá información de la localización exacta, tipo de evento, personas afectadas, cuantía de daños, descripción del evento y otros. Mediante el sistema se maneja, clasifica, analiza, mantiene y se imprimen mapas, estadísticas y reportes de daños",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), Hazard Mitigation Grant Program de FEMA, Autoridad de Edificios Públicos, (AEP) Oficina para el Mejoramiento de las Escuelas Públicas (OMEP)",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "La información que provee el sistema facilita el proceso de hacer reclamaciones para la obtención de fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026, y de forma continua.",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=306",
+    "page": 306,
+    "page_end": 306,
+    "printed_page": "304",
+    "source_locator": "Tabla 76, P-6",
+    "quote": "Utilizar el Sistema de Información Geográfica (GIS) para obtener el inventario geo-referenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y luego establecer las viviendas que necesitan ser eliminadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-7",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Promover la adquisición y uso del Seguro Nacional contra Inundaciones (NFIP, por sus siglas en inglés). Plan 2014, Actividad 12.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta OMME"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La OMME, como parte de sus actividades educativas, estará promoviendo el NFIP para que los residentes del municipio puedan adquirirlo y así en cualquier evento de lluvia puedan beneficiarse de la cubierta. Esta actividad está encaminada a lograr que cada residente en el municipio adquiera el Seguro Nacional contra Inundaciones como medida adicional de mitigación, para que en caso de cualquier evento (aún los no declarados desastre) puedan reclamar sus pérdidas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El envolvimiento de la ciudadanía en los esfuerzos de mitigación se reducen los costos del municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=307",
+    "page": 307,
+    "page_end": 307,
+    "printed_page": "305",
+    "source_locator": "Tabla 76, P-7",
+    "quote": "Promover la adquisición y uso del Seguro Nacional contra Inundaciones (NFIP, por sus siglas en inglés). Plan 2014, Actividad 12",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-8",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir terrenos para reubicar familias",
+    "en": "Acquire land to relocate families",
+    "translated": "en"
+   },
+   "text": "Adquisición de terrenos para localizar familias en áreas seguras. Plan 2014, Actividad 16.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio identificará terrenos disponibles en lugares que no sean susceptibles a inundaciones ni deslizamientos, para que las familias que residan en lugares vulnerables puedan ser relocalizadas y construyan sus estructuras en lugares seguros. Se establecerán prioridades basadas en el riesgo al cuál están expuestas las familias, para así determinar prioridades para proveer terrenos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias."
+   },
+   "timeframe": {
+    "as_stated": "Continua y dependerá de la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=308",
+    "page": 308,
+    "page_end": 308,
+    "printed_page": "306",
+    "source_locator": "Tabla 76, P-8",
+    "quote": "Adquisición de terrenos para localizar familias en áreas seguras. Plan 2014, Actividad 16",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-9",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar el desarrollo en zonas de licuación y deslizamiento",
+    "en": "Regulate development in liquefaction and landslide zones",
+    "translated": "en"
+   },
+   "text": "Reglamentar el desarrollo en zonas susceptibles a licuación y deslizamiento. Plan 2014, Actividad 19.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "landslide"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El Municipio continuará emitiendo comentarios sobre los lugares donde se realizarán desarrollos y revisa la exposición de los diferentes riesgos para evitar el desarrollo de áreas sin medidas adecuadas de mitigación. Sin embargo, es la OGPe quien al presente tiene el poder ministerial de otorgar el permiso solicitado. El municipio continuará revisando y emitiendo comentarios hasta que el POT sea aprobado el cual incluirá restricciones en los lugares a desarrollar.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=309",
+    "page": 309,
+    "page_end": 309,
+    "printed_page": "307",
+    "source_locator": "Tabla 76, P-9",
+    "quote": "Reglamentar el desarrollo en zonas susceptibles a licuación y deslizamiento. Plan 2014, Actividad 19",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-10",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de estructuras de protección ante tsunamis",
+    "en": "Study of tsunami protection structures",
+    "translated": "en"
+   },
+   "text": "Estudio para la construcción de estructuras para la protección en caso de tsunami. Plan 2014, Actividad 25.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "tsunami"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta OMME"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio estudiará la viabilidad de ubicar facilidades para la protección de los residentes y público en general en caso de un Tsunami. Se determinará la mejor ubicación y el tamaño de las estructuras a ser construidas. En esta actualización, se ha incluido la posibilidad de estructuras de desalojo vertical.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2014,
+    "kind": "estimate",
+    "as_stated": "Costo 2014: $80,000, para realizar el estudio."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=310",
+    "page": 310,
+    "page_end": 310,
+    "printed_page": "308",
+    "source_locator": "Tabla 76, P-10",
+    "quote": "Estudio para la construcción de estructuras para la protección en caso de tsunami. Plan 2014, Actividad 25",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-11",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "No construir en zonas de marejada (VE)",
+    "en": "No building in storm surge zones (VE)",
+    "translated": "en"
+   },
+   "text": "No se permitirá la construcción den las zonas identificadas como de alto riesgo (zona de la marejada, VE) a menos que se tomen medidas especiales de mitigación y solo cuando se estrictamente necesario. Plan 2014, Actividad 29.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio velará que no se construyan estructuras en áreas identificadas VE para que no se afecten como resultado de marejadas y no contribuya a ocasionar erosión en las costas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=310",
+    "page": 310,
+    "page_end": 310,
+    "printed_page": "308",
+    "source_locator": "Tabla 76, P-11",
+    "quote": "No se permitirá la construcción den las zonas identificadas como de alto riesgo (zona de la marejada, VE) a menos que se tomen medidas especiales de mitigación y solo cuando",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-12",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Remover estructuras obsoletas y chatarra de la playa",
+    "en": "Remove old structures and scrap from the beach",
+    "translated": "en"
+   },
+   "text": "Se removerá estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema de erosión. Se removerá chatarra, basura y cualquier residuo que afecte el movimiento natural de la arena en la zona de la marejada. Plan 2014, Actividad 30.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alta Municipal de Maunabo"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "El municipio continuará con la identificación de fondos, tanto de agencias estatales y federales, para poder realizar adquisiciones de estructuras, realizará campañas de limpiezas y como parte de las campañas educativas en las cuales se orientará para evitar el depósito de escombros en las playas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mitigar los daños que potencialmente estás pueden causar a la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continua ya que dependerá que se puedan identificar fondos para poder realizar la actividad de mitigación.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=311",
+    "page": 311,
+    "page_end": 311,
+    "printed_page": "309",
+    "source_locator": "Tabla 76, P-12",
+    "quote": "Se removerá estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema de erosión. Se removerá chatarra, basura y cualquier residuo que afecte el movimiento natural",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:P-13",
+   "plan": "maunabo_hmp_2021",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Revisar programas de protección de vida y propiedad",
+    "en": "Review programs that protect life and property",
+    "translated": "en"
+   },
+   "text": "Revisión de estado de situación respecto a los diferentes programas que facilitan y promueven la protección de la vida, propiedad y recursos naturales como lo son, pero sin limitarse, al Programa de manejo de escorrentías (SWMP, por sus siglas en inglés) para el Permiso General de Descargas de Escorrentías de Pequeños Sistemas Separados de Alcantarillado Pluvial Municipal (MS4s)",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Secretaria Alto Municipal de Maunabo"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta acción es nueva. Entre los objetivos principales del SWMP es desarrollar un instrumento de planificación para describir las actividades y medidas que serán implementadas por el municipio en áreas urbanizadas y cumplir con el MS4. Se identificará el alcantarillado pluvial del municipio y las medidas de control para, entre otras cosas, reducir el impacto de inundación en el municipio y reducir las descargas ilícitas y la contaminación de los cuerpos hídricos. x",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Este programa ofrece las facultades y obligaciones que tiene el municipio para cumplir con el MS4."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": ""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=312",
+    "page": 312,
+    "page_end": 312,
+    "printed_page": "310",
+    "source_locator": "Tabla 76, P-13",
+    "quote": "Revisión de estado de situación respecto a los diferentes programas que facilitan y promueven la protección de la vida, propiedad y recursos naturales como lo son, pero sin limitarse, al",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de adquisición de estructuras en zonas inundables",
+    "en": "Buyout program for buildings in flood zones",
+    "translated": "en"
+   },
+   "text": "Establecer un programa de adquisición de estructuras en áreas de alto riesgo contra inundaciones. Plan 2014, Actividad 13.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio identificará las residencias ubicadas en áreas de alto riesgo para así tener el inventario disponible de estructuras potenciales a adquirir, para luego ser dedicadas a espacio abierto e imponer una restricción en la escritura que no se podrá construir a perpetuidad y así se disminuirán las pérdidas por inundaciones. En caso de la disponibilidad de fondos federales establecerá prioridades para realizar adquisiciones sea por el propio municipio o alguna Agencia Estatal proveyendo recomendaciones de los lugares más vulnerables y que cumplan con los requisitos que sean establecidos por los programas disponibles",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal HMGP PDM FMA",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Vivienda Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=313",
+    "page": 313,
+    "page_end": 313,
+    "printed_page": "311",
+    "source_locator": "Tabla 77, PP-1",
+    "quote": "Establecer un programa de adquisición de estructuras en áreas de alto riesgo contra inundaciones. Plan 2014, Actividad 13",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en edificios municipales nuevos",
+    "en": "Non-structural mitigation in new municipal buildings",
+    "translated": "en"
+   },
+   "text": "Dar seguimiento a que todos los edificios municipales nuevos, así como las facilidades críticas del municipio continúen incorporando medidas de mitigación no estructural. Plan 2014, Actividad 7.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio evaluará y establecerá guías para facilitar el proceso de implantación de estas medidas en las estructuras municipales existentes. Es importante señalar que muchas de las estructuras son facilidades críticas y necesarias después de un desastre, para poder facilitar la labor de respuesta y recuperación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), Hazard Mitigation Grant Program de FEMA, Autoridad de Edificios Públicos, (AEP) Oficina para el Mejoramiento de las Escuelas Públicas (OMEP)",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la inversión pública en estos edificios. Se garantiza la funcionalidad de los edificios durante y luego de un evento de peligro natural."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=314",
+    "page": 314,
+    "page_end": 314,
+    "printed_page": "312",
+    "source_locator": "Tabla 77, PP-2",
+    "quote": "Dar seguimiento a que todos los edificios municipales nuevos, así como las facilidades críticas del municipio continúen incorporando medidas de mitigación no estructural. Plan 2014, Actividad 7",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-3",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de instalaciones críticas que necesitan rehabilitación",
+    "en": "Study of critical facilities that need retrofitting",
+    "translated": "en"
+   },
+   "text": "Realizar un estudio para identificar las facilidades críticas que requieran rehabilitación estructural multirriesgo. Plan 2014, Actividad 10.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "La nueva administración del municipio se encuentra realizando un inventario de sus facilidades para determinar, de acuerdo al año de construcción, cuáles requieren realizar rehabilitación estructural y establecerá prioridades de acuerdo al uso de la estructura. Esta actividad se presentó en los dos planes anteriores, pero no fue realizada por que no hubo fondos disponibles.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), Hazard Mitigation Grant Program de FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=314",
+    "page": 314,
+    "page_end": 314,
+    "printed_page": "312",
+    "source_locator": "Tabla 77, PP-3",
+    "quote": "Realizar un estudio para identificar las facilidades críticas que requieran rehabilitación estructural multirriesgo. Plan 2014, Actividad 10",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-4",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Enmiendas a los mapas de inundación",
+    "en": "Amendments to the flood maps",
+    "translated": "en"
+   },
+   "text": "Enmienda de los Mapas de Inundación. Plan 2014, Actividad 14.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "dropped",
+    "as_stated": "Se recomienda eliminar. Ya se hicieron ABFE’s luego del paso del Huracán María. En Puerto Rico existen dos (2) tipos de mapas de inundación, los FIRM (2009) que se usan únicamente para las tasas de seguro por inundación y los ABFEs (2018) los cuales se utilizan para regular las construcciones en la Isla.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "No aplica.",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Cancelada.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=315",
+    "page": 315,
+    "page_end": 315,
+    "printed_page": "313",
+    "source_locator": "Tabla 77, PP-4",
+    "quote": "Enmienda de los Mapas de Inundación. Plan 2014, Actividad 14",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-5",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Elevar puentes",
+    "en": "Raise bridges",
+    "translated": "en"
+   },
+   "text": "Elevar puentes para que cumplan con los parámetros de diseño actuales. Plan 2014, Actividad 15.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El municipio cuenta con puentes vados en diferentes sectores donde debido a evento de lluvias las aguas fluyen y los escombros se estancan. Estos puentes sirven de acceso a diferentes comunidades y en caso de eventos de lluvia deben estar disponibles para su uso. El Municipio establecerá prioridades en coordinar con las agencias pertinentes en la rehabilitación y llevarlos a Código de Construcción vigente. Las medidas de mitigación pueden consistir desde el refuerzo estructural y mejoras hasta el reemplazar un puente por otro que cumpla con los parámetros de diseño vigentes para asegurar el uso. Se prestará consideraciones especiales a aquellos que provean accesos a facilidades críticas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Oficina de Gerencia de Proyecto, OMMEAD, Obras Públicas Municipal y Oficina de Planificación",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para evitar la incomunicación de comunidades, así como de facilitar restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continua y dependerá de la disponibilidad de fondos.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=316",
+    "page": 316,
+    "page_end": 316,
+    "printed_page": "314",
+    "source_locator": "Tabla 77, PP-5",
+    "quote": "Elevar puentes para que cumplan con los parámetros de diseño actuales. Plan 2014, Actividad 15",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-6",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural",
+    "en": "Non-structural mitigation",
+    "translated": "en"
+   },
+   "text": "Implantar medidas de mitigación no estructural. Plan 2014, Actividad 18.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará proveyendo información y orientación a los ciudadanos, comercios y empresas sobre cómo reducir las pérdidas a los contenidos y las estructuras, en caso de terremoto para que puedan realizar actividades de mitigación no estructural. Se ha orientado a las comunidades y ha trabajado unas rutas de desalojo como parte del programa de Tsunami Ready. Además, el Municipio determinará la necesidad de realizar mediadas de mitigación no estructural en sus facilidades.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la inversión pública en estos edificios. Se garantiza la funcionalidad de los edificios durante y luego de un evento de peligro natural."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=317",
+    "page": 317,
+    "page_end": 317,
+    "printed_page": "315",
+    "source_locator": "Tabla 77, PP-6",
+    "quote": "Implantar medidas de mitigación no estructural. Plan 2014, Actividad 18",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-7",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar escuelas y edificios públicos",
+    "en": "Strengthen schools and public buildings",
+    "translated": "en"
+   },
+   "text": "Mejorar los sistemas estructurales de las escuelas y otros edificios públicos. Plan 2014, Actividad 20.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En el caso de las facilidades estatales que son responsabilidad del DE a través de OMEP, AFI y AEP, el Municipio le dará seguimiento para que se realicen rehabilitación estructural contra terremotos y otros riesgos según se establece en la Acción P-5.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Departamento de educación Estatales y Federales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El cumplimiento con los estándares vigentes de construcción en las escuelas protege la vida y propiedad en el municipio."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "316",
+    "source_locator": "Tabla 77, PP-7",
+    "quote": "Mejorar los sistemas estructurales de las escuelas y otros edificios públicos. Plan 2014, Actividad 20",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-8",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación estructural en edificios municipales",
+    "en": "Structural mitigation in municipal buildings",
+    "translated": "en"
+   },
+   "text": "Implantar medidas de mitigación estructural en los edificios municipales. Plan 2014, Actividad 21.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "La Administración de 2021 del municipio realizará una evaluación de sus edificios para determinar cuáles requieren rehabilitación sísmica y establecerá prioridades de acuerdo a los usos de cada facilidad y el nivel de importancia. Entre los edificios que se han establecido como prioritarios, se encuentran la Casa Alcaldía, Departamento de Obras Públicas Municipal y la OMMEAD.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 95000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo: $95,000, para realizar un estudio y determinar la vulnerabilidad de las facilidades municipales. Beneficio: Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=318",
+    "page": 318,
+    "page_end": 318,
+    "printed_page": "316",
+    "source_locator": "Tabla 77, PP-8",
+    "quote": "Implantar medidas de mitigación estructural en los edificios municipales. Plan 2014, Actividad 21",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-9",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en alcaldía, policía, CDT y otras instalaciones",
+    "en": "Storm shutters for city hall, police, clinic and others",
+    "translated": "en"
+   },
+   "text": "Instalación de tormenteras en Casa Alcaldía, Obras Publicas Municipal, Policía Municipal, Centro de Diagnóstico y Tratamiento y otras facilidades críticas. Plan 2014, Actividad 22.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio se encuentra actualizando su lista de activos, y continuara con la implementación de esta acción. Las facilidades críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos, donde hay el potencial de vientos fuertes, es necesario proteger estas facilidades debido al personal que labora y además, proteger la propiedad que se encuentra en ella. La instalación de tormenteras contribuirá en tener disponibles las facilidades 24 horas en eventos atmosféricos, salvaguardando la vida del personal que se encuentre laborando durante dichos eventos. El municipio se encuentra en proceso de completar su inventario de activos, y continuara con el proceso de instalar tormenteras en las facilidades críticas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo inicial: $250,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=319",
+    "page": 319,
+    "page_end": 319,
+    "printed_page": "317",
+    "source_locator": "Tabla 77, PP-9",
+    "quote": "Instalación de tormenteras en Casa Alcaldía, Obras Publicas Municipal, Policía Municipal, Centro de Diagnóstico y Tratamiento y otras facilidades críticas. Plan 2014, Actividad 22",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-10",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Soterrar líneas eléctricas y telefónicas",
+    "en": "Bury power and phone lines",
+    "translated": "en"
+   },
+   "text": "Soterrar las líneas eléctricas y telefónicas. Plan 2014, Actividad 24.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El Municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares del Municipio, aunque es responsabilidad de la AEE y compañías telefónicas. Esto contribuirá a que sus facilidades esenciales puedan contar con el servicio eléctrico en caso de un desastre.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "AEE Privados",
+    "programs": [
+     "private"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejora la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=319",
+    "page": 319,
+    "page_end": 320,
+    "printed_page": "317",
+    "source_locator": "Tabla 77, PP-10",
+    "quote": "Soterrar las líneas eléctricas y telefónicas. Plan 2014, Actividad 24",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-11",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Muros de retención y gaviones",
+    "en": "Retaining walls and gabions",
+    "translated": "en"
+   },
+   "text": "Construcción de muros de retención y/o gaviones. La topografía del Municipio es variada, hay lugares costeros y playas, al igual que lugares montañosos como los Barrio Matuyas. En los lugares montañosos existe la necesidad de construir muros de retención debido a la erosión ocurrida a través de los años y construcciones realizadas sin las debidas medidas para la protección, tanto de estructuras como carreteras. Plan 2014, Actividad 28.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción. Se establecerá la construcción de muros de contención acompañados con estudios geotécnicos necesarios para que se puedan construir los adecuados, y así evitar problemas de deslizamientos a través de los diferentes barrios del Municipio. El Municipio ha identificado la construcción de gaviones en el Río Maunabo para la protección de Obras Públicas Municipal debido a problema de erosión. También, en el Sector Yaqui donde hay aproximadamente 100 viviendas que debido a erosión están en riesgo a deslizamiento. Otro lugar donde se ha identificado son los sectores la Fuente y Pandura donde solo falta realizar la Evaluación Ambiental, ya el Municipio identificó los fondos para realizar los trabajos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 125000,
+    "usd_high": null,
+    "dollars_of": 2014,
+    "kind": "estimate",
+    "as_stated": "Costo 2014: $125,000.00, para los trabajos en los sectores La Fuente y Pandura"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=321",
+    "page": 321,
+    "page_end": 321,
+    "printed_page": "319",
+    "source_locator": "Tabla 77, PP-11",
+    "quote": "Construcción de muros de retención y/o gaviones. La topografía del Municipio es variada, hay lugares costeros y playas, al igual que lugares montañosos como los Barrio Matuyas. En los lugares",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-12",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recolección de aguas pluviales en el centro del municipio",
+    "en": "Storm water collection in the town center",
+    "translated": "en"
+   },
+   "text": "Instalación de un sistema de recolección de aguas pluviales en el centro del Municipio",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento, LOI no. 1017.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 465000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $465,000."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General / HMGP / PDM",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=321",
+    "page": 321,
+    "page_end": 322,
+    "printed_page": "319",
+    "source_locator": "Tabla 77, PP-12",
+    "quote": "Instalación de un sistema de recolección de aguas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PP-13",
+   "plan": "maunabo_hmp_2021",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Identificar activos críticos públicos y privados",
+    "en": "Identify critical public and private assets",
+    "translated": "en"
+   },
+   "text": "El municipio estará identificando además aquellas instalaciones gubernamentales y/o privadas que se consideran activos críticos para el buen funcionamiento de las actividades relacionadas a la ocurrencia de un evento de peligro.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se aumenta la resiliencia del municipio, y se consolidan los esfuerzos de las diferentes agencias gubernamentales y privadas."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Vivienda Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=322",
+    "page": 322,
+    "page_end": 322,
+    "printed_page": "320",
+    "source_locator": "Tabla 77, PP-13",
+    "quote": "El municipio estará identificando además aquellas instalaciones gubernamentales y/o privadas que se consideran activos críticos para el buen funcionamiento de las actividades relacionadas a la ocurrencia de un evento de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PRN-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vegetación y mallas contra deslizamientos",
+    "en": "Plants and mesh against landslides",
+    "translated": "en"
+   },
+   "text": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas o redes. Plan 2014, Actividad 27.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción. Esta actividad incluye siembra para que los terrenos propensos a deslizamientos puedan ser sembrados con plantas que colaboren en evitar erosión de terreno y por ende minimicen el riesgo a deslizamiento. La actividad es compartida entre OPM y DTOP ya que debe realizarse tanto en carreteras estatales y Municipales. El Municipio estará velando por los lugares donde ya se ha reforestado de manera natural se mantenga, para así evitar el problema de deslizamiento y erosión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimiza la vulnerabilidad del municipio a los riesgos asociados a los peligros de deslizamiento."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=323",
+    "page": 323,
+    "page_end": 323,
+    "printed_page": "321",
+    "source_locator": "Tabla 78, PRN-1",
+    "quote": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas o redes. Plan 2014, Actividad 27",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PRN-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger el agua subterránea",
+    "en": "Protect groundwater",
+    "translated": "en"
+   },
+   "text": "Implantar medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de agua subterránea. Plan 2014, Actividad 32.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción. Se incluirán restricciones para las construcciones en diferentes partes del Municipio, donde hay presencia de acuíferos, cuencas hidrográficas y micro-cuencas geológicas. En caso de sequías, la AAA establece razonamiento de aguas dependiendo de la cantidad de agua disponible en la represa con un Plan ya establecido por dicha agencia.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "322",
+    "source_locator": "Tabla 78, PRN-2",
+    "quote": "Implantar medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de agua subterránea. Plan 2014, Actividad 32",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PRN-3",
+   "plan": "maunabo_hmp_2021",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Controlar la contaminación del agua subterránea",
+    "en": "Control groundwater pollution",
+    "translated": "en"
+   },
+   "text": "Establecer acciones entre agencias para controlar la contaminación de las fuentes de agua subterránea y evitar contaminaciones durante evento de inundación. Plan 2014, Actividad 33.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought",
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción. Se enfatizará en el establecer acciones que tengan como objetivo el conectar las comunidades que lo requieran, al sistema de alcantarillado sanitario a fin de reducir la descarga directa de aguas usadas a través de los acuíferos. Estos trabajos contribuirán en descontaminar las aguas subterráneas y por ende los acuíferos.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Proteger los recursos de agua."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=324",
+    "page": 324,
+    "page_end": 324,
+    "printed_page": "322",
+    "source_locator": "Tabla 78, PRN-3",
+    "quote": "Establecer acciones entre agencias para controlar la contaminación de las fuentes de agua subterránea y evitar contaminaciones durante evento de inundación. Plan 2014, Actividad 33",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PRN-4",
+   "plan": "maunabo_hmp_2021",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio hidrológico de la cuenca del Río Maunabo",
+    "en": "Hydrologic study of the Maunabo River basin",
+    "translated": "en"
+   },
+   "text": "Hacer un estudio Hidrológico Hidráulico según la recomendación de los hidrólogos para la cuenca hidrográfica del Río Maunabo. Plan 2014, capítulo 5, página 9.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "En el 2010 se realizó un estudio para el Bo. Matuyas y Palo Seco. El municipio dará continuidad a la gestión de esta acción.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimiza la vulnerabilidad del municipio a los riesgos asociados a los peligros de inundación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Secretaria Municipal de Maunabo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=325",
+    "page": 325,
+    "page_end": 325,
+    "printed_page": "323",
+    "source_locator": "Tabla 78, PRN-4",
+    "quote": "Hacer un estudio Hidrológico Hidráulico según la recomendación de los hidrólogos para la cuenca hidrográfica del Río Maunabo. Plan 2014, capítulo 5, página 9",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PE-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Actualizar el alcantarillado pluvial",
+    "en": "Upgrade the storm sewers",
+    "translated": "en"
+   },
+   "text": "Actualizar los sistemas de alcantarillados pluviales. Plan 2014, Actividad 17.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción, identificando además aquellas comunidades que no están conectadas al sistema de alcantarillados para que sean incluidas en el plan de trabajo.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mejorar la capacidad local para restaurar las instalaciones críticas, la infraestructura esencial, para asegurar la continuidad de operaciones del Municipio después de desastres naturales."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=326",
+    "page": 326,
+    "page_end": 326,
+    "printed_page": "324",
+    "source_locator": "Tabla 79, PE-1",
+    "quote": "Actualizar los sistemas de alcantarillados pluviales. Plan 2014, Actividad 17",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:PE-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Dos charcas de retención en la quebrada Arenas",
+    "en": "Two retention ponds on the Arenas stream",
+    "translated": "en"
+   },
+   "text": "Estudio, diseño y construcción de dos (2) charcas de Inundación retención en el área de la quebrada Arenas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento, LOI no. 1015.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2890000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $2,890,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General / HMGP / PDM / FMA / USACE",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "fema_pdm",
+     "usace"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=326",
+    "page": 326,
+    "page_end": 326,
+    "printed_page": "324",
+    "source_locator": "Tabla 79, PE-2",
+    "quote": "Estudio, diseño y construcción de dos (2) charcas de Inundación retención en el área de la quebrada Arenas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores en instalaciones críticas",
+    "en": "Generators for critical facilities",
+    "translated": "en"
+   },
+   "text": "Instalación de generadores eléctricos en las facilidades críticas, Casa Alcaldía, Obras Publicas Municipal, Policía Todos Municipal, Centro de Diagnóstico y Tratamiento y otras facilidades críticas. Plan 2014, Actividad 23.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El municipio dará continuidad a la gestión de esta acción. Las facilidades críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos o en condiciones normales y que haya un problema eléctrico, es necesario que estén operacionales para responder a alguna situación de emergencia que pueda surgir. El Municipio hará una revisión de las diferentes facilidades críticas y asignará prioridades basado en el uso de las mismas.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 350000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo inicial: $350,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=327",
+    "page": 327,
+    "page_end": 327,
+    "printed_page": "325",
+    "source_locator": "Tabla 80, SE-1",
+    "quote": "Instalación de generadores eléctricos en las facilidades críticas, Casa Alcaldía, Obras Publicas Municipal, Policía Todos Municipal, Centro de Diagnóstico y Tratamiento y otras facilidades críticas. Plan 2014, Actividad 23",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de contingencia para sequía",
+    "en": "Drought contingency plans",
+    "translated": "en"
+   },
+   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamientos de agua y un archivo de las acciones para contrarrestar los efectos de una sequía en el Municipio incluyendo sus características, impactos y costos. Plan 2014, Actividad 35.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se actualizan todos los años el Plan Operacional de Manejo de Emergencias que incluye actividades a realizar en caso de sequía. Además, la AAA tiene un Plan de Razonamiento para caso de sequías el cual es activado cuando es necesario. Los programas de evaluación de las condiciones de sequía están disponibles mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y obteniendo los datos de los recursos de agua del Servicio Geológico de los EE.UU. (USGS).",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), AAA",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimiza la vulnerabilidad del municipio a los riesgos asociados a los peligros de sequía."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=328",
+    "page": 328,
+    "page_end": 328,
+    "printed_page": "326",
+    "source_locator": "Tabla 80, SE-2",
+    "quote": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamientos de agua y un archivo de las acciones para contrarrestar los efectos de una sequía en el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-3",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador para el Centro de Usos Múltiples de Emajaguas",
+    "en": "Generator for the Emajaguas community center",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un generador eléctrico para Todos el Centro de Usos Múltiples de la comunidad Emajaguas.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento, LOI no. 1032.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $30,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=328",
+    "page": 328,
+    "page_end": 328,
+    "printed_page": "326",
+    "source_locator": "Tabla 80, SE-3",
+    "quote": "Compra, instalación y mantenimiento de un generador eléctrico para Todos el Centro de Usos Múltiples de la comunidad Emajaguas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-4",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema de generación combinada de calor y electricidad (CHP)",
+    "en": "Combined heat and power (CHP) system",
+    "translated": "en"
+   },
+   "text": "Adquisición, instalación y mantenimiento de un sistema de generación de electricidad a través de \"Combined Heat and Power Partnership (CHP)\" Todos para crear una microrred para nutrir de energía eléctrica a las instalaciones críticas del Municipio.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento, LOI no. 1021.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 560000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $560,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales HMGP PDM",
+    "programs": [
+     "federal_unspecified",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=329",
+    "page": 329,
+    "page_end": 329,
+    "printed_page": "327",
+    "source_locator": "Tabla 80, SE-4",
+    "quote": "Adquisición, instalación y mantenimiento de un sistema de generación de electricidad a través de \"Combined Heat and Power Partnership (CHP)\" Todos para crear una microrred para nutrir de energía eléctrica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-5",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centros de acopio, cuartos seguros y centro de operaciones",
+    "en": "Supply centers, safe rooms and an operations center",
+    "translated": "en"
+   },
+   "text": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés) en todos los barrios del Municipio, a través de las Vientos agencias o dependencias municipales fuertes correspondientes, para almacenar suministros no perecederos, incluyendo pero sin limitarse a: alimentos, artículos de primera necesidad, artículos médicos para largo y corto plazo (incluyendo medicamentos), equipos de comunicación, entre otros.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento, LOI no. 1025. Estos centros son ápice para la planificación segura y la mitigación de los riesgos asociados a un evento natural, logrando así proteger la vida y propiedad en el municipio. Consecuentemente, las comunidades se transforman positivamente y son más resilientes antes, durante y después de la ocurrencia de un evento natural.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1550000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $1,550,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales HGMP PDM",
+    "programs": [
+     "federal_unspecified",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=329",
+    "page": 329,
+    "page_end": 329,
+    "printed_page": "327",
+    "source_locator": "Tabla 80, SE-5",
+    "quote": "Diseñar, construir y/o designar estructuras para implementar centros de acopio y/o cuartos seguros y/o Centros de Operaciones de Emergencias (ECC/EOC, por sus siglas en inglés) en todos los barrios del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:SE-6",
+   "plan": "maunabo_hmp_2021",
+   "code": "SE-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Bombas para control de inundaciones en la desembocadura del río",
+    "en": "Flood pumps at the river mouth",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de bombas para el control de inundaciones, principalmente, pero sin limitarse, a el área de la desembocadura del Río Maunabo.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento. En el pasado se tenían bombas en el área, pero actualmente no existe ninguna en funcionamiento.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Protección a la vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2021-2026",
+    "start": 2021,
+    "end": 2026
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=330",
+    "page": 330,
+    "page_end": 330,
+    "printed_page": "328",
+    "source_locator": "Tabla 80, SE-6",
+    "quote": "Compra, instalación y mantenimiento de bombas para el control de inundaciones, principalmente, pero sin limitarse, a el área de la desembocadura del Río Maunabo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:ECP-1",
+   "plan": "maunabo_hmp_2021",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas educativas sobre peligros naturales",
+    "en": "Public campaigns on natural hazards",
+    "translated": "en"
+   },
+   "text": "Continuar realizando campañas educativas para orientar a los ciudadanos y público en Todos general sobre los riesgos naturales. Plan 2014, Actividad 8.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "OMME realiza campañas tanto en escuelas en diferentes lugares municipio incluyendo la radio y televisión para a los ciudadanos y en general sobre los riesgos. Las incluirán tanto las de mitigación como no Estas campañas realizan durante todo el y se provee material para que puedan la información",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), Hazard Mitigation Grant Program de FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "La educativas como del prensa, orientar público diferentes Continua campañas medidas estructurales estructurales. se año educativo tener disponible.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=330",
+    "page": 330,
+    "page_end": 330,
+    "printed_page": "328",
+    "source_locator": "Tabla 81, ECP-1",
+    "quote": "Continuar realizando campañas educativas para orientar a los ciudadanos y público en Todos general sobre los riesgos naturales. Plan 2014, Actividad 8",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:ECP-2",
+   "plan": "maunabo_hmp_2021",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas para reforzar viviendas",
+    "en": "Campaigns to strengthen homes",
+    "translated": "en"
+   },
+   "text": "Continuar realizando campañas educativas para orientar a la ciudadanía a que hagan inspección de sus viviendas que sean reforzadas. Plan 2014, Actividad 9.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se proveen orientaciones sobre la necesidad de rehabilitar las estructuras al igual que facilidades gubernamentales tanto municipales como estatales. La educación consiste en que puedan ser identificadas posibles señales que muestren deficiencias o problemas en caso de un evento natural. Además, el municipio realizará un inventario de sus facilidades para determinar, de acuerdo al año de construcción, cuáles requieren realizar rehabilitación estructural y establecerá prioridades de acuerdo al uso de la estructura.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales), Hazard Mitigation Grant Program de FEMA",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=331",
+    "page": 331,
+    "page_end": 331,
+    "printed_page": "329",
+    "source_locator": "Tabla 81, ECP-2",
+    "quote": "Continuar realizando campañas educativas para orientar a la ciudadanía a que hagan inspección de sus viviendas que sean reforzadas. Plan 2014, Actividad 9",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:ECP-3",
+   "plan": "maunabo_hmp_2021",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa educativo para dueños y agentes de bienes raíces",
+    "en": "Education program for owners and real estate agents",
+    "translated": "en"
+   },
+   "text": "Se desarrollará dentro del programa educativo, donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general, sobre el problema de erosión costera. Plan 2014, Actividad 31.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "coastal_erosion"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Se continuará con educar a la población de las áreas vulnerables en torno al problema de erosión costera y las acciones a tomar, para mitigar el problema mediante la preparación de charlas educativas, folletos e información en el portal de Internet, que será desarrollado específicamente sobre mitigación de peligros naturales múltiples para las condiciones específicas del Municipio. Se continuará adiestrando al personal de OMMEAD sobre éste y otros temas, para que los integren a las conferencias y charlas educativas de mitigación que se les estará llevando a los ciudadanos del municipio.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continua.",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=332",
+    "page": 332,
+    "page_end": 332,
+    "printed_page": "330",
+    "source_locator": "Tabla 81, ECP-3",
+    "quote": "Se desarrollará dentro del programa educativo, donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general, sobre el problema de erosión costera. Plan 2014,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "maunabo_hmp_2021:ECP-4",
+   "plan": "maunabo_hmp_2021",
+   "code": "ECP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar sobre sequía e incendios",
+    "en": "Teach about drought and fires",
+    "translated": "en"
+   },
+   "text": "Educar a la población en qué hacer en caso de sequía. Plan 2014, Actividad 34. Educar a los residentes para evitar los incendios por combustión espontanea de pastos. Plan 2014, Actividad 36. Preparar un portal educativo en la Internet donde aparecerá toda la información concerniente a como mitigar los efectos de los peligros naturales múltiples que pueden afectar al Municipio. Plan 2014, Actividad 11.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all",
+    "drought",
+    "fire"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Alta Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se realizan talleres educativos a las comunidades para orientar sobre las diferentes medidas de mitigación en caso de sequias a través del Municipio. La OMME ha incorporado las medidas de mitigación que deben realizarse en caso de sequías en sus campañas educativas, aunque no hay un patrón de recurrencias establecido para las sequías. Esta actividad es compartida con la Autoridad de Acueductos y Alcantarillados que en caso de sequías provee información educativa para ahorrar el consumo de agua. La OMME ha incorporado, en las campañas educativas que realiza el tema de incendios de pastos y cómo el público en general puede contribuir en evitar los fuegos de pastos ocasionados por combustión espontánea, debido a las altas temperaturas. Esta actividad es compartida con el Cuerpo de Bomberos de Puerto Rico. El municipio mantiene en sus prioridades el preparar el portal de Internet. El Plan de Mitigación será utilizado para proveer información a los residentes de Maunabo y el público en general sobre los riesgos a los cuales están presentes. El portal de internet es indispensable para cumplir efectivamente con todos los requisitos de educación y diseminación de información pública, no solamente por su disponibilidad a través de internet, sino porque contendrá información específica concerniente al Municipio que podrá ser impresa directamente como hoja suelta y/o folleto para que llegue a todos los ciudadanos del municipio.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 85000,
+    "usd_high": null,
+    "dollars_of": 2014,
+    "kind": "estimate",
+    "as_stated": "Costo 2014: $85,000"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Maunabo (fondos operacionales) Estatales, y Federales",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos. Municipio de Maunabo (fondos operacionales) Estatales, y Federales Beneficio: El propósito de dicha actividad es que los residentes de estas zonas conozcan los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos. Municipio de Maunabo (fondos operacionales) Estatales, y Federales"
+   },
+   "timeframe": {
+    "as_stated": "Continua Continua Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME OMME Oficina de Sistemas de Información"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72095",
+     "name": "Maunabo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Maun-Approved-HMP.pdf#page=333",
+    "page": 333,
+    "page_end": 335,
+    "printed_page": "331",
+    "source_locator": "Tabla 81, ECP-4",
+    "quote": "Educar a la población en qué hacer en caso de sequía. Plan 2014, Actividad 34.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "db3b68f0df3923ff6db998511343ff1824d146b118bc3c92ee35605a8eb4b587",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

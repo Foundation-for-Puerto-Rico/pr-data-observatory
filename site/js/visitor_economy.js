@@ -181,7 +181,7 @@
     const tip = (r) => `<b>${r.y}</b><span>${r.p ? name.vp : name.v}<i>${nf(r.v)}</i></span><span>${r.p ? name.sp : name.s}<i>${compact(r.s, true)}</i></span>`;
     const kP = rows.findIndex(r => r.p), mid = T0 + H / 2;
     const dip = (i) => i > 0 && i < n - 1 && rows[i].s < rows[i - 1].s * .8 && rows[i].s < rows[i + 1].s * .8;   // a sharp low point: its label goes under it, clear of the line
-    $('#veTrend').innerHTML = `<svg viewBox="0 0 ${W} ${floor + 34}" role="img" aria-label="${esc(T('PR Visitor Economy - Overnight Visitor Arrivals & Spend') + '. ' + T('Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2004-2025 with Projections through 2030'))}">
+    $('#veTrend').innerHTML = `<svg viewBox="0 0 ${W} ${floor + 34}" role="img" aria-label="${esc(T('PR Visitor Economy - Overnight Visitor Arrivals & Spend') + '. ' + T('Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2014-2025 with Projections through 2030'))}">
       <rect class="vt-band" x="${(L + cw * kP).toFixed(1)}" y="${T0 - 14}" width="${(cw * (n - kP)).toFixed(1)}" height="${H + 14}" rx="6"/>
       ${ticks(av).map(t => `<line class="vt-grid" x1="${L}" x2="${W - R}" y1="${yv(t).toFixed(1)}" y2="${yv(t).toFixed(1)}"/><text class="vt-tick vis" x="${L - 8}" y="${(yv(t) + 4).toFixed(1)}" text-anchor="end">${mil(t, dec(av, 1e6))}</text>`).join('')}
       ${ticks(as).map(t => `<text class="vt-tick sp" x="${W - R + 8}" y="${(ys(t) + 4).toFixed(1)}">${bil(t, dec(as, 1e9))}</text>`).join('')}
@@ -273,7 +273,7 @@
     $('#veJobsTitle').innerHTML = esc(T('Jobs supported, {y}', { y: yr })) + badge(true);
     $('#veJobTiles').innerHTML =
       tile(T('Workers supported, in all'), nf(s.total[k])) + tile(T('By visitor spending'), nf(s.visitor[k])) +
-      `<div class="card ve-tile"><span class="k">${esc(T('By residents\' spending'))}</span><span class="v">${nf(s.local[k])}</span><span class="d">${esc(T('held at the 2024 estimate'))}</span></div>` +
+      `<div class="card ve-tile"><span class="k">${esc(T('By residents\' spending'))}</span><span class="v">${nf(s.local[k])}</span><span class="d">${esc(T('earlier estimate (2024), under review'))}</span></div>` +
       tile(T('Workers for each $1 billion visitors spend'), nf(s.per_billion[k]));
     const cats = J.categories.slice().sort((a, b) => b.jobs[k] - a.jobs[k]), tj = cats.reduce((a, c) => a + c.jobs[k], 0), ts = cats.reduce((a, c) => a + c.spend[k], 0), top = Math.max(...cats.map(c => Math.max(c.jobs[k] / tj, c.spend[k] / ts)));
     const hb = (sh, cls, tip) => `<span class="hb" data-tip="${esc(tip)}"><span><i class="${cls}" style="width:${(sh / top * 100).toFixed(1)}%"></i></span><b>${pct(sh, 0)}</b></span>`;

@@ -1,0 +1,325 @@
+{
+ "about": "What a person adds to the extracted rows of the Vieques plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Implementar el plan de mitigación mediante su comité",
+   "en": "Carry out the mitigation plan through its committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en otros planes",
+   "en": "Build the mitigation plan into other plans",
+   "quote_words": 18
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de mitigación mediante el uso del suelo",
+   "en": "Mitigation policies through land use"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de riesgo",
+   "en": "Regulate building in hazard zones"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Sistema GIS para inventariar instalaciones críticas",
+   "en": "GIS to inventory critical facilities"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Mitigación en edificios municipales nuevos",
+   "en": "Mitigation in new municipal buildings"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Revisar construcciones en áreas inundables",
+   "en": "Review building in flood-prone areas"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "No permitir construir en zonas de marejada y erosión",
+   "en": "No building in storm surge and erosion zones"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Revisar códigos y ordenanzas de desarrollo",
+   "en": "Review development codes and ordinances"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Estudio de municiones en las costas",
+   "en": "Study of munitions along the coast"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Centros de acopio, cuartos seguros y centros de operaciones",
+   "en": "Supply centers, safe rooms and operations centers"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Recoger agua de lluvia en cisternas",
+   "en": "Collect rainwater in cisterns",
+   "quote_words": 15
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Prohibir el desarrollo en zonas inundables",
+   "en": "Ban development in flood zones",
+   "quote_words": 22
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Generadores y energía en instalaciones críticas",
+   "en": "Generators and power for critical facilities"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Inventario de incendios forestales",
+   "en": "Inventory of wildfires"
+  },
+  "P-16": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de licuación sísmica",
+   "en": "Regulate building in seismic liquefaction zones"
+  },
+  "P-17": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas",
+   "en": "Non-structural mitigation in critical facilities"
+  },
+  "P-18": {
+   "type": "action",
+   "es": "Sistema georreferenciado para inventariar deslizamientos",
+   "en": "Georeferenced system to inventory landslides"
+  },
+  "P-19": {
+   "type": "action",
+   "es": "Inspeccionar periódicamente las instalaciones críticas",
+   "en": "Inspect critical facilities regularly"
+  },
+  "P-20": {
+   "type": "action",
+   "es": "Enlace con organizaciones sin fines de lucro y comunidades",
+   "en": "Link with nonprofits and community groups"
+  },
+  "P-21": {
+   "type": "action",
+   "es": "Identificar terrenos con condiciones de riesgo",
+   "en": "Identify land at risk",
+   "quote_words": 23
+  },
+  "P-22": {
+   "type": "action",
+   "es": "Sembrar vegetación contra la erosión costera",
+   "en": "Plant vegetation against coastal erosion"
+  },
+  "P-23": {
+   "type": "action",
+   "es": "Identificar áreas más afectadas y pedir fondos",
+   "en": "Identify the hardest-hit areas and seek funds",
+   "quote_words": 28
+  },
+  "P-24": {
+   "type": "action",
+   "es": "Plan de manejo de escorrentías",
+   "en": "Runoff management plan"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Instalaciones públicas resistentes a peligros",
+   "en": "Public facilities that withstand hazards"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Modernizar instalaciones críticas y activos municipales",
+   "en": "Upgrade critical facilities and municipal assets"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Promover el seguro contra inundaciones (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Inventario de estructuras a adquirir en zonas inundables",
+   "en": "Inventory of buildings to buy out in flood zones"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Terrenos seguros para reubicar familias",
+   "en": "Safe land to relocate families"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones municipales",
+   "en": "Storm shutters for municipal facilities"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Generadores en instalaciones críticas",
+   "en": "Generators for critical facilities"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Inventario de instalaciones críticas vulnerables a vientos",
+   "en": "Inventory of critical facilities vulnerable to wind"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Vegetación y mallas para retener el terreno",
+   "en": "Plants and netting to hold soil"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Proteger las fuentes de agua subterránea",
+   "en": "Protect groundwater supplies"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "División municipal para la red hidrológica",
+   "en": "Municipal unit for the water network"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Multas por disposición ilegal en cuerpos de agua",
+   "en": "Fines for illegal dumping in waterways"
+  },
+  "PRN-5": {
+   "type": "action",
+   "es": "Estudio sobre el cambio climático en el municipio",
+   "en": "Study on climate change in the municipio"
+  },
+  "PRN-6": {
+   "type": "action",
+   "es": "Custodiar las áreas naturales",
+   "en": "Look after natural areas"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Puentes conforme a los parámetros de diseño actuales",
+   "en": "Bridges up to current design standards"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Actualizar los sistemas pluviales",
+   "en": "Upgrade storm drain systems"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Reforzar escuelas y edificios públicos",
+   "en": "Retrofit schools and public buildings"
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Soterrar líneas eléctricas y telefónicas",
+   "en": "Bury power and phone lines"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Estudio de viabilidad de estructuras de refugio contra tsunami",
+   "en": "Feasibility study for tsunami refuge structures"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Construir muros de contención",
+   "en": "Build retaining walls"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Rompeolas o pared frente a la carretera PR-200",
+   "en": "Breakwater or wall along road PR-200"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Acuerdo con la AAA para supervisar el alcantarillado",
+   "en": "Agreement with the water authority on sewer oversight"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Reubicar el cable eléctrico marítimo",
+   "en": "Relocate the undersea power cable",
+   "barrios": [
+    "Punta Arenas"
+   ],
+   "quote_words": 18
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Rehabilitar los pozos de Sunbay para agua potable",
+   "en": "Rehabilitate the Sunbay wells for drinking water"
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Refugios de desalojo vertical por tsunami",
+   "en": "Vertical evacuation shelters for tsunamis"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Equipo de rescate terrestre y marítimo",
+   "en": "Land and sea rescue equipment"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Mantener la certificación Tsunami Ready y las alertas",
+   "en": "Keep Tsunami Ready certification and alerts"
+  },
+  "SE-3": {
+   "type": "program",
+   "es": "Programa de comunicación municipal para emergencias",
+   "en": "Municipal communication program for emergencies"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Bombas portátiles, generadores y reservas de energía",
+   "en": "Portable pumps, generators and power reserves"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Campañas educativas sobre peligros naturales",
+   "en": "Public campaigns on natural hazards"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Portal educativo en Internet sobre mitigación",
+   "en": "Online education portal on mitigation"
+  },
+  "ECP-3": {
+   "type": "action",
+   "es": "Orientar sobre mitigación no estructural",
+   "en": "Teach non-structural mitigation"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Educar para evitar incendios de pastos",
+   "en": "Teach how to prevent grass fires"
+  },
+  "ECP-5": {
+   "type": "action",
+   "es": "Talleres sobre el seguro contra inundaciones",
+   "en": "Workshops on flood insurance",
+   "quote_words": 12
+  },
+  "ECP-6": {
+   "type": "action",
+   "es": "Talleres anuales para funcionarios sobre peligros",
+   "en": "Annual hazard workshops for officials"
+  },
+  "ECP-7": {
+   "type": "action",
+   "es": "Talleres sobre sequía y recolección de agua",
+   "en": "Workshops on drought and water collection"
+  },
+  "ECP-8": {
+   "type": "action",
+   "es": "Coordinar con el sector privado y la comunidad",
+   "en": "Coordinate with businesses and the community"
+  },
+  "ECP-9": {
+   "type": "program",
+   "es": "Programa educativo sobre erosión costera",
+   "en": "Education program on coastal erosion"
+  }
+ }
+}

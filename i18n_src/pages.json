@@ -1793,12 +1793,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "health_conditions",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "core/units.js",
         "health_page.js",
         "health_deaths.js",
