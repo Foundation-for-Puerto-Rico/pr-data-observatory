@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 180329504,
+ "total_bytes": 180329588,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 285,
-  "bytes": 180329504,
+  "bytes": 180329588,
   "records": 11837533,
   "fields": 3582,
   "values": 16659099,
@@ -612,7 +612,7 @@
   {
    "date": "2026-12-22",
    "files": 285,
-   "bytes": 180329504,
+   "bytes": 180329588,
    "records": 11837533,
    "fields": 3582,
    "values": 16659099,
@@ -1897,7 +1897,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38427,
-   "gzip_bytes": 11427,
+   "gzip_bytes": 11425,
    "loaded_by": [
     {
      "route": "map",
@@ -1932,7 +1932,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-22",
-   "versions": 545,
+   "versions": 546,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3161,8 +3161,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7522985,
-   "gzip_bytes": 1544100,
+   "bytes": 7523027,
+   "gzip_bytes": 1544109,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3181,7 +3181,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-22",
-   "versions": 400,
+   "versions": 401,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3829,8 +3829,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2604244,
-   "gzip_bytes": 559474,
+   "bytes": 2604286,
+   "gzip_bytes": 559497,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3854,7 +3854,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 303,
+   "versions": 304,
    "documented_by": 0,
    "review": {
     "status": "none",

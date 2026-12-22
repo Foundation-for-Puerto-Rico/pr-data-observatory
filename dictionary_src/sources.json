@@ -5932,7 +5932,7 @@
   },
   "credit": "Source: Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA), Programa de Monitoría de Playas y Notificación Pública, Notificaciones Ambientales",
   "access": "Public pages of www.drna.pr.gov, no key and no login: the first page of the list of notices and the page of each notice it links to (12 notices, numbers 266 to 277, on 2026-12-22). The site's robots.txt disallows only /wp-admin/. One request a second.",
-  "cadence": "DRNA posts a notice after a round of samples, about once a week; none was posted between 2026-11-13 and 2026-12-10. Checked every week (refresh/sources.json).",
+  "cadence": "DRNA posts a notice after a round of samples, about once a week; none was posted between 2026-11-13 and 2026-12-10. Rebuilt by hand each week: python beach_notices.py --refresh (refresh/sources.json).",
   "lineage": {
    "en": "DRNA's beach monitoring program takes the samples and writes the notice. The observatory copies, from the page of each notice, the date it was posted, the days of the samples it reports and the beaches it names. Nothing is corrected: a row that does not match the sampling point of its station code is kept as written and marked."
   },

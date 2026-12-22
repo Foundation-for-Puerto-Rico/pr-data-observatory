@@ -58,6 +58,6 @@ EPA's BEACON system (https://beacon.epa.gov/) is not used: it refused a plain re
 
 The build stops, and a person must read the notice, when a notice has no table or more than one, a row that is not three cells, a station code that is not of the form RW-20A, no date, or not the wording "no son aptas para bañistas" with "(70 colonias/100 mL)". A notice that names no beach would stop it too: none of the 12 read is like that, so its wording is not known.
 
-The rebuild is on the weekly list (`refresh/sources.json`, unit `beachnotices`), and a person reviews each rebuild's pull request.
+The rebuild is due every week and is done by hand (`refresh/sources.json`, unit `beachnotices`): a person runs it and reads each new notice against DRNA's page. It is not on the scheduled rebuilds of GitHub; turning that on means adding the unit to `.github/workflows/rebuild.yml`, which FPR has not decided. A late rebuild shows in the pop-up as an old notice, never as a current one.
 
 Tests: `tests/test_beach_notices.py`, `tests/facilities_beach.test.js`.
