@@ -35,9 +35,17 @@ Francis added three things on 2026-12-02, and asked that nothing else of the mod
   follow a mechanical pattern (24, 31, 38, 20, 27, 34, 41, 23...), so they are placeholders, not counts. One place ("Hotel Villas del Abey") has no municipio
   in the list and is shown without one. To refresh the file, copy the table again, or add the table to the semantic model and read it there.
 
-The page adds only arithmetic the reader can check: each group's share, the change from the year before, spending per overnight visitor per day (the year's
+The page adds only arithmetic the reader can check: each group's share, spending per overnight visitor per day (the year's
 spending without cruise passengers and day visitors, divided by visitor nights), and the projection the model defines (the current year grown by one of the
 model's growth rates).
+
+**No change from the year before** is shown for any figure of the model (since 2026-12-21). In 2026 the model began to use observed hotel prices and better
+ranges of spending, so 2026 beside 2025 can look like a fall that did not happen. The air passengers of section 6 keep their change from the 12 months before:
+airlines report them the same way every month.
+
+**How to cite.** The line under the headline figures (`#veCite`) names the model, the year chosen and if it is a projection, the day the model was read (`read`
+in the data file) and the public address, `https://observatory.foundationpr.org/visitor-economy.html`. It says "draft" while the Knowledge Area is in review:
+remove that word, there and in the Sources note, when the review ends.
 
 ## What is published, and what is not
 
