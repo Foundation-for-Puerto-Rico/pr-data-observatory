@@ -1,0 +1,426 @@
+{
+ "about": "What a person adds to the extracted rows of the Toa Baja plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Implementar el plan de mitigación mediante su comité",
+   "en": "Carry out the mitigation plan through its committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Reglamentar el manejo de escorrentías en proyectos nuevos",
+   "en": "Regulate runoff in new projects"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Inventario en GIS de instalaciones críticas a rehabilitar",
+   "en": "GIS inventory of critical facilities to rehabilitate"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Desalentar el desarrollo en zonas de deslizamiento",
+   "en": "Discourage development in landslide zones"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "No endosar construcción en zonas de marejada (VE)",
+   "en": "No endorsement of building in storm surge zones (VE)"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Políticas de mitigación en áreas ya expuestas a peligros",
+   "en": "Mitigation policies for areas already exposed to hazards"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Actualizar el sistema de información geográfica",
+   "en": "Upgrade the geographic information system"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Estrategias de recuperación después de un terremoto",
+   "en": "Recovery strategies after an earthquake"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Escuelas sismo-resistentes",
+   "en": "Earthquake-resistant schools"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Inventario digital de instalaciones críticas a reforzar",
+   "en": "Digital inventory of critical facilities to retrofit"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Inventario digital de viviendas vulnerables a terremotos",
+   "en": "Digital inventory of homes vulnerable to earthquakes"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas nuevas o remodeladas",
+   "en": "Non-structural mitigation in new or remodeled critical facilities"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Evaluar la torre del tanque de agua de Levittown",
+   "en": "Assess the Levittown water tower"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Coordinar con la AEE y Cataño",
+   "en": "Coordinate with the power authority and Cataño"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones municipales críticas",
+   "en": "Storm shutters for critical municipal facilities"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Construcción conforme al código internacional de edificación",
+   "en": "Building to the International Building Code"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Evaluar y mitigar daños en edificios municipales",
+   "en": "Assess and mitigate damage in municipal buildings"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Postes de alumbrado, rótulos y semáforos resistentes al viento",
+   "en": "Wind-resistant light poles, signs and traffic lights"
+  },
+  "PP-16": {
+   "type": "action",
+   "es": "Propuesta de fondos para vivienda",
+   "en": "Funding proposal for housing"
+  },
+  "PP-17": {
+   "type": "action",
+   "es": "Orientar a familias que no cualificaron para ayuda individual",
+   "en": "Guide families who did not qualify for individual aid"
+  },
+  "PP-18": {
+   "type": "action",
+   "es": "Estructuras críticas que sigan funcionando tras un desastre",
+   "en": "Critical buildings that keep working after a disaster"
+  },
+  "PP-19": {
+   "type": "action",
+   "es": "Capacidad de refugios para las familias",
+   "en": "Shelter capacity for families"
+  },
+  "PP-20": {
+   "type": "action",
+   "es": "Buscar fondos de CDBG y FEMA",
+   "en": "Seek CDBG and FEMA funds"
+  },
+  "PP-21": {
+   "type": "action",
+   "es": "Luces de alta intensidad en estructuras altas",
+   "en": "High-intensity lights on tall structures"
+  },
+  "PP-22": {
+   "type": "action",
+   "es": "Orientar sobre cómo hacer viviendas más resilientes",
+   "en": "Teach how to make homes more resilient"
+  },
+  "PP-23": {
+   "type": "action",
+   "es": "Estrategias para Villa del Sol y otras comunidades",
+   "en": "Strategies for Villa del Sol and other communities"
+  },
+  "PP-24": {
+   "type": "action",
+   "es": "Apoyar la remoción de escombros en propiedad privada",
+   "en": "Support debris removal from private property"
+  },
+  "PP-25": {
+   "type": "action",
+   "es": "Remover escombros que bloquean cauces",
+   "en": "Remove debris blocking waterways"
+  },
+  "PP-26": {
+   "type": "action",
+   "es": "Inventario de las viviendas más vulnerables",
+   "en": "Inventory of the most vulnerable homes"
+  },
+  "PP-27": {
+   "type": "action",
+   "es": "Charlas sobre el riesgo de huracanes",
+   "en": "Talks on hurricane risk"
+  },
+  "PP-28": {
+   "type": "action",
+   "es": "Mapas georreferenciados de zonas de riesgo",
+   "en": "Georeferenced hazard maps"
+  },
+  "PP-29": {
+   "type": "action",
+   "es": "Acelerar la compra de terrenos para obras de control de inundaciones",
+   "en": "Speed up land purchases for flood control works"
+  },
+  "PP-30": {
+   "type": "action",
+   "es": "Actualizar los avisos de inundación y rutas de escape",
+   "en": "Update flood warnings and escape routes"
+  },
+  "PP-31": {
+   "type": "action",
+   "es": "Coordinar con los operadores de la represa La Plata",
+   "en": "Coordinate with the La Plata dam operators"
+  },
+  "PP-32": {
+   "type": "action",
+   "es": "Estudio del sistema pluvial de Levittown",
+   "en": "Study of the Levittown storm drain system"
+  },
+  "PP-33": {
+   "type": "action",
+   "es": "Estudio hidrológico de las inundaciones de Levittown",
+   "en": "Hydrologic study of Levittown flooding"
+  },
+  "PP-34": {
+   "type": "action",
+   "es": "Evaluar las compuertas de control de inundaciones de Mi Sitio",
+   "en": "Assess the Mi Sitio flood gates"
+  },
+  "PP-35": {
+   "type": "action",
+   "es": "Mantenimiento de los caños del llano costero",
+   "en": "Maintain the coastal plain channels"
+  },
+  "PP-36": {
+   "type": "action",
+   "es": "Mejorar la eficiencia de los sumideros",
+   "en": "Improve storm drain inlets"
+  },
+  "PP-37": {
+   "type": "action",
+   "es": "Expropiar los Lagos de Levittown y sus canales",
+   "en": "Expropriate the Levittown lakes and their channels"
+  },
+  "PP-38": {
+   "type": "action",
+   "es": "Requisitos de manejo de escorrentías en proyectos nuevos",
+   "en": "Runoff requirements for new projects"
+  },
+  "PP-39": {
+   "type": "action",
+   "es": "Mapas para prevenir inundaciones en desarrollos",
+   "en": "Maps to prevent flooding in developments"
+  },
+  "PP-40": {
+   "type": "action",
+   "es": "Promover el seguro contra inundaciones (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PP-41": {
+   "type": "action",
+   "es": "Solicitar entrar al Community Rating System del NFIP",
+   "en": "Apply to join the NFIP Community Rating System"
+  },
+  "PP-42": {
+   "type": "action",
+   "es": "Rediseñar puentes afectados o colapsados",
+   "en": "Redesign damaged or collapsed bridges"
+  },
+  "PP-43": {
+   "type": "action",
+   "es": "Participar en los planes de manejo de cuencas del DRNA",
+   "en": "Take part in DRNA watershed plans"
+  },
+  "PP-44": {
+   "type": "action",
+   "es": "Proyecto demostrativo de impermeabilización de viviendas",
+   "en": "Home floodproofing demonstration project"
+  },
+  "PP-45": {
+   "type": "action",
+   "es": "Inventario de viviendas en venta o alquiler en zonas de riesgo",
+   "en": "Inventory of homes for sale or rent in hazard zones"
+  },
+  "PP-46": {
+   "type": "action",
+   "es": "Seguimiento a solicitudes de asistencia a FEMA",
+   "en": "Follow up on aid requests to FEMA"
+  },
+  "PP-47": {
+   "type": "action",
+   "es": "Regular el uso y la densidad en áreas susceptibles",
+   "en": "Regulate use and density in susceptible areas"
+  },
+  "PP-48": {
+   "type": "action",
+   "es": "Datos de infraestructura en la zona de tsunami",
+   "en": "Infrastructure data for the tsunami zone"
+  },
+  "PP-49": {
+   "type": "action",
+   "es": "Evaluar las rutas de escape por tsunami",
+   "en": "Assess tsunami escape routes"
+  },
+  "PP-50": {
+   "type": "action",
+   "es": "Participar en el sistema de aviso de tsunami de la Red Sísmica",
+   "en": "Join the Seismic Network tsunami warning system"
+  },
+  "PP-51": {
+   "type": "action",
+   "es": "Estudio y mapa de la erosión costera",
+   "en": "Study and map of coastal erosion"
+  },
+  "PP-52": {
+   "type": "action",
+   "es": "Prohibir construir en zonas de alto riesgo",
+   "en": "Ban building in high-risk zones"
+  },
+  "PP-53": {
+   "type": "action",
+   "es": "Remover estructuras obsoletas de la playa",
+   "en": "Remove obsolete structures from the beach"
+  },
+  "PP-54": {
+   "type": "program",
+   "es": "Programa educativo sobre erosión costera",
+   "en": "Education program on coastal erosion"
+  },
+  "PP-55": {
+   "type": "action",
+   "es": "Incluir el cambio climático en la planificación",
+   "en": "Include climate change in planning"
+  },
+  "PP-56": {
+   "type": "action",
+   "es": "Proteger las fuentes de agua subterránea",
+   "en": "Protect groundwater supplies"
+  },
+  "PP-57": {
+   "type": "action",
+   "es": "Ampliar el acceso a fuentes de agua",
+   "en": "Widen access to water sources"
+  },
+  "PP-58": {
+   "type": "action",
+   "es": "Controlar la contaminación del agua subterránea",
+   "en": "Control groundwater pollution",
+   "barrios": [
+    "Candelaria"
+   ]
+  },
+  "PP-59": {
+   "type": "action",
+   "es": "Charlas sobre qué hacer en caso de sequía",
+   "en": "Talks on what to do in a drought"
+  },
+  "PP-60": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "PP-61": {
+   "type": "action",
+   "es": "Cámaras infrarrojas para detectar incendios",
+   "en": "Infrared cameras to detect fires"
+  },
+  "PP-62": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de riesgo",
+   "en": "Regulate building in hazard zones"
+  },
+  "PP-63": {
+   "type": "action",
+   "es": "Control estructural de deslizamientos donde haga falta",
+   "en": "Structural landslide control where needed"
+  },
+  "PP-64": {
+   "type": "program",
+   "es": "Programa educativo sobre lugares propensos a deslizamientos",
+   "en": "Education program on landslide-prone places"
+  },
+  "PP-65": {
+   "type": "action",
+   "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+   "en": "Inventory of buildings in landslide-prone places"
+  },
+  "PP-66": {
+   "type": "action",
+   "es": "Material educativo para compradores y arrendatarios",
+   "en": "Education material for buyers and renters"
+  },
+  "PP-67": {
+   "type": "action",
+   "es": "Ampliar las áreas naturales protegidas",
+   "en": "Expand protected natural areas"
+  },
+  "PP-68": {
+   "type": "action",
+   "es": "Dos drones para observar emergencias",
+   "en": "Two drones to watch emergencies"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Proteger las fuentes de agua subterránea mediante el plan territorial",
+   "en": "Protect groundwater through the land-use plan"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Controlar la contaminación del agua subterránea entre agencias",
+   "en": "Control groundwater pollution across agencies"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Evaluar el alcantarillado pluvial",
+   "en": "Assess the storm sewers"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Áreas prioritarias para soterrar líneas eléctricas",
+   "en": "Priority areas to bury power lines"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Materiales para evaluar daños",
+   "en": "Supplies for damage assessment"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "GPS, tabletas, drones y programas GIS",
+   "en": "GPS, tablets, drones and GIS software"
+  },
+  "EPC-1": {
+   "type": "action",
+   "es": "Convocar al comité de mitigación",
+   "en": "Convene the mitigation committee"
+  },
+  "EPC-2": {
+   "type": "action",
+   "es": "Portal en Internet sobre mitigación",
+   "en": "Online portal on mitigation"
+  },
+  "EPC-3": {
+   "type": "action",
+   "es": "Reuniones en comunidades muy vulnerables y comités de acción",
+   "en": "Meetings in highly vulnerable communities and action committees"
+  },
+  "EPC-4": {
+   "type": "action",
+   "es": "Educar sobre inundaciones por desbordamiento de ríos",
+   "en": "Teach about river flooding",
+   "barrios": [
+    "Candelaria"
+   ]
+  }
+ }
+}

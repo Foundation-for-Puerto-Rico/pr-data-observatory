@@ -143,18 +143,14 @@
   }
 
   // ── How much of each program a municipio map can show ──
-  function drawPlaced() {
-    const W = 860, row = 42, L = 290, R = 175, rows = MONEY.filter(([k]) => k !== 'all');
-    let s = '';
-    rows.forEach(([k, l], r) => {
-      const t = D.island[k], share = t.total ? t.placed / t.total : 0, y = 8 + r * row, w = (W - L - R);
-      s += `<text x="${L - 8}" y="${y + 17}" text-anchor="end" class="lab">${esc(T(l))}</text>`;
-      s += `<rect x="${L}" y="${y + 4}" width="${(w * share).toFixed(1)}" height="18" fill="#205D7B"/><rect x="${(L + w * share).toFixed(1)}" y="${y + 4}" width="${(w * (1 - share)).toFixed(1)}" height="18" fill="#D5D9DE"/>`;
-      s += `<text x="${W - R + 8}" y="${y + 17}" class="val">${esc(T('{p} of {total}', { p: pct(100 * share, 0), total: big(t.total) }))}</text>`;
-      s += `<text x="${L - 8}" y="${y + 31}" text-anchor="end" class="tick">${esc(years(k))}</text>`;
+  function drawPlaced() {   // the shared charts (js/core/charts.js): a tooltip the keyboard reaches, both themes, the numbers in a table
+    const rows = MONEY.filter(([k]) => k !== 'all'), share = (k) => { const t = D.island[k]; return t.total ? 100 * t.placed / t.total : null; };
+    Core.charts.rows($('#pmPlaced'), {
+      aria: T('Share of each program placed in a municipio'), labels: rows.map(([, l]) => T(l)), domain: [0, 100], values: true,
+      format: (v) => pct(v, 0), axis: (v) => fmt(v, 0) + '%', head: T('Program'), table: true,
+      series: [{ name: T('placed in a municipio (on the map)'), color: '#205D7B', values: rows.map(([k]) => share(k)) }],
+      tip: (k) => `${T(rows[k][1])}, ${years(rows[k][0])}: ${T('{p} of {total}', { p: pct(share(rows[k][0]), 0), total: big(D.island[rows[k][0]].total) })}`,
     });
-    $('#pmPlaced').innerHTML = `<svg viewBox="0 0 ${W} ${8 + rows.length * row + 6}" width="100%" role="img" aria-label="${esc(T('Share of each program placed in a municipio'))}">${s}</svg>` +
-      `<div class="pm-legend"><span><i style="background:#205D7B"></i>${esc(T('placed in a municipio (on the map)'))}</span><span><i style="background:#D5D9DE"></i>${esc(T('recorded as statewide or not placed'))}</span></div>`;
   }
 
   // ── Sortable tables by municipio: Hazard Mitigation by status, and HUD's money ──

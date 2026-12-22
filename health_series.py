@@ -78,7 +78,8 @@ RATIO = {"pc": "That is 3,000 people for each physician, the goal that HRSA's fi
          "mh": "That is about 15,000 people for each psychiatrist, although HRSA's file states a goal of 20,000 for these designations: HRSA's figure is more than it would take to reach that goal, and the observatory publishes it as HRSA gives it."}
 FLOORS = {"permanent": 50, "municipios_with_a_site": 30, "vans": 5, "pc": 8, "dh": 30, "mh": 20}   # fewer than these in the real files means HRSA renamed a value (the 2026-10 files give 127, 70, 33 vans, 20, 77 and 52)
 JENKS = {k: {"classes": "jenks"} for k in ("hpsa_pc_met", "hpsa_mh_met", "hpsa_dh_score", "hpsa_mh_score")}   # the legends that quantiles leave with empty or repeated classes (6 of the 20 primary care and 44 of the 52 mental health figures are 0; the dental and mental health scores take few values)
-AREA_TYPES = {"Geographic HPSA", "HPSA Population", "High Needs Geographic HPSA"}   # the other types are facilities: health centers (designated by law) and correctional facilities
+AREA_TYPES = {"Geographic HPSA", "HPSA Population", "High Needs Geographic HPSA", "HPSA Geographic", "HPSA Geographic High Needs"}   # the other types are facilities: health centers (designated by law) and correctional facilities. HRSA's file of 2026-12-21 renamed "Geographic HPSA" to "HPSA Geographic" and "High Needs Geographic HPSA" to "HPSA Geographic High Needs"; the build reads both forms
+FACILITY_TYPES = {"Federally Qualified Health Center", "Federally Qualified Health Center Look A Like", "Correctional Facility"}   # the facility types the build has seen: another type may be a renamed area type, which would drop a municipality's designation without a word
 DESIGNATED = {"Designated", "Proposed For Withdrawal"}   # HRSA counts a designation proposed for withdrawal until the Federal Register notice is published
 KNOWN_LOCATIONS = {"Permanent", "Mobile Van", "Mobile", "Seasonal", "Unknown"}   # the location types of a site that the build has seen or HRSA documents: another one may be a renamed "Mobile Van"
 SERVICE_SITE = "Service Delivery"   # in "Service Delivery Site" and "Administrative/Service Delivery Site"; "Administrative" alone delivers no care
@@ -285,6 +286,9 @@ def compute(refresh=False, order_file=hs.OUT / "economy_series.json", floors=FLO
     for k in ("pc", "dh", "mh"):
         if floors and (len(hp[k]) < floors[k] or "Designated" not in hnotes[k]["status"]):
             raise SystemExit(f"health_series: {len(hp[k])} area designations in force in the {k} file with the statuses {sorted(hnotes[k]['status'])} (the 2026-10 file has 20, 77 and 52): HRSA may have renamed a status or a designation type: read the file before publishing")
+        new_types = sorted({r["Designation Type"] for r in rows_by[k]} - AREA_TYPES - FACILITY_TYPES)
+        if new_types:
+            raise SystemExit(f"health_series: the {k} file has a designation type the build does not know ({', '.join(new_types)}): HRSA may have renamed an area type; read its metadata before publishing")
         if set(hnotes[k]["status"]) - {"Designated", "Withdrawn", "Proposed For Withdrawal"}:
             raise SystemExit(f"health_series: the {k} file has a status the build does not know ({sorted(hnotes[k]['status'])}): read HRSA's metadata before publishing")
     made = {key: max((d for d in (day(r[CREATED]) for r in rs) if d), default=None) for key, rs in {"sites": site_rows, **{f"hpsa_{k}": rs for k, rs in rows_by.items()}}.items()}

@@ -378,7 +378,7 @@ Each word of an `ask` phrase may also be singular now (`chWordRe`): "fincas de p
 ### Not done
 
 - **Words a rule already claims.** A one-word `ask` phrase cannot take a word from a rule, except in a list of its own group ("café y plátanos", below). In English, "hospitals" and "number of hospitals" still find the health-care jobs, as the rules always did; in Spanish, "hospitales" (which no rule claims) finds the Medicare-certified hospitals. An English phrase that a rule does not take first ("hospitals by municipality" fails too, because the rule takes "hospitals") would need a change to the rule.
-- **Optional, unbuilt:** the model-assisted chat (plan G) still needs a hosted proxy that FPR decides on.
+- **Built and off (2026-12-22):** a model step that chooses the layers and datasets ([ask-ai.md](ask-ai.md)).
 
 ## Ask and the topics (navigation plan, 2026-11; HANDOFF decision 81 (h))
 

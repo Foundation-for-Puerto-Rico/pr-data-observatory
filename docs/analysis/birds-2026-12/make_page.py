@@ -112,7 +112,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=3">
+<link rel="stylesheet" href="css/health_conditions.css?v=4">
 <link rel="stylesheet" href="css/birds.css?v=2">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">

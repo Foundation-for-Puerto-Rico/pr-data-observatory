@@ -1,0 +1,5867 @@
+{
+ "plan": "toa_alta_hmp_2020",
+ "about": "Items of the action plan (Tabla 65 to Tabla 70). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "toa_alta_hmp_2020:P-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Convocar al comité del plan de mitigación",
+    "en": "Convene the mitigation plan committee",
+    "translated": "en"
+   },
+   "text": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales para el Municipio de Toa Alta para iniciar los trabajos de implantación de las estrategias y acciones recomendadas en este.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #1 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Ayuda la implantación del todo el Plan. Beneficio; Se operacionaliza el Plan de Mitigación"
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas\""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 65, P-1",
+    "quote": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales para el Municipio de Toa Alta para iniciar los trabajos de implantación de las estrategias y acciones recomendadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-2",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Toa Alta en los planes de preparación, respuesta y recuperación dentro del contexto de mitigación contra los peligros naturales",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #2 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Ayuda la implantación del todo el Plan. Beneficio; Se operacionaliza el Plan de Mitigación"
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "251",
+    "source_locator": "Tabla 65, P-2",
+    "quote": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Toa Alta en los planes de preparación, respuesta y recuperación dentro del contexto de mitigación contra los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-3",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+    "en": "Land-use policies to build in safe places",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la planificación del uso de suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada no se vea afectada por los factores agravantes asociados a los diversos peligros naturales identificados en este documento.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #3 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Beneficio Ayuda a prevenir posibles daños por peligros naturales.",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 65, P-3",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso de suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada no se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-4",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de mitigación en áreas ya expuestas a peligros",
+    "en": "Mitigation policies for areas already exposed to hazards",
+    "translated": "en"
+   },
+   "text": "Implantar, dentro del contexto del Plan de Ordenamiento Territorial, políticas de mitigación de riesgo en las áreas que ya están expuestas al efecto de los peligros naturales múltiples, así como en las áreas que puedan agravar las condiciones de peligrosidad de estos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #4 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar la pérdida de vida y propiedad ante cualquier peligro natural al mitigar el impacto de permisos previamente otorgados en zonas de riesgo."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Junta de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "252",
+    "source_locator": "Tabla 65, P-4",
+    "quote": "Implantar, dentro del contexto del Plan de Ordenamiento Territorial, políticas de mitigación de riesgo en las áreas que ya están expuestas al efecto de los peligros naturales múltiples, así como",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-5",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir un sistema de información geográfica",
+    "en": "Acquire a geographic information system",
+    "translated": "en"
+   },
+   "text": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS) Arcview. Se proveerá adiestramiento en el uso del sistema de GIS y GPS a dos personas de la OMMEDAD y /u Oficina de Planificación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #5 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Ayuda a tomar decisiones lógicas sobre las decisiones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 65, P-5",
+    "quote": "Se adquirirá un sistema de información geográfica con sus componentes esenciales mediante la adquisición de una computadora, dos GPS, un impresor y una licencia del sistema de información geográfica (GIS)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-6",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de licuación sísmica",
+    "en": "Regulate building in seismic liquefaction zones",
+    "translated": "en"
+   },
+   "text": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento Territorial del Municipio. Se desarrollará además estrategias de recuperación y reconstrucción después de un terremoto, incluyendo la implantación de medidas de mitigación como moratorias de construcción den las áreas de alto riesgo. Se velará por el fiel cumplimiento de los estándares vigentes de construcción sismo-resistente según establecido en el Uniform Building Code y OGPe.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #9 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se operacionaliza el Plan de Mitigación."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "253",
+    "source_locator": "Tabla 65, P-6",
+    "quote": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-7",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Escuelas sismo-resistentes",
+    "en": "Earthquake-resistant schools",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las escuelas construidas antes de 1987 que así lo requieran incluyendo también las que estén ubicadas en áreas identificadas como de alto riesgo y/o que muestren problemas de integridad estructural.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #10 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal.",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se salvaguarda la seguridad de los estudiantes."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación\""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 65, P-7",
+    "quote": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las escuelas construidas antes de 1987 que así lo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-8",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario digital de instalaciones críticas a reforzar",
+    "en": "Digital inventory of critical facilities to retrofit",
+    "translated": "en"
+   },
+   "text": "Se hará un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las facilidades críticas y/o sensitivas que necesitan ser reforzadas en caso de terremoto fuerte. Se dará prioridad a las escuelas, particularmente las construidas antes de 1987. Se evaluará los hospitales, centros de salud, facilidades gubernamentales, puentes, infraestructura de acueductos, facilidades de comunicación e infraestructura de energía eléctrica y a fin de determinar costo-efectividad de las medidas donde su implantación sea necesaria. De acuerdo con las recomendaciones se someterán propuestas para obtener los recursos económicos necesarios para la mitigación contra terremoto",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Mediano"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #11 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)\"",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se salvaguarda la seguridad de los estudiantes."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación\""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "254",
+    "source_locator": "Tabla 65, P-8",
+    "quote": "Se hará un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las facilidades críticas y/o sensitivas que necesitan ser reforzadas en caso de terremoto fuerte.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-9",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario digital de viviendas a reforzar",
+    "en": "Digital inventory of homes to retrofit",
+    "translated": "en"
+   },
+   "text": "Se hará un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de residencias y estructuras vulnerables que necesitan ser reforzadas en caso de terremoto fuerte. Se dará prioridad a las que han sido construidas sin seguir los reglamentos de construcción, particularmente las que estén ubicadas en laderas escarpadas sobre columnas altas que presente condiciones de alto riesgo. De acuerdo con las recomendaciones se someterán propuestas para obtener los recursos económicos necesarios para la mitigación contra terremoto",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #12 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "255",
+    "source_locator": "Tabla 65, P-9",
+    "quote": "Se hará un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de residencias y estructuras vulnerables que necesitan ser reforzadas en caso de terremoto fuerte. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-10",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en instalaciones críticas nuevas",
+    "en": "Non-structural mitigation in new critical facilities",
+    "translated": "en"
+   },
+   "text": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se desarrollará una estrategia para implantar estas medidas en el resto de las estructuras de gobierno existentes. Se adiestrará al personal de mantenimiento para que ellos mismos realicen el trabajo de mitigación dentro de las edificaciones municipales.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #13 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=257",
+    "page": 257,
+    "page_end": 257,
+    "printed_page": "256",
+    "source_locator": "Tabla 65, P-10",
+    "quote": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-11",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de mitigación no estructural contra terremotos",
+    "en": "Non-structural earthquake mitigation program",
+    "translated": "en"
+   },
+   "text": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda afectar funciones esenciales, como las facilidades de salud pública, energía eléctrica, comunicaciones, gobierno, escuelas, manejo de emergencias, bomberos, policía y otros. Luego el mismo será extendido a la industria, el comercio y la ciudanía general.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #14 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)\"",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=258",
+    "page": 258,
+    "page_end": 258,
+    "printed_page": "257",
+    "source_locator": "Tabla 65, P-11",
+    "quote": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-12",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Nuevas edificaciones conforme a los códigos de construcción",
+    "en": "New buildings to meet building codes",
+    "translated": "en"
+   },
+   "text": "Se asegurará que el Plan de Ordenamiento Territorial requiera que las nuevas edificaciones cumplan con los códigos de construcción de acuerdo con lo estipulado por el “Uniform Building Code” y los reglamentos de construcción vigentes en Puerto Rico. Se prevendrá la construcción de viviendas inadecuadas, que no cumplen con los requisitos de construcción, mediante la implantación de un sistema de vigilancia efectivo a través de todo el municipio. Se incorporarán las recomendaciones de mitigación de este Plan en los planes de preparación, respuesta y recuperación para casos de huracán u otro desastre.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #16 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas\""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=259",
+    "page": 259,
+    "page_end": 259,
+    "printed_page": "258",
+    "source_locator": "Tabla 65, P-12",
+    "quote": "Se asegurará que el Plan de Ordenamiento Territorial requiera que las nuevas edificaciones cumplan con los códigos de construcción de acuerdo con lo estipulado por el “Uniform Building Code” y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-13",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario digital de estructuras vulnerables a vientos",
+    "en": "Digital inventory of buildings vulnerable to wind",
+    "translated": "en"
+   },
+   "text": "Se prepara un inventario digital, georreferenciado (GPS), para ser usado en un sistema de información geográfica (GIS), de todas las estructuras vulnerables a vientos huracanados a través del Municipio de Toa Alta. Este inventario contendrá información de la vulnerabilidad de cada vivienda y permitirá evaluar el costo-efectividad de las medidas de mitigación contra los efectos de las lluvias y los vientos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #17 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)\"",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación\""
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=260",
+    "page": 260,
+    "page_end": 260,
+    "printed_page": "259",
+    "source_locator": "Tabla 65, P-13",
+    "quote": "Se prepara un inventario digital, georreferenciado (GPS), para ser usado en un sistema de información geográfica (GIS), de todas las estructuras vulnerables a vientos huracanados a través del Municipio de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-14",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Renovar el centro urbano junto a la AEE",
+    "en": "Renew the town center with the power authority",
+    "translated": "en"
+   },
+   "text": "El Municipio de Toa Alta inició esfuerzos en unión a la AEE y la Directoria de Urbanismo (para la renovación de los centros urbanos) adscrita al Departamento de Transportación y Obras Publicas con el fin de soterrar el sistema eléctrico y de comunicaciones en el pueblo de Toa Alta. Procurara además que la AEE cumpla efectivamente con las actividades de desganche y poda adecuada de los árboles con el fin de proteger las líneas de energía eléctrica contra el efecto de los vientos huracanados",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Actividad continua Actividad #19 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)\"",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación. Se protege la infraestructura eléctrica y se minimza el tiempo de recuperación de los sectores comerciales"
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=261",
+    "page": 261,
+    "page_end": 261,
+    "printed_page": "260",
+    "source_locator": "Tabla 65, P-14",
+    "quote": "El Municipio de Toa Alta inició esfuerzos en unión a la AEE y la Directoria de Urbanismo (para la renovación de los centros urbanos) adscrita al Departamento de Transportación y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-15",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Controlar inundaciones y erosión mediante el plan territorial",
+    "en": "Control flooding and erosion through the land-use plan",
+    "translated": "en"
+   },
+   "text": "Controlar el problema de Inundaciones y erosión ribereñas a través de reglamentación incorporada al Plan de Ordenamiento Territorial. Esto se hará manejando la escorrentía adecuadamente para evitar incrementar su magnitud mediante la reducción de impacto de la impermeabilización de los suelos sobre las áreas inundables y en áreas de captación de las cuencas, así como controlando aquellas alteraciones al sistema de drenaje que aumenten el volumen de flujo de las aguas, sobrecarguen la capacidad de drenaje que aumenten el volumen de flujo de las aguas, sobrecarguen la capacidad de drenaje existente o reduzcan significativamente su infiltración o desagüe",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #21 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=262",
+    "page": 262,
+    "page_end": 262,
+    "printed_page": "261",
+    "source_locator": "Tabla 65, P-15",
+    "quote": "Controlar el problema de Inundaciones y erosión ribereñas a través de reglamentación incorporada al Plan de Ordenamiento Territorial. Esto se hará manejando la escorrentía adecuadamente para evitar incrementar su magnitud",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-16",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-16",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vigilar el uso del suelo en zonas inundables",
+    "en": "Monitor land use in flood zones",
+    "translated": "en"
+   },
+   "text": "El Municipio de Toa Alta tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el cumplimiento del Reglamento de Planificación Numero 13 de la Junta de Planificación de PR y las leyes ambientales de USEPA, USACE y DRNA que protegen los cuerpos de agua, humedales y otras áreas naturales sensitivas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Actividad continua Actividad #22 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "262",
+    "source_locator": "Tabla 65, P-16",
+    "quote": "El Municipio de Toa Alta tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-17",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-17",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de multas por obstruir cuerpos de agua",
+    "en": "Ordinance fining those who block waterways",
+    "translated": "en"
+   },
+   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas, reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de las aguas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #24 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Se minimizan la ocurrencia de inundaciones.",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=263",
+    "page": 263,
+    "page_end": 263,
+    "printed_page": "262",
+    "source_locator": "Tabla 65, P-17",
+    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-18",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-18",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mapas georreferenciados de zonas de riesgo",
+    "en": "Georeferenced hazard maps",
+    "translated": "en"
+   },
+   "text": "Se prepararán mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y GIS (Sistemas de Información Geográfica todas las áreas inundables o potencialmente inundables que no aparecen en los mapas de FEMA (“Flood Insurance Rate Maps, FIRM\") o de la Junta de la Planificación. También se identificarán detalladamente los parteaguas de todas las cuencas y microcuencas de captación, así como la hidrografía del Municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #25 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la vida y propiedad de los residentes. Minimizan los gastos de respuesta y recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=264",
+    "page": 264,
+    "page_end": 264,
+    "printed_page": "263",
+    "source_locator": "Tabla 65, P-18",
+    "quote": "Se prepararán mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistemas de Posicionamiento Global) y GIS (Sistemas de Información Geográfica todas las áreas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-19",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-19",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro contra inundaciones (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del \"National Flood Insurance Program\" (NFIP)",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción continua Actividad #26 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)\"",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar los costos de recuperación por inundación."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=265",
+    "page": 265,
+    "page_end": 265,
+    "printed_page": "264",
+    "source_locator": "Tabla 65, P-19",
+    "quote": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del \"National Flood Insurance Program\" (NFIP)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-20",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-20",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Solicitar entrar al Community Rating System del NFIP",
+    "en": "Apply to join the NFIP Community Rating System",
+    "translated": "en"
+   },
+   "text": "Se solicitará formalmente la participación en el “Community Rating System (CRS)” del Programa Nacional de Seguros contra inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas del seguro NFIP.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por Comenzar Actividad #27 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar los costos de recuperación por inundación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=266",
+    "page": 266,
+    "page_end": 266,
+    "printed_page": "265",
+    "source_locator": "Tabla 65, P-20",
+    "quote": "Se solicitará formalmente la participación en el “Community Rating System (CRS)” del Programa Nacional de Seguros contra inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-21",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-21",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+    "en": "Ordinance for rebuilding moratoriums after a disaster",
+    "translated": "en"
+   },
+   "text": "El Municipio de Toa Alta a través de su Asamblea Municipal aprobará una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán o inundación de gran magnitud se implanten moratorias de construcción y reconstrucción de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos incluyendo las áreas de humedales y zonas inundables que presentan problemas recurrentes de inundación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #30 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA) Beneficio se evita la pérdida de vida y propiedad por construcción en sitios no aptos. Se utiliza la naturaleza como amortiguador de inundaciones.",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=267",
+    "page": 267,
+    "page_end": 267,
+    "printed_page": "266",
+    "source_locator": "Tabla 65, P-21",
+    "quote": "El Municipio de Toa Alta a través de su Asamblea Municipal aprobará una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-22",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-22",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vivienda permanente para familias antes de las moratorias",
+    "en": "Permanent housing for families before moratoriums",
+    "translated": "en"
+   },
+   "text": "Desarrollar estrategias con apoyo interagencial para proveer viviendas permanentes a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales. Las mismas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio incluyendo el valor en el mercado de cada una de éstas.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Encaminada Actividad #31 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad. Se minimizan los gastos de recuperación por construcción en áreas no aptas."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=268",
+    "page": 268,
+    "page_end": 268,
+    "printed_page": "267",
+    "source_locator": "Tabla 65, P-22",
+    "quote": "Desarrollar estrategias con apoyo interagencial para proveer viviendas permanentes a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-23",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-23",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular la construcción en zonas de deslizamiento",
+    "en": "Regulate building in landslide zones",
+    "translated": "en"
+   },
+   "text": "Se regulará la construcción en zonas que presenten riesgos significativos de deslizamientos u otros movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No se permitirá la construcción en las zonas identificadas como de alto o muy alto riesgo a menos que se tomen medidas especiales de mitigación y solo cuando se estrictamente necesario.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #40 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Management (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad. Se minimizan los gastos de recuperación por construcción en áreas no aptas."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=269",
+    "page": 269,
+    "page_end": 269,
+    "printed_page": "268",
+    "source_locator": "Tabla 65, P-23",
+    "quote": "Se regulará la construcción en zonas que presenten riesgos significativos de deslizamientos u otros movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-24",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-24",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+    "en": "Inventory of buildings in landslide-prone places",
+    "translated": "en"
+   },
+   "text": "Se preparará un inventario georreferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las residencias y propiedades en las áreas de riesgo, así como la localización de los desplazamientos, despeños y otros movimientos de más y los daños provocados",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #42 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad. En el caso de deslizamientos cercanos a vías de rodaje, se previene que el libre tránsito de personas y mercancías se vea afectado."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Planificación Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=270",
+    "page": 270,
+    "page_end": 270,
+    "printed_page": "269",
+    "source_locator": "Tabla 65, P-24",
+    "quote": "Se preparará un inventario georreferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-25",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-25",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio geológico de deslizamientos y erosión de laderas",
+    "en": "Geologic study of landslides and slope erosion",
+    "translated": "en"
+   },
+   "text": "Efectuar un estudio geológico-geográfico del problema de deslizamientos y de erosión que afecta las laderas de las zonas potencialmente inestables del Municipio. Mediante este estudio se deberán examinar los patrones y condiciones geológicas y antropogénicos que inestabilizan las pendientes de las laderas, incluyendo también los cortes y rellenos en las carreteras, caminos y comunidades. El propósito de este estudio es establecer recomendaciones de diseño, estabilización y mantenimiento de los taludes de corte y rellenos que se construyen para ubicar viviendas en pendientes pronunciadas. Los resultados de este estudio ayudaran a reducir la incidencia de deslizamientos y otros movimientos de masa que caracteriza el municipio.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #43 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad. En el caso de deslizamientos cercanos a vías de rodaje, se previene que el libre tránsito de personas y mercancías se vea afectado."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=271",
+    "page": 271,
+    "page_end": 271,
+    "printed_page": "270",
+    "source_locator": "Tabla 65, P-25",
+    "quote": "Efectuar un estudio geológico-geográfico del problema de deslizamientos y de erosión que afecta las laderas de las zonas potencialmente inestables del Municipio. Mediante este estudio se deberán examinar los patrones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-26",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-26",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evaluar alternativas donde los deslizamientos han causado daños",
+    "en": "Assess options where landslides have caused damage",
+    "translated": "en"
+   },
+   "text": "Evaluación de alternativas de mitigación en áreas donde los deslizamientos de tierra, flujos detríticos, caídas de rocas y otros movimientos de masa han causado daños y/o amenazan la vida y propiedad de los ciudadanos. Se analizarán las áreas identificadas anteriormente. El análisis de alternativas incluirá la reubicación de las familias y demolición de las estructuras, la estabilización del terreno mediante mejoras al drenaje, apuntalamiento del terreno y/o las estructuras mediante muros de contención, gaviones o tablas-estacas, control de caídas de roca mediante colocación de mallas metálicas en las paredes de los cortes y el emplazamiento de barricadas que limiten el movimiento de rocas. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo-efectividad, que la recomendación final se sometida a un diseño de ingeniería adecuado, y que se soliciten fondos externos a las fuentes de financiamientos indicadas a fines de subvencionar la actividad y mitigar los danos que recurrentemente producen los deslizamientos y otros movimientos de masa.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #44 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazad Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad. En el caso de deslizamientos cercanos a vías de rodaje, se previene que el libre tránsito de personas y mercancías se vea afectado."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=272",
+    "page": 272,
+    "page_end": 272,
+    "printed_page": "271",
+    "source_locator": "Tabla 65, P-26",
+    "quote": "Evaluación de alternativas de mitigación en áreas donde los deslizamientos de tierra, flujos detríticos, caídas de rocas y otros movimientos de masa han causado daños y/o amenazan la vida y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-27",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-27",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de contingencia para sequía",
+    "en": "Drought contingency plans",
+    "translated": "en"
+   },
+   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamientos de agua. El Municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y la Oficina de Planificación se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los EEUU (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía den el municipio incluyendo los lugares afectados, sus características, impactos y costos. Se desarrollará un formulario que sirva de guía para el levantamiento científico y sistemático de dicha información.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #48 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar los impactos económicos de las sequias."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=273",
+    "page": 273,
+    "page_end": 273,
+    "printed_page": "272",
+    "source_locator": "Tabla 65, P-27",
+    "quote": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamientos de agua. El Municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-28",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-28",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planificar el manejo de escombros de desastres",
+    "en": "Plan disaster debris management",
+    "translated": "en"
+   },
+   "text": "Planificación de desechos sólidos y escombros de desastres. La planificación de desechos sólidos incluye, pero no se limita a, la planificación operativa del relleno sanitario (por ejemplo, programas de colocación de desechos, escorrentía y desviación, estabilidad de taludes), planificación de la sostenibilidad financiera, planificación del cuidado posterior al cierre y cierre de vertederos y planificación de escombros en caso de desastre.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=274",
+    "page": 274,
+    "page_end": 274,
+    "printed_page": "273",
+    "source_locator": "Tabla 65, P-28",
+    "quote": "Planificación de desechos sólidos y escombros de desastres. La planificación de desechos sólidos incluye, pero no se limita a, la planificación operativa del relleno sanitario (por ejemplo, programas de colocación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-29",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-29",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actualizar el plan de desalojo de la represa La Plata",
+    "en": "Update the La Plata dam evacuation plan",
+    "translated": "en"
+   },
+   "text": "Actualización del Plan de Desalojo Emergencia – Represa La Plata",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta."
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo Este Plan de desalojo es parte del Plan Operacional de Emergencias",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se logra el desalojo y la protección de vidas con un Plan eficiente. Se protege vida y propiedad al establecer un plan d desalojo eficaz."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=275",
+    "page": 275,
+    "page_end": 275,
+    "printed_page": "274",
+    "source_locator": "Tabla 65, P-29",
+    "quote": "Actualización del Plan de Desalojo Emergencia – Represa La Plata",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:P-30",
+   "plan": "toa_alta_hmp_2020",
+   "code": "P-30",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reducir daños por una rotura de la represa La Plata",
+    "en": "Reduce damage from a La Plata dam failure",
+    "translated": "en"
+   },
+   "text": "Reducción de posibles daños por rotura en la represa La Plata – El Municipio de Toa Alta procurará que la AAA, que opera la represa del Embalse La Plata se mantenga dentro de las normas de “National Dam Safety Program” y no permitirá la construcción de nuevos desarrollos dentro de la zona de riesgo a lo largo de los márgenes del río, aguas abajo del Embalse La Plata, a fin de que no se vean afectados en caso de fallo catastrófico provocados por eventos extremos que impacten a la represa. Mantendrá comunicación con el programa de inspección de la Autoridad de Energía eléctrica y el Cuerpo de Ingenieros de los EE UU para tener información actualizada de los resultados de las inspecciones periódicas que se la hacen a la represa y asegurarse de que la represa de la Plata se mantenga en excelente estado estructural y que la misma sea operada y manejada adecuadamente. Se asegurará en conjunción con la Autoridad de Energía Eléctrica y la Autoridad de Acueductos y Alcantarilladlos que la represa se mantiene bajo vigilancia las 24 horas y que los sistemas de seguridad de la misma mantienen el estándar más alto de eficiencia y efectividad.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #49 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "se protege vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde Oficina de Planificación OMMEAD Autoridad de Energía Eléctrica Autoridad de Acueductos y Alcantarillados"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=276",
+    "page": 276,
+    "page_end": 276,
+    "printed_page": "275",
+    "source_locator": "Tabla 65, P-30",
+    "quote": "Reducción de posibles daños por rotura en la represa La Plata – El Municipio de Toa Alta procurará que la AAA, que opera la represa del Embalse La Plata se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PP-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en instalaciones críticas",
+    "en": "Storm shutters for critical facilities",
+    "translated": "en"
+   },
+   "text": "Se identificarán y protegerán todas las facilidades que necesitan tormenteras incluyendo refugios, centro de salud, edificios gubernamentales y demás facilidades críticas que así lo requieran a fin de reducir su vulnerabilidad a daños por el viento y la lluvia. Se instalarán tormenteras con planchas con metal en las escuelas que se utilizan como refugio",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #15 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Pre-Disaster Hazard Mitigation Grant Program HMGP",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege la propiedad del municipio. Reduciendo gastos por reconstrucción. Se minimiza el periodo de recuperación."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMMEAD Oficina de Planificación Obras Públicas Municipales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=277",
+    "page": 277,
+    "page_end": 277,
+    "printed_page": "276",
+    "source_locator": "Tabla 66, PP-1",
+    "quote": "Se identificarán y protegerán todas las facilidades que necesitan tormenteras incluyendo refugios, centro de salud, edificios gubernamentales y demás facilidades críticas que así lo requieran a fin de reducir su",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PRN-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de la cuenca del Río La Plata",
+    "en": "Watershed plan for the La Plata River",
+    "translated": "en"
+   },
+   "text": "Se creará un comité para el desarrollo de un plan integral de manejo de cuenta hidrográfica del Rio La Plata en Toa Alta incluyendo sus tributarios que también presentan problemas de inundación y golpes de agua en los márgenes de los ríos. Se focalizará en los aspectos de mitigación contra inundaciones particularmente los sistemas de avisos contra golpes de agua que potencialmente amenazan la vida y propiedad. El plan integral incluirá además otros fenómenos relacionados como el control de erosión, los usos inadecuados de la tierra, y el control y mitigación de los deslizamientos y otros movimientos de masa.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #28 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se reduce los posibles estragos de eventos de inundación a nivel regional."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=278",
+    "page": 278,
+    "page_end": 278,
+    "printed_page": "277",
+    "source_locator": "Tabla 67, PRN-1",
+    "quote": "Se creará un comité para el desarrollo de un plan integral de manejo de cuenta hidrográfica del Rio La Plata en Toa Alta incluyendo sus tributarios que también presentan problemas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PRN-2",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ampliar las áreas naturales protegidas",
+    "en": "Expand protected natural areas",
+    "translated": "en"
+   },
+   "text": "Se incrementará el acervo de áreas naturales protegidas en el Municipio de Toa Alta a base de la adquisición, restricción en el uso o protección de zonas inundables, humedales y/o zonas susceptibles a deslizamientos y otros movimientos de masa.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #29 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se minimizan los riesgos asociados a las inundaciones y se evita el desarrollo de áreas no aptas."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=278",
+    "page": 278,
+    "page_end": 278,
+    "printed_page": "277",
+    "source_locator": "Tabla 67, PRN-2",
+    "quote": "Se incrementará el acervo de áreas naturales protegidas en el Municipio de Toa Alta a base de la adquisición, restricción en el uso o protección de zonas inundables, humedales y/o",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PRN-3",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger las fuentes de agua superficial y subterránea",
+    "en": "Protect surface and groundwater supplies",
+    "translated": "en"
+   },
+   "text": "Se implantarán medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de aguas superficial y subterránea mediante el control de los usos de la tierra en las cuencas hidrográficas, y microcuencas hidrológicas ubicadas en las zonas de recarga, transferencia y descarga de los ríos y acuíferos. Se establecerán estatutos que gobiernen la jerarquía de derecho de acceso al agua en caso de sequía.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #45 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se garantiza el abasto de agua para la población durante sequía. Se minimiza el gasto de proveer agua potable mediante camiones cisterna."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=279",
+    "page": 279,
+    "page_end": 279,
+    "printed_page": "278",
+    "source_locator": "Tabla 67, PRN-3",
+    "quote": "Se implantarán medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los abastos de aguas superficial y subterránea mediante el control de los usos de la tierra en las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PRN-4",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ampliar el acceso a fuentes de agua",
+    "en": "Widen access to water sources",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán estrategias para aumentar el acceso a los recursos potenciales de agua del municipio. Se iniciarán acciones multi-agenciales para controlar la contaminación de las fuentes de agua superficial y subterránea focalizando en el problema de disposición de aguas usadas a través de descargas directas a los cuerpos de agua y pozos muro.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #46 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se garantiza el abasto de agua para la población durante sequía. Se minimiza el gasto de proveer agua potable mediante camiones cisterna."
+   },
+   "timeframe": {
+    "as_stated": "Acción Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=279",
+    "page": 279,
+    "page_end": 279,
+    "printed_page": "278",
+    "source_locator": "Tabla 67, PRN-4",
+    "quote": "Se desarrollarán estrategias para aumentar el acceso a los recursos potenciales de agua del municipio. Se iniciarán acciones multi-agenciales para controlar la contaminación de las fuentes de agua superficial y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de suelo y anclaje en una carretera que da acceso a 885 personas",
+    "en": "Soil study and anchoring on a road serving 885 people",
+    "translated": "en"
+   },
+   "text": "Estudio de suelo e instalación de sistema de anclaje de aproximadamente 500 pies de largo en la carretera que da acceso a 885 personas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2896.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $300,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=280",
+    "page": 280,
+    "page_end": 280,
+    "printed_page": "279",
+    "source_locator": "Tabla 68, PE-1",
+    "quote": "Estudio de suelo e instalación de sistema de anclaje de aproximadamente 500 pies de largo en la carretera que da acceso a 885 personas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-2",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de suelo y estabilizar una carretera de acceso comunitario",
+    "en": "Soil study and stabilizing a community access road",
+    "translated": "en"
+   },
+   "text": "Estudio de suelo y la estabilización de una carretera la cual da acceso a una comunidad de 138 personas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 4134.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $500,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=280",
+    "page": 280,
+    "page_end": 280,
+    "printed_page": "279",
+    "source_locator": "Tabla 68, PE-2",
+    "quote": "Estudio de suelo y la estabilización de una carretera la cual da acceso a una comunidad de 138 personas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-3",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reconstruir y elevar un puente vado",
+    "en": "Rebuild and raise a ford bridge",
+    "translated": "en"
+   },
+   "text": "Remover, reconstruir y elevar un puente vado que permite el acceso a varias comunidades.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2742",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $1,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=281",
+    "page": 281,
+    "page_end": 281,
+    "printed_page": "280",
+    "source_locator": "Tabla 68, PE-3",
+    "quote": "Remover, reconstruir y elevar un puente vado que permite el acceso a varias comunidades",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-4",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de control de inundaciones en El Madril (Bo. Piñas)",
+    "en": "Flood control study in El Madril (Piñas)",
+    "translated": "en"
+   },
+   "text": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundación en el Sector El Madril del Barrio Piñas. La evaluación debe incluir la determinación de costo-efectividad de diversas estrategias de mitigación como la reubicación de familiar, implantación de técnicas de flood – proofing o construir diques de protección en los márgenes del Río La Plata. También se debe considerar la idoneidad de soluciones de infraestructura verde. Se recomienda que se presenten alternativas fundamentadas en un análisis de costo-efectividad cuyas conclusiones se incorporen a un diseño de ingeniería adecuada con el fin de someter una propuesta para la obtención de fondos para mitigar los daños que recurrentemente producen las inundaciones.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #33 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program Flood Mitigation Assistance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213562063",
+     "name": "Piñas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=282",
+    "page": 282,
+    "page_end": 282,
+    "printed_page": "281",
+    "source_locator": "Tabla 68, PE-4",
+    "quote": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundación en el Sector El Madril del Barrio Piñas. La evaluación debe incluir la determinación de costo-efectividad de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-5",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Evaluar el puente Los Cocos (PR-824)",
+    "en": "Assess the Los Cocos bridge (PR-824)",
+    "translated": "en"
+   },
+   "text": "Hacer un estudio de ingeniería para evaluar las condiciones estructurales del Puente Los Cocos en la carretera PR-824 entre los barrios Galateo y Piñas. El puente ha sido socavado en las bases y estribos. Debe evaluarse además el problema que presentan las crecidas cuando se abren las compuerta del Embalse La Plata, ya que en ocasiones el nivel del agua sobrepasa el puente, impidiendo el tránsito vehicular, La evaluación debe incluir la determinación de la costo -efectividad de diversas estrategias de mitigación como son mejoras estructurales y en los estribos, rehabilitación del puente la sustitución del puente por uno más elevado, soluciones de infraestructura verde o una combinación de estas. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo-efectividad, que la recomendación final sea sometida a un diseño de ingeniería adecuado, y que se soliciten fondos externos a las fuentes pertinentes a fines de subvencionar la actividad y mejorar la condición del puente.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #35 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program Flood Mitigation Assistance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=283",
+    "page": 283,
+    "page_end": 283,
+    "printed_page": "282",
+    "source_locator": "Tabla 68, PE-5",
+    "quote": "Hacer un estudio de ingeniería para evaluar las condiciones estructurales del Puente Los Cocos en la carretera PR-824 entre los barrios Galateo y Piñas. El puente ha sido socavado en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-6",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de inundaciones del Río Bucarabones sobre un puente",
+    "en": "Study of Bucarabones River flooding over a bridge",
+    "translated": "en"
+   },
+   "text": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundaciones provocadas por el desbordamiento del Río Bucarabones sobre el puente de la carretera PR-819 en el barrio Mucarabones. La evaluación debe incluir la determinación de la costo efectividad de diversas estrategias de mitigación como mejoras en el drenaje, rehabilitación del puente, la sustitución del puente por uno más elevado, soluciones de infraestructura verde o una combinación de estas. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo-efectividad, que la recomendación final sea sometida a un diseño de ingeniería adecuado, y que se soliciten fondos externos a las fuentes pertinentes a fines de subvencionar la actividad y mitigar los danos que recurrentemente producen inundaciones en este lugar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #36 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Progrma Flood Mitigation Assitance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213555398",
+     "name": "Mucarabones",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=284",
+    "page": 284,
+    "page_end": 284,
+    "printed_page": "283",
+    "source_locator": "Tabla 68, PE-6",
+    "quote": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundaciones provocadas por el desbordamiento del Río Bucarabones sobre el puente de la carretera PR-819 en el barrio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-7",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de inundaciones de las quebradas del Río Bucarabones",
+    "en": "Study of flooding from Bucarabones River tributaries",
+    "translated": "en"
+   },
+   "text": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundaciones provocadas por los desbordamientos de las quebradas tributarias del Río Bucarabones en el área de la Calle Marginal de la Urbanización Toa Alta Heights en el Barrio Ortiz. Cuando ocurren aguaceros intensos y prolongados estas terminan por inundar el puente y el área de la calle marginal impidiendo el tránsito vehicular. La evaluación debe incluir la determinación de la costo efectividad de diversas estrategias de mitigación como mejoras en el drenaje, rehabilitación del puente, la sustitución del puente por uno más elevado, soluciones de infraestructura verde o una combinación de estas. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo-efectividad, que la recomendación final sea sometida a un diseño de ingeniería adecuado, y que se soliciten fondos externos a las fuentes pertinentes a fines de subvencionar la actividad y mitigar los danos que recurrentemente producen inundaciones en este lugar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #37 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program Flood Mitigation Assitance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213557548",
+     "name": "Ortíz",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=285",
+    "page": 285,
+    "page_end": 285,
+    "printed_page": "284",
+    "source_locator": "Tabla 68, PE-7",
+    "quote": "Hacer un estudio de ingeniería para evaluar alternativas para el control de inundaciones provocadas por los desbordamientos de las quebradas tributarias del Río Bucarabones en el área de la Calle",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-8",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estudio de drenaje en la carretera PR-861",
+    "en": "Drainage study on road PR-861",
+    "translated": "en"
+   },
+   "text": "Hacer estudio para evaluar alternativas (incluyendo soluciones de infraestructura verde) para mejorar las malas condiciones del drenaje que provocan inundaciones en la carretera PR-861, esquina Calle A en las Parcelas Piñas. Cuando ocurren aguaceros intensos y prolongados estas terminan por inundar la carretea, dificultando o impidiendo el tránsito vehicular. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo – efectividad, que la recomendación final sea sometida a un diseño de ingeniería adecuado, y que soliciten fondos externos a las fuentes pertinentes a fines de subvencionar la actividad y mitigar los dañas que recurrentemente producen las inundaciones en este lugar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #38 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program Flood Mitigation Assistance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=286",
+    "page": 286,
+    "page_end": 286,
+    "printed_page": "285",
+    "source_locator": "Tabla 68, PE-8",
+    "quote": "Hacer estudio para evaluar alternativas (incluyendo soluciones de infraestructura verde) para mejorar las malas condiciones del drenaje que provocan inundaciones en la carretera PR-861, esquina Calle A en las Parcelas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-9",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Control de inundaciones de la quebrada de Galateo sobre cinco puentes",
+    "en": "Flood control on the Galateo stream at five bridges",
+    "translated": "en"
+   },
+   "text": "Evaluar alternativas para el control de inundaciones provocadas por el desbordamiento de la quebrada del Barrio Galateo sobre cinco puentes que son sobrepasados por las aguas de inundación durante las crecidas. Dichos puentes perdieron las vallas de seguridad que una vez tuvieron. Uno de estos ya colapso durante las lluvias de mayo de 2004. La evaluación debe incluir la determinación de la costo efectividad de diversas estrategias de mitigación como mejoras en el drenaje, rehabilitación del puente, la sustitución del puente por uno más elevado, soluciones de infraestructura verde o una combinación de estas. Se recomienda que se presenten alternativas específicas, que se analicen en cuanto a su costo-efectividad, que la recomendación final sea sometida a un diseño de ingeniería adecuado, y que se soliciten fondos externos a las fuentes pertinentes a fines de subvencionar la actividad y mitigar los danos que recurrentemente producen inundaciones en este lugar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #39 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program Flood Mitigation Assistance Program",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7213529856",
+     "name": "Galateo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=287",
+    "page": 287,
+    "page_end": 287,
+    "printed_page": "286",
+    "source_locator": "Tabla 68, PE-9",
+    "quote": "Evaluar alternativas para el control de inundaciones provocadas por el desbordamiento de la quebrada del Barrio Galateo sobre cinco puentes que son sobrepasados por las aguas de inundación durante las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-10",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Acelerar la compra de terrenos para obras de control de inundaciones",
+    "en": "Speed up land purchases for flood control works",
+    "translated": "en"
+   },
+   "text": "Efectuar gestiones administrativas para acelerar los trámites del DRNA para adquirir los terrenos que se requieren para la construcción de las Obras de Control de Inundación del Rio La Plata y extender estas gestiones al Comisionado Residente de Washington DC para que ayude a tramitar la asignación de fondos del Congreso de los EEUU a fines de que el Cuerpo de Ingenieros del Ejército de los EEUU inicie las obras de control de inundación lo antes posible.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Encaminada Actividad #32 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se protege vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde Oficina de Planificación Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=288",
+    "page": 288,
+    "page_end": 288,
+    "printed_page": "287",
+    "source_locator": "Tabla 68, PE-10",
+    "quote": "Efectuar gestiones administrativas para acelerar los trámites del DRNA para adquirir los terrenos que se requieren para la construcción de las Obras de Control de Inundación del Rio La Plata",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:PE-11",
+   "plan": "toa_alta_hmp_2020",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reparar la infraestructura del relleno sanitario",
+    "en": "Repair the landfill infrastructure",
+    "translated": "en"
+   },
+   "text": "Reparaciones y / o mejoras de la infraestructura del relleno sanitario - Se recomienda que las reparaciones y / o mejoras en la infraestructura de disposición de desechos sólidos, como el vertedero abierto de Toa Alta. Reparaciones y / o mejoras adecuadas en el vertedero abierto de Toa Alta incluye, entre otros, instalación de cubiertas, control de aguas pluviales, control de gas, monitoreo de lixiviados y monitoreo de aguas subterráneas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Toa Alta, varias dependencias",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Se minimizan los daños por escombros durante un evento de vientos fuertes. Se minimiza el costo de disponer de escombros después de un evento natural (Inundación, vientos fuertes, terremotos)."
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=289",
+    "page": 289,
+    "page_end": 289,
+    "printed_page": "288",
+    "source_locator": "Tabla 68, PE-11",
+    "quote": "Reparaciones y / o mejoras de la infraestructura del relleno sanitario - Se recomienda que las reparaciones y / o mejoras en la infraestructura de disposición de desechos sólidos, como",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Instalar el sistema de alerta IPAWS",
+    "en": "Install the IPAWS alert system",
+    "translated": "en"
+   },
+   "text": "Instalación de un \"Integrated Public Alert and Warning System (IPAWS).",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 3610.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 55000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $55,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=290",
+    "page": 290,
+    "page_end": 290,
+    "printed_page": "289",
+    "source_locator": "Tabla 69, SE-1",
+    "quote": "Instalación de un \"Integrated Public Alert and Warning System (IPAWS)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-2",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador para el Senior Center",
+    "en": "Generator for the senior center",
+    "translated": "en"
+   },
+   "text": "Compra e instalación de un generador eléctrico para el \"Senior Center\".",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2676",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $100,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=290",
+    "page": 290,
+    "page_end": 290,
+    "printed_page": "289",
+    "source_locator": "Tabla 69, SE-2",
+    "quote": "Compra e instalación de un generador eléctrico para el \"Senior Center\"",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-3",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generador para la Cancha Laura Dávila",
+    "en": "Generator for the Laura Dávila court",
+    "translated": "en"
+   },
+   "text": "Compra e instalación de un generador eléctrico para la Cancha Laura Dávila",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto nuevo. Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2855",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $100,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "290",
+    "source_locator": "Tabla 69, SE-3",
+    "quote": "Compra e instalación de un generador eléctrico para la Cancha Laura Dávila",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-4",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para la Casa Alcaldía",
+    "en": "Solar power for city hall",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un sistema de energía solar para la Casa Alcaldía.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2365 con un costo estimado de $120,000.00.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $120,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "290",
+    "source_locator": "Tabla 69, SE-4",
+    "quote": "Compra, instalación y mantenimiento de un sistema de energía solar para la Casa Alcaldía",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-5",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para el edificio de OMMEAD",
+    "en": "Solar power for the emergency management office",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un sistema de energía solar para el edificio de OMMEAD.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto nuevo. Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2396.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $120,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "291",
+    "source_locator": "Tabla 69, SE-5",
+    "quote": "Compra, instalación y mantenimiento de un sistema de energía solar para el edificio de OMMEAD",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-6",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para la Policía Municipal",
+    "en": "Solar power for the municipal police station",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un sistema de energía solar para la estación de la Policía Municipal",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2725",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado $120,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "291",
+    "source_locator": "Tabla 69, SE-6",
+    "quote": "Compra, instalación y mantenimiento de un sistema de energía solar para la estación de la Policía Municipal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-7",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para la Cancha Lauro Dávila",
+    "en": "Solar power for the Lauro Dávila court",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un sistema de energía solar para la Cancha Lauro Dávila",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2869 con",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $120,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "292",
+    "source_locator": "Tabla 69, SE-7",
+    "quote": "Compra, instalación y mantenimiento de un sistema de energía solar para la Cancha Lauro Dávila",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-8",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Energía solar para el Senior Center",
+    "en": "Solar power for the senior center",
+    "translated": "en"
+   },
+   "text": "Compra, instalación y mantenimiento de un sistema de energía solar para el \"Senior Center\".",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente documento y se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2885 con un",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $120,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "292",
+    "source_locator": "Tabla 69, SE-8",
+    "quote": "Compra, instalación y mantenimiento de un sistema de energía solar para el \"Senior Center\"",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:SE-9",
+   "plan": "toa_alta_hmp_2020",
+   "code": "SE-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar la Cancha Laura Dávila como cuarto seguro",
+    "en": "Retrofit the Laura Dávila court as a safe room",
+    "translated": "en"
+   },
+   "text": "Reforzar la Cancha Laura Dávila para utilizarlo como cuarto seguro.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Media"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto nuevo Se incluyó en la Cartas de Intenciones presentadas a COR3 con número de identificación 2438 con",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 800000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "Costo estimado de $800,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Pre-disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "293",
+    "source_locator": "Tabla 69, SE-9",
+    "quote": "Reforzar la Cancha Laura Dávila para utilizarlo como cuarto seguro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-1",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Portal educativo en Internet sobre mitigación",
+    "en": "Online education portal on mitigation",
+    "translated": "en"
+   },
+   "text": "Preparación de un portal educativo en la Internet donde aparecerá toda la información concerniente a como mitigar los efectos de los peligros naturales múltiples que pueden afectar el Municipio de Toa Alta",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #6 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "293",
+    "source_locator": "Tabla 70, ECP-1",
+    "quote": "Preparación de un portal educativo en la Internet donde aparecerá toda la información concerniente a como mitigar los efectos de los peligros naturales múltiples que pueden afectar el Municipio de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-2",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Material educativo para compradores y arrendatarios",
+    "en": "Education material for buyers and renters",
+    "translated": "en"
+   },
+   "text": "Educar a los compradores y arrendatarios mediante la distribución de material educativo impreso, así como a través del portal de mitigación contra desastres en el Municipio de Toa Alta, para que los ciudadanos interesados, que este efectuando transacciones de compraventa o alquiler, tengan acceso a información en torno a los peligros naturales que pueden afectar su propiedad y las estrategias de mitigación disponibles.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #7 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "\"Fondo General Municipal Hazard Mitigation Grant Program (HMGP)\"",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=295",
+    "page": 295,
+    "page_end": 295,
+    "printed_page": "294",
+    "source_locator": "Tabla 70, ECP-2",
+    "quote": "Educar a los compradores y arrendatarios mediante la distribución de material educativo impreso, así como a través del portal de mitigación contra desastres en el Municipio de Toa Alta, para",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-3",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reuniones en comunidades muy vulnerables y comités de acción",
+    "en": "Meetings in highly vulnerable communities and action committees",
+    "translated": "en"
+   },
+   "text": "Celebrar reuniones informativas en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales y configurar un Comité de Acción para ayudar a mitigar los efectos adversos de estos fenómenos en la comunidad.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #8 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=296",
+    "page": 296,
+    "page_end": 296,
+    "printed_page": "295",
+    "source_locator": "Tabla 70, ECP-3",
+    "quote": "Celebrar reuniones informativas en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales y configurar un Comité de Acción para ayudar a mitigar los efectos adversos de estos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-4",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Charlas sobre el riesgo de huracanes",
+    "en": "Talks on hurricane risk",
+    "translated": "en"
+   },
+   "text": "Se educará a la población en torno al riesgo a la vida y propiedad que presentan los huracanes mediante la preparación de charlas educativas, folletos y el portal de internet que será desarrollado específicamente sobre mitigación de peligros naturales múltiples para las condiciones específicas del Municipio de Toa Alta. Se presentará información a los residentes en cuanto a las medidas específicas para reforzar y proteger sus hogares y pertenencias, posibles rutas de evacuación, ubicación de refugios y áreas de mayor peligro en caso de un huracán.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Acción Continua Actividad #18 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=297",
+    "page": 297,
+    "page_end": 297,
+    "printed_page": "296",
+    "source_locator": "Tabla 70, ECP-4",
+    "quote": "Se educará a la población en torno al riesgo a la vida y propiedad que presentan los huracanes mediante la preparación de charlas educativas, folletos y el portal de internet",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-5",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar sobre cómo impermeabilizar estructuras",
+    "en": "Teach how to floodproof buildings",
+    "translated": "en"
+   },
+   "text": "Se educará en torno a la implantación de medidas de protección contra inundaciones mediante la instalación de técnicas de impermeabilizaron de estructuras mejor conocido con el nombre de \"flood proofing\" en las áreas que se ven afectadas con mayor frecuencia por las inundaciones según sea visible.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #20 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=298",
+    "page": 298,
+    "page_end": 298,
+    "printed_page": "297",
+    "source_locator": "Tabla 70, ECP-5",
+    "quote": "Se educará en torno a la implantación de medidas de protección contra inundaciones mediante la instalación de técnicas de impermeabilizaron de estructuras mejor conocido con el nombre de \"flood proofing\"",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-6",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar sobre inundaciones del Río La Plata",
+    "en": "Teach about La Plata River flooding",
+    "translated": "en"
+   },
+   "text": "Se educará a la población en cuanto a las acciones de mitigación contra inundaciones causadas por el desbordamiento del Rio La Plata y sus tributarios en el Municipio de Toa Alta.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #23 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal Hazard Mitigation Grant Program (HMGP) Flood Management Assistance (FMA)",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=299",
+    "page": 299,
+    "page_end": 299,
+    "printed_page": "298",
+    "source_locator": "Tabla 70, ECP-6",
+    "quote": "Se educará a la población en cuanto a las acciones de mitigación contra inundaciones causadas por el desbordamiento del Rio La Plata y sus tributarios en el Municipio de Toa",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-7",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-7",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa educativo sobre lugares propensos a deslizamientos",
+    "en": "Education program on landslide-prone places",
+    "translated": "en"
+   },
+   "text": "Se iniciará un programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de deslizamiento, despeños y otros peligros naturales. Se orientará a la ciudadanía en cuanto a los movimientos de masa, y sobre cómo evitar inestabilizar el terreno. Se prepararán charlas educativas, folletos e información que estará disponible en el portal de Internet que será desarrollado específicamente sobre mitigación en Toa Alta.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por Comenzar Actividad #41 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Oficina Municipal para el Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=300",
+    "page": 300,
+    "page_end": 300,
+    "printed_page": "299",
+    "source_locator": "Tabla 70, ECP-7",
+    "quote": "Se iniciará un programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-8",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Charlas sobre qué hacer en caso de sequía",
+    "en": "Talks on what to do in a drought",
+    "translated": "en"
+   },
+   "text": "Se educará a la población en torno a qué hacer en caso de sequía mediante la preparación de charlas educativas, folletos e información en el portal de Internet que será desarrollado específicamente sobre mitigación de peligros naturales múltiples en el Municipio de Toa Alta.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Por comenzar Actividad #47 en el Plan del 2014",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Al educarse la población se reduce la pérdida de vida y propiedad."
+   },
+   "timeframe": {
+    "as_stated": "Continuo",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias y Administración de Desastre (OMMEAD) Oficina de Planificación Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=301",
+    "page": 301,
+    "page_end": 301,
+    "printed_page": "300",
+    "source_locator": "Tabla 70, ECP-8",
+    "quote": "Se educará a la población en torno a qué hacer en caso de sequía mediante la preparación de charlas educativas, folletos e información en el portal de Internet que será",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-9",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Capacitar para manejar desechos después de un desastre",
+    "en": "Training on waste management after a disaster",
+    "translated": "en"
+   },
+   "text": "Capacitación para fomentar las operaciones de gestión de desechos financieramente sostenibles después de un desastre natural Los resultados de estas estrategias de mitigación podrían incluir la formación de flujos de ingresos adicionales para los desechos sólidos y la clara identificación de costos de recolección y disposición de residuos sólidos en tiempo normal y después de un desastre natural en el presupuesto municipal.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal HMGP",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales, Otros Agencia de Protección Ambiental"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=302",
+    "page": 302,
+    "page_end": 302,
+    "printed_page": "301",
+    "source_locator": "Tabla 70, ECP-9",
+    "quote": "Capacitación para fomentar las operaciones de gestión de desechos financieramente sostenibles después de un desastre natural Los resultados de estas estrategias de mitigación podrían incluir la formación de flujos de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "toa_alta_hmp_2020:ECP-10",
+   "plan": "toa_alta_hmp_2020",
+   "code": "ECP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educación pública sobre manejo sostenible de desechos",
+    "en": "Public education on sustainable waste management",
+    "translated": "en"
+   },
+   "text": "Educación pública y divulgación en los municipios: se recomienda que la educación pública y las actividades de divulgación para la gestión sostenible de materiales y la gestión de escombros de desastres para el público en general, los servicios de emergencia y otras partes interesadas.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alto"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Nuevo",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondo General Municipal HMGP",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2025 Sujeto a disponibilidad de fondos",
+    "start": 2021,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Obras Públicas Municipales, Otros Agencia de Protección Ambiental"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72135",
+     "name": "Toa Alta",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Toa-Alta-Plan-Approved-HMP.pdf#page=303",
+    "page": 303,
+    "page_end": 303,
+    "printed_page": "302",
+    "source_locator": "Tabla 70, ECP-10",
+    "quote": "Educación pública y divulgación en los municipios: se recomienda que la educación pública y las actividades de divulgación para la gestión sostenible de materiales y la gestión de escombros de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "36fccca36debc49ccd7e60e305b31bd0d26e0928dc1662661821389f7ba0ef8f",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

@@ -50,13 +50,16 @@ Checked on 2026-12-14: 49 sampling points; 14,049 enterococci results from 2008-
 
 ## What was not used
 
-- **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory.
-- **DRNA's own notices**: not read. Their terms of use were not checked, so they are not used.
-- **Years before 2024.** The source has results since 2008, but 3,123 of the older ones have no number (the laboratory reported only "below" or "above" what it could count). They need the laboratory's limits to be read well, and are not in this file.
+- **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory. Checked again on 2026-12-21: the site answers, and its application page (`/ords/beacon2/r/beacon_apex/beacon2/`) says "This application is currently unavailable at this time." Still blocked; no way around was tried.
+- **DRNA's own notices** are not in this file. Since 2026-12-22 they are copied in `beach_notices.json` (docs/beach-notices.md), and the pop-up of the layer shows the newest one beside the past samples.
+- **Years before 2024.** The source has results since 2008, but 3,123 of the older ones have no number (the laboratory reported only "below" or "above" what it could count). They need the laboratory's limits to be read well, and are not in this file. Looked at again on 2026-12-21, in the copy downloaded on 2026-12-14: all 3,123 are from 2008 to 2019, and every result of 2020 to 2023 (3,423 results) has a number. The file could therefore go back to 2020 with no result left unread; the years before 2020 still need the laboratory's limits, which are in another profile of the portal. Neither was built on 2026-12-21, because the portal answered that day with a certificate that did not match its name, and the build does not skip that check.
+- **Samples after 2025-12-16.** Checked on 2026-12-21: the Water Quality Portal returns no enterococci result of `PR_BEACH_WQX` dated 2025-12-17 or later. The file is therefore rebuilt by hand, not on a schedule (`refresh/sources.json`, `wqp_pr_beach`): a scheduled rebuild would find nothing new. Check again each quarter.
 
 ## Where it is
 
-The Data page (download) and the data dictionary ("Beach water sampling points"). It is not a layer of the map and not in the workbench yet. A map layer must show the date of each point's last sample and must not color a point as safe.
+The map, Layers tab, under Environment: "Beach water sampling points (past samples)" (`beachwater`, off by default, in the 2D and 3D views). Also the Data page (download) and the data dictionary ("Beach water sampling points").
+
+The layer follows two rules. Every point has the same color, so no point is drawn as safe or unsafe. The pop-up leads with the date of the point's last sample and ends with "A record of past samples, not a notice about the water today." A count the file does not hold is left out of the pop-up; it is never shown as 0.
 
 ## Build and checks
 

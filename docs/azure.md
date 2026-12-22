@@ -77,3 +77,14 @@ You need the Contributor role on the resource group.
 `.github/workflows/pages.yml` runs on every push to `main` that touches `site/`, `connector/`, or the workflow itself. Its one job:
 
 - **`azure`** runs the privacy checks on `places.json` and then uploads `site/` to the Static Web App with the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret. Nothing reaches the site when a check fails.
+
+## Security headers
+
+Azure Static Web Apps adds four headers to every response by itself: `Strict-Transport-Security` (HTTPS only, with subdomains), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` and `X-XSS-Protection`. `globalHeaders` in `site/staticwebapp.config.json` adds two more (checked 2026-12-18 against the live site; `tests/test_security_headers.py` keeps them):
+
+- `Content-Security-Policy: object-src 'none'; base-uri 'self'; form-action 'self'`: no plugins, no `<base>` from another site, no form sent to another site. It does not list script, style or image sources: the pages load fonts, libraries, tiles and live feeds from the servers that `about.html` ("Privacy") names, and a full allow list needs its own testing on every page.
+- `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`: the pages use none of these. The test fails if a page starts to, so the policy is changed on purpose.
+
+Framing stays open on purpose: `SHARE.md` tells partners how to embed a page with an `<iframe>`. To limit embedding to FPR's sites, add `frame-ancestors 'self' https://foundationforpuertorico.org https://*.foundationforpuertorico.org` to the policy (an FPR decision).
+
+The site has no analytics. Adding a tool is an FPR decision (which tool, who owns the account, what it records); when one is added, update the Privacy section of `site/about.html` and its Spanish in `i18n_src/es/map.json` in the same PR.
