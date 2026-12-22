@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 177955651,
+ "total_bytes": 177967714,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 283,
-  "bytes": 177955651,
+  "bytes": 177967714,
   "records": 11836399,
-  "fields": 3578,
-  "values": 16617748,
+  "fields": 3579,
+  "values": 16618588,
   "items": 1555,
   "vertices": 4747528,
   "counted_files": 238,
@@ -612,10 +612,10 @@
   {
    "date": "2026-12-22",
    "files": 283,
-   "bytes": 177955651,
+   "bytes": 177967714,
    "records": 11836399,
-   "fields": 3578,
-   "values": 16617748,
+   "fields": 3579,
+   "values": 16618588,
    "items": 1555
   }
  ],
@@ -1315,8 +1315,8 @@
   {
    "file": "beach_water.geojson",
    "title": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
-   "bytes": 12584,
-   "gzip_bytes": 2257,
+   "bytes": 24647,
+   "gzip_bytes": 3854,
    "loaded_by": [],
    "title_es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos",
    "domains": [
@@ -1329,12 +1329,12 @@
    "time": "period",
    "kind": "data",
    "records": 35,
-   "fields": 11,
-   "values": 385,
+   "fields": 12,
+   "values": 1225,
    "vertices": 35,
    "first_published": "2026-12-17",
-   "last_updated": "2026-12-17",
-   "versions": 1,
+   "last_updated": "2026-12-22",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1855,7 +1855,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38335,
-   "gzip_bytes": 11395,
+   "gzip_bytes": 11401,
    "loaded_by": [
     {
      "route": "map",
@@ -1890,7 +1890,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-22",
-   "versions": 531,
+   "versions": 533,
    "documented_by": 1,
    "review": {
     "status": "unstated",
