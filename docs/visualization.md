@@ -112,10 +112,12 @@ The keys of a spec (all but `labels` and `series` are optional):
 | `tick(label, k)` | true for the labels the axis may print (default: all); overlapping ones are then dropped, keeping the last |
 | `short(label, k)` | the text the axis prints for a label: `'2024'` for the month `'2024-01'` |
 | `tip(k)` | the heading of the tooltip and of the table row (default: the label) |
-| `series` | `[{ name, values, lo, hi, color, dash, role }]`: `role` `'pr'` or `'ref'`; `color` any CSS color (default: the series colors in order); `dash` true, false or a pattern |
+| `series` | `[{ name, values, lo, hi, lo2, hi2, color, dash, role }]`: `lo2`, `hi2` an outer interval drawn as a lighter band around `lo`, `hi` (80% inside 95%); `role` `'pr'` or `'ref'`; `color` any CSS color (default: the series colors in order); `dash` true, false or a pattern |
 | `format`, `axis` | the value as text; the axis text (default: `format`) |
 | `zero`, `domain` | include 0 (default: yes, except dots); `[lo, hi]` to fix the axis |
 | `interval`, `blank` | the name of the interval; what a missing value says (default "No data") |
+| `interval2` | the name of the outer interval (`lo2`, `hi2`) |
+| `from`, `projected` | the index of the first projected label: from there a line is dashed (joined to the last value before it) over a shaded area named `projected` (default "Projection"), bars are lighter with a dashed edge, the key names the projection, and the tooltip and the table add "(projected)" to the label |
 | `head`, `order` | the first column's heading in the table; `'desc'` lists the table from the last label |
 | `height`, `values`, `stacked`, `mark`, `ends`, `key` | plot height in px; values at the bars; stacked bars; the stressed row; `false` to drop the end names or the legend |
 | `csv` | `{ name, from, note, blank }`: adds "Save as CSV"; `from` lists the published files or sources (`docs/governance.md`, rule 4.1) |
@@ -127,7 +129,7 @@ Calling the same function again on the same element redraws it (a menu that chan
 
 One area per pull request. For each chart: replace the page's own drawing function with the module call, pass full labels (not the `''` placeholders the old functions used), give `tip`, `blank`, `interval` and `csv`, delete the page's chart CSS that nothing else uses, add `charts` and `core/charts.js` to the page in `pages.json`, run `python i18n.py`, and raise the page's script budget in `dictionary_src/routes.json` by what the module adds (about 9 KB compressed, once per visit: the browser keeps it for the next page) less what the page lost. Take a capture of the page before and after at 360 and 1280 px, in both themes.
 
-Done: **Substance use** (sections 1 to 3, 19 Dec 2026). Next, in order of how much each repeats the same code: Air travel, Electricity bill, Energy, Visitor economy, Birds, Broadband, Inflation, Reservoirs, Tourism supply, Power reliability, Public money, Women in the labor force, Opportunity Zones, the Health pages, Housing (last: it has a golden test of its own, `tests/browser/capture_housing.js`).
+Done: **Substance use** (sections 1 to 3, 19 Dec 2026), **Air travel** (sections 1, 2, 4 and 5, 21 Dec 2026; the routes stay tables), **Electricity bill** (sections 2 to 4, 21 Dec 2026; the pieces of the bill keep the calculator's colors), **Energy** (the mix, rooftop solar, SAIDI, one district and the price, 21 Dec 2026; the fuels keep the Power plants layer's colors; the fiscal-year chart, with a label at the end of each year's line, stays the page's own), **Birds** (months and years, 21 Dec 2026), **Inflation** (the monthly rates with their projection and 80% and 95% bands, the years, the groups since 2020 and income, 22 Dec 2026; the module learned `from`, `lo2` and `hi2` for it). Next, in order of how much each repeats the same code: Visitor economy (its trend chart copies the model report's two axes: ask before changing it), Reservoirs, Tourism supply, Power reliability, Public money, Women in the labor force, Opportunity Zones, the Health pages, Housing (last: it has a golden test of its own, `tests/browser/capture_housing.js`).
 
 ## 12. Before a chart ships
 

@@ -37,12 +37,6 @@
   }
   /** A count over the five years as a count a year. */
   const perYear = (v, years) => (v == null ? null : v / years);
-  /** A round top for an axis: 1, 2 or 5 times a power of ten. */
-  function niceTop(m) {
-    if (!(m > 0)) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p;
-    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p;
-  }
   /** The outlines of the municipios as SVG paths, 900 units wide: { W, H, paths: [{ id, d }] }. */
   function projectGeo(geo) {
     let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
@@ -53,7 +47,7 @@
     const path = (g) => rings(g).map(p => p.map(r => { let last = '', s = ''; r.forEach(c => { const q = pt(c); if (q !== last) { s += (s ? 'L' : 'M') + q; last = q; } }); return s + 'Z'; }).join('')).join('');
     return { W, H, paths: geo.features.map(f => ({ id: f.properties.GEOID, d: path(f.geometry) })) };
   }
-  root.BirdsPage = { quintiles, classOf, rows, perYear, niceTop, projectGeo, NAMES, STATUS };
+  root.BirdsPage = { quintiles, classOf, rows, perYear, projectGeo, NAMES, STATUS };
   if (!doc || !$('#brMap')) return;
 
   let D, PROJ, S = { measure: 'checklists', month: 'checklists', sort: ['checklists', -1] };
@@ -100,14 +94,10 @@
     };
   }
 
-  /** Bars: labels, values, a title, a formatter and an aria label. */
-  function bars(el, title, labels, values, f, aria, every = 1) {
-    const W = 720, H = 260, L = 58, Rm = 10, Tp = 12, B = 28, n = values.length, hi = niceTop(Math.max(1, ...values) * 1.02);
-    const bw = (W - L - Rm) / n, y = (v) => Tp + (H - Tp - B) * (1 - v / hi), ticks = [0, 1, 2, 3, 4].map(i => hi * i / 4);
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${values.map((v, i) => `<rect class="br-bar" x="${(L + i * bw + bw * 0.12).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw * 0.76).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}"><title>${esc_(labels[i] + ': ' + f(v))}</title></rect>`).join('')}
-      ${labels.map((l, i) => (i % every === 0 ? `<text class="tick" x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc_(l)}</text>` : '')).join('')}</svg>`;
+  /** Bars, drawn by the shared module (js/core/charts.js; docs/visualization.md): a tooltip and the arrow keys read each bar, and the chart keeps its numbers in a table and a CSV. */
+  function bars(el, title, labels, values, f, aria, more) {
+    root.Core.charts.bar(el, Object.assign({ title, aria, labels, series: [{ role: 'pr', name: title, values }], format: f, key: false,
+      csv: { name: 'birds.csv', from: ['birds.json'] } }, more));
   }
 
   function monthControls() {
@@ -118,7 +108,7 @@
     const k = S.month, n = nYears(), raw = D.months[k], vals = k === 'species' ? raw : raw.map(v => perYear(v, n));
     const labels = raw.map((_, m) => monthName(m).slice(0, 3)), names = raw.map((_, m) => monthName(m));
     const title = k === 'species' ? tr('Species reported in each month, {w}', { w: span() }) : tr('{what} in each month, on average a year, {w}', { what: tr(MEASURES.find(x => x[0] === k)[1]), w: span() });
-    bars($('#brMonths'), title, labels, vals, (v) => fmt(v), title);
+    bars($('#brMonths'), title, names, vals, (v) => fmt(v), title, { short: (l) => l.slice(0, 3), head: tr('Month') });
     const order = vals.map((v, m) => [v, m]).sort((a, b) => b[0] - a[0]), top = order[0], low = order[order.length - 1];
     $('#brMonthRead').textContent = tr('The most in {a} ({av}); the fewest in {b} ({bv}).', { a: names[top[1]], av: fmt(top[0]), b: names[low[1]], bv: fmt(low[0]) });
     $('#brMonthTable').innerHTML = `<table class="pm-table hc-table"><caption class="sr-only">${esc_(tr('Checklists, species and records by month, {w}', { w: span() }))}</caption><thead><tr><th scope="col">${esc_(tr('Month'))}</th><th scope="col" class="num">${esc_(tr('Checklists a year'))}</th><th scope="col" class="num">${esc_(tr('Species reported'))}</th><th scope="col" class="num">${esc_(tr('Records a year'))}</th></tr></thead><tbody>${
@@ -128,7 +118,7 @@
   function years() {
     const Y = D.years, labels = Y.records.map((_, i) => String(Y.first + i));
     bars($('#brYears'), tr('Records in eBird each year, {a} to {b}', { a: labels[0], b: labels[labels.length - 1] }), labels, Y.records, (v) => fmt(v),
-      tr('Records in eBird each year, {a} to {b}', { a: labels[0], b: labels[labels.length - 1] }), 5);
+      tr('Records in eBird each year, {a} to {b}', { a: labels[0], b: labels[labels.length - 1] }), { head: tr('Year') });
   }
 
   function table() {

@@ -74,6 +74,7 @@ JS = [   # the strings of site/js/electricity_bill_page.js
     ("The fuel and purchased power charges, cents per kWh", "Los cargos de combustible y de compra de energía, centavos por kWh"),
     ("The fuel and purchased power charges in cents per kWh, {a} to {b}", "Los cargos de combustible y de compra de energía en centavos por kWh, de {a} a {b}"),
     ("Brent crude oil, dollars a barrel", "Petróleo crudo Brent, dólares por barril"), ("Brent, monthly average", "Brent, promedio mensual"),
+    ("Month", "Mes"), ("Average home bill", "Factura promedio de un hogar"),   # the shared charts' tables (js/core/charts.js)
     ("The price of Brent crude oil in dollars a barrel, {a} to {b}", "El precio del petróleo crudo Brent en dólares por barril, de {a} a {b}"),
     ("The fuel charge went from {a}¢ per kWh in {ma}, its lowest, to {b}¢ in {mb}, its highest; it is {c}¢ in {mc}. Oil cost {oa} a barrel in {moa} and {ob} in {mob}. The charge follows oil and gas prices with a lag: each quarter it is set on the fuel expected for the next three months, plus what was over- or under-collected before.",
      "El cargo de combustible pasó de {a}¢ por kWh en {ma}, su nivel más bajo, a {b}¢ en {mb}, su nivel más alto; es {c}¢ en {mc}. El petróleo costó {oa} por barril en {moa} y {ob} en {mob}. El cargo sigue los precios del petróleo y del gas con atraso: cada trimestre se fija según el combustible que se espera usar en los próximos tres meses, más lo que se cobró de más o de menos antes."),
@@ -105,7 +106,9 @@ def build():
     share = round(100 * 800 * (f("fca") + f("ppca")) / bill)
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 113   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
+    I18N_V = 114   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "warning", "receipt_long", "show_chart", "payments",
                                                                                               "oil_barrel", "calculate"})
@@ -127,7 +130,8 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=1">
-<link rel="stylesheet" href="css/electricity_bill.css?v=2">
+<link rel="stylesheet" href="css/electricity_bill.css?v=3">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="electricitybill"></script>
 </head>
@@ -245,7 +249,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/electricity_bill_page.js?v=3"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/electricity_bill_page.js?v=4"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
