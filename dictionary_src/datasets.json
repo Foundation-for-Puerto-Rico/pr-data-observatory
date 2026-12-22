@@ -9691,7 +9691,38 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "A copy of the notices on the first page of DRNA's list (beach_notices.py, docs/beach-notices.md): 12 notices posted from 2026-08-31 to 2026-12-21. For each: the date DRNA posted it, the days of the samples it reports and the beaches it names, as written. Not the water today: a notice is days old when read, a beach it does not name is not shown to be safe, and a week with no notice is not a week with no beach above the value. A row that does not match the sampling point of its station code is marked 'differs' and carries no geoid (one row, notice 271)."
+   "note": "A copy of the notices on the first page of DRNA's list (beach_notices.py, docs/beach-notices.md): 12 notices posted from 2026-08-31 to 2026-12-21. For each: the date DRNA posted it, the days of the samples it reports, its finding (not_suitable, with the beaches it names as written; or all_suitable, DRNA's statement that the beaches of the program were suitable for bathers on the days sampled). Not the water today: a notice is days old when read, a beach it does not name is not shown to be safe, and a week with no notice is not a week with no beach above the value. A row that does not match the sampling point of its station code is marked 'differs' and carries no geoid (one row, notice 271)."
+  },
+  {
+   "id": "beach_notices_history",
+   "file": "beach_notices_history.json",
+   "title": {
+    "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names",
+    "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "notices[].beaches[].station (the program's station code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2026,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "drna_beach_notices"
+   ],
+   "licence_class": "unstated",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Every notice on DRNA's list that the build could read (beach_notices.py, docs/beach-notices.md): 114 notices posted from 2024-03-15 to 2026-12-21, eight of them DRNA's statement that the beaches of the program were suitable for bathers on the days sampled (finding all_suitable, no beach named). notes.by_year counts notices by the year DRNA posted them; notes.by_point counts the notices that name each sampling point. One notice on the list could not be read (a station code written 'RWW-28') and is listed in notes.unread, in no count. Not a record of the water: DRNA lists notices only from March 2024, a point that no notice names is not shown to be safe, and the count of a point depends on how often it was sampled. Eight rows do not match the sampling point of their station code; they are marked 'differs' and carry no geoid."
   },
   {
    "id": "private_schools",

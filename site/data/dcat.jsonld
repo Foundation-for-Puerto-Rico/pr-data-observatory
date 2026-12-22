@@ -800,7 +800,7 @@
      },
      "issued": "2026-12-22",
      "modified": "2026-12-22",
-     "version": "1",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -813,7 +813,49 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/beach_notices.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 8429,
+       "byteSize": 8963,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_notices_history",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_notices_history",
+     "title": {
+      "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names",
+      "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra"
+     },
+     "description": {
+      "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names. 419 records and 9 fields.",
+      "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra. 419 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_notices_history.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 84489,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
