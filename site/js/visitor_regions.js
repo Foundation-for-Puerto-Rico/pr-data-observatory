@@ -121,7 +121,7 @@
       cmp(T('Spending per overnight visitor per day'), '$' + nf(g('day', y)), esc(T('Puerto Rico: {v}', { v: '$' + nf(isl('day')) })));
     const what = proj ? T('{y} projection', { y }) : T('{y} estimate', { y });
     V.ui.cite($('#vrCite'), T('How to cite this region.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.', { r: name(r), what, date: V.ui.citeDate(R.read) }), '#regions',
-      r.id === 'reg-mar' ? T('It covers the estimate by region only. The East study below has its own figures and its own citation.') : '');
+      r.id === 'reg-mar' ? T('It covers the estimate by region only. The official figures for the East are those of the East study below, which has its own citation.') : '');
     $('#vrSplit').innerHTML = V.ui.split(C, y, 'visitor_spend_total', true);
 
     /* what each part of the estimate rests on */

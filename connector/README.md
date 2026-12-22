@@ -87,6 +87,8 @@ uv run --script connector/observatory_mcp.py --http --port 8000
 
 When the connector reads from the site, it keeps the files in memory while it runs. Restart a local copy after a site build so it picks up new data.
 
+The function at `/api/ask`, in the same folder, is the model step of the site's chat. It's off. [docs/ask-ai.md](../docs/ask-ai.md) has its settings.
+
 ## Check it
 
 ```bash
