@@ -161,3 +161,10 @@ test('bars thinner than 3 px lose their edge, so many months still show', () => 
   const h = C.render('bar', { labels, series: [{ name: 'x', values: labels.map(() => 1) }] }, 600).html;
   assert.strictEqual((h.match(/class="ch-bar ch-thin"/g) || []).length, 300);
 });
+
+test('dots: two series in a row sit on lines of their own, so their intervals never hide each other', () => {
+  const h = C.render('dots', { labels: ['a'], series: [{ name: 'x', values: [5], lo: [4], hi: [6] }, { name: 'y', values: [5], lo: [4], hi: [6] }] }, 600).html;
+  const ys = [...h.matchAll(/class="ch-pt"[^>]*cy="([\d.]+)"/g)].map(m => +m[1]);
+  assert.strictEqual(ys.length, 2);
+  assert.ok(Math.abs(ys[0] - ys[1]) >= 10);
+});
