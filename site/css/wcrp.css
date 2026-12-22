@@ -129,3 +129,16 @@ details.more-sm > summary::after { margin-left: 0; }
 .wm-ticks span { flex: 1; text-align: center; }
 .wm-ticks span:first-child { text-align: left; } .wm-ticks span:last-child { text-align: right; }
 .wm-vernote { font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0; }
+#crp { margin: 18px 0; padding: 15px; border: 1px solid #82999d; border-radius: 12px; font-size: 15px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+#crp summary { cursor:pointer; font-weight: 650; }
+#crp > summary { font-size: 18px; }
+#crp .crp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; }
+#crp .crp-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:16px 0; }
+#crp label { min-width:0; font-size:14px; font-weight:600; }
+#crp input, #crp select, #crp button { font:inherit; padding:9px; border-radius:6px; border:1px solid #79999a; }
+#crp select, #crp input { display:block; width:100%; box-sizing:border-box; }
+#crp button { cursor:pointer; background:#075d62; color:white; }
+#crp button:disabled { opacity:.55; cursor:default; }
+#crpList details { border-top:1px solid #82999d80; padding:12px 0; }
+#crpList small { display:block; font-weight:400; margin-top:4px; }
+#crpBody p { margin:12px 0; font-size:14px; }

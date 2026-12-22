@@ -155,3 +155,9 @@ test('a projection: a shaded area from spec.from with its name, the line dashed 
   assert.match(b, /ch-projkey/, 'the key names the projection');
   assert.doesNotMatch(C.render('line', spec(), 600).html, /ch-proj/, 'no projection without spec.from');
 });
+
+test('bars thinner than 3 px lose their edge, so many months still show', () => {
+  const labels = Array.from({ length: 300 }, (_, k) => String(k));
+  const h = C.render('bar', { labels, series: [{ name: 'x', values: labels.map(() => 1) }] }, 600).html;
+  assert.strictEqual((h.match(/class="ch-bar ch-thin"/g) || []).length, 300);
+});

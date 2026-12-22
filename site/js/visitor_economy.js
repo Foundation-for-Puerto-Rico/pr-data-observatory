@@ -25,10 +25,11 @@
   ];
   const ADDS = { unique_visitors: 1, lodging_demand_nights: 1, total_unique_visitor_nights: 1, visitor_spend_total: 1 };   // rows whose cells add to the total: they get a bar
 
-  /** 7816819723 -> "$7.82 B", 410543631 -> "$410.5 M", 5655095 (no sign) -> "5.66 M". */
+  /** 7816819723 -> "$7.82 B", 410543631 -> "$411 M", 5655095 (no sign) -> "5.66 M". In Spanish, money is in millions, spelled out ("$7,817 millones"): "B" would be read as "billones", a million millions. */
   function compact(v, money) {
     if (v == null || !isFinite(v)) return '—';
     const a = Math.abs(v), s = money ? '$' : '';
+    if (money && a >= 1e4 && loc() === 'es-PR') return a >= 1e6 ? s + nf(v / 1e6, a >= 1e8 ? 0 : 1) + ' millones' : s + nf(v / 1e3, 0) + ' mil';
     if (a >= 1e9) return s + nf(v / 1e9, 2) + ' B';
     if (a >= 1e6) return s + nf(v / 1e6, a >= 1e8 ? 0 : a >= 1e7 ? 1 : 2) + ' M';
     if (a >= 1e4) return s + nf(v / 1e3, 0) + ' K';
@@ -125,6 +126,7 @@
   }
   function renderCite() {
     const y = S.year;
+    $('#veRead').textContent = T('The model is updated every month. The figures for Puerto Rico on this page were read from it on {date}.', { date: citeDate(D.read) });
     cite($('#veCite'), T('How to cite these figures.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.annual, y), date: citeDate(D.read) }), '');
     cite($('#veRegCite'), T('How to cite the East study.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.region, y), date: citeDate(D.read) }), '#east',
       T('It covers the figures of the East study only, not the estimate by region.'));
@@ -167,7 +169,7 @@
     const av = axis(maxV * 1.8), as = axis(maxS);   // the axes fit the highest growth option, so they do not jump when a rate is chosen; the bars keep the lower half, under the line, as in the report
     const x = (i) => L + cw * (i + .5), yv = (v) => T0 + H * (1 - v / av.top), ys = (v) => T0 + H * (1 - v / as.top);
     const ticks = (a) => { const o = []; for (let t = 0; t <= a.top + 1e-6; t += a.step) o.push(t); return o; };
-    const mil = (v, d) => nf(v / 1e6, d) + 'M', bil = (v, d) => '$' + nf(v / 1e9, d) + 'B', dec = (a, u) => a.step % u ? 1 : 0;
+    const mil = (v, d) => nf(v / 1e6, d) + 'M', bil = (v, d) => '$' + nf(v / 1e9, d) + (loc() === 'es-PR' ? '' : 'B'), dec = (a, u) => a.step % u ? 1 : 0;
     const bw = Math.min(34, cw * .68);
     const bar = (r, i) => {
       const yy = yv(r.v), h = floor - yy, rr = Math.min(4, h), inside = h >= 24;
