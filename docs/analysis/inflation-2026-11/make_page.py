@@ -171,7 +171,7 @@ def build():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={ICONS}&display=block">
 <link rel="stylesheet" href="css/twin.css?v=63">
-<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/public_money.css?v=2">
 <link rel="stylesheet" href="css/inflation.css?v=5">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
