@@ -462,5 +462,13 @@
    "name": "e9d01689",
    "how_to_read": "0af7510f"
   }
+ },
+ "econ_census.subsectors": {
+  "name": "Censo Económico por subsector (NAICS de tres dígitos)",
+  "how_to_read": "Busque un municipio y un año para ver qué subsectores publicó el Negociado allí. Un subsector que falta no se publicó para ese lugar: puede existir y haberse retenido para proteger a un negocio. Un valor nulo es una cifra retenida en 2017. No compare un código que está en un solo año: NAICS 2022 renumeró 21 subsectores del comercio al detal y de información, y notes.only_one_year los nombra.",
+  "_en": {
+   "name": "6aa10842",
+   "how_to_read": "ca1cd707"
+  }
  }
 }
