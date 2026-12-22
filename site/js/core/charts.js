@@ -181,7 +181,7 @@
   /** Rows: horizontal bars (type 'rows') or dots with intervals (type 'dots'), one row per label; the names sit at the left, cut with "…" when long. */
   function rowPlot(spec, W, type) {
     const n = spec.labels.length, S = spec.series, m = S.length, dots = type === 'dots', sc = domain(spec, type);
-    const rowH = dots ? 26 : m > 1 ? 10 * m + 10 : 24, Tp = 6, B = 22, H = spec.height || Tp + B + rowH * n;
+    const rowH = dots ? (m > 1 ? 12 * m + 14 : 26) : m > 1 ? 10 * m + 10 : 24, Tp = 6, B = 22, H = spec.height || Tp + B + rowH * n;
     // the names at 12.5px: a capital or a digit is wider than a small letter; a name longer than the room is cut with "…", its whole name kept in a title
     const nameW = (s) => [...s].reduce((a, c) => a + (/[A-Z0-9ÁÉÍÓÚÑ%$]/.test(c) ? 9.2 : c === ' ' ? 3.8 : 7), 0), room = Math.min(W * 0.4, 300);
     const cutName = (s) => { if (nameW(s) <= room) return s; let t = s; while (t.length > 1 && nameW(t + '…') > room) t = t.slice(0, -1); return t.trimEnd() + '…'; };
@@ -196,8 +196,9 @@
       S.forEach((s, i) => {
         const v = s.values[k], o = look(s, i), sty = `style="--c:${hot && m === 1 ? 'var(--ch-mark)' : E(o.color)}"`;
         if (dots) {
-          if (s.lo && s.hi && finite(s.lo[k]) && finite(s.hi[k])) marks += `<line class="ch-int" ${sty} x1="${fix(x(s.lo[k]))}" x2="${fix(x(s.hi[k]))}" y1="${fix(cy(k))}" y2="${fix(cy(k))}"/>`;
-          if (finite(v)) marks += `<circle class="ch-pt" ${sty} cx="${fix(x(v))}" cy="${fix(cy(k))}" r="5"/>`;
+          const yy = cy(k) + (m > 1 ? (i - (m - 1) / 2) * 12 : 0);   // two series or more: one line each, so their intervals never hide each other
+          if (s.lo && s.hi && finite(s.lo[k]) && finite(s.hi[k])) marks += `<line class="ch-int" ${sty} x1="${fix(x(s.lo[k]))}" x2="${fix(x(s.hi[k]))}" y1="${fix(yy)}" y2="${fix(yy)}"/>`;
+          if (finite(v)) marks += `<circle class="ch-pt" ${sty} cx="${fix(x(v))}" cy="${fix(yy)}" r="5"/>`;
           return;
         }
         if (!finite(v)) return;
