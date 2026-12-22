@@ -7848,6 +7848,56 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#sargassum_series",
+     "@type": "dcat:Dataset",
+     "identifier": "sargassum_series",
+     "title": {
+      "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch)",
+      "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch)"
+     },
+     "description": {
+      "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch). 88 records and 4 fields.",
+      "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch). 88 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2025",
+      "endDate": "2026"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-noaa_sir",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/sargassum_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10353,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#school_conditions_series",
      "@type": "dcat:Dataset",
      "identifier": "school_conditions_series",
@@ -13262,6 +13312,22 @@
      "en": "Public domain: 'The information on government servers are in the public domain, unless specifically annotated otherwise' (CO-OPS disclaimers); NOS asks for attribution"
     },
     "page": "https://tidesandcurrents.noaa.gov/disclaimers.html"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-noaa_sir",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "NOAA CoastWatch — Sargassum Inundation Risk (SIR v1.5, experimental)"
+   },
+   "publisherName": "NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), NOAA CoastWatch Caribbean/Gulf of Mexico node, and the University of South Florida (USF) Optical Oceanography Lab",
+   "page": "https://cwcgom.aoml.noaa.gov/SIR/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "CC0 1.0 Universal Public Domain Dedication; credit asked: \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\""
+    },
+    "page": "https://cwcgom.aoml.noaa.gov/SIR/"
    }
   },
   {

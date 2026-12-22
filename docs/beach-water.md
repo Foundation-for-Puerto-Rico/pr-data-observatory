@@ -71,13 +71,16 @@ Checked on 2026-12-14: 49 sampling points; 14,049 enterococci results from 2008-
 
 ## What was not used
 
-- **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory.
+- **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory. Checked again on 2026-12-21: the site answers, and its application page (`/ords/beacon2/r/beacon_apex/beacon2/`) says "This application is currently unavailable at this time." Still blocked; no way around was tried.
 - **DRNA's own notices**: not read. Their terms of use were not checked, so they are not used.
 - **Years before 2020.** The source has results since 2008, but 3,123 of those from 2008 to 2019 have no number (the laboratory reported only "below" or "above" what it could count, or nothing), and it has no result from 2013 or 2014. They need the laboratory's limits to be read well, which are in another profile of the portal, and are not in this file. 2020 to 2023 were added on 2026-12-22 as `by_year`: on 2026-12-21 the portal had answered with a certificate that did not match its name, and the build does not skip that check; on 2026-12-22 it answered correctly, with the same 14,049 results as on 2026-12-14.
+- **Samples after 2025-12-16.** Checked on 2026-12-21: the Water Quality Portal returns no enterococci result of `PR_BEACH_WQX` dated 2025-12-17 or later. The file is therefore rebuilt by hand, not on a schedule (`refresh/sources.json`, `wqp_pr_beach`): a scheduled rebuild would find nothing new. Check again each quarter.
 
 ## Where it is
 
-The Data page (download) and the data dictionary ("Beach water sampling points"). It is not a layer of the map and not in the workbench yet. A map layer must show the date of each point's last sample and must not color a point as safe.
+The map, Layers tab, under Environment: "Beach water sampling points (past samples)" (`beachwater`, off by default, in the 2D and 3D views). Also the Data page (download) and the data dictionary ("Beach water sampling points").
+
+The layer follows two rules. Every point has the same color, so no point is drawn as safe or unsafe. The pop-up leads with the date of the point's last sample and ends with "A record of past samples, not a notice about the water today." A count the file does not hold is left out of the pop-up; it is never shown as 0.
 
 ## Build and checks
 
