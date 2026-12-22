@@ -329,6 +329,16 @@
    ],
    "where": "ci"
   },
+  "beachnotices": {
+   "how": "python beach_notices.py --refresh (reads DRNA's list again and the notices its cache does not have; docs/beach-notices.md)",
+   "runs": [
+    "python beach_notices.py --refresh"
+   ],
+   "files": [
+    "beach_notices.json"
+   ],
+   "where": "ci"
+  },
   "spending": {
    "how": "python ogp_budget.py --refresh",
    "runs": [
@@ -2398,6 +2408,19 @@
    "unit": "sargassum",
    "review": "human",
    "note": "NOAA publishes a new map every day; a weekly rebuild keeps the latest map and the yearly counts current without a pull request a day. The build downloads only the days its cache does not have (cache/sargassum/, kept by the rebuild workflow)."
+  },
+  {
+   "id": "drna_beach_notices",
+   "name": "DRNA notices of the beach monitoring program",
+   "probe": {
+    "kind": "calendar",
+    "rule": "week"
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "beachnotices",
+   "review": "human",
+   "note": "DRNA posts a notice about once a week. A weekly rebuild keeps the copy close to DRNA's page; the pop-up says how old the newest notice is and links to DRNA. A person reviews each rebuild: the build stops when a notice does not have the wording or the table it reads."
   },
   {
    "id": "ogp",

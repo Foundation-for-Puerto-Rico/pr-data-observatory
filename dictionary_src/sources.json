@@ -5907,6 +5907,43 @@
    "en": "Puerto Rico's beach monitoring program takes the samples and reports the results under the organization PR_BEACH_WQX. The Water Quality Portal of the US Geological Survey and the US Environmental Protection Agency serves them as the program submitted them, and the observatory reads them there. The program is the publisher of record."
   }
  },
+ "drna_beach_notices": {
+  "id": "drna_beach_notices",
+  "kind": "data",
+  "name": "DRNA — Notices of the beach monitoring program (Notificaciones Ambientales, Programa de Monitoría de Playas y Notificación Pública)",
+  "publisher": "Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA), Programa de Monitoría de Playas y Notificación Pública",
+  "url": "https://www.drna.pr.gov/cat/programas-y-proyectos/monitoria-de-playas/notificaciones-ambientales/",
+  "more_links": [
+   {
+    "label": "DRNA, beach monitoring program",
+    "url": "https://www.drna.pr.gov/programas-y-proyectos/monitoria-de-playas/programa-de-monitoria-de-playas/"
+   },
+   {
+    "label": "The program and its Beach Action Value (Instituto de Estadísticas de Puerto Rico, inventory of statistics)",
+    "url": "https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica"
+   }
+  ],
+  "licence": "No license stated. Public notices on DRNA's website; the program's page and the notices read on 2026-12-22 give no terms of use",
+  "licence_class": "unstated",
+  "licence_url": "https://www.drna.pr.gov/programas-y-proyectos/monitoria-de-playas/programa-de-monitoria-de-playas/",
+  "short": {
+   "en": "DRNA beach notices",
+   "es": "Notificaciones de playas del DRNA"
+  },
+  "credit": "Source: Departamento de Recursos Naturales y Ambientales de Puerto Rico (DRNA), Programa de Monitoría de Playas y Notificación Pública, Notificaciones Ambientales",
+  "access": "Public pages of www.drna.pr.gov, no key and no login: the first page of the list of notices and the page of each notice it links to (12 notices, numbers 266 to 277, on 2026-12-22). The site's robots.txt disallows only /wp-admin/. One request a second.",
+  "cadence": "DRNA posts a notice after a round of samples, about once a week; none was posted between 2026-11-13 and 2026-12-10. Checked every week (refresh/sources.json).",
+  "lineage": {
+   "en": "DRNA's beach monitoring program takes the samples and writes the notice. The observatory copies, from the page of each notice, the date it was posted, the days of the samples it reports and the beaches it names. Nothing is corrected: a row that does not match the sampling point of its station code is kept as written and marked."
+  },
+  "authority": "authoritative",
+  "terms_note": "DRNA's pages state no license or terms of use (checked 2026-12-22). The notices name beaches: no person, address or business. A copy of a notice is not the notice: it is days old when read, a beach it does not name is not shown to be safe, and the map links to DRNA's page.",
+  "used_for": "Beach notices (beach_notices.json): for each of the newest notices, the date, the days sampled and the beaches named as above 70 colonies of enterococci per 100 mL; the pop-up of the map's beach water layer reads it.",
+  "verified": {
+   "date": "2026-12-22",
+   "status": "link-works-licence-unclear"
+  }
+ },
  "trujillo_alto_hmp_2021": {
   "id": "trujillo_alto_hmp_2021",
   "kind": "data",
