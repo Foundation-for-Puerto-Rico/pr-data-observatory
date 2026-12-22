@@ -159,14 +159,15 @@ def history(points):
     years = {}
     for x in points:
         for r in x.get("by_year") or []:
-            t = years.setdefault(r["year"], {"year": r["year"], "points": 0, "results": 0, "above": 0})
+            t = years.setdefault(r["year"], {"year": r["year"], "points": 0, "results": 0, "above": None})
             t["points"] += 1
             t["results"] += r["results"]
-            t["above"] += r.get("above", 0)
+            if r.get("above") is not None:   # a point's year with no numeric result has no "above": it is unknown, not 0 (review of PR 344)
+                t["above"] = (t["above"] or 0) + r["above"]
             if r.get("unquantified"):
                 t["unquantified"] = t.get("unquantified", 0) + r["unquantified"]
     return {"from": HISTORY_FROM, "years": [years[y] for y in sorted(years)],
-            "note": "Counts of the points in this file only. A year with fewer results was sampled less; it is not cleaner water."}
+            "note": "Counts of the points in this file only. A year with fewer results was sampled less. Fewer results above 70 in such a year do not show that the water was cleaner. A year with no numeric result has no count above 70 (null), not 0."}
 
 
 def build(refresh=False, check=False):

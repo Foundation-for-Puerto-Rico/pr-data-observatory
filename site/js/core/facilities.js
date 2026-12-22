@@ -824,7 +824,7 @@
       + `<div><b>${esc(T('Last sample: {d}', { d: ozDay(p.last) }))}</b>${p.last_value != null ? ' · ' + esc(T('{n} colonies per 100 mL', { n: num(p.last_value) })) : ''}</div>`
       + (p.results != null && p.above != null ? `<div>${esc(T('{a} of {n} samples from {f} to {l} were above {v} colonies per 100 mL', { a: num(p.above), n: num(p.results), f: ozDay(p.first), l: ozDay(p.last), v: num(v) }))}</div>` : '')
       + (p.highest != null ? `<div class="meta">${esc(T('Highest result: {n} colonies per 100 mL', { n: num(p.highest) }))}</div>` : '')
-      + (yrs.length ? `<div class="meta">${esc(T('Samples above {v}, by year', { v: num(v) }))}: ${yrs.map(y => esc(T('{y}: {a} of {n}', { y: y.year, a: num(y.above), n: num(y.results) }))).join(' · ')}. ${esc(T('A year with fewer samples was sampled less; it is not cleaner water.'))}</div>` : '')
+      + (yrs.length ? `<div class="meta">${esc(T('Samples above {v}, by year', { v: num(v) }))}: ${yrs.map(y => esc(T('{y}: {a} of {n}', { y: y.year, a: num(y.above), n: num(y.results) }))).join(' · ')}. ${esc(T('A year with fewer samples was sampled less. Fewer results above the value in that year do not show that the water was cleaner.'))}</div>` : '')
       + (nt ? nt.html : `<div class="meta">${esc(T('A record of past samples, not a notice about the water today.'))} <a href="${BEACH_NOTICES}" target="_blank" rel="noopener">${esc(T('Current notices (DRNA)'))}</a></div>`)
       + `<div class="src">${esc(T(LAYERS.beachwater.source, { date: ozDay(d.vintage) }))} · <span translate="no">${esc(p.wqp)}</span></div></div>`;
   }
