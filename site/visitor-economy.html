@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/urban_heat.css?v=4">
 <link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/visitor_economy.css?v=11">
+<link rel="stylesheet" href="css/visitor_economy.css?v=13">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=8">
-<script src="js/i18n.js?v=73" data-page="visitoreconomy"></script>
+<script src="js/i18n.js?v=75" data-page="visitoreconomy"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -55,6 +55,7 @@
     <div class="ve-tiles" id="veTiles" data-t="skip"></div>
     <p class="pm-p" id="veNow" data-t="skip" aria-live="polite"></p>
     <div class="note caution"><b>These are estimates.</b> No one counts every visitor or every dollar. The model starts from measured figures, such as hotel nights sold, rental nights booked and room rates, and adds assumptions, such as how many people share a room and what a visitor spends in a day. The latest year is a projection until its twelve months are in.</div>
+    <div class="note ve-cite" id="veCite" data-t="skip"></div>
   </section>
 
   <section class="block" id="trend">
@@ -70,6 +71,7 @@
     <p class="sr-only" id="veTrendRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>See the figures as a table</summary><div class="card pm-tablebox" id="veTrendTable" data-t="skip"></div></details>
     <div class="note caution"><b>Two methods in one series.</b> Up to 2023 the figures are earlier estimates, with spending from Tourism Economics. From 2024 they come from FPR's model, which also counts visitors who stay with family or friends and in short-term rentals. Part of the rise between 2023 and 2024 is the change of method.</div>
+    <div class="note caution"><b>Do not compare spending in 2026 with 2025.</b> In 2026 the model began to use observed hotel prices and better ranges of what visitors spend. A difference between the two years can come from the better data, not from visitors spending more or less. That is why this page does not show the change from one year to the next in the model's figures.</div>
   </section>
 
   <section class="block" id="stay">
@@ -82,7 +84,6 @@
     <div class="card ve-card" style="margin-top:12px"><h3>What one visitor spends in a day</h3><p class="pm-small">Dollars per visitor per day: the lodging, shared among the people in the room, and everything else, such as food, transport, tours and shopping.</p><div id="veDaily" data-t="skip"></div></div>
     <h3 class="ve-h3" style="margin-top:16px">All the figures of the model</h3>
     <div class="card pm-tablebox" id="veMatrix" data-t="skip"></div>
-    <p class="pm-small" id="veMatrixNote" data-t="skip"></p>
     <p class="pm-small">A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.</p>
   </section>
 
@@ -92,8 +93,7 @@
     <h3 class="ve-h3" id="veSpendTitle" data-t="skip"></h3>
     <p class="pm-p" id="veSpendRead" data-t="skip" aria-live="polite"></p>
     <div class="card pm-tablebox" id="veSpend" data-t="skip"></div>
-    <p class="ve-key" id="veSpendKey" data-t="skip"></p>
-    <div class="note caution"><b>How to read the categories.</b> The model prices a basket of things visitors buy, such as a restaurant meal, a tour or a taxi ride, and how likely a visitor is to buy each one. Some prices are observed each month and the others are carried from the year before with inflation, so a change from one year to the next mixes real price changes with a change of method.</div>
+    <div class="note caution"><b>How to read the categories.</b> The model prices a basket of things visitors buy, such as a restaurant meal, a tour or a taxi ride, and how likely a visitor is to buy each one. Some prices are observed each month and the others are carried from the year before with inflation.</div>
   </section>
 
   <section class="block" id="regions">
@@ -107,6 +107,7 @@
     <h3 class="ve-h3 vr-h" id="vrTitle" data-t="skip" aria-live="polite"></h3>
     <p class="pm-small" id="vrMunis" data-t="skip"></p>
     <div class="ve-tiles vr-tiles" id="vrTiles" data-t="skip"></div>
+    <div class="note ve-cite" id="vrCite" data-t="skip"></div>
     <div class="card ve-card"><h3>Who spends in the region</h3><p class="pm-small">Each group's part of the visitor spending in the region.</p><div id="vrSplit" data-t="skip"></div></div>
     <h3 class="ve-h3" style="margin-top:16px">What the estimate rests on</h3>
     <p class="pm-small">For each group: what it spends in the region, the region's part of what that group spends in Puerto Rico, and the measure the model splits the island's figure by. A proxy takes the place of data that do not exist yet by region.</p>
@@ -119,6 +120,7 @@
       <p class="pm-p">A separate study of the East, the 15 municipios of the Eastern Region, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
       <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
+      <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
       <div class="ve-grid2">
         <div class="card ve-card"><h3>Who spends in the East</h3><p class="pm-small">Each group's part of the visitor spending in the East.</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>The East's part of the island, by group</h3><p class="pm-small">Of what each group spends in Puerto Rico, the part spent in the East.</p><div id="veRegShare" data-t="skip"></div></div>
@@ -190,15 +192,15 @@
     <div class="note"><b>Puerto Rico Tourism Company.</b> Room inventory of endorsed lodging (tourism.pr.gov), for section 7. The Tourism Company states no license for it; the names, municipios and room counts are shown with credit to it.</div>
     <div class="note"><b>US Census Bureau.</b> American Community Survey, 5-year estimates for 2020 to 2024: seasonal housing units and residents by municipio. The model uses them in section 4 as proxies to split short-term rentals and stays with family or friends among the regions. US Government work, public domain.</div>
     <div class="note"><b>Data and method.</b> The data files are data/visitor_economy.json, data/visitor_regions.json, data/visitor_air.json and data/visitor_lodging.json. How they are read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft). Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft), https://observatory.foundationpr.org/visitor-economy.html. Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=54"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/visitor_economy.js?v=5"></script>
+<script src="js/visitor_economy.js?v=7"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=1"></script>
+<script src="js/visitor_regions.js?v=3"></script>
 <script src="js/chatboot.js?v=122"></script>
 </body>
 </html>
