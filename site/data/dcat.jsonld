@@ -2604,16 +2604,56 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_industries",
+     "@type": "dcat:Dataset",
+     "identifier": "econ_census_industries",
+     "title": {
+      "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+     },
+     "description": {
+      "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 4,284 records and 8 fields.",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 4,284 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Economy"
+      ],
+      "es": [
+       "Economía"
+      ]
+     },
+     "issued": "2026-12-22",
+     "modified": "2026-12-22",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2022",
+      "https://observatory.foundationpr.org/dictionary.html#src-econ_census_2017"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/econ_census_industries.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 173458,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#econ_census_series",
      "@type": "dcat:Dataset",
      "identifier": "econ_census_series",
      "title": {
-      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
-      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+      "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
      },
      "description": {
-      "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 54 fields.",
-      "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 54 campos."
+      "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas). 158 records and 72 fields.",
+      "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares). 158 registros y 72 campos."
      },
      "keyword": {
       "en": [
@@ -2624,8 +2664,8 @@
       ]
      },
      "issued": "2026-12-17",
-     "modified": "2026-12-17",
-     "version": "1",
+     "modified": "2026-12-22",
+     "version": "2",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
       "startDate": "2017",
@@ -2643,7 +2683,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/econ_census_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 111956,
+       "byteSize": 156113,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]

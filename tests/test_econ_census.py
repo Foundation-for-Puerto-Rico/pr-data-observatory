@@ -63,7 +63,7 @@ class Table(unittest.TestCase):
 
     def test_sectors_no_row_and_no_published_figure_are_empty(self):
         vals, high = E.sectors(self.ids)
-        self.assertEqual(len(vals), 54)
+        self.assertEqual(len(vals), 72)
         r22, r17 = E.rows(2022), E.rows(2017)
         for code in E.SECTORS:
             for stem, col, mult, *_ in E.MEASURES:
@@ -77,6 +77,9 @@ class Table(unittest.TestCase):
                             self.assertEqual(v, int(r[col]) * mult, (key, y, g))
         self.assertEqual(vals["ecn_estab_44_45"][2022]["72"], 10004)          # retail trade, Puerto Rico
         self.assertEqual(vals["ecn_sales_31_33"][2022]["72"], 107544418000)   # manufacturing shipments, Puerto Rico: 107,544,418 ($1,000)
+        self.assertEqual(vals["ecn_pay_44_45"][2022]["72"], 3081338000)             # retail trade payroll, Puerto Rico: 3,081,338 ($1,000)
+        for year, total in ((2017, 16509101000), (2022, 21446881000)):               # the 18 sectors add up to "Total for all sectors" of Puerto Rico, to the rounding of the table ($1,000 a sector)
+            self.assertLessEqual(abs(sum(vals[E.sector_key("ecn_pay", c)][year]["72"] for c in E.SECTORS) - total), 18000, year)
         self.assertEqual(sum(v is not None for g, v in vals["ecn_estab_21"][2022].items() if g != "72"), 3)   # mining: a row in three municipios
         for key, byy in high.items():
             for y, gs in byy.items():
@@ -100,8 +103,8 @@ class Published(unittest.TestCase):
         self.assertEqual(d["years"], [2017, 2022])
         self.assertEqual(len(d["geo"]["ids"]), 79)
         self.assertEqual(d["geo"]["ids"][-1], "72")
-        self.assertEqual(len(d["vars"]), 54)
-        self.assertEqual(len({v["key"] for v in d["vars"]}), 54)
+        self.assertEqual(len(d["vars"]), 72)
+        self.assertEqual(len({v["key"] for v in d["vars"]}), 72)
         for v in d["vars"]:
             self.assertEqual(sorted(v["years"]), ["2017", "2022"], v["key"])
             self.assertEqual(v["sources"], ["ecn", "ecn17"])

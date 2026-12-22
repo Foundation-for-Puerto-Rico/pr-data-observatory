@@ -115,8 +115,8 @@
       <a class="btn" href="dictionary.html#${encodeURIComponent(r.id)}">${icon('menu_book')}${esc(T('Open in the data dictionary'))}</a></div>
       <div id="dtOpens" aria-live="polite"><p class="ws-muted">${esc(T('Loading…'))}</p></div>
       <dl class="ws-dl"><dt>${esc(T('Topic'))}</dt><dd>${esc(I18N.name(d))}</dd><dt>${esc(T('Period'))}</dt><dd>${esc(period(r))}${r.timeline ? ' · ' + esc(I18N.has(r.timeline) ? I18N.t(r.timeline) : r.timeline) : ''}</dd>
-      <dt>${esc(T('Geography'))}</dt><dd>${esc((r.levels || []).map(l => LV[l] || l).join(', ') || '—')}</dd><dt>${esc(T('License'))}</dt><dd>${esc(LC[r.licence] || T('License not stated'))}</dd>
-      <dt>${esc(T('Sources'))}</dt><dd translate="no">${src.map(s => esc(s.name)).join('<br>') || '—'}</dd></dl>
+      <dt><span data-gloss="geographic-level">${esc(T('Geography'))}</span></dt><dd>${esc((r.levels || []).map(l => LV[l] || l).join(', ') || '—')}</dd><dt><span data-gloss="license">${esc(T('License'))}</span></dt><dd>${esc(LC[r.licence] || T('License not stated'))}</dd>
+      <dt><span data-gloss="data-source">${esc(T('Sources'))}</span></dt><dd translate="no">${src.map(s => esc(s.name)).join('<br>') || '—'}</dd></dl>
       <p class="note">${esc(T('The data dictionary gives the full definition, the cautions, how it was computed and how to cite it.'))}</p>`;
     if (!el('dtDlg').open) el('dtDlg').showModal();
     el('dtDlgBody').scrollTop = 0;
@@ -164,7 +164,7 @@
     st.sources = ix.sources || {}; st.doms = cat.domains.slice().sort((a, b) => a.order - b.order); st.byDom = Object.fromEntries(cat.domains.map(d => [d.id, d]));
     st.snap = +((/(\d{4})/.exec(cat.snapshot || '') || [])[1]) || st.snap;
     const n = (k) => fmt(st.rows.filter(r => holds(r) === k).length);
-    el('dtLead').innerHTML = T('{n} documented entries: {a} datasets by year, {b} <span data-gloss="layer">map layers</span> and <span data-gloss="place">places</span>, and {c} documented only. {snapshot}.', { n: esc(fmt(st.rows.length)), a: esc(n('series')), b: esc(n('layer')), c: esc(n('doc')), snapshot: esc(snapshotLabel(cat.snapshot)) });   // the marked words open their glossary definition (js/core/glossary.js)
+    el('dtLead').innerHTML = T('{n} <span data-gloss="documented-item">documented entries</span>: {a} <span data-gloss="dataset">datasets</span> by year, {b} <span data-gloss="layer">map layers</span> and <span data-gloss="place">places</span>, and {c} documented only. <span data-gloss="snapshot">{snapshot}</span>.', { n: esc(fmt(st.rows.length)), a: esc(n('series')), b: esc(n('layer')), c: esc(n('doc')), snapshot: esc(snapshotLabel(cat.snapshot)) });   // the marked words open their glossary definition (js/core/glossary.js)
     fromHash(); wire(); draw();
     const want = parse(location.hash).open; if (want) detail(decodeURIComponent(want));
   }

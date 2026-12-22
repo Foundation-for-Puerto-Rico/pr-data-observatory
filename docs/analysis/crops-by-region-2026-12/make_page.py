@@ -1,0 +1,228 @@
+"""Writes the Knowledge Area page "Crops by agricultural region" (site/crops-by-region.html) and its Spanish (i18n_src/es/cropsbyregion.json).
+
+  python docs/analysis/crops-by-region-2026-12/make_page.py   read site/data/ag_regions.json (python ag_regions.py makes it); write the page and
+                                                               its Spanish. Then run python i18n.py.
+
+The 2022 Census of Agriculture publishes each crop for Puerto Rico and for eight agricultural regions, never for a municipio (docs/agriculture.md).
+The page is tables only, one for each crop, with a row for Puerto Rico and one for each region. It has no map: the Observatory's maps shade
+municipios, and a regional figure must not be drawn on a municipio as if it were its own. Every figure is read from the data file. A figure USDA
+withholds, or does not have, is written in words and never as zero. The page has no script of its own. It follows the pattern of the page "SSI and
+Puerto Rico" (docs/analysis/ssi-2026-12/make_page.py): every string is written once, as an (English, Spanish) pair. Prepared with Claude (AI) for
+FPR, 2026-12-21.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ES = {}
+
+CROPS_ES = {"coffee": "Café", "pineapples": "Piñas", "plantains": "Plátanos", "bananas": "Guineos", "pigeon_peas": "Gandules", "dry_beans": "Habichuelas secas",
+            "green_beans": "Habichuelas tiernas", "corn_seed": "Maíz (para semilla)", "soybeans_seed": "Soya (para semilla)", "other_field_crops": "Otros cultivos de campo",
+            "dasheens": "Malangas", "cassava": "Yuca", "root_celery": "Apio", "sweet_potatoes": "Batatas", "ginger_root": "Jengibre", "yams": "Ñames", "taniers": "Yautías",
+            "other_root_crops": "Otras raíces o tubérculos", "coconuts": "Cocos", "grapefruit": "Toronjas", "oranges": "Chinas", "chironjas": "Chironjas",
+            "avocados": "Aguacates", "breadfruit": "Panas", "mangoes": "Mangós", "soursops": "Guanábanas", "citrons": "Cidras", "papayas": "Papayas",
+            "passion_fruit": "Parchas", "quenepas": "Quenepas", "lemons_limes": "Limones y limas", "starfruit": "Carambolas", "rambutan": "Rambután", "other_fruit": "Otras frutas"}
+UNITS = {"cwt": ("hundredweight (100 pounds)", "quintales (100 libras)"), "tons": ("tons", "toneladas"), "thousands": ("thousands of fruit", "miles de frutas"),
+         "hundreds": ("hundreds of fruit", "cientos de frutas")}
+
+
+def t(en, es):
+    key = " ".join(en.split())
+    if key in ES and ES[key] != " ".join(es.split()):
+        raise SystemExit(f"two Spanish texts for {key!r}")
+    ES[key] = " ".join(es.split())
+    return html.escape(key, quote=False)
+
+
+def n(v):
+    return f"{v:,}"
+
+
+def build():
+    D = json.loads((ROOT / "site" / "data" / "ag_regions.json").read_text(encoding="utf-8"))
+    ids, regions, crops, V, F = D["ids"], D["regions"], D["crops"], D["values"], D["flags"]
+    if ids[0] != "PR" or [r["id"] for r in regions] != ids[1:] or len(regions) != 8:
+        raise SystemExit("make_page: the file is not Puerto Rico and eight regions")
+    if set(CROPS_ES) != {c["key"] for c in crops}:
+        raise SystemExit("make_page: the crops of the file are not the crops this page has Spanish names for")
+    y_new, y_old = max(D["years"]), min(D["years"])
+    only_new = [c for c in crops if y_old not in c["years"]]   # a crop the older census did not publish (rambután): the lede names it
+    only_en = f" {' and '.join(c['name'] for c in only_new)} {'is' if len(only_new) == 1 else 'are'} only in the census of {y_new}." if only_new else ""
+    only_es = f" {' y '.join(CROPS_ES[c['key']] for c in only_new)} solo {'está' if len(only_new) == 1 else 'están'} en el censo de {y_new}." if only_new else ""
+    counts = {"D": 0, "NA": 0, "Z": 0}
+    for c in F.values():
+        for m in c.values():
+            for y in m.values():
+                for f in y.values():
+                    counts[f] += 1
+    if counts["D"] != D["notes"]["withheld_cells"]:
+        raise SystemExit("make_page: the withheld figures counted here are not the file's count")
+
+    def region_name(r):   # "Region 1 - Utuado" / "Región 1 - Utuado"
+        return t(r["name"], r["name"].replace("Region", "Región"))
+
+    def cell(key, measure, year, i):
+        """One figure in words or digits. No value is never a zero."""
+        by = V[key][measure].get(str(year))
+        if by is None:
+            return f'<td class="num cr-none">{t("not in this census", "no está en este censo")}</td>'
+        flag = F.get(key, {}).get(measure, {}).get(str(year), {}).get(ids[i])
+        v = by[i]
+        if flag == "D":
+            if v is not None:
+                raise SystemExit(f"make_page: {key} {measure} {year} {ids[i]} is withheld and has a value")
+            return f'<td class="num cr-none">{t("withheld", "retenida")}</td>'
+        if flag == "NA":
+            if v is not None:
+                raise SystemExit(f"make_page: {key} {measure} {year} {ids[i]} is not available and has a value")
+            return f'<td class="num cr-none">{t("not available", "no disponible")}</td>'
+        if v is None:
+            raise SystemExit(f"make_page: {key} {measure} {year} {ids[i]} has no value and no flag")
+        if flag == "Z":
+            return f'<td class="num">{t("under half a unit", "menos de media unidad")}</td>'
+        return f'<td class="num">{n(v)}</td>'
+
+    def crop_table(c, first):
+        key = c["key"]
+        u_en, u_es = UNITS[c["quantity_unit"]]
+        if u_en != c["quantity_unit_long"]:
+            raise SystemExit(f"make_page: the unit of {key} is not the one this page names")
+        name = t(c["name"], CROPS_ES[key])
+        years = [y for y in (y_old, y_new)]
+        head = "".join(f'<th scope="col" class="num">{t(lab_en, lab_es)}</th>' for lab_en, lab_es in (
+            [(f"Farms, {y}", f"Fincas, {y}") for y in years] + [(f"Cuerdas, {y}", f"Cuerdas, {y}") for y in years] + [(f"Harvest, {y}", f"Cosecha, {y}") for y in years]))
+        rows = []
+        for i, rid in enumerate(ids):
+            lab = t("Puerto Rico", "Puerto Rico") if i == 0 else region_name(regions[i - 1])
+            cells = "".join(cell(key, m, y, i) for m in ("farms", "cuerdas", "quantity") for y in years)
+            rows.append(f'<tr{" class=\"hd-pr\"" if i == 0 else ""}><th scope="row">{lab}</th>{cells}</tr>')
+        table_no = t(f"Table {c['table']} of the census.", f"Tabla {c['table']} del censo.")
+        unit = t(f"Harvest in {u_en}.", f"Cosecha en {u_es}.")
+        return (f'<details class="hc-more cr-crop" id="crop-{key.replace("_", "-")}"{" open" if first else ""}><summary>{name}</summary>'
+                f'<div class="card pm-tablebox"><table class="pm-table hc-table"><caption>{name}</caption>'
+                f'<thead><tr><th scope="col">{t("Area", "Área")}</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+                f'<p class="hc-key"><span>{unit}</span> <span>{table_no}</span></p></details>')
+
+    coffee = V["coffee"]
+    r_top = sorted(range(1, 9), key=lambda i: -coffee["cuerdas"][str(y_new)][i])[:2]
+    top_en = " and ".join(f"{regions[i - 1]['name']} ({n(coffee['cuerdas'][str(y_new)][i])})" for i in r_top)
+    top_es = " y ".join(f"{regions[i - 1]['name'].replace('Region', 'Región')} ({n(coffee['cuerdas'][str(y_new)][i])})" for i in r_top)
+    region_rows = "".join(f'<tr><th scope="row">{region_name(r)}</th><td class="num">{len(r["municipios"])}</td><td>{", ".join(html.escape(x) for x in r["municipio_names"])}</td></tr>' for r in regions)
+    if sum(len(r["municipios"]) for r in regions) != 78:
+        raise SystemExit("make_page: the regions do not hold the 78 municipios")
+    tables = "".join(crop_table(c, i == 0) for i, c in enumerate(crops))
+    ref = (ROOT / "site" / "ssi.html").read_text(encoding="utf-8")
+    ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "lightbulb", "warning", "table_view"})
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t("Knowledge Area · Crops by agricultural region", "Área de conocimiento · Cultivos por región agrícola")}</title>
+<meta name="description" content="{t("The farms, the cuerdas and the harvest of 34 crops in Puerto Rico and in each of its eight agricultural regions, from the Census of Agriculture.", "Las fincas, las cuerdas y la cosecha de 34 cultivos en Puerto Rico y en cada una de sus ocho regiones agrícolas, según el Censo de Agricultura.")}">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={",".join(icons)}&display=block">
+<link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
+<link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
+<link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
+<link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
+<link rel="stylesheet" href="css/health_conditions.css?v={ver("css/health_conditions.css")}">
+<link rel="stylesheet" href="css/crops.css?v=1">
+<link rel="stylesheet" href="css/ws.css?v=8">
+<script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="cropsbyregion"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="{t("PR Data Observatory home", "Inicio del Observatorio de Datos de PR")}"><img src="img/fpr-logo.png" alt="{t("Foundation for Puerto Rico. PR Data Observatory home", "Foundation for Puerto Rico. Inicio del Observatorio de Datos de PR")}"></a>
+  <div class="brand" data-gloss="off"><b>{t("Knowledge Area · Crops by agricultural region", "Área de conocimiento · Cultivos por región agrícola")}</b><span>{t("What the Census of Agriculture publishes for regions and not for municipios", "Lo que el Censo de Agricultura publica por región y no por municipio")}</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="{t("Views", "Vistas")}">
+    <a class="btn" href="index.html" title="{t("Map: every layer and tool, in 2D or 3D", "Mapa: todas las capas y herramientas, en 2D o 3D")}"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">{t("Map", "Mapa")}</span></a>
+    <a class="btn" href="explore.html" title="{t("Map Gallery: ready-made maps, topics and your saved maps", "Galería de mapas: mapas preparados, temas y sus mapas guardados")}"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">{t("Map Gallery", "Galería de mapas")}</span></a>
+    <a class="btn" href="data.html" title="{t("Data: datasets, map layers and places", "Datos: conjuntos de datos, capas del mapa y lugares")}"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">{t("Data", "Datos")}</span></a>
+    <a class="btn" href="workflows.html" title="{t("Workflows: steps that turn data into a result on the map", "Flujos de trabajo: pasos que convierten datos en un resultado en el mapa")}"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">{t("Workflows", "Flujos")}</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="{t("Knowledge: FPR studies, analyses and tools", "Conocimiento: estudios, análisis y herramientas de FPR")}"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">{t("Knowledge", "Conocimiento")}</span></a>
+    <a class="btn" href="dictionary.html" title="{t("Data Dictionary: meanings, sources, licenses, how to cite", "Diccionario de datos: significados, fuentes, licencias y cómo citar")}"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">{t("Data Dictionary", "Diccionario de datos")}</span></a>
+    <a class="btn" href="learn.html" title="{t("Learn: short lessons about maps and spatial analysis", "Aprende: lecciones cortas sobre mapas y análisis espacial")}"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">{t("Learn", "Aprende")}</span></a>
+    <a class="btn" href="about.html" title="{t("About: this initiative, how to use the Observatory, terms", "Acerca de: esta iniciativa, cómo usar el Observatorio y los términos")}"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">{t("About", "Acerca de")}</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
+  <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="cropsbyregion"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#regions">{t("The regions", "Las regiones")}</a><a href="#crops">{t("The crops", "Los cultivos")}</a><a href="#limits">{t("Limits", "Límites")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">{t("Knowledge Area · Economy", "Área de conocimiento · Economía")}</div>
+    <h1>{t("Crops by agricultural region", "Cultivos por región agrícola")}</h1>
+    <p class="lede">{t(f"The Census of Agriculture publishes each crop for Puerto Rico and for eight agricultural regions, never for a municipio. This page shows the farms that grow each of {len(crops)} crops, the cuerdas in the crop and the harvest, in the census of {y_old} and the census of {y_new}.{only_en}", f"El Censo de Agricultura publica cada cultivo para Puerto Rico y para ocho regiones agrícolas, nunca para un municipio. Esta página muestra las fincas que siembran cada uno de {len(crops)} cultivos, las cuerdas sembradas y la cosecha, en el censo de {y_old} y en el censo de {y_new}.{only_es}")}</p>
+    <p class="pm-p">{t(f"In {y_new}, coffee grew on {n(coffee['farms'][str(y_new)][0])} farms and {n(coffee['cuerdas'][str(y_new)][0])} cuerdas in Puerto Rico. The regions with the most cuerdas in coffee were {top_en}.", f"En {y_new}, el café se sembró en {n(coffee['farms'][str(y_new)][0])} fincas y {n(coffee['cuerdas'][str(y_new)][0])} cuerdas en Puerto Rico. Las regiones con más cuerdas de café fueron {top_es}.")}</p>
+    <div class="note caution"><b>{t("A regional figure is the region's.", "Una cifra regional es de la región.")}</b> {t("It is not divided among the municipios of the region and it is not the figure of any of them. That is why this page has tables and no map: the Observatory's maps shade municipios.", "No se reparte entre los municipios de la región y no es la cifra de ninguno de ellos. Por eso esta página tiene tablas y no un mapa: los mapas del Observatorio colorean municipios.")}</div>
+  </section>
+
+  <section class="block" id="regions">
+    <h2><span class="ms-icon" aria-hidden="true">map</span>{t("1 · The eight agricultural regions", "1 · Las ocho regiones agrícolas")}</h2>
+    <p class="pm-p">{t("The regions are those of the census. Each municipio is in one region. The list says which region a municipio is in; no figure on this page is for a municipio.", "Las regiones son las del censo. Cada municipio está en una región. La lista dice en qué región está un municipio; ninguna cifra de esta página es de un municipio.")}</p>
+    <div class="card pm-tablebox"><table class="pm-table hc-table cr-regions"><caption>{t("The eight agricultural regions and their municipios", "Las ocho regiones agrícolas y sus municipios")}</caption>
+      <thead><tr><th scope="col">{t("Region", "Región")}</th><th scope="col" class="num">{t("Municipios", "Municipios")}</th><th scope="col">{t("Which ones", "Cuáles")}</th></tr></thead>
+      <tbody>{region_rows}</tbody></table></div>
+  </section>
+
+  <section class="block" id="crops">
+    <h2><span class="ms-icon" aria-hidden="true">table_view</span>{t(f"2 · The {len(crops)} crops", f"2 · Los {len(crops)} cultivos")}</h2>
+    <p class="pm-p">{t(f"Select a crop to open its table. Each table has a row for Puerto Rico and a row for each region, with the census of {y_old} beside the census of {y_new}. A cuerda is 0.9712 acre.", f"Seleccione un cultivo para abrir su tabla. Cada tabla tiene una fila para Puerto Rico y una fila para cada región, con el censo de {y_old} junto al censo de {y_new}. Una cuerda equivale a 0.9712 acres.")}</p>
+    <div class="note"><b>{t("Words in place of a number.", "Palabras en lugar de un número.")}</b> {t("'Withheld' is a figure that USDA does not publish so that no single farm can be identified. 'Not available' is a figure the census does not have. Neither one is zero, and this page does not work them out from the totals. 'Under half a unit' is the census's own mark for a very small figure.", "«Retenida» es una cifra que el USDA no publica para que no se pueda identificar una finca. «No disponible» es una cifra que el censo no tiene. Ninguna de las dos es cero, y esta página no las calcula a partir de los totales. «Menos de media unidad» es la marca del propio censo para una cifra muy pequeña.")}</div>
+    {tables}
+  </section>
+
+  <section class="block" id="limits">
+    <h2><span class="ms-icon" aria-hidden="true">warning</span>{t("Limits", "Límites")}</h2>
+    <div class="note"><b>{t("Withheld figures.", "Cifras retenidas.")}</b> {t(f"USDA withholds {n(counts['D'])} of the figures in these tables, and {n(counts['NA'])} are not available. When a figure is withheld, Puerto Rico's figure can be larger than the sum of the regions shown.", f"El USDA retiene {n(counts['D'])} de las cifras de estas tablas, y {n(counts['NA'])} no están disponibles. Cuando una cifra está retenida, la cifra de Puerto Rico puede ser mayor que la suma de las regiones que se muestran.")}</div>
+    <div class="note"><b>{t("Two censuses, not a trend.", "Dos censos, no una tendencia.")}</b> {t(f"Each census counts one calendar year. {y_old} was the first census after Hurricane María (September 2017), so a change from {y_old} to {y_new} may reflect the recovery of farms after the hurricane, among other causes.", f"Cada censo cuenta un año natural. {y_old} fue el primer censo después del huracán María (septiembre de 2017), así que un cambio de {y_old} a {y_new} podría reflejar la recuperación de las fincas tras el huracán, entre otras causas.")}</div>
+    <div class="note"><b>{t("Units differ by crop.", "Las unidades varían por cultivo.")}</b> {t("The harvest is in the unit of each census table: hundredweight, tons, thousands of fruit or hundreds of fruit. The harvests of two crops cannot be added or compared unless they share a unit.", "La cosecha está en la unidad de cada tabla del censo: quintales, toneladas, miles de frutas o cientos de frutas. Las cosechas de dos cultivos no se pueden sumar ni comparar a menos que tengan la misma unidad.")}</div>
+    <div class="note"><b>{t("Crops not on this page.", "Cultivos que no están en esta página.")}</b> {t("The census tables that hold several crops each (fruits and coconuts together, vegetables, nursery crops and grasses) are not read.", "No se leen las tablas del censo que reúnen varios cultivos (frutas y cocos juntos, hortalizas, cultivos de vivero y pastos).")}</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
+    <div class="note"><b>{t("The census.", "El censo.")}</b> {t(f"US Department of Agriculture (USDA), National Agricultural Statistics Service, {y_new} Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52), Tables {crops[0]['table']} to {crops[-1]['table']} (nass.usda.gov). A work of the US Government, in the public domain.", f"Departamento de Agricultura de EE. UU. (USDA), Servicio Nacional de Estadísticas Agrícolas, Censo de Agricultura de {y_new}, Puerto Rico Island and Regional Data (volumen 1, parte 52), tablas {crops[0]['table']} a {crops[-1]['table']} (nass.usda.gov). Obra del Gobierno de EE. UU., de dominio público.")}</div>
+    <div class="note"><b>{t("Data file.", "Archivo de datos.")}</b> {t("data/ag_regions.json (ag_regions.py). The data dictionary has an entry for it (search for 'Crops by agricultural region').", "data/ag_regions.json (ag_regions.py). El diccionario de datos tiene una entrada para el archivo (busque «Cultivos por región agrícola»).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Crops by agricultural region, PR Data Observatory. Data: USDA, National Agricultural Statistics Service, {y_new} Census of Agriculture.", f"Foundation for Puerto Rico, Área de conocimiento: Cultivos por región agrícola, Observatorio de Datos de PR. Datos: USDA, Servicio Nacional de Estadísticas Agrícolas, Censo de Agricultura de {y_new}.")}</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="js/common.js?v={ver("js/common.js")}"></script>
+<script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
+</body>
+</html>
+"""
+    base = dict(ES)   # a lead and its note: one Spanish entry for the pair, as the page's text is read whole
+    for m in re.finditer(r"<b>([^<]*)</b> ([^<]*)</(?:div|p)>", page):
+        lead_, body = " ".join(html.unescape(m.group(1)).split()), " ".join(html.unescape(m.group(2)).split())
+        key_ = " ".join(f"<b>{m.group(1)}</b> {m.group(2)}".split())
+        ES[key_] = f"<b>{html.escape(base[lead_], quote=False)}</b> {html.escape(base[body], quote=False)}"
+        ES.pop(lead_, None)
+        ES.pop(body, None)
+    (ROOT / "site" / "crops-by-region.html").write_text(page, encoding="utf-8", newline="\n")
+    es = {"_about": "The page Crops by agricultural region of the Knowledge Area (crops-by-region.html). Written by docs/analysis/crops-by-region-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es.update(ES)
+    (ROOT / "i18n_src" / "es" / "cropsbyregion.json").write_text(json.dumps(es, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote site/crops-by-region.html ({len(page) // 1024} KB) and i18n_src/es/cropsbyregion.json ({len(es) - 1} strings)")
+
+
+if __name__ == "__main__":
+    build()

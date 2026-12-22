@@ -439,3 +439,9 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Hazard mitigation plans of the WCRP municipios (roadmap area 2, 2026-12-21).** 21 municipal plans add 1,025 items: `plan_items.json` grows from 1.6 MB to 3.8 MB (0.17 MB to 0.42 MB compressed). It still loads only with the first click on a WCRP community, never with the map. 21 new sources (the municipal plans) take the catalog's index to 62.4 KB compressed (budget 62 KB, now 64 KB): the index lists each source's name and license class.
 
 **Sargassum risk on the coast (2026-12-21).** One more line in `js/core/datasets.js`, a data attribute on the timeline chips (`js/ws_map.js`) and the hover card's color mark taken from the place's class (`js/core/popup.js`) keep the map page's scripts at 250.0 KB, inside its fixed 250 KB budget. The timeline is hidden while only sargassum layers are shown by a CSS rule (`css/ws.css`), not by script. The four dictionary entries bring the catalog index to 62.3 KB compressed: its budget goes from 62 to 64 KB.
+
+**Economic Census subsectors (2026-12-22).** The subsector entries take the Data page's first data (catalog.json and catalog_index.json) to 74.1 KB, so its budget goes from 74 KB to 78 KB.
+
+**Economic Census payroll and subsectors together (2026-12-22).** The Spanish of both take the comparison page's scripts to 164.1 KB, so its budget goes from 164 KB to 166 KB.
+
+**Crops by agricultural region (2026-12-22).** The new Knowledge Area item in `js/core/knowledge.js` takes the Explore page's scripts to 40.1 KB and the Substance use page's to 48.1 KB, so their budgets go from 40 to 41 KB and from 48 to 49 KB.
