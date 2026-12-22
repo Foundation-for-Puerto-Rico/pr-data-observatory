@@ -182,14 +182,17 @@
   function rowPlot(spec, W, type) {
     const n = spec.labels.length, S = spec.series, m = S.length, dots = type === 'dots', sc = domain(spec, type);
     const rowH = dots ? 26 : m > 1 ? 10 * m + 10 : 24, Tp = 6, B = 22, H = spec.height || Tp + B + rowH * n;
-    const NW = 7.2, maxName = Math.floor(Math.min(W * 0.4, 220) / NW), L = Math.min(Math.ceil(Math.max(...spec.labels.map(l => String(l).length)) * NW) + 14, Math.floor(maxName * NW) + 14);   // a character of the 12.5px names is wider than one of the axis
+    // the names at 12.5px: a capital or a digit is wider than a small letter; a name longer than the room is cut with "…", its whole name kept in a title
+    const nameW = (s) => [...s].reduce((a, c) => a + (/[A-Z0-9ÁÉÍÓÚÑ%$]/.test(c) ? 9.2 : c === ' ' ? 3.8 : 7), 0), room = Math.min(W * 0.4, 300);
+    const cutName = (s) => { if (nameW(s) <= room) return s; let t = s; while (t.length > 1 && nameW(t + '…') > room) t = t.slice(0, -1); return t.trimEnd() + '…'; };
+    const L = Math.ceil(Math.min(room, Math.max(...spec.labels.map(l => nameW(String(l)))))) + 14;
     const vals = !dots && (spec.values != null ? spec.values : m === 1), R = vals ? Math.ceil(Math.max(...S.flatMap(s => s.values.filter(finite).map(v => String(fmtOf(spec)(v)).length)), 1) * CW) + 12 : 14;
-    const x = (v) => L + (W - L - R) * (v - sc.lo) / (sc.hi - sc.lo), cy = (k) => Tp + rowH * (k + 0.5), short = (s) => (s.length > maxName ? s.slice(0, maxName - 1) + '…' : s);
+    const x = (v) => L + (W - L - R) * (v - sc.lo) / (sc.hi - sc.lo), cy = (k) => Tp + rowH * (k + 0.5);
     const ax = thin(sc.ticks.map(String), (k) => x(sc.ticks[k]), Math.max(...sc.ticks.map(t => String((spec.axis || fmtOf(spec))(t)).length)) * CW + 10);
     let marks = '';
     spec.labels.forEach((l, k) => {
       const hot = spec.mark === k;
-      marks += `<text class="ch-name${hot ? ' ch-hotname' : ''}" x="${L - 8}" y="${fix(cy(k) + 4)}" text-anchor="end">${String(l).length > maxName ? `<title>${E(l)}</title>` : ''}${E(short(String(l)))}</text>`;
+      marks += `<text class="ch-name${hot ? ' ch-hotname' : ''}" x="${L - 8}" y="${fix(cy(k) + 4)}" text-anchor="end">${cutName(String(l)) !== String(l) ? `<title>${E(l)}</title>` : ''}${E(cutName(String(l)))}</text>`;
       S.forEach((s, i) => {
         const v = s.values[k], o = look(s, i), sty = `style="--c:${hot && m === 1 ? 'var(--ch-mark)' : E(o.color)}"`;
         if (dots) {

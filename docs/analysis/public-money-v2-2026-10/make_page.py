@@ -94,7 +94,7 @@ JS = [
     ("{p} of {total}", "{p} de {total}"),
     ("Share of each program placed in a municipio", "Parte de cada programa ubicada en un municipio"),
     ("placed in a municipio (on the map)", "ubicado en un municipio (en el mapa)"),
-    ("recorded as statewide or not placed", "registrado como estatal o sin ubicar"),
+    ("Program", "Programa"),
     ("Municipio", "Municipio"), ("Federal share approved", "Parte federal aprobada"), ("Federal money obligated", "Dinero federal obligado"),
     ("Obligated as a share of approved", "Obligado como parte de lo aprobado"), ("Awaiting a FEMA decision", "En espera de una decisión de FEMA"),
     ("Approved subapplications", "Subsolicitudes aprobadas"),
@@ -108,6 +108,8 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "public_money_need.json").read_text(encoding="utf-8"))
     I, H, N, U = D["island"], D["hma_island"], D["notes"], D["cdbg_parts"]
     u0, u1 = D["money_years"]["cdbg"]
@@ -134,9 +136,10 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/public_money.css?v=3">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=88" data-page="publicmoney"></script>
+<script src="js/i18n.js?v=89" data-page="publicmoney"></script>
 </head>
 <body class="research">
 <a class="skip" href="#compare">{t("Skip to the content", "Ir al contenido")}</a>
@@ -229,7 +232,9 @@ def build():
 <script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
-<script src="js/public_money.js?v=4"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/public_money.js?v=6"></script>
 <script src="js/chatboot.js?v=75"></script>
 </body>
 </html>
