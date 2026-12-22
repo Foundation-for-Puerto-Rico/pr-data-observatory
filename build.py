@@ -101,6 +101,7 @@ import groundwater
 import rain_gauges
 import ag_regions
 import agriculture
+import beach_notices
 import beach_water
 import econ_census
 import econ_census_industries
@@ -831,6 +832,7 @@ def main():
     agriculture.build(args.refresh)   # farms, land, sales and operators by municipio (USDA 2022 Census of Agriculture, Table 88; docs/agriculture.md)
     ag_regions.build(args.refresh)   # farms, cuerdas and harvest of each crop by agricultural region, 2018 and 2022 (the same census, Tables 44 to 78; regional figures stay regional; docs/agriculture.md)
     beach_water.build(args.refresh)   # the beach program's sampling points with their enterococci results of the last two years (Water Quality Portal; a record of past samples, not a notice; docs/beach-water.md)
+    beach_notices.build(args.refresh)   # DRNA's newest beach notices, as written, for the pop-up of the beach water layer (reads beach_water.geojson; docs/beach-notices.md)
     econ_census.build(args.refresh)   # establishments, employees and sales of each sector by municipio, 2017 and 2022 (Economic Census of Island Areas; docs/economic-census.md)
     econ_census_industries.build(args.refresh)   # the same, one level down: each three-digit subsector with a published row
     landslide.build(args.refresh)   # landslide susceptibility (USGS, Hughes and Schulz 2020) by barrio and municipio: land and residents in the high classes (needs barrios.geojson, population_blocks.json and the environment cache; docs/landslide.md)

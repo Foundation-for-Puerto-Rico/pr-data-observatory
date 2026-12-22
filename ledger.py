@@ -657,6 +657,8 @@ SPECIAL["plan_items.json"] = lambda n, d, t: (rows(d["items"], t, "items"), rows
 SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a, b in zip(d["runs"][::2], d["runs"][1::2])], t, "runs")
 # econ_census_industries.json (econ_census_industries.py): one record for each subsector with a published row, by place and year
 SPECIAL["econ_census_industries.json"] = lambda n, d, t: rows([{"geoid": g, "year": y, **dict(zip(d["columns"][:5], r[:5])), "high_noise": ",".join(r[5]) if r[5] else None} for g, ys in d["rows"].items() for y, rs in ys.items() for r in rs], t, "rows")
+# beach_notices.json (beach_notices.py): one record for each beach a notice names
+SPECIAL["beach_notices.json"] = lambda n, d, t: rows([{"notice": x["id"], "posted": x["posted"], **b} for x in d["notices"] for b in x["beaches"]], t, "beaches")
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
 
