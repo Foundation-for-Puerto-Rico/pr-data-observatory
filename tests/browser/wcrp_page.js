@@ -76,6 +76,12 @@ async function page(lang, width) {
 }
 
 async function anchors(lang) {
+  const profile = await openPage(`${base}/wcrp.html?lang=${lang}&community=72069%3APunta%20Santiago#crp`, { width: 390, height: 844, noCache: true });
+  check(lang, 'Punta Santiago profile loads eight barrio indicators',
+    await profile.waitFor("document.querySelectorAll('#crpIndicators tbody tr').length === 8", 60000));
+  check(lang, 'the profile fits the viewport and labels its reference barrio',
+    await profile.eval("document.querySelector('#crp').getBoundingClientRect().right <= innerWidth && document.querySelector('#crpIndicators select')?.value === '7206966535'"));
+  await profile.close();
   for (const id of ['crp', 'socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
     const p = await openPage(`${base}/wcrp.html?lang=${lang}#${id}`, { width: 1400, height: 900, noCache: true });
     await p.waitFor(ready, 60000); await sleep(800);

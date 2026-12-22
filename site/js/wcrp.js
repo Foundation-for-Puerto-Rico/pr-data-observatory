@@ -89,11 +89,11 @@ $('#cmpShow').onclick = () => quiet(loadVuln().then(() => Vuln.showChange()));
 window.addEventListener('beforeprint', () => document.querySelectorAll('details:not([open])').forEach(d => { d.open = true; d.dataset.printed = '1'; }));
 window.addEventListener('afterprint', () => document.querySelectorAll('details[data-printed]').forEach(d => { d.open = false; delete d.dataset.printed; }));
 const crpBox = $('#crp');
-$('#crpTitle').textContent = I18N.lang === 'es' ? 'Explorar acciones de los CRP y descargar datos' : 'Explore CRP actions and download data';
+$('#crpTitle').textContent = I18N.lang === 'es' ? 'Perfiles comunitarios, indicadores y acciones de los CRP' : 'Community profiles, indicators and CRP actions';
 async function loadCrp() {
   if (!crpBox.open) return;
   crpBox.removeEventListener('toggle', loadCrp);
-  try { await script('js/crp.js?v=1'); }
+  try { await script('js/crp.js?v=2'); }
   catch {
     $('#crpBody').textContent = T('The data could not be loaded. Check your connection and reload the page.');
     crpBox.addEventListener('toggle', loadCrp);
