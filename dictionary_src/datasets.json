@@ -9569,8 +9569,8 @@
    "id": "econ_census_series",
    "file": "econ_census_series.json",
    "title": {
-    "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
-    "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+    "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
    },
    "domains": [
     "economy"
@@ -9594,7 +9594,39 @@
    "cadence": "static",
    "tier": "small",
    "published": "2026-12",
-   "note": "Three figures (establishments with paid employees, their employees, their sales) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "note": "Four figures (establishments with paid employees, their employees, their sales, their annual payroll) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "review": []
+  },
+  {
+   "id": "econ_census_industries",
+   "file": "econ_census_industries.json",
+   "title": {
+    "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "point",
+    "first": 2017,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "econ_census_2022",
+    "econ_census_2017"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The level below the sector: for each municipio and Puerto Rico, in 2017 and 2022, each three-digit NAICS subsector with a published row (econ_census_industries.py), with its establishments, employees, sales and payroll. A table for download, not map series. A subsector that is not listed for a municipio has no published row: it is not zero. A null is a figure the Bureau held back in 2017 (flag S). Puerto Rico's row is the Bureau's own figure, not a sum of the municipios. NAICS 2022 renumbered subsectors of retail trade and information, so 21 codes are in only one of the two years (notes.only_one_year): do not read them as industries that appeared or disappeared. Dollars are those of the census year.",
    "review": []
   },
   {
