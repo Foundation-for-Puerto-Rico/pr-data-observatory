@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 177955651,
+ "total_bytes": 177955628,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 283,
-  "bytes": 177955651,
+  "bytes": 177955628,
   "records": 11836399,
   "fields": 3578,
-  "values": 16617748,
+  "values": 16617745,
   "items": 1555,
   "vertices": 4747528,
   "counted_files": 238,
@@ -612,10 +612,10 @@
   {
    "date": "2026-12-22",
    "files": 283,
-   "bytes": 177955651,
+   "bytes": 177955628,
    "records": 11836399,
    "fields": 3578,
-   "values": 16617748,
+   "values": 16617745,
    "items": 1555
   }
  ],
@@ -719,8 +719,8 @@
    "id": "hrsa_sites",
    "count": 152,
    "parts": {
-    "permanent": 119,
-    "mobile_vans": 33
+    "permanent": 118,
+    "mobile_vans": 34
    },
    "file": "health_series.json",
    "doc": "health.sites_method"
@@ -1855,7 +1855,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38335,
-   "gzip_bytes": 11394,
+   "gzip_bytes": 11395,
    "loaded_by": [
     {
      "route": "map",
@@ -1889,8 +1889,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-20",
-   "versions": 528,
+   "last_updated": "2026-12-22",
+   "versions": 529,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3130,7 +3130,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "items": 1555,
    "kind": "documentation",
    "records": null,
@@ -3788,7 +3788,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2566639,
-   "gzip_bytes": 554904,
+   "gzip_bytes": 554903,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3803,7 +3803,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "items": 1555,
    "kind": "documentation",
    "records": null,
@@ -3838,7 +3838,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3857,7 +3857,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1573,
-   "gzip_bytes": 601,
+   "gzip_bytes": 602,
    "loaded_by": [
     {
      "route": "governance",
@@ -3872,7 +3872,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3891,7 +3891,7 @@
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
    "bytes": 1673096,
-   "gzip_bytes": 428368,
+   "gzip_bytes": 428367,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3906,7 +3906,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -5988,8 +5988,8 @@
   {
    "file": "health_series.json",
    "title": "Health center sites and shortage-area designations, by municipio (HRSA)",
-   "bytes": 24016,
-   "gzip_bytes": 4986,
+   "bytes": 23993,
+   "gzip_bytes": 4998,
    "loaded_by": [
     {
      "route": "profile",
@@ -6018,15 +6018,15 @@
     2026,
     2026
    ],
-   "built": "2026-12-08",
+   "built": "2026-12-22",
    "kind": "data",
    "records": 79,
    "fields": 11,
-   "values": 611,
+   "values": 608,
    "vertices": null,
    "first_published": "2026-10-12",
-   "last_updated": "2026-12-08",
-   "versions": 5,
+   "last_updated": "2026-12-22",
+   "versions": 6,
    "documented_by": 11,
    "review": {
     "status": "open",
