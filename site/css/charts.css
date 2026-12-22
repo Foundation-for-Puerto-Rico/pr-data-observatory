@@ -29,6 +29,11 @@ html[data-theme=dark] {
 .ch-line { fill: none; stroke: var(--c, var(--ch-plain)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ch-line.ch-ref { stroke-width: 1.8; }
 .ch-band { fill: var(--c, var(--ch-plain)); opacity: .18; stroke: none; }
+.ch-band.ch-band2 { opacity: .09; }   /* the outer interval (lo2, hi2), lighter than the inner one */
+.ch-projarea, .ch-projkey { fill: var(--ch-ink); opacity: .05; }   /* the part of the chart that is projected (spec.from) */
+.ch-projkey { opacity: .14; }
+.ch-projlab { font-size: 12px; fill: var(--ch-muted); }
+.ch-bar.ch-proj { fill-opacity: .4; stroke: var(--c, var(--ch-plain)); stroke-dasharray: 2 2; }
 .ch-dot, .ch-end { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1.5; }
 .ch-bar { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1; }
 .ch-pt { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 2; }
