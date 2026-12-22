@@ -441,3 +441,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Sargassum risk on the coast (2026-12-21).** One more line in `js/core/datasets.js`, a data attribute on the timeline chips (`js/ws_map.js`) and the hover card's color mark taken from the place's class (`js/core/popup.js`) keep the map page's scripts at 250.0 KB, inside its fixed 250 KB budget. The timeline is hidden while only sargassum layers are shown by a CSS rule (`css/ws.css`), not by script. The four dictionary entries bring the catalog index to 62.3 KB compressed: its budget goes from 62 to 64 KB.
 
 **Economic Census subsectors (2026-12-22).** The subsector entries take the Data page's first data (catalog.json and catalog_index.json) to 74.1 KB, so its budget goes from 74 KB to 78 KB.
+
+**Economic Census payroll and subsectors together (2026-12-22).** The Spanish of both take the comparison page's scripts to 164.1 KB, so its budget goes from 164 KB to 166 KB.

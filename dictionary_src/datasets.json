@@ -9569,8 +9569,8 @@
    "id": "econ_census_series",
    "file": "econ_census_series.json",
    "title": {
-    "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
-    "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+    "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
    },
    "domains": [
     "economy"
@@ -9594,7 +9594,7 @@
    "cadence": "static",
    "tier": "small",
    "published": "2026-12",
-   "note": "Three figures (establishments with paid employees, their employees, their sales) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "note": "Four figures (establishments with paid employees, their employees, their sales, their annual payroll) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
    "review": []
   },
   {
