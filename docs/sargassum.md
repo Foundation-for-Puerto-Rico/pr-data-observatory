@@ -30,7 +30,7 @@ Risk codes, read from the colours of the KML: 0 low (light cyan), 1 warning (yel
 | Puerto Rico: days with high risk somewhere on the coast | 171 (94.0%) | 290 (82.6%) |
 | Puerto Rico: days with medium or high risk | 182 | 341 |
 | Most days at high risk | Mayagüez 157 | Mayagüez 273, Cabo Rojo 252, Rincón 231 |
-| Fewest days at high risk | Guaynabo 63 | Barceloneta 72, Vega Alta 87, Manatí 88 |
+| Fewest days at high risk | Guaynabo 63 | Barceloneta 72, Vega Alta 87, Manatí 88, Vega Baja 88 |
 
 - **The east in 2026:** Vieques 178 days at high risk, Culebra 173, Maunabo 167, Fajardo 166, Patillas 166, Ceiba 159, Yabucoa 159.
 - **Medium or high tells the municipios apart less:** in 2026 every coastal municipio had 249 (Vega Baja) to 315 (Mayagüez) days. Days at high risk are the main figure.

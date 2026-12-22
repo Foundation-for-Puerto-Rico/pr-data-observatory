@@ -190,7 +190,7 @@ def compute(refresh=False, offline=False, today=None):
     coastal = sorted(m for m in mids if coast[m] >= len(per_day) / 2)
     if len(coastal) < MIN_MUNIS:
         bad.append(f"only {len(coastal)} municipios reached by NOAA's coastline (expected at least {MIN_MUNIS})")
-    span = (date.fromisoformat(max(per_day)) - FIRST_DAY).days + 1
+    span = (date.today() - timedelta(days=1) - FIRST_DAY).days + 1   # up to yesterday, not the last map: a NOAA feed that stopped must fail this check
     if len(per_day) / span < MIN_DAY_SHARE:
         bad.append(f"maps for only {len(per_day)} of {span} days since {FIRST_DAY} (expected at least {MIN_DAY_SHARE:.0%})")
     if bad:
@@ -258,7 +258,7 @@ def compute(refresh=False, offline=False, today=None):
            "type": "rate", "sources": ["noaa_sir", "census_tiger"], "ref": REF,
            "definition": f"Of the length of the area's coast in NOAA's map of {last}, the share marked at medium or high risk of sargassum. " + WHAT,
            "family": "sargassum", "counted": False, "noPerHU": True, "noValue": NO_COAST, "tag": "latest day",
-           "years": {last[:4]: per(lambda m: round(km_mh[m] / km_all[m] * 100, 1) if km_all[m] else 0.0)
+           "years": {last[:4]: per(lambda m: round(km_mh[m] / km_all[m] * 100, 1) if km_all[m] else None)   # no coast in the latest map: no value, not 0%
                      + [round(sum(km_mh.values()) / sum(km_all.values()) * 100, 1) if km_all else None]}}]
     SOURCES = {"noaa_sir": {"name": "NOAA/AOML, NOAA CoastWatch and USF — Sargassum Inundation Risk (SIR v1.5, experimental)",
                             "url": "https://cwcgom.aoml.noaa.gov/SIR/", "license": f"CC0 (public domain); credit: {CREDIT}",

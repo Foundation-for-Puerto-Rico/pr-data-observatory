@@ -1,7 +1,7 @@
 {
- "built": "2026-12-21",
+ "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 178022418,
+ "total_bytes": 178022524,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 284,
-  "bytes": 178022418,
+  "bytes": 178022524,
   "records": 11836487,
   "fields": 3582,
   "values": 16618056,
@@ -21,7 +21,7 @@
   "counted_files": 239,
   "documenting_items": 1107,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-21"
+  "last_updated": "2026-12-22"
  },
  "history": [
   {
@@ -604,6 +604,15 @@
    "date": "2026-12-21",
    "files": 284,
    "bytes": 178022418,
+   "records": 11836487,
+   "fields": 3582,
+   "values": 16618056,
+   "items": 1560
+  },
+  {
+   "date": "2026-12-22",
+   "files": 284,
+   "bytes": 178022524,
    "records": 11836487,
    "fields": 3582,
    "values": 16618056,
@@ -3110,8 +3119,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7471943,
-   "gzip_bytes": 1540423,
+   "bytes": 7471985,
+   "gzip_bytes": 1540438,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3121,7 +3130,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "items": 1560,
    "kind": "documentation",
    "records": null,
@@ -3129,8 +3138,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
-   "versions": 395,
+   "last_updated": "2026-12-22",
+   "versions": 396,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3372,8 +3381,8 @@
   {
    "file": "dictionary_detail_hazards.json",
    "title": "Data dictionary page: the full entries of the Hazards domain, read when one is opened",
-   "bytes": 288468,
-   "gzip_bytes": 55108,
+   "bytes": 288488,
+   "gzip_bytes": 55115,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Riesgos, que se leen al abrir una",
    "domains": [
@@ -3390,8 +3399,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-21",
-   "versions": 30,
+   "last_updated": "2026-12-22",
+   "versions": 31,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3401,8 +3410,8 @@
   {
    "file": "dictionary_detail_hazards_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Hazards domain, read when one is opened",
-   "bytes": 16261,
-   "gzip_bytes": 5264,
+   "bytes": 16283,
+   "gzip_bytes": 5274,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Riesgos, que se lee al abrir una",
    "domains": [
@@ -3419,8 +3428,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-04",
-   "last_updated": "2026-12-21",
-   "versions": 13,
+   "last_updated": "2026-12-22",
+   "versions": 14,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3779,7 +3788,7 @@
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
    "bytes": 2572874,
-   "gzip_bytes": 556147,
+   "gzip_bytes": 556146,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3794,7 +3803,7 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "items": 1560,
    "kind": "documentation",
    "records": null,
@@ -3813,8 +3822,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 582216,
-   "gzip_bytes": 152170,
+   "bytes": 582227,
+   "gzip_bytes": 152176,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3829,15 +3838,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-21",
-   "versions": 150,
+   "last_updated": "2026-12-22",
+   "versions": 151,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3848,7 +3857,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1590,
-   "gzip_bytes": 604,
+   "gzip_bytes": 606,
    "loaded_by": [
     {
      "route": "governance",
@@ -3863,7 +3872,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3881,8 +3890,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1678157,
-   "gzip_bytes": 429340,
+   "bytes": 1678168,
+   "gzip_bytes": 429341,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3897,15 +3906,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-21",
-   "versions": 133,
+   "last_updated": "2026-12-22",
+   "versions": 134,
    "documented_by": 0,
    "review": {
     "status": "none",
