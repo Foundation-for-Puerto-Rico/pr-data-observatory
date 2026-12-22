@@ -1,0 +1,157 @@
+{
+ "about": "What a person adds to the extracted rows of the Naranjito plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Convocar al comité del plan de mitigación",
+   "en": "Convene the mitigation plan committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Sistema de información geográfica (GIS)",
+   "en": "Geographic information system (GIS)"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Controlar el uso del suelo en zonas de riesgo",
+   "en": "Control land use in hazard zones"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Ordenanza de multas por obstruir cuerpos de agua",
+   "en": "Ordinance fining those who block waterways"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Mapas georreferenciados de zonas de riesgo",
+   "en": "Georeferenced hazard maps"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Solicitar entrar al Community Rating System del NFIP",
+   "en": "Apply to join the NFIP Community Rating System"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Plan de manejo de las cuencas de los ríos Guadiana y Mavillas",
+   "en": "Watershed plan for the Guadiana and Mavillas rivers"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+   "en": "Ordinance for rebuilding moratoriums after a disaster"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Obtener los permisos de obras de control de inundaciones",
+   "en": "Obtain permits for flood control works"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de licuación sísmica",
+   "en": "Regulate building in seismic liquefaction zones"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de deslizamiento",
+   "en": "Regulate building in landslide zones"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+   "en": "Inventory of buildings in landslide-prone places"
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Estudio geológico de deslizamientos y erosión de laderas",
+   "en": "Geologic study of landslides and slope erosion"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Vivienda permanente para familias antes de las moratorias",
+   "en": "Permanent housing for families before moratoriums"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas nuevas",
+   "en": "Non-structural mitigation in new critical facilities"
+  },
+  "PP-4": {
+   "type": "program",
+   "es": "Programa de mitigación no estructural contra terremotos",
+   "en": "Non-structural earthquake mitigation program"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Estabilizar el deslizamiento que afecta a diez familias en El Cuco",
+   "en": "Stabilize the landslide affecting ten families in El Cuco",
+   "barrios": [
+    "Achiote"
+   ]
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Evaluación y diseño de estabilización de laderas",
+   "en": "Assessment and design for slope stabilization"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Estudio geológico y diseño de estabilización de laderas",
+   "en": "Geologic study and design for slope stabilization"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones críticas",
+   "en": "Storm shutters for critical facilities"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Adquirir y demoler propiedades en sector La Marina (Bo. Guadiana)",
+   "en": "Buy out and demolish properties in La Marina (Guadiana)",
+   "barrios": [
+    "Guadiana"
+   ]
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Adquirir y demoler propiedades en sector La Galvana (Bo. Achiote)",
+   "en": "Buy out and demolish properties in La Galvana (Achiote)",
+   "barrios": [
+    "Achiote"
+   ]
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Impermeabilizar techos de edificios municipales",
+   "en": "Waterproof municipal building roofs"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Rehabilitar el Coliseo Municipal para emergencias",
+   "en": "Rehabilitate the municipal coliseum for emergencies"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Reforzar viviendas contra terremotos en la comunidad El Cerro",
+   "en": "Earthquake retrofit of homes in El Cerro",
+   "named": [
+    "El Cerro"
+   ]
+  }
+ }
+}

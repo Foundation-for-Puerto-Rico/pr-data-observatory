@@ -30,6 +30,9 @@ PRIORITY = {"alta": "high", "moderada a alta": "medium_high", "moderada": "mediu
 
 # The plan's words for the state of an action, read in this order on the first sentence of the cell and then on the whole cell.
 STATUS = [
+    ("in_progress", r"parcial|iniciad[oa] pero no"),
+    ("proposed", r"no (?:fue |ha sido |se ha |se )?complet|sin complet"),
+    ("dropped", r"se eliminar[aá] (?:esta|la) (?:estrategia|acci)"),
     ("done", r"^complet|fue completad|se complet|fue construid|ya se hicieron"),
     ("dropped", r"descartad|se recomienda eliminar|no se trabajar"),
     ("funded", r"aprobado por fema|(?<!a )fondos (?:asignados|aprobados)"),
@@ -41,6 +44,32 @@ STATUS = [
     ("proposed", r"no se ha realizado|no completad|pendiente|nueva en esta|se a[nñ]ade|nueva acci|estrategia nueva|se documenta nueva|"
                  r"identificar fondos"),
 ]
+
+
+HAZARD_WORDS = (r"Todos los (?:peligros|riesgos)|Marejadas? cicl[oó]nicas?|Deslizamientos? de terrenos?|Deslizamientos?|Inundaci[oó]n(?:es)?|"
+                r"Terremotos?|Tsunamis?|Vientos fuertes|Sequ[ií]a|Incendios forestales|Erosi[oó]n costera|Suelos|Expansivos|Licuefacci[oó]n|Cambio clim[aá]tico")
+KEEP_BEFORE = {"de", "del", "contra", "por", "ante", "a", "al", "sobre", "y", "e", "o", "u", "su", "sus"}
+
+
+def split_hazards(desc, haz):
+    """When the hazard cell reads empty, the hazard words of a row are mixed into its description ("para prohibir el desarrollo
+    Inundaciones ilegal"). Take out a capitalized hazard word inside a sentence unless the word before it makes it part of the
+    text ("Alerta de Tsunami", "Riesgo a Inundación"), or it is followed by the same word in lower case."""
+    if (haz or "").strip():
+        return desc, haz
+    found = []
+
+    def take(m):
+        before = desc[:m.start()].rstrip()
+        prev = re.findall(r"[\wáéíóúñ]+$", before.lower())
+        nxt = desc[m.end():].lstrip()
+        same = nxt.lower().startswith(m.group(0).lower()[:6])
+        if not before or before.endswith((".", ":", ";", "(", "-", "–")) or (prev and prev[0] in KEEP_BEFORE and not same):
+            return m.group(0)
+        found.append(m.group(0))
+        return ""
+    out = re.sub(r"(?<![\wáéíóúñ])(?:" + HAZARD_WORDS + r")(?![\wáéíóúñ])", take, desc)
+    return (re.sub(r"\s{2,}", " ", out).replace(" ,", ",").strip(), " ".join(found)) if found else (desc, haz)
 
 
 def status(text):
@@ -85,13 +114,21 @@ def timeframe(text):
 
 FIGURE = r"\$\s?[\d,]+(?:\.\d+)?(?:\s*(?:millones|million))?"
 LABELLED = (r"Costo[^$\d]{0,60}?(?:20\d\d:?\s*)?"
-            r"(\$\s?\d[\d,]*(?:\.\d+)?(?:\s*(?:millones|million))?|\d{1,3}(?:,\d{3})+(?:\.\d+)?)")
+            r"(\$\s?\d[\d,]*(?:(?<=,)\s\d{3}[\d,]*)?(?:\.\d+)?(?:\s*(?:millones|million))?|\d{1,3}(?:,\d{3})+(?:\.\d+)?)")
 
 
 def dollars_year(text):
     """The year a cost is stated in, when the cell says it: 'Costo a 2015', 'Costo estimado 2020:', '(..., Plan 2015)'."""
     m = re.search(r"Costo[^$\d]{0,30}?(20\d\d)|Plan (20\d\d)\)", text or "")
     return int(m.group(1) or m.group(2)) if m else None
+
+
+def amount(figure):
+    """The figure as common.money reads it: "$15, 000,000.00" (a space after a comma) and "$7,000.000" (a period for the
+    last comma, three digits after it) are one figure each, as the plan's other cells show."""
+    f = re.sub(r"\s+", "", figure.lstrip("$ ")).replace("millones", "million")
+    f = re.sub(r"^(\d{1,3}(?:,\d{3})+)\.(\d{3})$", r"\1,\2", f)
+    return f
 
 
 def cost_of(funds, how=None):
@@ -101,6 +138,7 @@ def cost_of(funds, how=None):
     when the cell is not one total: 'unit_cost' (per structure, per sign, per square meter: no total)
     or 'sum_of_parts' (two or more figures for parts of one action, added here)."""
     funds = re.sub(r"(\.\d) (\d)\b", r"\1\2", funds or "")   # "$5,317,002.3 7": a cent digit on the next line
+    funds = re.sub(r"(?:cada )?\$\s?1(?:\.00)? que se invierte en (?:la )?mitigaci[oó]n,? ahorra[^.]*?\$\s?\d+(?:\.\d+)?[^.]*\.?", "", funds)   # not a cost
     m = re.search(LABELLED, funds)
     if not m:
         # no 'Costo' label: a figure in the cell ("Program $487,391.88", "$30-$50 millones")
@@ -120,7 +158,7 @@ def cost_of(funds, how=None):
     if kind == "sum_of_parts":
         figures = re.findall(FIGURE, text)[:(how or {}).get("parts")]
         return sum(common.money(f.replace("millones", "million")) for f in figures), None, kind, text
-    return common.money("$" + m.group(1).lstrip("$ ").replace("millones", "million")), None, kind, text
+    return common.money("$" + amount(m.group(1))), None, kind, text
 
 
 def extract(plan_id):
@@ -136,6 +174,7 @@ def extract(plan_id):
     today = datetime.date.today().isoformat()
     seen, out = {}, []
     for it in raw:
+        it["desc"], it["haz"] = split_hazards(it["desc"], it["haz"])
         printed = it["code"]
         code = cur.get("recode", {}).get(f"{it['page']}:{printed}", printed)
         if code in seen:
@@ -147,15 +186,19 @@ def extract(plan_id):
         if k.get("skip"):
             continue
         # Text to leave out (names of residents, private homes) is named by a pattern, so that no file holds it.
-        # A pattern applies to the description and to the status cell; the quote starts after the last one in the description.
-        text, after, state = it["desc"], None, it["state"]
+        # A pattern applies to the description and to the status cell; the quote starts after the last one in the description,
+        # or, when more text comes before the first one (a house number or coordinates near the end of the cell), ends there.
+        text, after, before, state = it["desc"], None, None, it["state"]
         for pattern, repl in cur.get("redact", {}).get(code, []):
             m = re.search(pattern, it["desc"])
             if not m and not re.search(pattern, state):
                 raise SystemExit(f"{plan_id} {code}: the text to leave out was not found")
             text, state = re.sub(pattern, repl, text), re.sub(pattern, repl, state)
-            if m:
-                after = it["desc"][m.end():]
+            ms = list(re.finditer(pattern, it["desc"]))
+            if ms:
+                end = max(ms[-1].end(), len(it["desc"]) - len(after)) if after is not None else ms[-1].end()
+                after = it["desc"][end:]
+                before = it["desc"][:ms[0].start()] if before is None else it["desc"][:min(ms[0].start(), len(before))]
         funds_cell = it["funds"]
         cost, cost_high, cost_kind, cost_text = cost_of(funds_cell, k.get("cost"))
         funds_text = re.split(r"\s*(?:Costo|Beneficio)[^:]{0,20}:", funds_cell)[0].strip(" ;,")
@@ -174,8 +217,13 @@ def extract(plan_id):
                 notes.append(f"The plan calls {b} a barrio; it is not one of the Census barrios, so the item is placed in the municipio.")
         prefix = code.split("-")[0]
         table, category = cfg["tables"][prefix]
-        after = text if after is None else after
-        quote = " ".join(after.strip(" ,").split()[:30])
+        if after is not None and before and len(before.split()) > len(after.split()):
+            quote = " ".join(before.strip(" ,.;").split()[-30:])
+        else:
+            after = text if after is None else after
+            quote = " ".join(after.strip(" ,.;").split()[:30])
+        if k.get("quote_words"):   # a shorter quote, where the text tools interleave a neighbouring column further on
+            quote = " ".join(quote.split()[:k["quote_words"]])
         st = status(state)
         out.append({
             "id": f"{plan_id}:{code}",
