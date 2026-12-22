@@ -90,5 +90,28 @@ class Published(unittest.TestCase):
         self.assertFalse(set(self.d["notes"]["left_out"]) & {p["wqp"] for p in self.p})
 
 
+class MapLayer(unittest.TestCase):
+    """The map layer (site/js/core/facilities.js, key beachwater): a record of past samples must not read as a notice."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.js = (ROOT / "site" / "js" / "core" / "facilities.js").read_text(encoding="utf-8")
+        cls.layer = next(line for line in cls.js.splitlines() if line.strip().startswith("beachwater: {"))
+        start = cls.js.index("function beachPopup(")
+        cls.popup = cls.js[start:cls.js.index("\n  }", start)]
+
+    def test_every_point_has_one_color(self):
+        self.assertNotIn("sized", self.layer, "a color by result would draw a point as safe or unsafe")
+        self.assertNotIn("measures", self.layer)
+
+    def test_the_popup_leads_with_the_date_of_the_last_sample_and_says_it_is_no_notice(self):
+        self.assertLess(self.popup.index("Last sample: {d}"), self.popup.index("were above"))
+        self.assertIn("A record of past samples, not a notice about the water today.", self.popup)
+
+    def test_a_missing_count_is_left_out_not_shown_as_zero(self):
+        for field in ("p.last_value != null", "p.results != null && p.above != null", "p.highest != null"):
+            self.assertIn(field, self.popup)
+
+
 if __name__ == "__main__":
     unittest.main()
