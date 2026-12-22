@@ -20,6 +20,13 @@ test('compact figures', () => {
   assert.strictEqual(V.compact(312292), '312 K');
   assert.strictEqual(V.compact(499.17, true), '$499.17');
   assert.strictEqual(V.compact(null), '—');
+  globalThis.I18N = { lang: 'es' };   // in Spanish, "B" would be read as "billones" (a million millions)
+  try {
+    assert.strictEqual(V.compact(7816819723, true), '$7,817 millones');
+    assert.strictEqual(V.compact(69200000, true), '$69.2 millones');
+    assert.strictEqual(V.compact(312292, true), '$312 mil');
+    assert.strictEqual(V.compact(5655095), '5.66 M', 'counts keep M: "5.66 M visitantes"');
+  } finally { delete globalThis.I18N; }
 });
 
 test('change, shares and the projection', () => {
@@ -56,6 +63,18 @@ test('section 1 is the chart of the report of the model, word for word', () => {
     assert.ok(js.includes(`T('${w}'`), w);
   assert.ok(html.indexOf('id="veGs"') < html.indexOf('id="veGv"'), 'spend growth first, as in the report');
   assert.ok(html.indexOf('id="veGv"') < html.indexOf('class="ve-foot"'), 'the note says "the growth rates selected above"');
+});
+
+test('no figure of the model is compared with the year before, and the page says how to cite it', () => {
+  // In 2026 the model began to use observed hotel prices, so a change from 2025 can look like a fall in spending that did not happen (docs/visitor-economy.md).
+  for (const f of ['visitor_economy.js', 'visitor_regions.js']) {
+    const js = fs.readFileSync(path.join(SITE, 'js', f), 'utf8');
+    assert.doesNotMatch(js, /signed\((?!v, d = 1\))|\bchange\(|from \{y\}|\+y - 1/, f + ' shows no change between years');
+  }
+  assert.match(fs.readFileSync(path.join(SITE, 'js', 'visitor_economy.js'), 'utf8'), /https:\/\/observatory\.foundationpr\.org\/visitor-economy\.html/);
+  for (const id of ['veCite', 'vrCite', 'veRegCite']) assert.match(html, new RegExp(`id="${id}"`), id + ': the island, the region selected and the East study each have a citation');
+  assert.match(D.read, /^\d{4}-\d{2}-\d{2}$/, 'the citation gives the day the model was read');
+  assert.ok(html.includes('https://observatory.foundationpr.org/visitor-economy.html'), 'the Sources note gives the public address');
 });
 
 test('the data file: lodging types add to the total, and every group and figure has a name', () => {
@@ -134,6 +153,7 @@ test('the regional file: seven regions that add up to Puerto Rico, each with wha
     assert.strictEqual(G.ranked(R, String(y), 'spend').reduce((s, r) => s + r.share, 0).toFixed(6), '1.000000');
   }
   for (const c of R.categories) if (c !== 'TOTAL') assert.ok(G.BASIS[c] && V.CAT[c], c + ': a group on the page says what its split rests on');
+  assert.strictEqual(G.BASIS.HOTEL_NEND[1], 'a', 'the room counts of non-endorsed places are placeholders (docs/visitor-economy.md), so their split is an assumption, not model data');
   const cruise = G.parts(R, 'reg-capital', String(R.years[0])).find(p => p[0] === 'CRUISE');
   assert.strictEqual(cruise[1], 1, 'cruise passengers are all placed in the Metro region');
   for (const r of R.regions) assert.ok(r.d && r.at.length === 2 && r.municipios.length && r.plain && r.name, r.id);
@@ -143,7 +163,7 @@ test('the page: its containers, and GDP and GNI shown from the data', () => {
   for (const id of ['regions', 'vrStat', 'vrMapTitle', 'vrMap', 'vrLegend', 'vrRank', 'vrTitle', 'vrMunis', 'vrTiles', 'vrSplit', 'vrBasis', 'vrMatrix', 'vrAll', 'east'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<script src="js\/visitor_regions\.js\?v=\d+"><\/script>/);
-  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
+  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veCite', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
   assert.match(html, /<a href="#gdp" hidden>/);

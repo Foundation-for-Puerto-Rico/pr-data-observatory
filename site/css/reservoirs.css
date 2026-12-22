@@ -39,21 +39,12 @@
 @media (max-width:640px) { .rv-detail { grid-template-columns:1fr; } .rv-detail dl { grid-template-columns:1fr; } }
 .rv-h3 { font-size:14px; margin:14px 0 4px; }
 .pm-chart svg .grid { stroke:#E1E0D9; stroke-width:1; }
-.pm-chart svg .rv-line { fill:none; stroke:var(--ramp-5); stroke-width:2; stroke-linejoin:round; }
-.pm-chart svg .rv-usual { fill:var(--ramp-1); opacity:.75; }
-.pm-chart svg .rv-now { fill:var(--ramp-5); stroke:#fff; stroke-width:2; }
 .pm-chart svg .rv-ref { stroke:var(--tint-red-fg); stroke-width:1.2; stroke-dasharray:5 4; }
-.pm-chart svg .rv-bar { fill:var(--ramp-3); }
 .pm-chart svg .rv-dot { fill:var(--ramp-3); stroke:#fff; stroke-width:2; }
 .pm-chart svg .rv-dot.now { fill:var(--ramp-5); }
-.pm-chart svg .rv-bar.low { fill:var(--tint-red-fg); }
 .pm-chart svg .hov { fill:#fff; stroke:var(--ramp-5); stroke-width:2; pointer-events:none; }
-.pm-chart svg { width:100%; max-width:780px; height:auto; touch-action:pan-y; display:block; }
+.pm-chart > svg { width:100%; max-width:780px; height:auto; touch-action:pan-y; display:block; }
 .rv-tankcap { font-size:12px; color:var(--color-text-muted); text-align:center; max-width:150px; margin-top:4px; }
-.pm-legend i.rv-key-line, .pm-legend i.rv-key-band, .pm-legend i.rv-key-now { display:inline-block; vertical-align:middle; margin-right:6px; border-radius:0; }
-.pm-legend i.rv-key-line { width:18px; height:3px; background:var(--ramp-5); }
-.pm-legend i.rv-key-band { width:14px; height:10px; background:var(--ramp-1); }
-.pm-legend i.rv-key-now { width:9px; height:9px; border-radius:50% !important; background:var(--ramp-5); }
 .pm-legend span { margin-right:14px; }
 .rv-tip { position:absolute; z-index:50; background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-sm); box-shadow:var(--shadow-md); padding:6px 9px; font-size:12px; line-height:1.4; pointer-events:none; max-width:260px; }
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }

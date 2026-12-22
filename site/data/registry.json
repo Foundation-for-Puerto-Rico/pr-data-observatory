@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 178022524,
+ "total_bytes": 178021526,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,12 +12,12 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 284,
-  "bytes": 178022524,
+  "bytes": 178021526,
   "records": 11836487,
   "fields": 3582,
   "values": 16618056,
   "items": 1560,
-  "vertices": 4747582,
+  "vertices": 4747528,
   "counted_files": 239,
   "documenting_items": 1107,
   "first_published": "2026-10-01",
@@ -602,17 +602,17 @@
   },
   {
    "date": "2026-12-21",
-   "files": 284,
-   "bytes": 178022418,
-   "records": 11836487,
-   "fields": 3582,
-   "values": 16618056,
-   "items": 1560
+   "files": 283,
+   "bytes": 177956803,
+   "records": 11836399,
+   "fields": 3578,
+   "values": 16617748,
+   "items": 1555
   },
   {
    "date": "2026-12-22",
    "files": 284,
-   "bytes": 178022524,
+   "bytes": 178021526,
    "records": 11836487,
    "fields": 3582,
    "values": 16618056,
@@ -1348,6 +1348,9 @@
       "es": "Programa de playas de Puerto Rico, Water Quality Portal"
      }
     ]
+   },
+   "map": {
+    "l": "beachwater"
    }
   },
   {
@@ -1855,7 +1858,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38383,
-   "gzip_bytes": 11405,
+   "gzip_bytes": 11403,
    "loaded_by": [
     {
      "route": "map",
@@ -1889,8 +1892,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-21",
-   "versions": 529,
+   "last_updated": "2026-12-22",
+   "versions": 535,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1937,7 +1940,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 66,
    "documented_by": 0,
    "review": {
@@ -1967,7 +1970,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 127,
    "documented_by": 1,
    "review": {
@@ -1978,8 +1981,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 371838,
-   "gzip_bytes": 63778,
+   "bytes": 371857,
+   "gzip_bytes": 63784,
    "loaded_by": [
     {
      "route": "data",
@@ -2002,8 +2005,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
-   "versions": 160,
+   "last_updated": "2026-12-22",
+   "versions": 161,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2687,7 +2690,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 31,
    "documented_by": 0,
    "review": {
@@ -2953,7 +2956,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 33,
    "documented_by": 0,
    "review": {
@@ -3018,7 +3021,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 42,
    "documented_by": 0,
    "review": {
@@ -3119,8 +3122,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7471985,
-   "gzip_bytes": 1540438,
+   "bytes": 7472059,
+   "gzip_bytes": 1540448,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3323,8 +3326,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 334602,
-   "gzip_bytes": 67030,
+   "bytes": 334676,
+   "gzip_bytes": 67050,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3341,8 +3344,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-19",
-   "versions": 44,
+   "last_updated": "2026-12-22",
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3400,7 +3403,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-22",
-   "versions": 31,
+   "versions": 30,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3429,7 +3432,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-22",
-   "versions": 14,
+   "versions": 13,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3747,7 +3750,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 180,
    "documented_by": 0,
    "review": {
@@ -3776,7 +3779,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 85,
    "documented_by": 0,
    "review": {
@@ -3811,7 +3814,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 301,
    "documented_by": 0,
    "review": {
@@ -3846,7 +3849,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-22",
-   "versions": 151,
+   "versions": 150,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3879,7 +3882,7 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
+   "last_updated": "2026-12-22",
    "versions": 220,
    "documented_by": 0,
    "review": {
@@ -3914,7 +3917,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-22",
-   "versions": 134,
+   "versions": 133,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3925,7 +3928,7 @@
    "file": "drought_series.json",
    "title": "Drought by municipio and year, 2000-2026 (US Drought Monitor)",
    "bytes": 25058,
-   "gzip_bytes": 5279,
+   "gzip_bytes": 5269,
    "loaded_by": [
     {
      "route": "compare",
@@ -3946,15 +3949,15 @@
     2000,
     2026
    ],
-   "built": "2026-12-08",
+   "built": "2026-12-22",
    "kind": "data",
    "records": 2133,
    "fields": 3,
    "values": 6399,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-08",
-   "versions": 5,
+   "last_updated": "2026-12-22",
+   "versions": 6,
    "documented_by": 3,
    "review": {
     "status": "none",
@@ -7425,7 +7428,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4810,
+   "gzip_bytes": 4811,
    "loaded_by": [
     {
      "route": "map",
@@ -8181,7 +8184,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 98557,
-   "gzip_bytes": 18702,
+   "gzip_bytes": 18704,
    "loaded_by": [
     {
      "route": "map",
@@ -8196,7 +8199,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "data",
    "records": 484,
    "fields": 38,
@@ -9593,8 +9596,8 @@
    "fields": 4,
    "values": 308,
    "vertices": null,
-   "first_published": "2026-12-21",
-   "last_updated": "2026-12-21",
+   "first_published": "2026-12-22",
+   "last_updated": "2026-12-22",
    "versions": 1,
    "documented_by": 4,
    "review": {
@@ -11283,15 +11286,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-21",
+   "built": "2026-12-22",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-21",
-   "versions": 28,
+   "last_updated": "2026-12-22",
+   "versions": 29,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11310,8 +11313,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 708599,
-   "gzip_bytes": 145743,
+   "bytes": 707447,
+   "gzip_bytes": 145579,
    "loaded_by": [
     {
      "route": "3d",
@@ -11330,10 +11333,10 @@
    "records": 169,
    "fields": 17,
    "values": 2308,
-   "vertices": 30761,
+   "vertices": 30707,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-19",
-   "versions": 21,
+   "last_updated": "2026-12-22",
+   "versions": 22,
    "documented_by": 14,
    "review": {
     "status": "unstated",
@@ -12093,8 +12096,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 261191,
-   "gzip_bytes": 77129,
+   "bytes": 261178,
+   "gzip_bytes": 77125,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -12111,8 +12114,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-21",
-   "versions": 101,
+   "last_updated": "2026-12-22",
+   "versions": 102,
    "documented_by": 3,
    "review": {
     "status": "none",
