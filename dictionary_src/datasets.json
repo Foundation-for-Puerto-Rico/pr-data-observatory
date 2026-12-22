@@ -5508,6 +5508,40 @@
    "note": "Counts for the 78 municipios and Puerto Rico (the key list ends with 72) of VIIRS 375 m active fire detections on NOAA-20 that FIRMS tags as presumed vegetation fires (type 0) with nominal or high confidence: each complete year from 2019 (yearly country files, no key) and the last 12 months (area API with the FIRMS_MAP_KEY secret; near-real-time detections near a static land source left out). A detection belongs to the municipio of the barrio that holds its pixel's center. No point is published. Built by fires.py in GitHub Actions (.github/workflows/fires.yml, refresh unit fires); docs/fires.md."
   },
   {
+   "id": "sargassum_series",
+   "file": "sargassum_series.json",
+   "title": {
+    "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch)",
+    "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2026,
+    "years_path": "years"
+   },
+   "sources": [
+    "noaa_sir",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Figures for the 78 municipios and Puerto Rico (the key list ends with 72) from NOAA's experimental Sargassum Inundation Risk, one map a day since 2025-07-01: the days in each year on which a municipio's coast has a stretch at medium or high risk, their share of the days with a map, and the share of its coast at medium or high risk on the latest map. A stretch of NOAA's coastline belongs to the municipio of the nearest barrio within about 3 km; municipios with no coast have no value. No line is published. Built by sargassum.py (refresh unit sargassum); docs/sargassum.md."
+  },
+  {
    "id": "night_heat_series",
    "file": "night_heat_series.json",
    "title": {

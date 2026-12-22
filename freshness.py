@@ -238,6 +238,9 @@ def probe(src, http, today=None, last=None):
             # "from_day": the month turns on that day, not on the 1st (FPR's VEP model has its final monthly run on the 10th, so it reads from the 11th)
             m = today if today.day >= p.get("from_day", 1) else today.replace(day=1) - timedelta(days=1)
             return f"{m.year}-{m.month:02d}"
+        if p["rule"] == "week":   # a weekly rebuild of a source that publishes a map every day (sargassum risk, sargassum.py): the ISO week
+            y, w, _ = today.isocalendar()
+            return f"{y}-W{w:02d}"
         if p["rule"] == "summer":   # the last complete summer (June to September), complete once October has begun: the window of surface heat, vegetation and night heat (heat.py, vegetation.py, ecostress.py)
             return f"summer-{today.year if today.month >= 10 else today.year - 1}"
         if p["rule"] == "fiscal-year-final":   # a federal fiscal year (October to September) counts as final from 15 November
