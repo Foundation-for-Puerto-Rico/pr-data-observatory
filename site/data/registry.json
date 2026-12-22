@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 180850046,
+ "total_bytes": 180873902,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 286,
-  "bytes": 180850046,
+  "bytes": 180873902,
   "records": 11841857,
-  "fields": 3617,
-  "values": 16692141,
+  "fields": 3618,
+  "values": 16693595,
   "items": 1580,
   "vertices": 4747528,
   "counted_files": 241,
@@ -612,10 +612,10 @@
   {
    "date": "2026-12-22",
    "files": 286,
-   "bytes": 180850046,
+   "bytes": 180873902,
    "records": 11841857,
-   "fields": 3617,
-   "values": 16692141,
+   "fields": 3618,
+   "values": 16693595,
    "items": 1580
   }
  ],
@@ -1354,8 +1354,8 @@
   {
    "file": "beach_water.geojson",
    "title": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
-   "bytes": 24767,
-   "gzip_bytes": 3911,
+   "bytes": 47039,
+   "gzip_bytes": 6989,
    "loaded_by": [],
    "title_es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos",
    "domains": [
@@ -1368,12 +1368,12 @@
    "time": "period",
    "kind": "data",
    "records": 35,
-   "fields": 12,
-   "values": 1225,
+   "fields": 13,
+   "values": 2679,
    "vertices": 35,
    "first_published": "2026-12-17",
    "last_updated": "2026-12-22",
-   "versions": 2,
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1897,7 +1897,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38596,
-   "gzip_bytes": 11498,
+   "gzip_bytes": 11488,
    "loaded_by": [
     {
      "route": "map",
@@ -1932,7 +1932,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-22",
-   "versions": 560,
+   "versions": 562,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3161,8 +3161,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7625128,
-   "gzip_bytes": 1550540,
+   "bytes": 7625833,
+   "gzip_bytes": 1550801,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3181,7 +3181,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-22",
-   "versions": 404,
+   "versions": 405,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3365,8 +3365,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 337972,
-   "gzip_bytes": 68037,
+   "bytes": 338455,
+   "gzip_bytes": 68201,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3384,7 +3384,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 46,
+   "versions": 47,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3829,8 +3829,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2620514,
-   "gzip_bytes": 560525,
+   "bytes": 2620736,
+   "gzip_bytes": 560651,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3854,7 +3854,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 306,
+   "versions": 307,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3932,8 +3932,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1703467,
-   "gzip_bytes": 431179,
+   "bytes": 1703641,
+   "gzip_bytes": 431254,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3956,7 +3956,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-22",
-   "versions": 137,
+   "versions": 138,
    "documented_by": 0,
    "review": {
     "status": "none",

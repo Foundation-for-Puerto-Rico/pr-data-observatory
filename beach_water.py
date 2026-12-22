@@ -53,6 +53,7 @@ BAV = 70          # colonies per 100 mL: the program's Beach Action Value for en
 BAV_URL = "https://www.estadisticas.pr.gov/en-us/productos/monitoria-de-playas-y-notificacion-publica"
 YEARS_KEPT = 2    # calendar years, counted back from the year of the newest sample
 HISTORY_FROM = 2020   # by_year starts here: the first year in which every result of the source has a number
+EARLIER_FROM = 2008   # 'earlier' starts here: the first year of the source. Before HISTORY_FROM a result can have no number, only a laboratory limit
 FLOOR = 20        # 35 sampling points had a result in 2024-2025
 UNITS = {"cfu/100mL", "#/100mL", "MPN/100mL"}   # all are counts per 100 mL
 log = hs.log
@@ -100,7 +101,70 @@ def yearly(year, values):
     return row
 
 
-def compute(stations, results, M):
+def earlier_year(year, items):
+    """One calendar year before HISTORY_FROM at a point. items: (number or None, condition, limit or None).
+
+    A result with a number is counted as in the later years. A result with no number is read from the laboratory's limit, and only when
+    the limit settles it: 'below' a limit that is not over the action value is not above it, and 'above' a limit that is not under the
+    action value is above it. Anything else is 'untold' and is counted on neither side."""
+    nums = [v for v, _, _ in items if v is not None]
+    below = sum(1 for v, c, lim in items if v is None and c == BELOW and lim is not None and lim <= BAV)
+    over = sum(1 for v, c, lim in items if v is None and c == ABOVE and lim is not None and lim >= BAV)
+    untold = len(items) - len(nums) - below - over
+    row = {"year": year, "results": len(items), "above": sum(1 for v in nums if v > BAV) + over}
+    if nums:
+        row["highest"] = max(nums)
+    if below:
+        row["below_limit"] = below
+    if over:
+        row["above_limit"] = over       # counted in 'above'; each was higher than the laboratory could count, so 'highest' is not the highest
+    if untold:
+        row["untold"] = untold
+    return row
+
+
+BELOW, ABOVE = "Present Below Quantification Limit", "Present Above Quantification Limit"
+
+
+def earlier(before, keep):
+    """{sampling point: [a row for each year from EARLIER_FROM to the year before HISTORY_FROM]} for the points in keep, from the fuller
+    profile of the portal (resultPhysChem), which gives the laboratory's limit of a result that has no number."""
+    by = {}
+    for r in csv.DictReader(io.StringIO(before)):
+        k = r["MonitoringLocationIdentifier"]
+        if r["CharacteristicName"] != "Enterococcus" or not r["ActivityStartDate"] or k not in keep:
+            continue
+        year = int(r["ActivityStartDate"][:4])
+        if not EARLIER_FROM <= year < HISTORY_FROM:
+            continue
+        v, lim = number(r["ResultMeasureValue"]), number(r["DetectionQuantitationLimitMeasure/MeasureValue"])
+        for n, unit in ((v, r["ResultMeasure/MeasureUnitCode"]), (lim, r["DetectionQuantitationLimitMeasure/MeasureUnitCode"])):
+            if n is not None and unit not in UNITS:
+                raise SystemExit(f"beach_water: a result or a limit before {HISTORY_FROM} in a unit the build does not know: {unit!r}")
+        by.setdefault(k, {}).setdefault(year, []).append((v, r["ResultDetectionConditionText"], lim))
+    return {k: [earlier_year(y, items) for y, items in sorted(ys.items())] for k, ys in by.items()}
+
+
+def earlier_notes(points):
+    """The earlier years of the points of the file, added up, with the years that have no result at all."""
+    years = {}
+    for x in points:
+        for r in x.get("earlier") or []:
+            t = years.setdefault(r["year"], {"year": r["year"], "points": 0, "results": 0, "above": 0})
+            t["points"] += 1
+            for f in ("results", "above", "below_limit", "above_limit", "untold"):
+                if r.get(f):
+                    t[f] = t.get(f, 0) + r[f]
+    have = sorted(years)
+    return {"from": EARLIER_FROM, "to": HISTORY_FROM - 1, "years": [years[y] for y in have],
+            "no_result_in": [y for y in range(EARLIER_FROM, HISTORY_FROM) if y not in years],
+            "note": "Counts of the points in this file only. Before 2020 the laboratory reported some results with no number, only as below or above what it could count. "
+                    "'below_limit' counts those below a limit of 70 or less: they were not above 70. 'above_limit' counts those above a limit of 70 or more: they are in 'above'. "
+                    "'untold' counts the results the limit does not settle; they are on neither side. 70 is the program's value today; this file does not say what value the program used in each year. "
+                    "The ceiling of what the laboratory could count changed (240 in some years, 24,196 in others), so do not compare 'highest' across these years."}
+
+
+def compute(stations, results, M, before=None):
     st = {r["MonitoringLocationIdentifier"]: r for r in csv.DictReader(io.StringIO(stations))}
     rows = [r for r in csv.DictReader(io.StringIO(results)) if r["CharacteristicName"] == "Enterococcus" and r["ActivityStartDate"]]
     if not rows:
@@ -147,9 +211,14 @@ def compute(stations, results, M):
                                  by_year=[yearly(y, vs) for y, vs in sorted(hist.get(k, {}).items())] or None))
     feats.sort(key=lambda f: f["properties"]["wqp"])
     p = [f["properties"] for f in feats]
+    if before is not None:
+        old = earlier(before, {x["wqp"] for x in p})
+        for x in p:
+            if old.get(x["wqp"]):
+                x["earlier"] = old[x["wqp"]]
     notes = {"points": len(p), "municipios": len({x["geoid"] for x in p}), "results": sum(x["results"] for x in p), "above": sum(x["above"] for x in p),
              "period": [start, newest], "years": sorted({int(start[:4]), int(newest[:4])}), "action_value": BAV, "action_value_unit": "colonies per 100 mL", "action_value_source": BAV_URL,
-             "left_out": left_out, "history": history(p),
+             "left_out": left_out, "history": history(p), **({"earlier": earlier_notes(p)} if before is not None else {}),
              "not_a_notice": "A record of past samples, not a notice about the water today. The newest sample is of the date in 'vintage'."}
     return feats, notes, newest
 
@@ -174,10 +243,11 @@ def build(refresh=False, check=False):
     try:
         stations = cached("stations.csv", lambda: fetch("Station"), refresh, check)
         results = cached("enterococcus.csv", lambda: fetch("Result", characteristicName="Enterococcus", dataProfile="narrowResult"), refresh, check)
+        before = cached("before2020.csv", lambda: fetch("Result", characteristicName="Enterococcus", dataProfile="resultPhysChem", startDateHi=f"12-31-{HISTORY_FROM - 1}"), refresh, check)
     except FileNotFoundError as e:
         log(f"beach_water --check: {e} is not in the cache")
         return 1
-    feats, notes, newest = compute(stations, results, fac.Munis())
+    feats, notes, newest = compute(stations, results, fac.Munis(), before)
     if len(feats) < FLOOR:
         raise SystemExit(f"beach_water: only {len(feats)} sampling points with a result (at least {FLOOR} expected); not written")
     body = {"type": "FeatureCollection", "source": "wqp_pr_beach", "vintage": newest, "as_of": newest, "notes": notes, "features": feats}

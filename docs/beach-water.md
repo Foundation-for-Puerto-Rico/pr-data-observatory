@@ -69,11 +69,44 @@ Checked on 2026-12-14: 49 sampling points; 14,049 enterococci results from 2008-
 
 **License.** The portal says that organizations "submit data to the WQX in order to make their data publicly accessible" (https://www.waterqualitydata.us/wqp_description/). Neither the portal nor DRNA states a license for these results, so the observatory records the license as not stated.
 
+## The years 2008 to 2019
+
+Each point also has `earlier`: a row for each year from 2008 to 2019 with a result at that point. The pop-up of the map does not show these years; they are in the file.
+
+Before 2020 the laboratory reported 3,123 results with no number, only as below or above what it could count. The fuller profile of the portal (`resultPhysChem`) gives the limit of each one, and the limit settles nearly all of them:
+
+- **Below a limit of 70 or less** (`below_limit`): the result was under 1 or under 10 colonies per 100 mL, so it was not above 70.
+- **Above a limit of 70 or more** (`above_limit`): the result was over 240, 600 or 24,196, so it was above 70. These are counted in `above`.
+- **Not settled** (`untold`): above a limit of 1, below a limit of 240, or with no limit reported. They are counted on neither side. There are 10 at the points of the file (12 in the whole source).
+
+No value is given to a result that has no number.
+
+| Year | Points | Results | Above 70 | of them above a limit | Below a limit | Not settled |
+|---|---|---|---|---|---|---|
+| 2008 | 21 | 627 | 70 | 4 | 229 | 0 |
+| 2009 | 21 | 675 | 116 | 22 | 180 | 1 |
+| 2010 | 21 | 618 | 95 | 13 | 174 | 0 |
+| 2011 | 21 | 626 | 102 | 15 | 134 | 1 |
+| 2012 | 21 | 445 | 73 | 11 | 96 | 0 |
+| 2015 | 35 | 818 | 148 | 0 | 333 | 0 |
+| 2016 | 35 | 777 | 182 | 2 | 241 | 1 |
+| 2017 | 35 | 820 | 176 | 1 | 289 | 7 |
+| 2018 | 35 | 909 | 118 | 0 | 454 | 0 |
+| 2019 | 35 | 892 | 72 | 0 | 508 | 0 |
+
+How to read these years:
+
+- **70 is the program's value today.** The file does not say what value the program used in each of these years, so "above 70" here is a count against today's value, not a count of the warnings of the time.
+- **2013 and 2014 have no result in the source.** They are missing, not zero.
+- **From 2008 to 2012 only 21 of the 35 points were sampled.**
+- **Do not compare `highest` across these years.** The most the laboratory could count changed: 240 in some years and 24,196 in others. Where a year has `above_limit`, some result was higher than `highest`.
+
+
 ## What was not used
 
 - **EPA BEACON** (https://beacon.epa.gov/), EPA's system of beach notices: it did not answer a plain request on 2026-12-14. No way around was tried. The notices (which days each beach was under a warning) are therefore not in the observatory. Checked again on 2026-12-21: the site answers, and its application page (`/ords/beacon2/r/beacon_apex/beacon2/`) says "This application is currently unavailable at this time." Still blocked; no way around was tried.
 - **DRNA's own notices** are not in this file. Since 2026-12-22 they are copied in `beach_notices.json` (docs/beach-notices.md), and the pop-up of the layer shows the newest one beside the past samples.
-- **Years before 2020.** The source has results since 2008, but 3,123 of those from 2008 to 2019 have no number (the laboratory reported only "below" or "above" what it could count, or nothing), and it has no result from 2013 or 2014. They need the laboratory's limits to be read well, which are in another profile of the portal, and are not in this file. 2020 to 2023 were added on 2026-12-22 as `by_year`: on 2026-12-21 the portal had answered with a certificate that did not match its name, and the build does not skip that check; on 2026-12-22 it answered correctly, with the same 14,049 results as on 2026-12-14.
+- **Results of the 14 sampling points left out.** The years before 2020 are now read for the 35 points of the file only (next section). A point with no result in 2024 or 2025 stays out, with its older results.
 - **Samples after 2025-12-16.** Checked on 2026-12-21: the Water Quality Portal returns no enterococci result of `PR_BEACH_WQX` dated 2025-12-17 or later. The file is therefore rebuilt by hand, not on a schedule (`refresh/sources.json`, `wqp_pr_beach`): a scheduled rebuild would find nothing new. Check again each quarter.
 
 ## Where it is
