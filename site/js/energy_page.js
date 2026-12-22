@@ -72,50 +72,35 @@
 
   // 1 · the mix, every full year: stacked bars of shares
   function drawMix() {
-    const A = D.annual_gwh, ys = Object.keys(A).sort(), keys = Object.keys(FUEL);
-    const W = 900, H = 340, L = 44, R = 10, Tp = 10, B = 34, bw = (W - L - R) / ys.length;
-    let s = '';
-    for (let v = 0; v <= 100; v += 25) s += `<line x1="${L}" x2="${W - R}" y1="${Tp + (100 - v) / 100 * (H - Tp - B)}" y2="${Tp + (100 - v) / 100 * (H - Tp - B)}" stroke="#e3e6ec"/><text x="${L - 6}" y="${Tp + (100 - v) / 100 * (H - Tp - B) + 4}" text-anchor="end" class="tick">${escH(pct(v, 0))}</text>`;
-    ys.forEach((y, i) => {
-      const t = keys.reduce((a, k) => a + (A[y][k] || 0), 0); let acc = 0;
-      keys.forEach(k => {
-        const v = (A[y][k] || 0) / t * 100; if (!v) return;
-        const y0 = Tp + (100 - acc - v) / 100 * (H - Tp - B), h = v / 100 * (H - Tp - B); acc += v;
-        s += `<rect x="${(L + i * bw + 2).toFixed(1)}" y="${y0.toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(2)}" fill="${FUEL[k][0]}"><title>${escH(`${y} · ${T(FUEL[k][1])}: ${pct(v)} (${fmt(A[y][k])} GWh)`)}</title></rect>`;
-      });
-      if (i % 2 === 0 || ys.length < 12) s += `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H - B + 16}" text-anchor="middle" class="tick">${y}</text>`;
-    });
+    const A = D.annual_gwh, ys = Object.keys(A).sort(), keys = Object.keys(FUEL), tot = ys.map(y => keys.reduce((a, k) => a + (A[y][k] || 0), 0));
     const last = ys[ys.length - 1], sh = shares(A[last]);
     const label = T('Stacked bar chart: Puerto Rico\'s electricity production by source, every year from {a} to {b}. In {b}, renewables were {r} of production with rooftop solar sent to the grid, {p} from the plants alone.', { a: ys[0], b: last, r: pct(sh.withRooftop), p: pct(sh.plants) });
-    $('#enMix').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${escH(label)}">${s}</svg>`
-      + `<div class="pm-legend bb-legend">${keys.map(k => `<span class="pm-keyrow"><i style="background:${FUEL[k][0]}"></i>${escH(T(FUEL[k][1]))}</span>`).join('')}</div>`;
+    // the fuels keep the colors of the Power plants layer, so a fuel is the same color on the map and here
+    chart('bar', $('#enMix'), { aria: label, labels: ys, stacked: true, head: T('Year'), domain: [0, 100], format: (v) => pct(v), axis: (v) => pct(v, 0),
+      series: keys.map(k => ({ name: T(FUEL[k][1]), color: FUEL[k][0], values: ys.map((y, i) => tot[i] ? (A[y][k] || 0) / tot[i] * 100 : null) })) });
     const rps = D.series.rps_pct, rm = D.series.months, yr = rm.map((m, i) => [m, rps[i]]).filter(([m, v]) => m.startsWith(last) && v != null);
     const avg = yr.length ? yr.reduce((a, [, v]) => a + v, 0) / yr.length : null;
     $('#enMixNote').textContent = T('LUMA counted {a} of the electricity it distributed in {y} toward the renewable portfolio standard, on average over the year. Act 17-2019 set 40% for 2025; Act 1-2025 removed that target and kept 100% for 2050.', { a: pct(avg), y: last });
     $('#enMix').dataset.done = '1';
   }
 
-  // a line chart of monthly series: [{ values, color, label, dash }], optional flat reference lines
-  function lineChart(months, lines, opt = {}) {
-    const W = 900, H = opt.h || 300, L = 56, R = 14, Tp = 12, B = 34, n = months.length;
-    const vals = lines.flatMap(l => l.values).concat((opt.refs || []).map(r => r.v)).filter(v => v != null);
-    const y1 = Math.max(...vals) * 1.08 || 1, X = (i) => L + i / Math.max(1, n - 1) * (W - L - R), Y = (v) => Tp + (1 - v / y1) * (H - Tp - B);
-    let s = '';
-    const step = Math.pow(10, Math.floor(Math.log10(y1))) / (y1 / Math.pow(10, Math.floor(Math.log10(y1))) < 2.5 ? 4 : y1 / Math.pow(10, Math.floor(Math.log10(y1))) < 5 ? 2 : 1);
-    for (let v = 0; v <= y1; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e6ec"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${escH(fmt(v, step < 1 ? 1 : 0))}</text>`;
-    months.forEach((m, i) => { if (m.endsWith('-01') && (n < 80 || +m.slice(0, 4) % 2 === 0)) s += `<text x="${X(i)}" y="${H - B + 16}" text-anchor="middle" class="tick">${m.slice(0, 4)}</text>`; });
-    (opt.refs || []).forEach(r => { s += `<line x1="${L}" x2="${W - R}" y1="${Y(r.v)}" y2="${Y(r.v)}" stroke="${r.color}" stroke-dasharray="5 4"/><text x="${W - R}" y="${Y(r.v) - 5}" text-anchor="end" class="tick" fill="${r.color}">${escH(r.label)}</text>`; });
-    lines.forEach(l => { let d = '', pen = false; l.values.forEach((v, i) => { if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; }); s += `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="2.4"${l.dash ? ' stroke-dasharray="6 4"' : ''}/>`; });
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${escH(opt.label || '')}">${s}</svg>`
-      + `<div class="pm-legend bb-legend">${lines.map(l => `<span class="pm-keyrow"><i${l.dash ? ' class="en-dash"' : ''} style="${l.dash ? 'color' : 'background'}:${l.color}"></i>${escH(l.label)}</span>`).join('')}</div>`;   // a dashed series has a dashed key
+  // The charts are the shared ones (js/core/charts.js; docs/visualization.md): a tooltip and the arrow keys read each month, and each chart keeps its numbers in a table and a CSV.
+  const chart = (type, el, spec) => root.Core.charts[type](el, Object.assign({ csv: { name: 'energy.csv', from: ['energy.json'] } }, spec));
+  /** A line chart of monthly series [{ values, color, label, dash, role }]: the axis prints January (every other year over long spans), the tooltip and the table name the month. */
+  function lineChart(el, months, lines, opt = {}) {
+    const n = months.length;
+    chart('line', el, { aria: opt.label, labels: months, height: opt.h, head: T('Month'), format: opt.format || ((v) => fmt(v, 1)), axis: (v) => fmt(v),
+      tick: (m) => m.endsWith('-01') && (n < 80 || +m.slice(0, 4) % 2 === 0), short: (m) => m.slice(0, 4), tip: (k) => MON(months[k]),
+      series: lines.map(l => ({ name: l.label, values: l.values, color: l.color, role: l.role, dash: l.dash ? true : l.role === 'ref' ? true : false })) });
   }
 
   // 2 · rooftop solar and batteries
   function drawRooftop() {
     const s = D.series, i0 = s.rooftop_mw.findIndex(v => v != null && v > 0), months = s.months.slice(i0), mw = s.rooftop_mw.slice(i0), [last, li] = lastOf(s.rooftop_mw);
     const label = T('Line chart: rooftop solar capacity registered with the utility, every month from {a} to {b}, reaching {v} MW, against the {r} MW of renewable power plants.', { a: MON(months[0]), b: MON(s.months[li]), v: fmt(last), r: fmt(D.capacity.renewable_mw) });
-    $('#enRooftop').innerHTML = lineChart(months, [{ values: mw, color: '#9c7a00', label: T('Rooftop solar, MW (LUMA)') }],
-      { label, refs: [{ v: D.capacity.renewable_mw, color: '#009E73', label: T('Renewable power plants: {v} MW (EIA, {m})', { v: fmt(D.capacity.renewable_mw), m: MON(D.capacity.as_of) }) }] });
+    // the renewable plants are a flat comparison line: their capacity now (EIA), not a series over time
+    lineChart($('#enRooftop'), months, [{ values: mw, color: '#9c7a00', label: T('Rooftop solar, MW (LUMA)') },
+      { values: months.map(() => D.capacity.renewable_mw), role: 'ref', label: T('Renewable power plants: {v} MW (EIA, {m})', { v: fmt(D.capacity.renewable_mw), m: MON(D.capacity.as_of) }) }], { label });
     const b = D.municipios.bess_series, bl = b.total[b.total.length - 1], j = Math.max(i0, li - 60);   // five years before the last month
     $('#enRooftopNote').textContent = T('Rooftop solar grew from {a} MW in {ma} to {b} MW in {mb}, {x} times the capacity of the renewable power plants. Batteries: {n} installations in {mn}, {f} in {mf}.', {
       a: fmt(s.rooftop_mw[j]), ma: MON(s.months[j]), b: fmt(last), mb: MON(s.months[li]),
@@ -149,7 +134,7 @@
   function drawSaidi() {
     const s = D.saidi, sum = lastSum(s.td), e = s.eia861_2025;
     const label = T('Line chart: minutes without power per customer each month from transmission and distribution outages (SAIDI), {a} to {b}. The last 12 months add up to {v} minutes.', { a: MON(s.months[0]), b: MON(s.months[s.months.length - 1]), v: fmt(sum) });
-    $('#enSaidi').innerHTML = lineChart(s.months, [{ values: s.td, color: '#4a1486', label: T('SAIDI, transmission and distribution (minutes)') }, { values: s.dist, color: '#a39fc9', label: T('Of it, distribution'), dash: true }], { label, h: 260 });
+    lineChart($('#enSaidi'), s.months, [{ values: s.td, color: '#4a1486', label: T('SAIDI, transmission and distribution (minutes)') }, { values: s.dist, color: '#a39fc9', label: T('Of it, distribution'), dash: true }], { label, h: 260, format: (v) => fmt(v) });
     $('#enSaidiNote').textContent = T('In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA\'s figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.', {
       m: MON(s.months[s.months.length - 1]), v: fmt(sum), h: fmt(sum / 60, 1), a: fmt(e.saidi_all), ah: fmt(e.saidi_all / 60, 1), f: fmt(e.saifi_all, 1) });
     // how many outages, how long each, and where they started (the same 12 months)
@@ -171,7 +156,9 @@
   function drawSaidiOne() {
     const s = D.saidi, n = Math.min(36, s.months.length), months = s.months.slice(-n), name = S.district;
     const label = T('Line chart: minutes without power per customer each month in the {name} district and in the whole grid, {a} to {b}.', { name, a: MON(months[0]), b: MON(months[n - 1]) });
-    $('#enSaidiOne').innerHTML = `<h3 class="bb-h3">${escH(T('{name}, month by month', { name }))}</h3>` + lineChart(months, [{ values: s.districts[name].slice(-n), color: '#4a1486', label: T('{name} district (minutes)', { name }) }, { values: s.td.slice(-n), color: '#8c8c8c', label: T('The whole grid (minutes)'), dash: true }], { label, h: 240 });
+    root.Core.charts.line($('#enSaidiOne'), { title: T('{name}, month by month', { name }), aria: label, labels: months, height: 240, head: T('Month'), format: (v) => fmt(v), short: (m) => m.slice(0, 4), tick: (m) => m.endsWith('-01'), tip: (k) => MON(months[k]),
+      series: [{ values: s.districts[name].slice(-n), color: '#4a1486', name: T('{name} district (minutes)', { name }) }, { values: s.td.slice(-n), role: 'ref', name: T('The whole grid (minutes)') }],
+      csv: { name: 'energy-district.csv', from: ['energy.json'] } });
   }
   // each fiscal year added up from July, minutes or interruptions
   function drawSaidiFy() {
@@ -205,7 +192,7 @@
   function drawPrice() {
     const p = D.price, i = p.months.length - 1;
     const label = T('Line chart: average residential price of electricity in Puerto Rico and the United States, every month from {a} to {b}: {pr} and {us} cents per kWh in the last month.', { a: MON(p.months[0]), b: MON(p.months[i]), pr: fmt(p.pr[i], 1), us: fmt(p.us[i], 1) });
-    $('#enPrice').innerHTML = lineChart(p.months, [{ values: p.pr, color: '#c4452c', label: T('Puerto Rico (the utility)') }, { values: p.us, color: '#3b73bd', label: T('United States') }], { label, h: 260 });
+    lineChart($('#enPrice'), p.months, [{ values: p.pr, role: 'pr', label: T('Puerto Rico (the utility)') }, { values: p.us, role: 'ref', label: T('United States') }], { label, h: 260, format: (v) => T('{v} ¢/kWh', { v: fmt(v, 2) }) });
   }
   // 7 · flood hazard
   function drawHazards() {

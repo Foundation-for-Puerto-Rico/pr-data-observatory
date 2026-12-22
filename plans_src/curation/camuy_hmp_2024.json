@@ -57,7 +57,11 @@
   "PP-5": {
    "type": "action",
    "es": "Generadores, cisterna y tormenteras en la alcaldía, policía y OMME",
-   "en": "Generators, cistern and storm shutters at city hall, police and emergency office"
+   "en": "Generators, cistern and storm shutters at city hall, police and emergency office",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   }
   },
   "PP-6": {
    "type": "action",

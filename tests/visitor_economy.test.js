@@ -58,6 +58,18 @@ test('section 1 is the chart of the report of the model, word for word', () => {
   assert.ok(html.indexOf('id="veGv"') < html.indexOf('class="ve-foot"'), 'the note says "the growth rates selected above"');
 });
 
+test('no figure of the model is compared with the year before, and the page says how to cite it', () => {
+  // In 2026 the model began to use observed hotel prices, so a change from 2025 can look like a fall in spending that did not happen (docs/visitor-economy.md).
+  for (const f of ['visitor_economy.js', 'visitor_regions.js']) {
+    const js = fs.readFileSync(path.join(SITE, 'js', f), 'utf8');
+    assert.doesNotMatch(js, /signed\((?!v, d = 1\))|\bchange\(|from \{y\}|\+y - 1/, f + ' shows no change between years');
+  }
+  assert.match(fs.readFileSync(path.join(SITE, 'js', 'visitor_economy.js'), 'utf8'), /https:\/\/observatory\.foundationpr\.org\/visitor-economy\.html/);
+  assert.match(html, /id="veCite"/);
+  assert.match(D.read, /^\d{4}-\d{2}-\d{2}$/, 'the citation gives the day the model was read');
+  assert.ok(html.includes('https://observatory.foundationpr.org/visitor-economy.html'), 'the Sources note gives the public address');
+});
+
 test('the data file: lodging types add to the total, and every group and figure has a name', () => {
   const known = new Set(V.METRIC.flatMap(g => g[1].map(m => m[0])));
   for (const cube of [D.annual, D.region]) {
@@ -143,7 +155,7 @@ test('the page: its containers, and GDP and GNI shown from the data', () => {
   for (const id of ['regions', 'vrStat', 'vrMapTitle', 'vrMap', 'vrLegend', 'vrRank', 'vrTitle', 'vrMunis', 'vrTiles', 'vrSplit', 'vrBasis', 'vrMatrix', 'vrAll', 'east'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<script src="js\/visitor_regions\.js\?v=\d+"><\/script>/);
-  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veSpendKey', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
+  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veCite', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
   assert.match(html, /<a href="#gdp" hidden>/);

@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'air_travel_page.js'));
-const { sum12, byYear, routeRows, filled, niceTop, REGION } = globalThis.AirTravelPage;
+const { sum12, byYear, routeRows, filled, REGION } = globalThis.AirTravelPage;
 const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', f), 'utf8'));
 
 test('the 12-month total starts at the 12th month and sums the 12 months that end there', () => {
@@ -29,10 +29,9 @@ test('routes of every airport add up by the airport at the other end; one airpor
   assert.deepStrictEqual(routeRows(R, 'SJU', 2), []);
 });
 
-test('seats filled and the round tops of the axes', () => {
+test('seats filled', () => {
   assert.strictEqual(filled(80, 100), 80);
   assert.strictEqual(filled(5, 0), null);
-  assert.deepStrictEqual([0.7, 3, 12, 180, 7100000].map(niceTop), [1, 5, 20, 200, 10000000]);
 });
 
 test('every region of the routes file has a name, and the routes add up to the monthly arrivals', { skip: !fs.existsSync(path.join(__dirname, '..', 'site', 'data', 'air_routes.json')) }, () => {

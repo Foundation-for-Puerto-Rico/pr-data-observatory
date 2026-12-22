@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'birds_page.js'));
-const { quintiles, classOf, rows, perYear, niceTop, projectGeo, NAMES, STATUS } = globalThis.BirdsPage;
+const { quintiles, classOf, rows, perYear, projectGeo, NAMES, STATUS } = globalThis.BirdsPage;
 const file = path.join(__dirname, '..', 'site', 'data', 'birds.json');
 
 test('five classes of about the same size, and a class for each value', () => {
@@ -23,10 +23,9 @@ test('municipios sort by any column, names in Spanish order', () => {
   assert.deepStrictEqual(rows(d, ['species', -1]).map(r => r.name), ['Añasco', 'Ponce', 'Cayey'], 'ties by name');
 });
 
-test('a five-year count as a count a year, and the round tops', () => {
+test('a five-year count as a count a year', () => {
   assert.strictEqual(perYear(50, 5), 10);
   assert.strictEqual(perYear(null, 5), null);
-  assert.deepStrictEqual([0.7, 3, 12, 180, 13101].map(niceTop), [1, 5, 20, 200, 20000]);
 });
 
 test('the outlines are projected 900 units wide, north up', () => {

@@ -13,11 +13,11 @@
     "en": "Carry out the mitigation plan through its committee",
     "translated": "en"
    },
-   "text": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Todos los peligros Municipio de Vieques a través del Comité de Planificación.",
+   "text": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Municipio de Vieques a través del Comité de Planificación.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -70,13 +70,13 @@
     "page_end": 308,
     "printed_page": "307",
     "source_locator": "Tabla 72, P-1",
-    "quote": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Todos los peligros Municipio de Vieques a través del Comité de Planificación",
+    "quote": "Continuar la implementación del Plan de Mitigación contra Peligros Naturales en el Municipio de Vieques a través del Comité de Planificación",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -84,9 +84,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -165,7 +165,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -173,7 +173,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -191,11 +191,11 @@
     "en": "Mitigation policies through land use",
     "translated": "en"
    },
-   "text": "Promover políticas de mitigación mediante la Todos los peligros planificación del uso del suelo.",
+   "text": "Promover políticas de mitigación mediante la planificación del uso del suelo.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -249,13 +249,13 @@
     "page_end": 308,
     "printed_page": "307",
     "source_locator": "Tabla 72, P-3",
-    "quote": "Promover políticas de mitigación mediante la Todos los peligros planificación del uso del suelo",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso del suelo",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -263,9 +263,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -281,11 +281,11 @@
     "en": "Regulate building in hazard zones",
     "translated": "en"
    },
-   "text": "Reglamentar la construcción en aquellas Todos los peligros zonas que presenten riesgos significativos.",
+   "text": "Reglamentar la construcción en aquellas zonas que presenten riesgos significativos.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -339,13 +339,13 @@
     "page_end": 308,
     "printed_page": "307",
     "source_locator": "Tabla 72, P-4",
-    "quote": "Reglamentar la construcción en aquellas Todos los peligros zonas que presenten riesgos significativos",
+    "quote": "Reglamentar la construcción en aquellas zonas que presenten riesgos significativos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -353,9 +353,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -371,11 +371,11 @@
     "en": "GIS to inventory critical facilities",
     "translated": "en"
    },
-   "text": "Adquirir el Sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y las viviendas que deben ser demolidas o reforzadas. La información que provee Todos los peligros el sistema puede facilitar el proceso de hacer reclamaciones para obtener fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples.",
+   "text": "Adquirir el Sistema de Información Geográfica (GIS) para obtener el inventario georreferenciado (GPS) de las facilidades críticas que necesitan ser rehabilitadas y las viviendas que deben ser demolidas o reforzadas. La información que provee el sistema puede facilitar el proceso de hacer reclamaciones para obtener fondos después de desastres. También, es esencial para mejorar la base estadística, a partir de la cual ayudará a la calidad y precisión del perfil de riesgo de los peligros naturales múltiples.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -435,7 +435,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -443,7 +443,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -461,11 +461,11 @@
     "en": "Mitigation in new municipal buildings",
     "translated": "en"
    },
-   "text": "Continuar asegurándose que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio continúen incorporando medidas de mitigación. Se realizará un inventario para determinar, de acuerdo con el año de construcción, cuáles requieren que sean implementadas medidas Todos los peligros de rehabilitación estructural y establecerá prioridades de acuerdo con el uso de la estructura. Las estructuras que son facilidades críticas y necesarias después de un desastre para poder facilitar la labor de respuesta y recuperación serán evaluadas para establecer medidas de mitigación.",
+   "text": "Continuar asegurándose que todos los edificios municipales nuevos, así como las instalaciones críticas del municipio continúen incorporando medidas de mitigación. Se realizará un inventario para determinar, de acuerdo con el año de construcción, cuáles requieren que sean implementadas medidas de rehabilitación estructural y establecerá prioridades de acuerdo con el uso de la estructura. Las estructuras que son facilidades críticas y necesarias después de un desastre para poder facilitar la labor de respuesta y recuperación serán evaluadas para establecer medidas de mitigación.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -526,7 +526,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -534,7 +534,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -552,11 +552,11 @@
     "en": "Review building in flood-prone areas",
     "translated": "en"
    },
-   "text": "Revisión activa de las construcciones en áreas susceptibles a inundación. El municipio recibe solicitudes de endosos y revisa la localización de las construcciones propuestas referida por las agencias reguladoras y establece los posibles efectos de éstas en los diferentes Inundaciones sectores para que se puedan emitir conclusiones basado en las recomendaciones ofrecidas. En la actualidad el Municipio no tiene ninguna jerarquía delegada por parte de la Junta de Planificación para emitir permisos, pero utiliza el plan de mitigación y los riesgos que están incluidos para proveer comentarios con recomendaciones.",
+   "text": "Revisión activa de las construcciones en áreas susceptibles a inundación. El municipio recibe solicitudes de endosos y revisa la localización de las construcciones propuestas referida por las agencias reguladoras y establece los posibles efectos de éstas en los diferentes sectores para que se puedan emitir conclusiones basado en las recomendaciones ofrecidas. En la actualidad el Municipio no tiene ninguna jerarquía delegada por parte de la Junta de Planificación para emitir permisos, pero utiliza el plan de mitigación y los riesgos que están incluidos para proveer comentarios con recomendaciones.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -615,7 +615,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -623,7 +623,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -641,11 +641,11 @@
     "en": "No building in storm surge and erosion zones",
     "translated": "en"
    },
-   "text": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo a marejada ciclónica y erosión costera e inundación, incluyendo áreas de amortiguamiento, salvo que sea estrictamente necesario. Se removerán estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema Erosión Costera de erosión. Se removerá chatarra, basura y Inundaciones cualquier residuo que afecte el movimiento Marejada ciclónica natural de la arena en la zona de la marejada. El municipio continuará con la identificación de fondos, tanto de agencias estatales y federales, para poder realizar adquisiciones de estructuras, realizará campañas de limpiezas y como parte de las campañas educativas se orientará para evitar el depósito de escombros en las playas.",
+   "text": "No se permitirá la construcción o rehabilitación en las zonas identificadas como de alto riesgo a marejada ciclónica y erosión costera e inundación, incluyendo áreas de amortiguamiento, salvo que sea estrictamente necesario. Se removerán estructuras obsoletas de hormigón y metal ubicadas en la playa que agraven el problema Erosión Costera de erosión. Se removerá chatarra, basura y Inundaciones cualquier residuo que afecte el movimiento natural de la arena en la zona de la marejada. El municipio continuará con la identificación de fondos, tanto de agencias estatales y federales, para poder realizar adquisiciones de estructuras, realizará campañas de limpiezas y como parte de las campañas educativas se orientará para evitar el depósito de escombros en las playas.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "storm_surge"
    ],
    "priority": {
     "value": "medium",
@@ -706,7 +706,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -714,7 +714,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -732,11 +732,11 @@
     "en": "Review development codes and ordinances",
     "translated": "en"
    },
-   "text": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se Todos los riesgos encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos de este Plan.",
+   "text": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos de este Plan.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -789,13 +789,13 @@
     "page_end": 313,
     "printed_page": "312",
     "source_locator": "Tabla 72, P-9",
-    "quote": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se Todos los riesgos encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos",
+    "quote": "Revisar y actualizar los códigos y ordenanzas sobre desarrollo para asegurar que éstas se encuentren en armonía con las estrategias de mitigación y la evaluación de riesgos de este Plan",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -803,9 +803,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -886,7 +886,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -894,7 +894,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -977,7 +977,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -985,7 +985,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -1003,11 +1003,12 @@
     "en": "Collect rainwater in cisterns",
     "translated": "en"
    },
-   "text": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un Sequía sistema de colección de agua por lluvia en cisternas u otras Inundaciones herramientas alternas de almacenamiento de aguas en las instalaciones críticas en Vieques.",
+   "text": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un sistema de colección de agua por lluvia en cisternas u otras herramientas alternas de almacenamiento de aguas en las instalaciones críticas en Vieques.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "drought",
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -1062,13 +1063,13 @@
     "page_end": 316,
     "printed_page": "315",
     "source_locator": "Tabla 72, P-12",
-    "quote": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un Sequía",
+    "quote": "Desarrollar un programa de manejo de reservas de agua mediante la implementación de un sistema",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1076,9 +1077,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1094,11 +1095,12 @@
     "en": "Ban development in flood zones",
     "translated": "en"
    },
-   "text": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo Inundaciones ilegal en áreas propensas a inundación conforme al Reglamento sobre Áreas Marejada ciclónica Especiales de Riesgo a Inundación, mejor conocido como el Reglamento e Planificación #13, según enmendado.",
+   "text": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo ilegal en áreas propensas a inundación conforme al Reglamento sobre Áreas Especiales de Riesgo a Inundación, mejor conocido como el Reglamento e Planificación #13, según enmendado.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood",
+    "storm_surge"
    ],
    "priority": {
     "value": "high",
@@ -1152,13 +1154,13 @@
     "page_end": 316,
     "printed_page": "315",
     "source_locator": "Tabla 72, P-13",
-    "quote": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo Inundaciones",
+    "quote": "El municipio y sus dependencias participarán activamente en el esfuerzo de implementar controles de uso de tierras para prohibir el desarrollo ilegal",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1166,9 +1168,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1184,11 +1186,11 @@
     "en": "Generators and power for critical facilities",
     "translated": "en"
    },
-   "text": "Sistemas de generación de energía eléctrica como la instalación de generadores de energía eléctrica de diesel en instalaciones críticas, generación de energía alternativa mediante la instalación de placas solares y sistemas de Vientos fuertes almacenamiento de energía. Asimismo, Terremotos implementar otros sistemas de generación de energía como lo son los Micro Grids y sus componentes. La capacidad de estos deberá ser suficiente para sostener las actividades llevadas a cabo en estas instalaciones.",
+   "text": "Sistemas de generación de energía eléctrica como la instalación de generadores de energía eléctrica de diesel en instalaciones críticas, generación de energía alternativa mediante la instalación de placas solares y sistemas de Vientos fuertes almacenamiento de energía. Asimismo, implementar otros sistemas de generación de energía como lo son los Micro Grids y sus componentes. La capacidad de estos deberá ser suficiente para sostener las actividades llevadas a cabo en estas instalaciones.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "high",
@@ -1249,7 +1251,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1257,7 +1259,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -1339,7 +1341,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1347,7 +1349,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -1365,11 +1367,11 @@
     "en": "Regulate building in seismic liquefaction zones",
     "translated": "en"
    },
-   "text": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda Terremotos sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques.",
+   "text": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
@@ -1423,13 +1425,13 @@
     "page_end": 318,
     "printed_page": "317",
     "source_locator": "Tabla 72, P-16",
-    "quote": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda Terremotos sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques",
+    "quote": "Fomentar la regulación del desarrollo y/o construcciones en zonas de riesgo de licuefacción y ampliación de onda sísmica, integrando estas limitaciones en el Plan Territorial del Municipio de Vieques",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1437,9 +1439,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1455,11 +1457,11 @@
     "en": "Non-structural mitigation in critical facilities",
     "translated": "en"
    },
-   "text": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los Terremotos movimiento súbitos y violentos de estos bienes. Por ejemplo, anclaje de armarios, mover artículos pesados en la parte baja de anaqueles, reforzar lámparas colgantes, entre otros.",
+   "text": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los movimiento súbitos y violentos de estos bienes. Por ejemplo, anclaje de armarios, mover artículos pesados en la parte baja de anaqueles, reforzar lámparas colgantes, entre otros.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "high",
@@ -1514,13 +1516,13 @@
     "page_end": 318,
     "printed_page": "317",
     "source_locator": "Tabla 72, P-17",
-    "quote": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los Terremotos movimiento súbitos y violentos de",
+    "quote": "Implementar medidas de mitigación no estructurales para proteger los bienes muebles de las instalaciones críticas del municipio y reducir las lesiones causadas por los movimiento súbitos y violentos de estos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1528,9 +1530,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1546,11 +1548,11 @@
     "en": "Georeferenced system to inventory landslides",
     "translated": "en"
    },
-   "text": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el Deslizamientos municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y frecuencia del evento.",
+   "text": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y frecuencia del evento.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -1604,13 +1606,13 @@
     "page_end": 319,
     "printed_page": "318",
     "source_locator": "Tabla 72, P-18",
-    "quote": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el Deslizamientos municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y",
+    "quote": "Adquisición de un sistema georreferenciado para inventariar, entre otras cosas, la ocurrencia de deslizamientos en el municipio, incluyendo información sobre los daños ocasionados por el evento, perfil, magnitud y frecuencia",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1618,9 +1620,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1636,11 +1638,11 @@
     "en": "Inspect critical facilities regularly",
     "translated": "en"
    },
-   "text": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que Inundaciones necesitan modificarse se procederá a implementar Marejadas medidas de mitigación ciclónicas conjuntas para reducir pérdidas de vida y Vientos fuertes propiedad. A su vez, esta medida permitirá la continuidad de la instalación crítica después de que ocurra algún evento natural.",
+   "text": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que necesitan modificarse se procederá a implementar Marejadas medidas de mitigación ciclónicas conjuntas para reducir pérdidas de vida y Vientos fuertes propiedad. A su vez, esta medida permitirá la continuidad de la instalación crítica después de que ocurra algún evento natural.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -1695,13 +1697,13 @@
     "page_end": 319,
     "printed_page": "318",
     "source_locator": "Tabla 72, P-19",
-    "quote": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que Inundaciones necesitan modificarse",
+    "quote": "Realizar inspecciones periódicas para examinar las condiciones estructurales y no estructurales de las instalaciones críticas del Terremotos municipio. Tsunamis Una vez se identifiquen los activos municipales que necesitan modificarse se",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1709,7 +1711,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -1727,11 +1729,11 @@
     "en": "Link with nonprofits and community groups",
     "translated": "en"
    },
-   "text": "Implementar un enlace entre el Comité de Planificación y las organizaciones sin fines de lucro, grupos comunitarios, entidades religiosas y otros. Esto se logrará mediante la creación de un Comité Todos los peligros Comunitario que fomente naturales incluidos en sus comunidades el en este Plan desarrollo y la implementación de estrategias de mitigación a nivel municipal, comunitario e individual. Es a través de comunidades informadas que logramos un país más resiliente.",
+   "text": "Implementar un enlace entre el Comité de Planificación y las organizaciones sin fines de lucro, grupos comunitarios, entidades religiosas y otros. Esto se logrará mediante la creación de un Comité Comunitario que fomente naturales incluidos en sus comunidades el en este Plan desarrollo y la implementación de estrategias de mitigación a nivel municipal, comunitario e individual. Es a través de comunidades informadas que logramos un país más resiliente.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -1792,7 +1794,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1800,7 +1802,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -1818,11 +1820,11 @@
     "en": "Identify land at risk",
     "translated": "en"
    },
-   "text": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las Todos los peligros áreas identificadas con potencial de inundación naturales incluidos severa, deslizamiento de en este Plan terreno, entre otros peligros naturales para sobre poner un distrito de espacio abierto (R-EA), 44 C.F.R, Parte 80.",
+   "text": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las áreas identificadas con potencial de inundación naturales incluidos severa, deslizamiento de en este Plan terreno, entre otros peligros naturales para sobre poner un distrito de espacio abierto (R-EA), 44 C.F.R, Parte 80.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -1877,13 +1879,13 @@
     "page_end": 321,
     "printed_page": "320",
     "source_locator": "Tabla 72, P-21",
-    "quote": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las Todos los peligros",
+    "quote": "Identificar terrenos en los cuales existan condiciones de riesgo debido a la ocurrencia de un evento natural. Por ejemplo, las áreas identificadas con",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1891,9 +1893,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1909,11 +1911,11 @@
     "en": "Plant vegetation against coastal erosion",
     "translated": "en"
    },
-   "text": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el Marejada ciclónica peligro de erosión costera y marejada ciclónica.",
+   "text": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el peligro de erosión costera y marejada ciclónica.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "storm_surge"
    ],
    "priority": {
     "value": "high",
@@ -1968,13 +1970,13 @@
     "page_end": 321,
     "printed_page": "320",
     "source_locator": "Tabla 72, P-22",
-    "quote": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el Marejada ciclónica peligro de erosión costera y marejada ciclónica",
+    "quote": "Implementar proyectos de siembra de vegetación y Erosión costera otros mecanismos necesaria para reducir el peligro de erosión costera y marejada ciclónica",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1982,7 +1984,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -2000,11 +2002,11 @@
     "en": "Identify the hardest-hit areas and seek funds",
     "translated": "en"
    },
-   "text": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos Todos los peligros correspondientes, la naturales creación de distritos sobrepuestos bajo la identificados en calificación Zona de Riesgo este Plan (ZR). Esta acción se llevará conforme al Reglamento Conjunto para la Evaluación y Expedición de Permisos relacionados al Desarrollo, Uso de Terrenos y Operación de negocios.",
+   "text": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos correspondientes, la naturales creación de distritos sobrepuestos bajo la identificados en calificación Zona de Riesgo este Plan (ZR). Esta acción se llevará conforme al Reglamento Conjunto para la Evaluación y Expedición de Permisos relacionados al Desarrollo, Uso de Terrenos y Operación de negocios.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -2059,13 +2061,13 @@
     "page_end": 322,
     "printed_page": "321",
     "source_locator": "Tabla 72, P-23",
-    "quote": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos Todos los peligros",
+    "quote": "Identificar áreas específicas que sufren o pudieran sufrir, en mayor magnitud, el impacto de un evento atmosférico o peligro natural y solicitar, mediante los procedimientos correspondientes, la naturales",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2073,7 +2075,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -2091,11 +2093,11 @@
     "en": "Runoff management plan",
     "translated": "en"
    },
-   "text": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares Inundaciones en los cuales debe mejorar el manejo de aguas pluviales.",
+   "text": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares en los cuales debe mejorar el manejo de aguas pluviales.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -2149,13 +2151,13 @@
     "page_end": 322,
     "printed_page": "321",
     "source_locator": "Tabla 72, P-24",
-    "quote": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares Inundaciones en los cuales debe mejorar el manejo de aguas pluviales",
+    "quote": "Preparar un Plan de Manejo de Escorrentías para identificar los lugares en los cuales debe mejorar el manejo de aguas pluviales",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2163,9 +2165,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2181,11 +2183,11 @@
     "en": "Public facilities that withstand hazards",
     "translated": "en"
    },
-   "text": "Desarrollar iniciativas inter agenciales para asegurarse de que las Todos los peligros instalaciones públicas sean resistentes a los diferentes peligros.",
+   "text": "Desarrollar iniciativas inter agenciales para asegurarse de que las instalaciones públicas sean resistentes a los diferentes peligros.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -2240,13 +2242,13 @@
     "page_end": 323,
     "printed_page": "322",
     "source_locator": "Tabla 73, PP-1",
-    "quote": "Desarrollar iniciativas inter agenciales para asegurarse de que las Todos los peligros instalaciones públicas sean resistentes a los diferentes peligros",
+    "quote": "Desarrollar iniciativas inter agenciales para asegurarse de que las instalaciones públicas sean resistentes a los diferentes peligros",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2254,9 +2256,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2337,7 +2339,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2345,7 +2347,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -2363,11 +2365,11 @@
     "en": "Promote flood insurance (NFIP)",
     "translated": "en"
    },
-   "text": "Promover la adquisición y uso del Seguro Nacional Inundaciones contra Inundaciones (NFIP, por sus siglas en inglés)",
+   "text": "Promover la adquisición y uso del Seguro Nacional contra Inundaciones (NFIP, por sus siglas en inglés)",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2421,13 +2423,13 @@
     "page_end": 324,
     "printed_page": "323",
     "source_locator": "Tabla 73, PP-3",
-    "quote": "Promover la adquisición y uso del Seguro Nacional Inundaciones contra Inundaciones (NFIP, por sus siglas en inglés)",
+    "quote": "Promover la adquisición y uso del Seguro Nacional contra Inundaciones (NFIP, por sus siglas en inglés)",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2435,9 +2437,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2453,11 +2455,11 @@
     "en": "Inventory of buildings to buy out in flood zones",
     "translated": "en"
    },
-   "text": "Desarrollar un inventario de posibles estructuras a adquirir Inundaciones en áreas de alto riesgo a inundación.",
+   "text": "Desarrollar un inventario de posibles estructuras a adquirir en áreas de alto riesgo a inundación.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -2512,13 +2514,13 @@
     "page_end": 325,
     "printed_page": "324",
     "source_locator": "Tabla 73, PP-4",
-    "quote": "Desarrollar un inventario de posibles estructuras a adquirir Inundaciones en áreas de alto riesgo a inundación",
+    "quote": "Desarrollar un inventario de posibles estructuras a adquirir en áreas de alto riesgo a inundación",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2526,9 +2528,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2544,11 +2546,11 @@
     "en": "Safe land to relocate families",
     "translated": "en"
    },
-   "text": "Identificación de terrenos para relocalizar a las familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a inundaciones y cualquier otro riesgo natural para que las familias que residan Todos los peligros en lugares vulnerables puedan ser relocalizadas y construyan sus estructuras en lugares seguros. Se establecerán prioridades basadas en el riesgo al cuál están expuestas las familias, para así determinar prioridades para proveer terrenos.",
+   "text": "Identificación de terrenos para relocalizar a las familias en áreas seguras. El municipio identificará terrenos disponibles en lugares que no sean susceptibles a inundaciones y cualquier otro riesgo natural para que las familias que residan en lugares vulnerables puedan ser relocalizadas y construyan sus estructuras en lugares seguros. Se establecerán prioridades basadas en el riesgo al cuál están expuestas las familias, para así determinar prioridades para proveer terrenos.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "medium",
@@ -2609,7 +2611,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2617,7 +2619,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -2635,11 +2637,11 @@
     "en": "Storm shutters for municipal facilities",
     "translated": "en"
    },
-   "text": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Vientos fuertes Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas.",
+   "text": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "wind"
    ],
    "priority": {
     "value": "high",
@@ -2694,13 +2696,13 @@
     "page_end": 327,
     "printed_page": "326",
     "source_locator": "Tabla 73, PP-6",
-    "quote": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Vientos fuertes Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas",
+    "quote": "Instalación de tormenteras en las instalaciones municipales tales como Obras Públicas Municipal, Centro de Diagnóstico y Tratamiento y otras instalaciones críticas",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2708,9 +2710,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2726,11 +2728,11 @@
     "en": "Generators for critical facilities",
     "translated": "en"
    },
-   "text": "Continuar la instalación de generadores eléctricos en las instalaciones críticas. Las instalaciones críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos o en condiciones Vientos fuertes normales y que haya un problema eléctrico, es necesario que estén operacionales para responder a alguna situación de emergencia que pueda surgir. Se ha identificado la necesidad de instalar en la Alcaldía y la Oficina de Finanzas que deben estar disponible en caso de situaciones de emergencias.",
+   "text": "Continuar la instalación de generadores eléctricos en las instalaciones críticas. Las instalaciones críticas ofrecen servicios en caso de emergencias y se les requiere operar 24 horas para la protección de la vida y propiedad. En caso de eventos atmosféricos o en condiciones normales y que haya un problema eléctrico, es necesario que estén operacionales para responder a alguna situación de emergencia que pueda surgir. Se ha identificado la necesidad de instalar en la Alcaldía y la Oficina de Finanzas que deben estar disponible en caso de situaciones de emergencias.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "wind"
    ],
    "priority": {
     "value": "high",
@@ -2791,7 +2793,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2799,7 +2801,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -2817,11 +2819,11 @@
     "en": "Inventory of critical facilities vulnerable to wind",
     "translated": "en"
    },
-   "text": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos Vientos fuertes fuertes para la instalación de tormenteras en estos activos.",
+   "text": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos fuertes para la instalación de tormenteras en estos activos.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "wind"
    ],
    "priority": {
     "value": "high",
@@ -2876,13 +2878,13 @@
     "page_end": 329,
     "printed_page": "328",
     "source_locator": "Tabla 73, PP-8",
-    "quote": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos Vientos fuertes fuertes para la instalación de tormenteras en estos activos",
+    "quote": "Realizar un inventario de las instalaciones críticas del municipio, vulnerables a daños a causa de vientos fuertes para la instalación de tormenteras en estos activos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2890,9 +2892,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2908,11 +2910,12 @@
     "en": "Plants and netting to hold soil",
     "translated": "en"
    },
-   "text": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas, redes o vallas de seguridad. Se utilizará el conocimiento de ingeniería para definir los lugares a ser instaladas basada en inspecciones visuales o estudios Deslizamientos geotécnicos y lugares donde ya ha Terremotos ocurrido deslizamiento, donde haya erosión o las pendientes mayores de 35 grados, criterio utilizado por el Servicio Geológico Federal (USGS, por sus siglas en inglés) para definir las pendientes con riesgo a deslizamientos en Puerto Rico.",
+   "text": "Sembrar vegetación que ayude en la retención del terreno e instalación de mayas, redes o vallas de seguridad. Se utilizará el conocimiento de ingeniería para definir los lugares a ser instaladas basada en inspecciones visuales o estudios geotécnicos y lugares donde ya ha ocurrido deslizamiento, donde haya erosión o las pendientes mayores de 35 grados, criterio utilizado por el Servicio Geológico Federal (USGS, por sus siglas en inglés) para definir las pendientes con riesgo a deslizamientos en Puerto Rico.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "earthquake",
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -2972,7 +2975,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2980,7 +2983,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -3061,7 +3064,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3069,7 +3072,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -3087,11 +3090,13 @@
     "en": "Municipal unit for the water network",
     "translated": "en"
    },
-   "text": "Implementar en el municipio una división municipal encargada del manejo y supervisión de la red hidrológica de Vieques y que coordine las alianzas multisectoriales y los trabajos de reforestación y manejo de las cuencas. Cambio climático Esto es necesario Inundaciones para que las comunidades Sequía viequenses logren mitigar el impacto Erosión costera adverso sobre los ecosistemas ribereños y se pueda lograr el incremento de la biodiversidad nativa, la capacidad de infiltración en las cuencas, aumento en el volumen de agua de lluvia almacenado en acuíferos y el aumento del caudal en las quebradas.",
+   "text": "Implementar en el municipio una división municipal encargada del manejo y supervisión de la red hidrológica de Vieques y que coordine las alianzas multisectoriales y los trabajos de reforestación y manejo de las cuencas. Cambio climático Esto es necesario para que las comunidades viequenses logren mitigar el impacto adverso sobre los ecosistemas ribereños y se pueda lograr el incremento de la biodiversidad nativa, la capacidad de infiltración en las cuencas, aumento en el volumen de agua de lluvia almacenado en acuíferos y el aumento del caudal en las quebradas.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "coastal_erosion",
+    "drought",
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -3152,7 +3157,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3160,7 +3165,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -3178,11 +3183,11 @@
     "en": "Fines for illegal dumping in waterways",
     "translated": "en"
    },
-   "text": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la Sequía práctica ilegal de disponer de Inundaciones materiales cercanos a cuerpos de agua, áreas de recursos naturales protegidos, alcantarillas y/o drenajes, incrementan u ocasionan inundaciones severas en áreas urbanas.",
+   "text": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la práctica ilegal de disponer de Inundaciones materiales cercanos a cuerpos de agua, áreas de recursos naturales protegidos, alcantarillas y/o drenajes, incrementan u ocasionan inundaciones severas en áreas urbanas.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "drought"
    ],
    "priority": {
     "value": "medium",
@@ -3235,13 +3240,13 @@
     "page_end": 333,
     "printed_page": "332",
     "source_locator": "Tabla 74, PRN-4",
-    "quote": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la Sequía práctica",
+    "quote": "Implementar, mediante ordenanzas municipales, la imposición de multas por la disposición ilegal de materiales que propendan a reducir el libre flujo y calidad del agua. Adviértase, que la práctica ilegal",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3249,9 +3254,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3267,7 +3272,7 @@
     "en": "Study on climate change in the municipio",
     "translated": "en"
    },
-   "text": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar Cambio climático estrategias de mitigación para reducir su impacto adverso sobre Vieques.",
+   "text": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar estrategias de mitigación para reducir su impacto adverso sobre Vieques.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
@@ -3326,13 +3331,13 @@
     "page_end": 334,
     "printed_page": "333",
     "source_locator": "Tabla 74, PRN-5",
-    "quote": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar Cambio climático estrategias de mitigación para reducir su impacto adverso sobre Vieques",
+    "quote": "Desarrollar un estudio sobre el cambio climático y su impacto en el municipio con el propósito de diseñar estrategias de mitigación para reducir su impacto adverso sobre Vieques",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3340,9 +3345,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3358,11 +3363,11 @@
     "en": "Look after natural areas",
     "translated": "en"
    },
-   "text": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas Todos los peligros naturales naturales incluidos en protegidas, este Plan incluyendo suelo rústico, mediante la adquisición de terrenos, imposición de restricciones de uso y protección de zonas susceptibles a peligros naturales.",
+   "text": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas naturales naturales incluidos en protegidas, este Plan incluyendo suelo rústico, mediante la adquisición de terrenos, imposición de restricciones de uso y protección de zonas susceptibles a peligros naturales.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -3416,13 +3421,13 @@
     "page_end": 334,
     "printed_page": "333",
     "source_locator": "Tabla 74, PRN-6",
-    "quote": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas Todos los peligros naturales naturales incluidos en protegidas, este Plan",
+    "quote": "El municipio mantendrá un compromiso de ser fiel custodio y guardián, junto con las agencias estatales correspondientes, de las áreas naturales naturales incluidos en protegidas, este Plan incluyendo suelo rústico,",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3430,7 +3435,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -3448,11 +3453,11 @@
     "en": "Bridges up to current design standards",
     "translated": "en"
    },
-   "text": "Llevar a códigos los puentes para que cumplan con los Inundaciones parámetros de diseño actuales.",
+   "text": "Llevar a códigos los puentes para que cumplan con los parámetros de diseño actuales.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -3507,13 +3512,13 @@
     "page_end": 335,
     "printed_page": "334",
     "source_locator": "Tabla 75, PE-1",
-    "quote": "Llevar a códigos los puentes para que cumplan con los Inundaciones parámetros de diseño actuales",
+    "quote": "Llevar a códigos los puentes para que cumplan con los parámetros de diseño actuales",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3521,9 +3526,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3539,11 +3544,11 @@
     "en": "Upgrade storm drain systems",
     "translated": "en"
    },
-   "text": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el Inundaciones mar. Debido a las construcciones que han sido realizadas, algunos de estos sistemas ya no cuentan con la capacidad necesaria para manejar un evento de lluvias fuertes y ocasionan inundaciones en áreas bajas que incluyen carreteras y residencias.",
+   "text": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el mar. Debido a las construcciones que han sido realizadas, algunos de estos sistemas ya no cuentan con la capacidad necesaria para manejar un evento de lluvias fuertes y ocasionan inundaciones en áreas bajas que incluyen carreteras y residencias.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -3598,13 +3603,13 @@
     "page_end": 336,
     "printed_page": "335",
     "source_locator": "Tabla 75, PE-2",
-    "quote": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el Inundaciones mar. Debido a",
+    "quote": "Actualizar los sistemas de alcantarillados pluviales. El Municipio cuenta con diversos sistemas de alcantarillados pluviales los cuáles transportan las aguas a las diferentes quebradas y/o el mar. Debido a las",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3612,9 +3617,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3694,7 +3699,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3702,7 +3707,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -3720,11 +3725,11 @@
     "en": "Bury power and phone lines",
     "translated": "en"
    },
-   "text": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es Vientos fuertes responsabilidad de la AEE y compañías telefónicas. Esto contribuirá a que las instalaciones críticas puedan contar con el servicio eléctrico en caso de un desastre.",
+   "text": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es responsabilidad de la AEE y compañías telefónicas. Esto contribuirá a que las instalaciones críticas puedan contar con el servicio eléctrico en caso de un desastre.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "wind"
    ],
    "priority": {
     "value": "high",
@@ -3778,13 +3783,13 @@
     "page_end": 338,
     "printed_page": "337",
     "source_locator": "Tabla 75, PE-4",
-    "quote": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es Vientos fuertes responsabilidad de la AEE y",
+    "quote": "Soterrar las líneas eléctricas y telefónicas. El municipio le dará seguimiento para soterrar líneas eléctricas en diferentes lugares a pesar de que es responsabilidad de la AEE y compañías telefónicas.",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3792,9 +3797,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3874,7 +3879,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3882,7 +3887,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -3900,11 +3905,11 @@
     "en": "Build retaining walls",
     "translated": "en"
    },
-   "text": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios Deslizamientos geotécnicos necesarios para que se puedan construir los adecuados y así evitar problemas de deslizamientos a través de los diferentes barrios del municipio.",
+   "text": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios geotécnicos necesarios para que se puedan construir los adecuados y así evitar problemas de deslizamientos a través de los diferentes barrios del municipio.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -3959,13 +3964,13 @@
     "page_end": 340,
     "printed_page": "339",
     "source_locator": "Tabla 75, PE-6",
-    "quote": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios Deslizamientos geotécnicos necesarios para que se puedan construir los adecuados y así evitar",
+    "quote": "Construcción de muros de contención. Se continuará con la construcción de muros de contención acompañados con estudios geotécnicos necesarios para que se puedan construir los adecuados y así evitar problemas",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3973,9 +3978,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3991,11 +3996,12 @@
     "en": "Breakwater or wall along road PR-200",
     "translated": "en"
    },
-   "text": "Implementar un sistema de rompeolas o pared frente a la carretera PR-200. El área identificada es el acceso principal al norte del Municipio y provee una ruta para en caso de situaciones de emergencias puedan ser transportados Erosión costera suministros desde el aeropuerto o muelle hacia Marejada ciclónica diferentes comunidades. Esta actividad consistirá en cabildear para que el DTOP realice un proyecto para el control de erosión mediante la instalación de un rompeolas para que la carretera no continúe dañándose y así esté disponible en caso de situaciones de emergencias.",
+   "text": "Implementar un sistema de rompeolas o pared frente a la carretera PR-200. El área identificada es el acceso principal al norte del Municipio y provee una ruta para en caso de situaciones de emergencias puedan ser transportados suministros desde el aeropuerto o muelle hacia diferentes comunidades. Esta actividad consistirá en cabildear para que el DTOP realice un proyecto para el control de erosión mediante la instalación de un rompeolas para que la carretera no continúe dañándose y así esté disponible en caso de situaciones de emergencias.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "coastal_erosion",
+    "storm_surge"
    ],
    "priority": {
     "value": "medium",
@@ -4055,7 +4061,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4063,7 +4069,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -4081,11 +4087,11 @@
     "en": "Agreement with the water authority on sewer oversight",
     "translated": "en"
    },
-   "text": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, Marejadas ciclónicas incluyendo el reemplazo de alcantarillas dañadas o en mal estado.",
+   "text": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, incluyendo el reemplazo de alcantarillas dañadas o en mal estado.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "storm_surge"
    ],
    "priority": {
     "value": "medium",
@@ -4139,13 +4145,13 @@
     "page_end": 342,
     "printed_page": "341",
     "source_locator": "Tabla 75, PE-8",
-    "quote": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, Marejadas ciclónicas incluyendo el reemplazo de alcantarillas dañadas o en",
+    "quote": "Crear y mantener un acuerdo entre el municipio y la AAA para implementar un proyecto de Inundaciones supervisión del alcantarillado, incluyendo el reemplazo de alcantarillas dañadas o en mal estado",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4153,7 +4159,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -4171,11 +4177,11 @@
     "en": "Relocate the undersea power cable",
     "translated": "en"
    },
-   "text": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra Inundaciones localizado en el barrio Punta Arenas para facilitar su Erosión costera acceso y preservación, toda vez que se encuentra en zona inundable y susceptible a erosión costera.",
+   "text": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra localizado en el barrio Punta Arenas para facilitar su Erosión costera acceso y preservación, toda vez que se encuentra en zona inundable y susceptible a erosión costera.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -4236,13 +4242,13 @@
     "page_end": 342,
     "printed_page": "341",
     "source_locator": "Tabla 75, PE-9",
-    "quote": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra Inundaciones",
+    "quote": "Desarrollar un acuerdo con la Autoridad de Energía Eléctrica para relocalizar el cable marítimo que se encuentra localizado",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4250,9 +4256,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4268,11 +4274,12 @@
     "en": "Rehabilitate the Sunbay wells for drinking water",
     "translated": "en"
    },
-   "text": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares Cambio climático de calidad requeridos por el Inundaciones Departamento de Salud, siguiendo los Sequía protocolos de mantenimiento de Erosión costera los sistemas de bombeo y la supervisión necesaria para la evaluación de calidad y cantidad de agua disponible.",
+   "text": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares de calidad requeridos por el Departamento de Salud, siguiendo los protocolos de mantenimiento de Erosión costera los sistemas de bombeo y la supervisión necesaria para la evaluación de calidad y cantidad de agua disponible.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "drought",
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -4327,13 +4334,13 @@
     "page_end": 343,
     "printed_page": "342",
     "source_locator": "Tabla 75, PE-10",
-    "quote": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares Cambio climático de calidad requeridos por el Inundaciones Departamento de Salud,",
+    "quote": "Rehabilitar el sistema de pozos que se encuentra localizado en Sunbay para que sirva agua potable con los estándares de calidad requeridos por el Departamento de Salud, siguiendo los protocolos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4341,9 +4348,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4359,11 +4366,11 @@
     "en": "Vertical evacuation shelters for tsunamis",
     "translated": "en"
    },
-   "text": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben Tsunamis ser elevadas sobre los niveles de inundación por tsunami y construidos para resistir los embates de un terremoto, las olas u otras cargas asociadas a un tsunami.",
+   "text": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben ser elevadas sobre los niveles de inundación por tsunami y construidos para resistir los embates de un terremoto, las olas u otras cargas asociadas a un tsunami.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "tsunami"
    ],
    "priority": {
     "value": "medium",
@@ -4418,13 +4425,13 @@
     "page_end": 344,
     "printed_page": "343",
     "source_locator": "Tabla 75, PE-11",
-    "quote": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben Tsunamis ser elevadas sobre los niveles de inundación por tsunami y construidos",
+    "quote": "Construir estructuras o identificar estructuras existentes que sirvan como refugios de desalojo vertical por tsunami. Estas estructuras deben ser elevadas sobre los niveles de inundación por tsunami y construidos para",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4432,7 +4439,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -4450,11 +4457,11 @@
     "en": "Land and sea rescue equipment",
     "translated": "en"
    },
-   "text": "Adquisición de equipo de rescate o asistencia durante una emergencia, Todos los riesgos incluyendo equipo terrestre y marítimo.",
+   "text": "Adquisición de equipo de rescate o asistencia durante una emergencia, incluyendo equipo terrestre y marítimo.",
    "lang": "es",
    "category": "Servicios de emergencia",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -4509,13 +4516,13 @@
     "page_end": 345,
     "printed_page": "344",
     "source_locator": "Tabla 76, SE-1",
-    "quote": "Adquisición de equipo de rescate o asistencia durante una emergencia, Todos los riesgos incluyendo equipo terrestre y marítimo",
+    "quote": "Adquisición de equipo de rescate o asistencia durante una emergencia, incluyendo equipo terrestre y marítimo",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4523,9 +4530,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4606,7 +4613,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4614,7 +4621,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -4632,11 +4639,11 @@
     "en": "Municipal communication program for emergencies",
     "translated": "en"
    },
-   "text": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la Todos los peligros ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de la especificidad del infraestructura de peligro de vientos comunicaciones en fuertes y terremotos. Puerto Rico obliga al municipio a adquirir equipo de radiofrecuencia, radios satelitales de la NOAA, sistemas de banda ancha, entre otros.",
+   "text": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de la especificidad del infraestructura de peligro de vientos comunicaciones en fuertes y terremotos. Puerto Rico obliga al municipio a adquirir equipo de radiofrecuencia, radios satelitales de la NOAA, sistemas de banda ancha, entre otros.",
    "lang": "es",
    "category": "Servicios de emergencia",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -4690,13 +4697,13 @@
     "page_end": 346,
     "printed_page": "345",
     "source_locator": "Tabla 76, SE-3",
-    "quote": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la Todos los peligros ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de",
+    "quote": "Implementar y mantener un programa de comunicación municipal planificada que pueda ser utilizada luego de la ocurrencia naturales incluidos en municipal. La este Plan, con vulnerabilidad de la especificidad del",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4704,7 +4711,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -4722,11 +4729,11 @@
     "en": "Portable pumps, generators and power reserves",
     "translated": "en"
    },
-   "text": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, Todos los peligros generadores de naturales incluidos en energía eléctrica, este Plan alarmas de emergencia, luces de batería y solares y otros artículos de emergencia para suministrar en las instalaciones críticas del municipio.",
+   "text": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, generadores de naturales incluidos en energía eléctrica, este Plan alarmas de emergencia, luces de batería y solares y otros artículos de emergencia para suministrar en las instalaciones críticas del municipio.",
    "lang": "es",
    "category": "Servicios de emergencia",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -4781,13 +4788,13 @@
     "page_end": 347,
     "printed_page": "346",
     "source_locator": "Tabla 76, SE-4",
-    "quote": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, Todos los peligros generadores de naturales incluidos en energía eléctrica, este Plan",
+    "quote": "Adquisición de sistemas de emergencia y reservas de energía como bombas portátiles para remover agua estancada por inundación, generadores de naturales incluidos en energía eléctrica, este Plan alarmas de emergencia,",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4795,7 +4802,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -4813,11 +4820,11 @@
     "en": "Public campaigns on natural hazards",
     "translated": "en"
    },
-   "text": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el Todos los peligros adiestramiento de personal de la OMME para educar a las comunidades sobre la mitigación de peligros naturales y demás peligros naturales que afectan a los ciudadanos.",
+   "text": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el adiestramiento de personal de la OMME para educar a las comunidades sobre la mitigación de peligros naturales y demás peligros naturales que afectan a los ciudadanos.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -4872,13 +4879,13 @@
     "page_end": 348,
     "printed_page": "347",
     "source_locator": "Tabla 77, ECP-1",
-    "quote": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el Todos los peligros adiestramiento de personal de la OMME",
+    "quote": "Realizar campañas educativas para orientar a los ciudadanos y público en general sobre los peligros naturales. El Municipio continuará facilitando el adiestramiento de personal de la OMME para educar a",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4886,9 +4893,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4969,7 +4976,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4977,7 +4984,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "exact",
      "ok": true
@@ -5059,7 +5066,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5067,7 +5074,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -5085,11 +5092,11 @@
     "en": "Teach how to prevent grass fires",
     "translated": "en"
    },
-   "text": "Educar a los residentes del municipio para evitar los incendios Incendios forestales por combustión espontánea de pastos.",
+   "text": "Educar a los residentes del municipio para evitar los incendios por combustión espontánea de pastos.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "fire"
    ],
    "priority": {
     "value": "high",
@@ -5144,13 +5151,13 @@
     "page_end": 351,
     "printed_page": "350",
     "source_locator": "Tabla 77, ECP-4",
-    "quote": "Educar a los residentes del municipio para evitar los incendios Incendios forestales por combustión espontánea de pastos",
+    "quote": "Educar a los residentes del municipio para evitar los incendios por combustión espontánea de pastos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5158,9 +5165,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5241,7 +5248,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5249,7 +5256,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -5331,7 +5338,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5339,7 +5346,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
      "method": "in_order",
      "ok": true
@@ -5357,11 +5364,11 @@
     "en": "Workshops on drought and water collection",
     "translated": "en"
    },
-   "text": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, Sequía como fuente alterna esencial para mitigar los efectos de la sequía en Vieques.",
+   "text": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, como fuente alterna esencial para mitigar los efectos de la sequía en Vieques.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "drought"
    ],
    "priority": {
     "value": "high",
@@ -5415,13 +5422,13 @@
     "page_end": 352,
     "printed_page": "351",
     "source_locator": "Tabla 77, ECP-7",
-    "quote": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, Sequía como fuente alterna esencial para mitigar los efectos de la sequía en Vieques",
+    "quote": "Ofrecer talleres sobre el peligro de sequía y los procesos para recolectar agua, como fuente alterna esencial para mitigar los efectos de la sequía en Vieques",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5429,9 +5436,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5447,11 +5454,11 @@
     "en": "Coordinate with businesses and the community",
     "translated": "en"
    },
-   "text": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el Todos los peligros propósito de continuar naturales incluidos en desarrollando este Plan medidas de mitigación tanto a nivel individual como colectivo. Igualmente, fomentar la participación ciudadana durante la fase de supervisión y/o mantenimiento del Plan.",
+   "text": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el propósito de continuar naturales incluidos en desarrollando este Plan medidas de mitigación tanto a nivel individual como colectivo. Igualmente, fomentar la participación ciudadana durante la fase de supervisión y/o mantenimiento del Plan.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "all"
    ],
    "priority": {
     "value": "high",
@@ -5506,13 +5513,13 @@
     "page_end": 353,
     "printed_page": "352",
     "source_locator": "Tabla 77, ECP-8",
-    "quote": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el Todos los peligros",
+    "quote": "Establecer un proyecto de coordinación efectiva y directa con el sector privado, los comercios, agencias, organizaciones sin fines de lucro y la comunidad en general con el propósito de continuar",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5520,9 +5527,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5538,11 +5545,11 @@
     "en": "Education program on coastal erosion",
     "translated": "en"
    },
-   "text": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, Erosión costera comercios y público en general acerca de los peligros de construir o adquirir propiedades en áreas susceptibles a erosión costera.",
+   "text": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, comercios y público en general acerca de los peligros de construir o adquirir propiedades en áreas susceptibles a erosión costera.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "coastal_erosion"
    ],
    "priority": {
     "value": "high",
@@ -5597,13 +5604,13 @@
     "page_end": 354,
     "printed_page": "353",
     "source_locator": "Tabla 77, ECP-9",
-    "quote": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, Erosión costera comercios y público en general acerca de los peligros de construir o",
+    "quote": "Implementar un programa educativo mediante talleres, charlas y/o publicaciones para informar a los titulares de viviendas, comercios y público en general acerca de los peligros de construir o adquirir propiedades",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5611,9 +5618,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "32f236844db41c05e244b6c4d593321efc5e5d32dab4acd629e4d2d0cf93dc73",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }

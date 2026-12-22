@@ -76,7 +76,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -84,7 +84,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -165,7 +165,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -173,7 +173,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -254,7 +254,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -262,7 +262,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -343,7 +343,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -351,7 +351,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -432,7 +432,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -440,7 +440,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "exact",
      "ok": true
@@ -458,11 +458,11 @@
     "en": "Study high-hazard flood and tsunami zones",
     "translated": "en"
    },
-   "text": "Evaluar mediante estudio la Inundación designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
+   "text": "Evaluar mediante estudio la designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -515,13 +515,13 @@
     "page_end": 245,
     "printed_page": "242",
     "source_locator": "Tabla 75, P-6",
-    "quote": "Evaluar mediante estudio la Inundación designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
+    "quote": "Evaluar mediante estudio la designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -529,7 +529,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -547,11 +547,11 @@
     "en": "Join FEMA's Community Rating System",
     "translated": "en"
    },
-   "text": "Programa Community Rating System Inundación (CRS) de FEMA",
+   "text": "Programa Community Rating System (CRS) de FEMA",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -604,13 +604,13 @@
     "page_end": 246,
     "printed_page": "243",
     "source_locator": "Tabla 75, P-7",
-    "quote": "Programa Community Rating System Inundación (CRS) de FEMA",
+    "quote": "Programa Community Rating System (CRS) de FEMA",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -618,9 +618,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -636,11 +636,11 @@
     "en": "Flood control along the Descalabrado River",
     "translated": "en"
    },
-   "text": "Control de Inundaciones para las comunidades Inundación aledañas al Río Descalabrado",
+   "text": "Control de Inundaciones para las comunidades aledañas al Río Descalabrado",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -694,13 +694,13 @@
     "page_end": 247,
     "printed_page": "244",
     "source_locator": "Tabla 75, PP-1",
-    "quote": "Control de Inundaciones para las comunidades Inundación aledañas al Río Descalabrado",
+    "quote": "Control de Inundaciones para las comunidades aledañas al Río Descalabrado",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -708,9 +708,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -726,11 +726,11 @@
     "en": "Flood control along the Coamo River",
     "translated": "en"
    },
-   "text": "Control de Inundaciones para las comunidades Inundación aledañas al Río Coamo",
+   "text": "Control de Inundaciones para las comunidades aledañas al Río Coamo",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -784,13 +784,13 @@
     "page_end": 250,
     "printed_page": "245",
     "source_locator": "Tabla 75, PP-3",
-    "quote": "Control de Inundaciones para las comunidades Inundación aledañas al Río Coamo",
+    "quote": "Control de Inundaciones para las comunidades aledañas al Río Coamo",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -798,9 +798,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -880,7 +880,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -888,7 +888,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -906,11 +906,11 @@
     "en": "Drainage in Urb. Jardines de Jacaranda",
     "translated": "en"
    },
-   "text": "Sistema de drenaje para prevenir inundaciones en la Inundaciones Urb. Jardines de Jacaranda",
+   "text": "Sistema de drenaje para prevenir inundaciones en la Urb. Jardines de Jacaranda",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -963,13 +963,13 @@
     "page_end": 252,
     "printed_page": "250",
     "source_locator": "Tabla 75, PP-12",
-    "quote": "Sistema de drenaje para prevenir inundaciones en la Inundaciones Urb. Jardines de Jacaranda",
+    "quote": "Sistema de drenaje para prevenir inundaciones en la Urb. Jardines de Jacaranda",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -977,9 +977,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -995,11 +995,11 @@
     "en": "Drainage in Urb. Praderas del Sur",
     "translated": "en"
    },
-   "text": "Sistema de drenaje para prevenir inundaciones en la Inundaciones Urb. Praderas del Sur",
+   "text": "Sistema de drenaje para prevenir inundaciones en la Urb. Praderas del Sur",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -1052,13 +1052,13 @@
     "page_end": 253,
     "printed_page": "250",
     "source_locator": "Tabla 75, PP-13",
-    "quote": "Sistema de drenaje para prevenir inundaciones en la Inundaciones Urb. Praderas del Sur",
+    "quote": "Sistema de drenaje para prevenir inundaciones en la Urb. Praderas del Sur",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1066,9 +1066,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1084,11 +1084,11 @@
     "en": "Drainage in Playita Cortada",
     "translated": "en"
    },
-   "text": "Sistema de drenaje para prevenir inundaciones en el Inundaciones Sector Playita Cortada",
+   "text": "Sistema de drenaje para prevenir inundaciones en el Sector Playita Cortada",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -1141,13 +1141,13 @@
     "page_end": 253,
     "printed_page": "251",
     "source_locator": "Tabla 75, PP-14",
-    "quote": "Sistema de drenaje para prevenir inundaciones en el Inundaciones Sector Playita Cortada",
+    "quote": "Sistema de drenaje para prevenir inundaciones en el Sector Playita Cortada",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1155,9 +1155,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1173,11 +1173,11 @@
     "en": "Drainage in the Santa Isabel town center",
     "translated": "en"
    },
-   "text": "Sistema de drenaje para prevenir inundaciones en el Inundaciones área del Pueblo de Santa Isabel",
+   "text": "Sistema de drenaje para prevenir inundaciones en el área del Pueblo de Santa Isabel",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -1230,13 +1230,13 @@
     "page_end": 254,
     "printed_page": "251",
     "source_locator": "Tabla 75, PP-15",
-    "quote": "Sistema de drenaje para prevenir inundaciones en el Inundaciones área del Pueblo de Santa Isabel",
+    "quote": "Sistema de drenaje para prevenir inundaciones en el área del Pueblo de Santa Isabel",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1244,9 +1244,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1325,7 +1325,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1333,7 +1333,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -1351,11 +1351,11 @@
     "en": "Collect stormwater from farmland",
     "translated": "en"
    },
-   "text": "Recogido de Aguas Pluviales de Escorrentías Inundación, erosión provenientes de las áreas de costera Siembra y Reserva Agrícolas",
+   "text": "Recogido de Aguas Pluviales de Escorrentías, erosión provenientes de las áreas de costera Siembra y Reserva Agrícolas",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -1409,13 +1409,13 @@
     "page_end": 255,
     "printed_page": "252",
     "source_locator": "Tabla 75, PRN-2",
-    "quote": "Recogido de Aguas Pluviales de Escorrentías Inundación, erosión",
+    "quote": "Recogido de Aguas Pluviales de Escorrentías, erosión",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1423,7 +1423,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -1504,7 +1504,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1512,7 +1512,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -1594,7 +1594,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1602,7 +1602,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -1683,7 +1683,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1691,7 +1691,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true
@@ -1772,7 +1772,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1780,7 +1780,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
      "method": "in_order",
      "ok": true

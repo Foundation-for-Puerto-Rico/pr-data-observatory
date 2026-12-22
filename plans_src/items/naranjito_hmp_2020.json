@@ -76,7 +76,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -84,7 +84,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -165,7 +165,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -173,7 +173,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -255,7 +255,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -263,7 +263,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -281,11 +281,11 @@
     "en": "Control land use in hazard zones",
     "translated": "en"
    },
-   "text": "El Municipio de Naranjito tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el cumplimiento del Reglamento Inundación de Planificación Núm. 13 de la Junta de Planificación de PR y las leyes ambientales del USEPA, USACE y DRNA que protegen los cuerpos de agua, humedales y otras áreas naturales sensitivas.",
+   "text": "El Municipio de Naranjito tomará la iniciativa para vigilar y controlar el uso de la tierra para prevenir la ubicación de nuevas estructuras en las zonas inundables, velando por el cumplimiento del Reglamento de Planificación Núm. 13 de la Junta de Planificación de PR y las leyes ambientales del USEPA, USACE y DRNA que protegen los cuerpos de agua, humedales y otras áreas naturales sensitivas.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -344,7 +344,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -352,7 +352,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -370,11 +370,12 @@
     "en": "Ordinance fining those who block waterways",
     "translated": "en"
    },
-   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas, Inundación, Sequía reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas.",
+   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,, reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "drought",
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -427,13 +428,13 @@
     "page_end": 278,
     "printed_page": "277",
     "source_locator": "Tabla 71, P-5",
-    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,",
+    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,,",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -441,9 +442,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
-     "method": "exact",
+     "method": "in_order",
      "ok": true
     }
    }
@@ -470,7 +471,7 @@
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. No se ha completado debido a la falta de recursos económicos y por no estar en el tope de las prioridades dentro del Municipio. Si bien se adquirió un sistema de información geográfica (GIS) el mismo no está siendo usado por falta de recursos económicos y personal adiestrado en la Oficina de Planificación. Esta medida se mantiene en esta actualización en la eventualidad de que los recursos estén disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
     "as_of": "2020"
    },
@@ -525,7 +526,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -533,7 +534,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -551,18 +552,18 @@
     "en": "Apply to join the NFIP Community Rating System",
     "translated": "en"
    },
-   "text": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) Inundación para mitigar los efectos de las inundaciones y reducir las primas del seguro del NFIP.",
+   "text": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas del seguro del NFIP.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. El municipio está tramitando una oficina de permisos, necesaria para ser una comunidad CRS, mediante integración al Consorcio ABC de la Montaña. Falta la aprobación de la JP y el Gobierno. La medida se mantiene en esta actualización con el fin de ser completada. Parcialmente implementada",
     "as_of": "2020"
    },
@@ -608,13 +609,13 @@
     "page_end": 280,
     "printed_page": "279",
     "source_locator": "Tabla 71, P-7",
-    "quote": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) Inundación para mitigar los efectos de las inundaciones y reducir las",
+    "quote": "Se solicitará formalmente la participación en el “Community Rating System” (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones y reducir las primas",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -622,9 +623,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -640,18 +641,18 @@
     "en": "Watershed plan for the Guadiana and Mavillas rivers",
     "translated": "en"
    },
-   "text": "Se creará un comité para el desarrollo de un plan integral de manejo de la cuenca hidrográfica del Río Guadiana, Río Mavillas y Río Canas incluyéndolos tributarios que crean problemas de inundación y golpes de agua en los márgenes de los ríos. Se focalizará en los aspectos de mitigación contra inundaciones Inundación, particularmente los sistemas de Deslizamiento avisos contra golpes de agua que potencialmente amenazan la vida y propiedad. El plan integral incluirá además otros fenómenos relacionados como el control de la erosión, los usos inadecuados de la tierra, y el control y mitigación de los deslizamientos y otros movimientos de masa.",
+   "text": "Se creará un comité para el desarrollo de un plan integral de manejo de la cuenca hidrográfica del Río Guadiana, Río Mavillas y Río Canas incluyéndolos tributarios que crean problemas de inundación y golpes de agua en los márgenes de los ríos. Se focalizará en los aspectos de mitigación contra inundaciones, particularmente los sistemas de Deslizamiento avisos contra golpes de agua que potencialmente amenazan la vida y propiedad. El plan integral incluirá además otros fenómenos relacionados como el control de la erosión, los usos inadecuados de la tierra, y el control y mitigación de los deslizamientos y otros movimientos de masa.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Al presente el Municipio no tiene el poder de convocatoria legal para lograr esta acción a menos que los demás municipios de la cuenca hidrográfica así lo quieran. Esta medida se mantiene en esta actualización en la eventualidad de que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -703,7 +704,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -711,7 +712,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -729,18 +730,18 @@
     "en": "Ordinance for rebuilding moratoriums after a disaster",
     "translated": "en"
    },
-   "text": "El Municipio de Naranjito, a través de su Asamblea Municipal, aprobara una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán o inundación de gran magnitud se implanten moratorias de construcción y reconstrucción Inundación de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos incluyendo las áreas de humedales y zonas inundables que presentan problemas recurrentes de inundación.",
+   "text": "El Municipio de Naranjito, a través de su Asamblea Municipal, aprobara una ordenanza municipal para que después de un desastre mayor como el que podría ocurrir luego de un huracán o inundación de gran magnitud se implanten moratorias de construcción y reconstrucción de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos incluyendo las áreas de humedales y zonas inundables que presentan problemas recurrentes de inundación.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
     "as_stated": "Alta"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Esta medida se mantiene en esta actualización en la eventualidad de que los recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -792,7 +793,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -800,7 +801,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -818,18 +819,18 @@
     "en": "Obtain permits for flood control works",
     "translated": "en"
    },
-   "text": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el Inundación control de inundaciones para el pueblo de Naranjito, así como el financiamiento de este.",
+   "text": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el control de inundaciones para el pueblo de Naranjito, así como el financiamiento de este.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
     "as_stated": "Alta"
    },
    "status": {
-    "value": "done",
+    "value": "in_progress",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y fue parcialmente completada. Se completó la canalización del Río el estacionamiento. El diseño final del puente sobre el rio Guadiana en la Carr. 825, se encuentra en proceso. El DTOP presento al alcalde un modelo conceptual del proyecto y este fue incluido como prioridad por la agencia estatal. La medida se mantiene en esta actualización por en la eventualidad que estén disponibles los fondos para ser completada. No ha sido implementada",
     "as_of": "2020"
    },
@@ -878,13 +879,13 @@
     "page_end": 283,
     "printed_page": "282",
     "source_locator": "Tabla 71, P-10",
-    "quote": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el Inundación control de inundaciones para el pueblo",
+    "quote": "El Municipio de Naranjito gestionará de forma proactiva la obtención final de todos los permisos de construcción de las obras necesarias para el control de inundaciones para el pueblo de",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -892,9 +893,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -910,18 +911,18 @@
     "en": "Regulate building in seismic liquefaction zones",
     "translated": "en"
    },
-   "text": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento Territorial del Municipio. Se desarrollarán además estrategias de recuperación y reconstrucción Terremoto después de un terremoto, incluyendo la implantación de medidas de mitigación como moratorias de construcción en las áreas de alto riesgo. Se velará por el fiel cumplimiento de los estándares vigentes de construcción sismo-resistente según establecido en el International Building Code y por OGPe.",
+   "text": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o amplificación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento Territorial del Municipio. Se desarrollarán además estrategias de recuperación y reconstrucción después de un terremoto, incluyendo la implantación de medidas de mitigación como moratorias de construcción en las áreas de alto riesgo. Se velará por el fiel cumplimiento de los estándares vigentes de construcción sismo-resistente según establecido en el International Building Code y por OGPe.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. Al presente la responsabilidad de implantar los códigos de construcción de las edificaciones recae sobre la OPGe. La medida se mantiene en esta actualización por ser una actividad de naturaleza continua. Parcialmente implementada",
     "as_of": "2020"
    },
@@ -973,7 +974,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -981,7 +982,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1010,7 +1011,7 @@
     "as_stated": "Alta"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. El municipio le solicitó a la JP comenzar el proceso de revisión Plan de Ordenamiento Territorial Municipal. La misma se mantiene en esta actualización para ser completada en el evento de que se actualice el Plan de Ordenamiento Territorial. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1062,7 +1063,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1070,7 +1071,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -1099,7 +1100,7 @@
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "in_progress",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. No se ha completado debido a la falta de recursos económicos y por no estar en el tope de las prioridades dentro del Municipio. Si bien se adquirió un sistema de información geográfica (GIS) el mismo no está siendo usado por falta de recursos económicos y personal adiestrado en la Oficina de Planificación. La medida se mantiene en esta actualización en la eventualidad que se encuentren fondos y recursos disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
     "as_of": "2020"
    },
@@ -1151,7 +1152,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1159,7 +1160,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1188,7 +1189,7 @@
     "as_stated": "Baja"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. Esta actividad no se ha iniciado por falta de fondos y por no estar dentro de los asuntos más urgentes de mitigación. La misma se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1241,7 +1242,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1249,7 +1250,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1267,11 +1268,11 @@
     "en": "Drought contingency plans",
     "translated": "en"
    },
-   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y de racionamientos de agua. El municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y la Oficina de Planificación se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios Sequía de los recursos de agua del Servicio Geológico de los EE. UU. (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio incluyendo los lugares afectados, sus características, impactos y costos. Se desarrollará un formulario que sirva de guía para el levantamiento científico y sistemático de dicha información.",
+   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y de racionamientos de agua. El municipio, a través de la OMMEAD, la Oficina Municipal de Obras Públicas y la Oficina de Planificación se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los EE. UU. (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio incluyendo los lugares afectados, sus características, impactos y costos. Se desarrollará un formulario que sirva de guía para el levantamiento científico y sistemático de dicha información.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "drought"
    ],
    "priority": {
     "value": "medium",
@@ -1331,7 +1332,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1339,7 +1340,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1420,7 +1421,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1428,7 +1429,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -1446,18 +1447,18 @@
     "en": "Permanent housing for families before moratoriums",
     "translated": "en"
    },
-   "text": "Desarrollar estrategias con apoyo Interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales. Las Inundación mismas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio incluyendo el valor en el mercado de cada una de estas.",
+   "text": "Desarrollar estrategias con apoyo Interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implantar la moratoria de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales. Las mismas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio incluyendo el valor en el mercado de cada una de estas.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
     "as_stated": "Alta"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1510,7 +1511,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1518,7 +1519,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1536,18 +1537,18 @@
     "en": "Non-structural mitigation in new critical facilities",
     "translated": "en"
    },
-   "text": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se desarrollará una estrategia para implantar estas medidas en el resto de las Terremoto estructuras de gobierno existentes. Se adiestrará al personal de mantenimiento para que ellos mismos realicen el trabajo de mitigación dentro de las edificaciones municipales.",
+   "text": "Requerir que todas las facilidades críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos del mobiliario y los contenidos de las edificaciones. Se desarrollará una estrategia para implantar estas medidas en el resto de las estructuras de gobierno existentes. Se adiestrará al personal de mantenimiento para que ellos mismos realicen el trabajo de mitigación dentro de las edificaciones municipales.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1601,7 +1602,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1609,7 +1610,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1627,18 +1628,18 @@
     "en": "Non-structural earthquake mitigation program",
     "translated": "en"
    },
-   "text": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda afectar funciones esenciales, como las facilidades de la AAA, facilidades Terremoto de salud pública, energía eléctrica, comunicaciones, gobierno, escuelas, manejo de emergencias, bomberos, policía y otros. Luego el mismo será extendido a la industria, el comercio y la ciudadanía general.",
+   "text": "Desarrollar un programa para la implantación de medidas de mitigación no-estructural contra los efectos de los terremotos. Inicialmente se dará prioridad a las facilidades críticas del municipio o que pueda afectar funciones esenciales, como las facilidades de la AAA, facilidades de salud pública, energía eléctrica, comunicaciones, gobierno, escuelas, manejo de emergencias, bomberos, policía y otros. Luego el mismo será extendido a la industria, el comercio y la ciudadanía general.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada. La misma se deja en esta actualización en la eventualidad que los fondos/recursos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1692,7 +1693,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1700,7 +1701,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1718,18 +1719,18 @@
     "en": "Stabilize the landslide affecting ten families in El Cuco",
     "translated": "en"
    },
-   "text": "Estabilizar de forma permanente el deslizamiento que ha afectado a diez familias de la comunidad el Cuco, en el Barrio Achiote, mediante la construcción de un muro de retención de 300 pies de largo que restituya el sostén Deslizamiento lateral critico perdido como resultado de un corte pronunciado de la parte inferior y media de la ladera asociado a una cantera.",
+   "text": "Estabilizar de forma permanente el deslizamiento que ha afectado a diez familias de la comunidad el Cuco, en el Barrio Achiote, mediante la construcción de un muro de retención de 300 pies de largo que restituya el sostén lateral critico perdido como resultado de un corte pronunciado de la parte inferior y media de la ladera asociado a una cantera.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior no ha sido completada. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1788,7 +1789,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1796,7 +1797,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -1825,7 +1826,7 @@
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior no ha sido completada. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los fondos estén disponibles en el periodo de vigencia del Plan. No ha sido implementada",
     "as_of": "2020"
    },
@@ -1881,7 +1882,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1889,7 +1890,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -1907,18 +1908,19 @@
     "en": "Geologic study and design for slope stabilization",
     "translated": "en"
    },
-   "text": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para Deslizamiento, obtener fondos para la Inundación reconstrucción y/o estabilización del parque de pelota Primitivo Colon y la carretera PR-152 a la altura del Barrio Cerro Abajo al lado de Gasolinera Shell.",
+   "text": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para, obtener fondos para la reconstrucción y/o estabilización del parque de pelota Primitivo Colon y la carretera PR-152 a la altura del Barrio Cerro Abajo al lado de Gasolinera Shell.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood",
+    "landslide"
    ],
    "priority": {
     "value": "high",
     "as_stated": "Alta"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Esta medida se encuentra incluida en el Plan anterior y no ha sido completada en su totalidad. El municipio realizó medidas de mitigación para mejorar drenajes del Parque Primitivo Rolón. El Departamento de Recursos Naturales y Ambientales realizó mitigación y limpieza de un cuerpo de agua colindante a la PR-152, para mejorar drenajes. Sin embargo, esta carretera estatal debe ser atendida por DTOP. La misma no ha sido completada por falta de fondos. Se deja en esta actualización en la eventualidad que los recursos estén disponibles en el periodo de vigencia del Plan. Parcialmente implementada",
     "as_of": "2020"
    },
@@ -1968,13 +1970,13 @@
     "page_end": 295,
     "printed_page": "294",
     "source_locator": "Tabla 72, PP-7",
-    "quote": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para Deslizamiento, obtener fondos para la",
+    "quote": "Estudio geológico, diseño de ingeniería y recomendaciones específicas (instalación de gaviones, muros de contención, drenajes, mecanismos de estabilización de laderas, etc.) para someter propuestas para, obtener fondos para la reconstrucción",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1982,7 +1984,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -2065,7 +2067,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2073,7 +2075,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -2091,11 +2093,11 @@
     "en": "Buy out and demolish properties in La Marina (Guadiana)",
     "translated": "en"
    },
-   "text": "Adquirir y demoler propiedades en el sector La Marina del barrio Guadiana. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa la inundación. Se identificaron Inundación alrededor de 24 familias viviendo dentro de la zona de inundación del Río Guadiana. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
+   "text": "Adquirir y demoler propiedades en el sector La Marina del barrio Guadiana. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa la inundación. Se identificaron alrededor de 24 familias viviendo dentro de la zona de inundación del Río Guadiana. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2162,7 +2164,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2170,7 +2172,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -2188,11 +2190,11 @@
     "en": "Buy out and demolish properties in La Galvana (Achiote)",
     "translated": "en"
    },
-   "text": "Adquirir y demoler propiedades en el sector La Galvana del barrio Achiote. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa una falla en el muro de Deslizamiento, contención. Dicha falla causó Terremoto daños estructurales en las residencias ancladas en el muro. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
+   "text": "Adquirir y demoler propiedades en el sector La Galvana del barrio Achiote. Este proyecto requerirá que residentes privados sean reubicados debido al riesgo natural que representa una falla en el muro de Deslizamiento, contención. Dicha falla causó daños estructurales en las residencias ancladas en el muro. Se necesitarán cálculos rentables para evaluar la propiedad, el valor del terreno y los costos de demolición.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "high",
@@ -2259,7 +2261,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2267,7 +2269,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -2285,11 +2287,11 @@
     "en": "Waterproof municipal building roofs",
     "translated": "en"
    },
-   "text": "Impermeabilizar techos en los edificios municipales. Esta medida propone reemplazar los sistemas de impermeabilización de techo dañados para evitar la humedad, intrusión de agua y deterioro estructural en los techos existentes. Esta Inundación, impermeabilización de techos, Vientos Fuertes además, características adicionales del sistema de impermeabilización como lo son resistencia al viento, pendiente, desagües, soportes de equipos, acceso al techo, estipulaciones de garantías, etc.",
+   "text": "Impermeabilizar techos en los edificios municipales. Esta medida propone reemplazar los sistemas de impermeabilización de techo dañados para evitar la humedad, intrusión de agua y deterioro estructural en los techos existentes. Esta, impermeabilización de techos, Vientos Fuertes además, características adicionales del sistema de impermeabilización como lo son resistencia al viento, pendiente, desagües, soportes de equipos, acceso al techo, estipulaciones de garantías, etc.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2350,7 +2352,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2358,7 +2360,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "exact",
      "ok": true
@@ -2441,7 +2443,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2449,7 +2451,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
      "method": "in_order",
      "ok": true
@@ -2467,11 +2469,11 @@
     "en": "Earthquake retrofit of homes in El Cerro",
     "translated": "en"
    },
-   "text": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Terremoto Cerro para ser sismo-resistentes. Esta comunidad fue construida en una montaña sin la planificación adecuada y las estructuras son vulnerables a derrumbarse ante actividad sísmica.",
+   "text": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Cerro para ser sismo-resistentes. Esta comunidad fue construida en una montaña sin la planificación adecuada y las estructuras son vulnerables a derrumbarse ante actividad sísmica.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "high",
@@ -2528,13 +2530,13 @@
     "page_end": 298,
     "printed_page": "297",
     "source_locator": "Tabla 72, PP-13",
-    "quote": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Terremoto Cerro para ser sismo-resistentes. Esta comunidad",
+    "quote": "Reequipamiento o modernización estructural sismo-resistente de la comunidad especial El Cerro. Esta medida propone la modernización estructural de viviendas en la comunidad El Cerro para ser sismo-resistentes. Esta comunidad fue",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2542,9 +2544,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "57a262741e4c376516ad73e442f80a909acd5977615c7528740d6fdd2740ad96",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }

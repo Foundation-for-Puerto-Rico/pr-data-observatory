@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 require(path.join(__dirname, '..', 'site', 'js', 'electricity_bill_page.js'));
-const { PARTS, GROUPS, baseOf, billParts, total, periodOf, averages, niceTop } = globalThis.ElectricityBillPage;
+const { PARTS, GROUPS, baseOf, billParts, total, periodOf, averages } = globalThis.ElectricityBillPage;
 const FILE = path.join(__dirname, '..', 'site', 'data', 'electricity_bill.json');
 
 const D = {
@@ -44,7 +44,6 @@ test('a refund is a piece below zero that lowers the bill', () => {
 test('every piece belongs to one group of the chart', () => {
   const ids = GROUPS.flatMap(g => g.parts).sort();
   assert.deepStrictEqual(ids, PARTS.map(p => p.id).sort());
-  assert.deepStrictEqual([0.7, 2.3, 24, 180].map(niceTop), [1, 2.5, 25, 200]);
 });
 
 test('the published file gives the Energy Bureau\'s reference bills and EIA\'s 2025 averages', { skip: !fs.existsSync(FILE) }, () => {

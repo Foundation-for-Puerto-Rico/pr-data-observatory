@@ -29,11 +29,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "Municipio de Luquillo-Fondos operacionales",
@@ -76,7 +76,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -84,7 +84,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -118,11 +118,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "Municipio de Luquillo-Oficina de Programas Federales (fondos operacionales, AEMEAD (fondos operacionales), FEMA",
@@ -167,7 +167,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -175,7 +175,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -209,11 +209,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "Municipio de Luquillo, fondos operacionales, JP y OGPe",
@@ -256,7 +256,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -264,7 +264,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -345,7 +345,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -353,7 +353,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -435,7 +435,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -443,7 +443,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -461,11 +461,11 @@
     "en": "Raise bridges",
     "translated": "en"
    },
-   "text": "Elevar puentes para que cumplan con Inundación, los parámetros de Terremoto diseño actuales",
+   "text": "Elevar puentes para que cumplan con, los parámetros de Terremoto diseño actuales",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -477,11 +477,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "HMGP PDM FMA USDOT",
@@ -520,13 +520,13 @@
     "page_end": 294,
     "printed_page": "293",
     "source_locator": "Tabla 77, PP-1",
-    "quote": "Elevar puentes para que cumplan con Inundación, los parámetros de Terremoto diseño actuales",
+    "quote": "Elevar puentes para que cumplan con, los parámetros de Terremoto diseño actuales",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -534,7 +534,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -613,7 +613,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -621,7 +621,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -700,7 +700,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -708,7 +708,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -726,11 +726,11 @@
     "en": "Promote flood insurance (NFIP)",
     "translated": "en"
    },
-   "text": "Promover la adquisición y uso del Seguro Nacional contra Inundación Inundaciones (NFIP, por sus siglas en inglés)",
+   "text": "Promover la adquisición y uso del Seguro Nacional contra (NFIP, por sus siglas en inglés)",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -742,11 +742,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "Municipio de Luquillo (fondos operacionales) FEMA.",
@@ -784,13 +784,13 @@
     "page_end": 297,
     "printed_page": "296",
     "source_locator": "Tabla 77, PP-4",
-    "quote": "Promover la adquisición y uso del Seguro Nacional contra Inundación Inundaciones (NFIP, por sus siglas en inglés)",
+    "quote": "Promover la adquisición y uso del Seguro Nacional contra (NFIP, por sus siglas en inglés)",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -798,7 +798,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -816,11 +816,11 @@
     "en": "Identify buildings for buyout in flood zones",
     "translated": "en"
    },
-   "text": "Identificar las posibles estructuras a ser adquiridas en áreas de alto riesgo contra inundaciones. Como parte de las propuestas con fondos CDBG-MIT, el municipio propone la adquisición y demolición de 37 viviendas en hormigón y control de erosión por parte del río Sabana a la Urb. Alamar. Actualmente estas Inundación, Erosión viviendas se encuentran en riesgo debido a la erosión causada por el río Sabana. El área se designará como un Espacio Abierto y una zona de amortiguamiento para que el río Sabana no afecte el resto de la urbanización. El lugar amerita siembra y un paseo lineal para recuperar el frente de agua.",
+   "text": "Identificar las posibles estructuras a ser adquiridas en áreas de alto riesgo contra inundaciones. Como parte de las propuestas con fondos CDBG-MIT, el municipio propone la adquisición y demolición de 37 viviendas en hormigón y control de erosión por parte del río Sabana a la Urb. Alamar. Actualmente estas, Erosión viviendas se encuentran en riesgo debido a la erosión causada por el río Sabana. El área se designará como un Espacio Abierto y una zona de amortiguamiento para que el río Sabana no afecte el resto de la urbanización. El lugar amerita siembra y un paseo lineal para recuperar el frente de agua.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -881,7 +881,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -889,7 +889,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "exact",
      "ok": true
@@ -970,7 +970,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -978,7 +978,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -996,11 +996,11 @@
     "en": "Structural earthquake mitigation",
     "translated": "en"
    },
-   "text": "Implantar medidas de mitigación Terremotos estructural",
+   "text": "Implantar medidas de mitigación estructural",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "unknown",
@@ -1053,13 +1053,13 @@
     "page_end": 301,
     "printed_page": "299",
     "source_locator": "Tabla 77, PP-7",
-    "quote": "Implantar medidas de mitigación Terremotos estructural",
+    "quote": "Implantar medidas de mitigación estructural",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1067,9 +1067,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1085,11 +1085,11 @@
     "en": "Storm shutters for community and senior centers",
     "translated": "en"
    },
-   "text": "Instalación de Tormenteras (Centro de Envejecientes, Vientos fuertes Centros Comunales, Cuarteles de la Policía Municipal)",
+   "text": "Instalación de Tormenteras (Centro de Envejecientes, Centros Comunales, Cuarteles de la Policía Municipal)",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "wind"
    ],
    "priority": {
     "value": "unknown",
@@ -1144,13 +1144,13 @@
     "page_end": 302,
     "printed_page": "300",
     "source_locator": "Tabla 77, PP-8",
-    "quote": "Instalación de Tormenteras (Centro de Envejecientes, Vientos fuertes Centros Comunales, Cuarteles de la Policía Municipal)",
+    "quote": "Instalación de Tormenteras (Centro de Envejecientes, Centros Comunales, Cuarteles de la Policía Municipal)",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1158,9 +1158,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1192,11 +1192,11 @@
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "Municipio de Luquillo (fondos operacionales)",
@@ -1239,7 +1239,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1247,7 +1247,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -1265,11 +1265,11 @@
     "en": "Storm water collection and pumping with a generator",
     "translated": "en"
    },
-   "text": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador Inundación eléctrico, encintados y cunetones en el área de Estancias del Atlántico.",
+   "text": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador eléctrico, encintados y cunetones en el área de Estancias del Atlántico.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -1325,13 +1325,13 @@
     "page_end": 303,
     "printed_page": "302",
     "source_locator": "Tabla 77, PP-10",
-    "quote": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador Inundación eléctrico, encintados y cunetones en el área de Estancias del Atlántico",
+    "quote": "Instalación de un sistema de recolección de aguas pluviales y sistema de bombeo con generador eléctrico, encintados y cunetones en el área de Estancias del Atlántico",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1339,9 +1339,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1357,11 +1357,11 @@
     "en": "Drainage of the Mata de Plátano stream at La Pared beach",
     "translated": "en"
    },
-   "text": "Mejorar la capacidad de drenaje en la última sección de la Inundación quebrada Mata de Plátano que desemboca en la playa La Pared",
+   "text": "Mejorar la capacidad de drenaje en la última sección de la quebrada Mata de Plátano que desemboca en la playa La Pared",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -1417,13 +1417,13 @@
     "page_end": 304,
     "printed_page": "302",
     "source_locator": "Tabla 77, PP-11",
-    "quote": "Mejorar la capacidad de drenaje en la última sección de la Inundación quebrada Mata de Plátano que desemboca en la playa La Pared",
+    "quote": "Mejorar la capacidad de drenaje en la última sección de la quebrada Mata de Plátano que desemboca en la playa La Pared",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1431,9 +1431,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1514,7 +1514,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1522,7 +1522,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -1604,7 +1604,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1612,7 +1612,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -1630,11 +1630,11 @@
     "en": "Landslide control on roads PR-9990 and PR-983",
     "translated": "en"
    },
-   "text": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que Deslizamientos obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se quedarían incomunicadas.",
+   "text": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se quedarían incomunicadas.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "unknown",
@@ -1688,13 +1688,13 @@
     "page_end": 305,
     "printed_page": "303",
     "source_locator": "Tabla 77, PP-14",
-    "quote": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que Deslizamientos obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se",
+    "quote": "Control de deslizamientos. Carreteras PR-9990 y PR-983. Varios lugares con deslizamientos en este sector que obstruyen el flujo vehicular. De ocurrir un evento mayor más de 1,000 personas se quedarían",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1702,9 +1702,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1720,11 +1720,11 @@
     "en": "Gabion wall at the Villa Angelina entrance",
     "translated": "en"
    },
-   "text": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Deslizamientos Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto de la carretera hacia un lado.",
+   "text": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto de la carretera hacia un lado.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -1778,13 +1778,13 @@
     "page_end": 305,
     "printed_page": "304",
     "source_locator": "Tabla 77, PP-15",
-    "quote": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Deslizamientos Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto",
+    "quote": "Control de deslizamiento entrada Comunidad Villa Angelina (muro de gaviones). La única entrada al Sector Villa Angelina está comprometida por el derrumbe parcial y el derrumbe inminente del resto de",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1792,9 +1792,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1810,11 +1810,11 @@
     "en": "Erosion control on the Juan Martín River",
     "translated": "en"
    },
-   "text": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad Inundaciones completa y están en riesgo de perder sus residencias.",
+   "text": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad completa y están en riesgo de perder sus residencias.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -1868,13 +1868,13 @@
     "page_end": 306,
     "printed_page": "304",
     "source_locator": "Tabla 77, PP-16",
-    "quote": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad Inundaciones completa y están en riesgo de perder sus residencias",
+    "quote": "Control de Erosión rio Juan Martin. El río discurre por la parte trasera de una comunidad completa y están en riesgo de perder sus residencias",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1882,9 +1882,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1900,11 +1900,11 @@
     "en": "Erosion control on the Pitahaya River (Casa Blanca)",
     "translated": "en"
    },
-   "text": "Control de erosión del rio Pitahaya en Inundación el Sector Casa Blanca",
+   "text": "Control de erosión del rio Pitahaya en el Sector Casa Blanca",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -1958,13 +1958,13 @@
     "page_end": 306,
     "printed_page": "305",
     "source_locator": "Tabla 77, PP-17",
-    "quote": "Control de erosión del rio Pitahaya en Inundación el Sector Casa Blanca",
+    "quote": "Control de erosión del rio Pitahaya en el Sector Casa Blanca",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1972,9 +1972,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1990,11 +1990,11 @@
     "en": "Box culvert in Los Barros",
     "translated": "en"
    },
-   "text": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en Inundaciones la comunidad y se forman inundaciones que afectan los residentes y a las residencias del lugar.",
+   "text": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en la comunidad y se forman inundaciones que afectan los residentes y a las residencias del lugar.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "unknown",
@@ -2048,13 +2048,13 @@
     "page_end": 307,
     "printed_page": "305",
     "source_locator": "Tabla 77, PP-18",
-    "quote": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en Inundaciones la comunidad y se forman inundaciones que",
+    "quote": "Box culvert sector Los Barros. Mejorar el sistema de drenaje en la Comunidad Los Barros. Este es el punto más bajo en la comunidad y se forman inundaciones que afectan",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2062,9 +2062,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2144,7 +2144,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2152,7 +2152,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true
@@ -2170,11 +2170,11 @@
     "en": "Strengthen schools and public buildings",
     "translated": "en"
    },
-   "text": "Mejorar los Sistemas Estructurales de las Terremotos Escuelas y otros Edificios Públicos",
+   "text": "Mejorar los Sistemas Estructurales de las Escuelas y otros Edificios Públicos",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "unknown",
@@ -2227,13 +2227,13 @@
     "page_end": 308,
     "printed_page": "306",
     "source_locator": "Tabla 77, PP-20",
-    "quote": "Mejorar los Sistemas Estructurales de las Terremotos Escuelas y otros Edificios Públicos",
+    "quote": "Mejorar los Sistemas Estructurales de las Escuelas y otros Edificios Públicos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2241,9 +2241,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2270,16 +2270,16 @@
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "in_progress",
     "as_stated": "Esta medida proviene de la actualización anterior del plan y ha sido completada de manera parcial. Esta actividad incluye que los terrenos puedan ser sembrados con plantas que colaboren en evitar erosión de terreno y por ende reduzcan el riesgo a deslizamiento. Además, se pueden utilizar mayas, redes o vallas de seguridad (gaviones).",
     "as_of": "2020"
    },
    "cost": {
-    "usd": 1,
+    "usd": null,
     "usd_high": null,
-    "dollars_of": 2020,
-    "kind": "estimate",
-    "as_stated": "$1.00 que se invierte en la mitigación, ahorra un promedio de $6.00 en reparaciones en el futuro."
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
    },
    "funding": {
     "sources_as_stated": "DTOP ACT DRNA",
@@ -2322,7 +2322,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2330,7 +2330,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "3088f7ebf1d5baebdda029f0f60d85fa07bc3314e7ee1a0dafb6d8faef313225",
      "method": "in_order",
      "ok": true

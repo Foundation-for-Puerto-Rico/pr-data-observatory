@@ -109,6 +109,10 @@
    "type": "action",
    "es": "Evaluar daños por suelos expansivos",
    "en": "Assess damage from expansive soils",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   },
    "quote_words": 23
   },
   "P-13": {
@@ -259,7 +263,11 @@
   "PE-7": {
    "type": "project",
    "es": "Cuenca de infiltración en el sumidero de Mora Guerrero",
-   "en": "Infiltration basin at the Mora Guerrero sinkhole"
+   "en": "Infiltration basin at the Mora Guerrero sinkhole",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   }
   },
   "PE-8": {
    "type": "project",

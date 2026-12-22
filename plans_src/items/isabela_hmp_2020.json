@@ -76,7 +76,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -84,7 +84,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -166,7 +166,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -174,7 +174,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -255,7 +255,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -263,7 +263,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -344,7 +344,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -352,7 +352,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -370,11 +370,11 @@
     "en": "Expand protected natural areas",
     "translated": "en"
    },
-   "text": "Incrementar el acervo de áreas naturales protegidas en el municipio de Isabela a Inundación, base de la adquisición, restricción en el Tsunami, uso o protección de zonas inundables, sumideros, zonas susceptibles a Deslizamiento marejadas, maremotos y deslizamientos en el área del carso y en la costa.",
+   "text": "Incrementar el acervo de áreas naturales protegidas en el municipio de Isabela a Inundación, base de la adquisición, restricción en el, uso o protección de zonas inundables, sumideros, zonas susceptibles a Deslizamiento marejadas, maremotos y deslizamientos en el área del carso y en la costa.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "tsunami"
    ],
    "priority": {
     "value": "medium",
@@ -434,7 +434,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -442,7 +442,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -460,11 +460,11 @@
     "en": "Earthquake-resistant schools",
     "translated": "en"
    },
-   "text": "Desarrollar iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes mediante la elaboración de estrategias conjuntas encaminadas a reforzar estructuralmente, Terremoto las construidas antes de 1987, que presenten riesgo significativo, así como las que estén ubicadas en áreas identificadas como de alto riesgo y otras que así lo requieran.",
+   "text": "Desarrollar iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes mediante la elaboración de estrategias conjuntas encaminadas a reforzar estructuralmente, las construidas antes de 1987, que presenten riesgo significativo, así como las que estén ubicadas en áreas identificadas como de alto riesgo y otras que así lo requieran.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
@@ -515,13 +515,13 @@
     "page_end": 272,
     "printed_page": "272",
     "source_locator": "Tabla 73, P-6",
-    "quote": "Desarrollar iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes mediante la elaboración de estrategias conjuntas encaminadas a reforzar estructuralmente, Terremoto las construidas antes de 1987, que presenten",
+    "quote": "Desarrollar iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes mediante la elaboración de estrategias conjuntas encaminadas a reforzar estructuralmente, las construidas antes de 1987, que presenten riesgo",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -529,9 +529,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -612,7 +612,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -620,7 +620,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -638,11 +638,11 @@
     "en": "Georeferenced hazard maps with GPS and GIS",
     "translated": "en"
    },
-   "text": "Preparar mapas georeferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistema de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables o potencialmente inundables Inundación que no aparecen en los mapas de FEMA (Flood Insurance Rate Maps, “FIRM”) o de la Junta de Planificación. También se identificarán detalladamente todas las cuencas, micro-cuencas, sumideros y la hidrografía detallada del municipio.",
+   "text": "Preparar mapas georeferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistema de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables o potencialmente inundables que no aparecen en los mapas de FEMA (Flood Insurance Rate Maps, “FIRM”) o de la Junta de Planificación. También se identificarán detalladamente todas las cuencas, micro-cuencas, sumideros y la hidrografía detallada del municipio.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -703,7 +703,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -711,7 +711,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -729,11 +729,11 @@
     "en": "Ordinance fining those who block waterways",
     "translated": "en"
    },
-   "text": "Emitir una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros desperdicios que obstruyan el flujo natural de las aguas, Inundación reduzcan la capacidad de flujo de los ríos, quebradas y sumideros y/o que deterioren la calidad de sus aguas. En proceso de evaluación para su aprobación por la Legislatura Municipal.",
+   "text": "Emitir una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros desperdicios que obstruyan el flujo natural de las aguas, reduzcan la capacidad de flujo de los ríos, quebradas y sumideros y/o que deterioren la calidad de sus aguas. En proceso de evaluación para su aprobación por la Legislatura Municipal.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -790,7 +790,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -798,7 +798,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -816,18 +816,18 @@
     "en": "Inventory of buildings in landslide-prone places",
     "translated": "en"
    },
-   "text": "Preparar un inventario georeferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las Deslizamiento residencias y propiedades en las áreas de riesgo, así como la localización de los deslizamientos, despeños y otros movimientos de masa y los daños provocados por éstos.",
+   "text": "Preparar un inventario georeferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las residencias y propiedades en las áreas de riesgo, así como la localización de los deslizamientos, despeños y otros movimientos de masa y los daños provocados por éstos.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "low",
     "as_stated": "Baja"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Todavía no se ha completado por falta de la licencia y personal",
     "as_of": "2019"
    },
@@ -873,13 +873,13 @@
     "page_end": 274,
     "printed_page": "274",
     "source_locator": "Tabla 73, P-10",
-    "quote": "Preparar un inventario georeferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las Deslizamiento",
+    "quote": "Preparar un inventario georeferenciado de estructuras localizadas en lugares propensos a deslizamientos a partir de los mapas contenidos en este Plan y se mantendrá un registro actualizado de las residencias",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -887,9 +887,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -905,11 +905,11 @@
     "en": "More access to water sources",
     "translated": "en"
    },
-   "text": "Desarrollar estrategias para aumentar el acceso a los recursos de agua que potencialmente podría utilizar el municipio. Se iniciarán acciones multiagenciales para controlar la Sequía contaminación de las fuentes de agua subterránea focalizando en el problema de disposición de aguas usadas incluyendo la inyección a través de pozos sépticos y sumideros.",
+   "text": "Desarrollar estrategias para aumentar el acceso a los recursos de agua que potencialmente podría utilizar el municipio. Se iniciarán acciones multiagenciales para controlar la contaminación de las fuentes de agua subterránea focalizando en el problema de disposición de aguas usadas incluyendo la inyección a través de pozos sépticos y sumideros.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "drought"
    ],
    "priority": {
     "value": "medium",
@@ -962,13 +962,13 @@
     "page_end": 274,
     "printed_page": "274",
     "source_locator": "Tabla 73, P-11",
-    "quote": "Desarrollar estrategias para aumentar el acceso a los recursos de agua que potencialmente podría utilizar el municipio. Se iniciarán acciones multiagenciales para controlar la Sequía contaminación de las fuentes de",
+    "quote": "Desarrollar estrategias para aumentar el acceso a los recursos de agua que potencialmente podría utilizar el municipio. Se iniciarán acciones multiagenciales para controlar la contaminación de las fuentes de agua",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -976,9 +976,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -994,7 +994,7 @@
     "en": "Assess damage from expansive soils",
     "translated": "en"
    },
-   "text": "Evaluar los daños provocados por suelos expansivos en las zonas de alto potencial a través del municipio con el fin de levantar Suelos una base cuantitativa en cuanto a los daños que éstos provocan. De ser Expansivos significativos los daños se hará un inventario georeferenciado, usando GPS y GIS de las estructuras afectadas.",
+   "text": "Evaluar los daños provocados por suelos expansivos en las zonas de alto potencial a través del municipio con el fin de levantar una base cuantitativa en cuanto a los daños que éstos provocan. De ser significativos los daños se hará un inventario georeferenciado, usando GPS y GIS de las estructuras afectadas.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
@@ -1010,10 +1010,10 @@
     "as_of": "2019"
    },
    "cost": {
-    "usd": 5000,
+    "usd": 20500,
     "usd_high": null,
     "dollars_of": 2019,
-    "kind": "estimate",
+    "kind": "sum_of_parts",
     "as_stated": "Costo estimado: $5,000 por evaluación preliminar de potencial de daños, $15,500 por inventario georeferenciado de estructuras"
    },
    "funding": {
@@ -1052,13 +1052,13 @@
     "page_end": 275,
     "printed_page": "275",
     "source_locator": "Tabla 73, P-12",
-    "quote": "Evaluar los daños provocados por suelos expansivos en las zonas de alto potencial a través del municipio con el fin de levantar Suelos",
+    "quote": "Evaluar los daños provocados por suelos expansivos en las zonas de alto potencial a través del municipio con el fin de levantar una",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1066,9 +1066,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -1147,7 +1147,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1155,7 +1155,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1236,7 +1236,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1244,7 +1244,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1262,18 +1262,18 @@
     "en": "Inventory of critical facilities that need retrofitting",
     "translated": "en"
    },
-   "text": "Preparar un inventario digital, georeferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las facilidades críticas y/o sensitivas que necesitan ser reforzadas en caso de terremoto fuerte. Se dará prioridad a las escuelas, particularmente las construidas antes de 1987. Se evaluarán los hospitales, centros de salud, facilidades gubernamentales, puentes, infraestructura Terremoto de acueductos, facilidades de comunicaciones e infraestructura de energía eléctrica y a fin de determinar el costo-efectividad de las medidas donde su implantación sea necesaria. De acuerdo a las recomendaciones se someterán propuestas para obtener los recursos económicos necesarios para la mitigación contra terremoto.",
+   "text": "Preparar un inventario digital, georeferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las facilidades críticas y/o sensitivas que necesitan ser reforzadas en caso de terremoto fuerte. Se dará prioridad a las escuelas, particularmente las construidas antes de 1987. Se evaluarán los hospitales, centros de salud, facilidades gubernamentales, puentes, infraestructura de acueductos, facilidades de comunicaciones e infraestructura de energía eléctrica y a fin de determinar el costo-efectividad de las medidas donde su implantación sea necesaria. De acuerdo a las recomendaciones se someterán propuestas para obtener los recursos económicos necesarios para la mitigación contra terremoto.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "earthquake"
    ],
    "priority": {
     "value": "medium",
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Todavía no se ha completado por falta de la licencia y personal",
     "as_of": "2019"
    },
@@ -1326,7 +1326,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1334,7 +1334,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1363,7 +1363,7 @@
     "as_stated": "Moderada"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Todavía no se ha completado por falta de la licencia y personal",
     "as_of": "2019"
    },
@@ -1416,7 +1416,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1424,7 +1424,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1505,7 +1505,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1513,7 +1513,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1542,7 +1542,7 @@
     "as_stated": "Alta"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Todavía no se ha completado por falta de la licencia y personal",
     "as_of": "2019"
    },
@@ -1595,7 +1595,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1603,7 +1603,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1621,11 +1621,11 @@
     "en": "Land-use controls in flood zones",
     "translated": "en"
    },
-   "text": "Prevenir el problema de inundaciones manteniendo controles estrictos en el uso de la tierra para evitar ubicar estructuras en zonas inundables velando por el cumplimiento del Reglamento Número 13 de la Junta de Planificación, así como a través de nueva reglamentación que será incorporada al Plan de Ordenamiento Territorial. Esta nueva reglamentación incorporará estrategias de manejo de escorrentía encaminada a inducir su infiltración y reducir su velocidad y volumen. Velará por aminorar los efectos Inundación adversos de la impermeabilización en las cuencas de los cuerpos de agua y micro-cuencas de las depresiones cerradas (dolinas y sumideros). Reglamentará aquellas acciones que alteren adversamente los sistemas de drenaje natural (corrientes efímeras, intermitentes y permanentes, dolinas y sumideros) así como los sistemas de drenaje artificial (alcantarillados pluviales, canales, cunetas, cunetones, tajeas y atarjeas) con el fin de evitar sobrecargas en la capacidad de drenaje existente.",
+   "text": "Prevenir el problema de inundaciones manteniendo controles estrictos en el uso de la tierra para evitar ubicar estructuras en zonas inundables velando por el cumplimiento del Reglamento Número 13 de la Junta de Planificación, así como a través de nueva reglamentación que será incorporada al Plan de Ordenamiento Territorial. Esta nueva reglamentación incorporará estrategias de manejo de escorrentía encaminada a inducir su infiltración y reducir su velocidad y volumen. Velará por aminorar los efectos adversos de la impermeabilización en las cuencas de los cuerpos de agua y micro-cuencas de las depresiones cerradas (dolinas y sumideros). Reglamentará aquellas acciones que alteren adversamente los sistemas de drenaje natural (corrientes efímeras, intermitentes y permanentes, dolinas y sumideros) así como los sistemas de drenaje artificial (alcantarillados pluviales, canales, cunetas, cunetones, tajeas y atarjeas) con el fin de evitar sobrecargas en la capacidad de drenaje existente.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -1684,7 +1684,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1692,7 +1692,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1710,11 +1710,11 @@
     "en": "Regulate building in tsunami zones",
     "translated": "en"
    },
-   "text": "Regular el uso, densidad y tipo de estructura a fin de reducir la vulnerabilidad de las áreas susceptibles a los efectos de los maremotos mediante la implantación de reglamentación dentro del contexto del Plan de Ordenamiento Tsunami Territorial. Se reglamentará el uso de la tierra para que en casos excepcionales de permitir nuevas edificaciones en zonas susceptibles a maremoto éstas integren consideraciones de mitigación contra maremoto en su diseño.",
+   "text": "Regular el uso, densidad y tipo de estructura a fin de reducir la vulnerabilidad de las áreas susceptibles a los efectos de los maremotos mediante la implantación de reglamentación dentro del contexto del Plan de Ordenamiento Territorial. Se reglamentará el uso de la tierra para que en casos excepcionales de permitir nuevas edificaciones en zonas susceptibles a maremoto éstas integren consideraciones de mitigación contra maremoto en su diseño.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "tsunami"
    ],
    "priority": {
     "value": "high",
@@ -1775,7 +1775,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1783,7 +1783,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1812,7 +1812,7 @@
     "as_stated": "Alta"
    },
    "status": {
-    "value": "unknown",
+    "value": "proposed",
     "as_stated": "Todavía no se ha completado por falta de la licencia y personal",
     "as_of": "2019"
    },
@@ -1866,7 +1866,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1874,7 +1874,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -1957,7 +1957,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -1965,7 +1965,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -2048,7 +2048,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2056,7 +2056,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -2137,7 +2137,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2145,7 +2145,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -2163,11 +2163,11 @@
     "en": "Regulate building in landslide zones",
     "translated": "en"
    },
-   "text": "Regular la construcción en zonas que presenten riesgos significativos de movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No Deslizamiento se permitirá la construcción en las zonas identificadas como de alto o muy alto riesgo a menos que se tomen medidas especiales de mitigación y sólo cuando sea estrictamente necesario.",
+   "text": "Regular la construcción en zonas que presenten riesgos significativos de movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No se permitirá la construcción en las zonas identificadas como de alto o muy alto riesgo a menos que se tomen medidas especiales de mitigación y sólo cuando sea estrictamente necesario.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "low",
@@ -2220,13 +2220,13 @@
     "page_end": 283,
     "printed_page": "283",
     "source_locator": "Tabla 73, P-25",
-    "quote": "Regular la construcción en zonas que presenten riesgos significativos de movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No Deslizamiento se permitirá la construcción",
+    "quote": "Regular la construcción en zonas que presenten riesgos significativos de movimientos de masa mediante la implantación de reglamentación dentro del Plan de Ordenamiento Territorial. No se permitirá la construcción en",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2234,9 +2234,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2315,7 +2315,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2323,7 +2323,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -2341,7 +2341,7 @@
     "en": "Building controls on expansive soils",
     "translated": "en"
    },
-   "text": "Incorporar al Plan de Ordenamiento Territorial las zonas identificadas como suelos expansivos de alto potencial a fin de establecer controles que regulen la construcción en dichos lugares, para que al edificar nuevas residencias en las áreas identificadas como de alto potencial a Suelos suelos expansivos se puedan tomar Expansivos medidas para reducir la expansividad del terreno antes de edificar. Se le brindará información a los residentes que ya están en estas áreas sobre cómo prevenir la expansión y contracción de los suelos donde yace su residencia y las técnicas para mitigar sus efectos.",
+   "text": "Incorporar al Plan de Ordenamiento Territorial las zonas identificadas como suelos expansivos de alto potencial a fin de establecer controles que regulen la construcción en dichos lugares, para que al edificar nuevas residencias en las áreas identificadas como de alto potencial a suelos expansivos se puedan tomar medidas para reducir la expansividad del terreno antes de edificar. Se le brindará información a los residentes que ya están en estas áreas sobre cómo prevenir la expansión y contracción de los suelos donde yace su residencia y las técnicas para mitigar sus efectos.",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
@@ -2405,7 +2405,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2413,7 +2413,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -2431,11 +2431,13 @@
     "en": "Study erosion and storm surge risk zones",
     "translated": "en"
    },
-   "text": "Se estudiará la viabilidad para definir y Tsunami, solicitar Zona de Riesgo (ZR) a aquellas Erosión, áreas susceptibles a riesgo por erosión, Marejada, marejada, Tsunami, e inundación, según Inundación, faculta el Reglamento Conjunto, Regla Deslizamiento 7.3.5",
+   "text": "Se estudiará la viabilidad para definir y Tsunami, solicitar Zona de Riesgo (ZR) a aquellas Erosión, áreas susceptibles a riesgo por erosión, Marejada, marejada,, e inundación, según, faculta el Reglamento Conjunto, Regla 7.3.5",
    "lang": "es",
    "category": "Prevención",
    "hazards": [
-    "other"
+    "flood",
+    "landslide",
+    "tsunami"
    ],
    "priority": {
     "value": "medium",
@@ -2486,13 +2488,13 @@
     "page_end": 285,
     "printed_page": "285",
     "source_locator": "Tabla 73, P-28",
-    "quote": "Se estudiará la viabilidad para definir y Tsunami, solicitar Zona de Riesgo (ZR) a aquellas Erosión, áreas susceptibles a riesgo por erosión, Marejada, marejada, Tsunami, e inundación, según Inundación, faculta",
+    "quote": "Se estudiará la viabilidad para definir y Tsunami, solicitar Zona de Riesgo (ZR) a aquellas Erosión, áreas susceptibles a riesgo por erosión, Marejada, marejada,, e inundación, según, faculta el Reglamento",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2500,7 +2502,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -2518,11 +2520,11 @@
     "en": "Promote flood insurance (NFIP)",
     "translated": "en"
    },
-   "text": "Promover eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundación Inundaciones del “National Flood Insurance Program”.",
+   "text": "Promover eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra del “National Flood Insurance Program”.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2576,13 +2578,13 @@
     "page_end": 286,
     "printed_page": "286",
     "source_locator": "Tabla 74, PP-1",
-    "quote": "Promover eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundación Inundaciones del “National Flood Insurance Program”",
+    "quote": "Promover eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra del “National Flood Insurance Program”",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2590,7 +2592,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -2671,7 +2673,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2679,7 +2681,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -2697,11 +2699,11 @@
     "en": "Raise the bridge over Quebrada Los Cedros (road 4466)",
     "translated": "en"
    },
-   "text": "Carr. 4466, Puente sobre Quebrada los Cedros, límite jurisdiccional entre Isabela y Aguadilla (Comunidad Los Bravos). Elevar Puente Existente ya que se Inundación obstruye con escombros causando inundaciones. Mejoras y elevación de Puente.",
+   "text": "Carr. 4466, Puente sobre Quebrada los Cedros, límite jurisdiccional entre Isabela y Aguadilla (Comunidad Los Bravos). Elevar Puente Existente ya que se obstruye con escombros causando inundaciones. Mejoras y elevación de Puente.",
    "lang": "es",
    "category": "Protección de la propiedad",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2755,13 +2757,13 @@
     "page_end": 288,
     "printed_page": "288",
     "source_locator": "Tabla 74, PP-3",
-    "quote": "Carr. 4466, Puente sobre Quebrada los Cedros, límite jurisdiccional entre Isabela y Aguadilla (Comunidad Los Bravos). Elevar Puente Existente ya que se Inundación obstruye con escombros causando inundaciones. Mejoras y",
+    "quote": "Carr. 4466, Puente sobre Quebrada los Cedros, límite jurisdiccional entre Isabela y Aguadilla (Comunidad Los Bravos). Elevar Puente Existente ya que se obstruye con escombros causando inundaciones. Mejoras y elevación",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2769,9 +2771,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2851,7 +2853,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2859,7 +2861,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -2877,11 +2879,11 @@
     "en": "Reassess the gabions in the Brisas del Canal sinkhole",
     "translated": "en"
    },
-   "text": "Reevaluar el diseño e instalación de gaviones en el sumidero de la comunidad Inundación Brisas del Canal para mejorar la infiltración de las escorrentías.",
+   "text": "Reevaluar el diseño e instalación de gaviones en el sumidero de la comunidad Brisas del Canal para mejorar la infiltración de las escorrentías.",
    "lang": "es",
    "category": "Protección de los recursos naturales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -2937,13 +2939,13 @@
     "page_end": 290,
     "printed_page": "290",
     "source_locator": "Tabla 75, PRN-2",
-    "quote": "Reevaluar el diseño e instalación de gaviones en el sumidero de la comunidad Inundación Brisas del Canal para mejorar la infiltración de las escorrentías",
+    "quote": "Reevaluar el diseño e instalación de gaviones en el sumidero de la comunidad Brisas del Canal para mejorar la infiltración de las escorrentías",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -2951,9 +2953,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -2969,11 +2971,11 @@
     "en": "Floodproofing and sinkhole cleanup",
     "translated": "en"
    },
-   "text": "Implantación de medidas de control de inundación (flood-proofing) y remover los Inundación sedimentos y escombros que reducen la infiltración de las aguas en la dolina del sector La Sierra del Bo. Jobos.",
+   "text": "Implantación de medidas de control de inundación (flood-proofing) y remover los sedimentos y escombros que reducen la infiltración de las aguas en la dolina del sector La Sierra del Bo. Jobos.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -3033,13 +3035,13 @@
     "page_end": 291,
     "printed_page": "291",
     "source_locator": "Tabla 76, PE-1",
-    "quote": "Implantación de medidas de control de inundación (flood-proofing) y remover los Inundación",
+    "quote": "Implantación de medidas de control de inundación (flood-proofing) y remover los sedimentos",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3047,9 +3049,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3138,7 +3140,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3146,7 +3148,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -3164,11 +3166,11 @@
     "en": "Fix flooding on PR-473 in Roseta",
     "translated": "en"
    },
-   "text": "Corregir problema de inundaciones que Inundación afectan la carretera PR–473 del sector Roseta en el barrio Corchado.",
+   "text": "Corregir problema de inundaciones que afectan la carretera PR–473 del sector Roseta en el barrio Corchado.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -3223,13 +3225,13 @@
     "page_end": 292,
     "printed_page": "292",
     "source_locator": "Tabla 76, PE-3",
-    "quote": "Corregir problema de inundaciones que Inundación",
+    "quote": "Corregir problema de inundaciones que afectan",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3237,9 +3239,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3255,11 +3257,11 @@
     "en": "Drainage for the Ceferina Cordero school",
     "translated": "en"
    },
-   "text": "Construir un drenaje pluvial con el propósito de encauzar las aguas de escorrentía que inundan la Escuela Inundación Elemental Ceferina Cordero ubicada en el lado norte del casco urbano del pueblo.",
+   "text": "Construir un drenaje pluvial con el propósito de encauzar las aguas de escorrentía que inundan la Escuela Elemental Ceferina Cordero ubicada en el lado norte del casco urbano del pueblo.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -3312,13 +3314,13 @@
     "page_end": 292,
     "printed_page": "292",
     "source_locator": "Tabla 76, PE-4",
-    "quote": "Construir un drenaje pluvial con el propósito de encauzar las aguas de escorrentía que inundan la Escuela Inundación Elemental Ceferina Cordero ubicada en el lado norte del casco urbano del",
+    "quote": "Construir un drenaje pluvial con el propósito de encauzar las aguas de escorrentía que inundan la Escuela Elemental Ceferina Cordero ubicada en el lado norte del casco urbano del pueblo",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3326,9 +3328,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3344,11 +3346,11 @@
     "en": "Storm drain to the Industrial Zone stream",
     "translated": "en"
    },
-   "text": "Instalar un sistema de drenaje pluvial que desagüe hacia la quebrada de la Zona Industrial con el fin de resolver de forma Inundación permanente los problemas de inundación de la parte baja del sector industrial y el tramo colindante de la PR-112.",
+   "text": "Instalar un sistema de drenaje pluvial que desagüe hacia la quebrada de la Zona Industrial con el fin de resolver de forma permanente los problemas de inundación de la parte baja del sector industrial y el tramo colindante de la PR-112.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -3403,13 +3405,13 @@
     "page_end": 293,
     "printed_page": "293",
     "source_locator": "Tabla 76, PE-5",
-    "quote": "Instalar un sistema de drenaje pluvial que desagüe hacia la quebrada de la Zona Industrial con el fin de resolver de forma Inundación permanente los problemas de inundación de la",
+    "quote": "Instalar un sistema de drenaje pluvial que desagüe hacia la quebrada de la Zona Industrial con el fin de resolver de forma permanente los problemas de inundación de la parte",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3417,9 +3419,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3435,11 +3437,11 @@
     "en": "Runoff channels in Samot",
     "translated": "en"
    },
-   "text": "Construcción de canales para redirigir las escorrentías en el sector Samot y mejorar Inundación las condiciones de drenaje del sumidero del sector Papo Rodríguez.",
+   "text": "Construcción de canales para redirigir las escorrentías en el sector Samot y mejorar las condiciones de drenaje del sumidero del sector Papo Rodríguez.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -3494,13 +3496,13 @@
     "page_end": 293,
     "printed_page": "293",
     "source_locator": "Tabla 76, PE-6",
-    "quote": "Construcción de canales para redirigir las escorrentías en el sector Samot y mejorar Inundación las condiciones de drenaje del sumidero del sector Papo Rodríguez",
+    "quote": "Construcción de canales para redirigir las escorrentías en el sector Samot y mejorar las condiciones de drenaje del sumidero del sector Papo Rodríguez",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3508,9 +3510,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3526,11 +3528,11 @@
     "en": "Infiltration basin at the Mora Guerrero sinkhole",
     "translated": "en"
    },
-   "text": "Construir una cuenca de infiltración en el sumidero de la Comunidad Mora Guerrero para proteger contra Inundación inundaciones las áreas ocupadas entre las calles 7 y 8 mediante la infiltración rápida de las escorrentías.",
+   "text": "Construir una cuenca de infiltración en el sumidero de la Comunidad Mora Guerrero para proteger contra inundaciones las áreas ocupadas entre las calles 7 y 8 mediante la infiltración rápida de las escorrentías.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -3542,10 +3544,10 @@
     "as_of": "2019"
    },
    "cost": {
-    "usd": 20000,
+    "usd": 90000,
     "usd_high": null,
     "dollars_of": 2019,
-    "kind": "estimate",
+    "kind": "sum_of_parts",
     "as_stated": "Costo estimado: $20,000 para estudio geotécnico, $70,000 para construcción de cuenca y pozos tragantes"
    },
    "funding": {
@@ -3586,13 +3588,13 @@
     "page_end": 294,
     "printed_page": "294",
     "source_locator": "Tabla 76, PE-7",
-    "quote": "Construir una cuenca de infiltración en el sumidero de la Comunidad Mora Guerrero para proteger contra Inundación inundaciones las áreas ocupadas entre las calles 7 y 8 mediante la infiltración",
+    "quote": "Construir una cuenca de infiltración en el sumidero de la Comunidad Mora Guerrero para proteger contra inundaciones las áreas ocupadas entre las calles 7 y 8 mediante la infiltración rápida",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3600,9 +3602,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3683,7 +3685,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3691,7 +3693,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -3709,11 +3711,11 @@
     "en": "Infiltration basin at the Planas sinkhole",
     "translated": "en"
    },
-   "text": "Construir una cuenca de infiltración para resolver permanentemente el problema Inundación de inundación en el sumidero de la comunidad Planas. No se ha realizado, por falta de fondos.",
+   "text": "Construir una cuenca de infiltración para resolver permanentemente el problema de inundación en el sumidero de la comunidad Planas. No se ha realizado, por falta de fondos.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -3770,13 +3772,13 @@
     "page_end": 295,
     "printed_page": "295",
     "source_locator": "Tabla 76, PE-9",
-    "quote": "Construir una cuenca de infiltración para resolver permanentemente el problema Inundación de inundación en",
+    "quote": "Construir una cuenca de infiltración para resolver permanentemente el problema de inundación en el",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3784,9 +3786,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3802,11 +3804,11 @@
     "en": "Enlarge the stream pipes under PR-446 (Planas)",
     "translated": "en"
    },
-   "text": "Ampliar el diámetro de los tubos que desaguan la quebrada bajo la carretera PR-446 del Bo. Planas. Instalar una parrilla de retención de escombros aguas Inundación arriba de los tubos de drenaje para prevenir que se bloquee la entrada y proveer mantenimiento y limpieza al cauce de la quebrada.",
+   "text": "Ampliar el diámetro de los tubos que desaguan la quebrada bajo la carretera PR-446 del Bo. Planas. Instalar una parrilla de retención de escombros aguas arriba de los tubos de drenaje para prevenir que se bloquee la entrada y proveer mantenimiento y limpieza al cauce de la quebrada.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -3869,13 +3871,13 @@
     "page_end": 295,
     "printed_page": "295",
     "source_locator": "Tabla 76, PE-10",
-    "quote": "Ampliar el diámetro de los tubos que desaguan la quebrada bajo la carretera PR-446 del Bo. Planas. Instalar una parrilla de retención de escombros aguas Inundación",
+    "quote": "Ampliar el diámetro de los tubos que desaguan la quebrada bajo la carretera PR-446 del Bo. Planas. Instalar una parrilla de retención de escombros aguas arriba",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3883,9 +3885,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3901,11 +3903,11 @@
     "en": "Mesh and barriers against falling rocks on PR-4466",
     "translated": "en"
    },
-   "text": "Colocar mallas metálicas en las paredes rocosas y emplazar barricadas que detengan las rocas que se desprenden hacia la carretera PR–4466 según sea necesario. Alertar en torno al peligro Deslizamiento mediante la rotulación de las áreas vulnerables a lo largo del trayecto de la carretera que discurre por el sector Quique Bravo del barrio Bajura.",
+   "text": "Colocar mallas metálicas en las paredes rocosas y emplazar barricadas que detengan las rocas que se desprenden hacia la carretera PR–4466 según sea necesario. Alertar en torno al peligro mediante la rotulación de las áreas vulnerables a lo largo del trayecto de la carretera que discurre por el sector Quique Bravo del barrio Bajura.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "low",
@@ -3965,13 +3967,13 @@
     "page_end": 296,
     "printed_page": "296",
     "source_locator": "Tabla 76, PE-11",
-    "quote": "Colocar mallas metálicas en las paredes rocosas y emplazar barricadas que detengan las rocas que se desprenden hacia la carretera PR–4466 según sea necesario. Alertar en torno al peligro Deslizamiento",
+    "quote": "Colocar mallas metálicas en las paredes rocosas y emplazar barricadas que detengan las rocas que se desprenden hacia la carretera PR–4466 según sea necesario. Alertar en torno al peligro mediante",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -3979,9 +3981,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -3997,11 +3999,11 @@
     "en": "Stabilize PR-112 and post landslide warnings",
     "translated": "en"
    },
-   "text": "Estabilizar corte de carretera e instalar vallas de seguridad y rótulos que adviertan sobre los riesgos de Deslizamiento deslizamientos existentes en la carretera PR–112.",
+   "text": "Estabilizar corte de carretera e instalar vallas de seguridad y rótulos que adviertan sobre los riesgos de deslizamientos existentes en la carretera PR–112.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "high",
@@ -4055,13 +4057,13 @@
     "page_end": 297,
     "printed_page": "297",
     "source_locator": "Tabla 76, PE-12",
-    "quote": "Estabilizar corte de carretera e instalar vallas de seguridad y rótulos que adviertan sobre los riesgos de Deslizamiento deslizamientos existentes en la carretera PR–112",
+    "quote": "Estabilizar corte de carretera e instalar vallas de seguridad y rótulos que adviertan sobre los riesgos de deslizamientos existentes en la carretera PR–112",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4069,9 +4071,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4087,11 +4089,11 @@
     "en": "Studies and repairs to a sinking street (Poncito)",
     "translated": "en"
    },
-   "text": "Bo. Llanadas sector Poncito. Calle municipal se está hundiendo y deslizando junto al muro de contención. Representa Deslizamiento peligro para la comunidad. Estudios geológicos y mejoras a la carretera y al muro de contención. Costo estimado: $172,000.00",
+   "text": "Bo. Llanadas sector Poncito. Calle municipal se está hundiendo y deslizando junto al muro de contención. Representa peligro para la comunidad. Estudios geológicos y mejoras a la carretera y al muro de contención. Costo estimado: $172,000.00",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "high",
@@ -4153,13 +4155,13 @@
     "page_end": 298,
     "printed_page": "298",
     "source_locator": "Tabla 76, PE-13",
-    "quote": "Bo. Llanadas sector Poncito. Calle municipal se está hundiendo y deslizando junto al muro de contención. Representa Deslizamiento",
+    "quote": "Bo. Llanadas sector Poncito. Calle municipal se está hundiendo y deslizando junto al muro de contención. Representa peligro",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4167,9 +4169,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4185,11 +4187,11 @@
     "en": "Stabilize sliding backyards in Urb. Corchado",
     "translated": "en"
    },
-   "text": "Urb. Corchado Calle #10 entre las calles Violeta y Gardenia. Existen dos hileras de casas separadas por patios posteriores respectivamente. Estos patios presentan Deslizamiento un desnivel que es variable desde los 2 a 4 pies de alto hasta unos 20 a 25 pies en algunos lugares. Construcción de un muro de contención en hormigón.",
+   "text": "Urb. Corchado Calle #10 entre las calles Violeta y Gardenia. Existen dos hileras de casas separadas por patios posteriores respectivamente. Estos patios presentan un desnivel que es variable desde los 2 a 4 pies de alto hasta unos 20 a 25 pies en algunos lugares. Construcción de un muro de contención en hormigón.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "high",
@@ -4243,13 +4245,13 @@
     "page_end": 298,
     "printed_page": "298",
     "source_locator": "Tabla 76, PE-14",
-    "quote": "Urb. Corchado Calle #10 entre las calles Violeta y Gardenia. Existen dos hileras de casas separadas por patios posteriores respectivamente. Estos patios presentan Deslizamiento un desnivel que es variable desde",
+    "quote": "Urb. Corchado Calle #10 entre las calles Violeta y Gardenia. Existen dos hileras de casas separadas por patios posteriores respectivamente. Estos patios presentan un desnivel que es variable desde los",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4257,9 +4259,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4345,7 +4347,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4353,7 +4355,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -4371,11 +4373,11 @@
     "en": "Storm sewer on Florida street (Bejucos)",
     "translated": "en"
    },
-   "text": "Bo. Bejucos, sector Florida, calle Florida. Inundación Inundaciones por escorrentías pluviales. Instalación de Alcantarillado pluvial.",
+   "text": "Bo. Bejucos, sector Florida, calle Florida. Inundación por escorrentías pluviales. Instalación de Alcantarillado pluvial.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -4441,7 +4443,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4449,7 +4451,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -4467,11 +4469,11 @@
     "en": "Storm sewer on Dr. Pedro Hernández street (Mora)",
     "translated": "en"
    },
-   "text": "Carr. 113 Calle Dr. Pedro Hernández, Bo. Mora. Inundaciones por escorrentías Inundación pluviales. Instalación de Alcantarillado pluvial.",
+   "text": "Carr. 113 Calle Dr. Pedro Hernández, Bo. Mora. Inundaciones por escorrentías pluviales. Instalación de Alcantarillado pluvial.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -4531,13 +4533,13 @@
     "page_end": 300,
     "printed_page": "300",
     "source_locator": "Tabla 76, PE-17",
-    "quote": "Carr. 113 Calle Dr. Pedro Hernández, Bo. Mora. Inundaciones por escorrentías Inundación pluviales. Instalación de Alcantarillado pluvial",
+    "quote": "Carr. 113 Calle Dr. Pedro Hernández, Bo. Mora. Inundaciones por escorrentías pluviales. Instalación de Alcantarillado pluvial",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4545,9 +4547,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4563,11 +4565,11 @@
     "en": "Gabion wall for a landslide in Urb. Santa Rosa",
     "translated": "en"
    },
-   "text": "Urb. Santa Rosa, Calle Europa, Bo. Llanadas (antes del Centro Comunal). Deslizamiento de Tierra en Calle Deslizamiento Municipal. Construcción de muro de gaviones.",
+   "text": "Urb. Santa Rosa, Calle Europa, Bo. Llanadas (antes del Centro Comunal). Deslizamiento de Tierra en Calle Municipal. Construcción de muro de gaviones.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "high",
@@ -4629,13 +4631,13 @@
     "page_end": 300,
     "printed_page": "300",
     "source_locator": "Tabla 76, PE-18",
-    "quote": "Bo. Llanadas (antes del Centro Comunal). Deslizamiento de Tierra en Calle Deslizamiento Municipal. Construcción de muro de gaviones",
+    "quote": "Bo. Llanadas (antes del Centro Comunal). Deslizamiento de Tierra en Calle Municipal. Construcción de muro de gaviones",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4643,9 +4645,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4661,11 +4663,11 @@
     "en": "Gabion wall on road 466 (Jobos)",
     "translated": "en"
    },
-   "text": "Carr. 466, Bo. Jobos (al lado de la Cueva Deslizamiento Submarina). Deslizamiento de Tierra. Construcción de muro de gaviones.",
+   "text": "Carr. 466, Bo. Jobos (al lado de la Cueva Submarina). Deslizamiento de Tierra. Construcción de muro de gaviones.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -4725,13 +4727,13 @@
     "page_end": 301,
     "printed_page": "301",
     "source_locator": "Tabla 76, PE-19",
-    "quote": "Carr. 466, Bo. Jobos (al lado de la Cueva Deslizamiento",
+    "quote": "Carr. 466, Bo. Jobos (al lado de la Cueva Submarina).",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4739,9 +4741,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -4827,7 +4829,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4835,7 +4837,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -4923,7 +4925,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -4931,7 +4933,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -4949,11 +4951,11 @@
     "en": "Drainage on the road 2 service road (Llanadas)",
     "translated": "en"
    },
-   "text": "Carr. 2, Calle Marginal, Bo. Llanadas (Entrada PR 446 adyacente al Banco Reliable). Municipio de Isabela-Oficina Inundación de Gerencia y Desarrollo de Proyectos. Departamento de Transportación y Obras Públicas.",
+   "text": "Carr. 2, Calle Marginal, Bo. Llanadas (Entrada PR 446 adyacente al Banco Reliable). Municipio de Isabela-Oficina de Gerencia y Desarrollo de Proyectos. Departamento de Transportación y Obras Públicas.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -5015,13 +5017,13 @@
     "page_end": 302,
     "printed_page": "302",
     "source_locator": "Tabla 76, PE-22",
-    "quote": "Carr. 2, Calle Marginal, Bo. Llanadas (Entrada PR 446 adyacente al Banco Reliable). Municipio de Isabela-Oficina Inundación de Gerencia y Desarrollo de Proyectos. Departamento de Transportación y Obras Públicas",
+    "quote": "Carr. 2, Calle Marginal, Bo. Llanadas (Entrada PR 446 adyacente al Banco Reliable). Municipio de Isabela-Oficina de Gerencia y Desarrollo de Proyectos. Departamento de Transportación y Obras Públicas",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5029,9 +5031,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5119,7 +5121,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5127,7 +5129,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -5217,7 +5219,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5225,7 +5227,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -5243,11 +5245,11 @@
     "en": "Gutters and storm drains on Malasia street (Mora)",
     "translated": "en"
    },
-   "text": "Calle Malasia Int con Calle Dr. Jose Gonzalez y Calle Chavillo. Bo. Mora (Expreso Carmelo Pérez). Construcción Inundación de cunetones y sistema pluvial hacia cunetones. Problemas de inundaciones.",
+   "text": "Calle Malasia Int con Calle Dr. Jose Gonzalez y Calle Chavillo. Bo. Mora (Expreso Carmelo Pérez). Construcción de cunetones y sistema pluvial hacia cunetones. Problemas de inundaciones.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -5307,13 +5309,13 @@
     "page_end": 304,
     "printed_page": "304",
     "source_locator": "Tabla 76, PE-26",
-    "quote": "Calle Malasia Int con Calle Dr. Jose Gonzalez y Calle Chavillo. Bo. Mora (Expreso Carmelo Pérez). Construcción Inundación de cunetones y sistema pluvial hacia cunetones. Problemas de inundaciones",
+    "quote": "Calle Malasia Int con Calle Dr. Jose Gonzalez y Calle Chavillo. Bo. Mora (Expreso Carmelo Pérez). Construcción de cunetones y sistema pluvial hacia cunetones. Problemas de inundaciones",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5321,9 +5323,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5339,11 +5341,11 @@
     "en": "Raise the Quebrada Los Cedros bridge (road 466)",
     "translated": "en"
    },
-   "text": "Carr. 466 puente quebrada los Cedros. Mejoras y elevación de puente. Elevar Inundación puente existente ya que se obstruye con escombros causando inundaciones.",
+   "text": "Carr. 466 puente quebrada los Cedros. Mejoras y elevación de puente. Elevar puente existente ya que se obstruye con escombros causando inundaciones.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -5397,13 +5399,13 @@
     "page_end": 305,
     "printed_page": "305",
     "source_locator": "Tabla 76, PE-27",
-    "quote": "Carr. 466 puente quebrada los Cedros. Mejoras y elevación de puente. Elevar Inundación puente existente ya que se obstruye con escombros causando inundaciones",
+    "quote": "Carr. 466 puente quebrada los Cedros. Mejoras y elevación de puente. Elevar puente existente ya que se obstruye con escombros causando inundaciones",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5411,9 +5413,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5429,11 +5431,11 @@
     "en": "Storm sewer on La Sierra street (Jobos)",
     "translated": "en"
    },
-   "text": "Carr. 459 Km. 12.3 Int Calle la Sierra Bo. Jobos. Construcción de alcantarillado Inundación pluvial o cunetones. Problemas de inundaciones y escorrentías.",
+   "text": "Carr. 459 Km. 12.3 Int Calle la Sierra Bo. Jobos. Construcción de alcantarillado pluvial o cunetones. Problemas de inundaciones y escorrentías.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -5493,13 +5495,13 @@
     "page_end": 305,
     "printed_page": "305",
     "source_locator": "Tabla 76, PE-28",
-    "quote": "Carr. 459 Km. 12.3 Int Calle la Sierra Bo. Jobos. Construcción de alcantarillado Inundación pluvial o cunetones. Problemas de inundaciones y escorrentías",
+    "quote": "Carr. 459 Km. 12.3 Int Calle la Sierra Bo. Jobos. Construcción de alcantarillado pluvial o cunetones. Problemas de inundaciones y escorrentías",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5507,9 +5509,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5525,11 +5527,11 @@
     "en": "Runoff channels in Zamot (Guerrero)",
     "translated": "en"
    },
-   "text": "Sector Zamot, calle Honduras, Bo. Guerrero. Construcción Inundación de canales para escorrentías. Problemas de inundaciones y escorrentías.",
+   "text": "Sector Zamot, calle Honduras, Bo. Guerrero. Construcción de canales para escorrentías. Problemas de inundaciones y escorrentías.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "high",
@@ -5589,13 +5591,13 @@
     "page_end": 306,
     "printed_page": "306",
     "source_locator": "Tabla 76, PE-29",
-    "quote": "Bo. Guerrero. Construcción Inundación de canales para escorrentías. Problemas de inundaciones y escorrentías",
+    "quote": "Bo. Guerrero. Construcción de canales para escorrentías. Problemas de inundaciones y escorrentías",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5603,9 +5605,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -5691,7 +5693,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5699,7 +5701,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -5787,7 +5789,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5795,7 +5797,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -5883,7 +5885,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5891,7 +5893,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -5909,11 +5911,11 @@
     "en": "Storm drains on Golondrina street (Galateo Alto)",
     "translated": "en"
    },
-   "text": "Calle Golondrina (Sector Capiro, Galateo Alto). Construcción de sistema pluvial para mejorar la canalización de aguas Inundación pluviales. Diseño y estudio hidrológico. Problemas de inundaciones y escorrentías, sumideros tapados.",
+   "text": "Calle Golondrina (Sector Capiro, Galateo Alto). Construcción de sistema pluvial para mejorar la canalización de aguas pluviales. Diseño y estudio hidrológico. Problemas de inundaciones y escorrentías, sumideros tapados.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -5967,13 +5969,13 @@
     "page_end": 308,
     "printed_page": "308",
     "source_locator": "Tabla 76, PE-33",
-    "quote": "Calle Golondrina (Sector Capiro, Galateo Alto). Construcción de sistema pluvial para mejorar la canalización de aguas Inundación pluviales. Diseño y estudio hidrológico. Problemas de inundaciones y escorrentías, sumideros tapados",
+    "quote": "Calle Golondrina (Sector Capiro, Galateo Alto). Construcción de sistema pluvial para mejorar la canalización de aguas pluviales. Diseño y estudio hidrológico. Problemas de inundaciones y escorrentías, sumideros tapados",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -5981,9 +5983,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -6063,7 +6065,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6071,7 +6073,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6089,11 +6091,11 @@
     "en": "Extend the fishermen's ramp at the fishing village (Guayabos)",
     "translated": "en"
    },
-   "text": "Carr 446 Int Camino Municipal sector Villa Pesquera Bo. Guayabos. Diseño y construcción de rampa de pescadores (extensión de la existente). Problema Inundación marejada ciclónica el huracán María cambio la configuración de la costa y la rampa de pescadores hay que extenderla.",
+   "text": "Carr 446 Int Camino Municipal sector Villa Pesquera Bo. Guayabos. Diseño y construcción de rampa de pescadores (extensión de la existente). Problema marejada ciclónica el huracán María cambio la configuración de la costa y la rampa de pescadores hay que extenderla.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -6155,13 +6157,13 @@
     "page_end": 309,
     "printed_page": "309",
     "source_locator": "Tabla 76, PE-35",
-    "quote": "Carr 446 Int Camino Municipal sector Villa Pesquera Bo. Guayabos. Diseño y construcción de rampa de pescadores (extensión de la existente). Problema Inundación marejada ciclónica el huracán María cambio la",
+    "quote": "Carr 446 Int Camino Municipal sector Villa Pesquera Bo. Guayabos. Diseño y construcción de rampa de pescadores (extensión de la existente). Problema marejada ciclónica el huracán María cambio la configuración",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6169,9 +6171,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -6259,7 +6261,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6267,7 +6269,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6355,7 +6357,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6363,7 +6365,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6381,11 +6383,12 @@
     "en": "Storm drains and wall in Correa (Galateo Alto)",
     "translated": "en"
    },
-   "text": "Sector Correa, Bo. Galateo Alto. Construcción de sistema pluvial. Muro de contención y mejoras a , Inundación la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra.",
+   "text": "Sector Correa, Bo. Galateo Alto. Construcción de sistema pluvial. Muro de contención y mejoras a, la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood",
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -6445,13 +6448,13 @@
     "page_end": 310,
     "printed_page": "310",
     "source_locator": "Tabla 76, PE-38",
-    "quote": "Construcción de sistema pluvial. Muro de contención y mejoras a , Inundación la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra",
+    "quote": "Construcción de sistema pluvial. Muro de contención y mejoras a, la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6459,7 +6462,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6477,11 +6480,12 @@
     "en": "Storm drains and wall on road 446 km 8.3 (Galateo Alto)",
     "translated": "en"
    },
-   "text": "Carr 446 Km. 8.3, Bo. Galateo Alto. Construcción de sistema pluvial. , Inundación Muro de contención y mejoras a la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra.",
+   "text": "Carr 446 Km. 8.3, Bo. Galateo Alto. Construcción de sistema pluvial., Muro de contención y mejoras a la carretera. Problemas de inundaciones. Escorrentías y deslizamiento de tierra.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood",
+    "landslide"
    ],
    "priority": {
     "value": "high",
@@ -6541,13 +6545,13 @@
     "page_end": 311,
     "printed_page": "311",
     "source_locator": "Tabla 76, PE-39",
-    "quote": "Construcción de sistema pluvial. , Inundación",
+    "quote": "Construcción de sistema pluvial., Muro de",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6555,7 +6559,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6573,11 +6577,11 @@
     "en": "Storm drains and wall along Cerro Sombrero",
     "translated": "en"
    },
-   "text": "Carr. 4445, sector Cerro Sombrero, Bo. Arenales Altos (tramos dispersos). Deslizamiento Construcción de sistema pluvial. Muro de , Inundación contención y mejoras a la carretera. Deslizamiento y problemas de escorrentías.",
+   "text": "Carr. 4445, sector Cerro Sombrero, Bo. Arenales Altos (tramos dispersos). Deslizamiento Construcción de sistema pluvial. Muro de, contención y mejoras a la carretera. Deslizamiento y problemas de escorrentías.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "medium",
@@ -6637,13 +6641,13 @@
     "page_end": 311,
     "printed_page": "311",
     "source_locator": "Tabla 76, PE-40",
-    "quote": "Carr. 4445, sector Cerro Sombrero, Bo. Arenales Altos (tramos dispersos). Deslizamiento Construcción de sistema pluvial. Muro de , Inundación contención y mejoras a la carretera. Deslizamiento y problemas de escorrentías",
+    "quote": "Carr. 4445, sector Cerro Sombrero, Bo. Arenales Altos (tramos dispersos). Deslizamiento Construcción de sistema pluvial. Muro de, contención y mejoras a la carretera. Deslizamiento y problemas de escorrentías",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6651,7 +6655,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6669,11 +6673,11 @@
     "en": "Storm drains and wall on Narso street (Planas)",
     "translated": "en"
    },
-   "text": "Calle Narso, sector el Canal, Bo. Planas. Deslizamiento Construcción de sistema pluvial. Muro de , Inundación contención y mejoras a la carretera. Problemas de inundaciones, escorrentías y deslizamiento de tierra.",
+   "text": "Calle Narso, sector el Canal, Bo. Planas. Deslizamiento Construcción de sistema pluvial. Muro de, contención y mejoras a la carretera. Problemas de inundaciones, escorrentías y deslizamiento de tierra.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -6741,7 +6745,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6749,7 +6753,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6767,11 +6771,11 @@
     "en": "Storm drains in the Cristal community (Planas)",
     "translated": "en"
    },
-   "text": "Calle Rubi, comunidad Cristal del Bo. Planas. Construcción de sistema pluvial y pozo invertido para mejorar la Inundación canalización de aguas pluviales. Requiere diseño. Problemas de inundaciones y escorrentías. Sumideros tapados.",
+   "text": "Calle Rubi, comunidad Cristal del Bo. Planas. Construcción de sistema pluvial y pozo invertido para mejorar la canalización de aguas pluviales. Requiere diseño. Problemas de inundaciones y escorrentías. Sumideros tapados.",
    "lang": "es",
    "category": "Proyectos estructurales",
    "hazards": [
-    "other"
+    "flood"
    ],
    "priority": {
     "value": "low",
@@ -6833,13 +6837,13 @@
     "page_end": 312,
     "printed_page": "312",
     "source_locator": "Tabla 76, PE-42",
-    "quote": "Calle Rubi, comunidad Cristal del Bo. Planas. Construcción de sistema pluvial y pozo invertido para mejorar la Inundación canalización de aguas pluviales. Requiere diseño. Problemas de inundaciones y escorrentías. Sumideros",
+    "quote": "Calle Rubi, comunidad Cristal del Bo. Planas. Construcción de sistema pluvial y pozo invertido para mejorar la canalización de aguas pluviales. Requiere diseño. Problemas de inundaciones y escorrentías. Sumideros tapados",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6847,9 +6851,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -6929,7 +6933,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -6937,7 +6941,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -6955,11 +6959,11 @@
     "en": "Tsunami warning system (Seismic Network)",
     "translated": "en"
    },
-   "text": "Iniciar acciones encaminadas a participar en el Programa de la Red Sísmica para Tsunami proveer un sistema de aviso en caso de maremoto en la costa de Isabela.",
+   "text": "Iniciar acciones encaminadas a participar en el Programa de la Red Sísmica para proveer un sistema de aviso en caso de maremoto en la costa de Isabela.",
    "lang": "es",
    "category": "Servicios de emergencia",
    "hazards": [
-    "other"
+    "tsunami"
    ],
    "priority": {
     "value": "unknown",
@@ -7013,13 +7017,13 @@
     "page_end": 313,
     "printed_page": "313",
     "source_locator": "Tabla 77, SE-1",
-    "quote": "Iniciar acciones encaminadas a participar en el Programa de la Red Sísmica para Tsunami proveer un sistema de aviso en caso de maremoto en la costa de Isabela",
+    "quote": "Iniciar acciones encaminadas a participar en el Programa de la Red Sísmica para proveer un sistema de aviso en caso de maremoto en la costa de Isabela",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7027,9 +7031,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }
@@ -7045,11 +7049,11 @@
     "en": "Drought contingency plans",
     "translated": "en"
    },
-   "text": "Mantener actualizados los planes de contingencia en caso de sequía y racionamientos de agua. El Municipio se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología Sequía (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los EE.UU. (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio incluyendo sus características, impactos y costos.",
+   "text": "Mantener actualizados los planes de contingencia en caso de sequía y racionamientos de agua. El Municipio se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los EE.UU. (USGS). Se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio incluyendo sus características, impactos y costos.",
    "lang": "es",
    "category": "Servicios de emergencia",
    "hazards": [
-    "other"
+    "drought"
    ],
    "priority": {
     "value": "medium",
@@ -7108,7 +7112,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7116,7 +7120,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -7134,11 +7138,11 @@
     "en": "Teach what to do in a tsunami",
     "translated": "en"
    },
-   "text": "Educar a la población en torno a qué hacer para mitigar los efectos de los maremotos mediante la preparación de charlas educativas, folletos e información en el portal de Internet que será desarrollado específicamente sobre mitigación de peligros naturales múltiples para las condiciones específicas del municipio de Isabela. Se desarrollará un Tsunami programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de maremoto. Se promoverá la adquisición de seguros contra inundación, particularmente en las áreas de alto riesgo.",
+   "text": "Educar a la población en torno a qué hacer para mitigar los efectos de los maremotos mediante la preparación de charlas educativas, folletos e información en el portal de Internet que será desarrollado específicamente sobre mitigación de peligros naturales múltiples para las condiciones específicas del municipio de Isabela. Se desarrollará un programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de maremoto. Se promoverá la adquisición de seguros contra inundación, particularmente en las áreas de alto riesgo.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "tsunami"
    ],
    "priority": {
     "value": "high",
@@ -7200,7 +7204,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7208,7 +7212,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -7290,7 +7294,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7298,7 +7302,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -7316,11 +7320,11 @@
     "en": "Education program on hazard areas",
     "translated": "en"
    },
-   "text": "Iniciar un programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de deslizamientos, despeños y otros peligros naturales. Se orientará a la ciudadanía en cuanto a los Deslizamiento movimientos de masa, y sobre cómo evitar desestabilizar el terreno. Se prepararán charlas educativas, folletos e información que estará disponible en el portal de Internet que será desarrollado específicamente sobre mitigación en Isabela. Se realiza continuamente.",
+   "text": "Iniciar un programa educativo donde se informará a los dueños de propiedades, agentes de bienes raíces y ciudadanos en general sobre los lugares que presentan riesgos en caso de deslizamientos, despeños y otros peligros naturales. Se orientará a la ciudadanía en cuanto a los movimientos de masa, y sobre cómo evitar desestabilizar el terreno. Se prepararán charlas educativas, folletos e información que estará disponible en el portal de Internet que será desarrollado específicamente sobre mitigación en Isabela. Se realiza continuamente.",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
-    "other"
+    "landslide"
    ],
    "priority": {
     "value": "medium",
@@ -7379,7 +7383,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7387,7 +7391,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "exact",
      "ok": true
@@ -7468,7 +7472,7 @@
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7476,7 +7480,7 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
      "method": "in_order",
      "ok": true
@@ -7494,7 +7498,7 @@
     "en": "Teach about expansive soils",
     "translated": "en"
    },
-   "text": "Educar y brindar información mediante charlas, folletos educativos y el portal de Internet del municipio de Isabela a los residentes que están ubicados en áreas Suelos de alto potencial expansivo sobre cómo expansivos prevenir la expansión y contracción de los suelos donde yace su residencia y las técnicas para mitigar sus efectos. En proceso continuo",
+   "text": "Educar y brindar información mediante charlas, folletos educativos y el portal de Internet del municipio de Isabela a los residentes que están ubicados en áreas de alto potencial expansivo sobre cómo expansivos prevenir la expansión y contracción de los suelos donde yace su residencia y las técnicas para mitigar sus efectos. En proceso continuo",
    "lang": "es",
    "category": "Educación y concientización pública",
    "hazards": [
@@ -7551,13 +7555,13 @@
     "page_end": 318,
     "printed_page": "318",
     "source_locator": "Tabla 78, EPC-5",
-    "quote": "Educar y brindar información mediante charlas, folletos educativos y el portal de Internet del municipio de Isabela a los residentes que están ubicados en áreas Suelos de alto potencial expansivo",
+    "quote": "Educar y brindar información mediante charlas, folletos educativos y el portal de Internet del municipio de Isabela a los residentes que están ubicados en áreas de alto potencial expansivo sobre",
     "verification_note": null
    },
    "extraction": {
     "method": "ai_assisted",
     "tool": "tools/plans/extract_municipal_hmp.py",
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
    },
    "review": {
@@ -7565,9 +7569,9 @@
     "by": null,
     "date": null,
     "quote_check": {
-     "date": "2026-12-21",
+     "date": "2026-12-22",
      "sha256": "d58ef99c595961bfd9d80bea140ea1873acd00705a353a08b6cead19cc0cc57b",
-     "method": "in_order",
+     "method": "exact",
      "ok": true
     }
    }

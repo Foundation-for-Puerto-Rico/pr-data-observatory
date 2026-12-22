@@ -8279,6 +8279,37 @@
   ]
  },
  {
+  "id": "data-source",
+  "term": "Data source",
+  "term_es": "Fuente de datos",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A dataset, survey or service from which the observatory builds its data files, published by an entity such as a federal agency, a Puerto Rico government office or an open-data portal. The dictionary's Sources and licenses lists each one with the license or terms it states, how the observatory gets the data and, where available, the credit line and how often it changes. Base maps, code libraries and tools are listed apart.",
+  "plain_es": "Conjunto de datos, encuesta o servicio a partir del cual el observatorio construye sus archivos de datos, publicado por una entidad como una agencia federal, una oficina del Gobierno de Puerto Rico o un portal de datos abiertos. La sección Fuentes y licencias del diccionario enumera cada una con la licencia o los términos que declara, cómo el observatorio obtiene los datos y, cuando estén disponibles, la línea de crédito y la frecuencia con que cambian. Los mapas base, las bibliotecas de código y las herramientas se enumeran aparte.",
+  "source": {
+   "name": "PR Data Observatory, data dictionary: Sources and licenses",
+   "name_es": "Observatorio de Datos de PR, diccionario de datos: Fuentes y licencias",
+   "url": "https://observatory.foundationpr.org/dictionary.html#sources",
+   "checked": "2026-12-21"
+  },
+  "match": {
+   "en": [
+    "data source",
+    "data sources"
+   ],
+   "es": [
+    "fuente de datos",
+    "fuentes de datos"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "data.registry_files"
+  ]
+ },
+ {
   "id": "published-file",
   "term": "Published file",
   "term_es": "Archivo publicado",
