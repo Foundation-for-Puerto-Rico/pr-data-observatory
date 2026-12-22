@@ -76,11 +76,15 @@ async function page(lang, width) {
 }
 
 async function anchors(lang) {
-  for (const id of ['socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
+  for (const id of ['crp', 'socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
     const p = await openPage(`${base}/wcrp.html?lang=${lang}#${id}`, { width: 1400, height: 900, noCache: true });
     await p.waitFor(ready, 60000); await sleep(800);
     const r = await p.eval(`(() => { const e = document.getElementById('${id}'), b = e.getBoundingClientRect(); return { open: e.closest('details').open, inView: b.top >= 0 && b.top < innerHeight - 40 }; })()`);
     check(`${lang} #${id}`, 'a link opens it, in view', r.open && r.inView, r);
+    if (id === 'crp') {
+      check(lang, 'CRP actions link to PDF pages', await p.waitFor("!!document.querySelector('#crpList a[href*=\"#page=\"]')", 15000));
+      check(lang, 'no export for empty search', await p.eval("(() => { const q=document.querySelector('#crpQ'); q.value='zzzzz99999'; q.oninput(); return document.querySelector('#crpExport').disabled; })()"));
+    }
     await p.close();
   }
   const p = await openPage(`${base}/wcrp.html?lang=${lang}#a=econ&v=change`, { width: 1400, height: 900, noCache: true });
