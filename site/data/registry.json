@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 180924426,
+ "total_bytes": 180960894,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 287,
-  "bytes": 180924426,
+  "bytes": 180960894,
   "records": 11842276,
-  "fields": 3625,
-  "values": 16694605,
+  "fields": 3627,
+  "values": 16696899,
   "items": 1580,
   "vertices": 4747528,
   "counted_files": 242,
@@ -612,10 +612,10 @@
   {
    "date": "2026-12-22",
    "files": 287,
-   "bytes": 180924426,
+   "bytes": 180960894,
    "records": 11842276,
-   "fields": 3625,
-   "values": 16694605,
+   "fields": 3627,
+   "values": 16696899,
    "items": 1580
   }
  ],
@@ -1393,8 +1393,8 @@
   {
    "file": "beach_water.geojson",
    "title": "Beach water sampling points: enterococci results of 2024 and 2025 and how many were above the program's action value (Puerto Rico beach monitoring program, through the Water Quality Portal), points",
-   "bytes": 12584,
-   "gzip_bytes": 2257,
+   "bytes": 47039,
+   "gzip_bytes": 6989,
    "loaded_by": [],
    "title_es": "Puntos de muestreo del agua de las playas: resultados de enterococos de 2024 y 2025 y cuántos superaron el valor de acción del programa (programa de monitoría de playas de Puerto Rico, por medio del Water Quality Portal), puntos",
    "domains": [
@@ -1407,12 +1407,12 @@
    "time": "period",
    "kind": "data",
    "records": 35,
-   "fields": 11,
-   "values": 385,
+   "fields": 13,
+   "values": 2679,
    "vertices": 35,
    "first_published": "2026-12-17",
-   "last_updated": "2026-12-17",
-   "versions": 1,
+   "last_updated": "2026-12-22",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -1935,8 +1935,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38536,
-   "gzip_bytes": 11446,
+   "bytes": 38649,
+   "gzip_bytes": 11496,
    "loaded_by": [
     {
      "route": "map",
@@ -1971,7 +1971,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-22",
-   "versions": 556,
+   "versions": 564,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3200,8 +3200,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7625833,
-   "gzip_bytes": 1550774,
+   "bytes": 7626644,
+   "gzip_bytes": 1551067,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3220,7 +3220,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-22",
-   "versions": 405,
+   "versions": 406,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3288,8 +3288,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 1209356,
-   "gzip_bytes": 191423,
+   "bytes": 1209462,
+   "gzip_bytes": 191469,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -3307,7 +3307,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 57,
+   "versions": 58,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3404,8 +3404,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 338688,
-   "gzip_bytes": 68298,
+   "bytes": 339171,
+   "gzip_bytes": 68461,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3423,7 +3423,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 47,
+   "versions": 48,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3868,8 +3868,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2620596,
-   "gzip_bytes": 560562,
+   "bytes": 2620818,
+   "gzip_bytes": 560691,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3893,7 +3893,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 307,
+   "versions": 308,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3971,8 +3971,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1703692,
-   "gzip_bytes": 431274,
+   "bytes": 1703866,
+   "gzip_bytes": 431347,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3995,7 +3995,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-22",
-   "versions": 138,
+   "versions": 139,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5907,6 +5907,10 @@
     },
     {
      "route": "ssi",
+     "when": "later"
+    },
+    {
+     "route": "cropsbyregion",
      "when": "later"
     },
     {
@@ -12308,8 +12312,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 261811,
-   "gzip_bytes": 77340,
+   "bytes": 261915,
+   "gzip_bytes": 77376,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -12327,7 +12331,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-22",
-   "versions": 106,
+   "versions": 107,
    "documented_by": 3,
    "review": {
     "status": "none",
