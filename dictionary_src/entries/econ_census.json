@@ -3166,5 +3166,67 @@
    ]
   },
   "added": "2026-12-14"
+ },
+ {
+  "id": "econ_census.subsectors",
+  "ask": {
+   "en": [
+    "industries below the sector",
+    "NAICS subsectors",
+    "three-digit industries"
+   ],
+   "es": [
+    "industrias por subsector",
+    "subsectores NAICS",
+    "industrias de tres dígitos"
+   ]
+  },
+  "name": "Economic Census by subsector (three-digit NAICS)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "Economic Census",
+  "kind": "table",
+  "plain": "For each municipio and Puerto Rico, in 2017 and 2022: each industry subsector with a published row in the Economic Census, with its establishments, employees, sales and payroll. A subsector that is not listed has no published row; it is not zero.",
+  "definition": "econ_census_industries.json: rows[geoid][year] lists the three-digit NAICS subsectors with a published row for that place and year, each as the values of 'columns': code, establishments, employees, sales (dollars), payroll (dollars) and high_noise (the figures the Bureau flagged as having high noise, or null). 'industries' gives, for each of the 89 codes, its sector, its title in each year and the years it is in. geoid 72 is Puerto Rico, the Bureau's own figure, never a sum of the municipios. 2017: 81 codes and 2,016 rows of municipios, 177 with a figure held back; 2022: 76 codes and 2,111 rows, none held back.",
+  "unit": "establishments; employees; dollars",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "event-based",
+   "first": 2017,
+   "last": 2022,
+   "frequency": "Every five years. The next is the 2027 Economic Census."
+  },
+  "method": "econ_census_industries.py reads the two tables of the Economic Census of Island Areas that econ_census.py reads (IA1700BASIC01 and IA2200BASIC01) and keeps the rows of three-digit NAICS codes for the 78 municipios and Puerto Rico. A figure the Bureau held back in 2017 (flag S) is null; the count of establishments is still given. The build stops when the subsectors of a sector have more establishments in a municipio than the sector itself, on a duplicate row, or on a code whose sector it does not know.",
+  "sources": [
+   "econ_census_2022",
+   "econ_census_2017"
+  ],
+  "source_detail": "US Census Bureau, Economic Census of Island Areas, tables IA2200BASIC01 (2022) and IA1700BASIC01 (2017): NAICS code and title, ESTAB, EMP, RCPTOT, PAYANN and their flags",
+  "how_to_read": "Look up a municipio and a year to see which subsectors the Bureau published there. A subsector that is missing was not published for that place: it may exist and be held back to protect a business. A null is a figure held back in 2017. Do not compare a code that is in only one year: NAICS 2022 renumbered 21 subsectors of retail trade and information, and notes.only_one_year names them.",
+  "caveats": [
+   "A subsector with no row is not zero. The Bureau publishes a row only where it can without revealing one business.",
+   "The subsectors of a sector do not add up to the sector where a subsector has no row.",
+   "21 codes are in only one of the two years because NAICS 2022 renumbered them. They did not appear or disappear.",
+   "Sales and payroll are in the dollars of each year, not adjusted for inflation.",
+   "Figures flagged for high noise (high_noise) were changed more by the Bureau's noise to protect businesses."
+  ],
+  "see_also": [
+   "economy.ecn_establishments"
+  ],
+  "where": {
+   "files": [
+    "econ_census_industries.json:*"
+   ],
+   "view": [
+    {
+     "label": "Data page: download the file",
+     "href": "data.html"
+    }
+   ]
+  },
+  "added": "2026-12-22"
  }
 ]
