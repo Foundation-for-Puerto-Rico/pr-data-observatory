@@ -45,7 +45,7 @@ def pm(e):
 
 # Strings women_labor.js asks T() for (the same English keys as in the script)
 JS = [
-    ("Eastern Region (ERSV)", "Región Este (ERSV)"), ("Rest of Puerto Rico", "Resto de Puerto Rico"), ("Puerto Rico", "Puerto Rico"),
+    ("Eastern Region (ERSV)", "Región Este (ERSV)"), ("Rest of Puerto Rico", "Resto de Puerto Rico"), ("90% margin of error", "margen de error de 90 %"), ("Own children", "Hijos propios"), ("Puerto Rico", "Puerto Rico"),
     ("Women", "Mujeres"), ("Men", "Hombres"),
     ("Labor force participation (%)", "Participación en la fuerza laboral (%)"),
     ("{name}: {v}% (90% margin of error ± {m})", "{name}: {v} % (margen de error al 90 % ± {m})"),
@@ -120,6 +120,8 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "women_labor.json").read_text(encoding="utf-8"))
     A = D["analysis"]["ersv"]
     L, F = A[str(W.LATEST)], A[str(W.WINDOWS[0])]
@@ -180,9 +182,10 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=22">
 <link rel="stylesheet" href="css/women_labor.css?v=5">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=62" data-page="women"></script>
+<script src="js/i18n.js?v=63" data-page="women"></script>
 </head>
 <body class="research">
 <a class="skip" href="#region">{t("Skip to the content", "Ir al contenido")}</a>
@@ -313,7 +316,9 @@ def build():
 <script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
-<script src="js/women_labor.js?v=8"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/women_labor.js?v=10"></script>
 <script src="js/chatboot.js?v=71"></script>
 </body>
 </html>

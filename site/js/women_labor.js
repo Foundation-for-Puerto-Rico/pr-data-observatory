@@ -90,24 +90,20 @@
     `<g><title>${esc(title)}</title><line x1="${x(Math.max(0, e[0] - e[1]))}" x2="${x(Math.min(100, e[0] + e[1]))}" y1="${y}" y2="${y}" stroke="${color}" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>` +
     `<circle cx="${x(e[0])}" cy="${y}" r="${r}" fill="${color}" stroke="#fff" stroke-width="1.5"/></g>`;
 
+  // the shared charts (js/core/charts.js): a tooltip the keyboard reaches, both themes, the 90% margins in the tooltip and the table, "Save as CSV"
+  const MOE = () => T('90% margin of error');
+  const est = (e) => (e ? e[0] : null), lo = (e) => (e ? Math.max(0, e[0] - e[1]) : null), hi = (e) => (e ? Math.min(100, e[0] + e[1]) : null);
+  const ser = (name, color, es, extra) => Object.assign({ name, color, values: es.map(est), lo: es.map(lo), hi: es.map(hi) }, extra || {});
+  const RATE = { format: (v) => pct(v), axis: (v) => fmt(v, 0) + '%', interval: MOE(), zero: false };
+
   // ── 1 · Area, rest, island: women and men ──
   function drawCompare(A, R, P) {
     const rows = allIsland() ? [[areaName(), A]] : [[areaName(), A], [T('Rest of Puerto Rico'), R], [T('Puerto Rico'), P]];
-    const vals = rows.flatMap(([, m]) => [m.lfpr_f, m.lfpr_m].filter(Boolean).flatMap(e => [e[0] - e[1], e[0] + e[1]]));
-    const [lo, hi] = niceRange(vals), W = 860, L = Math.min(330, 40 + 7.2 * Math.max(...rows.map(r => r[0].length))), Rr = 70, row = 46, top = 30, H = top + rows.length * row + 30, x = scale(lo, hi, L, W - Rr);
-    let s = axis(x, lo, hi, top - 8, top + rows.length * row - 6, 5);
-    s += `<g class="lg">${tx(L, 14, '●', 'dotf')}${tx(L + 14, 14, T('Women'), 'lab')}${tx(L + 90, 14, '●', 'dotm')}${tx(L + 104, 14, T('Men'), 'lab')}</g>`;
-    rows.forEach(([name, m], i) => {
-      const y = top + i * row + 12;
-      s += tx(L - 10, y + 10, name, i === 0 ? 'lab b' : 'lab', 'end');
-      [['f', m.lfpr_f, 0], ['m', m.lfpr_m, 18]].forEach(([sx, e, dy]) => {
-        const nm = sx === 'f' ? T('Women') : T('Men');
-        s += whisker(x, y + dy, e, C[sx], 6, T('{name}, {sex}: {v}% ± {m}', { name, sex: nm, v: fmt(e && e[0]), m: fmt(e && e[1]) }));
-        if (e) s += tx(x(Math.min(100, e[0] + e[1])) + 6, y + dy + 4, pct(e[0]), 'val');
-      });
-    });
-    s += tx((L + W - Rr) / 2, H - 2, T('Labor force participation (%)'), 'axis', 'middle');
-    $('#wlCompare').innerHTML = svg(W, H, T('Women and men 16 and over: labor force participation, with 90% margins of error'), s);
+    Core.charts.dots($('#wlCompare'), Object.assign({}, RATE, {
+      aria: T('Women and men 16 and over: labor force participation, with 90% margins of error'), labels: rows.map(r => r[0]), mark: 0, head: T('Area'),
+      series: [ser(T('Women'), C.f, rows.map(r => r[1].lfpr_f)), ser(T('Men'), C.m, rows.map(r => r[1].lfpr_m))],
+      csv: { name: 'women_labor_compare.csv', from: ['women_labor.json'] },
+    }));
   }
 
   // ── 2 · Of every 100 women ──
@@ -129,22 +125,14 @@
 
   // ── 3 · Age ──
   function drawAge(Ar, Rr) {
-    const A = measures(Ar), R = measures(Rr), W = 860, L = 70, Rm = 20, top = 34, H = 300, bw = (W - L - Rm) / NAGE, y = scale(0, 100, H - 40, top);
-    let s = '';
-    for (let v = 0; v <= 100; v += 20) s += `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/>` + tx(L - 8, y(v) + 4, fmt(v, 0), 'tick', 'end');
-    s += `<g class="lg">${tx(L, 14, '●', 'dotarea')}${tx(L + 14, 14, areaName(), 'lab')}${tx(L + 330, 14, '●', 'dotrest')}${tx(L + 344, 14, restLabel(), 'lab')}</g>`;
-    D.ages.forEach((age, i) => {
-      const cx = L + bw * i + bw / 2, a = A.by_age_f[i], r = R.by_age_f[i], d = diff(a, r);
-      [[a, C.area, -10, areaName()], [r, C.rest, 10, restLabel()]].forEach(([e, col, dx, nm]) => {
-        if (!e) return;
-        s += `<g><title>${esc(T('{age}: {name} {v}% ± {m}', { age, name: nm, v: fmt(e[0]), m: fmt(e[1]) }))}</title><line x1="${cx + dx}" x2="${cx + dx}" y1="${y(Math.max(0, e[0] - e[1]))}" y2="${y(Math.min(100, e[0] + e[1]))}" stroke="${col}" stroke-width="2.5" opacity=".55"/><rect x="${cx + dx - 7}" y="${y(e[0])}" width="14" height="${y(0) - y(e[0])}" fill="${col}" opacity=".85" rx="2"/></g>`;
-      });
-      if (a) s += tx(cx - 10, y(a[0]) - 6, fmt(a[0], 0), 'val', 'middle');
-      s += tx(cx, H - 22, age, 'lab', 'middle');
-      if (d) s += `<text x="${cx}" y="${H - 6}" text-anchor="middle" class="${d.sig ? 'sig' : 'nsig'}">${d.sig ? '◆' : '·'}<title>${esc(d.sig ? T('difference significant at 90%') : T('no significant difference'))}</title></text>`;
-    });
-    $('#wlAge').innerHTML = svg(W, H, T('Labor force participation of women by age group, selected area and rest of Puerto Rico'), s) +
-      `<p class="wl-small"><span class="sig">◆</span> ${esc(T('difference significant at 90%'))}</p>`;
+    const A = measures(Ar), R = measures(Rr), sig = D.ages.map((age, i) => { const d = diff(A.by_age_f[i], R.by_age_f[i]); return !!(d && d.sig); });
+    Core.charts.bar($('#wlAge'), Object.assign({}, RATE, {
+      aria: T('Labor force participation of women by age group, selected area and rest of Puerto Rico'), labels: D.ages.map((age, i) => (sig[i] ? age + ' ◆' : age)), domain: [0, 100], zero: true, head: T('Age'),
+      series: [ser(areaName(), C.area, A.by_age_f), ser(restLabel(), C.rest, R.by_age_f)],
+      tip: (k) => D.ages[k] + (sig[k] ? ' · ' + T('difference significant at 90%') : ''),
+      csv: { name: 'women_labor_by_age.csv', from: ['women_labor.json'] },
+    }));
+    $('#wlAge').insertAdjacentHTML('beforeend', `<p class="wl-small"><span class="sig">◆</span> ${esc(T('difference significant at 90%'))}</p>`);
     // the bridge: rest's rate, + age mix, + participation within each age = the area's rate
     const k = ageSplit(Ar, Rr), base = R.lfpr_f[0], steps = [[allIsland() ? T("Women's rate, Puerto Rico") : T("Women's rate, rest of Puerto Rico"), 0, base, C.rest], [T('age mix'), base, base + k.from_age_mix, null], [T('participation within each age'), base + k.from_age_mix, base + k.from_age_mix + k.from_rates, null], [areaName(), 0, A.lfpr_f[0], C.area]];
     const lo = Math.floor(Math.min(...steps.flatMap(st => [st[1] || st[2], st[2]]).filter(v => v > 0)) - 3), hi = Math.ceil(Math.max(...steps.map(st => st[2])) + 2), BW = 860, BL = 290, x = scale(lo, hi, BL, BW - 60), row = 34;
@@ -162,43 +150,26 @@
     const box = $('#wlKids');
     if (!A.kids || !R.kids) { box.innerHTML = ''; return; }
     const cats = [['u6', T('With children under 6')], ['617', T('With children 6 to 17 only')], ['none', T('No own children under 18')]];
-    const W = 860, L = 230, Rm = 70, row = 50, top = 26, H = top + row * 3 + 26;
-    const [lo, hi] = niceRange(cats.flatMap(([k]) => [A.kids[k], R.kids[k]].filter(Boolean).flatMap(e => [e[0] - e[1], e[0] + e[1]]))), x = scale(lo, hi, L, W - Rm);
-    let s = axis(x, lo, hi, top - 6, top + row * 3 - 8, 5);
-    s += `<g class="lg">${tx(L, 12, '●', 'dotarea')}${tx(L + 14, 12, areaName(), 'lab')}${tx(L + 330, 12, '●', 'dotrest')}${tx(L + 344, 12, restLabel(), 'lab')}</g>`;
-    cats.forEach(([k, lab], i) => {
-      const y = top + i * row + 10;
-      s += tx(L - 10, y + 9, lab, 'lab', 'end');
-      [[A.kids[k], C.area, 0, areaName()], [R.kids[k], C.rest, 18, restLabel()]].forEach(([e, col, dy, nm]) => {
-        s += whisker(x, y + dy, e, col, 6, T('{name}: {v}% (90% margin of error ± {m})', { name: nm, v: fmt(e && e[0]), m: fmt(e && e[1]) }));
-        if (e) s += tx(x(Math.min(100, e[0] + e[1])) + 6, y + dy + 4, pct(e[0]), 'val');
-      });
-    });
-    s += tx((L + W - Rm) / 2, H - 2, T('Labor force participation (%)'), 'axis', 'middle');
-    box.innerHTML = svg(W, H, T('Women 20 to 64: labor force participation by own children, selected area and rest of Puerto Rico'), s);
+    Core.charts.dots(box, Object.assign({}, RATE, {
+      aria: T('Women 20 to 64: labor force participation by own children, selected area and rest of Puerto Rico'), labels: cats.map(c => c[1]), head: T('Own children'),
+      series: [ser(areaName(), C.area, cats.map(([k]) => A.kids[k])), ser(restLabel(), C.rest, cats.map(([k]) => R.kids[k]))],
+      csv: { name: 'women_labor_by_children.csv', from: ['women_labor.json'] },
+    }));
   }
 
   // ── 5 · Over time ──
   function drawTrend() {
     const ws = D.window_ends, series = [['lfpr_f_prime', T('Women 25 to 54'), C.f], ['lfpr_f', T('Women 16 and over'), C.area], ['lfpr_m', T('Men 16 and over'), C.m]];
-    const vals = {};
-    ws.forEach(w => { vals[w] = { a: measures(areaRec([...S.sel], w)), r: measures(areaRec(restIds(), w)) }; });
-    const all = ws.flatMap(w => series.flatMap(([k]) => [vals[w].a[k], vals[w].r[k]].filter(Boolean).flatMap(e => [e[0] - e[1], e[0] + e[1]])));
-    const [lo, hi] = niceRange(all), W = 860, L = 60, Rm = 230, top = 30, H = 320, x = (i) => L + (W - L - Rm) * i / (ws.length - 1), y = scale(lo, hi, H - 34, top);
-    let s = '';
-    for (let v = lo; v <= hi; v += 5) s += `<line x1="${L}" x2="${W - Rm}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/>` + tx(L - 8, y(v) + 4, fmt(v, 0), 'tick', 'end');
-    ws.forEach((w, i) => { s += tx(x(i), H - 12, D.windows[i], 'lab', 'middle'); });
+    const vals = ws.map(w => ({ a: measures(areaRec([...S.sel], w)), r: measures(areaRec(restIds(), w)) }));
+    const out = [];
     series.forEach(([k, lab, col]) => {
-      ['r', 'a'].forEach(which => {
-        const pts = ws.map((w, i) => [x(i), vals[w][which][k]]).filter(p => p[1]);
-        s += `<polyline fill="none" stroke="${col}" stroke-width="${which === 'a' ? 3 : 1.5}" ${which === 'r' ? 'stroke-dasharray="5 4" opacity=".7"' : ''} points="${pts.map(p => `${p[0]},${y(p[1][0])}`).join(' ')}"/>`;
-        if (which === 'a') pts.forEach(([px, e], i) => { s += `<g><title>${esc(T('{name}, {window}: {v}% ± {m}', { name: areaName() + ' · ' + lab, window: D.windows[i], v: fmt(e[0]), m: fmt(e[1]) }))}</title><line x1="${px}" x2="${px}" y1="${y(e[0] - e[1])}" y2="${y(e[0] + e[1])}" stroke="${col}" stroke-width="2.5" opacity=".5"/><circle cx="${px}" cy="${y(e[0])}" r="5" fill="${col}" stroke="#fff" stroke-width="1.5"/></g>`; });
-      });
-      const last = vals[ws[ws.length - 1]].a[k];
-      if (last) s += tx(W - Rm + 10, y(last[0]) + 4, `${lab} ${pct(last[0])}`, 'lab');
+      out.push(ser(`${lab} · ${areaName()}`, col, vals.map(v => v.a[k]), { dash: false }));
+      if (!allIsland()) out.push({ name: `${lab} · ${T('Rest of Puerto Rico')}`, color: col, dash: '5 4', values: vals.map(v => est(v.r[k])) });
     });
-    s += `<g class="lg">${tx(L, 12, '— ' + areaName(), 'lab')}${allIsland() ? '' : tx(L + 300, 12, '- - ' + T('Rest of Puerto Rico'), 'lab')}</g>`;
-    $('#wlTrend').innerHTML = svg(W, H, T('Labor force participation in three five-year windows that share no year'), s);
+    Core.charts.line($('#wlTrend'), Object.assign({}, RATE, {
+      aria: T('Labor force participation in three five-year windows that share no year'), labels: D.windows.slice(), head: T('Five-year window'), height: 300,
+      series: out, csv: { name: 'women_labor_over_time.csv', from: ['women_labor.json'] },
+    }));
   }
 
   // ── 6 · The map, the region panel and the municipio dots ──
