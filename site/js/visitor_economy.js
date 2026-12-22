@@ -87,13 +87,13 @@
   const kindOf = (cube, y) => cube.kind[y] === 'projected';
   const badge = (on) => on ? `<span class="ve-badge">${esc(T('projection'))}</span>` : '';
   /* for js/visitor_regions.js: the charts it shares with sections 2 and 4, and the year chosen (it also hears the event 've:year') */
-  Object.assign(root.VisitorEconomy, { ui: { split, tile, matrix, badge }, year: () => S.year });
+  Object.assign(root.VisitorEconomy, { ui: { split, tile, matrix, badge, cite, citeDate }, year: () => S.year });
 
   fetchJson('data/visitor_economy.json').then((d) => {
     D = d; S.year = String(d.annual.years[d.annual.years.length - 1]);
     if (d.trend.growth_visitors.indexOf(S.gv) < 0) S.gv = d.trend.growth_visitors[0];
     if (d.trend.growth_spend.indexOf(S.gs) < 0) S.gs = d.trend.growth_spend[0];
-    controls(); render(); tips();
+    controls(); render(); tips(); openEast(); root.addEventListener('hashchange', openEast);
   }, (e) => { $('#veTiles').innerHTML = `<p class="pm-p">${esc(T('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; });
 
   function seg(id, label, options, value, on) {
@@ -112,11 +112,26 @@
 
   /* ---- how to cite: the model, the year chosen and if it is a projection, the day the model was read, and the public address ---- */
   const PAGE_URL = 'https://observatory.foundationpr.org/visitor-economy.html';
-  function renderCite() {
-    const y = S.year, read = new Date(D.read + 'T12:00:00').toLocaleDateString(loc(), { year: 'numeric', month: 'long', day: 'numeric' });
-    const what = kindOf(D.annual, y) ? T('{y} projection', { y }) : T('{y} estimate', { y });
-    $('#veCite').innerHTML = `<b>${esc(T('How to cite these figures.'))}</b> ${esc(T('Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.', { what, date: read }))} <a href="${PAGE_URL}">${PAGE_URL}</a>`;
+  function citeWhat(cube, y) { return kindOf(cube, y) ? T('{y} projection', { y }) : T('{y} estimate', { y }); }
+  function citeDate(iso) { return new Date(iso + 'T12:00:00').toLocaleDateString(loc(), { year: 'numeric', month: 'long', day: 'numeric' }); }
+  /** One citation with its button: text is the citation without the address, hash the section it opens, note what it covers. */
+  function cite(box, head, text, hash, note) {
+    const url = PAGE_URL + hash;
+    box.innerHTML = `<b>${esc(head)}</b> <span>${esc(text)} <a href="${url}">${url}</a></span> <button type="button">${esc(T('Copy the citation'))}</button> <span role="status"></span>${note ? `<br>${esc(note)}` : ''}`;
+    box.querySelector('button').onclick = () => {
+      const say = (m) => { box.querySelector('[role=status]').textContent = m; };
+      (root.navigator.clipboard ? root.navigator.clipboard.writeText(text + ' ' + url) : Promise.reject()).then(() => say(T('Citation copied.')), () => say(T('This browser did not allow the copy: select the text instead.')));
+    };
   }
+  function renderCite() {
+    const y = S.year;
+    cite($('#veCite'), T('How to cite these figures.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.annual, y), date: citeDate(D.read) }), '');
+    cite($('#veRegCite'), T('How to cite the East study.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.region, y), date: citeDate(D.read) }), '#east',
+      T('It covers the figures of the East study only, not the estimate by region.'));
+  }
+
+  /* the citation of the East study links to it: open the fold it is in */
+  function openEast() { if (root.location.hash === '#east') { $('#east').open = true; $('#east').scrollIntoView(); } }
 
   /* ---- headline tiles ---- */
   function spark(series, mark) {
