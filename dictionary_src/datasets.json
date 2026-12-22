@@ -9631,6 +9631,37 @@
    "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
   },
   {
+   "id": "beach_notices",
+   "file": "beach_notices.json",
+   "title": {
+    "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer",
+    "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "notices[].beaches[].station (the program's station code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2026,
+    "last": 2026,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "drna_beach_notices"
+   ],
+   "licence_class": "unstated",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "A copy of the notices on the first page of DRNA's list (beach_notices.py, docs/beach-notices.md): 12 notices posted from 2026-08-31 to 2026-12-21. For each: the date DRNA posted it, the days of the samples it reports and the beaches it names, as written. Not the water today: a notice is days old when read, a beach it does not name is not shown to be safe, and a week with no notice is not a week with no beach above the value. A row that does not match the sampling point of its station code is marked 'differs' and carries no geoid (one row, notice 271)."
+  },
+  {
    "id": "private_schools",
    "file": "private_schools.geojson",
    "title": {
