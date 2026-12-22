@@ -54,7 +54,7 @@ JS = [
      "En los últimos 12 meses, las más horas sin luz fueron en {a} ({ha} h) y {b} ({hb} h), y las menos en {z} ({hz} h). Los tres distritos del este: {east}."),
     ("{name} {v} h", "{name} {v} h"),
     ("{name}: {metric} each month, the last {n} months, with the whole grid as a line", "{name}: {metric} cada mes, los últimos {n} meses, con toda la red como línea"),
-    (", each month", ", cada mes"), ("{fy} so far", "{fy} hasta ahora"),
+    (", each month", ", cada mes"), ("Month", "Mes"), ("No value reported", "Sin valor informado"), ("{fy} so far", "{fy} hasta ahora"),
     ("Hours without power per customer in each fiscal year, split by where the outage started", "Horas sin luz por cliente en cada año fiscal, según dónde empezó la interrupción"),
     ("Started in distribution (the lines along the streets)", "Empezó en la distribución (las líneas en las calles)"),
     ("Started in transmission or a substation", "Empezó en la transmisión o en una subestación"), ("({n} months)", "({n} meses)"),
@@ -73,13 +73,15 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "energy.json").read_text(encoding="utf-8"))["saidi"]
     nd = len(D["districts"])
     m0 = D["months"][0]
     assert m0 == "2021-06", f"the reliability series starts in {m0}, and the page's text says June 2021"
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 72   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 73   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"bolt", "show_chart", "table_view", "info", "menu_book", "power_off", "visibility_off", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>
@@ -98,7 +100,8 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
-<link rel="stylesheet" href="css/power_reliability.css?v=1">
+<link rel="stylesheet" href="css/power_reliability.css?v=2">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="power"></script>
@@ -123,7 +126,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="power"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#fiscal">{t("Fiscal year", "Año fiscal")}</a><a href="#districts">{t("Districts", "Distritos")}</a><a href="#where">{t("Where it starts", "Dónde empieza")}</a><a href="#missing">{t("What is left out", "Lo que queda fuera")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#fiscal">{t("Fiscal year", "Año fiscal")}</a><a href="#districts">{t("Districts", "Distritos")}</a><a href="#where">{t("Where it starts", "Dónde empieza")}</a><a href="#missing">{t("What is left out", "Lo que se deja fuera")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -190,7 +193,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/power_reliability_page.js?v=1"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/power_reliability_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

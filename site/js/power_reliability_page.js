@@ -159,30 +159,32 @@
     renderDistrictChart();
   }
 
+  // the shared charts (js/core/charts.js): a tooltip the keyboard reaches, both themes, the numbers in a table and "Save as CSV"
   function renderDistrictChart() {
     const name = S.sel || 'Humacao', x0 = D.districts.find(x => x.name === name), M = METRIC[S.metric], N = Math.min(36, D.months.length);
     $('#prSel').value = name;
     const months = D.months.slice(-N), dv = x0[S.metric].slice(-N).map(v => v == null ? null : v * M.scale), sv = D.system[S.metric].slice(-N).map(v => v == null ? null : v * M.scale);
-    const hi = Math.max(...dv.concat(sv).filter(v => v != null)) * 1.08;
-    const W = 720, H = 240, L = 44, B = 26, bw = (W - L - 8) / N, x = (i) => L + (i + 0.5) * bw, y = (v) => H - B - v / hi * (H - B - 12);
-    const bars = dv.map((v, i) => v == null ? '' : `<rect class="pr-dbar" x="${(x(i) - bw * 0.36).toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw * 0.72).toFixed(1)}" height="${(H - B - y(v)).toFixed(1)}"/>`).join('');
-    let path = '', pen = false; sv.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
-    const ticks = months.map((ym, i) => ym.endsWith('-01') ? `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${ym.slice(0, 4)}</text>` : '').join('');
-    $('#prOneChart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('{name}: {metric} each month, the last {n} months, with the whole grid as a line', { name, metric: T(M.label), n: N }))}">
-      ${axisY(niceTicks(0, hi), y, W, L, S.metric === 'saidi' ? 0 : 1)}${bars}<path class="pr-sysline" d="${path}"/>${ticks}<text class="lab" x="${L}" y="10">${esc(T(M.label))}${esc(T(', each month'))}</text><circle class="hov" r="5" style="display:none"/></svg>
-      <div class="pm-legend"><span><i class="pr-key bar"></i>${esc(name)}</span><span><i class="pr-key sys"></i>${esc(T('Puerto Rico, the whole grid'))}</span></div>`;
-    hover($('#prOneChart svg'), dv.map((v, i) => [x(i), y(v == null ? 0 : v), i]), (i) => `<b>${esc(monthYear(months[i]))}</b><br>${esc(name)}: ${dv[i] == null ? '—' : esc(M.unit(dv[i]))}<br>${esc(T('Puerto Rico, the whole grid'))}: ${esc(M.unit(sv[i]))}`);
+    const d = S.metric === 'saidi' ? 0 : 1;
+    Core.charts.bar($('#prOneChart'), {
+      title: T(M.label) + T(', each month'), aria: T('{name}: {metric} each month, the last {n} months, with the whole grid as a line', { name, metric: T(M.label), n: N }),
+      labels: months, format: M.unit, axis: (v) => fmt(v, v % 1 ? 1 : d), head: T('Month'), order: 'desc', blank: T('No value reported'),
+      series: [{ name, color: 'var(--ramp-3)', values: dv }, { name: T('Puerto Rico, the whole grid'), role: 'ref', values: sv }],
+      tick: (ym) => ym.endsWith('-01'), short: (ym) => ym.slice(0, 4), tip: (k) => monthYear(months[k]),
+      csv: { name: `outages_${S.metric}_${name.normalize('NFD').replace(/[^A-Za-z]/g, '').toLowerCase()}.csv`, from: ['energy.json'] },
+    });
   }
 
   // ── where outages start: distribution, or transmission and substations ──
   function renderWhere() {
     const s = D.system, dist = byFiscalYear(s.saidi_dist), trans = byFiscalYear(s.saidi_trans), cur = fy(D.months[D.months.length - 1]);
     const rows = dist.map((x, i) => ({ y: x.y, d: sum(x.v) / 60, t: sum(trans[i].v) / 60, n: x.v.filter(v => v != null).length }));
-    const hi = Math.max(...rows.map(r => r.d + r.t)) * 1.1, W = 720, H = 220, L = 44, B = 26, bw = (W - L - 8) / rows.length, x = (i) => L + i * bw, y = (v) => H - B - v / hi * (H - B - 12);
-    const bars = rows.map((r, i) => `<rect class="pr-dist" x="${(x(i) + bw * 0.2).toFixed(1)}" y="${y(r.d).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${(H - B - y(r.d)).toFixed(1)}"/><rect class="pr-trans" x="${(x(i) + bw * 0.2).toFixed(1)}" y="${y(r.d + r.t).toFixed(1)}" width="${(bw * 0.6).toFixed(1)}" height="${(y(r.d) - y(r.d + r.t)).toFixed(1)}"/><text class="tick" x="${x(i) + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(r.y === cur ? T('{fy} so far', { fy: fyLabel(r.y) }) : fyLabel(r.y))}</text>`).join('');
-    $('#prWhere').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Hours without power per customer in each fiscal year, split by where the outage started'))}">${axisY(niceTicks(0, hi), y, W, L, 0)}${bars}<text class="lab" x="${L}" y="10">${esc(T('Hours without power per customer'))}</text><circle class="hov" r="0" style="display:none"/></svg>
-      <div class="pm-legend"><span><i class="pr-key dist"></i>${esc(T('Started in distribution (the lines along the streets)'))}</span><span><i class="pr-key trans"></i>${esc(T('Started in transmission or a substation'))}</span></div>`;
-    hover($('#prWhere svg'), rows.map((r, i) => [x(i) + bw / 2, y(r.d + r.t), r]), (r) => `<b>${esc(fyLabel(r.y))}</b>${r.n < 12 ? ' ' + esc(T('({n} months)', { n: r.n })) : ''}<br>${esc(T('Distribution: {v} h', { v: fmt(r.d) }))}<br>${esc(T('Transmission and substations: {v} h', { v: fmt(r.t) }))}`);
+    Core.charts.bar($('#prWhere'), {
+      title: T('Hours without power per customer'), aria: T('Hours without power per customer in each fiscal year, split by where the outage started'),
+      labels: rows.map(r => fyLabel(r.y)), stacked: true, format: (v) => T('{v} h', { v: fmt(v) }), axis: (v) => fmt(v, 0), head: T('Fiscal year'),
+      series: [{ name: T('Started in distribution (the lines along the streets)'), color: 'var(--ramp-4)', values: rows.map(r => r.d) }, { name: T('Started in transmission or a substation'), color: 'var(--ramp-2)', values: rows.map(r => r.t) }],
+      tip: (k) => (rows[k].y === cur ? T('{fy} so far', { fy: fyLabel(rows[k].y) }) : fyLabel(rows[k].y)) + (rows[k].n < 12 ? ' ' + T('({n} months)', { n: rows[k].n }) : ''),
+      csv: { name: 'outage_hours_by_where_they_started.csv', from: ['energy.json'] },
+    });
     $('#prWhereRead').textContent = T('In the last 12 months, {p}% of the time without power started in distribution.', { p: fmt(nowFigures().dist12, 0) });
   }
 
