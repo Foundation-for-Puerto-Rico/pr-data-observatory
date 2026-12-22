@@ -1,0 +1,217 @@
+{
+ "about": "What a person adds to the extracted rows of the Maunabo plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Continuar el plan de mitigación con el comité",
+   "en": "Keep carrying out the mitigation plan with the committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de riesgo",
+   "en": "Regulate building in high-risk zones"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Instalaciones públicas resistentes a peligros",
+   "en": "Hazard-resistant public facilities"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Inventario GIS de instalaciones críticas a rehabilitar",
+   "en": "GIS inventory of critical facilities to rehabilitate"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Adquirir terrenos para reubicar familias",
+   "en": "Acquire land to relocate families"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Reglamentar el desarrollo en zonas de licuación y deslizamiento",
+   "en": "Regulate development in liquefaction and landslide zones"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Estudio de estructuras de protección ante tsunamis",
+   "en": "Study of tsunami protection structures"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "No construir en zonas de marejada (VE)",
+   "en": "No building in storm surge zones (VE)"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Remover estructuras obsoletas y chatarra de la playa",
+   "en": "Remove old structures and scrap from the beach"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Revisar programas de protección de vida y propiedad",
+   "en": "Review programs that protect life and property"
+  },
+  "PP-1": {
+   "type": "program",
+   "es": "Programa de adquisición de estructuras en zonas inundables",
+   "en": "Buyout program for buildings in flood zones"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Mitigación no estructural en edificios municipales nuevos",
+   "en": "Non-structural mitigation in new municipal buildings"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Estudio de instalaciones críticas que necesitan rehabilitación",
+   "en": "Study of critical facilities that need retrofitting"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Enmiendas a los mapas de inundación",
+   "en": "Amendments to the flood maps"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Elevar puentes",
+   "en": "Raise bridges"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Mitigación no estructural",
+   "en": "Non-structural mitigation"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Reforzar escuelas y edificios públicos",
+   "en": "Strengthen schools and public buildings"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Mitigación estructural en edificios municipales",
+   "en": "Structural mitigation in municipal buildings"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Tormenteras en alcaldía, policía, CDT y otras instalaciones",
+   "en": "Storm shutters for city hall, police, clinic and others"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Soterrar líneas eléctricas y telefónicas",
+   "en": "Bury power and phone lines"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Muros de retención y gaviones",
+   "en": "Retaining walls and gabions"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Recolección de aguas pluviales en el centro del municipio",
+   "en": "Storm water collection in the town center",
+   "quote_words": 8
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Identificar activos críticos públicos y privados",
+   "en": "Identify critical public and private assets"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Vegetación y mallas contra deslizamientos",
+   "en": "Plants and mesh against landslides"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Proteger el agua subterránea",
+   "en": "Protect groundwater"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Controlar la contaminación del agua subterránea",
+   "en": "Control groundwater pollution"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Estudio hidrológico de la cuenca del Río Maunabo",
+   "en": "Hydrologic study of the Maunabo River basin"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Actualizar el alcantarillado pluvial",
+   "en": "Upgrade the storm sewers"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Dos charcas de retención en la quebrada Arenas",
+   "en": "Two retention ponds on the Arenas stream"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Generadores en instalaciones críticas",
+   "en": "Generators for critical facilities"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Generador para el Centro de Usos Múltiples de Emajaguas",
+   "en": "Generator for the Emajaguas community center"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Sistema de generación combinada de calor y electricidad (CHP)",
+   "en": "Combined heat and power (CHP) system"
+  },
+  "SE-5": {
+   "type": "action",
+   "es": "Centros de acopio, cuartos seguros y centro de operaciones",
+   "en": "Supply centers, safe rooms and an operations center"
+  },
+  "SE-6": {
+   "type": "action",
+   "es": "Bombas para control de inundaciones en la desembocadura del río",
+   "en": "Flood pumps at the river mouth"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Campañas educativas sobre peligros naturales",
+   "en": "Public campaigns on natural hazards"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Campañas para reforzar viviendas",
+   "en": "Campaigns to strengthen homes"
+  },
+  "ECP-3": {
+   "type": "program",
+   "es": "Programa educativo para dueños y agentes de bienes raíces",
+   "en": "Education program for owners and real estate agents"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Educar sobre sequía e incendios",
+   "en": "Teach about drought and fires",
+   "quote_words": 15
+  }
+ }
+}

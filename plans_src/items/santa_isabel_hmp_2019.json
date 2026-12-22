@@ -1,0 +1,1791 @@
+{
+ "plan": "santa_isabel_hmp_2019",
+ "about": "Items of the action plan (Tabla 75 to Tabla 75). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "santa_isabel_hmp_2019:P-1",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de área para la Barriada Monserrate",
+    "en": "Area plan for Barriada Monserrate",
+    "translated": "en"
+   },
+   "text": "Plan de área: Inundación y Sector Barriada fuertes vientos Monserrate",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=243",
+    "page": 243,
+    "page_end": 243,
+    "printed_page": "241",
+    "source_locator": "Tabla 75, P-1",
+    "quote": "Plan de área: Inundación y Sector Barriada fuertes vientos Monserrate",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-2",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan para viviendas en zonas de alto riesgo",
+    "en": "Plan for homes in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Plan de área para viviendas localizadas en Todos zonas de alto riesgo",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=243",
+    "page": 243,
+    "page_end": 243,
+    "printed_page": "241",
+    "source_locator": "Tabla 75, P-2",
+    "quote": "Plan de área para viviendas localizadas en Todos zonas de alto riesgo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-3",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Obras públicas en cuerpos de agua conforme a la ley",
+    "en": "Public works on waterways to meet the law",
+    "translated": "en"
+   },
+   "text": "Plan para llevar a cumplimiento las obras públicas que intervienen con cuerpos de Inundación y agua y que deslizamientos forman parte de de Terreno la red vial municipal",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas. De igual manera, se necesitará hacer acuerdo colaborativo con la AAA), énfasis suplido.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Prevención"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=243",
+    "page": 243,
+    "page_end": 244,
+    "printed_page": "241",
+    "source_locator": "Tabla 75, P-3",
+    "quote": "Plan para llevar a cumplimiento las obras públicas que intervienen con cuerpos de Inundación y agua y que deslizamientos forman parte de de Terreno la red vial municipal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-4",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario de obra pública y cumplimiento con códigos",
+    "en": "Inventory of public works and code compliance",
+    "translated": "en"
+   },
+   "text": "Inventario de la obra pública para Fuertes vientos, cumplimiento con erosión costera y código de incendios construcción forestales",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=244",
+    "page": 244,
+    "page_end": 244,
+    "printed_page": "242",
+    "source_locator": "Tabla 75, P-4",
+    "quote": "Inventario de la obra pública para Fuertes vientos, cumplimiento con erosión costera y código de incendios construcción forestales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-5",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Eliminar estorbos públicos",
+    "en": "Remove derelict buildings",
+    "translated": "en"
+   },
+   "text": "Eliminación de estorbos públicos N/A",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Actualmente el Municipio, mediante contrataciones, está realizando trabajos con relación a los estorbos públicos.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=244",
+    "page": 244,
+    "page_end": 244,
+    "printed_page": "242",
+    "source_locator": "Tabla 75, P-5",
+    "quote": "Eliminación de estorbos públicos N/A",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-6",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudiar zonas de alto peligro de inundación y tsunami",
+    "en": "Study high-hazard flood and tsunami zones",
+    "translated": "en"
+   },
+   "text": "Evaluar mediante estudio la designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Ordenamiento Territorial",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero, 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Ordenación Territorial Prevención"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=244",
+    "page": 244,
+    "page_end": 245,
+    "printed_page": "242",
+    "source_locator": "Tabla 75, P-6",
+    "quote": "Evaluar mediante estudio la designación de Tsunami Zona de Riesgos a Marejada áreas de alto ciclónica peligro de inundación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:P-7",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Entrar al Community Rating System de FEMA",
+    "en": "Join FEMA's Community Rating System",
+    "translated": "en"
+   },
+   "text": "Programa Community Rating System (CRS) de FEMA",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas. El Sistema Nacional de Calificación Comunitaria (CRS) del Programa Nacional de Seguro contra Inundaciones (NFIP) se implementó en 1990 como un programa voluntario para reconocer y fomentar la gestión comunitaria de las actividades de floodplain que excedan los estándares mínimos de NFIP. Cualquier comunidad en pleno cumplimiento de los requisitos mínimos de la de administración de llanuras de inundación (floodplain) de NFIP podrá adscribirse al SCR.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Oficina de Programas Federales de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=245",
+    "page": 245,
+    "page_end": 246,
+    "printed_page": "243",
+    "source_locator": "Tabla 75, P-7",
+    "quote": "Programa Community Rating System (CRS) de FEMA",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-1",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones junto al Río Descalabrado",
+    "en": "Flood control along the Descalabrado River",
+    "translated": "en"
+   },
+   "text": "Control de Inundaciones para las comunidades aledañas al Río Descalabrado",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En desarrollo. Se vio afectado luego del Huracán María. Actualmente el Cuerpo de Ingenieros, FEMA y el Municipio están trabajando en la mitigación del Río Descalabrado (proceso de planificación, consultas y diseño), dado a que el volumen de agua es mayor del que puede retener y a causa de los meandros (curvas) del río.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2017",
+    "start": 2017,
+    "end": 2017
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=246",
+    "page": 246,
+    "page_end": 247,
+    "printed_page": "244",
+    "source_locator": "Tabla 75, PP-1",
+    "quote": "Control de Inundaciones para las comunidades aledañas al Río Descalabrado",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-3",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Control de inundaciones junto al Río Coamo",
+    "en": "Flood control along the Coamo River",
+    "translated": "en"
+   },
+   "text": "Control de Inundaciones para las comunidades aledañas al Río Coamo",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección Protección Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Empréstito, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas Enero de 2020 luego aprobación según las",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad de Propiedad de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=247",
+    "page": 247,
+    "page_end": 250,
+    "printed_page": "245",
+    "source_locator": "Tabla 75, PP-3",
+    "quote": "Control de Inundaciones para las comunidades aledañas al Río Coamo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-10",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estabilizar taludes y reubicar familias en Sector La Pica",
+    "en": "Stabilize slopes and relocate families in La Pica",
+    "translated": "en"
+   },
+   "text": "Estabilización de Taludes con problemas de deslizamientos de Deslizamientos de terreno y terreno relocalización de viviendas y familias en el Sector La Pica",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas. confirma por el que el Sector Pica, dado que es único que presenta riesgo de en el (julio de Actualmente han realizado de pero quedan familias reubicar.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Fondos Ordinarios, Empréstito, Asignación Legislativa, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas luego aprobación según las Se Comité Enero de 2020 La el el deslizamiento Municipio 2019). se esfuerzos relocalización, aún por",
+    "start": 2019,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=251",
+    "page": 251,
+    "page_end": 252,
+    "printed_page": "249",
+    "source_locator": "Tabla 75, PP-10",
+    "quote": "Estabilización de Taludes con problemas de deslizamientos de Deslizamientos de terreno y terreno relocalización de viviendas y familias en el Sector La Pica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-12",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje en Urb. Jardines de Jacaranda",
+    "en": "Drainage in Urb. Jardines de Jacaranda",
+    "translated": "en"
+   },
+   "text": "Sistema de drenaje para prevenir inundaciones en la Urb. Jardines de Jacaranda",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas Enero de 2020 luego aprobación según las",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas, AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=252",
+    "page": 252,
+    "page_end": 252,
+    "printed_page": "250",
+    "source_locator": "Tabla 75, PP-12",
+    "quote": "Sistema de drenaje para prevenir inundaciones en la Urb. Jardines de Jacaranda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-13",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje en Urb. Praderas del Sur",
+    "en": "Drainage in Urb. Praderas del Sur",
+    "translated": "en"
+   },
+   "text": "Sistema de drenaje para prevenir inundaciones en la Urb. Praderas del Sur",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas Enero de 2020 luego aprobación según las",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas, AAA de Propiedad"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=252",
+    "page": 252,
+    "page_end": 253,
+    "printed_page": "250",
+    "source_locator": "Tabla 75, PP-13",
+    "quote": "Sistema de drenaje para prevenir inundaciones en la Urb. Praderas del Sur",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-14",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje en Sector Playita Cortada",
+    "en": "Drainage in Playita Cortada",
+    "translated": "en"
+   },
+   "text": "Sistema de drenaje para prevenir inundaciones en el Sector Playita Cortada",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas Enero de 2020 luego aprobación según las",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas, AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=253",
+    "page": 253,
+    "page_end": 253,
+    "printed_page": "251",
+    "source_locator": "Tabla 75, PP-14",
+    "quote": "Sistema de drenaje para prevenir inundaciones en el Sector Playita Cortada",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PP-15",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje en el pueblo de Santa Isabel",
+    "en": "Drainage in the Santa Isabel town center",
+    "translated": "en"
+   },
+   "text": "Sistema de drenaje para prevenir inundaciones en el área del Pueblo de Santa Isabel",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Protección de"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "comenzará la por parte la Oficina de Federales de la del HMP, se aprueben propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se evaluación de Programas Enero de 2020 luego aprobación según las",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas, AAA los Recursos Naturales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=253",
+    "page": 253,
+    "page_end": 254,
+    "printed_page": "251",
+    "source_locator": "Tabla 75, PP-15",
+    "quote": "Sistema de drenaje para prevenir inundaciones en el área del Pueblo de Santa Isabel",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PRN-1",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de escorrentías",
+    "en": "Runoff management plan",
+    "translated": "en"
+   },
+   "text": "Inundación, Plan de Manejo y deslizamiento de Control de Aguas terreno, erosión de Escorrentías costera",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En desarrollo. Se revisará según corresponda la magnitud de la situación. El Municipio cuenta con el Plan de Emergencia Operacional el cual se revisa anualmente, según su necesidad y el mismo se atiende esta situación.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales. Fondos Ordinarios",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2019",
+    "start": 2019,
+    "end": 2019
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=254",
+    "page": 254,
+    "page_end": 254,
+    "printed_page": "252",
+    "source_locator": "Tabla 75, PRN-1",
+    "quote": "Inundación, Plan de Manejo y deslizamiento de Control de Aguas terreno, erosión de Escorrentías costera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:PRN-2",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Recoger aguas pluviales de áreas agrícolas",
+    "en": "Collect stormwater from farmland",
+    "translated": "en"
+   },
+   "text": "Recogido de Aguas Pluviales de Escorrentías, erosión provenientes de las áreas de costera Siembra y Reserva Agrícolas",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Alta Servicios"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Se comenzará la evaluación por parte de la Oficina de Programas Federales luego de la aprobación del HMP, según se aprueben las propuestas.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Enero de 2020",
+    "start": 2020,
+    "end": 2020
+   },
+   "lead": {
+    "as_stated": "Departamento de Obras Públicas Municipal de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=254",
+    "page": 254,
+    "page_end": 255,
+    "printed_page": "252",
+    "source_locator": "Tabla 75, PRN-2",
+    "quote": "Recogido de Aguas Pluviales de Escorrentías, erosión",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:SE-1",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan vial de respuesta a emergencias",
+    "en": "Road plan for emergency response",
+    "translated": "en"
+   },
+   "text": "Plan Vial de Respuestas a Todos Emergencias",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En desarrollo. De acuerdo a la emergencia, se verifica la acción a tomar.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Se incluye como parte del Plan Operacional de Emergencias",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=255",
+    "page": 255,
+    "page_end": 255,
+    "printed_page": "253",
+    "source_locator": "Tabla 75, SE-1",
+    "quote": "Plan Vial de Respuestas a Todos Emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:SE-2",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de manejo de emergencias",
+    "en": "Emergency management plans",
+    "translated": "en"
+   },
+   "text": "Planes de Manejo Todos de Emergencias",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Moderada Servicios"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Vigente El Municipio cuenta con los siguientes planes, que son revisados anualmente: -Manejo de Desperdicios Sólidos; -Manejo de Escombros; -Tsunami Ready; - Storm Ready; y -Plan Operacional de Emergencias.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Dependencias Estatales",
+    "programs": [
+     "federal_unspecified",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Revisión Anual",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias de Emergencia"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=255",
+    "page": 255,
+    "page_end": 256,
+    "printed_page": "253",
+    "source_locator": "Tabla 75, SE-2",
+    "quote": "Planes de Manejo Todos de Emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:SE-3",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "SE-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger instalaciones críticas",
+    "en": "Protect critical facilities",
+    "translated": "en"
+   },
+   "text": "Protección de instalaciones Fuertes vientos críticas",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Vigente Revisión anual de los planes de emergencias de las instalaciones municipales, educativas, Departamento de la Familia, cuidos, Head Start, entre otros; Toda institución que tenga personal y ofrezca servicio.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Revisión anual",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "254",
+    "source_locator": "Tabla 75, SE-3",
+    "quote": "Protección de instalaciones Fuertes vientos críticas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "santa_isabel_hmp_2019:SE-4",
+   "plan": "santa_isabel_hmp_2019",
+   "code": "SE-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Centros comunales como refugios temporeros",
+    "en": "Community centers as temporary shelters",
+    "translated": "en"
+   },
+   "text": "Inundación, fuertes Habilitación de vientos, centros deslizamientos de comunales como terreno, refugios licuefacción, temporeros tsunami, marejada prolongados para ciclónica, erosión las comunidades costera, incendios forestales",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Vigente Revisión anual por el Departamento de la Vivienda. El Municipio cuenta con tres (3) escuelas autorizadas como refugios.",
+    "as_of": "2019"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Propuestas Federales, Fondos Ordinarios, Asignaciones Legislativas",
+    "programs": [
+     "federal_unspecified"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Revisión anual",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72133",
+     "name": "Santa Isabel",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Santa-Isabel-SISA-Approved-HMP-200826_with-certif.pdf#page=256",
+    "page": 256,
+    "page_end": 256,
+    "printed_page": "254",
+    "source_locator": "Tabla 75, SE-4",
+    "quote": "Inundación, fuertes Habilitación de vientos, centros deslizamientos de comunales como terreno, refugios licuefacción, temporeros tsunami, marejada prolongados para ciclónica, erosión las comunidades costera, incendios forestales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "bb9d3c08533577c86e7ef6c7519ca66c5bc8ffb4a794ad5a0e8216213bf4e997",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

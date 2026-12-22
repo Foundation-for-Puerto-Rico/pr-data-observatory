@@ -1,0 +1,2017 @@
+{
+ "plan": "rio_grande_hmp_2020",
+ "about": "Items of the action plan (Tabla 73 to Tabla 74). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "rio_grande_hmp_2020:P-1",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular el desarrollo en zonas de deslizamiento",
+    "en": "Regulate development in landslide zones",
+    "translated": "en"
+   },
+   "text": "Regular el desarrollo en áreas identificadas como zonas de riesgo de deslizamientos mediante la implementación de vegetación estabilizadora del suelo",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=287",
+    "page": 287,
+    "page_end": 287,
+    "printed_page": "271",
+    "source_locator": "Tabla 73, P-1",
+    "quote": "Regular el desarrollo en áreas identificadas como zonas de riesgo de deslizamientos mediante la implementación de vegetación estabilizadora del suelo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-2",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular el desarrollo en la costa",
+    "en": "Regulate development on the coast",
+    "translated": "en"
+   },
+   "text": "Regular el desarrollo en las zonas costeras para asegurar que se utilicen los instrumentos de retención apropiados",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide",
+    "sea_level_rise",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos.",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=287",
+    "page": 287,
+    "page_end": 287,
+    "printed_page": "271",
+    "source_locator": "Tabla 73, P-2",
+    "quote": "Regular el desarrollo en las zonas costeras para asegurar que se utilicen los instrumentos de retención apropiados",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-3",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Profesionales al día con los códigos de construcción",
+    "en": "Keep builders up to date on building codes",
+    "translated": "en"
+   },
+   "text": "Auspiciar a los arquitectos, ingenieros y contratistas que trabajan en el Municipio para conocer los códigos de construcción recién adoptados y para hacer que las estructuras sean más resistentes a los vientos fuertes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=287",
+    "page": 287,
+    "page_end": 287,
+    "printed_page": "271",
+    "source_locator": "Tabla 73, P-3",
+    "quote": "Auspiciar a los arquitectos, ingenieros y contratistas que trabajan en el Municipio para conocer los códigos de construcción recién adoptados y para hacer que las estructuras sean más resistentes a",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-4",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación al Plan de Ordenamiento Territorial",
+    "en": "Build the mitigation plan into the land-use plan",
+    "translated": "en"
+   },
+   "text": "Revisar el POT para incorporar los hallazgos del Plan de Mitigación",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación Territorial"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=288",
+    "page": 288,
+    "page_end": 288,
+    "printed_page": "272",
+    "source_locator": "Tabla 73, P-4",
+    "quote": "Revisar el POT para incorporar los hallazgos del Plan de Mitigación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-5",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Oficina de propuestas para buscar fondos",
+    "en": "Grants office to seek funding",
+    "translated": "en"
+   },
+   "text": "Establecer un departamento de escritura de subvenciones en el municipio para identificar fuentes de financiación centrales y federales que podrían apoyar las iniciativas de mitigación de riesgos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Recursos Externos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=288",
+    "page": 288,
+    "page_end": 288,
+    "printed_page": "272",
+    "source_locator": "Tabla 73, P-5",
+    "quote": "Establecer un departamento de escritura de subvenciones en el municipio para identificar fuentes de financiación centrales y federales que podrían apoyar las iniciativas de mitigación de riesgos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-6",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Participar en programas de asistencia técnica",
+    "en": "Join technical assistance programs",
+    "translated": "en"
+   },
+   "text": "Participar en programas del gobierno federal y central que proporcionen asistencia técnica.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos externos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Recursos Externos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=288",
+    "page": 288,
+    "page_end": 288,
+    "printed_page": "272",
+    "source_locator": "Tabla 73, P-6",
+    "quote": "Participar en programas del gobierno federal y central que proporcionen asistencia técnica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:P-7",
+   "plan": "rio_grande_hmp_2020",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Evaluar necesidades de operaciones de emergencia",
+    "en": "Assess emergency operations needs",
+    "translated": "en"
+   },
+   "text": "Realizar un estudio de evaluación para operaciones de emergencia, necesidades de equipos y capacitación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia proviene de la actualización anterior del plan, y es realizada de manera continua",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos internos",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "A través de la planificación adecuada se consolidan los esfuerzos de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=289",
+    "page": 289,
+    "page_end": 289,
+    "printed_page": "273",
+    "source_locator": "Tabla 73, P-7",
+    "quote": "Realizar un estudio de evaluación para operaciones de emergencia, necesidades de equipos y capacitación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-1",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Más área de captación en Herrera-Hong Kong",
+    "en": "More catchment area in Herrera-Hong Kong",
+    "translated": "en"
+   },
+   "text": "Aumentar el área de capitación en Herrera-Hong Kong",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este es un proyecto esencial en esta comunidad después del huracán María y el tremendo impacto en este vecindario. Propusimos desarrollar un proyecto para mejorar el sistema de recolección de aguas pluviales existente y desviarlo directamente al río Espíritu Santo con un sistema de bomba de agua. Esto evitaría la inundación por reflujo. Este plan de mitigación puede garantizar a los residentes de la Comunidad Jose PH Hernandez un estilo de vida seguro y de confianza para sus actividades diarias.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 850000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$850,000"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales El municipio sometió este proyecto como parte de sus LOI ID: 4498, con un costo de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=290",
+    "page": 290,
+    "page_end": 290,
+    "printed_page": "274",
+    "source_locator": "Tabla 74, PP-1",
+    "quote": "Aumentar el área de capitación en Herrera-Hong Kong",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-2",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Drenaje en el barrio Pueblo",
+    "en": "Drainage in Pueblo",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema de drenaje en el barrio Pueblo",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior y no se pudo completar por falta de fondos",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,300,000. Equivalentes a $1,430,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014 elMuniicpio estimó un costo de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "275",
+    "source_locator": "Tabla 74, PP-2",
+    "quote": "Mejoras al sistema de drenaje en el barrio Pueblo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-3",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras al puente Artemio Rivera (Ciénaga Baja)",
+    "en": "Improve the Artemio Rivera bridge (Ciénaga Baja)",
+    "translated": "en"
+   },
+   "text": "Mejoras al puente Artemio Rivera, Barrio Ciénaga Baja",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 2300000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$2,300,000, equivalentes a $2,5200,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211918332",
+     "name": "Ciénaga Baja",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "275",
+    "source_locator": "Tabla 74, PP-3",
+    "quote": "Mejoras al puente Artemio Rivera, Barrio Ciénaga Baja",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-4",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema pluvial en sector La Dolores",
+    "en": "Storm drains in La Dolores",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema pluvial Sector La Dolores, Barrio Ciénaga Baja",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 705900,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$705,900, equivalentes a $780,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211918332",
+     "name": "Ciénaga Baja",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=291",
+    "page": 291,
+    "page_end": 291,
+    "printed_page": "275",
+    "source_locator": "Tabla 74, PP-4",
+    "quote": "Mejoras al sistema pluvial Sector La Dolores, Barrio Ciénaga Baja",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-5",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema pluvial en sector La Ponderosa",
+    "en": "Storm drains in La Ponderosa",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema pluvial Sector La Ponderosa, Barrio Ciénaga Baja",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 17000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$17,000, equivalentes a $20,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211918332",
+     "name": "Ciénaga Baja",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "276",
+    "source_locator": "Tabla 74, PP-5",
+    "quote": "Mejoras al sistema pluvial Sector La Ponderosa, Barrio Ciénaga Baja",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-6",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema pluvial en sector Las Tres T (Bo. Jiménez)",
+    "en": "Storm drains in Las Tres T (Jiménez)",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema pluvial Sector Las Tres T, Barrio Jiménez",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 81161,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$81,161 equivalentes a $90,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211938585",
+     "name": "Jiménez",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "276",
+    "source_locator": "Tabla 74, PP-6",
+    "quote": "Mejoras al sistema pluvial Sector Las Tres T, Barrio Jiménez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-7",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras al puente Coco Beach",
+    "en": "Improve the Coco Beach bridge",
+    "translated": "en"
+   },
+   "text": "Mejoras a Puente Coco Beach, Barrio Jiménez",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1100000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,100,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de 1,000,000, equivalentes a",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211938585",
+     "name": "Jiménez",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=292",
+    "page": 292,
+    "page_end": 292,
+    "printed_page": "276",
+    "source_locator": "Tabla 74, PP-7",
+    "quote": "Mejoras a Puente Coco Beach, Barrio Jiménez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-8",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema pluvial y puente en Villa Realidad",
+    "en": "Storm drains and bridge in Villa Realidad",
+    "translated": "en"
+   },
+   "text": "Mejoras a sistema pluvial y Puente en Sector Villa Realidad, Barrio Zarzal",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 260000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$260,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de 234,300, equivalentes a",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211988637",
+     "name": "Zarzal",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "277",
+    "source_locator": "Tabla 74, PP-8",
+    "quote": "Mejoras a sistema pluvial y Puente en Sector Villa Realidad, Barrio Zarzal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-9",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema pluvial y puente en Urb. Río Grande Estates",
+    "en": "Storm drains and bridge in Río Grande Estates",
+    "translated": "en"
+   },
+   "text": "Mejoras a sistema pluvial y Puente en Urb. Rio Grande Estates, Barrio Zarzal",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos. Se encuentra en la etapa inicial de desarrollo",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 321000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$321,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales El municipio estimó un costo de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211988637",
+     "name": "Zarzal",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "277",
+    "source_locator": "Tabla 74, PP-9",
+    "quote": "Mejoras a sistema pluvial y Puente en Urb. Rio Grande Estates, Barrio Zarzal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-10",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reconstruir y reforzar el puente del sector Carola",
+    "en": "Rebuild and retrofit the Carola bridge",
+    "translated": "en"
+   },
+   "text": "Reconstrucción y “retrofit” en puente sector Carola, Barrio Zarzal",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 283334,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$283,334, equivalentes a $320,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7211988637",
+     "name": "Zarzal",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=293",
+    "page": 293,
+    "page_end": 293,
+    "printed_page": "277",
+    "source_locator": "Tabla 74, PP-10",
+    "quote": "Reconstrucción y “retrofit” en puente sector Carola, Barrio Zarzal",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-11",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar el drenaje del sector Palmer",
+    "en": "Retrofit drainage in Palmer",
+    "translated": "en"
+   },
+   "text": "“Retrofit” de sistema de drenaje, sector Palmer, Barrio Mameyes",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 112180,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$112,180, equivalentes a $130,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Palmer"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "278",
+    "source_locator": "Tabla 74, PP-11",
+    "quote": "“Retrofit” de sistema de drenaje, sector Palmer, Barrio Mameyes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-12",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejoras al puente Quebrada Bonita",
+    "en": "Improve the Quebrada Bonita bridge",
+    "translated": "en"
+   },
+   "text": "Mejoras a Puente Quebrada Bonita, Barrio Mameyes",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia proviene del plan anterior, y no se pudo completar por falta de fondos.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 132296,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$132,296, equivalentes a $150,000 en 2020"
+   },
+   "funding": {
+    "sources_as_stated": "HMGP, Fondos Municipales En la actualización de 2014, el municipio estimó unos costos de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=294",
+    "page": 294,
+    "page_end": 294,
+    "printed_page": "278",
+    "source_locator": "Tabla 74, PP-12",
+    "quote": "Mejoras a Puente Quebrada Bonita, Barrio Mameyes",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-13",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en infraestructura crítica",
+    "en": "Storm shutters for critical infrastructure",
+    "translated": "en"
+   },
+   "text": "Instalación de tormenteras en infraestructura crítica.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "El Centro Comunitario Alturas de Rio Grande sirve como refugio de emergencia para la comunidad y tiene ventanas de aluminio que también están desprotegidas. Si se deja desprotegido, no se podría utilizar como refugio para la comunidad de Río Grande. El segundo proyecto consiste en la instalación de tormenteras tipo “roll-up” en estructuras críticas a través del municipio. El objetivo principal es protegerlos de eventos futuros y garantizar que las actividades de respuesta y la continuidad de los servicios no se vean afectadas.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$150,000 y $225,000 respectivamente."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP/ Fondos municipales El municipio sometió 2 proyectos en sus LOI ID 4494, 4488, con costos estimados de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=295",
+    "page": 295,
+    "page_end": 295,
+    "printed_page": "279",
+    "source_locator": "Tabla 74, PP-13",
+    "quote": "Instalación de tormenteras en infraestructura crítica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-14",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cuartos seguros en escuelas cerradas",
+    "en": "Safe rooms in closed schools",
+    "translated": "en"
+   },
+   "text": "Construcción de refugio “Safe Room” en escuelas sin uso.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "El proyecto propuesto por el municipio considera el uso de estructuras escolares vacías existentes para construir una \"Sala Comunitaria Segura\" que incluye un diseño específico para resistir la presión del viento, impactos de escombros transportados por el viento, que brindan protección de seguridad durante un evento de viento extremo, como tornados y huracanes. La solución de mitigación debe considerar) los criterios de diseño para una habitación segura comunitaria según lo establecido en FEMA P-361, Safe Rooms for Tornadoes and Hurricanes: Guidance for Community and Residential Safe Rooms (2015).",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2020,
+    "kind": "estimate",
+    "as_stated": "$1,000,000."
+   },
+   "funding": {
+    "sources_as_stated": "HMGP/ Fondos municipales El municipio sometió este proyecto en sus LOI ID 4098, 4488, con costos estimados de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=296",
+    "page": 296,
+    "page_end": 296,
+    "printed_page": "280",
+    "source_locator": "Tabla 74, PP-14",
+    "quote": "Construcción de refugio “Safe Room” en escuelas sin uso",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "rio_grande_hmp_2020:PP-15",
+   "plan": "rio_grande_hmp_2020",
+   "code": "PP-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio y mejoras de drenaje en Hacienda Jiménez",
+    "en": "Drainage study and improvements in Hacienda Jiménez",
+    "translated": "en"
+   },
+   "text": "Estudio y reconstrucción de capacidad de drenaje en Hacienda Jiménez.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Este proyecto aumentará la capacidad de la infraestructura de drenaje de Hacienda Jiménez en dos fases. Fase 1: evaluará la capacidad del sistema de drenaje pluvial existente, abordará las descargas de los sistemas de eliminación de desechos en el sitio a las alcantarillas pluviales, definirá las necesidades de mejora del sistema y diseñará una combinación rentable de retención y retención, alcantarillado y canalización natural abierta, bomba estaciones (si es necesario), adquisición de terrenos y otras medidas de protección contra inundaciones para evitar inundaciones por molestias en edificios y carreteras hasta la tormenta de diseño de 25 años. Fase 2: implementará el diseño.",
+    "as_of": "2020"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "HMGP/ Fondos municipales El municipio sometió este proyecto en sus LOI ID 3166, aunque no tiene costos estimados.",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El proyecto mitigará las inundaciones de 394 viviendas residenciales, la población de 1,182, inundaciones de aproximadamente 35.280 pies de carretera y las obstrucciones de alcantarillado inducidas por inundaciones"
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72119",
+     "name": "Río Grande",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/RGRA-ApprovedHMP-210730.pdf#page=297",
+    "page": 297,
+    "page_end": 297,
+    "printed_page": "281",
+    "source_locator": "Tabla 74, PP-15",
+    "quote": "Estudio y reconstrucción de capacidad de drenaje en Hacienda Jiménez",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "b6f555c412a8a9eb50dc9d4b45b31d19f77481af8b3052750eacbd9ad8c01827",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

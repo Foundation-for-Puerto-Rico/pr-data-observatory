@@ -1,0 +1,205 @@
+{
+ "about": "What a person adds to the extracted rows of the Yabucoa plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Implementar el plan de mitigación",
+   "en": "Carry out the mitigation plan"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Plan para viviendas en zonas de alto riesgo",
+   "en": "Plan for homes in high-risk zones"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Inventario de la obra pública",
+   "en": "Inventory of public works"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Eliminar estorbos públicos",
+   "en": "Remove derelict buildings"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Más personal de manejo de emergencias",
+   "en": "More emergency management staff"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Entrar al Community Rating System",
+   "en": "Join the Community Rating System"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Evitar la reconstrucción en áreas de riesgo",
+   "en": "Prevent rebuilding in hazard areas"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Mejoras al sistema pluvial",
+   "en": "Storm drain improvements"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Sistema de alerta de tsunami",
+   "en": "Tsunami warning system"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Tanque de agua y bombeo en el asilo de ancianos",
+   "en": "Water tank and pump at the elder care home"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad La Comuna",
+   "en": "Flood control in La Comuna"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad Terralinda",
+   "en": "Flood control in Terralinda"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad El Ingenio",
+   "en": "Flood control in El Ingenio"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad Martorell",
+   "en": "Flood control in Martorell"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Control de inundaciones en la PR-3 y PR-9909",
+   "en": "Flood control at PR-3 and PR-9909",
+   "quote_words": 10
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad Los Millanes",
+   "en": "Flood control in Los Millanes"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad Rosa Sánchez",
+   "en": "Flood control in Rosa Sánchez"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Mejor recogido de escorrentías en la Comunidad Playita",
+   "en": "Better runoff collection in Playita"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Control de inundaciones en la Comunidad Jaime C. Rodríguez",
+   "en": "Flood control in Jaime C. Rodríguez"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Control de inundaciones en Jardines de Yabucoa y Yabucoa Real",
+   "en": "Flood control in Jardines de Yabucoa and Yabucoa Real"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Mejor recogido de escorrentías en Valles de Yabucoa",
+   "en": "Better runoff collection in Valles de Yabucoa"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Rehabilitar viviendas para que sean seguras",
+   "en": "Rehabilitate homes so they are safe"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Tormenteras de acero en instalaciones críticas",
+   "en": "Steel storm shutters for critical facilities"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Gaviones en la quebrada de Las Parcelas Comunas",
+   "en": "Gabions on the Las Parcelas Comunas stream"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Estabilizar el terreno en la PR-900",
+   "en": "Stabilize the ground on PR-900"
+  },
+  "PP-16": {
+   "type": "action",
+   "es": "Estabilizar terrenos con deslizamientos recurrentes",
+   "en": "Stabilize ground with repeated landslides"
+  },
+  "PP-17": {
+   "type": "action",
+   "es": "Canal de cemento cerca de la Quebrada Los Nazario",
+   "en": "Concrete channel near the Los Nazario stream"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Plan de manejo de escorrentías",
+   "en": "Runoff management plan"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Inventario de cuerpos de agua que faltan en los mapas de inundación",
+   "en": "Inventory of waterways missing from flood maps"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Proteger costas y planicies inundables",
+   "en": "Protect coasts and floodplains"
+  },
+  "SE-1": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "action",
+   "es": "Plan vial de respuesta a emergencias",
+   "en": "Road plan for emergency response"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Proteger instalaciones críticas",
+   "en": "Protect critical facilities"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Centros comunales como refugios temporeros",
+   "en": "Community centers as temporary shelters"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Planes de manejo de emergencias",
+   "en": "Emergency management plans"
+  },
+  "SE-5": {
+   "type": "action",
+   "es": "Comprar generadores de emergencia",
+   "en": "Buy emergency generators"
+  },
+  "SE-6": {
+   "type": "action",
+   "es": "Identificar a ciudadanos que necesitan servicios esenciales",
+   "en": "Identify residents who need essential services"
+  },
+  "SE-7": {
+   "type": "action",
+   "es": "Generador de emergencia para activos municipales",
+   "en": "Emergency generator for municipal assets",
+   "quote_words": 8
+  },
+  "SE-8": {
+   "type": "action",
+   "es": "Energía solar para activos municipales",
+   "en": "Solar power for municipal assets",
+   "quote_words": 6
+  },
+  "SE-9": {
+   "type": "action",
+   "es": "Refugios de desalojo vertical por tsunami",
+   "en": "Vertical evacuation shelters for tsunamis"
+  }
+ }
+}

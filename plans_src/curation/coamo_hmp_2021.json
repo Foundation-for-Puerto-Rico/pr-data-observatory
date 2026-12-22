@@ -1,0 +1,81 @@
+{
+ "about": "What a person adds to the extracted rows of the Coamo plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Inventario de casas vulnerables al viento y refuerzo",
+   "en": "Inventory and retrofit homes vulnerable to high winds"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Limpieza periódica de cauces, canales y alcantarillas",
+   "en": "Regular cleaning of streams, channels and culverts"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Inventario y reparación de puentes bajos",
+   "en": "Inventory and repair low bridges"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Mejorar las bocas de tormenta",
+   "en": "Improve storm drains"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Mitigación en el Plan de Ordenamiento Territorial",
+   "en": "Mitigation in the land-use plan"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Prohibir construir casas en zonas de alto riesgo",
+   "en": "Ban building homes in high-risk zones"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Ubicar instalaciones de gobierno fuera de áreas de riesgo",
+   "en": "Site government buildings outside hazard areas"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Oficina de propuestas para buscar fondos de mitigación",
+   "en": "Grants office to seek mitigation funding"
+  },
+  "P-9": {
+   "type": "program",
+   "es": "Programa de recogido de escombros",
+   "en": "Debris collection program"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Infraestructura verde en la microcuenca del Río Coamo",
+   "en": "Green infrastructure in the Coamo River watershed"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Reunión anual sobre cambio climático",
+   "en": "Annual climate change meeting"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Análisis estructural de la alcaldía ante terremotos",
+   "en": "Earthquake structural review of city hall"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Refuerzo contra viento de los refugios municipales",
+   "en": "Wind retrofit of municipal shelters"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Canalizar escorrentías urbanas en el sur del municipio",
+   "en": "Channel urban runoff in the south of the municipio"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Adaptar tres edificios históricos con servicios críticos",
+   "en": "Retrofit three historic buildings with critical services",
+   "quote_words": 24
+  }
+ }
+}

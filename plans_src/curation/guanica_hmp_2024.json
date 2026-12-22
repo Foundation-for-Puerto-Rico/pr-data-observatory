@@ -1,0 +1,150 @@
+{
+ "about": "What a person adds to the extracted rows of the Guánica plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Ordenanza de multas por botar relleno y basura en cauces",
+   "en": "Ordinance fining dumping in waterways"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Moratorias de construcción en zonas de alto riesgo",
+   "en": "Building moratoriums in high-risk zones"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Inventario georreferenciado de instalaciones vulnerables a terremotos",
+   "en": "GIS inventory of buildings vulnerable to earthquakes"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Inventario georreferenciado de propiedades municipales e instalaciones críticas",
+   "en": "GIS inventory of municipal property and critical facilities"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Inventario georreferenciado de estructuras susceptibles a deslizamientos",
+   "en": "GIS inventory of buildings at risk of landslides"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Reemplazar postes y cables eléctricos deteriorados",
+   "en": "Replace deteriorated power poles and lines"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Apoyar el proyecto de control de inundaciones",
+   "en": "Support the flood control project"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Mejorar las bombas del Malecón (AAA)",
+   "en": "Upgrade the Malecón pumps (AAA)"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Mejorar el drenaje de la Avenida 25 de Julio",
+   "en": "Improve drainage on 25 de Julio Avenue"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Activar el comité del plan de mitigación",
+   "en": "Activate the mitigation plan committee"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Actualizar los planes de contingencia para sequía",
+   "en": "Update drought contingency plans"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Políticas de mitigación en el uso del suelo",
+   "en": "Mitigation policies in land use"
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Plan de manejo de la cuenca del Río Loco",
+   "en": "Río Loco watershed management plan"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Adquirir terrenos junto a la Laguna de Guánica",
+   "en": "Acquire land by the Guánica lagoon"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones gubernamentales y críticas",
+   "en": "Storm shutters for government and critical facilities"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Reforzar las 12 escuelas del municipio",
+   "en": "Retrofit the municipio's 12 schools"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Coordinar la limpieza de ríos con agencias estatales",
+   "en": "Coordinate river cleanup with state agencies"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Nuevo Centro de Operaciones de Emergencia municipal",
+   "en": "New municipal emergency operations center"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Refugios de desalojo vertical",
+   "en": "Vertical evacuation shelters"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Adiestrar a líderes comunitarios para emergencias",
+   "en": "Train community leaders for emergencies"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Equipo y maquinaria para bombeo de aguas",
+   "en": "Water pumping equipment"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Información de mitigación en el portal municipal",
+   "en": "Mitigation information on the municipal website"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Educar a compradores e inquilinos sobre mitigación",
+   "en": "Teach home buyers and renters about mitigation"
+  },
+  "ECP-3": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Guías de mitigación no estructural",
+   "en": "Guides on non-structural mitigation"
+  },
+  "ECP-5": {
+   "type": "action",
+   "es": "Adiestrar al personal de mantenimiento en mitigación",
+   "en": "Train maintenance staff in mitigation"
+  },
+  "ECP-6": {
+   "type": "action",
+   "es": "Campañas educativas sobre la sequía",
+   "en": "Public campaigns about drought"
+  },
+  "ECP-7": {
+   "type": "action",
+   "es": "Campañas sobre sequía e incendios forestales",
+   "en": "Campaigns on drought and wildfires"
+  }
+ }
+}
