@@ -376,7 +376,7 @@ def build():
 <link rel="stylesheet" href="css/twin.css?v=63">
 <link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/public_spending.css?v=17">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=76" data-page="publicspending"></script>
 </head>
@@ -670,7 +670,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/public_spending.js?v=27"></script>
-<script src="js/chatboot.js?v=71"></script>
+<script src="js/chatboot.js?v=126"></script>
 </body>
 </html>
 """

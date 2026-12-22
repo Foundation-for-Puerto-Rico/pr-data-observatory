@@ -1,13 +1,13 @@
-// The model step of "Ask the observatory" (docs/ask-ai.md): off as published; when on, what it may send and what its answer may change. No network: fetch is a stand-in.
+// The model step of "Ask the observatory" (docs/ask-ai.md): what it may send and what its answer may change. No network: fetch is a stand-in.
 'use strict';
 const test = require('node:test'), assert = require('node:assert');
 const fs = require('fs'), path = require('path');
 const R = require('./ask_runtime');
 
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'site', 'js', 'chat.js'), 'utf8');
-const ON = SRC.replace('CH_AI = { all: false', 'CH_AI = { all: true');
+const OFF = SRC.replace('CH_AI = { all: true', 'CH_AI = { all: false');
 const envs = {};
-const envOf = (on, lang, view = '2d') => envs[on + lang + view] || (envs[on + lang + view] = R.env({ chatSrc: on ? ON : SRC, lang, view }));
+const envOf = (on, lang, view = '2d') => envs[on + lang + view] || (envs[on + lang + view] = R.env({ chatSrc: on ? SRC : OFF, lang, view }));
 /** A question with the model step on; `pick` is what the function answers (an object, a status or an error). */
 async function ask(q, pick, { on = true, lang = 'es', view } = {}) {
   const sent = [], was = globalThis.fetch;
@@ -21,8 +21,14 @@ async function ask(q, pick, { on = true, lang = 'es', view } = {}) {
 const plain = ({ data, layers, intent, text }) => ({ data, layers, intent, text });
 const Q = 'comunidades WCRP con riesgo de deslizamientos';
 
-test('as published the model step is off: nothing is sent', async () => {
-  assert.notStrictEqual(ON, SRC);
+test('a person who chose "Answer without AI" sends nothing, and the switch in the code does the same', async () => {
+  assert.notStrictEqual(OFF, SRC);
+  const env = R.env({ chatSrc: SRC + '\nglobalThis.__ai = CH_AI;', lang: 'es' }), ai = globalThis.__ai, was = globalThis.fetch;
+  let n = 0; globalThis.fetch = async () => { n++; return { ok: false }; };
+  try {
+    ai.quit = true; await env.answer(Q); assert.strictEqual(n, 0, 'turned off');
+    ai.quit = false; await env.answer(Q); assert.strictEqual(n, 1, 'turned on');
+  } finally { delete globalThis.__ai; globalThis.fetch = was; }
   for (const q of [Q, 'pobreza en Ponce', 'zxcv qwer']) assert.deepStrictEqual((await ask(q, { layers: ['lySlide'] }, { on: false })).sent, [], q);
 });
 

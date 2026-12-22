@@ -2991,7 +2991,7 @@ test('data files: a failed or cut-off download is tried again with the browser c
   const always = new Function('fetch', 'setTimeout', `${src}; return fetchRetry;`)(async () => ({ ok: false, status: 500 }), (f) => f());
   await assert.rejects(always('data/x.json'), /500/, 'after three tries the error reaches the page');
   for (const f of fs.readdirSync(path.join(__dirname, '..', 'site', 'js')).filter(f => f.endsWith('.js') && f !== 'common.js')) {
-    const bare = site('js/' + f).split('\n').filter(l => /\bfetch\(/.test(l) && !/nominatim/.test(l) && !/fetch\(CH_AI\.url/.test(l));   // two services, not data files: the address search and the model step of Ask, which is never tried again (docs/ask-ai.md)
+    const bare = site('js/' + f).split('\n').filter(l => /\bfetch\(/.test(l) && !/nominatim/.test(l) && !/fetch\(CH_AI\./.test(l));   // not data files: the address search, and the model step of Ask with its sign-in, which are never tried again (docs/ask-ai.md)
     assert.deepStrictEqual(bare, [], `${f} reads data through fetchJson or fetchRetry (common.js)`);
   }
 });

@@ -226,7 +226,7 @@ def main():
 <link rel="stylesheet" href="css/twin.css?v=66">
 <link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/route_analysis.css?v=7">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=72" data-page="routes"></script>
 </head>
@@ -430,7 +430,7 @@ def main():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/route_analysis.js?v=8"></script>
-<script src="js/chatboot.js?v=75"></script>
+<script src="js/chatboot.js?v=126"></script>
 </body>
 </html>
 """

@@ -2,10 +2,10 @@
 
    What it is: an assistant that knows the observatory's datasets. You ask in English or Spanish; it finds the datasets, computes the answer from the real
    numbers (rankings, comparisons, trends, patterns across municipalities), puts the right layers on the map, and tells you what is missing.
-   What it is not: a generative model. In this version every sentence it writes is built from computed facts, and nothing you type leaves your
-   browser. (The model step below, off until it is approved, is the exception: it sends the question, and the page says so.) Its rules (below) and its understanding layer (js/ask.js, loaded with the first question: a lexicon of everyday words, the layer registry,
-   the glossary and well-known places; docs/ask.md) read the question. An optional model step chooses the layers and datasets of a question (chAi, docs/ask-ai.md);
-   the figures are still computed here, by the same code.
+   What it is not: a generative model that writes the answers. Every sentence is built from computed facts. A model step (chAi, docs/ask-ai.md) sends the
+   question to a language model that chooses the layers and datasets; the box says so, and the person can turn it off. Its rules (below) and its understanding layer (js/ask.js, loaded with the first question: a lexicon of everyday words, the layer registry,
+   the glossary and well-known places; docs/ask.md) read the question first, and answer alone whenever the model step is off or fails;
+   the figures are always computed here, by the same code.
 
    Long-term: the observatory's database only grows. The chat reads data/registry.json (what is published, how big) and data/wanted.json (candidate
    datasets), and it keeps a local wishlist of requests it could not answer, so gaps become a list the team can act on. */
@@ -23,7 +23,7 @@ const TX = {
     title: 'Ask the observatory', beta: 'beta', close: 'Close the chat', send: 'Send', ph: 'Ask about the data…', clear: 'Clear conversation',
     hello: "Ask me about the data in the observatory: what exists, where something is highest, how two things relate, how it has changed, or ask for a map layer (bus routes, flood zones). I show each answer on the map. Everything I say is computed from the datasets loaded here, so I find patterns, not causes.",
     foot: 'Answers are computed in your browser from the observatory’s datasets. Nothing you type is sent anywhere.',
-    footAi: 'Your question is sent to an artificial intelligence model (Claude, on Microsoft Azure) that chooses the layers and data to show. The figures are computed in your browser. Do not write personal information.',
+    footAi: 'Your question is sent to Claude, an artificial intelligence model by Anthropic (a company in the United States), which chooses the layers and data to show. The observatory computes the figures. Do not write names, addresses or other personal information.', aiMore: 'Privacy',
     aiOff: 'Answer without AI', aiOn: 'Answer with AI', aiNote: 'An AI model chose the data and layers of this answer; the figures come from the observatory. Check that they are what you asked for.',
     aiMissing: 'The observatory does not have everything this question asks for; this is the closest it has.',
     chips: ['Where is unemployment highest?', 'Transportation and housing', 'What are the most interesting patterns?', 'Do jobs and pay move together?', 'Tell me about Ponce', 'What data is missing?'],
@@ -51,7 +51,7 @@ const TX = {
     title: 'Pregunte al observatorio', beta: 'beta', close: 'Cerrar el chat', send: 'Enviar', ph: 'Pregunte sobre los datos…', clear: 'Borrar la conversación',
     hello: 'Pregúnteme sobre los datos del observatorio: qué hay, dónde algo es más alto, cómo se relacionan dos cosas, cómo ha cambiado, o pídame una capa del mapa (rutas de guagua, zonas inundables). Muestro cada respuesta en el mapa. Todo lo que digo se calcula con los datos cargados aquí, así que encuentro patrones, no causas.',
     foot: 'Las respuestas se calculan en su navegador con los datos del observatorio. Nada de lo que escribe se envía a ningún sitio.',
-    footAi: 'Su pregunta se envía a un modelo de inteligencia artificial (Claude, en Microsoft Azure) que escoge las capas y los datos que se muestran. Las cifras se calculan en su navegador. No escriba información personal.',
+    footAi: 'Su pregunta se envía a Claude, un modelo de inteligencia artificial de Anthropic (una empresa de Estados Unidos), que escoge las capas y los datos que se muestran. El observatorio calcula las cifras. No escriba nombres, direcciones ni otra información personal.', aiMore: 'Privacidad',
     aiOff: 'Contestar sin IA', aiOn: 'Contestar con IA', aiNote: 'Un modelo de IA escogió los datos y las capas de esta respuesta; las cifras son del observatorio. Verifique que son lo que pidió.',
     aiMissing: 'El observatorio no tiene todo lo que pide esta pregunta; esto es lo más cercano que tiene.',
     chips: ['¿Dónde es más alto el desempleo?', 'Transporte y vivienda', '¿Cuáles son los patrones más interesantes?', '¿Empleos y salarios se mueven juntos?', 'Hábleme de Ponce', '¿Qué datos faltan?'],
@@ -1112,8 +1112,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=35') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=47').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=35');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=36') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=47').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=36');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;
@@ -1410,11 +1410,10 @@ function chDecorate(out, st) {
 // ── The model step (docs/ask-ai.md): off. A model reads the question and names layers and datasets of the observatory; everything after that is the code of this file. ──
 // To turn it on for everyone, set `all` to true in the same pull request that changes the privacy text (about.html). Until then only a page opened with ?ai=1 uses it,
 // and only if the site's function has its settings; otherwise the function answers "off" and the rules' reading stands.
-const CH_AI = { all: false, url: '/api/ask', ms: 9000, off: 'twin.ask.noai', quit: null };
+const CH_AI = { all: true, url: '/api/ask', ms: 9000, off: 'twin.ask.noai', quit: null };
 const CH_AI_FOR = new Set(['show', 'value', 'rank', 'trend', 'layers', 'unknown', 'nodata']);   // questions of what to show; a comparison, a profile, a source or a command stay with the rules
 const CH_AI_PRIVATE = /@|\b\d{3}[-. ]\d{4}\b|\b\d{3}-\d{2}-\d{4}\b|\d{7,}/;   // an email, a telephone, a Social Security or an account number: never sent
-const chAiHere = () => CH_AI.all || /[?&]ai=1(?:&|$)/.test(chSearch());
-const chAiOn = () => { if (!chAiHere()) return false; if (CH_AI.quit != null) return !CH_AI.quit; try { return localStorage.getItem(CH_AI.off) !== '1'; } catch { return true; } };
+const chAiOn = () => { if (!CH_AI.all) return false; if (CH_AI.quit != null) return !CH_AI.quit; try { return localStorage.getItem(CH_AI.off) !== '1'; } catch { return true; } };
 const chAiMay = (st) => chAiOn() && !(st.sens || []).length && !st.barrio && (CH_AI_FOR.has(st.intent) || (st.intent === 'missing' && !/\b(?:datos?|data|datasets?|lista|list)\b/.test(st.n))) && !CH_AI_PRIVATE.test(st.q);   // st.sens: a crisis, a person, an address, "near me" are read here, before anything is sent
 async function chAiPick(q) {   // { layers, datasets, place, order, missing } or null: any failure leaves the rules' reading
   try {
@@ -1685,11 +1684,12 @@ function chBuild() {
 }
 function chFoot() {   // what happens to what the person types; where the model step is available, the button that turns it off or on for this browser
   const t = chTx(CH.ui), on = chAiOn(), el = $('#chFoot');
-  el.textContent = on ? t.footAi + ' ' : t.foot + ' ';
-  if (!chAiHere()) return;
+  el.textContent = (on ? t.footAi : t.foot) + ' '; el.classList.toggle('ch-ai', on);
+  if (!CH_AI.all) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'linklike'; b.id = 'chAi'; b.textContent = on ? t.aiOff : t.aiOn;
   b.onclick = () => { CH_AI.quit = on; try { localStorage.setItem(CH_AI.off, on ? '1' : '0'); } catch { /* storage unavailable: the choice lasts for this visit */ } chFoot(); $('#chAi').focus(); };
-  el.appendChild(b);
+  const a = document.createElement('a'); a.href = 'about.html#privacy'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t.aiMore;
+  el.append(b, ' · ', a);
 }
 function chRelabel() {
   const t = chTx(CH.ui);
