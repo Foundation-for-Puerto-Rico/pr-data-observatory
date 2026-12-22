@@ -66,13 +66,7 @@
     const s = D.eia.sectors[sector];
     return D.eia.years.map((y, j) => ({ year: y, bill: s.revenue_k[j] * 1000 / s.customers[j] / 12, kwh: s.mwh[j] * 1000 / s.customers[j] / 12, cents: s.cents[j], us: D.eia.us_cents[sector][j] }));
   }
-  /** A round top for an axis over the largest value: 1, 2 or 5 times a power of ten (2.5 too, for prices). */
-  function niceTop(m) {
-    if (!(m > 0)) return 1;
-    const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p;
-    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
-  }
-  root.ElectricityBillPage = { PARTS, GROUPS, baseOf, billParts, total, periodOf, averages, niceTop };
+  root.ElectricityBillPage = { PARTS, GROUPS, baseOf, billParts, total, periodOf, averages };
   if (!doc || !$('#ebBill')) return;
 
   let D;
@@ -129,44 +123,18 @@
     $('#ebRef').textContent = ref ? tr("The Energy Bureau's order of {d} prints this bill as {v}.", { d: dayName(ref.order), v: usd(ref.dollars) }) : '';
   }
 
-  /** Stacked bars: one bar per label, series [{cls, name, values}] stacked from 0 up; f formats the axis. */
-  function stackChart(el, title, labels, series, f, aria, every) {
-    const W = 720, H = 300, L = 46, Rm = 10, Tp = 14, B = 30, sums = labels.map((_, k) => series.reduce((s, x) => s + (x.values[k] || 0), 0));
-    const top = niceTop(Math.max(...sums) * 1.02), y = (v) => Tp + (H - Tp - B) * (1 - v / top), slot = (W - L - Rm) / labels.length, bw = Math.max(1, slot * 0.82);
-    const ticks = [0, 1, 2, 3, 4].map(i => top * i / 4);
-    let bars = '';
-    labels.forEach((lab, k) => {
-      let acc = 0;
-      series.forEach(s => {
-        const v = s.values[k] || 0;
-        if (v > 0) bars += `<rect class="${s.cls}" x="${(L + slot * k + (slot - bw) / 2).toFixed(1)}" y="${y(acc + v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(acc) - y(acc + v)).toFixed(1)}"><title>${esc_(lab + ' · ' + s.name + ': ' + f(v))}</title></rect>`;
-        acc += v;
-      });
-    });
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${bars}
-      ${labels.map((l, k) => (labels.length - 1 - k) % every ? '' : `<text class="tick" x="${(L + slot * (k + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle">${esc_(l)}</text>`).join('')}</svg>
-      <p class="hc-key">${series.map(s => `<span><i class="${s.cls}-k"></i>${esc_(s.name)}</span>`).join('')}</p>`;
-  }
-  /** Lines over labels; series [{cls, name, values}]; f formats the axis. */
-  function lineChart(el, title, labels, series, f, aria, every, h) {
-    const W = 720, H = h || 260, L = 46, Rm = 14, Tp = 14, B = 30, all = series.flatMap(s => s.values).filter(v => v != null);
-    const top = niceTop(Math.max(...all) * 1.02), x = (k) => L + (W - L - Rm) * k / Math.max(1, labels.length - 1), y = (v) => Tp + (H - Tp - B) * (1 - v / top);
-    const ticks = [0, 1, 2, 3, 4].map(i => top * i / 4);
-    const path = (vals) => { let d = '', pen = false; vals.forEach((v, k) => { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(v).toFixed(1); pen = true; }); return d; };
-    el.innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(aria)}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(f(t))}</text>`).join('')}
-      ${labels.map((l, k) => (labels.length - 1 - k) % every ? '' : `<text class="tick" x="${x(k)}" y="${H - 8}" text-anchor="middle">${esc_(l)}</text>`).join('')}
-      ${series.map(s => `<path class="${s.cls}" d="${path(s.values)}"/>`).join('')}</svg>
-      <p class="hc-key">${series.map(s => `<span><i class="${s.cls}-k"></i>${esc_(s.name)}</span>`).join('')}</p>`;
-  }
+  // The charts are the shared ones (js/core/charts.js; docs/visualization.md): a tooltip and the arrow keys read each period, and each chart keeps its numbers in a table and a CSV.
+  // The pieces of the bill keep the colors of the calculator above them (css/electricity_bill.css), so a piece is the same color everywhere on the page.
+  const COLOR = { base: 'var(--ramp-4)', fuel: '#d9822b', power: '#8e6bbf', other: '#3f9a7f', prov: '#c44e52' };
+  const chart = (type, el, spec) => root.Core.charts[type](el, Object.assign({ csv: { name: 'electricity-bill.csv', from: ['electricity_bill.json'] } }, spec));
+  /** Months on an axis: January of each year is printed as the year; the tooltip and the table name the month. */
+  const months_ = (M, step) => ({ tick: (m) => m.endsWith('-01') && +m.slice(0, 4) % (step || 1) === 0, short: (m) => m.slice(0, 4), tip: (k) => monthName(M[k]), head: tr('Month') });
 
   function renderHistory() {
     const M = D.factors.months, rows = M.map(m => billParts(D, 'GRS', 800, periodOf(D, m)));
-    const series = GROUPS.map(g => ({ cls: 'eb-g-' + g.id, name: tr(g.name), values: rows.map(r => g.parts.reduce((s, id) => s + r[PARTS.findIndex(x => x.id === id)], 0) / 8) }));
-    stackChart($('#ebHistory'), tr('Cents per kWh of an 800 kWh home bill, by charge, each month'), M.map(m => m.slice(0, 4)), series, (v) => fmt(v, 0) + '¢',
-      tr('Cents per kWh of an 800 kWh home bill, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }), 12);
+    const series = GROUPS.map(g => ({ color: COLOR[g.id], name: tr(g.name), values: rows.map(r => g.parts.reduce((s, id) => s + r[PARTS.findIndex(x => x.id === id)], 0) / 8) }));
+    chart('bar', $('#ebHistory'), Object.assign({ title: tr('Cents per kWh of an 800 kWh home bill, by charge, each month'), labels: M, series, stacked: true,
+      aria: tr('Cents per kWh of an 800 kWh home bill, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }), format: (v) => fmt(v, 2) + '¢', axis: (v) => fmt(v, 0) + '¢' }, months_(M)));
     const tot = rows.map(total), lo = tot.indexOf(Math.min(...tot)), fuelShare = rows.map(r => 100 * (r[2] + r[3]) / total(r));
     const k = M.length - 1;
     $('#ebHistoryRead').textContent = tr('The bill of an 800 kWh home went from {a} in {ma} to {b} in {mb}; the lowest was {c}, in {mc}. Fuel and purchased power were between {f0} and {f1} of the bill; the base rate stayed the same from {ma} to June 2026.', {
@@ -180,16 +148,12 @@
 
   function renderAverage() {
     const R = averages(D, 'residential'), C = averages(D, 'commercial'), years = D.eia.years.map(String), n = R.length - 1;
-    const el = $('#ebAvgChart'), W = 720, H = 260, L = 50, Rm = 10, Tp = 14, B = 30, top = niceTop(Math.max(...R.map(r => r.bill)) * 1.05);
-    const y = (v) => Tp + (H - Tp - B) * (1 - v / top), slot = (W - L - Rm) / years.length, bw = slot * 0.6, ticks = [0, 1, 2, 3, 4].map(i => top * i / 4);
-    el.innerHTML = `<h3 class="hc-h3">${esc_(tr('The average home bill, dollars a month'))}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(tr('The average monthly bill of a home in Puerto Rico, {a} to {b}', { a: years[0], b: years[n] }))}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${usd0(t)}</text>`).join('')}
-      ${R.map((r, k) => `<rect class="eb-res" x="${(L + slot * k + (slot - bw) / 2).toFixed(1)}" y="${y(r.bill).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(0) - y(r.bill)).toFixed(1)}"><title>${esc_(r.year + ': ' + usd(r.bill))}</title></rect><text class="tick" x="${(L + slot * (k + 0.5)).toFixed(1)}" y="${(y(r.bill) - 4).toFixed(1)}" text-anchor="middle">${usd0(r.bill)}</text>`).join('')}
-      ${years.map((yr, k) => `<text class="tick" x="${(L + slot * (k + 0.5)).toFixed(1)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join('')}</svg>`;
-    lineChart($('#ebUsChart'), tr('Average price, cents per kWh: Puerto Rico and the United States'), years,
-      [{ cls: 'eb-l-pr', name: tr('Homes, Puerto Rico'), values: R.map(r => r.cents) }, { cls: 'eb-l-us', name: tr('Homes, United States'), values: R.map(r => r.us) },
-       { cls: 'eb-l-prc', name: tr('Businesses, Puerto Rico'), values: C.map(r => r.cents) }, { cls: 'eb-l-usc', name: tr('Businesses, United States'), values: C.map(r => r.us) }],
-      (v) => fmt(v, 0) + '¢', tr('Average price of electricity in cents per kWh, homes and businesses, Puerto Rico and the United States, {a} to {b}', { a: years[0], b: years[n] }), 1);
+    chart('bar', $('#ebAvgChart'), { title: tr('The average home bill, dollars a month'), aria: tr('The average monthly bill of a home in Puerto Rico, {a} to {b}', { a: years[0], b: years[n] }),
+      labels: years, series: [{ role: 'pr', name: tr('Average home bill'), values: R.map(r => r.bill) }], values: true, key: false, head: tr('Year'), format: usd, axis: usd0 });
+    chart('line', $('#ebUsChart'), { title: tr('Average price, cents per kWh: Puerto Rico and the United States'), labels: years, head: tr('Year'),
+      series: [{ role: 'pr', name: tr('Homes, Puerto Rico'), values: R.map(r => r.cents) }, { role: 'pr', dash: true, name: tr('Homes, United States'), values: R.map(r => r.us) },
+        { color: 'var(--ch-5)', dash: false, name: tr('Businesses, Puerto Rico'), values: C.map(r => r.cents) }, { color: 'var(--ch-5)', dash: true, name: tr('Businesses, United States'), values: C.map(r => r.us) }],
+      format: (v) => fmt(v, 2) + '¢', axis: (v) => fmt(v, 0) + '¢', aria: tr('Average price of electricity in cents per kWh, homes and businesses, Puerto Rico and the United States, {a} to {b}', { a: years[0], b: years[n] }) });
     const pk = R.reduce((p, q) => (q.bill > p.bill ? q : p));
     $('#ebAvgRead').textContent = tr('In {y}, the average home in Puerto Rico used {k} kWh a month and paid {b}; the average business used {kc} kWh and paid {bc}. Homes paid {c}¢ per kWh, {x} times the United States average ({u}¢). The highest average home bill was {pb}, in {py}.', {
       y: R[n].year, k: fmt(R[n].kwh), b: usd(R[n].bill), kc: fmt(C[n].kwh), bc: usd(C[n].bill), c: fmt(R[n].cents, 1), x: fmt(R[n].cents / R[n].us, 1), u: fmt(R[n].us, 1), pb: usd(pk.bill), py: pk.year });
@@ -201,12 +165,12 @@
     const M = D.factors.months, fca = M.map(m => 100 * D.factors.periods[periodOf(D, m)].f[D.factors.keys.indexOf('fca')]);
     const ppca = M.map(m => 100 * D.factors.periods[periodOf(D, m)].f[D.factors.keys.indexOf('ppca')]);
     const oil = M.map(m => { const k = D.brent.months.indexOf(m); return k < 0 ? null : D.brent.usd[k]; });
-    const labels = M.map(m => m.slice(0, 4));
-    lineChart($('#ebFuel'), tr('The fuel and purchased power charges, cents per kWh'), labels,
-      [{ cls: 'eb-l-fuel', name: tr('Fuel (FCA)'), values: fca }, { cls: 'eb-l-ppca', name: tr('Purchased power (PPCA)'), values: ppca }], (v) => fmt(v, 0) + '¢',
-      tr('The fuel and purchased power charges in cents per kWh, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }), 12, 220);
-    lineChart($('#ebOil'), tr('Brent crude oil, dollars a barrel'), labels, [{ cls: 'eb-l-oil', name: tr('Brent, monthly average'), values: oil }], usd0,
-      tr('The price of Brent crude oil in dollars a barrel, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }), 12, 200);
+    chart('line', $('#ebFuel'), Object.assign({ title: tr('The fuel and purchased power charges, cents per kWh'), labels: M, height: 220,
+      series: [{ color: COLOR.fuel, name: tr('Fuel (FCA)'), values: fca }, { color: COLOR.power, name: tr('Purchased power (PPCA)'), values: ppca }], format: (v) => fmt(v, 2) + '¢', axis: (v) => fmt(v, 0) + '¢',
+      aria: tr('The fuel and purchased power charges in cents per kWh, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }) }, months_(M)));
+    chart('line', $('#ebOil'), Object.assign({ title: tr('Brent crude oil, dollars a barrel'), labels: M, height: 200, series: [{ role: 'ref', dash: false, name: tr('Brent, monthly average'), values: oil }],
+      format: usd, axis: usd0, csv: { name: 'brent-oil.csv', from: ['electricity_bill.json'] },
+      aria: tr('The price of Brent crude oil in dollars a barrel, {a} to {b}', { a: monthName(M[0]), b: monthName(M[M.length - 1]) }) }, months_(M)));
     const k = M.length - 1, lo = fca.indexOf(Math.min(...fca)), hi = fca.indexOf(Math.max(...fca));
     const ok = oil.map((v, j) => [v, j]).filter(([v]) => v != null), olo = ok.reduce((p, q) => (q[0] < p[0] ? q : p)), ohi = ok.reduce((p, q) => (q[0] > p[0] ? q : p));
     $('#ebFuelRead').textContent = tr('The fuel charge went from {a}¢ per kWh in {ma}, its lowest, to {b}¢ in {mb}, its highest; it is {c}¢ in {mc}. Oil cost {oa} a barrel in {moa} and {ob} in {mob}. The charge follows oil and gas prices with a lag: each quarter it is set on the fuel expected for the next three months, plus what was over- or under-collected before.', {

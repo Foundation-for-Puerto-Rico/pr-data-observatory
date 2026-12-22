@@ -65,7 +65,7 @@
   root.VisitorRegions = { stat, island, ranked, parts, cube, STAT, BASIS };
   if (!doc || !$('#vrMap')) return;
 
-  const pct = V.pct, compact = V.compact, change = V.change, CAT = V.CAT;   // esc, T and fetchJson are the page's globals (js/common.js, js/i18n.js)
+  const pct = V.pct, compact = V.compact, CAT = V.CAT;   // esc, T and fetchJson are the page's globals (js/common.js, js/i18n.js)
   let R, S = { year: null, stat: 'spend', region: 'reg-mar' };
   const money = (v) => v ? compact(v, true) : '$0';
   const fmt = (key, v) => v == null ? '—' : key === 'spend' ? money(v) : key === 'stay' ? nf(v, 1) : key === 'day' ? '$' + nf(v) : compact(v);
@@ -107,18 +107,21 @@
       return `<button type="button" class="vr-row" data-id="${q.id}" aria-pressed="${q.id === S.region}"><span class="n"><i style="background:${RAMP[q.cls]}"></i>${esc(name(r))}</span><span class="x">${esc(fmt(S.stat, q.v))}${q.share == null ? '' : `<small>${pct(q.share)}</small>`}</span><span class="t"><i style="width:${(q.v / hi * 100).toFixed(1)}%"></i></span></button>`; }).join('');
 
     /* the profile of the region selected */
-    const r = region(S.region), C = cube(R, r.id), y = S.year, p = String(+y - 1), has = !!R.kind[p];
+    const r = region(S.region), C = cube(R, r.id), y = S.year;
     const g = (k, yr) => stat(R, r.id, yr, k), isl = (k) => island(R, y, k), sh = (yr) => g('spend', yr) / island(R, yr, 'spend');
     const cmp = (label, value, sub) => `<div class="card ve-tile"><span class="k">${esc(label)}</span><span class="v">${value}</span><span class="d">${sub}</span></div>`;
     $('#vrTitle').innerHTML = esc(name(r)) + ' · ' + esc(y) + V.ui.badge(proj);
     $('#vrMunis').textContent = T('{n} municipios: {list}.', { n: r.municipios.length, list: r.municipios.join(', ') });
     $('#vrTiles').innerHTML =
-      V.ui.tile(T('Visitor spending'), compact(g('spend', y), true), has ? change(g('spend', p), g('spend', y)) : null, p) +
-      cmp(T('Share of the island\'s visitor spending'), pct(sh(y)), has ? esc(T('{v} in {y}', { v: pct(sh(p)), y: p })) : '&nbsp;') +
-      V.ui.tile(T('Overnight visitors (non-residents)'), compact(g('visitors', y)), has ? change(g('visitors', p), g('visitors', y)) : null, p) +
-      V.ui.tile(T('Visitor nights'), compact(g('nights', y)), has ? change(g('nights', p), g('nights', y)) : null, p) +
+      V.ui.tile(T('Visitor spending'), compact(g('spend', y), true)) +
+      V.ui.tile(T('Share of the island\'s visitor spending'), pct(sh(y))) +
+      V.ui.tile(T('Overnight visitors (non-residents)'), compact(g('visitors', y))) +
+      V.ui.tile(T('Visitor nights'), compact(g('nights', y))) +
       cmp(T('Average stay, in nights'), nf(g('stay', y), 1), esc(T('Puerto Rico: {v}', { v: nf(isl('stay'), 1) }))) +
       cmp(T('Spending per overnight visitor per day'), '$' + nf(g('day', y)), esc(T('Puerto Rico: {v}', { v: '$' + nf(isl('day')) })));
+    const what = proj ? T('{y} projection', { y }) : T('{y} estimate', { y });
+    V.ui.cite($('#vrCite'), T('How to cite this region.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.', { r: name(r), what, date: V.ui.citeDate(R.read) }), '#regions',
+      r.id === 'reg-mar' ? T('It covers the estimate by region only. The East study below has its own figures and its own citation.') : '');
     $('#vrSplit').innerHTML = V.ui.split(C, y, 'visitor_spend_total', true);
 
     /* what each part of the estimate rests on */
