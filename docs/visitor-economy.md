@@ -151,7 +151,7 @@ averages standing in for regional data until those are found. The page shows wha
 | Group | Split among the regions by | Basis |
 |---|---|---|
 | Hotels and endorsed lodging | Endorsed rooms (`gold_prtc_hotels`, latest inventory) | Model data |
-| Non-endorsed lodging | Rooms of the non-endorsed places (`dim_non_endorsed_hotels`) | Model data |
+| Non-endorsed lodging | Room counts of the non-endorsed places (`dim_non_endorsed_hotels`): placeholders, not real counts | Assumption |
 | Short-term rentals | Seasonal housing units, ACS 2020-2024 | Proxy |
 | With family or friends | Residents, ACS 2020-2024 | Proxy |
 | Cruise passengers in transit | All in the Metro region | Assumption |
@@ -162,7 +162,7 @@ averages standing in for regional data until those are found. The page shows wha
   without Mona and Desecheo). The measure behind a share (a region's rooms) is not published, and no room count of any place.
 - **How the file is made.** `python visitor_economy.py` reads `ve_regions_yoy` with the other tables. Until the semantic model carries that table, run the
   notebook's calculation outside Fabric and pass its rows: `python visitor_economy.py --regions-rows rows.json`. The outline needs `shapely`.
-- **Still missing by region.** Rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
+- **Still missing by region.** Real room counts of the non-endorsed places; rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
   room rates and the part of non-resident guests; cruise passengers by port. Each one replaces a proxy or an island average.
 - **The East has two sets of figures.** The East study (`ve_region_yoy`) has its own length of stay and non-resident share and counts day visitors. The regional
   estimate uses the island's averages. Spending is close in both; visitors are not. The page keeps the study inside section 4.
