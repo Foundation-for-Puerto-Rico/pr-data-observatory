@@ -125,3 +125,5 @@ The planned route and the walk rings have no card and take no click, as on the 2
 - **Shade municipalities by** (2D): the 3D view shows the same measures as columns (height and color by value), so a shading draped under the columns would repeat them. Its three "shown" measures (tourism places shown, per 1,000 residents, per km²) count the places the 2D filters let through (minimum confidence, places of worship), which the 3D view does not have.
 
 The 2D map's land-use class filter and analysis, its places' confidence slider, worship switch and hexagons, and the 3D view's places drawing (heat or points) are controls of a layer in one view, not layers: both views have the layer.
+
+**Beach water sampling points (2026-12-21).** Environment gained Puntos de muestreo del agua de las playas (muestras pasadas) (DRNA through the Water Quality Portal; `beachwater`, docs/beach-water.md): points, off by default, in both views. One color for every point, because the file is a record of past samples and not a notice.

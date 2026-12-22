@@ -1,7 +1,7 @@
 {
  "built": "2026-12-22",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 177956435,
+ "total_bytes": 177956589,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 283,
-  "bytes": 177956435,
+  "bytes": 177956589,
   "records": 11836399,
   "fields": 3578,
   "values": 16617748,
@@ -612,7 +612,7 @@
   {
    "date": "2026-12-22",
    "files": 283,
-   "bytes": 177956435,
+   "bytes": 177956589,
    "records": 11836399,
    "fields": 3578,
    "values": 16617748,
@@ -1348,6 +1348,9 @@
       "es": "Programa de playas de Puerto Rico, Water Quality Portal"
      }
     ]
+   },
+   "map": {
+    "l": "beachwater"
    }
   },
   {
@@ -1855,7 +1858,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38335,
-   "gzip_bytes": 11398,
+   "gzip_bytes": 11400,
    "loaded_by": [
     {
      "route": "map",
@@ -1978,8 +1981,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 370324,
-   "gzip_bytes": 63470,
+   "bytes": 370343,
+   "gzip_bytes": 63476,
    "loaded_by": [
     {
      "route": "data",
@@ -2002,8 +2005,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-20",
-   "versions": 159,
+   "last_updated": "2026-12-22",
+   "versions": 160,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2954,7 +2957,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-22",
-   "versions": 34,
+   "versions": 33,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2982,7 +2985,7 @@
    "vertices": null,
    "first_published": "2026-12-05",
    "last_updated": "2026-12-22",
-   "versions": 21,
+   "versions": 20,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3119,8 +3122,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7451047,
-   "gzip_bytes": 1536828,
+   "bytes": 7451121,
+   "gzip_bytes": 1536840,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3323,8 +3326,8 @@
   {
    "file": "dictionary_detail_environment.json",
    "title": "Data dictionary page: the full entries of the Environment and climate domain, read when one is opened",
-   "bytes": 334602,
-   "gzip_bytes": 67030,
+   "bytes": 334676,
+   "gzip_bytes": 67050,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Ambiente y clima, que se leen al abrir una",
    "domains": [
@@ -3341,8 +3344,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-19",
-   "versions": 44,
+   "last_updated": "2026-12-22",
+   "versions": 45,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3458,7 +3461,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 20,
+   "versions": 19,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3812,7 +3815,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-22",
-   "versions": 302,
+   "versions": 301,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3914,7 +3917,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-22",
-   "versions": 134,
+   "versions": 133,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -6026,7 +6029,7 @@
    "vertices": null,
    "first_published": "2026-10-12",
    "last_updated": "2026-12-22",
-   "versions": 7,
+   "versions": 6,
    "documented_by": 11,
    "review": {
     "status": "open",
@@ -12048,8 +12051,8 @@
   {
    "file": "wanted.json",
    "title": "Datasets wanted: candidate sources not yet harvested",
-   "bytes": 259713,
-   "gzip_bytes": 76670,
+   "bytes": 259700,
+   "gzip_bytes": 76665,
    "loaded_by": [],
    "title_es": "Datos deseados: fuentes candidatas aún no recolectadas",
    "domains": [
@@ -12066,8 +12069,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-20",
-   "versions": 100,
+   "last_updated": "2026-12-22",
+   "versions": 101,
    "documented_by": 3,
    "review": {
     "status": "none",
