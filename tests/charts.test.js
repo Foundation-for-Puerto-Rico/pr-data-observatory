@@ -168,3 +168,27 @@ test('dots: two series in a row sit on lines of their own, so their intervals ne
   assert.strictEqual(ys.length, 2);
   assert.ok(Math.abs(ys[0] - ys[1]) >= 10);
 });
+
+test('stacked rows: the parts of a row end to end from zero, the total at the end, and the tooltip names only the parts a row has', () => {
+  const s = { labels: ['North', 'South'], stacked: true, values: true, format: (v) => fmt(v),
+    series: [{ name: 'Hotels', values: [30, null] }, { name: 'Bars', values: [10, 25] }] };
+  const h = C.render('rows', s, 600).html, bars = [...h.matchAll(/<rect class="ch-bar" [^>]*x="([\d.]+)"[^>]*width="([\d.]+)"/g)].map(m => [+m[1], +m[2]]);
+  assert.strictEqual(bars.length, 3);
+  assert.ok(Math.abs(bars[0][0] + bars[0][1] - bars[1][0]) < 0.2, 'the second part starts where the first ends');
+  assert.ok(Math.abs(bars[0][1] - 3 * bars[1][1]) < 0.5, 'the parts keep their sizes');
+  assert.deepStrictEqual([...h.matchAll(/class="ch-val"[^>]*>([^<]+)</g)].map(m => m[1]), ['40', '25']);
+  const tip = C.tipHtml(s, 1);
+  assert.ok(!/Hotels/.test(tip) && /Bars/.test(tip));
+  assert.ok(!/Hotels/.test(C.sayOf(s, 1)));
+});
+
+test('rows the page can select (spec.go): each name and part carries its data-go, escaped, and the help says Enter selects', () => {
+  const s = { labels: ['A & B', 'C'], stacked: true, series: [{ name: 'x', values: [1, 2] }, { name: 'y', values: [3, null] }],
+    go: (k, i) => (k === 0 ? 'r=A & B' : 'r=C') + (i == null ? '' : '&c=' + i), goHelp: 'Press Enter to open its list.' };
+  const h = C.render('rows', s, 600).html;
+  assert.ok(h.includes('data-go="r=A &amp; B" data-gok="0"'), 'the name of a row carries its own selection');
+  assert.ok(h.includes('data-go="r=A &amp; B&amp;c=1"'), 'a part carries the row and its series');
+  assert.strictEqual((h.match(/class="ch-bar ch-go"/g) || []).length, 3);
+  assert.ok(h.includes('Press Enter to open its list.'));
+  assert.ok(!C.render('rows', { labels: ['a'], series: [{ name: 'x', values: [1] }] }, 600).html.includes('data-go'), 'no go, no data-go');
+});
