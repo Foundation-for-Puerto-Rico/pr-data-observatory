@@ -1,0 +1,142 @@
+{
+ "about": "What a person adds to the extracted rows of the Río Grande plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Regular el desarrollo en zonas de deslizamiento",
+   "en": "Regulate development in landslide zones"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Regular el desarrollo en la costa",
+   "en": "Regulate development on the coast"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Profesionales al día con los códigos de construcción",
+   "en": "Keep builders up to date on building codes"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación al Plan de Ordenamiento Territorial",
+   "en": "Build the mitigation plan into the land-use plan"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Oficina de propuestas para buscar fondos",
+   "en": "Grants office to seek funding"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Participar en programas de asistencia técnica",
+   "en": "Join technical assistance programs"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Evaluar necesidades de operaciones de emergencia",
+   "en": "Assess emergency operations needs"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Más área de captación en Herrera-Hong Kong",
+   "en": "More catchment area in Herrera-Hong Kong"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Drenaje en el barrio Pueblo",
+   "en": "Drainage in Pueblo"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Mejoras al puente Artemio Rivera (Ciénaga Baja)",
+   "en": "Improve the Artemio Rivera bridge (Ciénaga Baja)",
+   "barrios": [
+    "Ciénaga Baja"
+   ]
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Sistema pluvial en sector La Dolores",
+   "en": "Storm drains in La Dolores",
+   "barrios": [
+    "Ciénaga Baja"
+   ]
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Sistema pluvial en sector La Ponderosa",
+   "en": "Storm drains in La Ponderosa",
+   "barrios": [
+    "Ciénaga Baja"
+   ]
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Sistema pluvial en sector Las Tres T (Bo. Jiménez)",
+   "en": "Storm drains in Las Tres T (Jiménez)",
+   "barrios": [
+    "Jiménez"
+   ]
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Mejoras al puente Coco Beach",
+   "en": "Improve the Coco Beach bridge",
+   "barrios": [
+    "Jiménez"
+   ]
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Sistema pluvial y puente en Villa Realidad",
+   "en": "Storm drains and bridge in Villa Realidad",
+   "barrios": [
+    "Zarzal"
+   ]
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Sistema pluvial y puente en Urb. Río Grande Estates",
+   "en": "Storm drains and bridge in Río Grande Estates",
+   "barrios": [
+    "Zarzal"
+   ]
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Reconstruir y reforzar el puente del sector Carola",
+   "en": "Rebuild and retrofit the Carola bridge",
+   "barrios": [
+    "Zarzal"
+   ]
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Reforzar el drenaje del sector Palmer",
+   "en": "Retrofit drainage in Palmer",
+   "named": [
+    "Palmer"
+   ]
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Mejoras al puente Quebrada Bonita",
+   "en": "Improve the Quebrada Bonita bridge"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Tormenteras en infraestructura crítica",
+   "en": "Storm shutters for critical infrastructure"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Cuartos seguros en escuelas cerradas",
+   "en": "Safe rooms in closed schools"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Estudio y mejoras de drenaje en Hacienda Jiménez",
+   "en": "Drainage study and improvements in Hacienda Jiménez"
+  }
+ }
+}

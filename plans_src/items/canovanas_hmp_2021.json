@@ -1,0 +1,4898 @@
+{
+ "plan": "canovanas_hmp_2021",
+ "about": "Items of the action plan (Tabla 72 to Tabla 77). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "canovanas_hmp_2021:P-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Convocar al comité del plan de mitigación",
+    "en": "Convene the mitigation plan committee",
+    "translated": "en"
+   },
+   "text": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales para el Municipio de Canóvanas para iniciar los trabajos de implementación de las estrategias y acciones recomendadas en éste.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014, como actividad 1 y fue completada. Se mantiene en el presente Plan según fue programada en el Plan de 2014, por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias (OMME); Oficina de Planificación y Desarrollo Económico; y Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "383",
+    "source_locator": "Tabla 72, P-1",
+    "quote": "Convocar al Comité de Planificación del Plan de Mitigación contra Peligros Naturales para el Municipio de Canóvanas para iniciar los trabajos de implementación de las estrategias y acciones recomendadas en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-2",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Canóvanas 2021 en los planes de preparación respuesta y recuperación dentro del contexto de mitigación contra peligros naturales.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 2). Ha sido completada desde el 2014-2015. No obstante, se mantiene por ser una medida de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas por conducto de la Oficina Municipal de Manejo de Emergencias (OMME-fondos operacionales) y la Agencia Estatal para el Manejo de Emergencias (AEMEAD-fondos operacionales)",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal para el Manejo de Emergencias (OMME)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=384",
+    "page": 384,
+    "page_end": 384,
+    "printed_page": "383",
+    "source_locator": "Tabla 72, P-2",
+    "quote": "Incorporar todos los hallazgos y recomendaciones del Plan de Mitigación del Municipio de Canóvanas 2021 en los planes de preparación respuesta y recuperación dentro del contexto de mitigación contra peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-3",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+    "en": "Land-use policies to build in safe places",
+    "translated": "en"
+   },
+   "text": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada no se vea afectada por los factores agravantes asociados a los diversos peligros naturales identificados en este documento.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 3). Se completo y Se mantiene en el presente Plan por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del Municipio de Canóvanas",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "384",
+    "source_locator": "Tabla 72, P-3",
+    "quote": "Promover políticas de mitigación mediante la planificación del uso del suelo incluyendo reglamentación para que el desarrollo ocurra en lugares seguros donde la nueva infraestructura pública y privada no se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-4",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación de riesgos en el Plan de Ordenamiento Territorial",
+    "en": "Hazard mitigation in the land-use plan",
+    "translated": "en"
+   },
+   "text": "Implementar, dentro del contexto del Plan de Ordenamiento Territorial, políticas de mitigación de riesgos en las áreas que ya están expuestas al efecto de los peligros naturales, así como en las áreas que puedan agravar las condiciones de peligrosidad de éstos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 4). Se ha implementado y se mantiene en el presente Plan por ser una actividad de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos operacionales del Municipio de Canóvanas",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=385",
+    "page": 385,
+    "page_end": 385,
+    "printed_page": "384",
+    "source_locator": "Tabla 72, P-4",
+    "quote": "Implementar, dentro del contexto del Plan de Ordenamiento Territorial, políticas de mitigación de riesgos en las áreas que ya están expuestas al efecto de los peligros naturales, así como en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-5",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adiestrar al personal en GIS y GPS",
+    "en": "Train staff in GIS and GPS",
+    "translated": "en"
+   },
+   "text": "Continuar proveyendo adiestramientos en el uso de sistemas de GIS y GPS al personal de la Oficina de Planificación y de la Oficina Municipal para el Manejo de Emergencias y se continuarán realizando los inventarios digitales.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 5). La estrategia fue completada y se enmienda a los efectos de que conste que se le continuará dando adiestramiento al personal. Por tanto, se mantiene la medida en este Plan por ser de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 175000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$175,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP); Municipio de Canóvanas (fondos operacionales); Watershed Protection and Flood Prevention adscrito al Natural Resources Conservation Service (NRCS); y el Flood Mitigation Assistance (FMA). Se estima que el costo de esta actividad es de",
+    "programs": [
+     "fema_fma",
+     "fema_hmgp",
+     "municipal",
+     "usda_nrcs"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo de Canóvanas; Oficina Municipal de Manejo de Emergencias; y la Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=386",
+    "page": 386,
+    "page_end": 386,
+    "printed_page": "385",
+    "source_locator": "Tabla 72, P-5",
+    "quote": "Continuar proveyendo adiestramientos en el uso de sistemas de GIS y GPS al personal de la Oficina de Planificación y de la Oficina Municipal para el Manejo de Emergencias y",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-6",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar el manejo de escorrentías en construcciones nuevas",
+    "en": "Regulate runoff from new construction",
+    "translated": "en"
+   },
+   "text": "Se implementará, dentro del Plan de Ordenamiento Territorial, reglamentación que regule el manejo y disposición de escorrentías en los nuevos proyectos de construcción para no incrementar significativamente el caudal de las aguas y mantener controlada la magnitud y frecuencia de las inundaciones.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 7). El municipio elaboró su Plan de Manejo de Aguas de Escorrentías y se han visitado proyectos a los efectos de inspeccionar las obras y cumplimiento. Se mantiene en este Plan para integrar cualquier otra disposición en las revisiones del Plan de Ordenamiento Territorial.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo de Canóvanas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "386",
+    "source_locator": "Tabla 72, P-6",
+    "quote": "Se implementará, dentro del Plan de Ordenamiento Territorial, reglamentación que regule el manejo y disposición de escorrentías en los nuevos proyectos de construcción para no incrementar significativamente el caudal de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-7",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Liderar la mitigación en todas las comunidades",
+    "en": "Lead mitigation work in every community",
+    "translated": "en"
+   },
+   "text": "El Municipio de Canóvanas participará activamente y gestionará un liderato efectivo en los esfuerzos de mitigación contra peligros naturales de todas las comunidades en riesgo de ser afectado por un desastre natural.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 14). Ha sido completada. La medida se mantiene en este Plan por ser una de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Recursos Externos, Oficina de Planificación y Desarrollo y Oficina de Finanzas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=387",
+    "page": 387,
+    "page_end": 387,
+    "printed_page": "386",
+    "source_locator": "Tabla 72, P-7",
+    "quote": "El Municipio de Canóvanas participará activamente y gestionará un liderato efectivo en los esfuerzos de mitigación contra peligros naturales de todas las comunidades en riesgo de ser afectado por un",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-8",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Gestionar con el DRNA las obras de control de inundaciones",
+    "en": "Work with DRNA on the flood control works",
+    "translated": "en"
+   },
+   "text": "El Municipio de Canóvanas gestionará con el Secretario del DRNA la revisión de los planos de las obras de control de inundaciones propuestas para Canóvanas desde la década de los años 80. Además, peticionará fondos al HMGP de FEMA para buscar soluciones de ingeniería y evaluar la costo-efectividad de diversas medidas de mitigación contra inundaciones en Villa Borinquen, próxima al Río Grande de Loíza, e la carretera PR-874, Barrio La Central y la comunidad las Delicias en la carretera PR-188, barrio San Isidro.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 15). La medida fue iniciada pero no completada. Una vez se complete se mantiene en este Plan por ser una de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales) y el FEMA-Hazard Mitigation Grant Program (HMGP)",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "09/2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas a través de su Oficina de Planificación y Desarrollo y la Oficina de Recursos Externos."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=388",
+    "page": 388,
+    "page_end": 388,
+    "printed_page": "387",
+    "source_locator": "Tabla 72, P-8",
+    "quote": "El Municipio de Canóvanas gestionará con el Secretario del DRNA la revisión de los planos de las obras de control de inundaciones propuestas para Canóvanas desde la década de los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-9",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reglamentar la construcción en zonas de licuación y amplificación sísmica",
+    "en": "Regulate building in liquefaction and seismic amplification zones",
+    "translated": "en"
+   },
+   "text": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o ampliación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento Territorial del municipio. Se desarrollarán además estrategias de recuperación y reconstrucción después de un terremoto, incluyendo la implementación de medidas de mitigación como moratorias de construcción en las áreas de alto riesgo. Se velará por el fiel cumplimiento de los estándares vigentes de construcción sismo-resistentes según establecidos por el Uniform Building Code y la Oficina de Gerencia de Permisos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 17). No se ha completado. Una vez la medida se complete, se mantiene en este Plan por ser una de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas a través de su Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=389",
+    "page": 389,
+    "page_end": 389,
+    "printed_page": "388",
+    "source_locator": "Tabla 72, P-9",
+    "quote": "Se reglamentará la construcción en aquellas zonas que presenten riesgos significativos de licuación y/o ampliación de ondas sísmicas mediante directrices que serán incorporadas dentro del contexto del Plan de Ordenamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-10",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Regular la construcción en zonas de riesgo",
+    "en": "Regulate building in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Se regulará la construcción en zonas que presenten riesgos significativos mediante la implementación de reglamentación dentro del Plan de Ordenamiento Territorial. No se permitirá la construcción en las zonas identificadas como de alto o muy alto riesgo a menos que se tomen las medidas especiales de mitigación y sólo cuando sea estrictamente necesario.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 20). La medida ha sido implementada. La medida se mantiene en este Plan por ser una de naturaleza continua y se ajustará a los hallazgos de este Plan de Mitigación.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas a traes de la Oficina de la Oficina de Planificación y Desarrollo y la Oficina de Obras Públicas de Canóvanas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": "389",
+    "source_locator": "Tabla 72, P-10",
+    "quote": "Se regulará la construcción en zonas que presenten riesgos significativos mediante la implementación de reglamentación dentro del Plan de Ordenamiento Territorial. No se permitirá la construcción en las zonas identificadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-11",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Planes de contingencia para sequía y racionamiento de agua",
+    "en": "Drought and water rationing contingency plans",
+    "translated": "en"
+   },
+   "text": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamiento de agua. Se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas de monitoreo del Servicio Nacional de Meteorología (NWS) y levantamiento de inventarios de los recursos de agua del Servicio Geológico de los Estado Unidos (USGS). Además, se mantendrá un archivo de las acciones para contrarrestar los efectos de una sequía en el municipio, incluyendo sus características, impactos y costos.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 23). La medida se ha implementado y se mantiene en este plan por ser una de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "01/2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina Municipal para el Manejo de Emergencias (OMME) y la Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=390",
+    "page": 390,
+    "page_end": 390,
+    "printed_page": "389",
+    "source_locator": "Tabla 72, P-11",
+    "quote": "Se mantendrán actualizados los planes de contingencia en caso de sequía y racionamiento de agua. Se mantendrá informado de los programas de evaluación de las condiciones de sequía mediante sistemas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-12",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de preservación histórica (Central Azucarera, Puente Villarán)",
+    "en": "Historic preservation plan (sugar mill, Villarán bridge)",
+    "translated": "en"
+   },
+   "text": "Plan de preservación histórica. Este Plan tiene como objetivo preservar y desarrollar la Antigua Central Azucarera, el Puente Villarán, la Casa Jesús T. Piñero y la Casa Alcaldía como edificios históricos, así como sus áreas adyacentes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia de mitigación se incorpora por primera ocasión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 20000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$20,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico; OMME; Oficina de Recursos Externos; y la Oficina de la Alcaldesa."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=391",
+    "page": 391,
+    "page_end": 391,
+    "printed_page": "390",
+    "source_locator": "Tabla 72, P-12",
+    "quote": "Plan de preservación histórica. Este Plan tiene como objetivo preservar y desarrollar la Antigua Central Azucarera, el Puente Villarán, la Casa Jesús T. Piñero y la Casa Alcaldía como edificios",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-13",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Código de urbanismo para el centro urbano",
+    "en": "Urban design code for the town center",
+    "translated": "en"
+   },
+   "text": "Código de Urbanismo. El código busca estandarizar los elementos que interactúan con el uso público en el centro urbano, como barreras arquitectónicas, señalización, balcones y otros, que son principales causas de riesgo para los residentes y visitantes.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia de mitigación se incorpora por primera ocasión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 30000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$30,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico; OMME; Oficina de Recursos Externos; y la Oficina de la Alcaldesa."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=391",
+    "page": 391,
+    "page_end": 391,
+    "printed_page": "390",
+    "source_locator": "Tabla 72, P-13",
+    "quote": "Código de Urbanismo. El código busca estandarizar los elementos que interactúan con el uso público en el centro urbano, como barreras arquitectónicas, señalización, balcones y otros, que son principales causas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-14",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "program",
+   "title": {
+    "es": "Programa de mitigación agrícola del Centro de Captación Agrícola",
+    "en": "Agricultural mitigation program of the farm business center",
+    "translated": "en"
+   },
+   "text": "Programa para la Mitigación de Agricultura. A través del Centro de Captación Agrícola (CCA) del municipio, una incubadora de empresas agrícolas, se pretende otorgar ayudas a los agricultores para proyectos de mitigación agrícola, con el objetivo de atender la seguridad alimentaria. Este proyecto se hará a través del programa Cartera de inversiones para el desarrollo económico y crecimiento: Programa de Mitigación con respecto a las líneas de ayuda.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia de mitigación se incorpora por primera ocasión.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$200,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico; OMME; Oficina de Recursos Externos."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=392",
+    "page": 392,
+    "page_end": 392,
+    "printed_page": "391",
+    "source_locator": "Tabla 72, P-14",
+    "quote": "Programa para la Mitigación de Agricultura. A través del Centro de Captación Agrícola (CCA) del municipio, una incubadora de empresas agrícolas, se pretende otorgar ayudas a los agricultores para proyectos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:P-15",
+   "plan": "canovanas_hmp_2021",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de recuperación municipal",
+    "en": "Municipal recovery plan",
+    "translated": "en"
+   },
+   "text": "Se propone completar un Plan de Recuperación Municipal para apoyar la resiliencia del Municipio de Canóvanas mediante la identificación de proyectos programas y políticas que ayudarán a reducir daños futuros desastres como huracanes, terremotos, tsunamis y deslizamientos de tierra, y reducir el tiempo de recuperación.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incorpora por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 400000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$400,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Fondos de CDBG-DR - Programa de Recuperación Municipal Se estima que el costo de la medida es de",
+    "programs": [
+     "cdbg_dr",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico; y la OMME"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=392",
+    "page": 392,
+    "page_end": 392,
+    "printed_page": "391",
+    "source_locator": "Tabla 72, P-15",
+    "quote": "Se propone completar un Plan de Recuperación Municipal para apoyar la resiliencia del Municipio de Canóvanas mediante la identificación de proyectos programas y políticas que ayudarán a reducir daños futuros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP) en zonas inundables",
+    "en": "Promote flood insurance (NFIP) in flood zones",
+    "translated": "en"
+   },
+   "text": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del National Flood Insurance Program.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 9). Esta medida se ha implementado y se mantiene en el presente Plan por ser una medida de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales); FEMA, Programa Nacional de Seguros contra Inundaciones (NFIP) y la Junta de Planificación",
+    "programs": [
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas mediante su Oficina Municipal de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=393",
+    "page": 393,
+    "page_end": 393,
+    "printed_page": "392",
+    "source_locator": "Tabla 73, PP-1",
+    "quote": "Se promoverá eficazmente entre los residentes de las zonas inundables la adquisición del Seguro Nacional contra Inundaciones del National Flood Insurance Program",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-2",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Solicitar entrar al Community Rating System del NFIP",
+    "en": "Apply to join the NFIP Community Rating System",
+    "translated": "en"
+   },
+   "text": "Se solicitará formalmente la participación del municipio en el Community Rating System (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones a la misma vez que se reducen las primas de seguro del NFIP.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 10). Esta medida no ha sido completada. Una vez se implemente se mantiene en el presente Plan por ser una medida de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas mediante su Oficina Municipal de Manejo de Emergencias y Oficina de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=393",
+    "page": 393,
+    "page_end": 393,
+    "printed_page": "392",
+    "source_locator": "Tabla 73, PP-2",
+    "quote": "Se solicitará formalmente la participación del municipio en el Community Rating System (CRS) del Programa Nacional de Seguros contra Inundaciones (NFIP) para mitigar los efectos de las inundaciones a la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-3",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+    "en": "Ordinance for rebuilding moratoriums after a disaster",
+    "translated": "en"
+   },
+   "text": "El Municipio de Canóvanas, a través de su Legislatura Municipal, aprobará una ordenanza municipal para que después de un desastre mayor, como el que pudiera ocurrir luego de un huracán o inundación de gran magnitud, se implementen moratorias de construcción y reconstrucción de viviendas y estructuras ubicadas en zonas de alto riesgo a inundaciones y deslizamientos, incluyendo las áreas de humedales y llanuras inundables que presentan problemas recurrentes de inundación.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 12). Esta media no se ha completado. Una vez se implemente, se mantiene en el presente Plan por ser una medida de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas por medio de la Asamblea Municipal y la Oficina de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=394",
+    "page": 394,
+    "page_end": 394,
+    "printed_page": "393",
+    "source_locator": "Tabla 73, PP-3",
+    "quote": "El Municipio de Canóvanas, a través de su Legislatura Municipal, aprobará una ordenanza municipal para que después de un desastre mayor, como el que pudiera ocurrir luego de un huracán",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-4",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Vivienda permanente para familias antes de las moratorias",
+    "en": "Permanent housing for families before moratoriums",
+    "translated": "en"
+   },
+   "text": "Desarrollar estrategias con apoyo interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implementar las moratorias de reconstrucción en las zonas susceptibles a inundaciones y otros peligros naturales. Las medidas incluirán un inventario de las condiciones de las viviendas a través de todo el municipio, incluyendo el valor en el mercado de cada una de éstas.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood",
+    "landslide",
+    "storm_surge",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 13). Esta medida no se ha completado. Se mantiene por ser una acción de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales); Departamento de la Vivienda de Puerto rico y a Oficina de Comunidades Especiales",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas a través de su Oficina de Planificación y Desarrollo y la Oficina de Recursos Externos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=394",
+    "page": 394,
+    "page_end": 394,
+    "printed_page": "393",
+    "source_locator": "Tabla 73, PP-4",
+    "quote": "Desarrollar estrategias con apoyo interagencial para proveer vivienda permanente a las familias que cualifiquen antes de implementar las moratorias de reconstrucción en las zonas susceptibles a inundaciones y otros peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-5",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en refugios, centros de salud e instalaciones críticas",
+    "en": "Storm shutters for shelters, clinics and critical facilities",
+    "translated": "en"
+   },
+   "text": "Se identificarán y protegerán todas las instalaciones que necesiten tormentera, incluyendo refugios, centros de salud, edificios gubernamentales y demás instalaciones críticas que así lo requieran a fin de reducir su vulnerabilidad a daños por viento y la lluvia. Se instalarán tormenteras con planchas de metal en las escuelas que se utilicen como refugio.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 16). Esta medida no se ha completado, se mantiene dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$100,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales); FEMA: Hazard Mitigation Grant Program (HMGP) y el Pre-Disaster Hazard Mitigation Grand Program. Se estima que el coto de la medida asciende a",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas a través de la Oficina Municipal de Manejo de Emergencias (OMME); Oficina de Planificación y Desarrollo; Oficina de Obras Públicas Municipal; y la Oficina de Recursos Externos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": "394",
+    "source_locator": "Tabla 73, PP-5",
+    "quote": "Se identificarán y protegerán todas las instalaciones que necesiten tormentera, incluyendo refugios, centros de salud, edificios gubernamentales y demás instalaciones críticas que así lo requieran a fin de reducir su",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-6",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Escuelas sismo-resistentes",
+    "en": "Earthquake-resistant schools",
+    "translated": "en"
+   },
+   "text": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las construidas antes del año 1987 y que estén ubicadas en áreas identificadas como de alto riesgo y otras que así lo requieran.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 18). Esta medida no se ha completado, se mantiene en este Plan una vez sea completada se seguirá implementando de manera continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Planificación y Desarrollo y la Oficina Municipal de Manejo de Emergencias (OMME)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=395",
+    "page": 395,
+    "page_end": 395,
+    "printed_page": "394",
+    "source_locator": "Tabla 73, PP-6",
+    "quote": "Se desarrollarán iniciativas multi-agenciales para asegurarse de que todas las escuelas sean sismo-resistentes y se desarrollarán estrategias conjuntas para reforzar estructuralmente las construidas antes del año 1987 y que estén",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-7",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación no estructural en instalaciones críticas nuevas",
+    "en": "Non-structural mitigation in new critical facilities",
+    "translated": "en"
+   },
+   "text": "Se requerirá que todas las instalaciones críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos mobiliarios y los contenidos de las edificaciones. Se desarrollará una estrategia para implementar estas medidas en el resto de las estructuras de gobierno existentes.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 19). Esta medida no ha sido completada. Se mantiene en esta Plan por ser continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$40,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) y el Municipio de Canóvanas (fondos operacionales) Se estima que el costo de la medida asciende a",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Planificación y Oficina Municipal de Manejo de Emergencias (OMME)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": "395",
+    "source_locator": "Tabla 73, PP-7",
+    "quote": "Se requerirá que todas las instalaciones críticas y los edificios gubernamentales nuevos incorporen medidas de mitigación no estructural en todos los elementos mobiliarios y los contenidos de las edificaciones. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-8",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mitigación en edificios gubernamentales",
+    "en": "Mitigation in government buildings",
+    "translated": "en"
+   },
+   "text": "Se incorporarán medidas de mitigación estructural y no estructural para mejorar la seguridad en todas las edificaciones gubernamentales que pudieran ser blanco potencial de ataques de todo tipo. Esto incluye todos los elementos relativos a la planificación de área y diseño del paisaje, arquitectura y espacio interior, ingeniería estructural, ingeniería mecánica, ingeniería para la protección de fuegos y áreas de estacionamientos.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 24). Esta medida no ha sido completada. Se mantiene en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales; Negociado Estatal para el manejo de Emergencias (AEMEAD) y FEMA El costo de esta medida dependerá de las necesidades de cada estructura según recomendado por un experto y el costo en cada propuesta recibida.",
+    "programs": [
+     "fema",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de la Oficina de Planificación y Desarrollo; Oficina de Obras Públicas; Oficina de Recursos Externos; y la Oficina de Servicios Generales."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=396",
+    "page": 396,
+    "page_end": 396,
+    "printed_page": "395",
+    "source_locator": "Tabla 73, PP-8",
+    "quote": "Se incorporarán medidas de mitigación estructural y no estructural para mejorar la seguridad en todas las edificaciones gubernamentales que pudieran ser blanco potencial de ataques de todo tipo. Esto incluye",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-9",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Microrred en el centro urbano para instalaciones críticas",
+    "en": "Microgrid in the town center for critical facilities",
+    "translated": "en"
+   },
+   "text": "Proyecto para la creación de una microred en el Centro Urbano para alimentar las instalaciones críticas y evitar la interrupción de servicios durante emergencias.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de esta medida es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=397",
+    "page": 397,
+    "page_end": 397,
+    "printed_page": "396",
+    "source_locator": "Tabla 73, PP-9",
+    "quote": "Proyecto para la creación de una microred en el Centro Urbano para alimentar las instalaciones críticas y evitar la interrupción de servicios durante emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PP-10",
+   "plan": "canovanas_hmp_2021",
+   "code": "PP-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Readaptar edificios municipales para riesgos múltiples",
+    "en": "Retrofit municipal buildings for multiple hazards",
+    "translated": "en"
+   },
+   "text": "Readaptación de edificios existentes para riesgos múltiples. Proyecto de mejoras a las instalaciones municipales, incluyendo la instalación de tormenteras, reemplazo de ventanas y otras mejoras enfocadas en la resiliencia .",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta medida se incluye por primera ocasión en el presente Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1200000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,200,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de esta medida es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021-2022",
+    "start": 2021,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=397",
+    "page": 397,
+    "page_end": 397,
+    "printed_page": "396",
+    "source_locator": "Tabla 73, PP-10",
+    "quote": "Readaptación de edificios existentes para riesgos múltiples. Proyecto de mejoras a las instalaciones municipales, incluyendo la instalación de tormenteras, reemplazo de ventanas y otras mejoras enfocadas en la resiliencia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de multas por obstruir cuerpos de agua",
+    "en": "Ordinance fining those who block waterways",
+    "translated": "en"
+   },
+   "text": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas, reduzcan la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 8). La medida fue completada y se mantiene por ser de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "06/2023 en adelante",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas por conducto de su Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=398",
+    "page": 398,
+    "page_end": 398,
+    "printed_page": "397",
+    "source_locator": "Tabla 74, PRN-1",
+    "quote": "Preparar una ordenanza municipal a los fines de imponer multas elevadas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-2",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ampliar las áreas naturales protegidas",
+    "en": "Expand protected natural areas",
+    "translated": "en"
+   },
+   "text": "Se incrementará el acervo de áreas naturales protegidas en el Municipio de Canóvanas a base de la adquisición, restricción en el uso o protección de zonas inundables, humedales y/o zonas susceptibles a deslizamientos y otros movimientos de masa.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 11). Esta acción se completó y se mantiene en este Plan por ser de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales); DRNA; US Forest Service; Fideicomiso de Conservación de Puerto Rico; US Fish and Wildlife Service; Departamento de Agricultura; Asignaciones Legislativas",
+    "programs": [
+     "dnrea",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina de Planificación y Desarrollo Económico"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=398",
+    "page": 398,
+    "page_end": 398,
+    "printed_page": "397",
+    "source_locator": "Tabla 74, PRN-2",
+    "quote": "Se incrementará el acervo de áreas naturales protegidas en el Municipio de Canóvanas a base de la adquisición, restricción en el uso o protección de zonas inundables, humedales y/o zonas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-3",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Proteger el agua subterránea en el ordenamiento territorial",
+    "en": "Protect groundwater through land-use rules",
+    "translated": "en"
+   },
+   "text": "Se implementarán medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los bastos de agua subterránea mediante el control de los usos de las tierras en las cuencas hidrográficas y microcuencas hidrogeológicas ubicadas en las zonas de recarga, transferencia y descarga de los acuíferos. Se establecerán estatutos que gobiernen la jerarquía de derecho de acceso al agua en caso de sequía.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 21). No ha sido completada y se mantiene en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Ofician de Planificación y Desarrollo"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=399",
+    "page": 399,
+    "page_end": 399,
+    "printed_page": "398",
+    "source_locator": "Tabla 74, PRN-3",
+    "quote": "Se implementarán medidas dentro del Plan de Ordenamiento Territorial encaminadas a proteger los bastos de agua subterránea mediante el control de los usos de las tierras en las cuencas hidrográficas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-4",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Cumplir el programa de aguas pluviales (Storm Water)",
+    "en": "Enforce the storm water program",
+    "translated": "en"
+   },
+   "text": "Se velará que las estrategias del Programa de Storm Waters se cumplan. Se velará por el control de la contaminación de las fuentes de agua subterránea y superficial focalizando en el problema de disposición de aguas usadas en ríos, quebradas, caños y áreas de recarga acuífera.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 22). Esta medida fue completada y se mantiene por ser de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas (fondos operacionales)",
+    "programs": [
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de la Ofician de Planificación y desarrollo, la Oficina Municipal para el Manejo de Emergencias y la Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=399",
+    "page": 399,
+    "page_end": 399,
+    "printed_page": "398",
+    "source_locator": "Tabla 74, PRN-4",
+    "quote": "Se velará que las estrategias del Programa de Storm Waters se cumplan. Se velará por el control de la contaminación de las fuentes de agua subterránea y superficial focalizando en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-5",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Techos verdes",
+    "en": "Green roofs",
+    "translated": "en"
+   },
+   "text": "Techos verdes. Para reducir el efecto de invernadero, la cantidad de agua que llega a las escorrentías, y promover la agricultura urbana como mecanismo para abordar la seguridad alimentaria. Se propone la creación de techos verdes en edificios del centro urbano y escuelas públicas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Moderada"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$500,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=400",
+    "page": 400,
+    "page_end": 400,
+    "printed_page": "399",
+    "source_locator": "Tabla 74, PRN-5",
+    "quote": "Techos verdes. Para reducir el efecto de invernadero, la cantidad de agua que llega a las escorrentías, y promover la agricultura urbana como mecanismo para abordar la seguridad alimentaria. Se",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-6",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Parque de humedal en el centro urbano",
+    "en": "Wetland park in the town center",
+    "translated": "en"
+   },
+   "text": "Parque de humedal. Como estrategia para reducir los riesgos por inundaciones en el centro urbano, utilizaremos un humedal existente que recibirá las aguas de escorrentía y servirá para promover el buen uso de nuestros recursos naturales y la recreación pasiva de la población y sus visitantes. La localización del proyecto es en la PR-9959, Km. 0.3 (Final Palmer Street)",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood",
+    "sea_level_rise",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=400",
+    "page": 400,
+    "page_end": 400,
+    "printed_page": "399",
+    "source_locator": "Tabla 74, PRN-6",
+    "quote": "Parque de humedal. Como estrategia para reducir los riesgos por inundaciones en el centro urbano, utilizaremos un humedal existente que recibirá las aguas de escorrentía y servirá para promover el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PRN-7",
+   "plan": "canovanas_hmp_2021",
+   "code": "PRN-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estanques de retención en el Río Canóvanas",
+    "en": "Retention ponds on the Canóvanas River",
+    "translated": "en"
+   },
+   "text": "Desvío y almacenamiento de agua de inundación con el uso de estanques de retención en el Río Canóvanas. El proyecto evitará las inundaciones en Urb. Quintas de Canóvanas y comunidades aledañas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipales Se estima que el costo de la medida es de: 5,600,000.00.",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=401",
+    "page": 401,
+    "page_end": 401,
+    "printed_page": "400",
+    "source_locator": "Tabla 74, PRN-7",
+    "quote": "Desvío y almacenamiento de agua de inundación con el uso de estanques de retención en el Río Canóvanas. El proyecto evitará las inundaciones en Urb. Quintas de Canóvanas y comunidades",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones de 75 metros en un talud",
+    "en": "75-meter gabion wall on a slope",
+    "translated": "en"
+   },
+   "text": "Se construirá un muro de gaviones de 75 metros Inundaciones lineales de largo por 15 pies de alto en todo el talud aguas abajo del Vientos Puente Moreno sobre el fuertes Río Canóvanas, barrio Campo Rico",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Municipio Canóvanas, su Oficina Externos; Planificación Desarrollo; Municipal Emergencias la Oficina Públicas"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "estrategia fue incluida en de Mitigación de 2014 mejoras capitales para daños. 25). medida no ha sido y se mantiene en Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Mitigation Program y el de (fondos estima que el de la obra es de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Esta el Plan como mitigar (Actividad 2022 La completada este",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "de Hazard a través de Grant de Recursos (HMGP) Oficina de Municipio y Canóvanas Oficina operacionales) de Manejo de (OMME); y Se de Obras costo Municipal. $212,930.00"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=401",
+    "page": 401,
+    "page_end": 401,
+    "printed_page": "400",
+    "source_locator": "Tabla 75, PE-1",
+    "quote": "Se construirá un muro de gaviones de 75 metros Inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-2",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones junto al complejo deportivo de Campo Rico",
+    "en": "Gabion wall next to the sports complex",
+    "translated": "en"
+   },
+   "text": "Se construirá un muro de gaviones de 50 metros lineales de largo por 10 pies de alto colindante al Complejo Deportivo del barrio Campo Rico para la protección de esta instalación.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 como mejoras capitales para mitigar daños. (Actividad 26). La medida no ha sido completada y se mantiene en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 59775,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$59,775.00"
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) y el Municipio de Canóvanas (fondos operacionales) Se estima que el costo de la obra es de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Recursos Externos; Oficina de Planificación y desarrollo; Oficina Municipal para el Manejo de Emergencias; y la Oficina de Obras Públicas Municipal."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=402",
+    "page": 402,
+    "page_end": 402,
+    "printed_page": "401",
+    "source_locator": "Tabla 75, PE-2",
+    "quote": "Se construirá un muro de gaviones de 50 metros lineales de largo por 10 pies de alto colindante al Complejo Deportivo del barrio Campo Rico para la protección de esta",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-3",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cajón de hormigón (box culvert)",
+    "en": "Concrete box culvert",
+    "translated": "en"
+   },
+   "text": "Construcción de un cajón de hormigón (box culvert) en sitio de 20 pies de largo por 8 pies de ancho y 10 pies de alto interior en el Sector Los Orozco del barrio Lomas para aumentar la capacidad hidráulica del Río Canovanillas y reducir las inundaciones continuas en la zona.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 como mejoras capitales para mitigar daños. (Actividad 27). Esta acción no se ha completado y se mantiene dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 29000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$29,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) y el Municipio de Canóvanas (fondos operacionales) Se estima que el costo de la obra es de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de recursos Externos; Oficina de Planificación y Desarrollo; Oficina Municipal para el Manejo de Emergencias (OMME); y la Oficina de Obras Públicas."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202946669",
+     "name": "Lomas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=402",
+    "page": 402,
+    "page_end": 402,
+    "printed_page": "401",
+    "source_locator": "Tabla 75, PE-3",
+    "quote": "Construcción de un cajón de hormigón (box culvert) en sitio de 20 pies de largo por 8 pies de ancho y 10 pies de alto interior en el Sector Los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-4",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Muro de gaviones junto al cajón de hormigón de PE-3",
+    "en": "Gabion wall beside the PE-3 box culvert",
+    "translated": "en"
+   },
+   "text": "Construcción de un muro de gaviones de 30 metros lineales de largo contiguo al cajón de hormigón (box culvert) de la actividad PE-3. Esto para proteger el talud de la continua erosión hacia el Río Cubuy en los eventos de lluvias fuertes.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 como mejoras capitales para mitigar daños. (Actividad 28). Esta acción no se ha completado y se mantiene dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 29835,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$29,835.00."
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) y el Municipio de Canóvanas (fondos operacionales) Se estima que el costo de la obra es de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Recursos Externos; Oficina de Planificación y Desarrollo; Oficina Municipal de manejo de Emergencias y la Oficina de Obras Públicas Municipal."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [
+    "Cubuy"
+   ],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=402",
+    "page": 402,
+    "page_end": 402,
+    "printed_page": "401",
+    "source_locator": "Tabla 75, PE-4",
+    "quote": "Construcción de un muro de gaviones de 30 metros lineales de largo contiguo al cajón de hormigón (box culvert) de la actividad PE-3. Esto para proteger el talud de la",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-5",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cajón de hormigón (box culvert), segundo sitio",
+    "en": "Concrete box culvert, second site",
+    "translated": "en"
+   },
+   "text": "Construcción de un cajón de hormigón (box culvert) en sitio de 20 pies de largo por 8 pies de ancho y 10 pies de alto interior en el Sector Los Castillo del barrio Campo Rico para aumentar la capacidad hidráulica de la obra pluvial existente sobre la Quebrada, elevando la rasante de la carretera y reduciendo las inundaciones continuas en la zona.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 como mejoras capitales para mitigar daños. (Actividad 29). Esta acción no se ha completado y se mantiene dentro de este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 20555,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$20,555.40"
+   },
+   "funding": {
+    "sources_as_stated": "Hazard Mitigation Grant Program (HMGP) y el Municipio de Canóvanas (fondos operacionales) Se estima que el costo de la obra es de",
+    "programs": [
+     "fema_hmgp",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Municipio de Canóvanas, a través de su Oficina de Recursos Externos; Oficina de Planificación y desarrollo, Oficina Municipal para el Manejo de Emergencias y la Oficina de Obras Públicas Municipal y la Oficina de Gerencia de proyectos."
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=403",
+    "page": 403,
+    "page_end": 403,
+    "printed_page": "402",
+    "source_locator": "Tabla 75, PE-5",
+    "quote": "Construcción de un cajón de hormigón (box culvert) en sitio de 20 pies de largo por 8 pies de ancho y 10 pies de alto interior en el Sector Los",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-6",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras al sistema pluvial para controlar inundaciones",
+    "en": "Storm drain improvements for flood control",
+    "translated": "en"
+   },
+   "text": "Mejoras al sistema para el control de inundaciones. El propósito de este proyecto es mejorar el sistema de alcantarillado pluvial con la integración de infraestructura verde para crear áreas de infiltración, prevenir inundaciones y administrar eficientemente el agua de escorrentía en el centro urbano",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$10,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación y Desarrollo Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=403",
+    "page": 403,
+    "page_end": 403,
+    "printed_page": "402",
+    "source_locator": "Tabla 75, PE-6",
+    "quote": "Mejoras al sistema para el control de inundaciones. El propósito de este proyecto es mejorar el sistema de alcantarillado pluvial con la integración de infraestructura verde para crear áreas de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-7",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estabilizar taludes con infraestructura verde",
+    "en": "Stabilize slopes with green infrastructure",
+    "translated": "en"
+   },
+   "text": "Estabilización de taludes. El proyecto propone estabilizar las pendientes con el uso de infraestructura verde en varias comunidades del municipio, como, por ejemplo: Las 400tas, Los Cafés, Lomas y Cambalache.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación y Desarrollo Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=404",
+    "page": 404,
+    "page_end": 404,
+    "printed_page": "403",
+    "source_locator": "Tabla 75, PE-7",
+    "quote": "Estabilización de taludes. El proyecto propone estabilizar las pendientes con el uso de infraestructura verde en varias comunidades del municipio, como, por ejemplo: Las 400tas, Los Cafés, Lomas y Cambalache",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-8",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Fortalecer el Coliseo Carlos Miguel Mangual",
+    "en": "Strengthen the Carlos Miguel Mangual coliseum",
+    "translated": "en"
+   },
+   "text": "Fortalecimiento y modernización del Coliseo Carlos Miguel Mangual. Esta instalación es usada como punto de distribución en emergencias. Por tal motivo, es necesaria su conversión en un edificio resiliente con la instalación de un sistema de energía solar y de recolección de agua de lluvia.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación y Desarrollo Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=404",
+    "page": 404,
+    "page_end": 404,
+    "printed_page": "403",
+    "source_locator": "Tabla 75, PE-8",
+    "quote": "Fortalecimiento y modernización del Coliseo Carlos Miguel Mangual. Esta instalación es usada como punto de distribución en emergencias. Por tal motivo, es necesaria su conversión en un edificio resiliente con",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-9",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Fortalecer las estaciones de comunicación",
+    "en": "Harden the communication stations",
+    "translated": "en"
+   },
+   "text": "Fortalecimiento y reacondicionamiento de las estaciones de comunicación. Este proyecto tiene como objetivo evitar la interrupción de la comunicación en eventos de emergencia mediante mejoras a las estaciones de comunicación localizadas en Palma Sola y Campo Rico (PR-185 Km 7.2 (Campo Rico) and PR 957 Km 3.9 (Palma Sola).",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=405",
+    "page": 405,
+    "page_end": 405,
+    "printed_page": "404",
+    "source_locator": "Tabla 75, PE-9",
+    "quote": "Fortalecimiento y reacondicionamiento de las estaciones de comunicación. Este proyecto tiene como objetivo evitar la interrupción de la comunicación en eventos de emergencia mediante mejoras a las estaciones de comunicación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-10",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estación de trasbordo de escombros y reciclables",
+    "en": "Transfer station for debris and recyclables",
+    "translated": "en"
+   },
+   "text": "Estacón de trasbordo. Creación de una instalación que permita ubicar escombros y materiales reciclables para su posterior transferencia al vertedero. Lugar: San isidro Industrial Park Street 4 #52, San Isidro.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "sea_level_rise",
+    "storm_surge"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$3,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=405",
+    "page": 405,
+    "page_end": 405,
+    "printed_page": "404",
+    "source_locator": "Tabla 75, PE-10",
+    "quote": "Estacón de trasbordo. Creación de una instalación que permita ubicar escombros y materiales reciclables para su posterior transferencia al vertedero. Lugar: San isidro Industrial Park Street 4 #52, San Isidro",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-11",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Agua y energía comunitaria en Las 400tas",
+    "en": "Community water and power in Las 400tas",
+    "translated": "en"
+   },
+   "text": "Mejoras a la infraestructura de agua y energía comunitaria. Este proyecto mejorará el sistema de agua y energía de la Comunidad Las 400tas, de modo que ésta sea resistente a los eventos naturales. Lugar: Las 400tas Community PR-185 km 15.8",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$300,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=406",
+    "page": 406,
+    "page_end": 406,
+    "printed_page": "405",
+    "source_locator": "Tabla 75, PE-11",
+    "quote": "Mejoras a la infraestructura de agua y energía comunitaria. Este proyecto mejorará el sistema de agua y energía de la Comunidad Las 400tas, de modo que ésta sea resistente a",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-12",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-12",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Dique contra inundaciones en Las Villas y Monte Verde",
+    "en": "Flood levee for Las Villas and Monte Verde",
+    "translated": "en"
+   },
+   "text": "Proyecto para el control de inundaciones de las comunidades Las Villas y Monte Verde en el Sector San Isidro. Construcción de un dique con infraestructura verde de 1,900 metros lineales que rodee las comunidades y la cual llevará un entorno seguro para la vida y propiedades de más de 1,500 familias. Hay disponible un estudio conducido por USACE.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 45000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$45,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=406",
+    "page": 406,
+    "page_end": 406,
+    "printed_page": "405",
+    "source_locator": "Tabla 75, PE-12",
+    "quote": "Proyecto para el control de inundaciones de las comunidades Las Villas y Monte Verde en el Sector San Isidro. Construcción de un dique con infraestructura verde de 1,900 metros lineales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-13",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-13",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Tanques de biorretención en el Río Canovanillas",
+    "en": "Bioretention tanks on the Canovanillas River",
+    "translated": "en"
+   },
+   "text": "Proyecto para la reducción del riesgo a inundaciones en el Río Canovanillas. El proyecto propone la construcción de 2 tanques de bio retención para evitar el desbordamiento de la precipitación que inunda áreas de la comunidad Loíza Valley. Localización: Urb. Loíza Valley Reina de las Flores Street",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 4000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$4,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=407",
+    "page": 407,
+    "page_end": 407,
+    "printed_page": "406",
+    "source_locator": "Tabla 75, PE-13",
+    "quote": "Proyecto para la reducción del riesgo a inundaciones en el Río Canovanillas. El proyecto propone la construcción de 2 tanques de bio retención para evitar el desbordamiento de la precipitación",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-14",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-14",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reemplazar el puente Moreno y estabilizar el talud",
+    "en": "Replace the Moreno bridge and stabilize the slope",
+    "translated": "en"
+   },
+   "text": "Reemplazo de puente Moreno y estabilización de talud. El proyecto atiende la necesidad de sobre 100 familias que quedan aisladas durante eventos de lluvia prolongada.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 2500000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$2,500,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=407",
+    "page": 407,
+    "page_end": 407,
+    "printed_page": "406",
+    "source_locator": "Tabla 75, PE-14",
+    "quote": "Reemplazo de puente Moreno y estabilización de talud. El proyecto atiende la necesidad de sobre 100 familias que quedan aisladas durante eventos de lluvia prolongada",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-15",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-15",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejor drenaje en Country View",
+    "en": "Better drainage in Country View",
+    "translated": "en"
+   },
+   "text": "Proyecto para la reducción del riesgo de inundaciones en la comunidad Country View. Se trata de un proyecto para mejor el sistema de drenaje mediante la utilización de infraestructura verde. (Lugar: Al final de la calle Corchado)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$3,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=407",
+    "page": 407,
+    "page_end": 407,
+    "printed_page": "406",
+    "source_locator": "Tabla 75, PE-15",
+    "quote": "Proyecto para la reducción del riesgo de inundaciones en la comunidad Country View. Se trata de un proyecto para mejor el sistema de drenaje mediante la utilización de infraestructura verde.",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-16",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-16",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Más capacidad pluvial en Villa Tiro",
+    "en": "More storm drain capacity in Villa Tiro",
+    "translated": "en"
+   },
+   "text": "Proyecto para la reducción del riesgo de inundaciones en la comunidad Villa Tiro. Proyecto para incrementar la capacidad del sistema de aguas pluviales existente, mediante el reemplazo de tuberías, nuevas alcantarillas y caja de captación. (Comunidad Valle Tiro, Calle 10, San Isidro)",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$3,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=408",
+    "page": 408,
+    "page_end": 408,
+    "printed_page": "407",
+    "source_locator": "Tabla 75, PE-16",
+    "quote": "Proyecto para la reducción del riesgo de inundaciones en la comunidad Villa Tiro. Proyecto para incrementar la capacidad del sistema de aguas pluviales existente, mediante el reemplazo de tuberías, nuevas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-17",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-17",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Drenaje y cuencas de infiltración en Campo Rico",
+    "en": "Drainage and infiltration basins in Campo Rico",
+    "translated": "en"
+   },
+   "text": "Proyecto para la reducción del riesgo de inundaciones en Campo Rico. Proyecto para mejorar el drenaje pluvial, crear cuencas de infiltración y mejorar el sistema de bombeo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1440000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,440,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2024",
+    "start": 2024,
+    "end": 2024
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=408",
+    "page": 408,
+    "page_end": 408,
+    "printed_page": "407",
+    "source_locator": "Tabla 75, PE-17",
+    "quote": "Proyecto para la reducción del riesgo de inundaciones en Campo Rico. Proyecto para mejorar el drenaje pluvial, crear cuencas de infiltración y mejorar el sistema de bombeo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-18",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-18",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Ampliar la alcantarilla de la carretera PR-962",
+    "en": "Enlarge the box culvert on PR-962",
+    "translated": "en"
+   },
+   "text": "Proyecto para la reducción del riesgo de inundaciones en la Carretera PR-962. Proyecto para incrementar la capacidad de la alcantarilla de caja.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2022",
+    "start": 2022,
+    "end": 2022
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=408",
+    "page": 408,
+    "page_end": 408,
+    "printed_page": "407",
+    "source_locator": "Tabla 75, PE-18",
+    "quote": "Proyecto para la reducción del riesgo de inundaciones en la Carretera PR-962. Proyecto para incrementar la capacidad de la alcantarilla de caja",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-19",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-19",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cuartos seguros en centros comunitarios y deportivos",
+    "en": "Safe rooms in community and sports centers",
+    "translated": "en"
+   },
+   "text": "Construcción de cuartos seguros. El proyecto consiste en transformar instalaciones existentes, como centros comunitarios e instalaciones deportivas en cuartos seguros para brindar protección durante eventos de emergencia.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1800000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,800,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=409",
+    "page": 409,
+    "page_end": 409,
+    "printed_page": "408",
+    "source_locator": "Tabla 75, PE-19",
+    "quote": "Construcción de cuartos seguros. El proyecto consiste en transformar instalaciones existentes, como centros comunitarios e instalaciones deportivas en cuartos seguros para brindar protección durante eventos de emergencia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:PE-20",
+   "plan": "canovanas_hmp_2021",
+   "code": "PE-20",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Fortalecer la oficina de emergencias y la policía municipal",
+    "en": "Strengthen the emergency office and municipal police",
+    "translated": "en"
+   },
+   "text": "Fortalecimiento y modernización de la Oficina Municipal para el Manejo de Emergencias y la Policía Municipal. Se trata de un proyecto para transformar las instalaciones existentes en unas resilientes que permitan la continuidad de operaciones antes, durante o después de una emergencia.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1500000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,500,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2023",
+    "start": 2023,
+    "end": 2023
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=409",
+    "page": 409,
+    "page_end": 409,
+    "printed_page": "408",
+    "source_locator": "Tabla 75, PE-20",
+    "quote": "Fortalecimiento y modernización de la Oficina Municipal para el Manejo de Emergencias y la Policía Municipal. Se trata de un proyecto para transformar las instalaciones existentes en unas resilientes que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:SE-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Sistema de alerta comunitaria multi-riesgo",
+    "en": "Multi-hazard community warning system",
+    "translated": "en"
+   },
+   "text": "Aumento en el nivel del mar Sistema de Alerta. Un sistema integrado de Sequía alerta comunitaria que incluye la instalación de Inundaciones alarmas multi-riesgo en comunidades vulnerables y postes inteligentes que iluminaran las rutas de salida de emergencia a la población en caso de un evento natural. Además, se enviarán mensajes de alerta por teléfonos móviles. Incendios forestales",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "landslide",
+    "storm_surge",
+    "tsunami",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta estrategia se incorpora por primera ocasión en este Plan.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$1,000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Federales Estatales Municipal Se estima que el costo es de:",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2025",
+    "start": 2025,
+    "end": 2025
+   },
+   "lead": {
+    "as_stated": "Oficina de Finanzas Oficina de Planificación Fondos federales y Recursos Externos Gerencia de proyecto"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=410",
+    "page": 410,
+    "page_end": 410,
+    "printed_page": "409",
+    "source_locator": "Tabla 76, SE-1",
+    "quote": "Aumento en el nivel del mar Sistema de Alerta. Un sistema integrado de Sequía alerta comunitaria que incluye la instalación de Inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "in_order",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "canovanas_hmp_2021:EPC-1",
+   "plan": "canovanas_hmp_2021",
+   "code": "EPC-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar al público sobre los peligros naturales",
+    "en": "Teach the public about natural hazards",
+    "translated": "en"
+   },
+   "text": "El Municipio de Canóvanas, en el compromiso de brindar la información al público en general, realizará gestiones, reuniones o conferencias para educar en torno a todos los componentes del Plan de Mitigación.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": ""
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Esta estrategia fue incluida en el Plan de Mitigación de 2014 (Actividad 6). Esta medida ha sido implementada, se atempera a los hallazgos de este Plan y se mantiene por ser de naturaleza continua.",
+    "as_of": "2021"
+   },
+   "cost": {
+    "usd": 40000,
+    "usd_high": null,
+    "dollars_of": 2021,
+    "kind": "estimate",
+    "as_stated": "$40,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Canóvanas. Se estima que el costo de esta actividad es de",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "2021",
+    "start": 2021,
+    "end": 2021
+   },
+   "lead": {
+    "as_stated": "Oficina Municipal de Manejo de Emergencias y la Oficina de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72029",
+     "name": "Canóvanas",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/CANO-Plan-FinalHMP.pdf#page=411",
+    "page": 411,
+    "page_end": 411,
+    "printed_page": "410",
+    "source_locator": "Tabla 77, EPC-1",
+    "quote": "El Municipio de Canóvanas, en el compromiso de brindar la información al público en general, realizará gestiones, reuniones o conferencias para educar en torno a todos los componentes del Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "6d63645f09a91b05581eaeb96349450a734b3d68947f8b01a3ec0b9d02dc1842",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}
