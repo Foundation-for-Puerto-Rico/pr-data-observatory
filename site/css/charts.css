@@ -36,6 +36,7 @@ html[data-theme=dark] {
 .ch-bar.ch-proj { fill-opacity: .4; stroke: var(--c, var(--ch-plain)); stroke-dasharray: 2 2; }
 .ch-dot, .ch-end { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1.5; }
 .ch-bar { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1; }
+.ch-bar.ch-thin { stroke: none; }   /* bars under 3 px (a month in 30 years): the edge would hide them */
 .ch-pt { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 2; }
 .ch-int { stroke: var(--c, var(--ch-plain)); stroke-width: 3; stroke-linecap: round; opacity: .45; }
 .ch-whisker { fill: none; stroke: var(--ch-ink); stroke-width: 1.2; opacity: .7; }

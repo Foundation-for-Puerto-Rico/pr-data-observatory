@@ -181,24 +181,23 @@
   const axisY = (ys, y, W, L) => ys.map(v => `<line class="grid" x1="${L}" x2="${W - 6}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${fmt(v, v % 1 ? 1 : 0)}</text>`).join('');
   const niceTicks = (lo, hi, n = 4) => { const st = Math.pow(10, Math.floor(Math.log10((hi - lo) / n || 1))), m = [1, 2, 2.5, 5, 10].find(k => (hi - lo) / (k * st) <= n) * st; const out = []; for (let v = Math.ceil(lo / m) * m; v <= hi + 1e-9; v += m) out.push(+v.toFixed(6)); return out; };
 
+  // the shared charts (js/core/charts.js): a tooltip the keyboard reaches, both themes, the numbers in a table and "Save as CSV"
+  const LEVEL = 'var(--ramp-5)', LOWEST = 'var(--tint-red-fg)';
+  const metres = (v) => T('{v} m', { v: fmt(v) }), axisM = (v) => fmt(v, v % 1 ? 1 : 0) + ' m';
+  const csvName = (r, what) => `reservoir_${r.usgs}_${what}.csv`;
   function chartRecent(r, f) {
-    const W = 720, H = 240, L = 52, B = 26, n = r.day.length, start = r.d0;
-    const band = []; for (let i = 0; i < n; i++) { const yrs = r.wk[weekOf(isoAdd(start, i))].filter(v => v != null); band.push(yrs.length >= 8 ? [quantile(yrs, 0.1), quantile(yrs, 0.9)] : null); }
-    const vals = [...r.day.filter(v => v != null), r.now, ...band.flat().filter(v => v != null)];
-    let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 0.5; lo -= pad; hi += pad;
-    const x = (i) => L + i / (n - 1) * (W - L - 8), y = (v) => H - B - (v - lo) / (hi - lo) * (H - B - 10);
-    const up = [], dn = []; band.forEach((b, i) => { if (b) { up.push(`${x(i).toFixed(1)},${y(b[1]).toFixed(1)}`); dn.unshift(`${x(i).toFixed(1)},${y(b[0]).toFixed(1)}`); } });
-    let path = '', pen = false; const pts = [];
-    r.day.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; pts.push([x(i), y(v), { d: isoAdd(start, i), v, b: band[i] }]); });
-    const ti = Math.min(n - 1, dayIdx(r, f.day)); if (ti >= 0) pts.push([x(ti), y(r.now), { d: f.day, v: r.now, b: band[ti], now: true }]);
-    const months = []; for (let i = 0; i < n; i++) { const d = isoAdd(start, i); if (d.endsWith('-01')) months.push([i, d]); }
-    const svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('{name}: daily level over the last {n} days, over its usual range for each week', { name: r.name, n }))}">
-      ${axisY(niceTicks(lo, hi), y, W, L)}<polygon class="rv-usual" points="${up.concat(dn).join(' ')}"/>
-      <path class="rv-line" d="${path}"/><circle class="rv-now" cx="${x(ti)}" cy="${y(r.now)}" r="4.5"/>
-      ${months.filter((m, j) => j % 2 === 0).map(([i, d]) => `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${esc(new Date(d + 'T12:00:00Z').toLocaleString(loc(), { month: 'short', year: '2-digit', timeZone: 'UTC' }))}</text>`).join('')}
-      <text class="lab" x="${L}" y="12">${esc(T('m above mean sea level'))}</text><circle class="hov" r="5" style="display:none"/></svg>`;
-    $('#rvRecent').innerHTML = svg + `<div class="pm-legend"><span><i class="rv-key-line"></i>${esc(T('Daily level'))}</span><span><i class="rv-key-band"></i>${esc(T('Usual range for the week (10th to 90th percentile, 2011-2025)'))}</span><span><i class="rv-key-now"></i>${esc(T('Latest reading'))}</span></div>`;
-    hover($('#rvRecent svg'), pts, (p) => `<b>${esc(p.d)}</b><br>${esc(T('{v} m', { v: fmt(p.v) }))}${p.b ? '<br>' + esc(T('Usual: {a} to {b} m', { a: fmt(p.b[0]), b: fmt(p.b[1]) })) : ''}`);
+    const n = r.day.length, start = r.d0, days = []; for (let i = 0; i < n; i++) days.push(isoAdd(start, i));
+    const band = days.map(d => { const yrs = r.wk[weekOf(d)].filter(v => v != null); return yrs.length >= 8 ? [quantile(yrs, 0.1), quantile(yrs, 0.9)] : [null, null]; });
+    const values = r.day.slice(), ti = Math.min(n - 1, dayIdx(r, f.day)); if (ti >= 0) values[ti] = r.now;   // the latest reading ends the line
+    const mon = (d) => new Date(d + 'T12:00:00Z').toLocaleString(loc(), { month: 'short', year: '2-digit', timeZone: 'UTC' });
+    let j = 0; const keep = new Set(days.filter(d => d.endsWith('-01')).filter(() => j++ % 2 === 0));
+    Core.charts.line($('#rvRecent'), {
+      title: T('Daily level and the usual range for the week (10th to 90th percentile, 2011-2025)'),
+      aria: T('{name}: daily level over the last {n} days, over its usual range for each week', { name: r.name, n }),
+      labels: days, zero: false, format: metres, axis: axisM, head: T('Date'), interval: T('Usual range for the week (10th to 90th percentile, 2011-2025)'), order: 'desc',
+      series: [{ name: T('Daily level'), color: LEVEL, values, lo: band.map(b => b[0]), hi: band.map(b => b[1]) }],
+      tick: (d) => keep.has(d), short: mon, csv: { name: csvName(r, 'daily'), from: ['reservoir_history.json'] },
+    });
   }
 
   function chartSameMonth(r, f) {   // the current month in every year since the reservoir's first month, as dots (a level has no zero to start bars from); this year's is the month so far
@@ -216,17 +215,16 @@
     hover($('#rvSame svg'), pts.map(([yr, v]) => [x(yr), y(v), { yr, v }]), (p) => `<b>${esc(monthName(m))} ${p.yr}</b><br>${esc(T('{v} m', { v: fmt(p.v) }))}`);
   }
 
-  function chartMonthly(r) {   // the whole history, month by month, with its 2011-2025 range marked
-    const W = 720, H = 220, L = 52, B = 26, n = r.mon.length, y0 = Number(r.m0.slice(0, 4)), mo0 = Number(r.m0.slice(5, 7)) - 1;
-    const vals = r.mon.filter(v => v != null).concat(r.lo, r.hi); let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 0.5; lo -= pad; hi += pad;
-    const x = (i) => L + i / Math.max(1, n - 1) * (W - L - 8), y = (v) => H - B - (v - lo) / (hi - lo) * (H - B - 10);
-    let path = '', pen = false; const pts = [];
-    r.mon.forEach((v, i) => { if (v == null) { pen = false; return; } path += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; const yr = y0 + Math.floor((mo0 + i) / 12), mm = (mo0 + i) % 12 + 1; pts.push([x(i), y(v), { yr, mm, v }]); });
-    const yrTicks = []; for (let i = 0; i < n; i++) { const yr = y0 + Math.floor((mo0 + i) / 12); if ((mo0 + i) % 12 === 0 && yr % 5 === 0) yrTicks.push(`<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${yr}</text>`); }
-    $('#rvMonthly').innerHTML = `<h3 class="rv-h3">${esc(T('Every month since {m0}', { m0: r.m0 }))}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('{name}: mean level of every month since {m0}', { name: r.name, m0: r.m0 }))}">${axisY(niceTicks(lo, hi), y, W, L)}
-      <line class="rv-ref" x1="${L}" x2="${W - 6}" y1="${y(r.lo)}" y2="${y(r.lo)}"/><text class="lab" x="${W - 8}" y="${y(r.lo) - 4}" text-anchor="end">${esc(T('lowest 2011-2025: {v} m', { v: fmt(r.lo) }))}</text>
-      <path class="rv-line" d="${path}"/>${yrTicks.join('')}<text class="lab" x="${L}" y="12">${esc(T('m above mean sea level'))}</text><circle class="hov" r="5" style="display:none"/></svg>`;
-    hover($('#rvMonthly svg'), pts, (p) => `<b>${esc(monthName(p.mm))} ${p.yr}</b><br>${esc(T('{v} m', { v: fmt(p.v) }))}`);
+  function chartMonthly(r) {   // the whole history, month by month, with its 2011-2025 low as a line
+    const n = r.mon.length, y0 = Number(r.m0.slice(0, 4)), mo0 = Number(r.m0.slice(5, 7)) - 1, months = [];
+    for (let i = 0; i < n; i++) months.push(`${y0 + Math.floor((mo0 + i) / 12)}-${String((mo0 + i) % 12 + 1).padStart(2, '0')}`);
+    Core.charts.line($('#rvMonthly'), {
+      title: T('Every month since {m0}', { m0: r.m0 }), aria: T('{name}: mean level of every month since {m0}', { name: r.name, m0: r.m0 }),
+      labels: months, zero: false, format: metres, axis: axisM, head: T('Month'), order: 'desc', ends: false,
+      series: [{ name: T('Mean level of the month'), color: LEVEL, dash: false, values: r.mon }, { name: T('Lowest 2011-2025'), role: 'ref', color: LOWEST, values: months.map(() => r.lo) }],
+      tick: (m) => m.endsWith('-01') && Number(m.slice(0, 4)) % 5 === 0, short: (m) => m.slice(0, 4), tip: (k) => `${monthName(Number(months[k].slice(5)))} ${months[k].slice(0, 4)}`,
+      csv: { name: csvName(r, 'monthly'), from: ['reservoir_history.json'] },
+    });
   }
 
   // ── Puerto Rico over time: AAA's reservoirs below their usual level for the month (10th percentile of the same month in 2011-2025), month by month ──
@@ -240,11 +238,14 @@
       for (const a of ref) { const i = (y - a.y0) * 12 + m - a.mo0; const v = i >= 0 && i < a.r.mon.length ? a.r.mon[i] : null; if (v == null || a.p10[m] == null) continue; n++; if (v < a.p10[m]) low++; }
       months.push({ y, m: m + 1, low, n });
     }
-    const W = 720, H = 220, L = 40, B = 26, N = months.length, bw = (W - L - 8) / N, x = (i) => L + i * bw, y = (v) => H - B - v / 100 * (H - B - 10);
-    const bars = months.map((d, i) => d.n ? `<rect class="rv-bar low" x="${x(i).toFixed(1)}" y="${y(d.low / d.n * 100).toFixed(1)}" width="${Math.max(1, bw - 0.6).toFixed(2)}" height="${(H - B - y(d.low / d.n * 100)).toFixed(1)}"/>` : '').join('');
-    const ticks = months.map((d, i) => d.m === 1 && d.y % 5 === 0 ? `<text class="tick" x="${x(i)}" y="${H - 8}" text-anchor="middle">${d.y}</text>` : '').join('');
-    $('#rvPR').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Share of AAA\'s reservoirs below their usual level for the month, each month since {y}', { y: start }))}">${axisY([0, 25, 50, 75, 100], y, W, L)}${bars}${ticks}<text class="lab" x="${L}" y="12">${esc(T('% of AAA\'s reservoirs with data'))}</text><circle class="hov" r="0" style="display:none"/></svg>`;
-    hover($('#rvPR svg'), months.map((d, i) => [x(i) + bw / 2, y(d.n ? d.low / d.n * 100 : 0), d]), (d) => `<b>${esc(monthName(d.m))} ${d.y}</b><br>${esc(T('{low} of {n} reservoirs below their usual level for the month', { low: d.low, n: d.n }))}`);
+    Core.charts.bar($('#rvPR'), {
+      title: T('% of AAA\'s reservoirs with data'), aria: T('Share of AAA\'s reservoirs below their usual level for the month, each month since {y}', { y: start }),
+      labels: months.map(d => `${d.y}-${String(d.m).padStart(2, '0')}`), domain: [0, 100], format: (v) => fmt(v, 0) + (lang() === 'es' ? ' %' : '%'), axis: (v) => fmt(v, 0) + '%', head: T('Month'), order: 'desc',
+      series: [{ name: T('Below their usual level for the month'), color: LOWEST, values: months.map(d => (d.n ? 100 * d.low / d.n : null)) }],
+      tick: (l) => l.endsWith('-01') && Number(l.slice(0, 4)) % 5 === 0, short: (l) => l.slice(0, 4),
+      tip: (k) => `${monthName(months[k].m)} ${months[k].y}: ${T('{low} of {n} reservoirs below their usual level for the month', { low: months[k].low, n: months[k].n })}`,
+      blank: T('No reservoir with data'), csv: { name: 'reservoirs_below_usual_by_month.csv', from: ['reservoir_history.json'] },
+    });
     const worst = months.filter(d => d.n >= 10).sort((a, b) => b.low / b.n - a.low / a.n).slice(0, 3);
     $('#rvPRread').textContent = T('The months with the largest share below usual: {list}.', { list: worst.map(d => T('{month} {y} ({low} of {n})', { month: monthName(d.m), y: d.y, low: d.low, n: d.n })).join('; ') });
     $('#rvPR').dataset.done = '1';
