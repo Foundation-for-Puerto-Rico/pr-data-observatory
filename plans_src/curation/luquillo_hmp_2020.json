@@ -1,0 +1,136 @@
+{
+ "about": "What a person adds to the extracted rows of the Luquillo plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Continuar el plan de mitigación",
+   "en": "Keep carrying out the mitigation plan"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en otros planes",
+   "en": "Build the mitigation plan into other plans"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de mitigación en el uso del suelo",
+   "en": "Mitigation policies in land use"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de riesgo",
+   "en": "Regulate building in high-risk zones"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Instalaciones públicas resistentes a peligros",
+   "en": "Hazard-resistant public facilities"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Elevar puentes",
+   "en": "Raise bridges"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Inventario GIS de instalaciones críticas y residencias",
+   "en": "GIS inventory of critical facilities and homes"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Edificios municipales nuevos con mitigación",
+   "en": "Mitigation in new municipal buildings"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Identificar estructuras para adquisición en zonas inundables",
+   "en": "Identify buildings for buyout in flood zones"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Mitigación no estructural en edificios municipales",
+   "en": "Non-structural mitigation in municipal buildings",
+   "quote_words": 15
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Mitigación estructural contra terremotos",
+   "en": "Structural earthquake mitigation"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Tormenteras en centros comunales y de envejecientes",
+   "en": "Storm shutters for community and senior centers"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "No construir en zonas de marejada (VE)",
+   "en": "No building in storm surge zones (VE)"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Recolección pluvial y bombeo con generador",
+   "en": "Storm water collection and pumping with a generator"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Drenaje de la quebrada Mata de Plátano en la playa La Pared",
+   "en": "Drainage of the Mata de Plátano stream at La Pared beach"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Reforzar y elevar el puente de Villa Torrens",
+   "en": "Strengthen and raise the Villa Torrens bridge"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Control de erosión y acceso a Juan Martín Adentro",
+   "en": "Erosion control and access for Juan Martín Adentro"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Control de deslizamientos en las carreteras PR-9990 y PR-983",
+   "en": "Landslide control on roads PR-9990 and PR-983"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Muro de gaviones en la entrada de Villa Angelina",
+   "en": "Gabion wall at the Villa Angelina entrance"
+  },
+  "PP-16": {
+   "type": "action",
+   "es": "Control de erosión del río Juan Martín",
+   "en": "Erosion control on the Juan Martín River"
+  },
+  "PP-17": {
+   "type": "action",
+   "es": "Control de erosión del río Pitahaya (Casa Blanca)",
+   "en": "Erosion control on the Pitahaya River (Casa Blanca)"
+  },
+  "PP-18": {
+   "type": "action",
+   "es": "Alcantarilla de cajón en Los Barros",
+   "en": "Box culvert in Los Barros"
+  },
+  "PP-19": {
+   "type": "action",
+   "es": "Reparar el puente de Pitahaya",
+   "en": "Repair the Pitahaya bridge"
+  },
+  "PP-20": {
+   "type": "action",
+   "es": "Reforzar escuelas y edificios públicos",
+   "en": "Strengthen schools and public buildings"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Vegetación y gaviones contra deslizamientos",
+   "en": "Plants and gabions against landslides"
+  }
+ }
+}

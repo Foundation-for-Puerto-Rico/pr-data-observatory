@@ -1,0 +1,348 @@
+{
+ "about": "What a person adds to the extracted rows of the Camuy plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "redact": {
+  "PE-3": [
+   [
+    "vivienda [A-ZÁÉÍÓÚ]\\w+ [A-ZÁÉÍÓÚ]\\w+(?= Parcelas)",
+    "una vivienda"
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Reubicar seis viviendas a la orilla del río Camuy (Bo. Santiago)",
+   "en": "Relocate six homes on the Camuy River bank (Santiago)",
+   "barrios": [
+    "Santiago"
+   ]
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Reubicar el garaje municipal por inundaciones (Bo. Yeguada)",
+   "en": "Relocate the flood-prone municipal garage (Yeguada)",
+   "barrios": [
+    "Yeguada"
+   ]
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Estudio de estructuras contra inundaciones en Camino Las Flores",
+   "en": "Study structures to prevent flooding on Camino Las Flores",
+   "barrios": [
+    "Membrillo"
+   ]
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Reubicar el garaje municipal por inundaciones (Bo. Yeguada)",
+   "en": "Relocate the flood-prone municipal garage (Yeguada)",
+   "barrios": [
+    "Yeguada"
+   ]
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Estudio de estructuras contra inundaciones en sector Puente Pica",
+   "en": "Study structures to prevent flooding in Puente Pica",
+   "barrios": [
+    "Puente"
+   ]
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Limpiar la zanja maestra de Pueblo Norte",
+   "en": "Clean the main ditch of Pueblo Norte"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Generadores, cisterna y tormenteras en la alcaldía, policía y OMME",
+   "en": "Generators, cistern and storm shutters at city hall, police and emergency office",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   }
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Estudio de estructuras contra inundaciones en el sector Pueblo",
+   "en": "Study structures to prevent flooding in the Pueblo sector"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Limpiar el sumidero Farmacia Nereida y canalizar aguas (Bo. Quebrada)",
+   "en": "Clean the Farmacia Nereida sinkhole and channel runoff (Quebrada)",
+   "barrios": [
+    "Quebrada"
+   ]
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Limpiar el sumidero El Duque, que inunda 22 viviendas (Bo. Cibao)",
+   "en": "Clean the El Duque sinkhole that floods 22 homes (Cibao)",
+   "barrios": [
+    "Cibao"
+   ]
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Limpiar sumidero junto a Urb. Paseo del Sol (Bo. Piedra Gorda)",
+   "en": "Clean a sinkhole by Paseo del Sol (Piedra Gorda)",
+   "barrios": [
+    "Piedra Gorda"
+   ]
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Limpiar sumidero y canalizar aguas en Urb. Los Húcares",
+   "en": "Clean a sinkhole and channel runoff in Los Húcares",
+   "barrios": [
+    "Membrillo"
+   ]
+  },
+  "PRN-5": {
+   "type": "action",
+   "es": "Dunas para proteger la Villa Pesquera municipal",
+   "en": "Dunes to protect the municipal fishing village",
+   "barrios": [
+    "Membrillo"
+   ]
+  },
+  "PRN-6": {
+   "type": "action",
+   "es": "Limpiar sumidero entre Ciénaga e Iglesia de Piedra (Bo. Abra Honda)",
+   "en": "Clean a sinkhole between Ciénaga and Iglesia de Piedra (Abra Honda)",
+   "barrios": [
+    "Abra Honda"
+   ]
+  },
+  "PRN-7": {
+   "type": "action",
+   "es": "Limpiar sumidero en sector Pipo Crespo (Bo. Abra Honda)",
+   "en": "Clean a sinkhole in Pipo Crespo (Abra Honda)",
+   "barrios": [
+    "Abra Honda"
+   ]
+  },
+  "PRN-8": {
+   "type": "action",
+   "es": "Limpiar sumidero en Parcelas Espiet (Bo. Zanjas)",
+   "en": "Clean a sinkhole in Parcelas Espiet (Zanjas)"
+  },
+  "PRN-9": {
+   "type": "action",
+   "es": "Limpiar sumidero y mejoras pluviales en PR-119 (Bo. Camuy Arriba)",
+   "en": "Clean a sinkhole and improve drainage on PR-119 (Camuy Arriba)",
+   "barrios": [
+    "Camuy",
+    "Camuy Arriba"
+   ]
+  },
+  "PRN-10": {
+   "type": "action",
+   "es": "Limpiar sumidero en las Parcelas de Camuy Arriba",
+   "en": "Clean a sinkhole in the Parcelas of Camuy Arriba",
+   "barrios": [
+    "Camuy",
+    "Camuy Arriba"
+   ]
+  },
+  "PRN-11": {
+   "type": "action",
+   "es": "Reparar dunas en la costa (Bo. Pueblo)",
+   "en": "Repair coastal dunes (Pueblo)"
+  },
+  "PRN-12": {
+   "type": "action",
+   "es": "Mapas georreferenciados de zonas de riesgo con GPS y SIG",
+   "en": "Georeferenced hazard maps with GPS and GIS"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Remover una piedra que amenaza una vivienda (Sector Los Figueroa)",
+   "en": "Remove a boulder that threatens a home (Los Figueroa)",
+   "barrios": [
+    "Quebrada"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Puente de hormigón en Parcelas Nuevas (Bo. Quebrada)",
+   "en": "Concrete bridge at Parcelas Nuevas (Quebrada)",
+   "barrios": [
+    "Quebrada"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Corregir la erosión de una quebrada detrás de viviendas (Parcelas Viejas)",
+   "en": "Fix stream erosion behind homes (Parcelas Viejas)",
+   "barrios": [
+    "Quebrada"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Mejoras al puente Quiro del Río (Bo. Quebrada)",
+   "en": "Improve the Quiro del Río bridge (Quebrada)",
+   "barrios": [
+    "Quebrada"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Gaviones en la carretera 486, km 14.5",
+   "en": "Gabions on road 486, km 14.5"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Puente de hormigón Los Méndez (Sector Echegaray)",
+   "en": "Los Méndez concrete bridge (Echegaray)"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Estabilizar terreno en la carretera entre Cibao y Puertos",
+   "en": "Stabilize the road between Cibao and Puertos"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Mejorar el drenaje en Parcelas de Cibao (calle Los Cuba)",
+   "en": "Improve drainage in the Cibao Parcelas (Los Cuba street)",
+   "barrios": [
+    "Cibao"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Mejoras pluviales en la carretera de Cibao hacia Puertos",
+   "en": "Drainage on the road from Cibao to Puertos",
+   "barrios": [
+    "Cibao"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Más capacidad de desagüe en Urb. Estancias Membrillo",
+   "en": "More drainage capacity in Estancias Membrillo",
+   "barrios": [
+    "Membrillo"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Mejoras pluviales detrás del parque de pelota de Membrillo",
+   "en": "Drainage behind the Membrillo ballpark",
+   "barrios": [
+    "Membrillo"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Cunetones y gaviones en la carretera hacia Sorondo (Sector Vega)",
+   "en": "Gutters and gabions on the road to Sorondo (Vega)",
+   "barrios": [
+    "Santiago"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Cunetones y gaviones en Sector Amado Méndez (Bo. Santiago)",
+   "en": "Gutters and gabions in Amado Méndez (Santiago)",
+   "barrios": [
+    "Santiago"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Losa y vallas en la carretera de la Quebrada Angelina",
+   "en": "Concrete slab and guardrails on the Quebrada Angelina road",
+   "barrios": [
+    "Santiago"
+   ]
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Vallas y camino nuevo en Quebrada El Infierno",
+   "en": "Guardrails and repaved road at Quebrada El Infierno",
+   "barrios": [
+    "Santiago"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Remover piedras y malla de seguridad en el mogote, carr. 486 km 7.1",
+   "en": "Remove rocks and add safety mesh on the mogote, road 486 km 7.1",
+   "barrios": [
+    "Abra Honda"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Relocalizar tubería sanitaria en el puente La Bellaca",
+   "en": "Relocate the sewer pipe at La Bellaca bridge",
+   "barrios": [
+    "Yeguada"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Drenaje del camino entre PR-4119 y PR-485 (Bo. Yeguada)",
+   "en": "Drainage on the road between PR-4119 and PR-485 (Yeguada)",
+   "barrios": [
+    "Yeguada"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Demoler una estructura para mejorar la visibilidad en el cruce de Palomar",
+   "en": "Demolish a structure to improve sight lines at the Palomar crossing",
+   "barrios": [
+    "Camuy",
+    "Camuy Arriba"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Reforzar la verja del cementerio de Puente Peña",
+   "en": "Reinforce the Puente Peña cemetery wall",
+   "barrios": [
+    "Puente"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Mejorar la entrada del camino Sector Amador, que se aísla con las crecidas",
+   "en": "Improve the Sector Amador road entrance cut off by floods"
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Mejoras pluviales en la Ave. Muñoz Rivera",
+   "en": "Drainage on Muñoz Rivera Avenue"
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Refugios de desalojo vertical en el municipio",
+   "en": "Vertical evacuation shelters across the municipio"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Mejorar servidores, antenas y alarmas de alerta de tsunami",
+   "en": "Upgrade tsunami warning servers, antennas and sirens"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Refugio permanente para desastres (Bo. Pueblo)",
+   "en": "Permanent disaster shelter (Pueblo)"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Reuniones de orientación en comunidades vulnerables",
+   "en": "Briefings in highly vulnerable communities"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Educar a la población de áreas vulnerables sobre mitigación",
+   "en": "Teach residents of vulnerable areas about mitigation"
+  }
+ }
+}

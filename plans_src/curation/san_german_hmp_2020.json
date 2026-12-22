@@ -1,0 +1,516 @@
+{
+ "about": "What a person adds to the extracted rows of the San Germán plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "redact": {
+  "PE-5": [
+   [
+    " #\\d+",
+    ""
+   ],
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-6": [
+   [
+    " #\\d+",
+    ""
+   ],
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-7": [
+   [
+    " #\\d+",
+    ""
+   ],
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-8": [
+   [
+    " parcela#\\d+",
+    ""
+   ],
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-27": [
+   [
+    " \\(Caso [^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-28": [
+   [
+    " \\(Caso [^)]+\\)",
+    ""
+   ]
+  ],
+  "PP-9": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-10": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-11": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-12": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-13": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-14": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-15": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-16": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-17": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-18": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PP-19": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-1": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-2": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-4": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-9": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-10": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-11": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-12": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-13": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-15": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-16": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-17": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-18": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-19": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-20": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-21": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-22": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ],
+  "PE-26": [
+   [
+    " ?\\(Coordenadas [^)]*\\)",
+    ""
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Planes de evacuación para personas con necesidades especiales",
+   "en": "Evacuation plans for people with special needs"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Equipo y programas de GIS",
+   "en": "GIS equipment and software"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Proteger instalaciones críticas contra viento e inundación",
+   "en": "Protect critical facilities from wind and flooding"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Generadores y refuerzo en centros comunitarios",
+   "en": "Generators and retrofits for community centers"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Microrred eléctrica en el pueblo",
+   "en": "Electric microgrid in the town center"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Protección contra tormentas en el Teatro Sol",
+   "en": "Storm protection for Teatro Sol"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Protección contra tormentas en Obras Públicas",
+   "en": "Storm protection for the public works building"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Protección contra tormentas en la antigua alcaldía",
+   "en": "Storm protection for the old city hall"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Protección contra tormentas en el centro de convenciones",
+   "en": "Storm protection for the convention center"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Protección contra tormentas en la Plaza del Mercado",
+   "en": "Storm protection for the market building"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Generador eléctrico para una instalación (sitio 1)",
+   "en": "Generator for a facility (site 1)"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Generador eléctrico para una instalación (sitio 2)",
+   "en": "Generator for a facility (site 2)"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Generador eléctrico para una instalación (sitio 3)",
+   "en": "Generator for a facility (site 3)"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Generador eléctrico para una instalación (sitio 4)",
+   "en": "Generator for a facility (site 4)"
+  },
+  "PP-13": {
+   "type": "action",
+   "es": "Generador eléctrico para una instalación (sitio 5)",
+   "en": "Generator for a facility (site 5)"
+  },
+  "PP-14": {
+   "type": "action",
+   "es": "Tormenteras en una instalación crítica (sitio 1)",
+   "en": "Storm shutters for a critical facility (site 1)"
+  },
+  "PP-15": {
+   "type": "action",
+   "es": "Tormenteras en una instalación crítica (sitio 2)",
+   "en": "Storm shutters for a critical facility (site 2)"
+  },
+  "PP-16": {
+   "type": "action",
+   "es": "Tormenteras en una instalación crítica (sitio 3)",
+   "en": "Storm shutters for a critical facility (site 3)"
+  },
+  "PP-17": {
+   "type": "action",
+   "es": "Tormenteras en una instalación crítica (sitio 4)",
+   "en": "Storm shutters for a critical facility (site 4)"
+  },
+  "PP-18": {
+   "type": "action",
+   "es": "Tormenteras en una instalación crítica (sitio 5)",
+   "en": "Storm shutters for a critical facility (site 5)"
+  },
+  "PP-19": {
+   "type": "action",
+   "es": "Cuarto seguro con generador",
+   "en": "Safe room with a generator"
+  },
+  "PP-20": {
+   "type": "action",
+   "es": "Cuarto seguro con generador en el coliseo Arquelio Torres",
+   "en": "Safe room with a generator at the Arquelio Torres coliseum"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Sembrar vetiver para estabilizar laderas",
+   "en": "Plant vetiver grass to stabilize slopes"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Reemplazar el puente vado del camino Los Brujos (Bo. Guama)",
+   "en": "Replace the Los Brujos ford bridge (Guama)",
+   "barrios": [
+    "Guamá"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Control de deslizamientos en la carr. 362 km 6.2",
+   "en": "Landslide control on road 362 km 6.2",
+   "barrios": [
+    "Guamá"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Control de deslizamientos en la carr. 362 km 6.2 (segundo sitio)",
+   "en": "Landslide control on road 362 km 6.2 (second site)",
+   "barrios": [
+    "Guamá"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Cunetones y control de agua en sector El Hoyo",
+   "en": "Gutters and runoff control in El Hoyo"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Control de deslizamientos en calle Aguamarina (Pueblo Nuevo)",
+   "en": "Landslide control on Aguamarina street (Pueblo Nuevo)"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Control de deslizamientos en calle Aguamarina, segundo sitio",
+   "en": "Landslide control on Aguamarina street, second site"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Control de deslizamientos en Urb. Salamanca",
+   "en": "Landslide control in Urb. Salamanca"
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Cunetones y control de agua en Bo. Sabana Eneas",
+   "en": "Gutters and runoff control in Sabana Eneas",
+   "barrios": [
+    "Sabana Eneas"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Cunetones y control de agua en Café Madrid (Bo. Hoconuco)",
+   "en": "Gutters and runoff control at Café Madrid (Hoconuco)"
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Control de deslizamientos en Bo. Rosario Alto",
+   "en": "Landslide control in Rosario Alto",
+   "barrios": [
+    "Rosario Alto"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Control de deslizamientos en Bo. Duey",
+   "en": "Landslide control in Duey",
+   "named": [
+    "Duey"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Cunetones y alcantarillas en Bo. Duey",
+   "en": "Gutters and culverts in Duey",
+   "named": [
+    "Duey"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Cunetones y control de agua en Café Madrid",
+   "en": "Gutters and runoff control at Café Madrid"
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Canalizar aguas en Urb. Santa María",
+   "en": "Channel runoff in Urb. Santa María"
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 1)",
+   "en": "Storm sewer (site 1)"
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 2)",
+   "en": "Storm sewer (site 2)"
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 3)",
+   "en": "Storm sewer (site 3)"
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Muro de contención contra deslizamientos (sitio 1)",
+   "en": "Retaining wall against landslides (site 1)"
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 4)",
+   "en": "Storm sewer (site 4)"
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Muro de contención contra deslizamientos (sitio 2)",
+   "en": "Retaining wall against landslides (site 2)"
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Muro de contención contra deslizamientos (sitio 3)",
+   "en": "Retaining wall against landslides (site 3)"
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 5)",
+   "en": "Storm sewer (site 5)"
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Muro de contención en la quebrada Trujillo",
+   "en": "Retaining wall on the Trujillo stream"
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Muro de contención en la quebrada de Urb. La Salamanca",
+   "en": "Retaining wall on the La Salamanca stream"
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Canalizar aguas en la extensión Paseo del Estudiante",
+   "en": "Channel runoff on the Paseo del Estudiante extension"
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Alcantarillado pluvial (sitio 6)",
+   "en": "Storm sewer (site 6)"
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Muro de contención en Poblado Rosario (Urb. San Florencio)",
+   "en": "Retaining wall in Poblado Rosario (San Florencio)"
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Muro de contención en la carr. 3363 (Bo. Minillas Alto)",
+   "en": "Retaining wall on road 3363 (Minillas Alto)",
+   "barrios": [
+    "Minillas"
+   ]
+  },
+  "EPC-1": {
+   "type": "action",
+   "es": "Orientar sobre cómo evitar incendios urbanos y forestales",
+   "en": "Teach how to prevent urban fires and wildfires"
+  },
+  "EPC-2": {
+   "type": "action",
+   "es": "Charlas para prepararse para huracanes",
+   "en": "Talks on preparing for hurricanes"
+  }
+ }
+}

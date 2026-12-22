@@ -704,12 +704,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "women_labor",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "women_labor.js",
         "chatboot.js"
       ],
@@ -994,12 +996,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "public_money",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "public_money.js",
         "chatboot.js"
       ],
@@ -2652,6 +2656,21 @@
     },
     {
       "file": "fires_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "sargassum_series.json",
       "paths": [
         "vars[].label",
         "vars[].group",
