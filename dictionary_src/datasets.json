@@ -5508,6 +5508,40 @@
    "note": "Counts for the 78 municipios and Puerto Rico (the key list ends with 72) of VIIRS 375 m active fire detections on NOAA-20 that FIRMS tags as presumed vegetation fires (type 0) with nominal or high confidence: each complete year from 2019 (yearly country files, no key) and the last 12 months (area API with the FIRMS_MAP_KEY secret; near-real-time detections near a static land source left out). A detection belongs to the municipio of the barrio that holds its pixel's center. No point is published. Built by fires.py in GitHub Actions (.github/workflows/fires.yml, refresh unit fires); docs/fires.md."
   },
   {
+   "id": "sargassum_series",
+   "file": "sargassum_series.json",
+   "title": {
+    "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch)",
+    "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2026,
+    "years_path": "years"
+   },
+   "sources": [
+    "noaa_sir",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Figures for the 78 municipios and Puerto Rico (the key list ends with 72) from NOAA's experimental Sargassum Inundation Risk, one map a day since 2025-07-01: the days in each year on which a municipio's coast has a stretch at medium or high risk, their share of the days with a map, and the share of its coast at medium or high risk on the latest map. A stretch of NOAA's coastline belongs to the municipio of the nearest barrio within about 3 km; municipios with no coast have no value. No line is published. Built by sargassum.py (refresh unit sargassum); docs/sargassum.md."
+  },
+  {
    "id": "night_heat_series",
    "file": "night_heat_series.json",
    "title": {
@@ -8823,7 +8857,7 @@
    "cadence": "monthly",
    "tier": "small",
    "published": "2026-12",
-   "note": "Section 4 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 117; docs/visitor-economy.md). A first estimate by FPR's Visitor Economy Performance model (notebook 16_ve_regions, table ve_regions_yoy): the island's figures of each lodging type split among the seven tourism regions by one measure of each region's size. Endorsed hotels follow the region's endorsed rooms and non-endorsed lodging its non-endorsed rooms; short-term rentals follow a proxy (seasonal housing units, ACS 2020-2024) and stays with family or friends another (residents, ACS 2020-2024); cruise passengers are all placed in the Metro region; day visitors between regions are not estimated. Every region uses the island's averages (length of stay, people per room, part of non-resident guests, spending per day), so the regions add up to Puerto Rico and visitor_economy.py refuses a file where they do not. The file also carries each region's part of the island by lodging type, its municipios and its outline for the page's map. No input of the model is in the file: no room count of any place."
+   "note": "Section 4 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 117; docs/visitor-economy.md). A first estimate by FPR's Visitor Economy Performance model (notebook 16_ve_regions, table ve_regions_yoy): the island's figures of each lodging type split among the seven tourism regions by one measure of each region's size. Endorsed hotels follow the region's endorsed rooms and non-endorsed lodging its non-endorsed rooms, from placeholder room counts (an assumption until real counts exist); short-term rentals follow a proxy (seasonal housing units, ACS 2020-2024) and stays with family or friends another (residents, ACS 2020-2024); cruise passengers are all placed in the Metro region; day visitors between regions are not estimated. Every region uses the island's averages (length of stay, people per room, part of non-resident guests, spending per day), so the regions add up to Puerto Rico and visitor_economy.py refuses a file where they do not. The file also carries each region's part of the island by lodging type, its municipios and its outline for the page's map. No input of the model is in the file: no room count of any place."
   },
   {
    "id": "visitor_air",

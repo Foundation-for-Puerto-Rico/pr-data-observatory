@@ -35,6 +35,18 @@
    "terms_note": "dde387de"
   }
  },
+ "noaa_sir": {
+  "access": "La compilación descarga el mapa diario KMZ de NOAA (público, sin clave) para cada día desde el 2025-07-01 y guarda en su caché solo las líneas dentro del recuadro de Puerto Rico. Solo se publican cifras por municipio. El sitio nunca consulta a NOAA.",
+  "cadence": "Un mapa nuevo cada día. El observatorio reconstruye cada semana (unidad de actualización sargassum).",
+  "used_for": "Los días con riesgo medio o alto de sargazo en la costa por municipio para cada año desde julio de 2025, su proporción de los días con mapa, y la proporción de la costa con riesgo medio o alto en el mapa más reciente (sargassum_series.json).",
+  "terms_note": "La página del SIR dice que el producto es libre para cualquier uso legal bajo CC0 1.0 y pide la línea de crédito \"Data courtesy of NOAA/AOML, NOAA CoastWatch, and USF\"; no se puede usar para afirmar ni dar a entender que NOAA respalda el trabajo o está afiliada, y los datos modificados no se pueden presentar como datos originales de NOAA. Es un producto experimental, que se actualiza a diario, y no es un pronóstico: estima la posibilidad de que el sargazo visto por satélite llegue a la orilla.",
+  "_en": {
+   "access": "d62bace6",
+   "cadence": "01a76589",
+   "used_for": "4750b3d7",
+   "terms_note": "2e6b268c"
+  }
+ },
  "fema_nfhl": {
   "access": "Servicio ArcGIS REST (un servicio web público que devuelve datos de mapas cuando se le piden) en hazards.fema.gov: NFHL MapServer, capa 28, Flood Hazard Zones. La compilación recorre la capa por páginas con el filtro DFIRM_ID LIKE '72%' (Puerto Rico) y lee los campos FLD_ZONE, ZONE_SUBTY, SFHA_TF y STATIC_BFE. No se necesita clave.",
   "cadence": "FEMA indica que agrega datos nuevos y revisados de forma continua, y sus metadatos indican una frecuencia de actualización mensual. El observatorio conserva un corte de datos, descargado el 1 de octubre de 2026, y lo renueva solo cuando FPR reconstruye los datos (un nuevo corte de datos).",

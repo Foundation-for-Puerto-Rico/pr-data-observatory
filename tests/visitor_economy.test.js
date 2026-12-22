@@ -20,6 +20,13 @@ test('compact figures', () => {
   assert.strictEqual(V.compact(312292), '312 K');
   assert.strictEqual(V.compact(499.17, true), '$499.17');
   assert.strictEqual(V.compact(null), '—');
+  globalThis.I18N = { lang: 'es' };   // in Spanish, "B" would be read as "billones" (a million millions)
+  try {
+    assert.strictEqual(V.compact(7816819723, true), '$7,817 millones');
+    assert.strictEqual(V.compact(69200000, true), '$69.2 millones');
+    assert.strictEqual(V.compact(312292, true), '$312 mil');
+    assert.strictEqual(V.compact(5655095), '5.66 M', 'counts keep M: "5.66 M visitantes"');
+  } finally { delete globalThis.I18N; }
 });
 
 test('change, shares and the projection', () => {
@@ -146,6 +153,7 @@ test('the regional file: seven regions that add up to Puerto Rico, each with wha
     assert.strictEqual(G.ranked(R, String(y), 'spend').reduce((s, r) => s + r.share, 0).toFixed(6), '1.000000');
   }
   for (const c of R.categories) if (c !== 'TOTAL') assert.ok(G.BASIS[c] && V.CAT[c], c + ': a group on the page says what its split rests on');
+  assert.strictEqual(G.BASIS.HOTEL_NEND[1], 'a', 'the room counts of non-endorsed places are placeholders (docs/visitor-economy.md), so their split is an assumption, not model data');
   const cruise = G.parts(R, 'reg-capital', String(R.years[0])).find(p => p[0] === 'CRUISE');
   assert.strictEqual(cruise[1], 1, 'cruise passengers are all placed in the Metro region');
   for (const r of R.regions) assert.ok(r.d && r.at.length === 2 && r.municipios.length && r.plain && r.name, r.id);

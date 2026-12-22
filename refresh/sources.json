@@ -319,6 +319,16 @@
    ],
    "where": "ci"
   },
+  "sargassum": {
+   "how": "python sargassum.py --refresh (downloads the days missing from cache/sargassum/ and the last 14 again; docs/sargassum.md)",
+   "runs": [
+    "python sargassum.py --refresh"
+   ],
+   "files": [
+    "sargassum_series.json"
+   ],
+   "where": "ci"
+  },
   "spending": {
    "how": "python ogp_budget.py --refresh",
    "runs": [
@@ -2375,6 +2385,19 @@
    "unit": "fires",
    "review": "human",
    "note": "FIRMS adds detections every few hours, so the last 12 months move every day; a monthly rebuild keeps them current without a pull request a day. The yearly file of a finished year appears in the first months of the next. Needs the FIRMS_MAP_KEY secret for the last 12 months (docs/fires.md)."
+  },
+  {
+   "id": "noaa_sir",
+   "name": "NOAA CoastWatch Sargassum Inundation Risk (SIR), daily map",
+   "probe": {
+    "kind": "calendar",
+    "rule": "week"
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "sargassum",
+   "review": "human",
+   "note": "NOAA publishes a new map every day; a weekly rebuild keeps the latest map and the yearly counts current without a pull request a day. The build downloads only the days its cache does not have (cache/sargassum/, kept by the rebuild workflow)."
   },
   {
    "id": "ogp",

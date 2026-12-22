@@ -203,6 +203,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | NASA Black Marble VNP46A3 monthly night-time lights (LAADS DAAC) | every 30 days | — | automatic | after a person reviews it |
 | FCC Broadband Data Collection: fixed broadband availability, June release | every 30 days | — | automatic | after a person reviews it |
 | NASA FIRMS active fire detections (VIIRS on NOAA-20): yearly files and the last 12 months | every 30 days | — | automatic | after a person reviews it |
+| NOAA CoastWatch Sargassum Inundation Risk (SIR), daily map | every 7 days | — | automatic | after a person reviews it |
 | OGP budget data sheets (Sábana) | every 7 days | Mar, Apr, May, Jun, Jul | automatic | after a person reviews it |
 | Planning Board four-year investment program (PICA) | every 14 days | Jun, Jul, Aug, Sep | by hand (local) | after a person reviews it |
 | DTRH consumer price index of Puerto Rico | every 7 days | — | by hand (local) | after a person reviews it |

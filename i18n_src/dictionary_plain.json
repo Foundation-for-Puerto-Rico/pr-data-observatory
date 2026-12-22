@@ -3760,6 +3760,22 @@
   "en": "How many times a satellite saw a grass or brush fire burning in the area in the last 12 months.",
   "es": "Cuántas veces un satélite vio un fuego de pastos o maleza ardiendo en el área en los últimos 12 meses."
  },
+ "sargassum.sarg_days_high": {
+  "en": "How many days in the year NOAA's daily map put part of the area's coast at high risk of sargassum arriving.",
+  "es": "Cuántos días del año el mapa diario de NOAA puso parte de la costa del área en riesgo alto de que llegue sargazo."
+ },
+ "sargassum.sarg_share_high": {
+  "en": "Of the days NOAA published a map, the share on which part of the area's coast was at high risk of sargassum.",
+  "es": "De los días en que NOAA publicó un mapa, la proporción en que parte de la costa del área tuvo riesgo alto de sargazo."
+ },
+ "sargassum.sarg_days_mh": {
+  "en": "How many days in the year NOAA's daily map put part of the area's coast at medium or high risk of sargassum arriving.",
+  "es": "Cuántos días del año el mapa diario de NOAA puso parte de la costa del área en riesgo medio o alto de que llegue sargazo."
+ },
+ "sargassum.sarg_coast_mh_now": {
+  "en": "On NOAA's latest daily map, how much of the area's coast is at medium or high risk of sargassum arriving.",
+  "es": "En el mapa diario más reciente de NOAA, cuánta de la costa del área tiene riesgo medio o alto de que llegue sargazo."
+ },
  "methods.broadband": {
   "en": "Where homes and businesses can get fast internet at home, from what internet providers report to the FCC twice a year: how many places are served at 100/20 Mbps or more, underserved or unserved, and where fiber is available, for every barrio and municipio since 2023.",
   "es": "Dónde los hogares y negocios pueden tener internet rápido en casa, según lo que los proveedores informan a la FCC dos veces al año: cuántos lugares tienen servicio de 100/20 Mbps o más, servicio insuficiente o ninguno, y dónde hay fibra, para cada barrio y municipio desde 2023."
@@ -5347,5 +5363,9 @@
  "layers.ntm_stops": {
   "en": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
   "es": "Una capa del mapa con las paradas de guaguas y trolleys de los servicios municipales que no publican horarios, según las lista el National Transit Map."
+ },
+ "classes.sargassum_risk_levels": {
+  "en": "Which edition of the list “Sargassum inundation risk levels (NOAA SIR)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Niveles de riesgo de llegada de sargazo (NOAA SIR)» usa el observatorio, de dónde viene y qué archivos la contienen."
  }
 }
