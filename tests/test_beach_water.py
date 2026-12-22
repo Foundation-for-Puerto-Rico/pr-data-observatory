@@ -73,6 +73,9 @@ class Rules(unittest.TestCase):
     def test_a_year_with_no_number_says_nothing_about_the_value(self):
         feats, _, _ = run([("A", "2025-03-01", "Enterococcus", "10", "cfu/100mL"), ("A", "2022-03-01", "Enterococcus", "", "")])
         self.assertEqual(feats[0]["properties"]["by_year"][0], {"year": 2022, "results": 1, "unquantified": 1})
+        # the island history too: a year with no numeric result has no count above 70 (None), not 0 (review of PR 344)
+        _, notes, _ = run([("A", "2025-03-01", "Enterococcus", "10", "cfu/100mL"), ("A", "2022-03-01", "Enterococcus", "", "")])
+        self.assertEqual(notes["history"]["years"][0], {"year": 2022, "points": 1, "results": 1, "above": None, "unquantified": 1})
 
 
 class Published(unittest.TestCase):

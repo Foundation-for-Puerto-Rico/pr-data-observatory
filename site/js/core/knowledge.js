@@ -37,6 +37,7 @@
     { id: 'tourismsupply', label: { en: 'Tourism supply', es: 'Oferta turística' }, icon: 'attractions', page: 'tourism-supply.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy.visitor-economy' },
     { id: 'fedcivil', label: { en: 'Federal civil cases', es: 'Casos civiles federales' }, icon: 'gavel', page: 'federal-civil-cases.html', status: 'published', review: true, ai: true, reviewer: ['compliance'], updated: '2026-12', domain: 'communities' },
     { id: 'electricbill', label: { en: 'What we pay for electricity', es: '¿Qué pagamos por la luz?' }, icon: 'receipt_long', page: 'electricity-bill.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'infrastructure.energy' },
+    { id: 'cropsbyregion', label: { en: 'Crops by region', es: 'Cultivos por región' }, icon: 'table_view', page: 'crops-by-region.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy' },
   ];
   const TOPICS = { communities: { es: 'Comunidades', en: 'Communities' }, economy: { es: 'Economía', en: 'Economy' }, environment: { es: 'Ambiente y clima', en: 'Environment and climate' }, hazards: { es: 'Riesgos', en: 'Hazards' }, health: { es: 'Salud', en: 'Health' }, housing: { es: 'Vivienda', en: 'Housing' }, infrastructure: { es: 'Infraestructura y movilidad', en: 'Infrastructure and mobility' }, 'public-money': { es: 'Dinero público', en: 'Public money' } };
   const REVIEWER_NAMES = { compliance: { en: 'Compliance', es: 'Cumplimiento' }, leadership: { en: 'leadership', es: 'la dirección' } };
@@ -76,7 +77,7 @@
   }
 
   // Load the menu and footer after first paint.
-  const ITEMS_V = 37, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 38, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';

@@ -350,6 +350,7 @@
         "reliability",
         "labels_housing",
         "knowledge",
+        "charts",
         "chat"
       ],
       "scripts": [
@@ -363,6 +364,7 @@
         "core/legend.js",
         "icons.js",
         "core/knowledge.js",
+        "core/charts.js",
         "housing.js",
         "chatboot.js"
       ],
@@ -1793,12 +1795,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "health_conditions",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "core/units.js",
         "health_page.js",
         "health_deaths.js",
@@ -1867,6 +1871,33 @@
         "core/knowledge.js",
         "health_deaths.js",
         "ssi_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "cropsbyregion": {
+      "file": "crops-by-region.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "cropsbyregion",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
         "chatboot.js"
       ],
       "pick": [

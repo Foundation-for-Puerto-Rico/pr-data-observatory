@@ -15,7 +15,7 @@ test('every year of the point is in the pop-up, as the file has it', () => {
     assert.ok(p.by_year.length, p.name);
     assert.match(html, /Samples above 70, by year/);
     for (const y of p.by_year) assert.ok(html.includes(`${y.year}: ${y.above} of ${y.results}`), `${p.name} ${y.year}`);
-    assert.match(html, /A year with fewer samples was sampled less; it is not cleaner water\./);
+    assert.match(html, /A year with fewer samples was sampled less\. Fewer results above the value in that year do not show that the water was cleaner\./);
   }
 });
 
