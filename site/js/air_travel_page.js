@@ -95,7 +95,7 @@
     const s = D.monthly[S.ap], ap = D.airports.find(a => a.code === S.ap), where = ap ? apName(ap) : tr('Puerto Rico, every airport');
     const y12 = S.view === 'y12', k0 = y12 ? 11 : 0, months = D.months.slice(k0);
     const v = (a) => y12 ? months.map((_, j) => sum12(a, j + k0)) : a.slice(k0);
-    const series = [{ role: 'pr', values: v(s.in), name: tr('Arriving from outside Puerto Rico') }, { color: 'var(--ch-5)', values: v(s.out), name: tr('Leaving for outside Puerto Rico') }];
+    const series = [{ role: 'pr', values: v(s.in), name: tr('Arriving from outside Puerto Rico') }, { color: 'var(--ch-8)', values: v(s.out), name: tr('Leaving for outside Puerto Rico') }];
     if (s.island.some(x => x > 0)) series.push({ role: 'ref', values: v(s.island), name: tr('Flights within Puerto Rico') });
     chart('line', $('#atTrend'), { title: y12 ? tr('{where}: passengers in the 12 months to each month', { where }) : tr('{where}: passengers each month', { where }),
       aria: tr('Passengers arriving and leaving by air, {a} to {b}', { a: monthName(D.months[0]), b: monthName(D.latest) }), labels: months, series,
@@ -132,7 +132,7 @@
   function renderCargo() {
     const a = D.monthly.ALL, ci = full(byYear(D.months, a.cargo_in)), co = full(byYear(D.months, a.cargo_out)), years = ci.map(r => r.year), mlb = (v) => v / 1e6;
     chart('bar', $('#atCargo'), { title: tr('Freight and mail by air, millions of pounds, each full year'), aria: tr('Freight and mail by year'), labels: years.map(String),
-      series: [{ role: 'pr', values: ci.map(r => mlb(r.value)), name: tr('Arriving') }, { color: 'var(--ch-5)', values: co.map(r => mlb(r.value)), name: tr('Leaving') }], head: tr('Year'), format: (v) => fmt(v, 1), axis: (v) => fmt(v, 0) });
+      series: [{ role: 'pr', values: ci.map(r => mlb(r.value)), name: tr('Arriving') }, { color: 'var(--ch-8)', values: co.map(r => mlb(r.value)), name: tr('Leaving') }], head: tr('Year'), format: (v) => fmt(v, 1), axis: (v) => fmt(v, 0) });
     const k = years.length - 1;
     $('#atCargoRead').textContent = tr('In {y}, {i} million pounds of freight and mail arrived by air and {o} million left: about {t} metric tons both ways.', { y: years[k], i: fmt(mlb(ci[k].value), 0), o: fmt(mlb(co[k].value), 0), t: fmt((ci[k].value + co[k].value) * 0.45359237 / 1000, 0) });
   }

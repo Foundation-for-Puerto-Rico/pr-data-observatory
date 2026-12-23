@@ -111,7 +111,7 @@ class AskAi(unittest.TestCase):
         self.assertEqual(one, ask_ai.visitor_of("203.0.113.7"))
         self.assertNotEqual(one, ask_ai.visitor_of("203.0.113.8:50123"))
         self.assertEqual(ask_ai.visitor_of("[2001:db8::1]:443"), ask_ai.visitor_of("2001:db8::1"))
-        self.assertNotIn("203", one)
+        self.assertNotIn("203.0.113", one)   # the code is hex from a random salt: "203" alone can turn up by chance (about 1 run in 50)
 
     @mock.patch.dict(os.environ, ON)
     def test_a_count_that_cannot_be_kept_stops_the_question(self):
