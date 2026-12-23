@@ -74,13 +74,19 @@ const ProfRegion = (() => {
     return { v, L: L0, L0, y, chip: X.chip(L0, { y, exact: true }), r, o, prv, trend };
   }
 
+  /** The part of municipio i that is in the place, and the part that is in the rest of Puerto Rico. M: the place's municipios (indexes); w: their parts, for a
+      legislative district (a region's municipios are whole: 1 in the region, 0 in the rest). */
+  function weights(M, w) {
+    const part = new Map(M.map((i, k) => [i, w ? w[k] : 1]));
+    return { wIn: (i) => (part.has(i) ? part.get(i) : 1), wOut: (i) => 1 - (part.get(i) || 0) };
+  }
+
   const HOW = () => ({ sum: T('Sum of its municipios (exact)'), pool: T('Pooled: the sum of the parts over the sum of the base (exact)'), avg: T('Average of its municipios weighted by residents (estimate)'), 'avg-land': T('Average of its municipios weighted by land area (estimate)'),
     'sum-split': T('Sum of its municipios, a split municipio counted by its share of residents in the district (estimate)'), 'pool-split': T('Pooled, a split municipio counted by its share of residents in the district (estimate)') });
 
   function render(reg, ctx) {
     const { X, prIdx, P, dname, spark, lang } = ctx, name = reg.name[lang] || reg.name.en;
-    const dist = !!reg.w, part = new Map(dist ? reg.ids.map((g, k) => [X.geo.ids.indexOf(g), reg.w[k]]) : []);   // a legislative district: each municipio's share of residents in it
-    const wIn = (i) => (part.has(i) ? part.get(i) : 1), wOut = (i) => 1 - (part.get(i) || 0);
+    const dist = !!reg.w, { wIn, wOut } = weights(reg.ids.map(g => X.geo.ids.indexOf(g)), reg.w);   // reg.w: a legislative district's share of each municipio's residents
     const M = reg.ids.map(g => X.geo.ids.indexOf(g)).filter(i => i >= 0 && i < prIdx), inM = new Set(M), rest = X.geo.ids.slice(0, prIdx).map((_, i) => i).filter(i => wOut(i) > 0);
     const popAll = {}, popOf = (y) => popAll[y] !== undefined ? popAll[y] : (popAll[y] = { pop: X.V.population ? X.calc({ key: 'population', norm: 'value' }, X.resolve('population', y).y) : null, field: (i, f) => { const m = P.muni[X.geo.names[i]]; return m && m[f] != null ? m[f] : null; } });
     document.title = T(dist ? '{name} · District profile · PR Data Observatory' : '{name} · Regional profile · PR Data Observatory', { name });
@@ -103,13 +109,13 @@ const ProfRegion = (() => {
     const byDom = new Map(); rows.forEach(r => { r.dom = P.parent.get(P.domainOf.get(X.dictId(r.v.key))) || 'other'; if (!byDom.has(r.dom)) byDom.set(r.dom, []); byDom.get(r.dom).push(r); });
     const all = [...P.domains.map(d => d.id).filter(id => byDom.has(id)), ...[...byDom.keys()].filter(k => !P.domains.some(d => d.id === k))], order = P.complete ? all : all.slice(0, 1);
     const val = (x, L) => x ? `${esc(X.fmt(L, x.value))}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(L, x.moe))}</small>` : ''}` : '—';
-    const how = HOW();
+    const how = HOW(), cols = [[name, 1], [T('Rest of Puerto Rico'), 1], [T('Puerto Rico'), 1], [T('Trend')]];
     const cell = (r) => `<tr><th scope="row">${esc(T(r.v.label))}<small>${esc(r.chip)}</small></th><td class="num"><span class="rg-mark" title="${esc(how[r.r.how])}">${MARK[r.r.how]}</span> ${val(r.r, r.L0)}</td><td class="num">${val(r.o, r.L0)}</td><td class="num">${r.prv == null ? '—' : esc(X.fmt(r.L0, r.prv))}</td><td>${spark(r.trend, r.L0)}</td></tr>`;
     $('#pSections').innerHTML = order.map(id => {
       const rs = byDom.get(id), groups = new Map(); rs.forEach(r => { const g = r.v.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
       return `<section class="d-block pf-sec" id="dom-${esc(id)}" aria-labelledby="h-${esc(id)}"><h2 id="h-${esc(id)}">${esc(dname(id))} <small>${esc(Tn(rs.length, '{n} dataset', '{n} datasets'))}</small></h2>
-        <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('{field}: datasets for {name}, scrollable', { field: dname(id), name }))}"><table class="pt pf-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col" class="num">${esc(name)}</th><th scope="col" class="num">${esc(T('Rest of Puerto Rico'))}</th><th scope="col" class="num">${esc(T('Puerto Rico'))}</th><th scope="col">${esc(T('Trend'))}</th></tr></thead>
-        ${[...groups].map(([g, gr]) => `<tbody><tr class="pf-g"><th colspan="5" scope="colgroup">${esc(T(g))}</th></tr>${gr.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('{field}: datasets for {name}, scrollable', { field: dname(id), name }))}"><table class="pt pf-tbl">${ctx.head(cols)}
+        ${[...groups].map(([g, gr]) => `<tbody>${ctx.groupRow(g, cols)}${gr.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
     }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
     const left = X.list().length - made.length;
@@ -125,6 +131,6 @@ const ProfRegion = (() => {
     saveFile({ name: (reg.w ? `pr_district_profile_${reg.id}` : `pr_region_profile_${reg.id}`) + (ctx.year == null ? '' : '_' + ctx.year) + '.csv', rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { agg, POOL, CHANGE, LAND };
+  if (typeof module === 'object' && module.exports) module.exports = { agg, weights, POOL, CHANGE, LAND };
   return { agg, rowOf, render, csv, POOL };
 })();
