@@ -24,7 +24,7 @@
 {"id": "q23", "set": "first", "lang": "es", "q": "¿Dónde los jóvenes se están yendo?", "need": [["netmig_20_29_pct", "netmig_10_19_pct", "netmig_30_44_pct", "netmig_10_plus*"]], "order": "lowest"},
 {"id": "q24", "set": "first", "lang": "es", "q": "¿Dónde la luz tardó más en volver después de María?", "need": [["storm_months_back", "storm_low_light_pct"]], "order": "highest"},
 {"id": "q25", "set": "first", "lang": "es", "q": "Pobreza y diabetes por municipio", "need": [["poverty_pct", "acs_child_poverty_pct", "acs_senior_poverty_pct", "hh_income_under_25k_pct"], ["deaths_diabetes*"]]},
-{"id": "q26", "set": "first", "lang": "es", "q": "Zonas donde sube el mar y hay hoteles", "need": [["lySlr", "exp_slr_*", "exp_low_1ft_*"], ["lyPlaces", "accommodation_jobs", "tourism_places", "jobs_naics_72", "tourism_jobs"]]},
+{"id": "q26", "set": "first", "lang": "es", "q": "Zonas donde sube el mar y hay hoteles", "need": [["lySlr", "exp_slr_*", "exp_low_1ft_*"], ["lyPlaces", "accommodation_jobs", "lodging_places", "tourism_places", "jobs_naics_72", "tourism_jobs"]]},
 {"id": "q27", "set": "first", "lang": "es", "q": "Puentes malos y comunidades que se quedarían incomunicadas", "need": [["bridges_poor*", "lyBridges"], ["cut_*"]]},
 {"id": "q28", "set": "first", "lang": "es", "q": "Susceptibilidad a deslizamientos, no el costo de los daños", "need": [["lySlide", "ls_*"]], "not": ["nri_eal_landslide"]},
 {"id": "q29", "set": "first", "lang": "es", "q": "Escuelas cerradas", "need": [["lyClosedSchools", "sch_closed"]], "not": ["sch_open"]},
