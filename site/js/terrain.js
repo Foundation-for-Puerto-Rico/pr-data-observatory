@@ -209,3 +209,64 @@ function shedAt(ll) {
 }
 window.shedAt = shedAt; window.shedsOn = shedsOn; window.shedsOff = shedsOff;
 if (typeof module === 'object' && module.exports) module.exports = { marching, contourStep, sampleElevation, paintElevation };
+
+// ── Low spots where rain can pool (lowspots.py; docs/low-spots.md) ───────────
+// Closed depressions of the ground in the USGS 1 m lidar model: colored by their depth, or by the runoff that fills them to the rim (darker: it takes less).
+// The checked sinkholes of the northwest karst have a color of their own and no runoff figure: they drain underground.
+map.createPane('lowspots'); map.getPane('lowspots').style.zIndex = 357; map.getPane('lowspots').style.pointerEvents = 'none';   // over the soil layer (356)
+let lowLayer = null, lowData = null, lowP = null, lowMode = 'd';
+const LOW_SINK = '#C77700', LOW_NONE = '#9AA1AB', LOW_LINE = '#8A4FC9';   // one outline for every low spot: it shows on the light and the dark base map
+const LOW = {   // [upper limit, color]
+  d: [[1, '#D9C7EE'], [2, '#B08BDB'], [5, '#8A4FC9'], [Infinity, '#5E1FA0']],
+  mm: [[10, '#5E1FA0'], [50, '#8A4FC9'], [150, '#B08BDB'], [Infinity, '#D9C7EE']],
+};
+const lowColor = (p) => p.k ? LOW_SINK : p[lowMode] == null ? LOW_NONE : LOW[lowMode].find(([hi]) => p[lowMode] < hi)[1];
+const lowStyle = (f) => { const c = lowColor(f.properties); return { color: f.properties.k ? LOW_SINK : LOW_LINE, weight: 1, opacity: .9, fillColor: c, fillOpacity: .65 }; };
+function lowOpen() {
+  return lowP || (lowP = getJson('data/low_spots.geojson', T('low spots')).then((d) => {
+    lowData = d;
+    lowLayer = L.geoJSON(d, { pane: 'lowspots', renderer: L.canvas({ pane: 'lowspots' }), interactive: false, style: lowStyle, attribution: T('Low spots: USGS 3DEP lidar') });
+  }).catch(e => { lowP = null; throw e; }));
+}
+function lowLegend() {
+  const m = (v) => T('{v} m', { v: fmt(v, v % 1 ? 1 : 0) }), mm = (v) => T('{v} mm', { v: fmt(v, 0) }), r = LOW[lowMode], u = lowMode === 'd' ? m : mm, low = lowMode === 'd' ? lowData.min_depth_m : 0;
+  const row = (c, t) => `<div class="row"><span class="sw" style="background:${c}"></span>${esc(t)}</div>`;
+  const label = ([hi], i) => i === r.length - 1 ? T('{v} or more', { v: u(r[i - 1][0]) }) : i === 0 && !low ? T('Less than {v}', { v: u(hi) }) : T('{a} to {b}', { a: u(i ? r[i - 1][0] : low), b: u(hi) });
+  $('#lowLegend').innerHTML = `<div class="legend-title">${esc(T('Low spots where rain can pool'))}</div>`
+    + `<label class="row" for="lowProp">${esc(T('Color by'))} <select id="lowProp"><option value="d">${esc(T('Depth'))}</option><option value="mm">${esc(T('Runoff that fills it'))}</option></select></label>`
+    + r.map((x, i) => row(x[1], label(x, i))).join('')
+    + row(LOW_SINK, T('Sinkhole checked by USGS: drains underground'))
+    + (lowMode === 'mm' ? row(LOW_NONE, T('No figure: its land goes beyond what was studied')) : '')
+    + `<div class="note">${esc(lowMode === 'mm' ? T('Runoff is the rain that does not soak into the ground. Darker low spots fill with less.') : T('Depth from the bottom to the level where the water would spill over.'))} `
+    + `${esc(T('Seen from the shape of the ground alone: storm drains, culverts and pumps are not included. It is not a flood zone and not a forecast. Sinkholes were checked only in the northwest.'))}</div>`;
+  const s = $('#lowProp'); s.value = lowMode;
+  s.onchange = () => { lowMode = s.value; lowLayer.setStyle(lowStyle); lowLegend(); $('#lowProp').focus(); };
+}
+async function lowOn() {
+  await lowOpen();
+  if (!$('#lyLowSpots').checked) return;
+  lowLayer.addTo(map); lowLegend();
+}
+function lowOff() { if (lowLayer) map.removeLayer(lowLayer); }
+/** Is (x, y) in a polygon (its outline, less its holes)? */
+function lowIn(rings, x, y) {
+  let c = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [ax, ay] = r[i], [bx, by] = r[j];
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) c = !c;
+  }
+  return c;
+}
+/** The low spot under a point, for the map's pop-up: the smallest, as the file goes from large to small. */
+function lowAt(ll) {
+  if (!lowData) return [];
+  const x = ll.lng, y = ll.lat;
+  const f = lowData.features.findLast(({ geometry: g }) => (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(r => lowIn(r, x, y)));
+  if (!f) return [];
+  const p = f.properties, line = (a, b) => `<br>${esc(a)}: ${esc(b)}`;
+  return [`<div class="pop-sec"><b>${esc(p.k ? T('Sinkhole (checked by USGS)') : T('Low spot where rain can pool'))}</b>`
+    + line(T('Greatest depth'), T('{v} m', { v: fmt(p.d, 1) })) + line(T('Area'), T('{v} m²', { v: fmt(p.a, 0) })) + line(T('Water it can hold'), T('{v} m³', { v: fmt(p.v, 0) }))
+    + (p.mm == null ? '' : line(T('Runoff that fills it'), p.mm < 1 ? T('less than 1 mm from the land that drains to it') : T('about {v} mm from the land that drains to it', { v: fmt(p.mm, 0) })))
+    + `<br><small>${esc(p.k ? T('Water drains underground here, so no runoff figure is given.') : T('From the shape of the ground (USGS lidar, 2023-2025). A drain or a culvert may empty it.'))}</small></div>`];
+}
+window.lowOn = lowOn; window.lowOff = lowOff; window.lowAt = lowAt;

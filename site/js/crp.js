@@ -58,13 +58,18 @@
       const years = acs.windows.slice().sort((a,b)=>a-b);
       const first=years[0], last=years[years.length-1];
       const fmt = n=>n.toLocaleString(lang==='es'?'es-PR':'en-US',{minimumFractionDigits:1,maximumFractionDigits:2});
-      const cell = (v,m)=>Number.isFinite(v)?fmt(v)+'%'+(Number.isFinite(m)?' ± '+fmt(m):''):'—';
+      const weak = (v,m)=>Number.isFinite(v) && (v===100 ? !(m>0) : m>0 && m>Math.abs(v)/2);   // the rule of chat.js (chUnreliable, chWhole)
+      const tag = s=>`<small>${s}</small>`;
+      const cell = (v,m)=>Number.isFinite(v)?fmt(v)+'%'+(Number.isFinite(m)?' ± '+fmt(m):'')+(weak(v,m)?tag(t('poco confiable','unreliable')):''):'—';
+      const shared = Math.max(0,5-(last-first))/5;   // years the two periods share: the Census Bureau's test for overlapping estimates
+      const unclear = (d,a,b)=>!(a>=0 && b>=0) || Math.abs(d)<=Math.sqrt((1-shared)*(a*a+b*b));
       panel.innerHTML=`<h4>${t('Indicadores del barrio','Barrio indicators')}</h4>
         <label>${t('Barrio de referencia','Reference barrio')}<select>${codes.map(id=>`<option value="${esc(id)}">${esc(names.get(id)||id)}</option>`).join('')}</select></label>
         <p>${t('Los valores cubren el barrio completo. Se muestra por separado cada barrio que abarca más del 1% del polígono comunitario aproximado.','Values cover the entire barrio. Each barrio covering more than 1% of the approximate community outline is shown separately.')}</p>
         <div class="crp-scroll" tabindex="0"><table><caption>${t('Estimación ± margen de error disponible (puntos porcentuales)','Estimate ± available margin of error (percentage points)')}</caption>
         <thead><tr><th scope="col">${t('Indicador','Indicator')}</th><th scope="col">${first-4}–${first}</th><th scope="col">${last-4}–${last}</th><th scope="col">${t('Cambio','Change')} (pp)</th></tr></thead><tbody></tbody></table></div>
-        <p>${t('Fuente: Oficina del Censo de EE. UU., ACS de cinco años. Los períodos se solapan. Las diferencias son descriptivas. No establecen una línea base del plan ni miden el impacto del programa. — indica un dato ausente.','Source: U.S. Census Bureau, five-year ACS. The periods overlap. Differences are descriptive. They do not establish a plan baseline or measure program impact. — indicates missing data.')}</p>`;
+        <p>${t('Fuente: Oficina del Censo de EE. UU., ACS de cinco años. Los períodos se solapan. Las diferencias son descriptivas. No establecen una línea base del plan ni miden el impacto del programa. — indica un dato ausente.','Source: U.S. Census Bureau, five-year ACS. The periods overlap. Differences are descriptive. They do not establish a plan baseline or measure program impact. — indicates missing data.')}</p>
+        <p>${t('Poco confiable: el margen de error es mayor que la mitad del estimado, o el estimado es exactamente 100% sin margen. Sin cambio claro: la diferencia no supera el margen de error, al 90% de confianza.','Unreliable: the margin of error is larger than half the estimate, or the estimate is exactly 100% with no margin. No clear change: the difference is within the margin of error, at 90% confidence.')}</p>`;
       const selector=panel.querySelector('select');
       function draw() {
         const i=acs.geo.ids.indexOf(selector.value);
@@ -72,7 +77,8 @@
           const series=acs.vars.find(v=>v.key===k);
           const a=series?.years[first]?.[i], b=series?.years[last]?.[i];
           const delta=Number.isFinite(a)&&Number.isFinite(b)?Math.round((b-a)*100)/100:null;
-          return `<tr><th scope="row">${label}</th><td>${cell(a,series?.moe?.[first]?.[i])}</td><td>${cell(b,series?.moe?.[last]?.[i])}</td><td>${delta===null?'—':(delta>0?'+':'')+fmt(delta||0)}</td></tr>`;
+          const ma=series?.moe?.[first]?.[i], mb=series?.moe?.[last]?.[i];
+          return `<tr><th scope="row">${label}</th><td>${cell(a,ma)}</td><td>${cell(b,mb)}</td><td>${delta===null?'—':(delta>0?'+':'')+fmt(delta||0)+(unclear(delta,ma,mb)?tag(t('sin cambio claro','no clear change')):'')}</td></tr>`;
         }).join('');
       }
       selector.onchange=draw;
@@ -311,7 +317,7 @@
       list();
     }
     function showProfile(selected,ids,count) {
-      find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')} · ${selected.length} &nbsp; | &nbsp; ${t('Polígonos aproximados','Approximate boundaries')} · ${count} &nbsp; | &nbsp; ${t('Planes indexados','Indexed plans')} · ${ids.size}</p>`;
+      find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')}: ${selected.length} · ${t('Polígonos aproximados','Approximate boundaries')}: ${count} · ${t('Planes indexados','Indexed plans')}: ${ids.size}</p>`;
       if (selected.length===1) {
         const {c,g} = selected[0];
         find('crpProfile').innerHTML += `<h3>${esc(c.comunidad)} · ${esc(c.municipio)}</h3>

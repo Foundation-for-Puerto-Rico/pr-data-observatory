@@ -31,8 +31,8 @@ Francis added three things on 2026-12-02, and asked that nothing else of the mod
   the last flight, not where the trip began, and every passenger counts, visitor or resident.
 - **Endorsed lodging** is the Tourism Company's published room inventory: name, kind, municipio and rooms. No license is stated for it (`unstated`).
 - **Non-endorsed lodging** is FPR's own list, typed into a notebook of the model (table `dim_non_endorsed_hotels`, which no semantic model exposes). The file
-  in this repository was copied from that table on 2026-12-02 with the name and the municipio only. **Its room counts are not published:** in the model they
-  follow a mechanical pattern (24, 31, 38, 20, 27, 34, 41, 23...), so they are placeholders, not counts. One place ("Hotel Villas del Abey") has no municipio
+  in this repository was copied from that table on 2026-12-02 with the name and the municipio only. **Its room counts are not published.** Until
+  2026-12 they were placeholders; since then the model has a real count for 90 of the 109 places and leaves the other 19 blank (the model team, 2026-12-22). One place ("Hotel Villas del Abey") has no municipio
   in the list and is shown without one. To refresh the file, copy the table again, or add the table to the semantic model and read it there.
 
 The page adds only arithmetic the reader can check: each group's share, spending per overnight visitor per day (the year's
@@ -97,17 +97,17 @@ The automatic refresh is the unit `visitor_economy` of `refresh/sources.json`. T
 the data changed, it opens a pull request that waits for a person (`review: "human"`), because a new month changes the headline figures. To run it at any
 time: **Actions**, **Rebuild a data source**, **Run workflow**, unit `visitor_economy`.
 
-What it needs, and where each part stands (2026-12-02):
+What it needs, and where each part stands (2026-12-23):
 
 1. **An identity for the refresh.** Done: an app registration (service principal) in FPR's Microsoft Entra tenant, with no other permissions. Its secret
    is kept in FPR's Azure Key Vault and expires on 2027-12-02; renew it before then and update the GitHub secret.
-2. **Fabric tenant settings** (a Fabric administrator). Pending: allow service principals to use Fabric and Power BI public APIs, and allow the "Dataset
-   Execute Queries REST API", for the security group that holds the identity. Until then the identity signs in, but every query answers 404.
-3. **Access to the results only.** Share two semantic models with that group (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS". Do not
-   add it to the workspace, and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows (`gold_prtc_hotels`)
+2. **Fabric tenant settings** (a Fabric administrator). Done, confirmed on 2026-12-07: "Service principals can call Fabric public APIs" (Developer settings) and
+   "Semantic Model Execute Queries REST API" (Integration settings, once called "Dataset Execute Queries REST API") are on for the whole organization.
+3. **Access to the results only.** To confirm: the identity must be a member of the security group, because the group holds the permissions. Share two semantic models with that group (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS". Do not
+   add it to the workspace (the script asks for each model by its own address, `datasets/<id>/executeQueries`, which needs no workspace role), and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows (`gold_prtc_hotels`)
    is exposed in "VEP Final Output Model" for this reason. If a query fails because the models are Direct Lake, bind them to a fixed-identity connection
    so the identity needs no access to the lakehouse (this changes the live models: the workspace owner decides).
-4. **Secrets and variables in this repository** (**Settings**, **Secrets and variables**, **Actions**). Pending, a repository admin:
+4. **Secrets and variables in this repository** (**Settings**, **Secrets and variables**, **Actions**). Done:
    - Secrets: `FABRIC_TENANT_ID`, `FABRIC_CLIENT_ID`, `FABRIC_CLIENT_SECRET` (the value from the Key Vault; never in a file or a commit).
    - Variables: `FABRIC_WORKSPACE_ID`, `FABRIC_DATASET_ID` ("VEP Final Output Model") and, optional, `FABRIC_DATASET_AIR_ID` ("Passenger Data - BTS").
      Without the optional one, the air file is left as it is.
@@ -117,11 +117,14 @@ What it needs, and where each part stands (2026-12-02):
    inventory (`prtc_room_inventory`) follows it.
 6. **The capacity.** The Fabric capacity must be running when the refresh runs.
 
+The runs of December 9, 10 and 11, 2026 signed in, but every query answered 404. Two likely causes: the group had no members on December 7, and the script used
+the address `groups/<workspace>/datasets/<id>`, which also asks for access to the workspace (changed on 2026-12-23). A rebuild started by hand shows if both are solved.
+
 When Fabric cannot be read (no secrets yet, the tenant settings off, the capacity paused), the script keeps the published files and exits 0, so the page
 never goes blank. On GitHub Actions it says why as a warning on the run and in its summary, and the rebuild ends with "Nothing to publish". A 401, 403 or
-404 from Fabric adds a hint about steps 2 and 3.
+404 from Fabric adds a hint about steps 2 and 3, and the message carries Fabric's own error code.
 
-The first run after steps 2 and 4: start the rebuild by hand and read its summary. If it publishes, review the pull request against the model's "VE Output"
+The first run after step 3: start the rebuild by hand and read its summary. If it publishes, review the pull request against the model's "VE Output"
 report.
 
 ## Reading the figures
@@ -153,7 +156,7 @@ averages standing in for regional data until those are found. The page shows wha
 | Group | Split among the regions by | Basis |
 |---|---|---|
 | Hotels and endorsed lodging | Endorsed rooms (`gold_prtc_hotels`, latest inventory) | Model data |
-| Non-endorsed lodging | Room counts of the non-endorsed places (`dim_non_endorsed_hotels`): placeholders, not real counts | Assumption |
+| Non-endorsed lodging | Room counts of the non-endorsed places (`dim_non_endorsed_hotels`): real counts for 90 of 109, the other 19 blank | Model data |
 | Short-term rentals | Seasonal housing units, ACS 2020-2024 | Proxy |
 | With family or friends | Residents, ACS 2020-2024 | Proxy |
 | Cruise passengers in transit | All in the Metro region | Assumption |
@@ -164,7 +167,7 @@ averages standing in for regional data until those are found. The page shows wha
   without Mona and Desecheo). The measure behind a share (a region's rooms) is not published, and no room count of any place.
 - **How the file is made.** `python visitor_economy.py` reads `ve_regions_yoy` with the other tables. Until the semantic model carries that table, run the
   notebook's calculation outside Fabric and pass its rows: `python visitor_economy.py --regions-rows rows.json`. The outline needs `shapely`.
-- **Still missing by region.** Real room counts of the non-endorsed places; rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
+- **Still missing by region.** Room counts of 19 of the 109 non-endorsed places; rental nights by municipio; where visitors who stay with family or friends sleep; day visitors between regions; length of stay,
   room rates and the part of non-resident guests; cruise passengers by port. Each one replaces a proxy or an island average.
 - **The East has two sets of figures.** The East study has the official ones (the model team, 2026-12-22); the regional estimate is for comparing regions. The study (`ve_region_yoy`) has its own length of stay and non-resident share and counts day visitors. The regional
   estimate uses the island's averages. Spending is close in both; visitors are not. The page keeps the study inside section 4.

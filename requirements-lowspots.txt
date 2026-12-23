@@ -1,0 +1,8 @@
+# Only what lowspots.py needs, run by hand when USGS publishes new lidar; no scheduled job and no test uses it (docs/low-spots.md).
+lidar-rs==0.8.0   # GPL-3.0, used as a tool to compute the data; nothing of it is copied here or served by the site
+rasterio>=1.4,<2
+geopandas>=1,<2
+numpy>=2,<3
+shapely>=2.1,<3
+pyproj>=3.7,<4
+requests>=2.32

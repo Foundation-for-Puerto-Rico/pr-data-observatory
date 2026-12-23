@@ -799,8 +799,8 @@
       ]
      },
      "issued": "2026-12-22",
-     "modified": "2026-12-22",
-     "version": "1",
+     "modified": "2026-12-23",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -813,7 +813,49 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/beach_notices.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 8429,
+       "byteSize": 8963,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#beach_notices_history",
+     "@type": "dcat:Dataset",
+     "identifier": "beach_notices_history",
+     "title": {
+      "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names",
+      "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra"
+     },
+     "description": {
+      "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names. 419 records and 9 fields.",
+      "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra. 419 registros y 9 campos."
+     },
+     "keyword": {
+      "en": [
+       "Environment and climate",
+       "Visitor economy"
+      ],
+      "es": [
+       "Ambiente y clima",
+       "Economía del visitante"
+      ]
+     },
+     "issued": "2026-12-23",
+     "modified": "2026-12-23",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-drna_beach_notices"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/beach_notices_history.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 84489,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -5834,6 +5876,48 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#low_spots",
+     "@type": "dcat:Dataset",
+     "identifier": "low_spots",
+     "title": {
+      "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar)",
+      "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP)"
+     },
+     "description": {
+      "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar). 36,617 records and 5 fields.",
+      "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP). 36,617 registros y 5 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Land and protected areas"
+      ],
+      "es": [
+       "Riesgos",
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-23",
+     "modified": "2026-12-23",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_pr_sinkholes"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/low_spots.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 16949609,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#medicare_series",
      "@type": "dcat:Dataset",
      "identifier": "medicare_series",
@@ -10447,8 +10531,8 @@
       "es": "Pasajeros aéreos que llegan a Puerto Rico por mes, aeropuerto y aeropuerto de origen, de 2014 a 2026 (BTS T-100)"
      },
      "description": {
-      "en": "Air passengers arriving in Puerto Rico by month, airport and origin airport, 2014 to 2026 (BTS T-100). 6,143 records and 4 fields.",
-      "es": "Pasajeros aéreos que llegan a Puerto Rico por mes, aeropuerto y aeropuerto de origen, de 2014 a 2026 (BTS T-100). 6,143 registros y 4 campos."
+      "en": "Air passengers arriving in Puerto Rico by month, airport and origin airport, 2014 to 2026 (BTS T-100). 6,183 records and 4 fields.",
+      "es": "Pasajeros aéreos que llegan a Puerto Rico por mes, aeropuerto y aeropuerto de origen, de 2014 a 2026 (BTS T-100). 6,183 registros y 4 campos."
      },
      "keyword": {
       "en": [
@@ -10459,8 +10543,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-02",
-     "version": "1",
+     "modified": "2026-12-23",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10474,7 +10558,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/visitor_air.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 73032,
+       "byteSize": 73523,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10500,8 +10584,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-02",
-     "version": "3",
+     "modified": "2026-12-23",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10514,7 +10598,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/visitor_economy.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 11383,
+       "byteSize": 11367,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10540,8 +10624,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-02",
-     "version": "1",
+     "modified": "2026-12-23",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10581,8 +10665,8 @@
       ]
      },
      "issued": "2026-12-03",
-     "modified": "2026-12-03",
-     "version": "1",
+     "modified": "2026-12-23",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10596,7 +10680,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/visitor_regions.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 36641,
+       "byteSize": 36628,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -14756,6 +14840,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — 3D Elevation Program (3DEP), 1-meter digital elevation model from lidar (Puerto Rico, 2023-2025 flights)"
+   },
+   "publisherName": "US Geological Survey (USGS), National Geospatial Program",
+   "page": "https://www.usgs.gov/3d-elevation-program",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_comcat",
    "@type": "prov:Entity",
    "title": {
@@ -14843,6 +14943,22 @@
     "@type": "dcterms:RightsStatement",
     "label": {
      "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_pr_sinkholes",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — Lidar-derived closed depressions in the karst of northwest Puerto Rico (Doctor, Smith and Cox)"
+   },
+   "publisherName": "US Geological Survey (USGS), Florence Bascom Geoscience Center",
+   "page": "https://doi.org/10.5066/P9FEGQZG",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; the data release states CC0 1.0"
     },
     "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
    }

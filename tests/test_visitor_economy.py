@@ -281,6 +281,23 @@ class Limits(unittest.TestCase):
         with self.assertRaises(ValueError):
             read("fact_hotel_rates_raw")
 
+    def test_the_service_principal_asks_for_the_model_not_the_workspace(self):
+        import io, urllib.error
+        env = {"FABRIC_WORKSPACE_ID": "w", "FABRIC_DATASET_ID": "d", "FABRIC_DATASET_AIR_ID": "a"}
+        asked = []
+
+        def refuse(req, timeout=None):
+            asked.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b'{"error": {"code": "PowerBIEntityNotFound", "message": "private"}}'))
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(V, "_token", return_value="t"), mock.patch("urllib.request.urlopen", refuse):
+            read = V.make_reader()
+            for table in ("lodging_model_yoy", "air_arrivals"):
+                with self.assertRaises(V.Unreachable) as e:
+                    read(table)
+                self.assertIn("HTTP Error 404: Not Found (PowerBIEntityNotFound)", str(e.exception), "the log names Fabric's error code")
+                self.assertNotIn("private", str(e.exception), "and nothing else of the answer")
+        self.assertEqual(asked, [V.API + "/datasets/d/executeQueries", V.API + "/datasets/a/executeQueries"], "the identity has no role in the workspace")
+
     def test_no_sign_in_keeps_the_file(self):
         before = FILE.read_bytes()
         with mock.patch.dict(os.environ, {}, clear=True), mock.patch("shutil.which", return_value=None):

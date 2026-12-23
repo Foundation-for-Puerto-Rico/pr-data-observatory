@@ -10,7 +10,7 @@ on:
       unit:
         description: "What to rebuild"
         type: choice
-        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, sargassum, broadband, spending, oz, critical_habitat, dams, tide_gauges, air_quality, eia923, scorecard, nps_visits, ntm_stops, antenna_towers, wind_turbines, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy, assisted_housing, program_areas, fema_homes]
+        options: [medicare, infrastructure, environment, health, gateways, facilities, lihtc, nonprofits, conditions, community, landslide, heat, vegetation, buildings, night_heat, reservoirs, nightlights, fires, sargassum, broadband, spending, oz, critical_habitat, dams, tide_gauges, air_quality, eia923, scorecard, nps_visits, ntm_stops, antenna_towers, wind_turbines, transit_links, traffic, crashes, energy, inventories, credit, drought, visitor_economy, assisted_housing, program_areas, fema_homes, beachnotices]
       sources:
         description: "The sources with a new release, comma-separated (they decide whether a person must review)"
         type: string
@@ -89,6 +89,13 @@ jobs:
           path: cache/sargassum
           key: sargassum-${{ github.run_id }}
           restore-keys: sargassum-
+      - name: DRNA's beach notices already read (so a run asks DRNA only for the first pages of its list and the notices that are new)
+        if: inputs.unit == 'beachnotices'
+        uses: actions/cache@v4
+        with:
+          path: cache/beachnotices
+          key: beachnotices-${{ github.run_id }}
+          restore-keys: beachnotices-
       - name: The 3D view's building tiles from Overture (Puerto Rico, zooms 13-14; a new release replaces them)
         if: inputs.unit == 'buildings'
         uses: actions/cache@v4

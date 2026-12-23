@@ -19,7 +19,7 @@ model keeps up to date:
 ``site/data/visitor_lodging.json``  the Puerto Rico Tourism Company's room
     inventory (endorsed lodging: name, kind, municipio, rooms) and FPR's
     list of non-endorsed lodging (``visitor_lodging_non_endorsed.csv``:
-    name and municipio; the model has no room count for them).
+    name and municipio; its room counts are not published).
 
 What it reads, and what it never reads
 --------------------------------------
@@ -204,6 +204,17 @@ def _token():
         raise Unreachable('sign-in failed: %s' % e)
 
 
+def _why(e):
+    """An HTTP error with Fabric's own error code (for example
+    PowerBIEntityNotFound), and nothing else of the answer: run logs are
+    public."""
+    try:
+        code = json.loads(e.read())['error']['code']
+        return '%s (%s)' % (e, re.sub(r'[^A-Za-z_]', '', code)[:60])
+    except (AttributeError, KeyError, TypeError, ValueError, OSError):
+        return str(e)
+
+
 def _rows(payload):
     rows = payload['results'][0]['tables'][0].get('rows', [])
     return [{k.split('[')[-1].rstrip(']'): v for k, v in r.items()}
@@ -223,13 +234,18 @@ def make_reader():
         raise Unreachable('no service principal in the environment and no '
                           'Fabric CLI')
 
+    # The service principal has access to the semantic models only, not to
+    # the workspace, and the address with groups/<workspace> asks for both.
+    where = ('datasets/%s/executeQueries' if token else
+             'groups/' + ws + '/datasets/%s/executeQueries')
+
     def read(table):
-        path = 'groups/%s/datasets/%s/executeQueries' % (ws, ds)
+        path = where % ds
         if table in QUERIES:
             other = os.environ.get(QUERIES[table][0])
             if not other:
                 raise Unreachable('%s is not set' % QUERIES[table][0])
-            path = 'groups/%s/datasets/%s/executeQueries' % (ws, other)
+            path = where % other
             dax = QUERIES[table][1]
         elif table not in ALLOWED:
             raise ValueError('table not in the allowed list: %s' % table)
@@ -251,7 +267,7 @@ def make_reader():
                 with urllib.request.urlopen(req, timeout=120) as r:
                     return _rows(json.load(r))
             except (urllib.error.URLError, KeyError, ValueError) as e:
-                raise Unreachable('%s: %s' % (table, e))
+                raise Unreachable('%s: %s' % (table, _why(e)))
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False,
                                          encoding='utf-8') as f:
             f.write(body)
@@ -279,10 +295,11 @@ def tell(msg, level='warning'):
     if not os.environ.get('GITHUB_ACTIONS'):
         return
     if 'sign-in failed' not in msg and re.search(r'HTTP Error 40[134]', msg):
-        msg += (' (Fabric refused the identity: are the tenant settings for '
-                'service principals and the Execute Queries REST API on for '
-                'its group, and does the group have Read and Build on the '
-                'semantic model? docs/visitor-economy.md)')
+        msg += (' (Fabric refused the identity: is it a member of its security '
+                'group, does the group have Read and Build on the semantic '
+                'model, and are the tenant settings for service principals '
+                'and the Execute Queries REST API on? '
+                'docs/visitor-economy.md)')
     print('::%s title=Visitor economy::%s' % (level, msg))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
