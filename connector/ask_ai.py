@@ -1,6 +1,6 @@
 """The model step of "Ask the observatory": a question in, ids of map layers and datasets out (docs/ask-ai.md).
 
-The model (Claude, served by Microsoft Foundry) reads the question and the list of what the map can show, and returns ids from that list. It never sees or writes a
+The model (Claude, through Anthropic's API or Microsoft Foundry) reads the question and the list of what the map can show, and returns ids from that list. It never sees or writes a
 figure: the page computes them. Every id is checked against the list here, and no text the model writes goes back to the page.
 
 Off unless ASK_AI_ENABLED is "1" and every other setting is present. Whatever fails (a limit reached, a time-out, a refusal, an unreadable answer) gives an error
@@ -8,32 +8,39 @@ status, and the page answers with its own rules. A question is never logged or s
 """
 
 import datetime as dt
+import hashlib
 import json
 import logging
 import os
 import pathlib
+import re
+import secrets
 import time
 
 HERE = pathlib.Path(__file__).parent
 MAX_CHARS = 400          # the length of the chat's box (site/js/chat.js)
 MAX_LAYERS, MAX_DATASETS = 3, 2
 PER_MINUTE = 10          # questions from one visitor in a minute, on one instance
+VISITOR_CAP = 40         # questions from one visitor in a day, on one instance: one person cannot use up the day
 DAILY_CAP = 120          # questions a day for the whole site, unless ASK_AI_DAILY_CAP says otherwise
 TIMEOUT = 8              # seconds
-REQUIRED = ("ANTHROPIC_FOUNDRY_RESOURCE", "ANTHROPIC_FOUNDRY_API_KEY", "ASK_AI_COUNTER_URL")
+FOUNDRY = ("ANTHROPIC_FOUNDRY_RESOURCE", "ANTHROPIC_FOUNDRY_API_KEY")
 
 NULLABLE = {"anyOf": [{"type": "string"}, {"type": "null"}]}
 IDS = {"type": "array", "items": {"type": "string"}}
 FIELDS = {"layers": IDS, "datasets": IDS, "place": NULLABLE, "order": NULLABLE, "missing": NULLABLE}
 SCHEMA = {"type": "object", "properties": FIELDS, "required": list(FIELDS), "additionalProperties": False}
 
-_recent = {}   # visitor address -> times of the last minute; in memory only
+_recent = {}   # visitor -> times of the last minute; in memory only
+_today = {"day": None, "n": {}}   # visitor -> questions answered today; in memory only
+_salt = secrets.token_bytes(16)   # new each time the function starts, so that the code of an address means nothing elsewhere
 _catalog = None
 _client = None
 
 
 def enabled():
-    return os.environ.get("ASK_AI_ENABLED") == "1" and all(os.environ.get(k) for k in REQUIRED)
+    has = os.environ.get
+    return has("ASK_AI_ENABLED") == "1" and bool(has("ASK_AI_COUNTER_URL")) and bool(has("ANTHROPIC_API_KEY") or all(has(k) for k in FOUNDRY))
 
 
 def catalog():
@@ -45,6 +52,27 @@ def catalog():
         ids = lambda block: {line.split(" | ")[0] for line in block.splitlines() if " | " in line}
         _catalog = ((HERE / "ask_ai_prompt.md").read_text(encoding="utf-8") + "\n" + text, ids(layers), ids(datasets))
     return _catalog
+
+
+def visitor_of(forwarded):
+    """A code for the address in X-Forwarded-For, never the address. Azure writes "address:port", and the port changes with each connection."""
+    first = (forwarded or "").split(",")[0].strip()
+    ip = re.sub(r"^\[(.+)\](?::\d+)?$|^([\d.]+):\d+$", lambda m: m.group(1) or m.group(2), first)
+    return hashlib.blake2b(ip.encode(), key=_salt, digest_size=12).hexdigest()
+
+
+def today():
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date().isoformat()   # Puerto Rico's day
+
+
+def used_today(visitor, add=0):
+    """The questions of this visitor today, after adding `add`."""
+    if _today["day"] != today():
+        _today.update(day=today(), n={})
+    n = _today["n"].get(visitor, 0) + add
+    if add:
+        _today["n"][visitor] = n
+    return n
 
 
 def too_fast(visitor, now=None):
@@ -65,7 +93,7 @@ def take_one(cap, table=None):
     from azure.data.tables import TableClient, UpdateMode
 
     table = table or TableClient.from_table_url(os.environ["ASK_AI_COUNTER_URL"], retry_total=1, connection_timeout=2, read_timeout=2)
-    day = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=4)).date().isoformat()   # Puerto Rico's day
+    day = today()
     for _ in range(5):   # another instance may count at the same moment: read again
         try:
             row = table.get_entity("ask", day)
@@ -93,14 +121,17 @@ def ask_model(question):
     global _client
     import anthropic   # here, not at the top: the connector at /api/mcp shares this process and does not need it
 
+    key = os.environ.get("ANTHROPIC_API_KEY")
     if _client is None:
-        _client = anthropic.AnthropicFoundry(resource=os.environ["ANTHROPIC_FOUNDRY_RESOURCE"], api_key=os.environ["ANTHROPIC_FOUNDRY_API_KEY"],
-                                             timeout=TIMEOUT, max_retries=0)
+        limits = {"timeout": TIMEOUT, "max_retries": 0}
+        _client = anthropic.Anthropic(api_key=key, **limits) if key else anthropic.AnthropicFoundry(
+            resource=os.environ["ANTHROPIC_FOUNDRY_RESOURCE"], api_key=os.environ["ANTHROPIC_FOUNDRY_API_KEY"], **limits)
+    where = {"inference_geo": "us"} if key else {}   # processed in the United States; in Foundry the type of deployment decides it
     m = _client.messages.create(
         model=os.environ.get("ASK_AI_DEPLOYMENT") or "claude-haiku-5-5", max_tokens=2000,
         system=[{"type": "text", "text": catalog()[0], "cache_control": {"type": "ephemeral"}}],   # the list, reused for 5 minutes: it then costs a tenth and is outside the quota
         output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-        messages=[{"role": "user", "content": question}])
+        messages=[{"role": "user", "content": question}], **where)
     if m.stop_reason != "end_turn":
         raise ValueError("stopped: %s" % m.stop_reason)
     return json.loads("".join(b.text for b in m.content if b.type == "text"))
@@ -130,9 +161,12 @@ def handle(raw, visitor=""):
         return 400, {"error": "question"}
     if too_fast(visitor):
         return 429, {"error": "pace"}
+    if used_today(visitor) >= VISITOR_CAP:
+        return 429, {"error": "visitor"}
     try:
         if not take_one(int(os.environ.get("ASK_AI_DAILY_CAP") or DAILY_CAP)):
             return 429, {"error": "cap"}
+        used_today(visitor, add=1)
         return 200, clean(ask_model(q))
     except Exception as e:   # the kind of error only: its message can carry the question
         logging.warning("ask: %s", type(e).__name__)

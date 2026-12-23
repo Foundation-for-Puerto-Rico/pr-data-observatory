@@ -183,7 +183,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/women_labor.css?v=5">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=63" data-page="women"></script>
 </head>
@@ -319,7 +319,7 @@ def build():
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
 <script src="js/women_labor.js?v=10"></script>
-<script src="js/chatboot.js?v=71"></script>
+<script src="js/chatboot.js?v=126"></script>
 </body>
 </html>
 """
