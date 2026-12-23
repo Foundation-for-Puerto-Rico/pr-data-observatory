@@ -1951,12 +1951,15 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "visitor_economy",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/text.js",
+        "core/charts.js",
         "visitor_economy.js",
         "visitor_places.js",
         "chatboot.js"

@@ -164,36 +164,17 @@
     const tr = D.trend, base = tr.base, act = tr.actual;
     const pv = project(base[0], base[1], S.gv, tr.to), ps = project(base[0], base[2], S.gs, tr.to);
     const rows = act.map(r => ({ y: r[0], v: r[1], s: r[2], p: false })).concat([{ y: base[0], v: base[1], s: base[2], p: true }], pv.map((r, i) => ({ y: r[0], v: r[1], s: ps[i][1], p: true })));
-    const W = 900, L = 66, R = 70, T0 = 30, H = 340, n = rows.length, cw = (W - L - R) / n, floor = T0 + H, kA = act.length - 1;
+    const n = rows.length, kP = rows.findIndex(r => r.p), labels = rows.map(r => String(r.y));
     const maxV = Math.max(...tr.growth_visitors.map(g => base[1] * Math.pow(1 + g, tr.to - base[0]))), maxS = Math.max(...tr.growth_spend.map(g => base[2] * Math.pow(1 + g, tr.to - base[0])));
-    const av = axis(maxV * 1.8), as = axis(maxS);   // the axes fit the highest growth option, so they do not jump when a rate is chosen; the bars keep the lower half, under the line, as in the report
-    const x = (i) => L + cw * (i + .5), yv = (v) => T0 + H * (1 - v / av.top), ys = (v) => T0 + H * (1 - v / as.top);
-    const ticks = (a) => { const o = []; for (let t = 0; t <= a.top + 1e-6; t += a.step) o.push(t); return o; };
-    const mil = (v, d) => nf(v / 1e6, d) + 'M', bil = (v, d) => '$' + nf(v / 1e9, d) + (loc() === 'es-PR' ? '' : 'B'), dec = (a, u) => a.step % u ? 1 : 0;
-    const bw = Math.min(34, cw * .68);
-    const bar = (r, i) => {
-      const yy = yv(r.v), h = floor - yy, rr = Math.min(4, h), inside = h >= 24;
-      return `<path class="vt-bar${r.p ? ' proj' : ''}" d="M${(x(i) - bw / 2).toFixed(1)},${floor}v${-(h - rr).toFixed(1)}q0,${-rr},${rr},${-rr}h${(bw - 2 * rr).toFixed(1)}q${rr},0,${rr},${rr}v${(h - rr).toFixed(1)}z"/>` +
-        `<text class="vt-bl${r.p ? ' proj' : ''}${inside ? '' : ' out'}" x="${x(i).toFixed(1)}" y="${(inside ? yy + 16 : yy - 5).toFixed(1)}" text-anchor="middle">${mil(r.v, 1)}</text>`;
-    };
-    const segs = curve(rows.map((r, i) => [x(i), ys(r.s)])), path = (a) => a.length ? a[0].m + a.map(s => s.c).join('') : '';
-    const name = { v: T('Non-Resident Overnight Visitors'), vp: T('Non-Resident Overnight Visitors (Projection)'), s: T('Non-Resident Visitor Spending'), sp: T('Non-Resident Visitor Spending (Projection)') };
-    const tip = (r) => `<b>${r.y}</b><span>${r.p ? name.vp : name.v}<i>${nf(r.v)}</i></span><span>${r.p ? name.sp : name.s}<i>${compact(r.s, true)}</i></span>`;
-    const kP = rows.findIndex(r => r.p), mid = T0 + H / 2;
-    const dip = (i) => i > 0 && i < n - 1 && rows[i].s < rows[i - 1].s * .8 && rows[i].s < rows[i + 1].s * .8;   // a sharp low point: its label goes under it, clear of the line
-    $('#veTrend').innerHTML = `<svg viewBox="0 0 ${W} ${floor + 34}" role="img" aria-label="${esc(T('PR Visitor Economy - Overnight Visitor Arrivals & Spend') + '. ' + T('Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2014-2025 with Projections through 2030'))}">
-      <rect class="vt-band" x="${(L + cw * kP).toFixed(1)}" y="${T0 - 14}" width="${(cw * (n - kP)).toFixed(1)}" height="${H + 14}" rx="6"/>
-      ${ticks(av).map(t => `<line class="vt-grid" x1="${L}" x2="${W - R}" y1="${yv(t).toFixed(1)}" y2="${yv(t).toFixed(1)}"/><text class="vt-tick vis" x="${L - 8}" y="${(yv(t) + 4).toFixed(1)}" text-anchor="end">${mil(t, dec(av, 1e6))}</text>`).join('')}
-      ${ticks(as).map(t => `<text class="vt-tick sp" x="${W - R + 8}" y="${(ys(t) + 4).toFixed(1)}">${bil(t, dec(as, 1e9))}</text>`).join('')}
-      <text class="vt-axis vis" transform="translate(15 ${mid}) rotate(-90)" text-anchor="middle">${esc(T('Overnight Visitor Arrivals (Millions)'))}</text>
-      <text class="vt-axis sp" transform="translate(${W - 10} ${mid}) rotate(-90)" text-anchor="middle">${esc(T('Non-Resident Visitor Spend ($Billions)'))}</text>
-      ${rows.map(bar).join('')}<line class="vt-base" x1="${L}" x2="${W - R}" y1="${floor}" y2="${floor}"/>
-      <path class="vt-ln" d="${path(segs.slice(0, kA))}"/><path class="vt-ln proj" d="${path(segs.slice(kA))}"/>
-      ${rows.map((r, i) => `<circle class="vt-pt" cx="${x(i).toFixed(1)}" cy="${ys(r.s).toFixed(1)}" r="4.5"/><text class="vt-ll" x="${x(i).toFixed(1)}" y="${(ys(r.s) + (dip(i) ? 21 : -11)).toFixed(1)}" text-anchor="middle">${bil(r.s, 1)}</text>`).join('')}
-      ${rows.map((r, i) => `<text class="vt-year" x="${x(i).toFixed(1)}" y="${floor + 20}" text-anchor="middle">${r.y}</text>`).join('')}
-      ${rows.map((r, i) => `<rect class="hit" tabindex="0" x="${(L + cw * i).toFixed(1)}" y="${T0 - 14}" width="${cw.toFixed(1)}" height="${H + 14}" data-tip="${esc(tip(r))}"><title>${r.y}: ${nf(r.v)}; ${compact(r.s, true)}</title></rect>`).join('')}
-    </svg>`;
-    if (!S.seen) { S.seen = true; const box = $('#veTrend'); box.scrollLeft = box.scrollWidth; }   // on a narrow screen the chart scrolls sideways: it opens on the present and the projection
+    const mil = (v, d) => nf(v / 1e6, d) + 'M', bil = (v, d) => '$' + nf(v / 1e9, d) + (loc() === 'es-PR' ? '' : 'B');
+    const name = { v: T('Non-Resident Overnight Visitors'), s: T('Non-Resident Visitor Spending') };
+    // two charts over the same years, each on its own scale (Francis, 23 Dec 2026), instead of the report's one chart with two axes; the shared charts
+    // (js/core/charts.js) shade and label the projection. Their scales fit the highest growth option, so they do not jump when a rate is chosen.
+    const common = { labels, from: kP, projected: T('Projection'), table: false, height: 220, tick: (l, k) => n < 14 || k % 2 === (n - 1) % 2 };
+    Core.charts.bar($('#veTrendV'), { ...common, title: T('Overnight Visitor Arrivals (Millions)'), aria: name.v, domain: [0, axis(maxV).top],
+      series: [{ name: name.v, values: rows.map(r => r.v), color: 'var(--vt-bar)' }], format: (v) => (v == null ? '—' : nf(v)), axis: (v) => (v ? mil(v, v % 1e6 ? 1 : 0) : '0') });
+    Core.charts.line($('#veTrendS'), { ...common, title: T('Non-Resident Visitor Spend ($Billions)'), aria: name.s, domain: [0, axis(maxS).top],
+      series: [{ name: name.s, values: rows.map(r => r.s), color: 'var(--vt-line)' }], format: (v) => (v == null ? '—' : compact(v, true)), axis: (v) => (v ? bil(v, v % 1e9 ? 1 : 0) : '0') });
     const last = rows[n - 1], b = rows.find(r => r.y === base[0]);
     $('#veTrendRead').textContent = T('With visitors growing {gv} a year and spending {gs} a year after {y0}, {y1} would have {v} visitors and {s} in spending. In {y0} the model has {v0} and {s0}.',
       { gv: pct(S.gv, 0), gs: pct(S.gs, 0), y0: base[0], y1: last.y, v: compact(last.v), s: compact(last.s, true), v0: compact(b.v), s0: compact(b.s, true) });
@@ -281,13 +262,13 @@
       <thead><tr><th scope="col">${esc(T('What visitors spend on'))}</th><th scope="col" class="num">${esc(T('Workers'))}</th><th scope="col">${esc(T('Share of the workers'))}</th><th scope="col" class="num">${esc(T('Spending'))}</th><th scope="col">${esc(T('Share of the spending'))}</th><th scope="col" class="num">${esc(T('Of each dollar, paid to workers'))}</th><th scope="col" class="num">${esc(T('Sales for each worker'))}</th></tr></thead><tbody>${
       cats.map(c => `<tr><th scope="row">${esc(T(c.name))}<small>${esc(T(c.industries))}</small></th><td class="num"><b>${nf(c.jobs[k])}</b></td><td class="barc">${hb(c.jobs[k] / tj, 've-ci', `<b>${T(c.name)}</b><span>${T('Workers')}<i>${nf(c.jobs[k])}</i></span>`)}</td>
         <td class="num">${compact(c.spend[k], true)}</td><td class="barc">${hb(c.spend[k] / ts, 've-cs', `<b>${T(c.name)}</b><span>${T('Spending')}<i>${compact(c.spend[k], true)}</i></span>`)}</td><td class="num">${pct(c.labor_share)}</td><td class="num">$${nf(c.sales_per_worker)}</td></tr>`).join('')}</tbody></table>`;
-    const types = [...new Set(J.multipliers.map(m => m.type))], W = 720, L = 290, R = 50, rowH = 46, H = 34 + rowH * types.length + 26, ax = niceTop(Math.max(...J.multipliers.map(m => m.jobs))), x = (v) => L + (W - L - R) * v / ax.top;
-    const lab = { 'Type I': 'With the suppliers of those businesses', 'Type SAM': 'With suppliers and what workers spend' };
-    let tk = ''; for (let t = 0; t <= ax.top + 1; t += ax.step) tk += `<line class="grid" stroke="var(--ws-n-line2)" x1="${x(t)}" x2="${x(t)}" y1="24" y2="${H - 24}"/><text class="tick" x="${x(t)}" y="${H - 8}" text-anchor="middle">${t ? compact(t) : '0'}</text>`;
-    $('#veMult').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Workers supported when the suppliers and the spending of workers are counted: low, central and high estimates'))}">${tk}
-      <line class="ref" x1="${x(s.total[k])}" x2="${x(s.total[k])}" y1="14" y2="${H - 24}"/><text class="tick" x="${x(s.total[k])}" y="11" text-anchor="middle">${esc(T('Direct: {n}', { n: nf(s.total[k]) }))}</text>
-      ${types.map((t, i) => { const m = J.multipliers.filter(q => q.type === t), g = (c) => m.find(q => q.case === c) || m[0], lo = g('Low'), mid = g('Central'), hi = g('High'), yy = 34 + rowH * i + rowH / 2;
-        return `<text class="lab" x="${L - 12}" y="${yy + 4}" text-anchor="end">${esc(T(lab[t] || t))}</text><line class="rl" x1="${x(lo.jobs)}" x2="${x(hi.jobs)}" y1="${yy}" y2="${yy}"/><circle class="rd" cx="${x(mid.jobs)}" cy="${yy}" r="7" tabindex="0" data-tip="${esc(`<b>${T(lab[t] || t)}</b><span>${T('Low')}<i>${nf(lo.jobs)}</i></span><span>${T('Central')}<i>${nf(mid.jobs)}</i></span><span>${T('High')}<i>${nf(hi.jobs)}</i></span>`)}"/><text class="val" x="${x(mid.jobs)}" y="${yy - 12}" text-anchor="middle">${nf(mid.jobs)}</text>`; }).join('')}</svg>`;
+    // the shared charts (js/core/charts.js): each way of counting as a dot at the central estimate on a line from the low to the high one, beside the direct jobs
+    const types = [...new Set(J.multipliers.map(m => m.type))], lab = { 'Type I': 'With the suppliers of those businesses', 'Type SAM': 'With suppliers and what workers spend' };
+    const est = (t, c) => { const m = J.multipliers.filter(q => q.type === t); return (m.find(q => q.case === c) || m[0]).jobs; };
+    Core.charts.dots($('#veMult'), { labels: types.map(t => T(lab[t] || t)), aria: T('Workers supported when the suppliers and the spending of workers are counted: low, central and high estimates'), zero: true, table: false,
+      series: [{ name: T('Central'), values: types.map(t => est(t, 'Central')), lo: types.map(t => est(t, 'Low')), hi: types.map(t => est(t, 'High')), color: 'var(--ve-1)' },
+        { name: T('Direct: {n}', { n: nf(s.total[k]) }), values: types.map(() => s.total[k]), role: 'ref' }],
+      interval: `${T('Low')} – ${T('High')}`, format: (v) => (v == null ? '—' : nf(v)), axis: (v) => (v ? compact(v) : '0') });
     $('#veMultTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc(T('Workers supported with suppliers and workers\' spending counted'))}</caption><thead><tr><th scope="col">${esc(T('What is counted'))}</th><th scope="col">${esc(T('Estimate'))}</th><th scope="col" class="num">${esc(T('Multiplier'))}</th><th scope="col" class="num">${esc(T('Workers'))}</th></tr></thead><tbody>${J.multipliers.map(m => `<tr><th scope="row">${esc(T(lab[m.type] || m.type))}</th><td>${esc(T(m.case))}</td><td class="num">${nf(m.x, 2)}</td><td class="num">${nf(m.jobs)}</td></tr>`).join('')}</tbody></table>`;
   }
 

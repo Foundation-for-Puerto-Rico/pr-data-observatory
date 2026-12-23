@@ -55,11 +55,12 @@ test('section 1 is the chart of the report of the model, word for word', () => {
   // Report "1. VE Output", page "Visitors & Spend Trend" (vep-fabric-model). The words were reviewed there: change them here only when the report changes.
   const words = ['PR Visitor Economy - Overnight Visitor Arrivals & Spend',
     'Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2014-2025 with Projections through 2030',
-    'Non-Resident Overnight Visitors', 'Non-Resident Overnight Visitors (Projection)', 'Non-Resident Visitor Spending', 'Non-Resident Visitor Spending (Projection)',
     'Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). 2014 to 2023 are from the Excel model (spend from Tourism Economics).'];
   for (const w of words) assert.ok(html.includes('>' + w.replace(/&/g, '&amp;') + '<'), w);
   const js = fs.readFileSync(path.join(SITE, 'js', 'visitor_economy.js'), 'utf8');
-  for (const w of ['Overnight Visitor Arrivals (Millions)', 'Non-Resident Visitor Spend ($Billions)', 'Visitor spend growth a year, {a} to {b}', 'Overnight visitor growth a year, {a} to {b}'])
+  // the report's one chart with two axes is drawn as two charts over the same years (Francis, 23 Dec 2026): the series keep the report's names,
+  // and the shared charts name the projection in their own key
+  for (const w of ['Overnight Visitor Arrivals (Millions)', 'Non-Resident Visitor Spend ($Billions)', 'Non-Resident Overnight Visitors', 'Non-Resident Visitor Spending', 'Visitor spend growth a year, {a} to {b}', 'Overnight visitor growth a year, {a} to {b}'])
     assert.ok(js.includes(`T('${w}'`), w);
   assert.ok(html.indexOf('id="veGs"') < html.indexOf('id="veGv"'), 'spend growth first, as in the report');
   assert.ok(html.indexOf('id="veGv"') < html.indexOf('class="ve-foot"'), 'the note says "the growth rates selected above"');

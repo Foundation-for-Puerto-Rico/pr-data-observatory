@@ -55,6 +55,7 @@ JS = [
      "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
     # 1 the trend: the words of the model's report (page "Visitors & Spend Trend"), reviewed word for word. Change them only when the report changes.
     ("Visitor spend growth a year, {a} to {b}", "Crecimiento anual del gasto de los visitantes, {a} a {b}"), ("Overnight visitor growth a year, {a} to {b}", "Crecimiento anual de los visitantes que pernoctan, {a} a {b}"),
+    ("Non-Resident Overnight Visitors", "Visitantes no residentes que pernoctan"), ("Non-Resident Visitor Spending", "Gasto de los visitantes no residentes"),
     ("Overnight Visitor Arrivals (Millions)", "Llegadas de visitantes que pernoctan (millones)"), ("Non-Resident Visitor Spend ($Billions)", "Gasto de los visitantes no residentes (miles de millones de $)"),
     ("Actual", "Real"),
     ("Puerto Rico, {y}", "Puerto Rico, {y}"), ("Overnight visitors (non-residents)", "Visitantes que pernoctan (no residentes)"),
@@ -149,11 +150,13 @@ for en, es in JS:
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "visitor_economy.json").read_text(encoding="utf-8"))
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 76   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 77   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
@@ -174,7 +177,8 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/visitor_economy.css?v=13">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
+<link rel="stylesheet" href="css/visitor_economy.css?v=14">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -223,8 +227,7 @@ def build():
     <div class="card pm-chart ve-chart ve-trend">
       <h3>{t("PR Visitor Economy - Overnight Visitor Arrivals & Spend", "Economía del visitante de PR - Llegadas de visitantes que pernoctan y gasto")}</h3>
       <p class="sub">{t("Non-Resident Overnight Visitors & Non-Resident Visitor Spending from 2014-2025 with Projections through 2030", "Visitantes no residentes que pernoctan y gasto de los visitantes no residentes de 2014 a 2025, con proyecciones hasta 2030")}</p>
-      <div id="veTrend" data-t="skip"></div>
-      <ul class="vt-legend"><li><i class="b"></i><span>{t("Non-Resident Overnight Visitors", "Visitantes no residentes que pernoctan")}</span></li><li><i class="b p"></i><span>{t("Non-Resident Overnight Visitors (Projection)", "Visitantes no residentes que pernoctan (proyección)")}</span></li><li><i class="l"></i><span>{t("Non-Resident Visitor Spending", "Gasto de los visitantes no residentes")}</span></li><li><i class="l p"></i><span>{t("Non-Resident Visitor Spending (Projection)", "Gasto de los visitantes no residentes (proyección)")}</span></li></ul>
+      <div id="veTrend" data-t="skip"><div id="veTrendV"></div><div id="veTrendS"></div></div>
       <div class="ve-slicers"><div id="veGs" data-t="skip"></div><div id="veGv" data-t="skip"></div></div>
       <p class="ve-foot">{t("Dashed line and light bars are projections. 2024 and 2025 are from the VEP lodging model. 2026 combines actual demand months with projected months and the observed 2026 spend prices. From 2027 the projection grows the 2026 value by the growth rates selected above (visitors and spend). 2014 to 2023 are from the Excel model (spend from Tourism Economics).", "La línea de rayas y las barras claras son proyecciones. 2024 y 2025 vienen del modelo de alojamiento del VEP. 2026 combina meses de demanda reales con meses proyectados y los precios de gasto observados en 2026. Desde 2027 la proyección aumenta el valor de 2026 según las tasas de crecimiento seleccionadas arriba (visitantes y gasto). De 2014 a 2023 vienen del modelo en Excel (gasto de Tourism Economics).")}</p>
     </div>
@@ -358,7 +361,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=9"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/visitor_economy.js?v=10"></script>
 <script src="js/visitor_places.js?v=1"></script>
 <script src="js/visitor_regions.js?v=5"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
