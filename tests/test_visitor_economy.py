@@ -140,6 +140,24 @@ class Shaping(unittest.TestCase):
         with self.assertRaises(ValueError):
             V.check(out)
 
+    def test_check_refuses_an_east_study_that_does_not_add_up(self):
+        out = V.build(fake)
+        V.check(out)
+        nights = {"HOTEL_END": 50, "STR": 50, "DAY": 30, "TOTAL": 100}
+        out["region"]["values"]["2026"]["total_unique_visitor_nights"] = nights
+        V.check(out)   # the days of day visitors are not in the total of nights
+        nights["STR"] = 90
+        with self.assertRaisesRegex(ValueError, "East study 2026"):
+            V.check(out)
+
+    def test_check_refuses_jobs_from_another_run_of_the_island(self):
+        out = V.build(fake)
+        out["jobs"]["summary"]["spend"] = [1000, 1100]
+        V.check(out)
+        out["jobs"]["summary"]["spend"] = [1000, 1200]
+        with self.assertRaisesRegex(ValueError, "another run"):
+            V.check(out)
+
     def test_check_refuses_parts_that_do_not_add_up(self):
         out = V.build(fake)
         out["annual"]["values"]["2026"]["visitor_spend_total"]["STR"] = 1

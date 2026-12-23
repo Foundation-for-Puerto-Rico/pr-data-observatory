@@ -16,8 +16,8 @@ const near = (a, b, m) => assert.ok(Math.abs(a - b) <= 10, `${m}: ${a} vs ${b}`)
 test('the East study: its groups, day visitors among them, add to its totals', () => {
   for (const y of YEARS) for (const m of [S, U, N]) {
     const v = D.region.values[y][m];
-    assert.ok(v.DAY > 0, `${y} ${m}: day visitors are counted`);
-    near(Object.keys(v).filter(c => c !== 'TOTAL').reduce((s, c) => s + (v[c] || 0), 0), v.TOTAL, `${y} ${m}`);
+    assert.ok(v.DAY > 0, `${y} ${m}: day visitors are counted`);   // in nights, one day each, which the model leaves out of the total
+    near(Object.keys(v).filter(c => c !== 'TOTAL' && !(m === N && c === 'DAY')).reduce((s, c) => s + (v[c] || 0), 0), v.TOTAL, `${y} ${m}`);
   }
 });
 
@@ -57,8 +57,8 @@ test('a region or year the files do not have gives no comparison', () => {
 
 test('jobs rest on the same island spending as the headline, and the page gives none for a region', () => {
   const y = String(D.annual.years.at(-1)), j = D.jobs.summary;
-  near(j.spend.at(-1), D.annual.values[y][S].TOTAL, 'spending behind the jobs');
-  assert.ok(Math.abs(j.visitor.at(-1) - j.per_billion.at(-1) * j.spend.at(-1) / 1e9) < 1, 'jobs from visitor spending');
+  assert.ok(Math.abs(j.spend.at(-1) / D.annual.values[y][S].TOTAL - 1) < 2e-6, 'spending behind the jobs');
+  assert.ok(Math.abs(j.visitor.at(-1) - j.per_billion.at(-1) * j.spend.at(-1) / 1e9) <= 0.5 * j.spend.at(-1) / 1e9 + 1, 'jobs from visitor spending: spending times the published ratio, which is rounded');
   assert.ok(!/jobs/i.test(Object.keys(D.region).join()) && !/jobs/i.test(Object.keys(R).join()));
   assert.match(html, /It has no jobs figure for the East or for any other region/);
 });

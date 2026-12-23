@@ -721,14 +721,19 @@ def check_east(out):
     for y, v in out['region']['values'].items():
         for m in ('visitor_spend_total', 'unique_visitors',
                   'total_unique_visitor_nights'):
-            parts = sum(n or 0 for c, n in v[m].items() if c != 'TOTAL')
+            if m not in v:
+                continue
+            # the model leaves the days of day visitors out of its nights
+            out_of = ('TOTAL', 'DAY') if m.endswith('_nights') else ('TOTAL',)
+            parts = sum(n or 0 for c, n in v[m].items() if c not in out_of)
             if abs(parts - v[m]['TOTAL']) > max(10, 2e-6 * v[m]['TOTAL']):
                 raise ValueError('East study %s: the groups of %s do not add '
                                  'to the total: %s vs %s'
                                  % (y, m, parts, v[m]['TOTAL']))
     isl = out['annual']['values'][str(out['annual']['years'][-1])]
-    got, want = out['jobs']['summary']['spend'][-1], isl['visitor_spend_total']['TOTAL']
-    if abs(got - want) > max(10, 2e-6 * want):
+    got = out['jobs']['summary'].get('spend', [None])[-1]
+    want = isl['visitor_spend_total']['TOTAL']
+    if got is not None and abs(got - want) > max(10, 2e-6 * want):
         raise ValueError('the job figures rest on another run of the island '
                          'model: spending of %s vs %s' % (got, want))
 
