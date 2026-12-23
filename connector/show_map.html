@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- The interactive view of show_map, an MCP App: Claude shows it in the conversation. show_map.py puts the outlines and the MCP Apps script in it. It draws only what the tool returned. -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"><title>Mapa</title>
+<style>
+  :root { --ink: var(--color-text-primary, light-dark(#2A2E2E, #F2F2F2)); --muted: var(--color-text-secondary, light-dark(#5B6060, #B9BEBE)); --line: var(--color-border-primary, light-dark(#C9CDCD, #5B6060)); }
+  body { margin: 0; padding: 14px; font: 14px/1.45 var(--font-sans, system-ui, sans-serif); color: var(--ink); background: var(--color-background-primary, light-dark(#fff, #262624)); }
+  h1 { font-size: 17px; line-height: 1.3; margin: 0; } p { margin: 2px 0 8px; } .muted { color: var(--muted); font-size: 12px; }
+  svg#map { display: block; width: 100%; height: auto; } #map path { stroke: #fff; stroke-width: .9; } #map .hatch { fill: url(#hatch); stroke: none; pointer-events: none; }
+  #map path.on { stroke: var(--ink); stroke-width: 2.6; }
+  #place { min-height: 1.45em; margin: 6px 0; font-weight: 600; }
+  #legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 12px; } #legend i { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border: 1px solid var(--line); box-sizing: border-box; }
+  button, summary { font: inherit; color: inherit; cursor: pointer; } button { margin: 4px 0 8px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: none; }
+  .scroll { max-height: 260px; overflow: auto; } table { border-collapse: collapse; width: 100%; font-size: 13px; } th, td { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--line); } th:first-child, td:first-child { text-align: left; }
+</style></head>
+<body>
+<h1 id="title"></h1><p id="period" class="muted"></p>
+<svg id="map" role="img" hidden><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" style="stroke:#2A2E2E;stroke-width:1.6"/></pattern></defs></svg>
+<div id="place" role="status"></div><ul id="legend"></ul><div id="notes" class="muted"></div><p id="source" class="muted"></p>
+<button id="open" hidden></button><details id="all" hidden><summary></summary><div class="scroll"><table><thead><tr></tr></thead><tbody></tbody></table></div></details>
+<script>/*EXT_APPS*/</script>
+<script>
+  const OUT = /*OUTLINES*/, $ = (id) => document.getElementById(id), SVG = 'http://www.w3.org/2000/svg';
+  const W = {
+    es: { source: 'Fuente', open: 'Abrir en el Observatorio', all: 'Ver la tabla', rank: 'puesto {r} de {n}', less: 'menos confiable', head: ['Municipio', 'Valor', 'Cifra publicada', 'Puesto'], none: 'El mapa no llegó. Pídelo otra vez.' },
+    en: { source: 'Source', open: 'Open in the Observatory', all: 'See the table', rank: 'rank {r} of {n}', less: 'less reliable', head: ['Municipio', 'Value', 'Published figure', 'Rank'], none: 'The map did not arrive. Ask for it again.' },
+  };
+  const app = new McpApps.App({ name: 'PR Data Observatory map', version: '1.0.0' });
+  const el = (tag, text) => { const e = document.createElement(tag); if (text != null) e.textContent = text; return e; };
+  function draw(d) {
+    const w = W[d.lang] || W.es, by = new Map(d.rows.map(r => [r.municipio, r])), colors = new Map(d.legend.map(c => [c.class, c.color])), shape = new Map();
+    document.documentElement.lang = d.lang; $('title').textContent = d.title; $('period').textContent = d.period + (d.puerto_rico ? ' · Puerto Rico: ' + d.puerto_rico : '');
+    const map = $('map'); map.setAttribute('viewBox', `-4 -4 ${OUT.width + 8} ${OUT.height + 8}`); map.setAttribute('aria-label', d.summary); map.removeAttribute('hidden');
+    map.querySelectorAll(':scope > path').forEach(p => p.remove());
+    const path = (name, cls) => { const p = document.createElementNS(SVG, 'path'); p.setAttribute('d', OUT.paths[name]); if (cls) p.setAttribute('class', cls); return map.appendChild(p); };
+    let on = null;
+    const pick = (name) => {
+      const r = by.get(name); if (on) on.remove(); on = path(name, 'on'); on.style.fill = 'none'; on.style.pointerEvents = 'none';
+      $('place').textContent = `${name}: ${r.text}` + (r.rank ? ` (${w.rank.replace('{r}', r.rank).replace('{n}', d.with_value)})` : '') + (r.published ? ` · ${w.head[2].toLowerCase()}: ${r.published}` : '') + (r.less_reliable ? ` · ${w.less}` : '');
+    };
+    for (const r of d.rows) {
+      const p = path(r.municipio); p.setAttribute('fill', colors.get(r.class) || d.no_value.color); p.dataset.name = r.municipio; shape.set(r.municipio, p);
+      p.addEventListener('pointerenter', () => pick(r.municipio)); p.addEventListener('click', () => pick(r.municipio));
+    }
+    for (const r of d.rows) if (r.less_reliable) path(r.municipio, 'hatch');
+    $('place').textContent = ''; if (d.focus) pick(d.focus);
+    $('legend').replaceChildren(...[...d.legend, ...(d.no_value.n ? [d.no_value] : [])].map(c => { const li = el('li'), i = el('i'); i.style.background = c.color; li.append(i, c.label); return li; }));
+    $('notes').replaceChildren(...d.notes.map(n => el('div', n))); $('source').textContent = `${w.source}: ${d.source}`;
+    const pub = d.rows.some(r => r.published), t = $('all'); t.hidden = false; t.querySelector('summary').textContent = w.all;
+    const cols = (a) => pub ? a : [a[0], a[1], a[3]];
+    t.querySelector('thead tr').replaceChildren(...cols(w.head).map(h => { const th = el('th', h); th.scope = 'col'; return th; }));
+    t.querySelector('tbody').replaceChildren(...[...d.rows].sort((a, b) => (a.rank || 99) - (b.rank || 99)).map(r => { const tr = el('tr'); tr.append(...cols([r.municipio, r.text + (r.less_reliable ? ` (${w.less})` : ''), r.published, r.rank ?? '—']).map(x => el('td', x))); return tr; }));
+    const b = $('open'); b.hidden = false; b.textContent = w.open; b.onclick = () => app.openLink({ url: d.map_link });
+  }
+  const theme = (c) => { if (c && c.theme) McpApps.applyDocumentTheme(c.theme); if (c && c.styles && c.styles.variables) McpApps.applyHostStyleVariables(c.styles.variables); };
+  app.ontoolresult = (r) => { if (r.structuredContent && r.structuredContent.rows) draw(r.structuredContent); else $('title').textContent = W.es.none; };
+  app.onhostcontextchanged = theme;
+  app.connect().then(() => theme(app.getHostContext()));
+</script>
+</body></html>
