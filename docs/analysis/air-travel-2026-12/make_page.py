@@ -247,7 +247,7 @@ def build():
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
-<script src="js/air_travel_page.js?v=3"></script>
+<script src="js/air_travel_page.js?v=4"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
