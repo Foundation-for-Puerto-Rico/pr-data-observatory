@@ -147,7 +147,7 @@ The limit is counted on the server. When it's reached, or when the count can't b
 
 ## Why the instructions and the list go in the prompt
 
-Measured on 2026-12-23 with the token counter of the API: the text sent with each question has 46,858 tokens. The list of 848 layers and datasets is 45,470 of them, and the instructions are 1,388. The instructions don't list combinations. They say how to combine by kind of question, so they don't grow when data are added. The list does, by about 54 tokens for each item.
+Measured on 2026-12-23 with the token counter of the API: the text sent with each question has 48,304 tokens. Nearly all of them are the list of 848 layers and datasets, which includes the names of the 76 WCRP communities. The layer of low spots was added after this count. The instructions don't list combinations. They say how to combine by kind of question, so they don't grow when data are added. The list does, by about 54 tokens for each item.
 
 | Option | For | Against |
 |---|---|---|
@@ -174,37 +174,39 @@ What they state, and where it comes from:
 
 ## Evaluation
 
-118 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
+143 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
 The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
 Results of 2026-12-23. Each cell has the right answers of each run:
 
-| Set | Before this guide | Instructions in use |
+| Set | Previous instructions, five runs | These instructions, three runs |
 |---|---|---|
-| First, 50 questions | 49 and 47 | 49, 47, 50, 49 and 48 |
-| Second, 30 questions | 29 and 29 | 29, 28, 29, 30 and 30 |
-| Third, 14: farmland, regions, and questions that can be read in several ways | 2, 1 and 2 | 14 in all five |
-| Fourth, 20: other kinds of question | Not run | 20, 19, 19, 19 and 19 |
-| Fifth, 4: FEMA money, and layers to compare | Not run | 4, 4, 3, 3 and 4 |
-| All, 118 questions | Not run | 116, 112, 115, 115 and 115 |
+| First, 50 questions | 49, 47, 50, 49 and 48 | 49, 50 and 50 |
+| Second, 30 questions | 29, 28, 29, 30 and 30 | 29, 29 and 28 |
+| Third, 14: farmland, regions, and questions that can be read in several ways | 14 in all five | 14 in all three |
+| Fourth, 20: other kinds of question | 20, 19, 19, 19 and 19 | 19 in all three |
+| Fifth, 4: FEMA money, and layers to compare | 4, 4, 3, 3 and 4 | 4 in all three |
+| The first five, 118 questions | 116, 112, 115, 115 and 115 | 115, 116 and 115 |
+| Sixth, 25: questions of a person who uses the map, and four controls | Not run | 24, 25 and 24 |
+| All, 143 questions | Not run | 139, 141 and 139 |
 
-The median time was 1.4 seconds, and the slowest answer took 5.6.
+The two columns don't use the same answer key. The key of "Zonas donde sube el mar y hay hoteles" now accepts lodging listings, which are a reasonable answer. That question failed in four of the five earlier runs, so the first five sets show that nothing got worse overall, not that the answers improved.
 
-The first two sets show that the new instructions didn't break what worked. The third set was written for the failures that the instructions correct, and its earlier column includes the buttons and regions that the earlier instructions didn't know about.
+The median time was 1 second, and the slowest answer took 6.
 
-What still fails, in five runs:
+What still fails, in three runs:
 
-- "Zonas donde sube el mar y hay hoteles" failed in four, mostly because the answer key doesn't accept lodging listings, which are a reasonable answer.
-- "niños sin internet" failed in four: it took children under 3.
-- "hospitales en zonas inundables", "Si viene un huracán, ¿qué zonas costeras habría que desalojar?", "carreteras en mal estado" and "¿Cuánto dinero de FEMA ha recibido Loíza por residente?" failed in two each. In the last one the data are right, but the model says that something is missing.
-- The model says that data are missing in about 35 of the 118 answers, and some of them look complete.
+- "niños sin internet" failed in all three: it took children under 5.
+- "hospitales en zonas inundables" and "Where would solar panels help the most?" failed in two each. In one, the first of them came back with nothing chosen, although the instructions forbid it. The page then uses its rules.
+- "Quiero ver los mayores que viven lejos de un hospital", "¿Qué comunidades WCRP están en zona inundable y lejos de un hospital?" and "¿Qué terrenos agrícolas se inundan?" failed in one each: a layer or dataset was missing.
+- The model says that data are missing in about 27 of the 143 answers, and some of them look complete.
 
 Limits of this test:
 
-- An AI assistant wrote nearly all the questions and every expected answer. Real questions could give another result.
-- The instructions have examples close to some questions of the third and fourth sets, so those sets don't show how well they work with new questions.
-- The model doesn't always give the same answer. The same instructions gave from 112 to 116, so a small difference between two versions can be chance.
+- An AI assistant wrote most of the questions and nearly every expected answer. Real questions could give another result.
+- The instructions have examples close to some questions of the third, fourth, fifth and sixth sets, so those sets don't show how well they work with new questions.
+- The model doesn't always give the same answer. The previous instructions gave from 112 to 116 of 118, so a small difference between two versions can be chance.
 - A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
 - The test measures the model's choices, not what the page then draws.
 
