@@ -8231,6 +8231,35 @@
    "review": []
   },
   {
+   "id": "low_spots",
+   "file": "low_spots.geojson",
+   "title": {
+    "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar)",
+    "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP)"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": null
+   },
+   "domains": [
+    "hazards",
+    "environment.land"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_1m",
+    "usgs_pr_sinkholes"
+   ],
+   "tier": "large",
+   "note": "36,617 closed depressions 0.3 m deep or more and 1,000 m2 or larger, largest first: d (greatest depth, m), a (area, m2), v (volume, m3), k (1: a sinkhole in USGS's checked inventory of the northwest karst) and mm (runoff that fills it, mm; absent for sinkholes and where the land that drains to it goes beyond what was studied). 16.9 MB, 3.6 MB compressed; loaded only when the layer is switched on. Built by hand with lowspots.py (lidar-rs); docs/low-spots.md."
+  },
+  {
    "id": "watersheds",
    "file": "watersheds.geojson",
    "title": {

@@ -152,7 +152,7 @@
       labels: years, series: [{ role: 'pr', name: tr('Average home bill'), values: R.map(r => r.bill) }], values: true, key: false, head: tr('Year'), format: usd, axis: usd0 });
     chart('line', $('#ebUsChart'), { title: tr('Average price, cents per kWh: Puerto Rico and the United States'), labels: years, head: tr('Year'),
       series: [{ role: 'pr', name: tr('Homes, Puerto Rico'), values: R.map(r => r.cents) }, { role: 'pr', dash: true, name: tr('Homes, United States'), values: R.map(r => r.us) },
-        { color: 'var(--ch-5)', dash: false, name: tr('Businesses, Puerto Rico'), values: C.map(r => r.cents) }, { color: 'var(--ch-5)', dash: true, name: tr('Businesses, United States'), values: C.map(r => r.us) }],
+        { color: 'var(--ch-8)', dash: false, name: tr('Businesses, Puerto Rico'), values: C.map(r => r.cents) }, { color: 'var(--ch-8)', dash: true, name: tr('Businesses, United States'), values: C.map(r => r.us) }],
       format: (v) => fmt(v, 2) + '¢', axis: (v) => fmt(v, 0) + '¢', aria: tr('Average price of electricity in cents per kWh, homes and businesses, Puerto Rico and the United States, {a} to {b}', { a: years[0], b: years[n] }) });
     const pk = R.reduce((p, q) => (q.bill > p.bill ? q : p));
     $('#ebAvgRead').textContent = tr('In {y}, the average home in Puerto Rico used {k} kWh a month and paid {b}; the average business used {kc} kWh and paid {bc}. Homes paid {c}¢ per kWh, {x} times the United States average ({u}¢). The highest average home bill was {pb}, in {py}.', {

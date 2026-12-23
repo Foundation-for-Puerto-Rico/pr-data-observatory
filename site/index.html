@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/economy.css?v=43">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=9">
-<script src="js/i18n.js?v=128" data-page="map"></script>
+<script src="js/i18n.js?v=130" data-page="map"></script>
 </head>
 <body class="ws-map">
 <noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500;position:relative;z-index:3000">This map needs JavaScript. The Housing page lists its tables without it.</div></noscript>
@@ -329,6 +329,11 @@
       <div class="row"><span class="sw" style="background:#B82415;opacity:.8"></span>Regulatory floodway</div>
       <div class="row"><span class="sw" style="background:#8FCAE8"></span>X shaded — 0.2% annual chance</div>
     </div>
+    <div class="layer">
+      <label><input type="checkbox" id="lyLowSpots"><span class="sw" style="background:linear-gradient(90deg,#D9C7EE,#8A4FC9,#5E1FA0)"></span><span class="ly-name">Low spots where rain can pool <small class="src">USGS 3DEP lidar</small></span></label>
+      <button type="button" class="help-btn" data-help="lowspots" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
+    </div>
+    <div class="legend-box" id="lowLegend" style="display:none"></div>
     <div class="layer">
       <label><input type="checkbox" id="lySlide"><span class="sw" style="background:#ff0000;opacity:.6"></span><span class="ly-name">Landslide susceptibility <small class="src" translate="no">USGS</small></span></label>
       <button type="button" class="help-btn" data-help="slide" aria-label="What is this?"><span class="ms-icon" aria-hidden="true">help</span></button>
@@ -674,21 +679,21 @@
 <script src="js/icons.js?v=5"></script>
 <script src="js/common.js?v=27"></script>
 <script src="js/core/text.js?v=2"></script>
-<script src="js/core/palettes.js?v=5"></script>
+<script src="js/core/palettes.js?v=6"></script>
 <script src="js/core/stats.js?v=4"></script>
 <script src="js/core/classify.js?v=2"></script>
 <script src="js/core/legend.js?v=3"></script>
 <script src="js/core/stack.js?v=25"></script>
 <script src="js/core/activelayers.js?v=15"></script>
-<script src="js/core/viewstate.js?v=53"></script>
-<script src="js/access.js?v=10"></script>
+<script src="js/core/viewstate.js?v=54"></script>
+<script src="js/access.js?v=11"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/plan.js?v=10"></script>
 <script src="js/core/cleanview.js?v=1"></script>
-<script src="js/app.js?v=187"></script>
+<script src="js/app.js?v=189"></script>
 <script src="js/network.js?v=21"></script>
-<script src="js/econ_shell.js?v=83"></script>
-<script src="js/chatboot.js?v=129"></script>
+<script src="js/econ_shell.js?v=84"></script>
+<script src="js/chatboot.js?v=131"></script>
 <script src="js/catalog.js?v=18"></script>
 <script src="js/ws_map.js?v=17"></script>
 </body>

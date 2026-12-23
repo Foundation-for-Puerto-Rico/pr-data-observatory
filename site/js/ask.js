@@ -108,10 +108,10 @@
     'maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestrelo muestrelos naranjo negron ' +
     'neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos ' +
     'pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polite polluters ponche portales posadas prados preciso precisos principles propia ' +
-    'proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers ' +
-    'router sabalos scopes seguida segura senala shading sharing spices sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden ' +
-    'tiernas toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo vuelto ' +
-    'writes writing yaguez').split(' '));
+    'proyectados pueden puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero ' +
+    'roofers router sabalos scopes seguida segura senala shading sharing soaking spices sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated ' +
+    'termination tienden tiernas toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales ' +
+    'viendo vuelto writes writing yaguez').split(' '));
   /* PROTECTED-END */
 
   // ── Lexicon: everyday words → what the observatory can show ─────────────────

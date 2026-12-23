@@ -59,7 +59,7 @@ const Region = (() => {
     const walk = pooled(ms, 'pop_walk_active_pct', 'population_2020');
     $('#regionBody').innerHTML = `
       <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{n} municipios · {pop} residents (Census 2020) · {area} km²', { n: ms.length, pop: num(pop), area: num(land) }))}</small>
-        <div class="muni-prof"><a href="profile.html?region=${encodeURIComponent(id)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Regional profile: every dataset for {name}, built from its municipios', { name }))}</a></div></div></div>
+        <div class="muni-prof">${profBtn('region=' + encodeURIComponent(id), T('Regional profile: all data for {name}', { name }))}</div></div></div>
       <div class="chips rg-munis">${r.names.map(n => `<button type="button" class="chip" data-muni="${esc(n)}">${esc(n)}</button>`).join('')}</div>
       <p class="note">${esc(T('Source of the region: {source}. Counts are added; shares are pooled (the sum of the parts over the sum of the base), never averaged. A median cannot be added up: the tab gives the range of its municipios.', { source: r.source[lang] || r.source.en }))}</p>
       <h3 class="sec">${icon('groups', { size: 14 })}${esc(T('People'))}</h3>

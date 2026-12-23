@@ -39,7 +39,7 @@
   const diverging = (ramp) => (ramp === 'purple' ? DIVERGING_PUOR : DIVERGING);
   const BIVARIATE = [['#e8e8e8', '#ace4e4', '#5ac8c8'], ['#dfb0d6', '#a5add3', '#5698b9'], ['#be64ac', '#8c62aa', '#3b4994']];   // [B class][A class]
   const SYMBOLS = ['#B82415', '#205D7B', '#B56D00', '#47560F', '#2A2E2E'];
-  const LINES = ['#2A2E2E', '#205D7B', '#B82415', '#79901E', '#B56D00', '#338CB3', '#FF4D38', '#A6BF33'];
+  const LINES = ['#2A2E2E', '#3C8A39', '#8B6BBE', '#B82415', '#089099', '#79901E', '#8C180D', '#E66101'];   // told apart under all three color-vision deficiencies (docs/palettes.md, finding 4)
   const NOVAL = '#EDEDED';
   const ramp = (name) => (Object.prototype.hasOwnProperty.call(RAMPS, name) ? RAMPS[name] : RAMPS[DEFAULT_RAMP]);   // own names only: a link's ramp "constructor" gets the default
   return { RAMPS, DEFAULT_RAMP, RAMP_ORDER, RAMP_MENU, DIVERGING, DIVERGING_PUOR, diverging, BIVARIATE, SYMBOLS, LINES, NOVAL, ramp };

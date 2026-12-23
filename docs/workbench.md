@@ -100,7 +100,9 @@ The result is a dataset of the engine (`user_composite`, a snapshot of the year 
 
 **Download:** "Download CSV" saves every row.
 
-**Links in:** the map's pop-up ("Area profile") and the Municipality tab.
+**Reading a long list (2026-12-23):** the page lists up to about 700 datasets, so each group opens with a row that names the group and the columns, and on a page wide enough for the table that row stays in view while its datasets scroll (`groupRow`, `fits` in `profile.js`). A table wider than the page scrolls sideways instead, and the column names come back with each group. The search box above the tables stays in view too: it keeps the datasets whose name, group or field has every word typed, without regard to accents or capitals, and keeps the search when the place or the year changes. "Download CSV" always saves every dataset.
+
+**Links in:** a button, "Area profile: all data for {name}" (`profBtn` in `access.js`), on the Municipality tab, the shaded map's pop-up, the card of a click on the map (2D and 3D) and, for a region or a district, the Region tab and the note of the Region menu. A click on the 2D map with no layer under it opens a small card with the municipality's name and that button, with the municipal boundaries on or off; on the Municipality tab, or with the boundaries on, it picks the municipality as before.
 
 **Regions (2026-10-31):** `profile.html?region=<id>` shows a region (a group of whole municipios: the Eastern Region of the ERSV and the seven tourism regions) with the region, the rest of Puerto Rico and Puerto Rico side by side; `docs/regions.md`.
 

@@ -5876,6 +5876,48 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#low_spots",
+     "@type": "dcat:Dataset",
+     "identifier": "low_spots",
+     "title": {
+      "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar)",
+      "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP)"
+     },
+     "description": {
+      "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar). 36,617 records and 5 fields.",
+      "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP). 36,617 registros y 5 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Land and protected areas"
+      ],
+      "es": [
+       "Riesgos",
+       "Suelo y áreas protegidas"
+      ]
+     },
+     "issued": "2026-12-23",
+     "modified": "2026-12-23",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_pr_sinkholes"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/low_spots.geojson",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
+       "byteSize": 16949609,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#medicare_series",
      "@type": "dcat:Dataset",
      "identifier": "medicare_series",
@@ -14798,6 +14840,22 @@
    }
   },
   {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — 3D Elevation Program (3DEP), 1-meter digital elevation model from lidar (Puerto Rico, 2023-2025 flights)"
+   },
+   "publisherName": "US Geological Survey (USGS), National Geospatial Program",
+   "page": "https://www.usgs.gov/3d-elevation-program",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
    "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_comcat",
    "@type": "prov:Entity",
    "title": {
@@ -14885,6 +14943,22 @@
     "@type": "dcterms:RightsStatement",
     "label": {
      "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_pr_sinkholes",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — Lidar-derived closed depressions in the karst of northwest Puerto Rico (Doctor, Smith and Cox)"
+   },
+   "publisherName": "US Geological Survey (USGS), Florence Bascom Geoscience Center",
+   "page": "https://doi.org/10.5066/P9FEGQZG",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; the data release states CC0 1.0"
     },
     "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
    }
