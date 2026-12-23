@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 198039982,
+ "total_bytes": 198562172,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -11,15 +11,15 @@
  "needs_planning": false,
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
-  "files": 290,
-  "bytes": 198039982,
-  "records": 11986667,
-  "fields": 3659,
-  "values": 16951477,
-  "items": 1582,
-  "vertices": 5359228,
-  "counted_files": 245,
-  "documenting_items": 1129,
+  "files": 291,
+  "bytes": 198562172,
+  "records": 12023154,
+  "fields": 3677,
+  "values": 17097498,
+  "items": 1583,
+  "vertices": 5359252,
+  "counted_files": 246,
+  "documenting_items": 1130,
   "first_published": "2026-10-01",
   "last_updated": "2026-12-23"
  },
@@ -620,12 +620,12 @@
   },
   {
    "date": "2026-12-23",
-   "files": 290,
-   "bytes": 198039982,
-   "records": 11986667,
-   "fields": 3659,
-   "values": 16951477,
-   "items": 1582
+   "files": 291,
+   "bytes": 198562172,
+   "records": 12023154,
+   "fields": 3677,
+   "values": 17097498,
+   "items": 1583
   }
  ],
  "domain_names": {
@@ -1944,8 +1944,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38881,
-   "gzip_bytes": 11554,
+   "bytes": 38929,
+   "gzip_bytes": 11573,
    "loaded_by": [
     {
      "route": "map",
@@ -1980,7 +1980,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-23",
-   "versions": 581,
+   "versions": 586,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -2004,8 +2004,8 @@
   {
    "file": "catalog_domains.json",
    "title": "Catalog: the domain of each dictionary entry, for the area profile",
-   "bytes": 38588,
-   "gzip_bytes": 9362,
+   "bytes": 38612,
+   "gzip_bytes": 9371,
    "loaded_by": [
     {
      "route": "profile",
@@ -2028,7 +2028,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-23",
-   "versions": 71,
+   "versions": 72,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -2038,8 +2038,8 @@
   {
    "file": "catalog_es.json",
    "title": "Catalog: words of the Spanish summaries, for the search",
-   "bytes": 179238,
-   "gzip_bytes": 46005,
+   "bytes": 179395,
+   "gzip_bytes": 46054,
    "loaded_by": [],
    "title_es": "Catálogo: palabras de los resúmenes en español, para la búsqueda",
    "domains": [
@@ -2050,7 +2050,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1217,
+   "items": 1218,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2058,7 +2058,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-23",
-   "versions": 129,
+   "versions": 130,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2068,8 +2068,8 @@
   {
    "file": "catalog_index.json",
    "title": "Catalog: index of the dictionary, read on first use",
-   "bytes": 380829,
-   "gzip_bytes": 64923,
+   "bytes": 381241,
+   "gzip_bytes": 65024,
    "loaded_by": [
     {
      "route": "data",
@@ -2085,7 +2085,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-10-02T02:31:31+00:00",
-   "items": 1458,
+   "items": 1459,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -2093,7 +2093,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-23",
-   "versions": 168,
+   "versions": 169,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -2760,8 +2760,8 @@
   {
    "file": "credits.json",
    "title": "Credits for saved files: the sources of each published file",
-   "bytes": 118021,
-   "gzip_bytes": 27515,
+   "bytes": 118076,
+   "gzip_bytes": 27528,
    "loaded_by": [],
    "title_es": "Créditos para los archivos guardados: las fuentes de cada archivo publicado",
    "domains": [
@@ -2778,7 +2778,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-23",
-   "versions": 38,
+   "versions": 39,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3083,7 +3083,7 @@
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
    "bytes": 22109,
-   "gzip_bytes": 6847,
+   "gzip_bytes": 6843,
    "loaded_by": [
     {
      "route": "governance",
@@ -3109,7 +3109,7 @@
    "vertices": null,
    "first_published": "2026-12-12",
    "last_updated": "2026-12-23",
-   "versions": 49,
+   "versions": 50,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3209,8 +3209,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7643309,
-   "gzip_bytes": 1556752,
+   "bytes": 7646819,
+   "gzip_bytes": 1557904,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3221,7 +3221,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-23",
-   "items": 1582,
+   "items": 1583,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3229,7 +3229,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-23",
-   "versions": 416,
+   "versions": 417,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3645,8 +3645,8 @@
   {
    "file": "dictionary_detail_infrastructure.json",
    "title": "Data dictionary page: the full entries of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 586034,
-   "gzip_bytes": 143298,
+   "bytes": 588207,
+   "gzip_bytes": 144045,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Infraestructura y movilidad, que se leen al abrir una",
    "domains": [
@@ -3656,15 +3656,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 248,
+   "items": 249,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-20",
-   "versions": 54,
+   "last_updated": "2026-12-23",
+   "versions": 55,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3674,8 +3674,8 @@
   {
    "file": "dictionary_detail_infrastructure_es.json",
    "title": "Data dictionary page in Spanish: how to read each entry of the Infrastructure and mobility domain, read when one is opened",
-   "bytes": 53047,
-   "gzip_bytes": 16201,
+   "bytes": 53250,
+   "gzip_bytes": 16274,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos en español: cómo leer cada entrada del dominio Infraestructura y movilidad, que se lee al abrir una",
    "domains": [
@@ -3685,15 +3685,15 @@
    "tier": "medium",
    "geography": "none",
    "time": "snapshot",
-   "items": 149,
+   "items": 150,
    "kind": "documentation",
    "records": null,
    "fields": null,
    "values": null,
    "vertices": null,
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-20",
-   "versions": 22,
+   "last_updated": "2026-12-23",
+   "versions": 23,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3877,8 +3877,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2628624,
-   "gzip_bytes": 563326,
+   "bytes": 2629679,
+   "gzip_bytes": 563652,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3894,7 +3894,7 @@
    "geography": "none",
    "time": "snapshot",
    "built": "2026-12-23",
-   "items": 1582,
+   "items": 1583,
    "kind": "documentation",
    "records": null,
    "fields": null,
@@ -3902,7 +3902,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-23",
-   "versions": 315,
+   "versions": 316,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3912,8 +3912,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 604365,
-   "gzip_bytes": 154353,
+   "bytes": 604994,
+   "gzip_bytes": 154597,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3936,7 +3936,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-23",
-   "versions": 158,
+   "versions": 159,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3947,7 +3947,7 @@
    "file": "dictionary_summary.json",
    "title": "Data dictionary: counts for the About tab",
    "bytes": 1625,
-   "gzip_bytes": 613,
+   "gzip_bytes": 612,
    "loaded_by": [
     {
      "route": "governance",
@@ -3970,7 +3970,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-23",
-   "versions": 229,
+   "versions": 230,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3980,8 +3980,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1706680,
-   "gzip_bytes": 432397,
+   "bytes": 1707586,
+   "gzip_bytes": 432745,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -4004,7 +4004,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-23",
-   "versions": 144,
+   "versions": 145,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -9750,6 +9750,37 @@
    },
    "map": {
     "l": "rivers"
+   }
+  },
+  {
+   "file": "road_closures.json",
+   "title": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate)",
+   "bytes": 513018,
+   "gzip_bytes": 172061,
+   "loaded_by": [],
+   "title_es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado)",
+   "domains": [
+    "infrastructure.mobility",
+    "hazards",
+    "health"
+   ],
+   "licence_class": "open-with-conditions",
+   "tier": "small",
+   "geography": "block",
+   "time": "static",
+   "built": "2026-12-23",
+   "kind": "data",
+   "records": 36487,
+   "fields": 18,
+   "values": 146021,
+   "vertices": 24,
+   "first_published": "2026-12-23",
+   "last_updated": "2026-12-23",
+   "versions": 1,
+   "documented_by": 1,
+   "review": {
+    "status": "none",
+    "flags": []
    }
   },
   {
