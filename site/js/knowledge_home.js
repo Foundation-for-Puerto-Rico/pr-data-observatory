@@ -39,7 +39,7 @@
   function statusBadge(it) {
     if (!marked(it)) return `<span class="kh-badge kh-pub-b">${esc(T('Published'))}</span>`;
     const who = (it.reviewer || []).map(r => L(K.reviewers[r])).filter(Boolean);
-    return `<span class="kh-badge kh-rev-b">${esc(who.length ? T('In review · {who}', { who: who.join(', ') }) : T('In review'))}</span>`;
+    return `<span class="kh-badge kh-rev-b" data-gloss="in-review">${esc(who.length ? T('In review · {who}', { who: who.join(', ') }) : T('In review'))}</span>`;
   }
   function card(it) {
     const also = it.domains.slice(1).map(d => L((dom[d] || {}).name)).filter(Boolean);
