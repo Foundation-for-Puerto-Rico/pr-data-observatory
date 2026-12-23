@@ -90,11 +90,12 @@
   /* for js/visitor_regions.js: the charts it shares with sections 2 and 4, and the year chosen (it also hears the event 've:year') */
   Object.assign(root.VisitorEconomy, { ui: { split, tile, matrix, badge, cite, citeDate }, year: () => S.year });
 
-  fetchJson('data/visitor_economy.json').then((d) => {
+  root.VisitorEconomy.ready = fetchJson('data/visitor_economy.json').then((d) => {
     D = d; S.year = String(d.annual.years[d.annual.years.length - 1]);
     if (d.trend.growth_visitors.indexOf(S.gv) < 0) S.gv = d.trend.growth_visitors[0];
     if (d.trend.growth_spend.indexOf(S.gs) < 0) S.gs = d.trend.growth_spend[0];
     controls(); render(); tips(); openEast(); root.addEventListener('hashchange', openEast);
+    return d;
   }, (e) => { $('#veTiles').innerHTML = `<p class="pm-p">${esc(T('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; });
 
   function seg(id, label, options, value, on) {
@@ -132,8 +133,8 @@
       T('It covers the figures of the East study only, not the estimate by region.'));
   }
 
-  /* the citation of the East study links to it: open the fold it is in */
-  function openEast() { if (root.location.hash === '#east') { $('#east').open = true; $('#east').scrollIntoView(); } }
+  /* the citation of the East study links to it: go there again once the sections above it are drawn */
+  function openEast() { if (root.location.hash === '#east') $('#east').scrollIntoView(); }
 
   /* ---- headline tiles ---- */
   function spark(series, mark) {
@@ -254,12 +255,12 @@
   /* ---- 4 the East region ---- */
   function renderRegion() {
     const Rg = D.region, A = D.annual, y = S.year, v = Rg.values[y] || {}, tot = (o, m) => (o[m] || {}).TOTAL;
-    const island = (A.values[y].visitor_spend_total || {}).TOTAL, share = tot(v, 'visitor_spend_total') / island;
-    $('#veRegTitle').innerHTML = esc(T('East region, {y}', { y })) + badge(kindOf(Rg, y));
+    const island = (A.values[y].visitor_spend_total || {}).TOTAL, share = tot(v, 'visitor_spend_total') / island, day = (m) => (v[m] || {}).DAY || 0, sub = (x) => `<span class="d">${esc(x)}</span>`;
+    $('#veRegTitle').innerHTML = esc(T('East region, {y}', { y })) + ` <span class="vr-chip m">${esc(T('Official figures'))}</span>` + badge(kindOf(Rg, y));
     $('#veRegTiles').innerHTML =
       tile(T('Visitor spending in the East'), compact(tot(v, 'visitor_spend_total'), true)) +
-      tile(T('Share of the island\'s visitor spending'), pct(share)) +
-      tile(T('Visitors, with day visitors'), compact(tot(v, 'unique_visitors'))) +
+      tile(T('Share of the island\'s visitor spending'), pct(share), sub(T('{v} without day visitors', { v: pct((tot(v, 'visitor_spend_total') - day('visitor_spend_total')) / island) }))) +
+      tile(T('Visitors, with day visitors'), compact(tot(v, 'unique_visitors')), sub(T('{a} stay overnight and {b} come for the day', { a: compact(tot(v, 'unique_visitors') - day('unique_visitors')), b: compact(day('unique_visitors')) }))) +
       tile(T('Lodging nights'), compact(tot(v, 'lodging_demand_nights')));
     $('#veRegSplit').innerHTML = split(Rg, y, 'visitor_spend_total', true);
     const es = v.visitor_spend_total || {}, is = A.values[y].visitor_spend_total, rows = Rg.categories.filter(c => c !== 'TOTAL' && es[c] != null && is[c] != null).map(c => [c, es[c] / is[c]]).sort((a, b) => b[1] - a[1]), top = Math.max(...rows.map(r => r[1]));
