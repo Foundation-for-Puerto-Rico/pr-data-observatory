@@ -28,8 +28,25 @@ If any step fails, the visitor gets the answer of the rules. There is no error m
 | A place, when the visitor's own words didn't match one | Finds the place among its municipios, or ignores it |
 | Highest or lowest | The ranking |
 | Whether something asked for is missing | The words that say so |
+| Up to 3 other readings of the question, by id | The buttons, with the observatory's own names |
 
 No text written by the model reaches the page.
+
+### Other readings of a question
+
+A question such as "which communities have the best agricultural land?" can be read in several ways. The page answers at once with the model's best reading, and then offers up to three others as buttons ("Did you mean something else?"). A clear question has no buttons.
+
+When the model can't tell what the question asks, it returns nothing to show and the three readings it thinks most likely. The page then asks the visitor to choose one, and puts nothing on the map.
+
+The other readings come in the same answer of the model. A button shows its reading without calling the model again, so it adds no wait and doesn't count against the limits. A dataset replaces the answer's datasets. A layer is added to its layers.
+
+### Regions
+
+The page itself reads the names of the regions in `site/data/geo/regions.json`: the Eastern Region and the seven tourism regions ([regions.md](regions.md)). The model isn't asked about them.
+
+- A question about a region alone ("tell me about the Eastern Region") isn't sent. The answer has the region's municipios, its residents and a link to its profile, and the 2D map outlines it.
+- A question about data in a region ("poverty in Porta Caribe") is sent. The model chooses the data, and the page lists the values of the region's municipios. It gives the region's own figure only when it's an exact sum. For a rate or a median, the answer links to the regional profile, which has the rules for it.
+- A question that says "region" and names none gets the list, to choose one.
 
 ### What is never sent
 
@@ -51,7 +68,7 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 ```
 
 ```json
-{"layers": [], "datasets": ["poverty_pct"], "place": null, "order": "highest", "missing": false}
+{"layers": [], "datasets": ["poverty_pct"], "place": null, "order": "highest", "missing": false, "options": []}
 ```
 
 | Status | `error` | Meaning |
@@ -62,7 +79,7 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 | 502 | `model` | The model or the counter failed, or took more than 8 seconds. The page waits 15 seconds, because the function takes several more to start after a time without use. |
 | 503 | `off` | The step is off |
 
-The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published.
+The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published. Two layers, soils and the land use plan, carry a few words on what they show, because their names don't say it.
 
 ## Limits and spending
 

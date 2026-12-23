@@ -1476,7 +1476,7 @@ async function chRegionFind(n) {
 }
 const chRegionOnly = (r) => !/[a-z0-9]/.test(r.rest.replace(CH_REGION_FILL, ' '));   // nothing is asked besides the region: no need of the model
 const chRegionName = (r, lang) => r.name[lang] || r.name.en;
-const chRegionProfile = (r, lang) => ({ href: 'profile.html?region=' + r.id, label: lang === 'es' ? `Perfil de ${chRegionName(r, lang)}` : `Profile of ${chRegionName(r, lang)}` });
+const chRegionProfile = (r, lang) => ({ href: 'profile.html?region=' + r.id, label: lang === 'es' ? `Perfil: ${chRegionName(r, lang)}` : `Profile: ${chRegionName(r, lang)}` });
 function chRegionOutline(r) { if (chMapless() || chView() === '3d' || typeof setRegionFilter !== 'function') return false; setRegionFilter(r.id).catch(() => {}); return true; }   // app.js: outlined, the rest faded, the map framed on it
 /** One dataset in a region: its municipios in order, and the region's own figure only when it is an exact sum (a count or a dollar total, with a value in every municipio). */
 function chRegionData(r, k, st) {
