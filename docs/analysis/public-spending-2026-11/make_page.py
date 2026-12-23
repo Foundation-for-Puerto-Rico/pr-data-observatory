@@ -670,7 +670,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
 <script src="js/public_spending.js?v=32"></script>
-<script src="js/chatboot.js?v=128"></script>
+<script src="js/chatboot.js?v=129"></script>
 </body>
 </html>
 """
