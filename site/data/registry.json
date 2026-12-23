@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 197944307,
+ "total_bytes": 197947889,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 288,
-  "bytes": 197944307,
+  "bytes": 197947889,
   "records": 11878933,
   "fields": 3632,
   "values": 16843460,
@@ -621,7 +621,7 @@
   {
    "date": "2026-12-23",
    "files": 288,
-   "bytes": 197944307,
+   "bytes": 197947889,
    "records": 11878933,
    "fields": 3632,
    "values": 16843460,
@@ -8639,8 +8639,8 @@
   {
    "file": "plan_items.json",
    "title": "What published plans say they will do (pilot)",
-   "bytes": 3838536,
-   "gzip_bytes": 418256,
+   "bytes": 3842118,
+   "gzip_bytes": 418763,
    "loaded_by": [],
    "title_es": "Lo que dicen los planes publicados que van a hacer (piloto)",
    "domains": [
@@ -8651,7 +8651,7 @@
    "tier": "medium",
    "geography": "municipio",
    "time": "snapshot",
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "items": 1908,
    "kind": "data",
    "records": 1970,
@@ -8659,8 +8659,8 @@
    "values": 72811,
    "vertices": 0,
    "first_published": "2026-12-19",
-   "last_updated": "2026-12-22",
-   "versions": 3,
+   "last_updated": "2026-12-23",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "open",

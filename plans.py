@@ -281,7 +281,10 @@ def check(reg, items):
 def publish(reg, items):
     units = geography()
     wcrp = wcrp_communities()
-    by_community = {}
+    # Profiles need their barrio matches even when no published action mentions them.
+    by_community = {name: {"comunidad": name, "municipio": c["municipio"], "barrios": c["barrios"],
+                           "plans": [], "items": {"plan": 0, "name": 0, "barrio": 0}}
+                    for name, c in wcrp.items()}
     plans, rows, by_muni = [], [], {}
     for p in reg["plans"]:
         its = items[p["id"]]
@@ -343,8 +346,7 @@ def publish(reg, items):
                 row["lon"], row["lat"] = round(lon, 5), round(lat, 5)
             rows.append(row)
             for name, basis in zip(row["wcrp"], row["wcrp_basis"]):
-                c = by_community.setdefault(name, {"comunidad": name, "municipio": wcrp[name]["municipio"], "barrios": wcrp[name]["barrios"],
-                                                   "plans": [], "items": {"plan": 0, "name": 0, "barrio": 0}})
+                c = by_community[name]
                 c["items"][basis] += 1
                 if basis == "plan" and p["id"] not in c["plans"]:
                     c["plans"].append(p["id"])
