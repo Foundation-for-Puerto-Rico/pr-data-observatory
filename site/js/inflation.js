@@ -71,7 +71,7 @@
   }
 
   // ── 1. The headline chart: 12-month inflation, history and projection (the shared charts, Core.charts; the projection from the first projected month) ──
-  const COL = { pr: 'var(--ch-1)', us: 'var(--ch-2)' };   // palettes.js LINES: Puerto Rico first (charcoal), then blue
+  const COL = { pr: 'var(--ch-1)', us: 'var(--ch-2)' };   // palettes.js LINES: Puerto Rico first (charcoal), then green
   const NAME = { pr: 'Puerto Rico', us: 'United States' };
   function drawMain() {
     const rows = series(D).filter(r => r.i >= S.from * 12), from = rows.findIndex(r => r.i > mi(D.projection.origin.pr));

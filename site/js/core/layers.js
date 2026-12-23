@@ -91,6 +91,7 @@
     ] },
     { id: 'hazards', en: 'Hazards', es: 'Riesgos', icon: 'flood', rows: [
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
+      { id: 'lyLowSpots', domain: 'hazards', also: ['environment.land', 'environment'], key: 'lowspots', en: 'Low spots where rain can pool', es: 'Hondonadas donde puede acumularse la lluvia', src: { en: 'USGS 3DEP lidar', es: 'Lidar del USGS 3DEP' }, views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },   // lowspots.py (wanted rows lidar-terrain, karst-sinkholes)
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
       { id: 'lyAir', domain: 'hazards', also: ['health', 'environment'], key: 'air', en: 'Air quality monitors', es: 'Monitores de calidad del aire', src: 'EPA', views: B },   // air_quality.py (wanted row air-quality)

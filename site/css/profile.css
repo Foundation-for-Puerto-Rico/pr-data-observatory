@@ -11,12 +11,26 @@
 .pf-sec h2 small { font-size: 13px; color: var(--color-text-muted); font-weight: 400; }
 table.pf-tbl { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--color-surface); }
 table.pf-tbl th, table.pf-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--color-border-light); text-align: left; vertical-align: top; }
-table.pf-tbl thead th { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); vertical-align: bottom; }
+table.pf-tbl thead th { position: relative; height: 0; padding: 0; border: 0; }   /* for screen readers: each group's row shows the names (profile.js groupRow) */
 table.pf-tbl th[scope=row] { font-weight: 400; max-width: 360px; }
 table.pf-tbl th small, table.pf-tbl td small { display: block; color: var(--color-text-muted); font-size: 11px; }
 table.pf-tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
 table.pf-tbl td small.moe { display: inline; }
-table.pf-tbl tr.pf-g th { background: var(--color-bg); font-weight: 600; font-size: 12px; color: var(--color-primary-dark); }
+table.pf-tbl tr.pf-g > * { background: var(--color-bg); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); vertical-align: bottom; white-space: normal; border-bottom-color: var(--color-border); }
+table.pf-tbl tr.pf-g th { font-size: 12px; color: var(--color-primary-dark); }
+/* The search box stays under the top bar and the row of the group being read stays under the search box. A table that scrolls sideways cannot do the second
+   (its row would stick to its own frame), so there (profile.js fits) the names come back with each group and do not stay. */
+.pf-find { position: sticky; top: var(--topbar-height); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 56px; box-sizing: border-box; padding: 8px 0; margin-bottom: 12px; background: var(--color-bg); font-size: 13px; }
+.pf-find input { flex: 0 1 320px; min-width: 0; height: 38px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-size: 14px; padding: 0 10px; background: var(--color-surface); color: var(--color-text); }
+#pFound { color: var(--color-text-muted); }
+.prof-page .pf-sec[hidden], .prof-page .dict-nav a[hidden], .prof-tools .btn[hidden] { display: none; }
+html:has(.prof-page) { scroll-padding-top: calc(var(--topbar-height) + 68px); }
+@media (max-width: 600px) { .pf-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pf-find input { flex: 1 1 100%; } }
+@media (min-width: 861px) {
+  .pf-sec .tbl-wrap.fits, .fits table.pf-tbl { overflow: visible; }
+  .fits table.pf-tbl tr.pf-g > * { position: sticky; top: calc(var(--topbar-height) + 56px); z-index: 2; }
+}
+@media print { .pf-find { display: none; } table.pf-tbl tr.pf-g > * { position: static; } }
 .pf-miss { color: var(--color-text-muted); font-style: italic; }
 .pf-spark { width: 110px; height: 26px; display: block; }
 .prof .dict-nav a small { color: var(--color-text-muted); float: right; }

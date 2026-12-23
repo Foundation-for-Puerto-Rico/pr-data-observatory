@@ -145,7 +145,9 @@ function comunidadPopup(p, wrap = true) {
   return wrap ? `<div class="pop">${body}</div>` : `<div class="id-sec">${body}</div>`;
 }
 /** The card of a click on areas: their sections (built with wrap = false), then a link to the profile of the municipality under the click (name), when there is one. */
-function areasPopup(sections, name) {
-  const open = name ? `<div class="links"><button type="button" class="linklike" id="idOpenMuni">${esc(T('Open the {name} profile', { name }))}</button></div>` : '';
+/** The button to the area profile (profile.html): q is its place, area=72003, region=ersv or district=rd-27. */
+const profBtn = (q, label) => `<a class="btn primary" href="profile.html?${q}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(label)}</a>`;
+function areasPopup(sections, name, id) {
+  const open = name ? `<div class="links">${id ? profBtn('area=' + id, T('Area profile: all data for {name}', { name })) : ''}<button type="button" class="linklike" id="idOpenMuni">${esc(T('Key figures for {name}', { name }))}</button></div>` : '';
   return `<div class="pop">${sections.join('')}${open}</div>`;
 }
