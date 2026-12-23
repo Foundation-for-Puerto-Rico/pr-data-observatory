@@ -1,0 +1,195 @@
+"""Writes the Knowledge Area page "Simulations" (site/simulations.html) and its Spanish (i18n_src/es/simulations.json).
+
+  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py) and site/data/exposure_municipio.json (exposure.py);
+                                                           write the page and the Spanish of the page, site/js/simulations_page.js and site/js/sim_player.js.
+                                                           Then run python i18n.py.
+
+Every string is written once, as an (English, Spanish) pair, and every figure in the static text is read from the data files. The first simulation is storm
+surge: NOAA's model, not one of ours (docs/simulations.md). Prepared with Claude (AI) for FPR, 2026-12-23.
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+ES = {}
+
+
+def t(en, es):
+    key = " ".join(en.split())
+    if key in ES and ES[key] != " ".join(es.split()):
+        raise SystemExit(f"two Spanish texts for {key!r}")
+    ES[key] = " ".join(es.split())
+    return html.escape(key, quote=False)
+
+
+JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
+    ("Play", "Reproducir"), ("Pause", "Pausar"), ("Hurricane category", "Categoría del huracán"), ("Category {c}", "Categoría {c}"),
+    ("sustained winds of {w} mph", "vientos sostenidos de {w} mph"),
+    ("residents in the surge area ({p}% of Puerto Rico)", "residentes en el área de marejada ({p}% de Puerto Rico)"),
+    ("of them, where the water may be deeper than 3 ft", "de ellos, donde el agua puede pasar de 3 pies"),
+    ("homes in the surge area", "viviendas en el área de marejada"), ("of land may flood", "de terreno se pueden inundar"),
+    ("Map of the land that storm surge may flood in a category {c} hurricane, by depth of water",
+     "Mapa del terreno que la marejada ciclónica puede inundar en un huracán de categoría {c}, según la profundidad del agua"),
+    ("Depth of water above the ground", "Profundidad del agua sobre el terreno"),
+    ("up to 3 ft", "hasta 3 pies"), ("3 to 6 ft", "de 3 a 6 pies"), ("6 to 9 ft", "de 6 a 9 pies"), ("more than 9 ft", "más de 9 pies"),
+    ("Residents in the surge area by hurricane category", "Residentes en el área de marejada según la categoría del huracán"),
+    ("Residents in the surge area", "Residentes en el área de marejada"), ("Where the water may be deeper than 3 ft", "Donde el agua puede pasar de 3 pies"),
+    ("From category 1 to category 5, the residents in the surge area go from {a} to {b}.", "De la categoría 1 a la 5, los residentes en el área de marejada pasan de {a} a {b}."),
+    ("Municipio", "Municipio"), ("Residents", "Residentes"), ("% of its residents", "% de sus residentes"), ("Deeper than 3 ft", "A más de 3 pies"), ("Homes", "Viviendas"),
+    ("The data could not be loaded ({error}). Check your connection and reload.", "No se pudieron cargar los datos ({error}). Verifique su conexión y vuelva a cargar la página."),
+]
+JS_PLURAL = [   # Tn(n, one, other): the Spanish entry is [one, other]
+    ("Category {c}: {n} municipio with residents in the surge area. Select it to see it on the map.",
+     "Category {c}: {n} municipios with residents in the surge area. Select one to see it on the map.",
+     "Categoría {c}: {n} municipio con residentes en el área de marejada. Selecciónelo para verlo en el mapa.",
+     "Categoría {c}: {n} municipios con residentes en el área de marejada. Seleccione uno para verlo en el mapa."),
+]
+for en, es in JS:
+    t(en, es)
+
+
+def build():
+    D = json.loads((ROOT / "site" / "data" / "surge_surface.json").read_text(encoding="utf-8"))
+    X = json.loads((ROOT / "site" / "data" / "exposure_municipio.json").read_text(encoding="utf-8"))
+    pop = {c: sum(X["vars"][f"surge_cat{c}"]["pop"]) for c in range(1, 6)}
+    p1, p5 = f"{pop[1]:,}", f"{pop[5]:,}"
+    k1, k5 = round(D["km2"]["1"]["total"]), round(D["km2"]["5"]["total"])
+    px = round(D["pixel_m"])
+    ref = (ROOT / "site" / "birds.html").read_text(encoding="utf-8")
+    ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"account_tree", "dark_mode", "explore", "grid_view", "info", "light_mode", "play_arrow", "pause", "cyclone", "zoom_out_map", "compare_arrows"})
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t("Knowledge Area · Simulations", "Área de conocimiento · Simulaciones")}</title>
+<meta name="description" content="{t("Simulations on the map of Puerto Rico. First: how far a hurricane's storm surge may reach, by category, with the residents and homes in its path.", "Simulaciones en el mapa de Puerto Rico. La primera: hasta dónde puede llegar la marejada ciclónica de un huracán, según su categoría, con los residentes y las viviendas a su paso.")}">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/fpr-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={",".join(icons)}&display=block">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous">
+<link rel="stylesheet" href="css/twin.css?v={ver("css/twin.css")}">
+<link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
+<link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
+<link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
+<link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
+<link rel="stylesheet" href="css/simulations.css?v=1">
+<link rel="stylesheet" href="css/ws.css?v=9">
+<script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
+</head>
+<body class="research">
+<a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
+<header class="topbar">
+  <a class="logo" href="index.html" title="{t("PR Data Observatory home", "Inicio del Observatorio de Datos de PR")}"><img src="img/fpr-logo.png" alt="{t("Foundation for Puerto Rico. PR Data Observatory home", "Foundation for Puerto Rico. Inicio del Observatorio de Datos de PR")}"></a>
+  <div class="brand" data-gloss="off"><b>{t("Knowledge Area · Simulations", "Área de conocimiento · Simulaciones")}</b><span>{t("See what could happen, step by step, on the map of Puerto Rico", "Vea en el mapa de Puerto Rico, paso a paso, lo que podría pasar")}</span></div>
+  <div class="spacer"></div>
+  <nav class="views" aria-label="{t("Views", "Vistas")}">
+    <a class="btn" href="index.html" title="{t("Map: every layer and tool, in 2D or 3D", "Mapa: todas las capas y herramientas, en 2D o 3D")}"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">{t("Map", "Mapa")}</span></a>
+    <a class="btn" href="explore.html" title="{t("Map Gallery: ready-made maps, topics and your saved maps", "Galería de mapas: mapas preparados, temas y sus mapas guardados")}"><span class="ms-icon" aria-hidden="true">explore</span><span class="lbl">{t("Map Gallery", "Galería de mapas")}</span></a>
+    <a class="btn" href="data.html" title="{t("Data: datasets, map layers and places", "Datos: conjuntos de datos, capas del mapa y lugares")}"><span class="ms-icon" aria-hidden="true">grid_view</span><span class="lbl">{t("Data", "Datos")}</span></a>
+    <a class="btn" href="workflows.html" title="{t("Workflows: steps that turn data into a result on the map", "Flujos de trabajo: pasos que convierten datos en un resultado en el mapa")}"><span class="ms-icon" aria-hidden="true">account_tree</span><span class="lbl">{t("Workflows", "Flujos")}</span></a>
+    <a class="btn" href="knowledge.html" aria-current="page" title="{t("Knowledge: FPR studies, analyses and tools", "Conocimiento: estudios, análisis y herramientas de FPR")}"><span class="ms-icon" aria-hidden="true">lightbulb</span><span class="lbl">{t("Knowledge", "Conocimiento")}</span></a>
+    <a class="btn" href="dictionary.html" title="{t("Data Dictionary: meanings, sources, licenses, how to cite", "Diccionario de datos: significados, fuentes, licencias y cómo citar")}"><span class="ms-icon" aria-hidden="true">menu_book</span><span class="lbl">{t("Data Dictionary", "Diccionario de datos")}</span></a>
+    <a class="btn" href="learn.html" title="{t("Learn: short lessons about maps and spatial analysis", "Aprende: lecciones cortas sobre mapas y análisis espacial")}"><span class="ms-icon" aria-hidden="true">school</span><span class="lbl">{t("Learn", "Aprende")}</span></a>
+    <a class="btn" href="about.html" title="{t("About: this initiative, how to use the Observatory, terms", "Acerca de: esta iniciativa, cómo usar el Observatorio y los términos")}"><span class="ms-icon" aria-hidden="true">info</span><span class="lbl">{t("About", "Acerca de")}</span></a>
+  </nav>
+</header>
+
+<nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
+  <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
+  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+</nav>
+
+<main class="page">
+  <div class="note caution review-note" role="note" data-ka-note></div>
+
+  <section class="hero" id="now">
+    <div class="eyebrow">{t("Knowledge Area · Hazards", "Área de conocimiento · Riesgos")}</div>
+    <h1>{t("Simulations: how far could a hurricane push the sea?", "Simulaciones: ¿hasta dónde puede empujar el mar un huracán?")}</h1>
+    <p class="lede">{t(f"Storm surge is seawater that a hurricane's wind pushes onto land. In a category 1 hurricane it may reach land where {p1} people live. In a category 5, {p5}. Choose a category, or select Play to go from 1 to 5.", f"La marejada ciclónica es agua de mar que el viento de un huracán empuja hacia la tierra. En un huracán de categoría 1 puede llegar a terrenos donde viven {p1} personas. En uno de categoría 5, {p5}. Escoja una categoría o seleccione Reproducir para ir de la 1 a la 5.")}</p>
+    <div class="note caution"><b>{t("Do not use this page to decide whether to evacuate.", "No use esta página para decidir si debe desalojar.")}</b> {t("In an emergency, follow your municipio's emergency management office and the National Weather Service in San Juan (weather.gov/sju).", "En una emergencia, siga las instrucciones de la oficina de manejo de emergencias de su municipio y del Servicio Nacional de Meteorología en San Juan (weather.gov/sju).")}</div>
+  </section>
+
+  <section class="block" id="surge">
+    <h2><span class="ms-icon" aria-hidden="true">cyclone</span>{t("1 · Storm surge by hurricane category", "1 · Marejada ciclónica según la categoría del huracán")}</h2>
+    <p class="su-label">{t("Simulation, not a forecast", "Simulación, no es un pronóstico")}</p>
+    <div id="suPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="suMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="suLegend" data-t="skip"></p>
+        <p class="pm-small" id="suStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="suHome">{t("See all of Puerto Rico", "Ver todo Puerto Rico")}</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="suNow" data-t="skip"></p>
+        <div class="su-figs" id="suFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>{t("How to read the map.", "Cómo leer el mapa.")}</b> {t("Each color shows the deepest water that surge may bring to that place, at high tide, over many simulated hurricanes of that category. No single hurricane floods all of these places at once.", "Cada color muestra el agua más profunda que la marejada puede llevar a ese lugar, con marea alta, entre muchos huracanes simulados de esa categoría. Ningún huracán inunda todos estos lugares a la vez.")}</div>
+    <div class="card pm-chart" id="suChart" data-t="skip"></div>
+    <p class="pm-p" id="suRead" data-t="skip"></p>
+    <h3>{t("Municipios in the surge area", "Municipios en el área de marejada")}</h3>
+    <div class="card pm-tablebox" id="suTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Municipios in the surge area", "Municipios en el área de marejada")}"></div>
+  </section>
+
+  <section class="block" id="compare">
+    <h2><span class="ms-icon" aria-hidden="true">compare_arrows</span>{t("2 · Storm surge is not sea level rise", "2 · La marejada ciclónica no es el aumento del nivel del mar")}</h2>
+    <div class="note"><b>{t("Storm surge is sudden.", "La marejada ciclónica es repentina.")}</b> {t("It arrives with a hurricane and drains afterward.", "Llega con un huracán y luego el agua se retira.")}</div>
+    <div class="note"><b>{t("Sea level rise is slow.", "El aumento del nivel del mar es lento.")}</b> {t("It happens over decades and the land stays under water. A higher sea also lets surge reach farther inland. This simulation does not include that effect.", "Ocurre a lo largo de décadas y el terreno queda bajo el agua. Con el mar más alto, la marejada también llega más adentro. Esta simulación no incluye ese efecto.")}</div>
+    <p class="pm-small"><a href="3d.html">{t("See sea level rise by year in the 3D view", "Ver el aumento del nivel del mar por año en la vista 3D")}</a></p>
+  </section>
+
+  <section class="block" id="method">
+    <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
+    <div class="note"><b>{t("Whose model it is.", "De quién es el modelo.")}</b> {t("The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.", "El Centro Nacional de Huracanes corrió su modelo de marejada SLOSH con muchos huracanes simulados de cada categoría, con distintas direcciones, velocidades y puntos de entrada. Para cada lugar guardó el agua más alta. El Observatorio no corrió ni cambió el modelo.")}</div>
+    <div class="note"><b>{t("What we did.", "Qué hicimos.")}</b> {t(f"We drew NOAA's cells of about 10 m in blocks of about {px} m, so the map loads quickly. A block is colored when at least half of it floods, with its middle depth. This is not an official NOAA map. The land that may flood, {k1} km² in category 1 and {k5} km² in category 5, is measured on NOAA's own cells.", f"Dibujamos las celdas de NOAA, de unos 10 m, en bloques de unos {px} m, para que el mapa cargue rápido. Un bloque lleva color cuando se inunda al menos la mitad, con su profundidad mediana. No es un mapa oficial de NOAA. El terreno que se puede inundar, {k1} km² en la categoría 1 y {k5} km² en la categoría 5, se mide en las celdas originales de NOAA.")}</div>
+    <div class="note"><b>{t("Residents and homes.", "Residentes y viviendas.")}</b> {t("They come from the 2020 Census. Each census block counts whole, by one point inside it, so the figures for a small area are approximate.", "Vienen del Censo 2020. Cada bloque censal cuenta completo, según un punto en su interior, así que las cifras de un área pequeña son aproximadas.")}</div>
+    <div class="note"><b>{t("What it leaves out.", "Lo que no incluye.")}</b> {t("Rain and river floods, waves breaking on the shore as they happen in a real storm, erosion, a higher sea in the future, and new construction. A hurricane's category measures only its wind: its size, speed and path also change the surge. Water can go beyond the area shown.", "La lluvia y las crecidas de los ríos, el golpe de las olas en la costa como ocurre en una tormenta real, la erosión, un mar más alto en el futuro y las construcciones nuevas. La categoría de un huracán mide solo su viento: su tamaño, velocidad y trayectoria también cambian la marejada. El agua puede pasar del área que se muestra.")}</div>
+    <div class="note"><b>{t("Not for one house.", "No es para una casa en particular.")}</b> {t("A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.", "Un bloque es más grande que un solar, y los mapas son de 2018. Sirven para comparar áreas, no para evaluar una propiedad.")}</div>
+  </section>
+
+  <section class="block" id="sources">
+    <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
+    <div class="note"><b>{t("Storm surge.", "Marejada ciclónica.")}</b> {t("NOAA National Hurricane Center, storm surge maps for Puerto Rico (SLOSH Maximum of MEOWs, high tide), November 2018. US Government work.", "Centro Nacional de Huracanes de NOAA, mapas de marejada ciclónica de Puerto Rico (SLOSH Maximum of MEOWs, marea alta), noviembre de 2018. Obra del Gobierno de los Estados Unidos.")}</div>
+    <div class="note"><b>{t("Residents and homes counted.", "Residentes y viviendas contados.")}</b> {t("US Census Bureau, 2020 Census blocks.", "Negociado del Censo de los Estados Unidos, bloques del Censo 2020.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), and data/exposure_municipio.json (exposure.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), y data/exposure_municipio.json (exposure.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos.")}</div>
+  </section>
+</main>
+<script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
+<script>Core.knowledge.render(); I18N.apply();</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
+<script src="js/common.js?v={ver("js/common.js")}"></script>
+<script src="js/core/text.js?v={ver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={ver("js/core/charts.js")}"></script>
+<script src="js/sim_player.js?v=1"></script>
+<script src="js/simulations_page.js?v=1"></script>
+<script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
+</body>
+</html>
+"""
+    base = dict(ES)   # a lead can open two notes ("Public transit."): read the pairs from a copy
+    for m in re.finditer(r"<b>([^<]*)</b> ([^<]*)</(?:div|p)>", page):
+        lead, body = " ".join(html.unescape(m.group(1)).split()), " ".join(html.unescape(m.group(2)).split())
+        key = " ".join(f"<b>{m.group(1)}</b> {m.group(2)}".split())
+        ES[key] = f"<b>{html.escape(base[lead], quote=False)}</b> {html.escape(base[body], quote=False)}"
+        ES.pop(lead, None)
+        ES.pop(body, None)
+    (ROOT / "site" / "simulations.html").write_text(page, encoding="utf-8", newline="\n")
+    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es.update(ES)
+    for one, other, es_one, es_other in JS_PLURAL:
+        es[one] = [es_one, es_other]
+    (ROOT / "i18n_src" / "es" / "simulations.json").write_text(json.dumps(es, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote site/simulations.html and i18n_src/es/simulations.json ({len(es) - 1} strings)")
+
+
+if __name__ == "__main__":
+    build()

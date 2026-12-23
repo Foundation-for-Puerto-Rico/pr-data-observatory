@@ -10050,6 +10050,64 @@
    "review": [],
    "tier": "small",
    "note": "15 series for the 78 municipios and Puerto Rico (the key list ends with 72), 1 July of each year 2010-2025: people and share of residents under 5, 5-17, 18-24, 25-44, 45-64, 65 and over and 85 and over, and the median age (Puerto Rico's computed from five-year groups). 2010-2019 from Vintage 2020, 2020-2025 from Vintage 2025. Built by pep_age.py (roadmap DX-4, wanted row pop-estimates)."
+  },
+  {
+   "id": "surge_surface_png",
+   "file": "surge_surface.png",
+   "title": {
+    "en": "Storm surge image: depth of water by hurricane category, blocks of about 60 m (NOAA NHC, SLOSH)",
+    "es": "Imagen de la marejada ciclónica: profundidad del agua según la categoría del huracán, bloques de unos 60 m (NOAA NHC, SLOSH)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2018,
+    "last": 2018
+   },
+   "sources": [
+    "nhc_slosh"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The five maps of NOAA's National Hurricane Center (category 1 to 5, high tide, near worst case) in one indexed PNG on a longitude/latitude grid. A pixel's color is a code, not a color to look at: the depth class (0 dry, 1 up to 3 ft, 2 up to 6, 3 up to 9, 4 deeper) in category 1 + 8 x category 2 in red, 3 + 8 x 4 in green, 5 in blue. A block is wet when at least half of its 10 m cells are. Drawn by the Simulations page. Built by surge_surface.py; docs/simulations.md."
+  },
+  {
+   "id": "surge_surface",
+   "file": "surge_surface.json",
+   "title": {
+    "en": "Storm surge image: its corners, depth classes and flooded area by hurricane category",
+    "es": "Imagen de la marejada ciclónica: sus esquinas, sus clases de profundidad y el área inundada según la categoría del huracán"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2018,
+    "last": 2018
+   },
+   "sources": [
+    "nhc_slosh"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The corners, size and code of surge_surface.png; the land that may flood in each category, in km2, in all and by depth class, measured on NOAA's own cells; and the municipios with residents in a surge area, with the box of their outline. Built by surge_surface.py; docs/simulations.md."
   }
  ]
 }

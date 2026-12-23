@@ -715,9 +715,9 @@ def family(name):
     """The adapter family of a published file, or None when no adapter knows it (a test makes sure every published data file has one)."""
     if name in FAMILY:
         return FAMILY[name]
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
         return "image"
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".json"):
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface"))) and name.endswith(".json"):
         return "meta"
     if name.endswith(".geojson"):
         return "geojson"

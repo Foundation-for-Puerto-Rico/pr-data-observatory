@@ -263,6 +263,13 @@
       "kind": "analysis", "domains": ["economy"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "The Census of Agriculture publishes each crop for Puerto Rico and for eight agricultural regions, never for a municipio. Tables of the farms, the cuerdas and the harvest of 34 crops in the censuses of 2018 and 2022 (rambután only in 2022), with the figures USDA withholds named as withheld, never shown as zero.", "es": "El Censo de Agricultura publica cada cultivo para Puerto Rico y para ocho regiones agrícolas, nunca para un municipio. Tablas de las fincas, las cuerdas y la cosecha de 34 cultivos en los censos de 2018 y 2022 (el rambután solo en 2022), con las cifras que el USDA retiene nombradas como retenidas, nunca mostradas como cero." },
       "datasets": ["ag_regions"], "related": [], "reviewer": []
+    },
+    {
+      "id": "simulations", "label": { "en": "Simulations", "es": "Simulaciones" }, "icon": "water", "page": "simulations.html", "status": "published", "review": true, "ai": true,
+      "title": { "en": "Simulations: how far could a hurricane push the sea?", "es": "Simulaciones: ¿hasta dónde puede empujar el mar un huracán?" },
+      "kind": "analysis", "domains": ["hazards"], "audience": "public", "updated": "2026-12", "cite": "#sources",
+      "summary": { "en": "Play a hurricane from category 1 to 5 and see on the map how far its storm surge may reach, how deep the water may be, and how many residents and homes are in that area, for Puerto Rico and each municipio. NOAA's model results: a simulation, not a forecast.", "es": "Vea en el mapa, de la categoría 1 a la 5, hasta dónde puede llegar la marejada ciclónica de un huracán, qué profundidad puede tener el agua y cuántos residentes y viviendas hay en esa área, en Puerto Rico y en cada municipio. Resultados del modelo de NOAA: una simulación, no un pronóstico." },
+      "datasets": ["surge_surface", "surge_surface_png", "exposure_municipio"], "related": [], "reviewer": []
     }
   ]
 }
