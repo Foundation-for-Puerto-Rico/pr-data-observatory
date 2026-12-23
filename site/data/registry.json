@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 197943622,
+ "total_bytes": 197944307,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 288,
-  "bytes": 197943622,
+  "bytes": 197944307,
   "records": 11878933,
   "fields": 3632,
   "values": 16843460,
@@ -621,7 +621,7 @@
   {
    "date": "2026-12-23",
    "files": 288,
-   "bytes": 197943622,
+   "bytes": 197944307,
    "records": 11878933,
    "fields": 3632,
    "values": 16843460,
@@ -1945,7 +1945,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38700,
-   "gzip_bytes": 11523,
+   "gzip_bytes": 11519,
    "loaded_by": [
     {
      "route": "map",
@@ -1980,7 +1980,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-23",
-   "versions": 575,
+   "versions": 576,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3209,8 +3209,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7638983,
-   "gzip_bytes": 1555273,
+   "bytes": 7639251,
+   "gzip_bytes": 1555369,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3229,7 +3229,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-23",
-   "versions": 413,
+   "versions": 414,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3471,8 +3471,8 @@
   {
    "file": "dictionary_detail_hazards.json",
    "title": "Data dictionary page: the full entries of the Hazards domain, read when one is opened",
-   "bytes": 291031,
-   "gzip_bytes": 56026,
+   "bytes": 291299,
+   "gzip_bytes": 56130,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Riesgos, que se leen al abrir una",
    "domains": [
@@ -3490,7 +3490,7 @@
    "vertices": null,
    "first_published": "2026-11-04",
    "last_updated": "2026-12-23",
-   "versions": 31,
+   "versions": 32,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3912,8 +3912,8 @@
   {
    "file": "dictionary_list_es.json",
    "title": "Data dictionary page in Spanish: the names, labels, source cards and area texts, read right after the page is ready",
-   "bytes": 603624,
-   "gzip_bytes": 154103,
+   "bytes": 603620,
+   "gzip_bytes": 154104,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3936,7 +3936,7 @@
    "vertices": null,
    "first_published": "2026-10-21",
    "last_updated": "2026-12-23",
-   "versions": 156,
+   "versions": 157,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3980,8 +3980,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1705442,
-   "gzip_bytes": 432001,
+   "bytes": 1705595,
+   "gzip_bytes": 432046,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -4004,7 +4004,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-23",
-   "versions": 142,
+   "versions": 143,
    "documented_by": 0,
    "review": {
     "status": "none",

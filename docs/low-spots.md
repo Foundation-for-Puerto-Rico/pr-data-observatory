@@ -33,7 +33,23 @@ Many of the low spots that fill with a few millimeters are dips in the beds of s
 
 - **Against the USGS sinkholes:** of the 13,417 outlines of 1,000 m² or more, 99.5% have at least half of their area inside a low spot found here. The inventory used other lidar (2018), another method and a geologist's review. The build stops under 90%.
 - **The land that drains to each low spot** was computed again with a separate program (a priority flood written for the check) in two windows, one of 3.5 by 3.5 km and one of 3 by 3 km, with 102 low spots. The total area agreed within 0.1%, and the middle 90% of the low spots within 1.5%.
-- **Not checked:** the layer has not been compared with records of streets or homes that flooded. That is the next step before anyone uses it to choose sites.
+- **Against flood reports (2026-12-23):** a modest match. See the next section.
+
+## Compared with recorded floods (2026-12-23)
+
+Question: is there more low ground around the places where floods were reported than around other places where people live?
+
+- **Flood reports.** National Weather Service local storm reports of flood and flash flood, 2005 to 2026, from the Iowa Environmental Mesonet archive
+  (3,025 in Puerto Rico; 590 different places once reports that name a river or a stream are set apart). Within 500 m of those places, low spots
+  (sinkholes left out) cover 6.7% of the ground, against 5.3% around places drawn at random in the same municipio, in proportion to its homes: 1.26 times
+  (95% interval 1.14 to 1.45). Among places with similar relief it is 1.12 times (1.06 to 1.21): part of the match is only that both are in flat land.
+- **A check of the check.** Reports of wind, hail and tornadoes, made by the same people and rounded the same way, show no clear match: 1.07 times (0.90 to 1.33).
+- **Flood insurance claims: no clear answer.** Block groups with more low ground had 1.14 times the rain claims per policy (473 claims since 2009), with an
+  interval of 0.62 to 1.75, which includes no difference. (Claims per home match much better, but so do the policies: people insure where it floods.
+  The rain claims are those with cause of damage 4; FEMA's page that defines the codes could not be opened that day.)
+
+What it means: the layer says something true about where water collects, at the scale of a neighborhood. It does not tell which street or home floods. The
+reports are placed to about 1 km, so they cannot test one low spot. That needs flood locations by address, for example from a municipio's emergency office.
 
 ## Limits
 
