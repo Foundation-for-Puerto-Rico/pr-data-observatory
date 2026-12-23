@@ -330,10 +330,15 @@
    "where": "ci"
   },
   "beachnotices": {
-   "how": "python beach_notices.py --refresh (reads DRNA's list again and the notices its cache does not have), then read each new notice against DRNA's page (docs/beach-notices.md)",
-   "runs": [],
-   "where": "local",
-   "why": "A person reads each new notice against DRNA's page before the copy is published, and the build stops on a notice it cannot read. A scheduled rebuild would ask DRNA's site from a GitHub runner every week: FPR has not decided that."
+   "how": "python beach_notices.py --refresh (reads the first pages of DRNA's list until one holds a notice its cache knows, and the notices that are new; docs/beach-notices.md)",
+   "runs": [
+    "python beach_notices.py --refresh"
+   ],
+   "files": [
+    "beach_notices.json",
+    "beach_notices_history.json"
+   ],
+   "where": "ci"
   },
   "spending": {
    "how": "python ogp_budget.py --refresh",
@@ -2416,7 +2421,7 @@
    "hot_months": [],
    "unit": "beachnotices",
    "review": "human",
-   "note": "DRNA posts a notice about once a week. Rebuilt by hand each week; the pop-up says how old the newest notice in the copy is and links to DRNA, so a late rebuild shows as an old notice, never as a current one."
+   "note": "DRNA posts a notice about once a week. A weekly run rebuilds the copy on a runner and opens a pull request that waits for a person, who reads each new notice against DRNA's page. The build stops on a new notice it cannot read. The pop-up says how old the newest notice in the copy is and links to DRNA, so a late rebuild shows as an old notice, never as a current one."
   },
   {
    "id": "ogp",
