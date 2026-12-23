@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 198039915,
+ "total_bytes": 198039982,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 290,
-  "bytes": 198039915,
+  "bytes": 198039982,
   "records": 11986667,
   "fields": 3659,
   "values": 16951477,
@@ -621,7 +621,7 @@
   {
    "date": "2026-12-23",
    "files": 290,
-   "bytes": 198039915,
+   "bytes": 198039982,
    "records": 11986667,
    "fields": 3659,
    "values": 16951477,
@@ -1945,7 +1945,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38881,
-   "gzip_bytes": 11553,
+   "gzip_bytes": 11554,
    "loaded_by": [
     {
      "route": "map",
@@ -1980,7 +1980,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-23",
-   "versions": 579,
+   "versions": 581,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3209,8 +3209,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7643242,
-   "gzip_bytes": 1556743,
+   "bytes": 7643309,
+   "gzip_bytes": 1556752,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3229,7 +3229,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-23",
-   "versions": 415,
+   "versions": 416,
    "documented_by": 0,
    "review": {
     "status": "none",
