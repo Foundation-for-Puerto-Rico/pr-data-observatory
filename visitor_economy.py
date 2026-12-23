@@ -19,7 +19,7 @@ model keeps up to date:
 ``site/data/visitor_lodging.json``  the Puerto Rico Tourism Company's room
     inventory (endorsed lodging: name, kind, municipio, rooms) and FPR's
     list of non-endorsed lodging (``visitor_lodging_non_endorsed.csv``:
-    name and municipio; the model has no room count for them).
+    name and municipio; its room counts are not published).
 
 What it reads, and what it never reads
 --------------------------------------

@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 180966378,
+ "total_bytes": 180966841,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 287,
-  "bytes": 180966378,
-  "records": 11842276,
+  "bytes": 180966841,
+  "records": 11842316,
   "fields": 3627,
-  "values": 16696899,
+  "values": 16697059,
   "items": 1580,
   "vertices": 4747583,
   "counted_files": 242,
@@ -621,10 +621,10 @@
   {
    "date": "2026-12-23",
    "files": 287,
-   "bytes": 180966378,
-   "records": 11842276,
+   "bytes": 180966841,
+   "records": 11842316,
    "fields": 3627,
-   "values": 16696899,
+   "values": 16697059,
    "items": 1580
   }
  ],
@@ -1944,7 +1944,7 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38649,
+   "bytes": 38650,
    "gzip_bytes": 11493,
    "loaded_by": [
     {
@@ -1980,7 +1980,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-23",
-   "versions": 566,
+   "versions": 568,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -12176,8 +12176,8 @@
   {
    "file": "visitor_air.json",
    "title": "Air passengers arriving in Puerto Rico by month, airport and origin airport, 2014 to 2026 (BTS T-100)",
-   "bytes": 73032,
-   "gzip_bytes": 29899,
+   "bytes": 73523,
+   "gzip_bytes": 30080,
    "loaded_by": [
     {
      "route": "visitoreconomy",
@@ -12192,15 +12192,15 @@
    "tier": "small",
    "geography": "island",
    "time": "period",
-   "built": "2026-12-02",
+   "built": "2026-12-23",
    "kind": "data",
-   "records": 6143,
+   "records": 6183,
    "fields": 4,
-   "values": 24572,
+   "values": 24732,
    "vertices": null,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-02",
-   "versions": 1,
+   "last_updated": "2026-12-23",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -12210,8 +12210,8 @@
   {
    "file": "visitor_economy.json",
    "title": "Visitor economy of Puerto Rico: visitors, nights, spending and jobs supported by lodging type, 2024 to 2026, with the yearly trend from 2014 (FPR VEP model)",
-   "bytes": 11383,
-   "gzip_bytes": 3660,
+   "bytes": 11367,
+   "gzip_bytes": 3620,
    "loaded_by": [
     {
      "route": "visitoreconomy",
@@ -12226,15 +12226,15 @@
    "tier": "small",
    "geography": "island",
    "time": "period",
-   "built": "2026-12-02",
+   "built": "2026-12-23",
    "kind": "data",
    "records": 292,
    "fields": 4,
    "values": 1168,
    "vertices": null,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-02",
-   "versions": 3,
+   "last_updated": "2026-12-23",
+   "versions": 4,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -12245,7 +12245,7 @@
    "file": "visitor_lodging.json",
    "title": "Places to stay in Puerto Rico: the Tourism Company's endorsed lodging with its rooms, and FPR's list of non-endorsed lodging, by municipio",
    "bytes": 19799,
-   "gzip_bytes": 4515,
+   "gzip_bytes": 4514,
    "loaded_by": [
     {
      "route": "visitoreconomy",
@@ -12260,15 +12260,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-02",
+   "built": "2026-12-23",
    "kind": "data",
    "records": 260,
    "fields": 5,
    "values": 1080,
    "vertices": null,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-02",
-   "versions": 1,
+   "last_updated": "2026-12-23",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -12287,8 +12287,8 @@
   {
    "file": "visitor_regions.json",
    "title": "Puerto Rico's visitor economy by tourism region: visitors, nights and spending by lodging type, 2024 to 2026 (FPR model, first estimate)",
-   "bytes": 36641,
-   "gzip_bytes": 9957,
+   "bytes": 36628,
+   "gzip_bytes": 10124,
    "loaded_by": [
     {
      "route": "visitoreconomy",
@@ -12303,15 +12303,15 @@
    "tier": "small",
    "geography": "region",
    "time": "period",
-   "built": "2026-12-03",
+   "built": "2026-12-23",
    "kind": "data",
    "records": 673,
    "fields": 5,
    "values": 3365,
    "vertices": null,
    "first_published": "2026-12-03",
-   "last_updated": "2026-12-03",
-   "versions": 1,
+   "last_updated": "2026-12-23",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
