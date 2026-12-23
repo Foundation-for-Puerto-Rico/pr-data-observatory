@@ -133,21 +133,33 @@ What they state, and where it comes from:
 
 ## Evaluation
 
-50 questions (35 in Spanish, 15 in English), each with the layers or datasets that a correct answer must include:
+80 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`: the 50 of the first test and 30 written on 2026-12-23. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
-| | Right | Time |
-|---|---|---|
-| Rules alone | 30 of 50 | Immediate |
-| Claude Haiku 5.5, its choices | 48 of 50 | 1.9 s (median) |
-| Claude Haiku 5.5, what the page then shows | 48 of 50 | Not measured |
+The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
-The last row passes the model's recorded answers through this code. The two misses are "more older people living alone and less public transportation" (shows transportation only) and "where sea level rises and there are hotels" (shows lodging listings, which the answer key didn't list).
+Two versions of the instructions for the model were compared on 2026-12-23, each run twice:
+
+| | First 50 | New 30 | Both, of 160 |
+|---|---|---|---|
+| Earlier instructions | 49 and 48 | 26 and 27 | 150 |
+| Instructions in use | 49 and 47 | 29 and 29 | 154 |
+
+The median time was 1.9 seconds, and the slowest answer took 5.1.
+
+The instructions in use tell the model to offer the closest data, and say what is missing, when the exact data don't exist. They also tell it to use a dataset when something in the question has no layer. They were written after two failures on the published site, and those two questions are in the new set. In the other 28, the earlier instructions got 52 of 56 and the ones in use got 56 of 56.
+
+What still fails at times:
+
+- "Where do more older people live alone?" and "hospitales en zonas inundables" failed in one of two runs.
+- "Quiero ver los mayores que viven lejos de un hospital" lost one of its two ideas in one of two runs. It didn't fail with the earlier instructions.
+- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer. The key wasn't changed after the results.
 
 Limits of this test:
 
-- An AI assistant wrote 49 of the 50 questions and every expected answer. Five were chosen because the rules fail them. Real questions from the team could give another result.
-- The test called the model through Anthropic's API. On 2026-12-23, after publishing, five questions were asked through the published site. Three got the expected layers or datasets. "Where do more older people live alone?" got no dataset, although the observatory has one-person households, and "hospitales en zonas inundables" got the flood zones without the hospital datasets. The first question took 9 seconds and the others 1.7 to 4.1.
-- The list tested has the same 830 ids as the published one, but 141 lines had other names. The full test hasn't been repeated with the published list. It costs about $0.32.
+- An AI assistant wrote 79 of the 80 questions and every expected answer. Real questions could give another result.
+- The model doesn't always give the same answer. With two runs, a difference of one or two questions can be chance.
+- A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
+- The test measures the model's choices, not what the page then draws.
 
 A correct choice of layers doesn't mean that the map answers the whole question. For example, the map shows communities over landslide susceptibility, but it doesn't compute which communities are inside a zone.
 
@@ -159,7 +171,7 @@ You need an administrator of the Claude Console organization and the Contributor
 2. **Azure Storage.** Create the table `askcounter` in the site's storage account, and a shared access signature for that table only, with permission to read, add and update, HTTPS only, and an expiry date. When it expires, the rules answer every question.
 3. **Static Web App > Environment variables.** Add `ANTHROPIC_API_KEY`, `ASK_AI_COUNTER_URL` and `ASK_AI_ENABLED` with the value `1`.
 4. **Publish** the page with `CH_AI.all` set to `true` and the privacy texts. Without the settings, the page works and the rules answer.
-5. **Check it.** Ask "comunidades WCRP con riesgo de deslizamientos" on the map. The answer must say that an AI model chose the data. Then repeat the [evaluation](#evaluation) with the published list.
+5. **Check it.** Ask "comunidades WCRP con riesgo de deslizamientos" on the map. The answer must say that an AI model chose the data. Then run the [evaluation](#evaluation).
 
 ## Turn it off
 
