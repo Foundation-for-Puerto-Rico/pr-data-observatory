@@ -26,6 +26,7 @@ const TX = {
     footAi: 'Your question is sent to Claude, an artificial intelligence model by Anthropic (a company in the United States), which chooses the layers and data to show. The observatory computes the figures. Do not write names, addresses or other personal information.', aiMore: 'Privacy',
     aiOff: 'Answer without AI', aiOn: 'Answer with AI', aiNote: 'An AI model chose the data and layers of this answer; the figures come from the observatory. Check that they are what you asked for.',
     aiMissing: 'The observatory does not have everything this question asks for; this is the closest it has.',
+    precise: 'Did you mean something else? Choose one to be more precise:', unsure: 'I am not sure what you are looking for. Is it one of these?', unsureElse: 'If not, say it with one more detail: the topic, the place or who it is about.',
     chips: ['Where is unemployment highest?', 'Transportation and housing', 'What are the most interesting patterns?', 'Do jobs and pay move together?', 'Tell me about Ponce', 'What data is missing?'],
     working: 'Working…', loading: 'Loading the data…',
     sawYear: (y) => `Year set to ${y}.`,
@@ -54,6 +55,7 @@ const TX = {
     footAi: 'Su pregunta se envía a Claude, un modelo de inteligencia artificial de Anthropic (una empresa de Estados Unidos), que escoge las capas y los datos que se muestran. El observatorio calcula las cifras. No escriba nombres, direcciones ni otra información personal.', aiMore: 'Privacidad',
     aiOff: 'Contestar sin IA', aiOn: 'Contestar con IA', aiNote: 'Un modelo de IA escogió los datos y las capas de esta respuesta; las cifras son del observatorio. Verifique que son lo que pidió.',
     aiMissing: 'El observatorio no tiene todo lo que pide esta pregunta; esto es lo más cercano que tiene.',
+    precise: '¿Buscaba otra cosa? Escoja una para precisar:', unsure: 'No estoy seguro de qué busca. ¿Es una de estas?', unsureElse: 'Si no, dígalo con un detalle más: el tema, el lugar o de quién se trata.',
     chips: ['¿Dónde es más alto el desempleo?', 'Transporte y vivienda', '¿Cuáles son los patrones más interesantes?', '¿Empleos y salarios se mueven juntos?', 'Hábleme de Ponce', '¿Qué datos faltan?'],
     working: 'Trabajando…', loading: 'Cargando los datos…',
     sawYear: (y) => `Año cambiado a ${y}.`,
@@ -870,7 +872,7 @@ const Handlers = {
       html += chP(`${B(chTitle(k, v.norm, r.year))}${st.dir === 'asc' ? ` — ${st.lang === 'es' ? 'los más bajos' : 'lowest'}` : ''}`) + chTable([st.lang === 'es' ? 'Municipio' : 'Municipality', chClip(chLabel(k), 34)], [...r.top.map((x, j) => [x.place, chVal(k, x.value, v.norm, false, true) + (rows && rows[j].m != null && isFinite(rows[j].m) ? ` ±${m.type === 'rate' ? fmt(rows[j].m, 1) : chVal(k, rows[j].m)}` + (chUnreliable(rows[j].v, rows[j].m) ? (st.lang === 'es' ? ' (poco confiable)' : ' (unreliable)') : '') : '')]), [t.island, chVal(k, r.puertoRico, v.norm, false, true)]], st.lang);
       if (rows && rows.some(x => x.m != null)) { const all = api.places().slice(0, -1).map((p, i) => ({ name: p, v: chVec(k, { year: r.year }).values[i], m: mo[i] })).filter(x => x.v != null); html += chMoeRead(rows, all, st.lang, st.lang === 'es' ? 'municipios' : 'municipios'); }
     }
-    if (views.length > 1) html += `<p class="ch-note">${st.lang === 'es' ? 'Los totales favorecen a los municipios grandes; la segunda tabla lo corrige por población.' : 'Totals favor big municipalities; the second table corrects for population.'}</p>`;
+    if (views.length > 1) html += `<p class="ch-note">${st.lang === 'es' ? 'Los totales favorecen a los municipios grandes; la segunda tabla lo corrige.' : 'Totals favor big municipalities; the second table corrects for that.'}</p>`;
     html += chRankNotes(m, st.rest, st.n, st.lang);
     const notes = chYearNotes({ years: year ? [year] : [] }, [k], [chVec(k, { year })], st.lang); if (notes.length) html += `<p class="ch-note">${notes.map(esc).join(' ')}</p>`;
     const pl = st.u && st.places.length === 1 ? st.places[0] : null;
@@ -1079,6 +1081,12 @@ function chLayersOn(ids) {   // the switches with these ids, on (never off); the
   (ids || []).forEach(id => { const el = /^ly\w+$|^walkRings$/.test(id) && id !== 'lyCols' && document.getElementById(id); if (!el || el.type !== 'checkbox') return; if (!el.checked) { el.checked = true; el.dispatchEvent(new Event('change')); } done.push(id); });
   if (typeof ecContextSync === 'function') ecContextSync();   // the Economy tab's copy of the switches (economy.js)
   return done;
+}
+const CH_FARM = /\b(?:agric\w*|agro\w*|farm\w*|crops?|cultiv\w*|cosech\w*|siembr\w*|sembrar|fertil\w*|finca\w*)\b/;
+function chSoilFor(st) {   // the Soils layer opens on the soil type; a question about farming needs its view of how good the land is to farm (soil.js SOIL_MENU 'farm')
+  if (!(st.ctx || []).includes('lySoil') || !CH_FARM.test(st.n) || typeof document === 'undefined' || !document.querySelector) return;
+  let left = 40; const set = () => { const s = document.getElementById('soilProp'); if (!s) { if (left--) setTimeout(set, 250); return; } if (s.value !== 'farm') { s.value = 'farm'; s.dispatchEvent(new Event('change')); } };   // its menu is drawn when the layer's file arrives
+  set();
 }
 function chGoTo(t) {   // the map to a municipio (selected, as an answer selects it) or to a point { lat, lon, z } (a place the chat knows, such as Santurce); false when it did not move
   const api = chApi(); if (chMapless()) return false;
@@ -1415,7 +1423,7 @@ const CH_AI_FOR = new Set(['show', 'value', 'rank', 'trend', 'layers', 'unknown'
 const CH_AI_PRIVATE = /@|\b\d{3}[-. ]\d{4}\b|\b\d{3}-\d{2}-\d{4}\b|\d{7,}/;   // an email, a telephone, a Social Security or an account number: never sent
 const chAiOn = () => { if (!CH_AI.all) return false; if (CH_AI.quit != null) return !CH_AI.quit; try { return localStorage.getItem(CH_AI.off) !== '1'; } catch { return true; } };
 const chAiMay = (st) => chAiOn() && !(st.sens || []).length && !st.barrio && (CH_AI_FOR.has(st.intent) || (st.intent === 'missing' && !/\b(?:datos?|data|datasets?|lista|list)\b/.test(st.n))) && !CH_AI_PRIVATE.test(st.q);   // st.sens: a crisis, a person, an address, "near me" are read here, before anything is sent
-async function chAiPick(q) {   // { layers, datasets, place, order, missing } or null: any failure leaves the rules' reading
+async function chAiPick(q) {   // { layers, datasets, place, order, missing, options } or null: any failure leaves the rules' reading
   try {
     const r = await fetch(CH_AI.url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q: q.slice(0, 400) }), signal: AbortSignal.timeout(CH_AI.ms) });
     return r.ok ? await r.json() : null;
@@ -1423,6 +1431,8 @@ async function chAiPick(q) {   // { layers, datasets, place, order, missing } or
 }
 function chAiApply(st, pick, A) {
   const api = chApi(), view = chView(), keys = (pick.datasets || []).filter(k => api.meta(k)), layers = (pick.layers || []).filter(id => chLayerRow(id) && !(view === '3d' ? A.ONLY_2D : A.ONLY_3D).has(id));
+  st.options = (pick.options || []).filter(id => (api.meta(id) || chLayerRow(id)) && !(view === '3d' ? A.ONLY_2D : A.ONLY_3D).has(id) && !keys.includes(id) && !layers.includes(id)).slice(0, 3);
+  if (!keys.length && !layers.length && st.options.length && st.intent !== 'nodata') { Object.assign(st, { keys: [], ctx: [], layersAsked: [], layers3d: [], proxy: [], missing: [], standIn: [], groups: [], pages: [], alts: [], relation: null, dropped: [], intent: 'clarify' }); return; }   // the model cannot tell what is asked: the visitor chooses
   if (!keys.length && !layers.length) {   // nothing to show: the rules' own words for what is missing when they have them, else the nearest datasets by name, on no map
     if (pick.missing && !(st.missing || []).length && st.intent !== 'nodata') { Object.assign(st, { keys: [], ctx: [], layersAsked: [], proxy: [], standIn: [], groups: [], pages: [], alts: [], relation: null, dropped: [], intent: 'unknown' }); }
     return;
@@ -1436,10 +1446,50 @@ function chAiApply(st, pick, A) {
   if (pick.order) st.dir = pick.order === 'lowest' ? 'asc' : 'desc';
   if (pick.order && (st.since || /\b(?:since|desde)\b/.test(st.n))) st.years = [];   // "han perdido desde 2010": the latest value of the change, not the map of 2010
   st.intent = !keys.length ? 'layers' : st.intent === 'trend' && ((api.meta(keys[0]) || {}).ys || []).length > 1 ? 'trend' : pick.order && keys.length === 1 ? 'rank' : st.places.length ? 'value' : 'show';   // a ranking lists one dataset: with two, both on the map
-  st.ai = { missing: !!pick.missing };
+  if (!pick.chosen) st.ai = { missing: !!pick.missing };   // a visitor's own choice is not the model's
 }
-/** A question, answered: chParse (on the question with its typos corrected), ask.js's reading, the handler, and what the understanding adds. No page here. */
-async function chAnswer(q) {
+/** The other readings the model offers (st.options), as buttons with the observatory's own names. A button shows its reading at once, without the model: a dataset takes the
+    place of the answer's datasets, a layer joins its layers. The visitor's place and order stay. */
+function chOptions(st) {
+  const api = chApi(), t = chTx(st.lang), q = st.q;
+  return { lead: st.intent === 'clarify' ? '' : t.precise, items: st.options.map(id => {
+    const data = !!api.meta(id), label = data ? chLabel(id) : chLayerName(id, st.lang), layers = st.ctx || [];
+    return { label, run: () => chAsk(label, { q, layers: data ? layers : [id, ...layers.filter(x => x !== id)].slice(0, 3), datasets: data ? [id] : st.keys, place: st.places[0] || null, order: data && st.intent === 'rank' ? (st.dir === 'asc' ? 'lowest' : 'highest') : null, chosen: true }) };
+  }) };
+}
+// ── Regions (docs/regions.md): groups of whole municipios, from data/geo/regions.json, the list of the Region tab and the regional profile ──
+const CH_REGION_MAY = /\bregion\w*|\bporta\b|\bersv\b|\beast(?:ern)?\b|\beste\b/;
+const CH_REGION_EAST = /\bersv\b|\b(?:the )?east(?:ern)? (?:region|puerto rico)\b|\b(?:the )?east(?:ern)? (?:side|part|end|coast|area) of (?:the island|puerto rico)\b|\b(?:la )?(?:region|zona|area) (?:del |de el )?este\b(?: de (?:la isla|puerto rico))?|\b(?:el )?este de (?:la isla|puerto rico)\b/;
+const CH_REGION_WORD = /\b(?:las |the )?(?:regions?|regiones|regional|regionales)\b/;
+const CH_REGION_FILL = /\b(?:tell|give|show|find|me|us|about|on|for|of|in|the|a|an|what|which|is|are|do|does|you|have|there|how|info|information|data|datos|stats|profile|overview|summary|tab|section|see|i|want|to|know|please|hableme|hablame|dime|digame|deme|dame|muestra\w*|ensename|ver|quiero|saber|sobre|de|del|la|las|el|los|en|que|cual|cuales|hay|es|esta|como|informacion|perfil|resumen|seccion|busco|buscar|por favor|y|and|tourism|turistica?s?|fpr)\b/g;
+/** The regions a question names: { list, all (the regions of the file), rest (the question without them), word (says "region" and names none) }, or null. */
+async function chRegionFind(n) {
+  if (!CH_REGION_MAY.test(n)) return null;
+  if (!CH.regions) CH.regions = await Data.json('data/geo/regions.json').then(d => d.regions, () => null);
+  if (!CH.regions) return null;
+  let rest = n; const list = [], take = (re) => { const m = re.exec(rest); if (m) rest = rest.replace(m[0], ' '); return !!m; };
+  for (const r of [...CH.regions].sort((a, b) => b.name.es.length - a.name.es.length)) if (r.id !== 'ersv' && take(new RegExp('\\b(?:(?:the|la) )?(?:region )?(?:de |of )?' + norm(r.name.es) + '\\b(?: region)?'))) list.push(r);
+  if (/\bporta del sol\b/.test(rest) && take(/\b(?:region )?(?:de )?porta del sol\b(?: region)?/)) list.push(...CH.regions.filter(r => /^reg-sol-/.test(r.id)));   // the two of that name
+  if (take(CH_REGION_EAST)) list.push(...CH.regions.filter(r => r.id === 'ersv'));
+  const word = !list.length && CH_REGION_WORD.test(rest);
+  return list.length || word ? { list, all: CH.regions, word, rest: rest.replace(CH_REGION_WORD, ' ') } : null;
+}
+const chRegionOnly = (r) => !/[a-z0-9]/.test(r.rest.replace(CH_REGION_FILL, ' '));   // nothing is asked besides the region: no need of the model
+const chRegionName = (r, lang) => r.name[lang] || r.name.en;
+const chRegionProfile = (r, lang) => ({ href: 'profile.html?region=' + r.id, label: lang === 'es' ? `Perfil de ${chRegionName(r, lang)}` : `Profile of ${chRegionName(r, lang)}` });
+function chRegionOutline(r) { if (chMapless() || chView() === '3d' || typeof setRegionFilter !== 'function') return false; setRegionFilter(r.id).catch(() => {}); return true; }   // app.js: outlined, the rest faded, the map framed on it
+/** One dataset in a region: its municipios in order, and the region's own figure only when it is an exact sum (a count or a dollar total, with a value in every municipio). */
+function chRegionData(r, k, st) {
+  const api = chApi(), es = st.lang === 'es', m = api.meta(k), year = st.years.length ? st.years[st.years.length - 1] : null, v = chVec(k, { year }); if (!v) return '';
+  const at = r.ids.map(id => api.places().findIndex(p => api.placeId(p) === id)).filter(i => i >= 0), rows = at.map(i => ({ i, name: api.places()[i], v: v.values[i] })).filter(x => x.v != null && isFinite(x.v)).sort((a, b) => (st.dir === 'asc' ? a.v - b.v : b.v - a.v));
+  if (!rows.length) return chP(esc(es ? `«${chLabel(k)}» no tiene valores en los municipios de esta región.` : `“${chLabel(k)}” has no values in this region's municipios.`));
+  const sum = (m.type === 'count' || m.type === 'total$') && rows.length === r.ids.length ? rows.reduce((t, x) => t + x.v, 0) : null, moe = m.moe && api.moe ? api.moe(k, v.year) : null;
+  const cell = (x) => chVal(k, x.v, 'value', false, true) + (moe && moe[x.i] != null && isFinite(moe[x.i]) ? ` ±${m.type === 'rate' ? fmt(moe[x.i], 1) : chVal(k, moe[x.i])}` + (chUnreliable(x.v, moe[x.i]) ? (es ? ' (poco confiable)' : ' (unreliable)') : '') : '');
+  return chP(B(chTitle(k, 'value', v.year))) + chTable([es ? 'Municipio' : 'Municipality', chClip(chLabel(k), 34)], [...rows.map(x => [x.name, cell(x)]), ...(sum != null ? [[es ? 'Suma de la región' : 'Sum of the region', chVal(k, sum, 'value', false, true)]] : []), [chTx(st.lang).island, chVal(k, v.values[v.values.length - 1], 'value', false, true)]], st.lang)
+    + (sum == null ? `<p class="ch-note">${esc(es ? 'El valor de la región completa está en su perfil: una tasa o una mediana no se suma.' : 'The value of the whole region is in its profile: a rate or a median cannot be added up.')}</p>` : '');
+}
+/** A question, answered: chParse (on the question with its typos corrected), ask.js's reading, the handler, and what the understanding adds. No page here. `pick0`: a reading the visitor chose from an answer (chOptions); the model is not asked again. */
+async function chAnswer(q, pick0 = null) {
   const M = await chAskModule();
   let st = chParse(q), fixes = [];
   if (M) {   // typos: read every unknown word when nothing in the question was understood ("pobresa en mayaguez"), else only the words in a list of topics ("pobreza y desempelo")
@@ -1449,7 +1499,11 @@ async function chAnswer(q) {
   }
   st.q = q; st.fixes = fixes; CH.lastLang = st.lang;
   if (M) { if (chBarrioCand(st, M.ix)) await chLoadBarrios(); chRefine(st, M); CH.lastLang = st.lang; }
-  if (M && chAiMay(st)) { const pick = await chAiPick(q); if (pick) chAiApply(st, pick, M.A); }
+  const rg = M && !st.sens.length && !st.barrio && !st.places.length && ['region', 'muni', ...CH_AI_FOR].includes(st.intent) ? await chRegionFind(st.n) : null, alone = rg && chRegionOnly(rg);
+  if (alone) st.intent = 'region';
+  else if (M && pick0) chAiApply(st, pick0, M.A);
+  else if (M && chAiMay(st)) { const pick = await chAiPick(q); if (pick) chAiApply(st, pick, M.A); }
+  if (rg && (alone || rg.list.length) && st.intent !== 'clarify' && st.intent !== 'nodata') { st.region = rg; st.intent = 'region'; if (alone) Object.assign(st, { keys: [], ctx: [], missing: [], proxy: [], relation: null }); }
   // every dataset the handler shows is recorded (st.shown): chDecorate labels a stand-in from what is on the map, whatever handler showed it
   const fn = Handlers[st.intent] || Handlers.unknown, api0 = chApi(), show0 = api0 && api0.show; st.shown = [];
   if (show0) api0.show = function (spec) { (spec && spec.layers || []).forEach(l => { if (l && l.key && !st.shown.includes(l.key)) st.shown.push(l.key); }); return show0.apply(this, arguments); };
@@ -1461,9 +1515,11 @@ async function chAnswer(q) {
     const api = chApi();
     if ((st.ctx || []).length && !['layers', 'explain', 'sensitive'].includes(st.intent)) chLayersOn(st.ctx);   // every layer the answer names, in either view (the 2D tab and the 3D columns switch on only their own list)
     if (st.zoom && st.zoom.lat != null && st.intent !== 'layers') chGoTo(st.zoom);
-    chDecorate(out, st);
+    chSoilFor(st); chDecorate(out, st);
   }
+  if (pick0) st.q = [...st.keys.map(chLabel), ...(st.keys.length ? [] : (st.ctx || []).map(id => chLayerName(id, st.lang)))].join(', ') + (st.places[0] ? ', ' + st.places[0] : '');   // the links that carry the question carry the reading that was chosen
   if (chMapless()) chHandOver(out, st);
+  if ((st.options || []).length) out.refine = chOptions(st);
   return { st, out };
 }
 /** On a page without a map (askpage.js), an answer that needs the map gets "Show on the map": index.html (3d.html for the 3D view's own layers) with the question in
@@ -1482,6 +1538,31 @@ function chHandOver(out, st) {
   out.actions.unshift({ href, label: es ? 'Ver en el mapa' : 'Show on the map', primary: true, map: true });
 }
 Object.assign(Handlers, {
+  async clarify(st) {   // the model could not tell what is asked: the readings it thinks likely, as buttons (chOptions)
+    const t = chTx(st.lang);
+    return { html: chP(esc(t.unsure)) + `<p class="ch-note">${esc(t.unsureElse)}</p>`, actions: [], follow: [] };
+  },
+  async region(st) {   // "háblame de la región este", "poverty in Porta Caribe": the region's municipios and residents, or a dataset in them; its profile and the map framed on it
+    const api = chApi(), es = st.lang === 'es', { list, all, word } = st.region, name = (r) => chRegionName(r, st.lang), ask = (r) => (es ? `Hábleme de ${name(r)}` : `Tell me about ${name(r)}`);
+    if (word || list.length > 1 && !st.keys.length) {   // no region named, or two of one name: the visitor chooses
+      const rs = word ? all : list;
+      return { html: chP(esc(es ? 'El observatorio tiene datos de estas regiones. Escoja una:' : 'The observatory has data for these regions. Choose one:')) + `<p class="ch-note">${esc(es ? 'La Región Este es la de la visión estratégica de FPR; las demás son las regiones turísticas de la Compañía de Turismo.' : 'The Eastern Region is the one of FPR’s strategic vision; the others are the regions of the Puerto Rico Tourism Company.')}</p>`, actions: [], refine: { lead: '', items: rs.map(r => ({ label: name(r), run: () => chAsk(ask(r)) })) }, follow: [] };
+    }
+    const r = list[0], munis = r.names.slice().sort((a, b) => a.localeCompare(b, 'es')), outlined = chRegionOutline(r), keys = st.keys.slice(0, 2);
+    let html = '';
+    if (keys.length || (st.ctx || []).length) {
+      if (keys.length) await api.show({ layers: chPlan(keys), year: st.years.length ? st.years[st.years.length - 1] : null, context: st.ctx });
+      html = list.map(x => chP(`${B(name(x))} <small>· ${x.ids.length} municipios</small>`) + keys.map(k => chRegionData(x, k, st)).join('')).join('');
+      if (!keys.length) { const on = chLayersOn(st.ctx); html += chP(`${B(es ? 'Capas del mapa' : 'Map layers')}: ${(on.length ? on : st.ctx).map(id => esc(chLayerName(id, st.lang))).join(', ')}.`); }
+    } else {
+      const v = chVec('population'), at = r.ids.map(id => api.places().findIndex(p => api.placeId(p) === id)), pop = v && at.every(i => i >= 0 && v.values[i] != null) ? at.reduce((t, i) => t + v.values[i], 0) : null;
+      html = chP(`${B(name(r))}: ${esc(es ? `${r.ids.length} municipios` : `${r.ids.length} municipios`)}${pop != null ? esc(es ? `, ${fmt(pop)} residentes (${v.year})` : `, ${fmt(pop)} residents (${v.year})`) : ''}.`) + chP(esc(munis.join(', ') + '.'))
+        + chP(esc(es ? 'Su perfil tiene los datos por municipio, calculados para la región, el resto de Puerto Rico y todo Puerto Rico.' : 'Its profile has the datasets by municipio, worked out for the region, the rest of Puerto Rico and all of Puerto Rico.')) + `<p class="ch-note">${esc(es ? 'Fuente de la lista de municipios' : 'Source of the list of municipios')}: ${esc(r.source[st.lang] || r.source.en)}</p>`;
+    }
+    if (outlined) html += chP(esc(es ? `El mapa marca ${name(r)} y atenúa el resto.` : `The map outlines ${name(r)} and fades the rest.`));
+    CH.ctx = { keys, year: null, muni: null };
+    return { html, actions: list.map(x => ({ ...chRegionProfile(x, st.lang), primary: true })), follow: keys.length ? [] : es ? [`Pobreza en ${name(r)}`, `Empleos en ${name(r)}`] : [`Poverty in ${name(r)}`, `Jobs in ${name(r)}`] };
+  },
   async layers(st) {   // "muestra las rutas", "zonas inundables en Toa Baja", "edificios en 3D": the layers on, the place in view, where each layer comes from
     const api = chApi(), es = st.lang === 'es', A = typeof Ask !== 'undefined' ? Ask : null, ids = [...new Set(st.ctx || [])];
     if (chMapless()) {   // no map here: the layers asked for, their sources, and the button that opens the map with the question (chHandOver)
@@ -1631,7 +1712,7 @@ function chIssueUrl(w) { return 'https://github.com/Foundation-for-Puerto-Rico/p
 async function chCopyWish() { const w = chWish(); if (!w.length) { toast(chTx(CH.ui).wishEmpty, 3000); return; } try { await navigator.clipboard.writeText(chWishText(w)); toast(chTx(CH.ui).copied, 2500); } catch { toast(chTx(CH.ui).copyFail, 4000); } }
 
 // ── Ask ──────────────────────────────────────────────────────────────────────
-async function chAsk(q) {
+async function chAsk(q, pick = null) {   // pick: a reading chosen from an answer's options; q is then its name, and pick.q the question it answers
   q = (q || '').trim(); if (!q || CH.busy) return;
   CH.busy = true; chAdd('user', esc(q)); const wait = chAdd('bot', `<span class="ch-wait">${esc(chTx(CH.ui).working)}</span>`, { temp: true });
   try {
@@ -1639,8 +1720,8 @@ async function chAsk(q) {
     if (!CH.wanted) { try { [CH.wanted, CH.registry] = await Promise.all([Data.json('data/wanted.json'), Data.json('data/registry.json')]); } catch { /* the lists are optional */ } }
     if (!CH.ask && typeof S !== 'undefined' && S.catalog) { await withIndex(S.catalog).catch(() => null); }   // the index of the dictionary (catalog_index.json) loads on first use; without it the answers that need it are left out
     chAskWords();
-    const pg = chMapless() ? chApi().page : null, own = pg && pg.answer ? await pg.answer(q, chLang(q, CH.lastLang || CH.ui)) : null;   // a page without a map answers "what is this?" from what it shows (askpage.js)
-    const { out } = own ? { out: own } : await chAnswer(pg && pg.rewrite ? pg.rewrite(q) : q);
+    const pg = chMapless() ? chApi().page : null, own = !pick && pg && pg.answer ? await pg.answer(q, chLang(q, CH.lastLang || CH.ui)) : null;   // a page without a map answers "what is this?" from what it shows (askpage.js)
+    const { out } = own ? { out: own } : pick ? await chAnswer(pick.q, pick) : await chAnswer(pg && pg.rewrite ? pg.rewrite(q) : q);
     wait.remove(); chAdd('bot', out.html, out);
   } catch (e) {
     wait.remove(); chAdd('bot', chP(esc(chTx(chLang(q, CH.lastLang || CH.ui)).oops(e.message))));
@@ -1653,6 +1734,11 @@ function chAdd(role, html, o = {}) {
   if (o.actions && o.actions.length) { const row = document.createElement('div'); row.className = 'ch-acts'; o.actions.forEach(a => { if (a.href) { const l = document.createElement('a'); l.className = 'btn small' + (a.primary ? ' primary' : ''); l.href = a.href; if (!a.self) { l.target = '_blank'; l.rel = 'noopener'; } l.textContent = a.label; row.appendChild(l); } else { const x = document.createElement('button'); x.type = 'button'; x.className = 'btn small' + (a.primary ? ' primary' : ''); x.textContent = a.label; x.onclick = async () => { await a.run(); if (isMobile()) chSheetPeek(); }; row.appendChild(x); } }); b.appendChild(row); }
   const chips = [...(o.follow || []), ...(o.chips || [])];
   if (chips.length) { const row = document.createElement('div'); row.className = 'ch-chips'; chips.slice(0, o.maxChips || 4).forEach(c => { const x = document.createElement('button'); x.type = 'button'; x.className = 'chip'; x.textContent = c; x.style.background = '#BDE0F2'; x.style.color = '#205D7B'; x.onclick = () => chAsk(c); row.appendChild(x); }); b.appendChild(row); }
+  if (o.refine && o.refine.items.length) {   // other readings of the question, before the actions
+    const box = document.createElement('div'); box.className = 'ch-refine'; if (o.refine.lead) { const p = document.createElement('p'); p.textContent = o.refine.lead; box.appendChild(p); }
+    const row = document.createElement('div'); row.className = 'ch-chips'; o.refine.items.forEach(i => { const x = document.createElement('button'); x.type = 'button'; x.className = 'chip'; x.textContent = i.label; x.style.background = '#BDE0F2'; x.style.color = '#205D7B'; x.onclick = i.run; row.appendChild(x); });
+    box.appendChild(row); b.insertBefore(box, b.querySelector('.ch-acts, .ch-chips:not(.ch-refine .ch-chips)'));
+  }
   if (o.hook) o.hook(b);
   log.appendChild(el); log.scrollTop = log.scrollHeight;
   if (!o.temp) CH.log.push({ role, html });

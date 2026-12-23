@@ -78,5 +78,19 @@
 {"id": "n27", "set": "second", "lang": "en", "q": "Where can I take a ferry to Culebra?", "need": [["lyFerries"]]},
 {"id": "n28", "set": "second", "lang": "en", "q": "Farms run by women", "need": [["ag_operator_female"]]},
 {"id": "n29", "set": "second", "lang": "en", "q": "Which towns get the most FEMA money for roads?", "need": [["fema_pa_cat_c"]], "order": "highest"},
-{"id": "n30", "set": "second", "lang": "en", "q": "Historic buildings that could flood", "need": [["lyHistoric", "nrhp_places"], ["lyFlood", "exp_flood_sfha_*", "exp_flood_any_*", "bld_sfha_*", "nri_eal_inland_flood", "nri_eal_coastal_flood", "fx_flood_*"]]}
+{"id": "n30", "set": "second", "lang": "en", "q": "Historic buildings that could flood", "need": [["lyHistoric", "nrhp_places"], ["lyFlood", "exp_flood_sfha_*", "exp_flood_any_*", "bld_sfha_*", "nri_eal_inland_flood", "nri_eal_coastal_flood", "fx_flood_*"]]},
+{"id": "t01", "set": "third", "lang": "en", "q": "In the WCRP communities, which ones have the best agricultural land?", "need": [["lyWcrp"], ["lySoil"], ["lyLanduse", "lyLandcover"], ["lc_crops_pct", "ag_*"]]},
+{"id": "t02", "set": "third", "lang": "es", "q": "¿Qué comunidades de WCRP tienen las mejores tierras agrícolas?", "need": [["lyWcrp"], ["lySoil"], ["lyLanduse", "lyLandcover"], ["lc_crops_pct", "ag_*"]]},
+{"id": "t03", "set": "third", "lang": "es", "q": "¿Dónde hay buena tierra para sembrar?", "need": [["lySoil"], ["lyLanduse", "lyLandcover"], ["lc_crops_pct", "ag_*"]]},
+{"id": "t04", "set": "third", "lang": "en", "q": "Where would be a good place to start a farm?", "need": [["lySoil"], ["lyLanduse", "lyLandcover"], ["lc_crops_pct", "ag_*"]]},
+{"id": "t05", "set": "third", "lang": "es", "q": "fincas en Adjuntas", "need": [["ag_farms", "ag_land", "ag_small_farms", "ag_coffee_farms"]], "place": "Adjuntas"},
+{"id": "t06", "set": "third", "lang": "es", "q": "pobreza en la región este", "need": [["poverty_pct", "acs_child_poverty_pct", "acs_senior_poverty_pct", "hh_income_under_25k_pct"]], "no_missing": true},
+{"id": "t07", "set": "third", "lang": "en", "q": "How many jobs are there in the Eastern Region?", "need": [["qcew_jobs", "jobs_*", "laus_employed*", "acs_employed*"]], "no_missing": true},
+{"id": "t08", "set": "third", "lang": "es", "q": "escuelas públicas en Porta Caribe", "need": [["lySchools", "schools*", "lySchoolMeasures"]], "no_missing": true},
+{"id": "t09", "set": "third", "lang": "es", "q": "¿Cuál es el mejor sitio?", "need": [], "unclear": true},
+{"id": "t10", "set": "third", "lang": "en", "q": "help me with my proposal", "need": [], "unclear": true},
+{"id": "t11", "set": "third", "lang": "es", "q": "necesito datos para mi comunidad", "need": [], "unclear": true},
+{"id": "t12", "set": "third", "lang": "es", "q": "salud", "need": [], "options": true},
+{"id": "t13", "set": "third", "lang": "en", "q": "Which towns are growing?", "need": [["pop_change*", "netmig*", "population", "qcew*", "gdp*"]], "options": true},
+{"id": "t14", "set": "third", "lang": "es", "q": "¿Dónde es mejor vivir?", "need": [], "options": true}
 ]
