@@ -111,3 +111,13 @@ test('a district and the rest of Puerto Rico split each municipio between them: 
   const island = all.reduce((s, i) => s + V.vacant_units.years[y][i], 0);
   assert.ok(Math.abs(inD.value + out.value - island) < 1e-6);
 });
+
+test('the rest of Puerto Rico leaves out the municipios of a region: region plus rest is the island, for a sum and a split district', () => {
+  const M = REG.find(r => r.id === 'ersv').ids.map(idx), all = ids.slice(0, 78).map((_, i) => i), y = Object.keys(V.population.years).sort().pop(), pop = V.population.years[y];
+  const w = PR.weights(M), rest = all.filter(i => w.wOut(i) > 0);
+  assert.strictEqual(rest.length, 78 - M.length); assert.ok(M.every(i => w.wIn(i) === 1 && w.wOut(i) === 0));
+  const cnt = { ...V.population, type: 'count' }, a = PR.agg(X, cnt, M, y, {}, w.wIn), b = PR.agg(X, cnt, rest, y, {}, w.wOut);
+  assert.strictEqual(a.value + b.value, pop[idx('72')]); assert.ok(b.value < pop[idx('72')]);
+  const rd = DIST.find(d => d.id === 'rd-5'), D = rd.ids.map(idx), dw = PR.weights(D, rd.w);
+  D.forEach((i, k) => { assert.strictEqual(dw.wIn(i), rd.w[k]); assert.ok(Math.abs(dw.wOut(i) - (1 - rd.w[k])) < 1e-12); });
+});
