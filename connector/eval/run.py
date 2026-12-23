@@ -68,7 +68,7 @@ def report(keys, runs):
         print("%s set: %s of %d" % (name, " and ".join(str(sum(not judge(k, run[k["id"]]) for k in part)) for run in runs), len(part)))
     given = [bool(run[k["id"]].get("options")) for run in runs for k in keys if k["set"] != "third"]
     if given:
-        print("answers with other readings, first and second sets: %d of %d" % (sum(given), len(given)))
+        print("answers with other readings, without the third set: %d of %d" % (sum(given), len(given)))
     for k in keys:
         bad = [(run[k["id"]], judge(k, run[k["id"]])) for run in runs if judge(k, run[k["id"]])]
         if bad:
@@ -84,7 +84,7 @@ def main():
     ap.add_argument("--prompt", type=pathlib.Path)
     ap.add_argument("--save", type=pathlib.Path)
     ap.add_argument("--score", type=pathlib.Path)
-    ap.add_argument("--only", help="one set of questions: first, second or third")
+    ap.add_argument("--only", help="one set of questions: first, second, third or fourth")
     a = ap.parse_args()
     keys = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     keys = [k for k in keys if a.only in (None, k["set"])]
