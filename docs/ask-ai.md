@@ -48,6 +48,18 @@ The page itself reads the names of the regions in `site/data/geo/regions.json`: 
 - A question about data in a region ("poverty in Porta Caribe") is sent. The model chooses the data, and the page lists the values of the region's municipios. It gives the region's own figure only when it's an exact sum. For a rate or a median, the answer links to the regional profile, which has the rules for it.
 - A question that says "region" and names none gets the list, to choose one.
 
+### Layers that must be compared
+
+The page draws several layers and a dataset together, but it doesn't calculate where they coincide. When an answer has more than one, the page says so and asks the visitor to compare them on the map. The page adds this sentence by itself, so it doesn't depend on the model.
+
+### Money by disaster
+
+In the FEMA datasets of assistance and mitigation, each year is the year that a disaster was declared, or the year of the grant. The latest year is only the latest disaster, which can be a small one. When the question names no year:
+
+- A question about one municipio gets the sum of all its years, the amount per resident, and the amount of each year.
+- The map and the ranks use the year with the most money for Puerto Rico (2017), and the answer says so.
+- "Maria", "Irma" and "Fiona" choose their year. "Latest" keeps the latest one.
+
 ### What is never sent
 
 The page keeps these questions on the visitor's device:

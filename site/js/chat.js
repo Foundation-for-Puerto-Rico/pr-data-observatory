@@ -25,6 +25,7 @@ const TX = {
     foot: 'Answers are computed in your browser from the observatory’s datasets. Nothing you type is sent anywhere.',
     footAi: 'Your question is sent to Claude, an artificial intelligence model by Anthropic (a company in the United States), which chooses the layers and data to show. The observatory computes the figures. Do not write names, addresses or other personal information.', aiMore: 'Privacy',
     aiOff: 'Answer without AI', aiOn: 'Answer with AI', aiNote: 'An AI model chose the data and layers of this answer; the figures come from the observatory. Check that they are what you asked for.',
+    aiCross: 'Ask draws these layers and data together but does not calculate where they coincide. Compare them on the map.',
     aiMissing: 'The observatory does not have everything this question asks for; this is the closest it has.',
     precise: 'Did you mean something else? Choose one to be more precise:', unsure: 'I am not sure what you are looking for. Is it one of these?', unsureElse: 'If not, say it with one more detail: the topic, the place or who it is about.',
     chips: ['Where is unemployment highest?', 'Transportation and housing', 'What are the most interesting patterns?', 'Do jobs and pay move together?', 'Tell me about Ponce', 'What data is missing?'],
@@ -54,6 +55,7 @@ const TX = {
     foot: 'Las respuestas se calculan en su navegador con los datos del observatorio. Nada de lo que escribe se envía a ningún sitio.',
     footAi: 'Su pregunta se envía a Claude, un modelo de inteligencia artificial de Anthropic (una empresa de Estados Unidos), que escoge las capas y los datos que se muestran. El observatorio calcula las cifras. No escriba nombres, direcciones ni otra información personal.', aiMore: 'Privacidad',
     aiOff: 'Contestar sin IA', aiOn: 'Contestar con IA', aiNote: 'Un modelo de IA escogió los datos y las capas de esta respuesta; las cifras son del observatorio. Verifique que son lo que pidió.',
+    aiCross: 'Ask muestra juntas estas capas y datos, pero no calcula dónde coinciden. Compárelos en el mapa.',
     aiMissing: 'El observatorio no tiene todo lo que pide esta pregunta; esto es lo más cercano que tiene.',
     precise: '¿Buscaba otra cosa? Escoja una para precisar:', unsure: 'No estoy seguro de qué busca. ¿Es una de estas?', unsureElse: 'Si no, dígalo con un detalle más: el tema, el lugar o de quién se trata.',
     chips: ['¿Dónde es más alto el desempleo?', 'Transporte y vivienda', '¿Cuáles son los patrones más interesantes?', '¿Empleos y salarios se mueven juntos?', 'Hábleme de Ponce', '¿Qué datos faltan?'],
@@ -1363,7 +1365,7 @@ function chDecorate(out, st) {
   if (!st.u || typeof out.html !== 'string') return out;
   const api = chApi(), es = st.lang === 'es', A = typeof Ask !== 'undefined' ? Ask : null, notes = [], shown = (st.shown || []).length > 0 || (['show', 'value', 'rank', 'trend', 'compare', 'areas', 'catalog', 'sources'].includes(st.intent) && st.keys.length > 0);   // st.shown: what the handler put on the map (chAnswer)
   (st.placeNotes || []).forEach(x => notes.push(esc(x[es ? 'es' : 'en'])));
-  if (st.ai) notes.push(...(st.ai.missing ? [esc(chTx(st.lang).aiMissing)] : []), esc(chTx(st.lang).aiNote));
+  if (st.ai) notes.push(...(st.ai.missing ? [esc(chTx(st.lang).aiMissing)] : []), ...((st.ctx || []).length + (st.keys.length ? 1 : 0) > 1 ? [esc(chTx(st.lang).aiCross)] : []), esc(chTx(st.lang).aiNote));
   if (st.officials && st.intent === 'muni' && A) out.html = chP(esc(A.SENS_TEXT.officials[es ? 'es' : 'en'])) + out.html;
   if (st.zoom && st.zoom.name && st.intent !== 'layers' && !(st.barrio && (st.level === 'barrio' || !st.keys.length))) notes.push(esc(chMapless() ? (es ? `${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} está en ${st.zoom.muni}; los datos son del municipio.` : `${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} is in ${st.zoom.muni}; the data are the municipio's.`) : es ? `El mapa va a ${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} (${st.zoom.muni}); los datos son del municipio.` : `The map goes to ${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} (${st.zoom.muni}); the data are the municipio's.`));   // a place inside a municipio: the figures are the municipio's
   if (st.fixes && st.fixes.length) notes.push(es ? `Leí ${st.fixes.map(([a, b]) => `«${esc(a)}» como «${esc(b)}»`).join(', ')}.` : `I read ${st.fixes.map(([a, b]) => `“${esc(a)}” as “${esc(b)}”`).join(', ')}.`);
@@ -1448,6 +1450,30 @@ function chAiApply(st, pick, A) {
   st.intent = !keys.length ? 'layers' : st.intent === 'trend' && ((api.meta(keys[0]) || {}).ys || []).length > 1 ? 'trend' : pick.order && keys.length === 1 ? 'rank' : st.places.length ? 'value' : 'show';   // a ranking lists one dataset: with two, both on the map
   if (!pick.chosen) st.ai = { missing: !!pick.missing };   // a visitor's own choice is not the model's
 }
+// ── Money by disaster: each "year" of these datasets is the year a disaster was declared (or, for mitigation, of the grant), and the money for it keeps growing for years ──
+const CH_DISASTER = /^(?:fema_pa_(?!406)|fema_ia_amount$|hma_approved_federal$|hma_obligated$)/;
+/** The years of such a dataset with their Puerto Rico value, or null for any other dataset. */
+function chDisasterYears(k) {
+  const m = CH_DISASTER.test(k || '') && chApi().meta(k); if (!m || m.snapshot || (m.ys || []).length < 2) return null;
+  return m.ys.map(y => ({ y, r: chVec(k, { year: y, norm: 'value' }) })).filter(x => x.r && x.r.values.some(v => v != null));
+}
+/** The latest year is only the latest disaster, often a small one. A question that names no year gets the disaster it names, or the year with the most money. */
+function chDisasterYear(st) {
+  const ys = !st.years.length && chDisasterYears(st.keys[0]); if (!ys || !ys.length || /\b(?:ultim\w*|recient\w*|latest|last|recent|current|ahora|now|hoy|today)\b/.test(st.n)) return;
+  const named = /\b(?:maria|irma)\b/.test(st.n) ? 2017 : /\bfiona\b/.test(st.n) ? 2022 : null, pr = (x) => x.r.values[x.r.values.length - 1] || 0;
+  st.disaster = { ys, named: !!named && ys.some(x => +x.y === named) };
+  st.years = [st.disaster.named ? named : +ys.reduce((a, b) => pr(b) > pr(a) ? b : a).y];
+}
+function chDisasterNote(st) {   // which disaster the figures are for and, for one municipio, the sum of all of them
+  const { ys, named } = st.disaster, k = st.keys[0], es = st.lang === 'es', y = st.years[0], api = chApi(), i = st.intent === 'value' && st.places.length === 1 ? api.placeIndex(st.places[0]) : -1, hma = /^hma_/.test(k);
+  const what = es ? (hma ? 'el año de la subvención' : 'el año en que se declaró el desastre') : hma ? 'the year of the grant' : 'the year the disaster was declared';
+  let html = '';
+  if (i >= 0 && !named) {
+    const l = ys.map(x => ({ y: x.y, v: x.r.values[i] })).filter(x => x.v != null), sum = l.reduce((t, x) => t + x.v, 0), p = chVec('population', { norm: 'value' }), n = p && p.values[i];
+    if (l.length > 1) html = chP(`${B(st.places[0])}: ${esc(chLabel(k))} · ${es ? `suma de ${l.length} años, de ${l[0].y} a ${l[l.length - 1].y}` : `sum of ${l.length} years, ${l[0].y} to ${l[l.length - 1].y}`} → ${B(chVal(k, sum))}${n ? ` (${es ? `${esc(chVal(k, sum / n))} por residente, con la población de ${p.year}` : `${esc(chVal(k, sum / n))} per resident, with the ${p.year} population`})` : ''}.`) + chP(l.map(x => `${x.y}: ${esc(chVal(k, x.v))}`).join(' · '));
+  }
+  return html + `<p class="ch-note">${esc(es ? `Cada año de este dato es ${what}. ${named ? `Aquí se usa ${y}.` : `El mapa y las posiciones usan ${y}, el año con más dinero para Puerto Rico.`} Para otro, añada el año a la pregunta. El dinero aprobado u obligado no es dinero pagado.` : `Each year of this dataset is ${what}. ${named ? `This uses ${y}.` : `The map and the ranks use ${y}, the year with the most money for Puerto Rico.`} For another, add the year to the question. Money approved or obligated is not money paid.`)}</p>`;
+}
 /** The other readings the model offers (st.options), as buttons with the observatory's own names. A button shows its reading at once, without the model: a dataset takes the
     place of the answer's datasets, a layer joins its layers. The visitor's place and order stay. */
 function chOptions(st) {
@@ -1504,12 +1530,14 @@ async function chAnswer(q, pick0 = null) {
   else if (M && pick0) chAiApply(st, pick0, M.A);
   else if (M && chAiMay(st)) { const pick = await chAiPick(q); if (pick) chAiApply(st, pick, M.A); }
   if (rg && (alone || rg.list.length) && st.intent !== 'clarify' && st.intent !== 'nodata') { st.region = rg; st.intent = 'region'; if (alone) Object.assign(st, { keys: [], ctx: [], missing: [], proxy: [], relation: null }); }
+  if (M && ['value', 'rank', 'show', 'region'].includes(st.intent)) chDisasterYear(st);
   // every dataset the handler shows is recorded (st.shown): chDecorate labels a stand-in from what is on the map, whatever handler showed it
   const fn = Handlers[st.intent] || Handlers.unknown, api0 = chApi(), show0 = api0 && api0.show; st.shown = [];
   if (show0) api0.show = function (spec) { (spec && spec.layers || []).forEach(l => { if (l && l.key && !st.shown.includes(l.key)) st.shown.push(l.key); }); return show0.apply(this, arguments); };
   let out;
   try { out = await fn(st); } finally { if (show0) api0.show = show0; }
   if (M && !st.shown.length && ['nodata', 'crisis', 'sensitive'].includes(st.intent) && api0 && api0.clear) { api0.clear({ keepPlace: true }); if (chView() === '3d' && st.places[0]) api0.show({ clear: false, layers: [], select: st.places[0] }); }   // the 3D view's clear also drops the place   // an answer that shows nothing leaves no earlier answer's datasets on the map, which would read as its answer
+  if (st.disaster && typeof out.html === 'string') out.html = chDisasterNote(st) + out.html;
   if (st.dropped.length && st.keys.length && typeof out.html === 'string') out.html += chDroppedNote(st.dropped, st.lang);
   if (M) {
     const api = chApi();

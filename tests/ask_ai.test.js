@@ -130,3 +130,22 @@ test('a dataset in a region: only its municipios, a sum only for a count, and no
   for (const q of ['este municipio tiene pobreza', 'pobreza en el noreste']) assert.notStrictEqual((await ask(q, { datasets: ['poverty_pct'] })).intent, 'region', q);
   const off = await ask('pobreza en la región este', 503); assert.strictEqual(off.intent, 'region', 'the rules know the regions too'); assert.deepStrictEqual(off.data, ['poverty_pct']);
 });
+
+test('layers shown together: the answer says that where they coincide is not calculated', async () => {
+  assert.match((await ask(Q, { layers: ['lySlide', 'lyWcrp'] })).text, /no calcula dónde coinciden/);
+  assert.match((await ask('farms in flood zones', { layers: ['lySoil'], datasets: ['ag_harvested'] }, { lang: 'en' })).text, /does not calculate where they coincide/);
+  assert.doesNotMatch((await ask('dónde están las bibliotecas', { layers: ['lyLibraries'] })).text, /no calcula/);
+});
+
+test('money by disaster: a municipio gets the sum of its disasters, and the map the largest one, not the latest', async () => {
+  const pick = { datasets: ['fema_pa_obligated'], place: 'Loíza' }, q = '¿Cuánto dinero de FEMA ha recibido Loíza por residente?';
+  const all = await ask(q, pick);
+  assert.match(all.text, /suma de 5 años, de 2004 a 2024 → \$31,480,112 \(\$[\d,]+ por residente/);
+  assert.match(all.text, /2017: \$29,521,304/);
+  assert.match(all.text, /año en que se declaró el desastre/);
+  assert.match((await ask(q + ' en 2024', pick)).text, /2024 → \$103,026/);
+  const fiona = (await ask('dinero de FEMA para Loíza por el huracán Fiona', pick)).text;
+  assert.match(fiona, /2022 → \$1,078,929/); assert.doesNotMatch(fiona, /suma de/);
+  assert.match((await ask('Which towns get the most FEMA money for roads?', { datasets: ['fema_pa_cat_c'], order: 'highest' }, { lang: 'en' })).text, /use 2017, the year with the most money/);
+  assert.doesNotMatch((await ask('pobreza en Loíza', { datasets: ['poverty_pct'], place: 'Loíza' })).text, /desastre/);
+});
