@@ -28,7 +28,7 @@ class Published(unittest.TestCase):
     def test_no_value_is_given_for_a_municipio(self):
         """The census publishes crops for regions; the file must hold nine values a year, never 78 or 79."""
         for c in self.d["crops"]:
-            for m in self.d["measures"]:
+            for m in c["measures"]:
                 for y, vals in self.d["values"][c["key"]][m].items():
                     self.assertEqual(len(vals), 9, (c["key"], m, y))
 
@@ -57,9 +57,32 @@ class Published(unittest.TestCase):
         self.assertEqual(list(v["rambutan"]["farms"]), ["2022"])               # Table 77 has 2022 only
         self.assertEqual({c["key"]: c["quantity_unit"] for c in self.d["crops"]}["pineapples"], "tons")
 
+    def test_the_tables_that_hold_several_items(self):
+        v, crops = self.d["values"], {c["key"]: c for c in self.d["crops"]}
+        self.assertEqual(len(crops), 65)
+        self.assertEqual({g: sum(1 for c in crops.values() if c["group"] == g) for g in self.d["groups"]}, {"crops": 34, "fruits": 1, "vegetables": 6, "nursery": 13, "grasses": 11})
+        self.assertEqual(v["fruits_coconuts_total"]["farms"]["2022"][:2], [1759, 443])          # Table 62: Puerto Rico, Region 1 - Utuado
+        self.assertEqual(list(v["fruits_coconuts_total"]), ["farms", "cuerdas"])                 # the census gives no harvest for this total
+        self.assertEqual(v["vegetables_total"]["quantity"]["2022"][0], 70719795)                 # Table 79, pounds
+        self.assertEqual(v["tomatoes"]["cuerdas"]["2018"][0], None)                              # (D) for the island itself
+        self.assertEqual(self.d["flags"]["tomatoes"]["cuerdas"]["2018"]["PR"], "D")
+        self.assertEqual(v["watermelons"]["quantity"]["2022"][0], 15042250)
+        self.assertEqual(v["nursery_potted_flowering_plants"]["sales"]["2022"][:2], [9656637, 140779])   # Table 80, dollars
+        self.assertNotIn("quantity", v["nursery_orchid_plants"])
+        self.assertEqual(v["grasses_total"]["quantity"]["2022"][0], 122823)                      # Table 81, tons
+        self.assertEqual(v["hay_pangola"]["cuerdas"]["2022"][0], 13298)
+        self.assertEqual({k for k, c in crops.items() if c.get("total")}, {"fruits_coconuts_total", "vegetables_total", "grasses_total"})
+        for c in crops.values():                                                                 # every item says what it measures, and holds just that
+            self.assertEqual(list(v[c["key"]]), c["measures"])
+            self.assertEqual(c["quantity_unit"] is not None, "quantity" in c["measures"])
+
+    def test_a_total_is_not_added_up_from_its_items(self):
+        v = self.d["values"]   # all vegetables: 934 farms; the five items listed with it are not its parts
+        self.assertNotEqual(v["vegetables_total"]["cuerdas"]["2022"][0], sum(v[k]["cuerdas"]["2022"][0] for k in ("tomatoes", "peppers", "pumpkins", "watermelons", "herbs_spices")))
+
     def test_the_regions_add_up_to_the_island_where_none_is_withheld(self):
         for c in self.d["crops"]:
-            for m in self.d["measures"]:
+            for m in c["measures"]:
                 for y, vals in self.d["values"][c["key"]][m].items():
                     if all(x is not None for x in vals):
                         self.assertLessEqual(abs(sum(vals[1:]) - vals[0]), 4, (c["key"], m, y))

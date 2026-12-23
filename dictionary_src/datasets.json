@@ -9568,8 +9568,8 @@
    "id": "ag_regions",
    "file": "ag_regions.json",
    "title": {
-    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
-    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture)",
+    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA)"
    },
    "domains": [
     "economy.agriculture"
@@ -9592,7 +9592,7 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "Tables 44 to 78 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
+   "note": "Tables 44 to 81 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). Since 2026-12-23 it also holds 31 items from the four tables that hold several each: the total of fruits and coconuts (Table 62: farms and cuerdas), six items of vegetables or melons (Table 79, harvest in pounds), 13 nursery and greenhouse items (Table 80: farms, cuerdas and sales in dollars) and 11 items of grasses (Table 81, harvest in tons). A total is its table's own figure and is not added up from the items. The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
   },
   {
    "id": "econ_census_series",

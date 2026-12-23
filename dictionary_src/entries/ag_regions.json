@@ -23,9 +23,9 @@
   ],
   "group": "Agriculture",
   "kind": "table",
-  "plain": "Farms, land and harvest of 34 crops, for Puerto Rico and its eight agricultural regions, in 2018 and 2022. The census does not publish crops by municipality.",
-  "definition": "ag_regions.json: for Puerto Rico and each of the eight agricultural regions of the Census of Agriculture (Region 1 - Utuado, 2 - Arecibo, 3 - Mayagüez, 4 - Ponce, 5 - Caguas, 6 - Naranjito, 7 - Lares, 8 - San Germán), three figures for each of 34 crops in each census year: the farms that grow the crop, the cuerdas in the crop and the quantity harvested, in the unit the census gives (hundredweight, tons, thousands of fruit or hundreds of fruit; 'crops' names the unit of each crop). 'values' holds nine numbers a year, in the order of 'ids' (PR, R1 to R8); 'regions' lists the municipios of each region; 'flags' names every figure with a symbol: D withheld, NA not available, Z less than half a unit.",
-  "unit": "farms; cuerdas; hundredweight, tons, thousands or hundreds of fruit",
+  "plain": "Farms, land and harvest of 34 crops, and of vegetables, nursery crops and grasses, for Puerto Rico and its eight agricultural regions, in 2018 and 2022. The census does not publish crops by municipality.",
+  "definition": "ag_regions.json: for Puerto Rico and each of the eight agricultural regions of the Census of Agriculture (Region 1 - Utuado, 2 - Arecibo, 3 - Mayagüez, 4 - Ponce, 5 - Caguas, 6 - Naranjito, 7 - Lares, 8 - San Germán), three figures for each of 34 crops in each census year: the farms that grow the crop, the cuerdas in the crop and the quantity harvested, in the unit the census gives (hundredweight, tons, thousands of fruit or hundreds of fruit; 'crops' names the unit of each crop). 'values' holds nine numbers a year, in the order of 'ids' (PR, R1 to R8); 'regions' lists the municipios of each region; 'flags' names every figure with a symbol: D withheld, NA not available, Z less than half a unit. Since 2026-12-23 the file also holds 31 items from the four census tables that hold several each, and 'crops' names the group and the measures of each: the total of fruits and coconuts (farms and cuerdas only), six items of vegetables or melons (harvest in pounds), 13 nursery and greenhouse items (sales in dollars in place of a harvest) and 11 items of grasses (harvest in tons). An item marked 'total' is the total of its census table.",
+  "unit": "farms; cuerdas; hundredweight, pounds, tons, thousands or hundreds of fruit; dollars of sales for nursery crops",
   "value_type": "count",
   "geography": "Puerto Rico and eight agricultural regions (not municipalities)",
   "coverage": {
@@ -34,15 +34,17 @@
    "last": 2022,
    "frequency": "Two census years: 2018 and 2022 (rambutan: 2022 only). USDA takes the census every five years."
   },
-  "method": "ag_regions.py reads the first block of Tables 44 to 78 of the text edition of the 2022 volume, each of which gives 2022 and 2018, and the volume's list of municipios by region. A dash in a table is zero. (D), a withheld figure, and (NA), not available, are left empty. Nothing is estimated: a region's withheld figure is not worked out from the island's total, and no regional figure is divided among the municipios of the region. The build stops when a table is not the one expected, when a region is missing, or when the regions of a row with nothing withheld do not add up to Puerto Rico's figure (within rounding).",
+  "method": "ag_regions.py reads the first block of Tables 44 to 78 of the text edition of the 2022 volume, each of which gives 2022 and 2018, and the volume's list of municipios by region. It reads each item of Tables 79, 80 and 81 and the total of Table 62 the same way; irrigated land and farms by size are not read, and a table's total is never added up from its items. A dash in a table is zero. (D), a withheld figure, and (NA), not available, are left empty. Nothing is estimated: a region's withheld figure is not worked out from the island's total, and no regional figure is divided among the municipios of the region. The build stops when a table is not the one expected, when a region is missing, or when the regions of a row with nothing withheld do not add up to Puerto Rico's figure (within rounding).",
   "sources": [
    "usda_agcensus_pr"
   ],
-  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Tables 44 to 78 (first block of each): Farms, Cuerdas and Quantity harvested, columns 2022 and 2018",
+  "source_detail": "2022 Census of Agriculture, Puerto Rico Island and Regional Data (AC-22-A-52), Tables 44 to 78 (first block of each): Farms, Cuerdas and Quantity harvested, columns 2022 and 2018; Table 62 (total: Farms and Cuerdas), Tables 79 and 81 (each item: Farms, Cuerdas and Quantity harvested) and Table 80 (each item: Farms, Cuerdas and Sales)",
   "how_to_read": "Read a figure as the region's, never as a municipio's. Coffee in 2022: 18,961 cuerdas in Puerto Rico, 7,130 of them in Region 1 - Utuado (Adjuntas, Ciales, Jayuya and Utuado) and 6,553 in Region 7 - Lares. Plantains: 15,874 cuerdas in Puerto Rico. A region with no value had its figure withheld by USDA; it is not zero.",
   "caveats": [
    "A regional figure cannot be read for one municipio. Region 5 - Caguas has 29 municipios, from Bayamón and San Juan to Vieques and Culebra.",
-   "USDA withholds a figure when it could identify a single farm: 209 of the figures are withheld. A withheld figure is not zero.",
+   "USDA withholds a figure when it could identify a single farm: 463 of the figures are withheld. A withheld figure is not zero.",
+   "A total (all vegetables, all grasses, fruits and coconuts) is the figure of its census table. It can cover more than the items listed with it, so the items do not add up to it.",
+   "Nursery and greenhouse crops have sales in dollars and no quantity harvested; the total of fruits and coconuts has farms and cuerdas only.",
    "2018 was the first census after Hurricane María (September 2017), so a rise from 2018 to 2022 is in part a recovery.",
    "The quantity harvested is in a different unit for different crops and cannot be added across crops.",
    "For breadfruit the census gives Puerto Rico's 2018 figures but none for the regions (not available)."
