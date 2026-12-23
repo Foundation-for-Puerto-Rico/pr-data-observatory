@@ -136,6 +136,7 @@
     let load = null, turn = 0;   // the districts file, read once; turn: only the last pick draws
     sel.innerHTML = options(all, lang());
     const mark = () => { const G = root.Core && root.Core.glossary; if (note && G && G.mark) try { G.mark(note); } catch (e) { /* the glossary is optional */ } };
+    const profile = (q, label) => `<span style="display:block;margin-top:8px"><a class="btn primary" href="profile.html?${q}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(label)}</a></span>`;   // the way to every dataset of the area
     function apply(id, fit) {
       const r = find(all, id), mine = ++turn;
       sel.value = r ? r.id : ''; write = null;
@@ -147,7 +148,7 @@
           const parts = splitDistrict(doc.features, r.district);
           o.view.show(parts, fit);
           const p = num(parts.inside.reduce((a, f) => a + ((f.properties || {}).p || 0), 0));
-          write = () => { note.innerHTML = esc([T('{name}: outlined, and the rest of the island is faded; {p} residents (2020 Census).', { name: longName(r, lang()), p }), uncut(), T('Its legislators are in the Legislative districts layer (Public money).')].join(' ')); mark(); };
+          write = () => { note.innerHTML = esc([T('{name}: outlined, and the rest of the island is faded; {p} residents (2020 Census).', { name: longName(r, lang()), p }), uncut(), T('Its legislators are in the Legislative districts layer (Public money).')].join(' ')) + profile('district=' + encodeURIComponent(r.id), T('Every dataset for the district')); mark(); };
           if (note) write();
         }, () => { load = null; if (mine === turn && note) note.textContent = T('The districts could not be loaded. Check your connection and reload the page.'); });
         return r.id;
@@ -158,7 +159,7 @@
       write = () => {
         note.innerHTML = esc((one ? T('{name}: outlined, and the rest of the island is faded.', { name: r.label }) : T('{name}: its {n} municipios are outlined and the rest of the island is faded.', { name: nameOf(r, lang()), n: parts.inside.length })) + ' ' + uncut())
           + (o.more && !one ? ' ' + esc(o.more(r)) : '')   // the 2D map: what can be cut within a region of whole municipios (app.js)
-          + ` <a href="profile.html?${one ? 'area=' + r.ids[0] : 'region=' + encodeURIComponent(r.id)}">${esc(one ? T('Every dataset for the municipality') : T('Regional profile'))}</a>`;
+          + profile(one ? 'area=' + r.ids[0] : 'region=' + encodeURIComponent(r.id), one ? T('Every dataset for the municipality') : T('Regional profile: all data'));
         mark();
       };
       if (note) write();

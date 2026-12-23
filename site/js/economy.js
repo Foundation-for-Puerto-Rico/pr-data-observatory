@@ -165,7 +165,7 @@ function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and it
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
 // representative districts. The one or two shaded datasets are then drawn on those areas, one value each (core/mapby.js, js/econ_mapby.js, loaded on first use
 // with profile_region.js, whose rules make the values). The link keeps it as mb=tourism, senate or house.
-const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=9', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
+const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=10', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
 function ecArea(L, val) {   // Settings > Area: the municipios, the barrios of this layer, or a larger area for the whole map
   EC.biv = null;   // a chosen color names other places once the areas change
   if (MAPBY_RE.test(val)) { EC.mapBy = val; EC.layers.forEach(l => { l.level = ''; }); }
@@ -322,7 +322,7 @@ function ecHover(e) {
 function ecSelect(i, latlng, openBench) {
   EC.selected = i; EC.trend.add(i); EC.trend.add(EC.PR);
   ecRenderMap();
-  if (latlng) L.popup({ maxWidth: 380, className: 'ec-pop' }).setLatLng(latlng).setContent(`<div class="pop">${ecInspect(i, true)}<div class="links"><button type="button" class="linklike" data-ecbench="1">${esc(T('Open in the workbench'))}</button> · <a href="profile.html?area=${EC.ids[i]}">${esc(T('Area profile'))}</a></div></div>`).openOn(map);
+  if (latlng) L.popup({ maxWidth: 380, className: 'ec-pop' }).setLatLng(latlng).setContent(`<div class="pop">${ecInspect(i, true)}<div class="links"><button type="button" class="linklike" data-ecbench="1">${esc(T('Open in the workbench'))}</button></div><div class="links">${profBtn('area=' + EC.ids[i], T('Area profile: all data for {name}', { name: EC.NM[i] }))}</div></div>`).openOn(map);
   if (openBench) ecBenchOpen('inspect');
   else if (EC.bench.open) ecRenderBench();
 }
@@ -381,7 +381,7 @@ function ecRelation() {
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=7'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=8'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }
