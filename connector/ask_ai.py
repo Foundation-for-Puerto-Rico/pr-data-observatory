@@ -19,7 +19,7 @@ import time
 
 HERE = pathlib.Path(__file__).parent
 MAX_CHARS = 400          # the length of the chat's box (site/js/chat.js)
-MAX_LAYERS, MAX_DATASETS = 3, 2
+MAX_LAYERS, MAX_DATASETS, MAX_OPTIONS = 3, 2, 3
 PER_MINUTE = 10          # questions from one visitor in a minute, on one instance
 VISITOR_CAP = 40         # questions from one visitor in a day, on one instance: one person cannot use up the day
 DAILY_CAP = 120          # questions a day for the whole site, unless ASK_AI_DAILY_CAP says otherwise
@@ -28,7 +28,7 @@ FOUNDRY = ("ANTHROPIC_FOUNDRY_RESOURCE", "ANTHROPIC_FOUNDRY_API_KEY")
 
 NULLABLE = {"anyOf": [{"type": "string"}, {"type": "null"}]}
 IDS = {"type": "array", "items": {"type": "string"}}
-FIELDS = {"layers": IDS, "datasets": IDS, "place": NULLABLE, "order": NULLABLE, "missing": NULLABLE}
+FIELDS = {"layers": IDS, "datasets": IDS, "place": NULLABLE, "order": NULLABLE, "missing": NULLABLE, "options": IDS}
 SCHEMA = {"type": "object", "properties": FIELDS, "required": list(FIELDS), "additionalProperties": False}
 
 _recent = {}   # visitor -> times of the last minute; in memory only
@@ -138,15 +138,16 @@ def ask_model(question):
 
 
 def clean(r):
-    """What the page may use: known ids, a place it will look up itself, an order, and whether something is missing."""
+    """What the page may use: known ids, a place it will look up itself, an order, whether something is missing, and other ids the visitor may have meant."""
     _, known_layers, known_datasets = catalog()
     pick = lambda name, known, most: [x for x in dict.fromkeys(r.get(name) or []) if x in known][:most]
     layers, datasets = pick("layers", known_layers, MAX_LAYERS + 1), pick("datasets", known_datasets, MAX_DATASETS)
     if len(layers) + len(datasets) > 1:   # the model often adds the municipal boundaries, which the map already draws under every dataset
         layers = [x for x in layers if x != "lyMuni"]
-    place = r.get("place")
+    place, shown = r.get("place"), layers[:MAX_LAYERS] + datasets
+    options = [x for x in pick("options", known_layers | known_datasets, None) if x not in shown and x != "lyMuni"][:MAX_OPTIONS]
     return {"layers": layers[:MAX_LAYERS], "datasets": datasets, "place": place[:60] if isinstance(place, str) else None,
-            "order": r.get("order") if r.get("order") in ("highest", "lowest") else None, "missing": bool(r.get("missing"))}
+            "order": r.get("order") if r.get("order") in ("highest", "lowest") else None, "missing": bool(r.get("missing")), "options": options}
 
 
 def handle(raw, visitor=""):

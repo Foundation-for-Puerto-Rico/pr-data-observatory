@@ -78,3 +78,75 @@ test('the footer says that the question is sent only where the model step is on'
   assert.match(SRC, /footAi: 'Your question is sent to/);
   assert.match(SRC, /const on = chAiOn\(\)|on = chAiOn\(\)/);
 });
+
+// ── Other readings of a question, and regions (docs/ask-ai.md, docs/regions.md) ──
+test('other readings: an answer comes first, and up to three buttons with the observatory\'s own names follow', async () => {
+  const o = await ask('best agricultural land in WCRP communities', { layers: ['lyWcrp', 'lySoil', 'lyLanduse'], datasets: ['lc_crops_pct'], order: 'highest', options: ['ag_sales', 'made_up', 'lySoil', 'ag_farms'] }, { lang: 'en' });
+  assert.deepStrictEqual(o.layers, ['lyLanduse', 'lySoil', 'lyWcrp']);
+  assert.deepStrictEqual(o.data, ['lc_crops_pct']);
+  assert.deepStrictEqual(o.refine, ['Farm sales (market value of products sold)', 'Farms'], 'no unknown id, and nothing already on the map');
+  assert.deepStrictEqual((await ask(Q, { layers: ['lySlide', 'lyWcrp'] })).refine, [], 'a clear question has none');
+});
+
+test('a question nobody can read: the visitor chooses, nothing goes on the map, and the wishlist gets nothing', async () => {
+  const o = await ask('necesito datos para mi comunidad', { options: ['poverty_pct', 'lyWcrp'] });
+  assert.strictEqual(o.intent, 'clarify');
+  assert.deepStrictEqual([o.data, o.layers], [[], []]);
+  assert.match(o.text, /No estoy seguro de qué busca/);
+  assert.deepStrictEqual(o.refine, ['Población bajo el nivel de pobreza', 'Comunidades WCRP']);
+});
+
+test('a chosen reading is answered without the model, and does not say that a model chose it', async () => {
+  let n = 0; const was = globalThis.fetch; globalThis.fetch = async () => { n++; return { ok: false }; };
+  try {
+    const env = envOf(true, 'es'); await env.answer('ayuda');
+    const { st, out } = await env.chat.chAnswer('necesito datos de Ponce para mi comunidad', { layers: [], datasets: ['median_hh_income'], place: null, order: null, chosen: true });
+    assert.strictEqual(n, 0);
+    assert.deepStrictEqual([st.keys, st.places], [['median_hh_income'], ['Ponce']]);
+    assert.doesNotMatch(out.html, /modelo de IA/);
+  } finally { globalThis.fetch = was; }
+});
+
+test('a region alone: its municipios, their residents and its profile, without the model', async () => {
+  const R0 = require('../site/data/geo/regions.json').regions, X = R.engine();
+  for (const [q, lang, id] of [['Tell me about the Eastern Region', 'en', 'ersv'], ['información de la región este', 'es', 'ersv'], ['the east side of the island', 'en', 'ersv'], ['¿cómo está la región de Porta Caribe?', 'es', 'reg-caribe'], ['Porta del Mar', 'en', 'reg-mar']]) {
+    const o = await ask(q, {}, { lang }), r = R0.find(x => x.id === id), v = X.values('population', {});
+    assert.deepStrictEqual(o.sent, [], q); assert.strictEqual(o.intent, 'region', q);
+    assert.deepStrictEqual(o.hrefs, ['profile.html?region=' + id], q);
+    const pop = r.ids.reduce((t, g) => t + v.values[X.geo.ids.indexOf(g)], 0);
+    assert.ok(o.text.includes(fmt(pop)) && r.names.every(m => o.text.includes(m)), q);
+  }
+  assert.strictEqual((await ask('datos regionales', {})).refine.length, R0.length, 'no region named: all of them, to choose');
+  assert.strictEqual((await ask('porta del sol', {})).refine.length, 2);
+});
+
+test('a dataset in a region: only its municipios, a sum only for a count, and no region for "este municipio"', async () => {
+  const n = require('../site/data/geo/regions.json').regions.find(r => r.id === 'ersv').names;
+  const rate = await ask('pobreza en la región este', { datasets: ['poverty_pct'] });
+  assert.strictEqual(rate.sent.length, 1); assert.deepStrictEqual(rate.data, ['poverty_pct']);
+  assert.ok(n.every(m => rate.text.includes(m)) && !rate.text.includes('Guánica') && !/Suma de la región/.test(rate.text));
+  const X = R.engine(), jobs = X.values('qcew_jobs', {}), sum = n.reduce((t, m) => t + jobs.values[X.placeIndex(m)], 0);
+  assert.ok((await ask('empleos en la región este', { datasets: ['qcew_jobs'] })).text.includes(fmt(sum)));
+  for (const q of ['este municipio tiene pobreza', 'pobreza en el noreste']) assert.notStrictEqual((await ask(q, { datasets: ['poverty_pct'] })).intent, 'region', q);
+  const off = await ask('pobreza en la región este', 503); assert.strictEqual(off.intent, 'region', 'the rules know the regions too'); assert.deepStrictEqual(off.data, ['poverty_pct']);
+});
+
+test('layers shown together: the answer says that where they coincide is not calculated', async () => {
+  assert.match((await ask(Q, { layers: ['lySlide', 'lyWcrp'] })).text, /no calcula dónde coinciden/);
+  assert.match((await ask('farms in flood zones', { layers: ['lySoil'], datasets: ['ag_harvested'] }, { lang: 'en' })).text, /does not calculate where they coincide/);
+  assert.doesNotMatch((await ask('dónde están las bibliotecas', { layers: ['lyLibraries'] })).text, /no calcula/);
+});
+
+test('money by disaster: a municipio gets the sum of its disasters, and the map the largest one, not the latest', async () => {
+  const pick = { datasets: ['fema_pa_obligated'], place: 'Loíza' }, q = '¿Cuánto dinero de FEMA ha recibido Loíza por residente?';
+  const all = await ask(q, pick);
+  assert.match(all.text, /suma de 5 años, de 2004 a 2024 → \$31,480,112 \(\$[\d,]+ por residente/);
+  assert.match(all.text, /2017: \$29,521,304/);
+  assert.match(all.text, /año en que se declaró el desastre/);
+  assert.match(all.text, /por municipio, de 2001 a 2024/);
+  assert.match((await ask(q + ' en 2024', pick)).text, /2024 → \$103,026/);
+  const fiona = (await ask('dinero de FEMA para Loíza por el huracán Fiona', pick)).text;
+  assert.match(fiona, /2022 → \$1,078,929/); assert.doesNotMatch(fiona, /suma de/);
+  assert.match((await ask('Which towns get the most FEMA money for roads?', { datasets: ['fema_pa_cat_c'], order: 'highest' }, { lang: 'en' })).text, /use 2017, the year with the most money/);
+  assert.doesNotMatch((await ask('pobreza en Loíza', { datasets: ['poverty_pct'], place: 'Loíza' })).text, /desastre/);
+});
