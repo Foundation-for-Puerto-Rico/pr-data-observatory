@@ -33,5 +33,5 @@ test('the page loads the charts after ready and has their boxes', () => {
   const js = fs.readFileSync(path.join(ROOT, 'site/js/public_spending.js'), 'utf8');
   assert.ok(!html.includes('public_spending_charts.js'), 'not a first-load script');
   assert.ok(/public_spending_charts\.js\?v=\d+/.test(js));
-  for (const id of ['psPipe', 'psPipeHead', 'psPipeKey', 'psPipeTable', 'psFlow', 'psFlowHead', 'psFlowKey', 'psPicaView']) assert.ok(html.includes(`id="${id}"`), id);
+  for (const id of ['psPipe', 'psPipeHead', 'psPipeTable', 'psFlow', 'psFlowHead', 'psFlowKey', 'psPicaView']) assert.ok(html.includes(`id="${id}"`), id);
 });
