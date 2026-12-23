@@ -174,35 +174,37 @@ What they state, and where it comes from:
 
 ## Evaluation
 
-114 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
+118 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
 The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
 Results of 2026-12-23. Each cell has the right answers of each run:
 
-| Set | Earlier instructions | Instructions in use |
+| Set | Before this guide | Instructions in use |
 |---|---|---|
-| First, 50 questions | 49 and 47 | 48 and 48 |
-| Second, 30 questions | 29 and 29 | 30 and 30 |
-| Third, 14: farmland, regions, and questions that can be read in several ways | 2, 1 and 2 | 14 and 13 |
-| Fourth, 20: other kinds of question | Not run | 20 and 19 |
+| First, 50 questions | 49 and 47 | 49, 47, 50, 49 and 48 |
+| Second, 30 questions | 29 and 29 | 29, 28, 29, 30 and 30 |
+| Third, 14: farmland, regions, and questions that can be read in several ways | 2, 1 and 2 | 14 in all five |
+| Fourth, 20: other kinds of question | Not run | 20, 19, 19, 19 and 19 |
+| Fifth, 4: FEMA money, and layers to compare | Not run | 4, 4, 3, 3 and 4 |
+| All, 118 questions | Not run | 116, 112, 115, 115 and 115 |
 
-The median time was 1.4 seconds, and the slowest answer took 5.0.
+The median time was 1.4 seconds, and the slowest answer took 5.6.
 
-The first two sets show that the new instructions didn't break what worked. The third set was written for the failures that the instructions correct, and its earlier column includes the buttons and regions that the earlier instructions didn't know about. In the farmland questions alone, the earlier instructions failed 10 of 12.
+The first two sets show that the new instructions didn't break what worked. The third set was written for the failures that the instructions correct, and its earlier column includes the buttons and regions that the earlier instructions didn't know about.
 
-What still fails at times:
+What still fails, in five runs:
 
-- "In the WCRP communities, which ones have the best agricultural land?" used the Comunidades Especiales in one of two runs.
-- "Quiero ver los mayores que viven lejos de un hospital" and "Si viene un huracán, ¿qué zonas costeras habría que desalojar?" failed in one of two runs. "niños sin internet" took children under 3 in one of two.
-- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer.
-- The model says that data are missing in some answers that look complete.
+- "Zonas donde sube el mar y hay hoteles" failed in four, mostly because the answer key doesn't accept lodging listings, which are a reasonable answer.
+- "niños sin internet" failed in four: it took children under 3.
+- "hospitales en zonas inundables", "Si viene un huracán, ¿qué zonas costeras habría que desalojar?", "carreteras en mal estado" and "¿Cuánto dinero de FEMA ha recibido Loíza por residente?" failed in two each. In the last one the data are right, but the model says that something is missing.
+- The model says that data are missing in about 35 of the 118 answers, and some of them look complete.
 
 Limits of this test:
 
-- An AI assistant wrote 112 of the 114 questions and every expected answer. Real questions could give another result.
+- An AI assistant wrote nearly all the questions and every expected answer. Real questions could give another result.
 - The instructions have examples close to some questions of the third and fourth sets, so those sets don't show how well they work with new questions.
-- The model doesn't always give the same answer. With two runs, a difference of one or two questions can be chance.
+- The model doesn't always give the same answer. The same instructions gave from 112 to 116, so a small difference between two versions can be chance.
 - A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
 - The test measures the model's choices, not what the page then draws.
 
