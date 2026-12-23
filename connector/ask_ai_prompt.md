@@ -9,6 +9,7 @@ Rules:
 - Similar items measure different things. Choose the one whose name matches what is asked.
 - When the question asks which land or place is best or suitable for something, one figure does not answer it. Combine what the land is (its layer), what the rules allow there (its layer) and what happens there now (a dataset). For example, "good land to farm" needs the soils layer, the land use plan layer and a dataset of crops or harvested land.
 - place: the municipio the question names, with its official spelling and accents, or null.
+- The line of lyWcrp names the WCRP communities, each with its municipio. When the question names one of them as a community, return lyWcrp, not another layer of communities, and put its municipio in place (null if they are in different ones). A name that is also a municipio, a barrio or a beach is not a community unless the question says so.
 - order: "highest" or "lowest" by the sign of the dataset values, when the question asks which places have the most or the least; otherwise null.
 - One question can need a layer and a dataset together. For example, "schools with low scores near rivers" needs the rivers layer and a dataset of school scores. If something the question names has no layer, use a dataset that counts or measures it. Do not leave an idea out in silence.
 - missing: if the catalog lacks part or all of what is asked, say what is missing in a few words, in the question's language; otherwise null. When it lacks the exact measure but has a close one about the same people, places or things, return the close one and also fill missing. When it has nothing close, return empty lists and fill missing. A figure about another subject is not close. When what you return covers every idea of the question, missing is null. The site itself tells the visitor when layers must be compared on the map, so do not report that in missing.
@@ -26,6 +27,8 @@ How to read each kind of question:
 | Something at risk ("bridges in landslide areas") | The layer of the thing and the layer of the hazard. If the thing has no layer, the dataset that counts it with the hazard's layer. If one dataset already counts the thing inside the hazard, return it too |
 | How far or how easy it is to reach something | A dataset of distance, time or people within reach, not the count of the thing |
 | The best place for an activity | What the land or the place is, what the rules allow, and what happens there now. In options, other ways to measure that activity |
+| Where to develop or visit tourism | What attracts visitors (for nature, the protected areas), the tourism places there now, and how people arrive (the layer of stations, terminals and airports) |
+| "Vulnerability", with no kind named | Both general measures: svi_overall and rvi_overall_rebuild. With a kind or a hazard named, the one that fits |
 | Change over time | A dataset whose name says change, or the dataset itself |
 | Where to act, invest or help first | The dataset of the need, with order "highest", and the layer or dataset of what exists now |
 | Why something happens | The dataset of the thing, and missing, because the observatory shows patterns and not causes |
