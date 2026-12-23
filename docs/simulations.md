@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge. Built 2026-12-23.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. Built 2026-12-23.
 
 ## Rules for every simulation
 
@@ -32,6 +32,37 @@ A page of the Knowledge Area for simulations: what could happen, step by step, o
 The residents and homes are those of `exposure_municipio.json`. The block drawing loses some narrow strips of coast, most in category 1 (6%).
 
 **Rebuild.** `python surge_surface.py`, only when NOAA replaces the 2018 maps (refresh source `nhc_slosh`, with `python exposure.py --surge --refresh` first). `--check` builds again and compares. Text: edit `docs/analysis/simulations-2026-12/make_page.py`, run it, then `python i18n.py`.
+
+## 2. Close a road or a bridge
+
+**The model is the Observatory's own estimate.** A visitor closes any road at a point, up to ten at once. The page counts the residents left with no open road to a hospital, and those whose drive to one grows by 5 minutes or more, by barrio.
+
+| File | What it does |
+|---|---|
+| `road_closures.py` | Writes `site/data/road_closures.json`: where each 2020 Census block and each hospital joins the road graph, and the result of closing each bridge of the National Bridge Inventory alone. `--check` rebuilds and compares. About half a minute. |
+| `site/js/closures.js` | The same model in the browser. One closure takes about 60 ms. |
+| `site/js/closures_page.js` | The map, the lists and the address (`#x=<lng>,<lat>;…`). |
+
+**How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 73 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
+
+**Nothing loads until the visitor opens it.** The road graph is 3.4 MB compressed, so it is under "on first use" in the page's budget.
+
+**The bridges.** Of 2,426 bridges, 1,890 were closed one at a time. The other 536 have no road within 60 m, or another road passes within 15 m without meeting theirs (an overpass), so the inventory's point does not say which road they carry. 85 bridges cut someone off and 374 delay someone by 5 minutes or more. Those with the same result as another are listed once. The lists say who depends on a bridge, not how likely it is to close.
+
+**The check: four bridges that hurricanes closed.** The news gives the place, not the bridge's number. We matched each one in the inventory by its road, river and position, and three of the four also have a temporary bridge there (numbers that begin with E).
+
+| Bridge | What the news said | What the model gives | Match |
+|---|---|---|---|
+| 014991, Río Abajo, Utuado (Maria, 2017) | [27 families with no road out](https://ensegundos.do/2017/10/20/a-un-mes-del-huracan-puerto-rico-batalla-sin-electricidad-y-con-areas-inaccesibles) | 96 residents with no open road | yes |
+| 014621, San Lorenzo, Morovis (Maria, 2017) | [Reached only through Orocovis, with difficulty](https://www.metro.pr/noticias/2017/10/02/la-isla-menos-morovis-se-queda-sin-puente-rio-grande) | No one cut off; 607 residents delayed, up to 14.5 minutes more | yes |
+| 005051, PR-603, Utuado (Fiona, 2022) | [Residents have other routes](https://www.primerahora.com/noticias/policia-tribunales/notas/colapsa-puente-en-barrio-salto-arriba-de-utuado-arrastrado-por-la-creciente/) | Less than 1 minute more | yes |
+| 006721, PR-752, Antigua, Arroyo (Maria, 2017) | [The only connection of about 130 families](https://www.primerahora.com/noticias/puerto-rico/notas/indignacion-y-frustracion-en-el-barrio-antigua-de-arroyo/) | No one cut off; 218 residents delayed, up to 23.8 minutes more | no |
+
+Four cases are few, and the model was too optimistic in one: a road on the map may not be passable. The times were not checked against real trips.
+
+**Still missing (rule 2):** the review of a specialist in roads or emergency management. Until then the page stays in review and says so.
+
+**Rebuild.** `python road_closures.py` after any new `roads.bin`, `bridges.geojson` or `gazetteer.json`. The file holds the hash of its `roads.bin`; a test fails when they differ.
 
 ## Adding a simulation
 

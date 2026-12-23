@@ -76,7 +76,7 @@
     $('#suHome').addEventListener('click', () => { S.m = ''; write(); table(); map.fitBounds([[s, w], [n, e]]); });
     player = root.SimPlayer.create($('#suPlayer'), { steps: CATS.map(String), names: CATS.map(c => T('Category {c}', { c })), group: T('Hurricane category'), ms: 1800, start: S.c - 1,
       on: (i) => { S.c = i + 1; show(); draw(); } });
-    basemap();
+    basemap(map);
     if (S.m) focus(S.m);
   }
 
@@ -129,17 +129,20 @@
     $('#suMap').scrollIntoView({ block: 'nearest' });
   });
   function focus(id) { const m = M.municipios.find(x => x.geoid === id); if (m) { const [w, s, e, n] = m.box; map.fitBounds([[s, w], [n, e]], { animate: false }); } }
-  function write() { const h = `c=${S.c}` + (S.m ? `&m=${S.m}` : ''); if (root.location.hash.slice(1) !== h) root.history.replaceState(null, '', '#' + h); }
-
-  // the base map (js/core/basemap.js), after the page is ready, as on the "15 minutes from here" page
-  function basemap() {
-    const s = doc.createElement('script'); s.src = 'js/core/basemap.js?v=8';
-    s.onload = () => {
-      let h = null;
-      try { h = Core.basemap.leaflet(map); } catch (e) { map.getContainer().dataset.basemap = 'off'; return; }
-      doc.addEventListener('themechange', () => { try { if (h && h.set) h.set(Core.basemap.defaultOf('2d')); } catch (e) { /* the map keeps its style */ } });
-    };
-    s.onerror = () => { map.getContainer().dataset.basemap = 'off'; };
-    doc.body.appendChild(s);
+  // the address holds both simulations: each one changes only its own part (js/closures_page.js keeps x)
+  function write() {
+    const x = new URLSearchParams(root.location.hash.slice(1)).get('x'), h = `c=${S.c}` + (S.m ? `&m=${S.m}` : '') + (x ? `&x=${x}` : '');
+    if (root.location.hash.slice(1) !== h) root.history.replaceState(null, '', '#' + h);
   }
+
+  // the base map (js/core/basemap.js), after the page is ready, as on the "15 minutes from here" page; its script loads once for the maps of the page
+  let script = null;
+  function basemap(m) {
+    script = script || new Promise((ok, no) => { const s = doc.createElement('script'); s.src = 'js/core/basemap.js?v=8'; s.onload = ok; s.onerror = no; doc.body.appendChild(s); });
+    script.then(() => {
+      const h = Core.basemap.leaflet(m);
+      doc.addEventListener('themechange', () => { try { if (h && h.set) h.set(Core.basemap.defaultOf('2d')); } catch (e) { /* the map keeps its style */ } });
+    }).catch(() => { m.getContainer().dataset.basemap = 'off'; });
+  }
+  root.SimulationsPage.basemap = basemap;
 })(typeof window !== 'undefined' ? window : globalThis);
