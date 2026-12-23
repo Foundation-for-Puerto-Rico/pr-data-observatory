@@ -1962,5 +1962,29 @@
    "used_for": "032a13f2",
    "terms_note": "aa8bc0a4"
   }
+ },
+ "usgs_3dep_1m": {
+  "access": "lowspots.py lee los mosaicos de 10 por 10 km del proyecto de los archivos públicos de The National Map en AWS (sin cuenta), promediados a celdas de 2.5 m. El sitio nunca consulta al USGS. No se publica ninguna imagen de alturas.",
+  "cadence": "Una sola colección: lidar volado del 27 de diciembre de 2023 al 20 de marzo de 2025, con mosaicos publicados el 24 de junio de 2026. Las hondonadas se rehacen a mano si el USGS publica una más nueva.",
+  "used_for": "La capa Hondonadas donde puede acumularse la lluvia del mapa 2D (low_spots.geojson).",
+  "terms_note": "Los datos e información creados o producidos por el USGS son de dominio público; el USGS pide reconocimiento (\"cortesía del U.S. Geological Survey\").",
+  "_en": {
+   "access": "b527a874",
+   "cadence": "3d0564f8",
+   "used_for": "232a66ac",
+   "terms_note": "d4145f5d"
+  }
+ },
+ "usgs_pr_sinkholes": {
+  "access": "lowspots.py descarga los contornos (PR_Karst_Sink_Polys.zip, 68 MB) de la publicación en ScienceBase, sin cuenta. Los contornos mismos no se publican aquí.",
+  "cadence": "Estático: hecho con lidar de 2018; la página de la publicación se actualizó por última vez el 3 de noviembre de 2026.",
+  "used_for": "Para saber cuáles hondonadas son sumideros, y como comprobación independiente del método (low_spots.geojson).",
+  "terms_note": "Sin restricciones si se cita debidamente. Hecho para usarse a escala 1:20,000. Los datos e información creados o producidos por el USGS son de dominio público; el USGS pide reconocimiento (\"cortesía del U.S. Geological Survey\").",
+  "_en": {
+   "access": "f0e754c0",
+   "cadence": "b2708d78",
+   "used_for": "08450e2e",
+   "terms_note": "d861eaf3"
+  }
  }
 }

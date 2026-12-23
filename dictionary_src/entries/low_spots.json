@@ -1,0 +1,53 @@
+[
+ {
+  "id": "hazards.low_spots_layer",
+  "name": "Low spots where rain can pool (USGS lidar)",
+  "group": "Low spots (USGS lidar)",
+  "kind": "layer",
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment.land"
+  ],
+  "plain": "Hollows of the ground where rain can collect, found in the USGS lidar model of the bare ground, with how deep each one is and how much runoff fills it.",
+  "definition": "low_spots.geojson holds the 36,617 closed depressions of Puerto Rico, Vieques and Culebra that are 0.3 m deep or more and 1,000 m² or larger, in the USGS 1-meter lidar elevation model (flown 2023 to 2025). Each has its greatest depth, area, volume and, where it can be computed, the runoff that fills it to the rim. 9,432 of them are sinkholes in the USGS inventory of the northwest karst, and have their own color and no runoff figure, because they drain underground.",
+  "unit": "polygons (longitude and latitude, WGS 84); depth in m, area in m², volume in m³, runoff in mm",
+  "value_type": "geometry",
+  "geography": "Puerto Rico, Vieques and Culebra (not Mona)",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Lidar flown from December 2023 to March 2025. Rebuilt by hand with lowspots.py when USGS publishes newer lidar."
+  },
+  "method": "lowspots.py averages the 1 m heights to 2.5 m cells and runs lidar-rs 0.8.0 on windows of 10 km with 2.5 km of margin. Each depression is filled to the level where it would spill; the depth is that level minus the ground. Runoff to fill is the volume over the land that drains straight to the low spot. Low spots that are at least half dead flat are lakes or ponds and are left out. Check: 99.5% of the 13,417 USGS sinkhole outlines of 1,000 m² or more, made from other lidar (2018) and checked by geologists, are found.",
+  "sources": [
+   "usgs_3dep_1m",
+   "usgs_pr_sinkholes"
+  ],
+  "source_detail": "USGS 3DEP 1-meter DEM, project PR_PuertoRicoUSVI_D24; USGS sinkhole outlines, doi 10.5066/P9FEGQZG. Read 2026-12-23.",
+  "how_to_read": "Colored areas are hollows with no way out over the ground. Darker is deeper or, when colored by runoff, fills with less. Runoff is the part of the rain that does not soak in, so the rain needed is always more than the figure. It says where water can collect, not where or when it will flood.",
+  "caveats": [
+   "Lidar sees the shape of the ground, not storm drains, culverts or pumps. A low spot behind a road may empty through a pipe.",
+   "It is not a flood zone and not a forecast: river floods and storm surge are not in it. The official flood zones are FEMA's.",
+   "The runoff figure leaves out water that arrives from another low spot that spills over, or from a river.",
+   "Sinkholes were checked by USGS only in the northwest karst. Elsewhere a sinkhole may be drawn as an ordinary low spot.",
+   "It has not been compared with records of streets or homes that flooded."
+  ],
+  "see_also": [
+   "hazards.flood_zones_layer",
+   "water.watersheds_layer",
+   "land.slope_layer"
+  ],
+  "where": {
+   "files": [
+    "low_spots.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Hazards, Low spots where rain can pool",
+     "href": "index.html#l=lowspots"
+    }
+   ]
+  },
+  "added": "2026-12-23"
+ }
+]
