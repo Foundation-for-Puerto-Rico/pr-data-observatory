@@ -11,3 +11,12 @@ build.log
 # A base-map provider key, if one is ever needed (site/js/core/basemap.js, docs/basemap.md): never committed
 site/js/basemap.local.js
 connector/data/
+
+# The municipal news pilot: its frozen inputs and review files hold every collected headline and stay out of the repository (docs/municipal-news-pilot.md)
+news_src/pilot-2026-12/source/
+news_src/pilot-2026-12/reports/
+news_src/pilot-2026-12/work/
+news_src/pilot-2026-12/ai/review.json
+news_src/pilot-2026-12/ai/text.json
+news_src/pilot-2026-12/ai/relevance.json
+news_src/pilot-2026-12/ai/investments_review.json

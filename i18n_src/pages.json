@@ -262,6 +262,15 @@
           "scripts": [
             "mapextras.js"
           ]
+        },
+        "news": {
+          "scopes": [
+            "news"
+          ],
+          "scripts": [
+            "core/news.js",
+            "news.js"
+          ]
         }
       }
     },
@@ -529,6 +538,15 @@
           ],
           "scripts": [
             "core/glossary.js"
+          ]
+        },
+        "news": {
+          "scopes": [
+            "news"
+          ],
+          "scripts": [
+            "core/news.js",
+            "news.js"
           ]
         }
       }

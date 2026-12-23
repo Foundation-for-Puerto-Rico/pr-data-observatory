@@ -1,0 +1,67 @@
+[
+  {
+    "id": "communities.municipal_news_pilot",
+    "ask": {
+      "en": [
+        "local news",
+        "news headlines",
+        "investment announcements",
+        "news by municipio"
+      ],
+      "es": [
+        "noticias locales",
+        "titulares de noticias",
+        "anuncios de inversion",
+        "noticias por municipio"
+      ]
+    },
+    "name": "Local news headlines and investment announcements (pilot)",
+    "domain": "communities",
+    "domains": [
+      "communities",
+      "economy"
+    ],
+    "group": "Local news",
+    "kind": "table",
+    "plain": "Headlines that outlets published about each municipio from December 1 to 23, 2026, and headlines of 2026 that announce an investment in Puerto Rico. A pilot: what the outlets reported, not confirmed by the Observatory.",
+    "definition": "municipal_news_pilot.json. 'stories': one record for each eligible headline, with its outlet, the day of publication in Puerto Rico, a link, its topics and, when a review found one, a named place. 'by_municipio': the stories listed under each municipio, each with the relation a review gave it (occurred_here or affects). 'overviews': AI-written summaries of a municipio's headlines, each sentence citing stories. 'investments': candidate investment announcements read from headlines published from 2026-01-12 to 2026-12-23; each record has the headline, its outlet and link, amount_text and jobs (the headline's own words, empty when it states none), geoids (the municipios the headlines name, empty when they name Puerto Rico only), kind (private or public_funds), outside (the amount may cover places outside Puerto Rico) and status, always 'candidate'.",
+    "unit": "headlines; announcements",
+    "value_type": "count",
+    "geography": "Municipios (78), by the Observatory's five-digit codes; an announcement that names no municipio belongs to none",
+    "coverage": {
+      "timeline": "event-based",
+      "first": 2026,
+      "last": 2026,
+      "frequency": "A frozen pilot. Not a feed: nothing is added after the snapshot."
+    },
+    "method": "municipal_news.py reads a frozen copy of FPR's municipal news scan and of its investment ledger (news_src/pilot-2026-12/source). A fixed rule matched each headline to a municipio; AI-assisted reviews, on the headline alone, kept the stories that occurred in the municipio or affect it and that tie to an Observatory theme, and removed from the investment ledger totals, statistics and money that goes elsewhere. Today's rules for crime, deaths and injuries are run on every headline. No article was opened and no person has checked the reviews (docs/municipal-news-pilot.md).",
+    "sources": [
+      "fpr_muninews"
+    ],
+    "source_detail": "FPR, Data Observatory Municipal News (working prototype): Google News searches by municipio name, and for investment announcements, searches for all of Puerto Rico in Spanish and English",
+    "how_to_read": "Each row is a headline. It says what an outlet reported, not what happened. The number of stories does not measure a municipio: small municipios get little press. An investment row gives the amount and the jobs in the headline's words. Do not add the amounts: some cover places outside Puerto Rico, some repeat, and none is confirmed.",
+    "caveats": [
+      "A pilot for a local preview. Not published: the legal review of the sources and of the Google News links is open.",
+      "Headlines only. No article was read, so a summary, a translation or an amount rests on a headline alone.",
+      "Investment announcements are candidates. Nobody has confirmed a company, an amount or the share that is for Puerto Rico.",
+      "Earlier months of 2026 hold fewer investment headlines because the search returns fewer old stories.",
+      "AI-assisted reviews decided what is shown. No person has checked them."
+    ],
+    "where": {
+      "files": [
+        "municipal_news_pilot.json:*"
+      ],
+      "view": [
+        {
+          "label": "Map: the Place panel of a municipio (Local news)",
+          "href": "index.html"
+        },
+        {
+          "label": "Area profile: Local news",
+          "href": "profile.html?area=72127#news"
+        }
+      ]
+    },
+    "added": "2026-12-22"
+  }
+]

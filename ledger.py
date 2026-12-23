@@ -655,6 +655,8 @@ SPECIAL["act60.json"] = lambda n, d, t: rows(d["rows"], t, "observations")
 # plan_items.json (plans.py): one record for each item of a plan, and a small table of the plans
 SPECIAL["plan_items.json"] = lambda n, d, t: (rows(d["items"], t, "items"), rows(d["plans"], t, "plans"))
 SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a, b in zip(d["runs"][::2], d["runs"][1::2])], t, "runs")
+# municipal_news_pilot.json (municipal_news.py): one record for each eligible headline and each candidate investment announcement
+SPECIAL["municipal_news_pilot.json"] = lambda n, d, t: rows([{"id": i, "what": "story", "day": s["day"], "outlet": s["outlet"]} for i, s in d["stories"].items()] + [{"id": r["id"], "what": "investment_announcement", "day": r["day"], "outlet": r["outlet"]} for r in (d.get("investments") or {}).get("records", [])], t, "headlines")
 FAMILY = {**{n: "series" for n in SERIES}, **{n: "special" for n in SPECIAL}}
 
 

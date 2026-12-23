@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-21",
+   "modified": "2026-12-23",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -5839,6 +5839,45 @@
        "downloadURL": "https://observatory.foundationpr.org/data/money_munis.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 265722,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#municipal_news_pilot",
+     "@type": "dcat:Dataset",
+     "identifier": "municipal_news_pilot",
+     "title": {
+      "en": "Local news headlines by municipio, December 1 to 23, 2026 (pilot)",
+      "es": "Titulares de noticias locales por municipio, 1 al 23 de diciembre de 2026 (piloto)"
+     },
+     "description": {
+      "en": "Local news headlines by municipio, December 1 to 23, 2026 (pilot). 463 records and 4 fields.",
+      "es": "Titulares de noticias locales por municipio, 1 al 23 de diciembre de 2026 (piloto). 463 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Communities"
+      ],
+      "es": [
+       "Comunidades"
+      ]
+     },
+     "issued": "2026-12-21",
+     "modified": "2026-12-23",
+     "version": "5",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-fpr_muninews"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/municipal_news_pilot.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 764886,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -12466,6 +12505,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "FPR's own calculation, made by the build from the American Community Survey's tables of median household income, median home value and housing costs. The inputs are the Census Bureau's; the method and its 5 percent rate are FPR's."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-fpr_muninews",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "Municipal news scan, December 2026 pilot snapshot (FPR prototype; headlines from Puerto Rico news outlets through Google News search)"
+   },
+   "publisherName": "The news outlets named on each headline; collected by Foundation for Puerto Rico's municipal news scan prototype",
+   "page": "https://news.google.com/",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "No license. Each headline belongs to its outlet. The observatory shows the headline, the outlet's name, the date and a link, and no article text. FPR's legal counsel has not reviewed the source list or the use of Google News (the news project's README, 21 December 2026)."
+    },
+    "page": "https://policies.google.com/terms"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "Outlets publish headlines; Google News indexes them; FPR's scan matched each headline to a municipio by fixed rules; an AI-assisted review kept the ones that say the story happened in or affects the municipio and translated the headlines. Nobody read the articles or confirmed the reporting."
     }
    }
   },
