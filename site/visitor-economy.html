@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/urban_heat.css?v=4">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/visitor_economy.css?v=13">
+<link rel="stylesheet" href="css/visitor_economy.css?v=14">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v=77" data-page="visitoreconomy"></script>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="visitoreconomy"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">Now</a><a href="#trend">Over time</a><a href="#stay">Where they stay</a><a href="#spend">A day's spending</a><a href="#regions">By region</a><a href="#jobs">Jobs</a><a href="#air">By air</a><a href="#lodging">Places to stay</a><a href="#gdp" hidden>GDP and GNI</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#now">Now</a><a href="#trend">Over time</a><a href="#stay">Where they stay</a><a href="#spend">A day's spending</a><a href="#regions">By region</a><a href="#east">East study</a><a href="#jobs">Jobs</a><a href="#air">By air</a><a href="#lodging">Places to stay</a><a href="#gdp" hidden>GDP and GNI</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -100,6 +100,8 @@
   <section class="block" id="regions">
     <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>4 · By tourism region</h2>
     <p class="pm-p">Puerto Rico's figures, split among the seven tourism regions of the Puerto Rico Tourism Company. For each group of visitors, a region gets a part of the island's figure: its part of the endorsed rooms for hotel guests, its part of the non-endorsed rooms for guests of small inns and, until better data exist, a proxy for short-term rentals and for stays with family or friends. Select a region on the map or in the list to see its profile.</p>
+    <p class="pm-p">This section has two parts. The first compares the seven regions with one method, and its figures are estimates. The second is the East study, which has the official figures for the East.</p>
+    <h3 class="ve-h3 vr-part">The seven regions compared: estimates</h3>
     <div class="pm-controls" id="vrStat" data-t="skip"></div>
     <div class="vr-top">
       <div class="card ve-card vr-map"><h3 id="vrMapTitle" data-t="skip"></h3><div id="vrMap" data-t="skip"></div><p class="vr-legend" id="vrLegend" data-t="skip"></p></div>
@@ -107,6 +109,7 @@
     </div>
     <h3 class="ve-h3 vr-h" id="vrTitle" data-t="skip" aria-live="polite"></h3>
     <p class="pm-small" id="vrMunis" data-t="skip"></p>
+    <div class="note vr-official" id="vrOfficial" data-t="skip" hidden></div>
     <div class="ve-tiles vr-tiles" id="vrTiles" data-t="skip"></div>
     <div class="note ve-cite" id="vrCite" data-t="skip"></div>
     <div class="card ve-card"><h3>Who spends in the region</h3><p class="pm-small">Each group's part of the visitor spending in the region.</p><div id="vrSplit" data-t="skip"></div></div>
@@ -117,25 +120,29 @@
     <details class="hc-more"><summary>See the seven regions side by side</summary><div class="card pm-tablebox" id="vrAll" data-t="skip"></div></details>
     <div class="note caution"><b>How to read the regions.</b> This is a first estimate. Every region uses the island's averages: the nights of a stay, the people in a room, the part of the guests who do not live in Puerto Rico and the spending per day of each group. So the average stay and the spending per day differ between regions only because each region has a different mix of groups. The seven regions add up to the figures of Puerto Rico.</div>
     <div class="note"><b>What the regional figures still lack.</b> Room counts for 19 of the 109 non-endorsed places. Rental nights by municipio. Where visitors who stay with family or friends sleep. Visitors who spend the day in one region and sleep in another. The length of stay, the room rates and the part of non-resident guests of each region. Cruise passengers by port. When one of these arrives, it fills a gap or replaces a proxy or an island average, and the figures of every region change.</div>
-    <details class="hc-more vr-east" id="east"><summary>The East study: the East with its own inputs</summary>
+    <div class="vr-east" id="east"><h3 class="ve-h3 vr-part">The East study: the official figures for the East</h3>
       <p class="pm-p">FPR's official figures for the East come from this separate study of its 15 municipios, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
       <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
       <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
+      <h3 class="ve-h3 vr-h" id="vrTwoTitle" data-t="skip"></h3>
+      <div class="card pm-tablebox" id="vrTwo" data-t="skip"></div>
+      <div class="note"><b>Why the two sets differ.</b> They use different methods, so neither is an error in the other. The study gives the East its own length of stay, its own part of non-resident guests and its own hotel rates, and it counts day visitors. The estimate divides the island's figures among the seven regions with the island's averages, so that the regions add up to Puerto Rico, and it has no day visitors. The totals can be close even when the groups are far apart, because differences in opposite directions cancel out.</div>
+      <div class="note"><b>The East's share of the island.</b> The figures for Puerto Rico have no separate count of visitors who sleep in one region and spend the day in another. The study's share includes what they spend in the East, so the share without them is shown as well.</div>
       <div class="ve-grid2">
         <div class="card ve-card"><h3>Who spends in the East</h3><p class="pm-small">Each group's part of the visitor spending in the East.</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>The East's part of the island, by group</h3><p class="pm-small">Of what each group spends in Puerto Rico, the part spent in the East.</p><div id="veRegShare" data-t="skip"></div></div>
       </div>
       <details class="hc-more"><summary>See all the figures of the East</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
-      <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.</div>
+      <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group, except the hotel rates, which are the East's own, and the number of day visitors, which is a projection.</div>
       <p class="pm-small"><a href="profile.html?region=ersv">Open the regional profile of the East: its 15 municipios</a></p>
-      <div class="note"><b>Why the East has two sets of figures.</b> The study has the official figures for the East. It gives the East its own length of stay and its own part of non-resident guests, and it counts day visitors. The estimate by region is for comparing regions: it uses the island's averages for every region, so that the regions add up to Puerto Rico, and has no day visitors. Visitor spending is close in the two. The number of visitors is not.</div>
-    </details>
+    </div>
   </section>
 
   <section class="block" id="jobs">
     <h2><span class="ms-icon" aria-hidden="true">work</span>5 · The jobs that spending supports</h2>
     <p class="pm-p">Each thing visitors spend on is matched to an industry. The spending, divided by that industry's sales for each worker in Puerto Rico, gives the workers it supports. The count is of people on a payroll, full-time and part-time.</p>
+    <div class="note"><b>For Puerto Rico only.</b> The model calculates the jobs from the island's visitor spending. It has no jobs figure for the East or for any other region, and the East study's day visitors are not part of the calculation.</div>
     <h3 class="ve-h3" id="veJobsTitle" data-t="skip"></h3>
     <div class="ve-tiles" id="veJobTiles" data-t="skip"></div>
     <div class="card pm-tablebox" id="veJobs" data-t="skip"></div>
@@ -199,9 +206,9 @@
 <script src="js/core/knowledge.js?v=55"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/visitor_economy.js?v=9"></script>
+<script src="js/visitor_economy.js?v=10"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=6"></script>
+<script src="js/visitor_regions.js?v=7"></script>
 <script src="js/chatboot.js?v=129"></script>
 </body>
 </html>
