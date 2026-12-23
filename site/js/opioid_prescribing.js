@@ -54,22 +54,17 @@
   }
 
   function chart() {
-    const [, key, label, dec] = measure(S.m), I = island(D, key), W = 720, H = 260, L = 48, Rm = 26, Tp = 14, B = 30;
-    const top = Math.max(...I.flatMap(r => [r.pr, r.us]).filter(v => v != null)) * 1.05, p = Math.pow(10, Math.floor(Math.log10(top / 4)));
-    const step = [1, 2, 2.5, 5, 10].map(f => f * p).find(s => s * 4 >= top), hi = step * 4;   // four round steps over the largest value
-    const x = (k) => L + (W - L - Rm) * k / Math.max(1, I.length - 1), y = (v) => Tp + (H - Tp - B) * (1 - v / hi);
-    const line = (f) => I.map((r, k) => r[f] == null ? '' : (k && I[k - 1][f] != null ? 'L' : 'M') + x(k).toFixed(1) + ',' + y(r[f]).toFixed(1)).join('');
-    const ticks = [0, 1, 2, 3, 4].map(i => hi * i / 4), what = tr(label);
-    $('#opIsland').innerHTML = `<h3 class="hc-h3">${esc_(tr('{what}: Puerto Rico and the United States, by year', { what }))}</h3>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(tr('{what}, {a} to {b}', { what, a: I[0].year, b: I[I.length - 1].year }))}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - Rm}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${esc_(fmt(t, step % 1 ? 1 : 0))}%</text>`).join('')}
-      ${I.map((r, k) => `<text class="tick" x="${x(k)}" y="${H - 8}" text-anchor="middle">${k % 2 === (I.length - 1) % 2 ? r.year : ''}</text>`).join('')}
-      <path class="su-us" d="${line('us')}"/><path class="su-pr" d="${line('pr')}"/>
-      ${I.map((r, k) => r.year === S.year && r.pr != null ? `<circle class="su-pr-dot" cx="${x(k)}" cy="${y(r.pr)}" r="4"/>` : '').join('')}</svg>
-      <p class="hc-key"><span><i class="su-pr-k"></i>${esc_(tr('Puerto Rico'))}</span><span><i class="su-us-k"></i>${esc_(tr('United States (CMS national figure)'))}</span></p>
+    const [, key, label, dec] = measure(S.m), I = island(D, key), what = tr(label), k0 = I.findIndex(r => r.year === S.year);
+    $('#opIsland').innerHTML = `<div id="opChart"></div>
       <details class="hc-more"><summary>${esc_(tr('See the figures by year'))}</summary><table class="pm-table hc-table"><caption class="sr-only">${esc_(what)}</caption>
       <thead><tr><th scope="col">${esc_(tr('Year'))}</th><th scope="col" class="num">${esc_(tr('Puerto Rico'))}</th><th scope="col" class="num">${esc_(tr('United States'))}</th><th scope="col" class="num">${esc_(tr('Opioid prescriptions filled, Puerto Rico'))}</th></tr></thead>
       <tbody>${I.slice().reverse().map(r => `<tr><th scope="row">${r.year}</th><td class="num">${pct(r.pr, dec)}</td><td class="num">${pct(r.us, dec)}</td><td class="num">${fmt(D.notes.island[r.year].opioid_claims, 0)}</td></tr>`).join('')}</tbody></table></details>`;
+    // the shared charts (js/core/charts.js): Puerto Rico beside the national figure; the table above keeps the claims, so the chart's own is left out
+    root.Core.charts.line($('#opChart'), { title: tr('{what}: Puerto Rico and the United States, by year', { what }), aria: tr('{what}, {a} to {b}', { what, a: I[0].year, b: I[I.length - 1].year }),
+      labels: I.map(r => r.year), tick: (l, k) => k % 2 === (I.length - 1) % 2, format: (v) => pct(v, dec), axis: (v) => pct(v, v % 1 ? 1 : 0), table: false,
+      series: [{ name: tr('Puerto Rico'), role: 'pr', values: I.map(r => r.pr) }, { name: tr('United States (CMS national figure)'), role: 'ref', values: I.map(r => r.us) }],
+      tip: (k) => (k === k0 ? tr('{year} (the year on the map)', { year: I[k].year }) : I[k].year),
+      csv: { name: `pr_us_${S.m}.csv`, from: ['opioid_prescribing_series.json'] } });
   }
 
   function render() {

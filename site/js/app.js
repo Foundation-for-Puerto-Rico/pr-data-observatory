@@ -316,7 +316,7 @@ function renderMuni(name) {
   const rankAll = Object.values(S.muni).sort((a, b) => b.assets - a.assets).map(x => x.municipality);
   const rankSfha = Object.values(S.muni).filter(x => x.sfha_pct != null).sort((a, b) => b.sfha_pct - a.sfha_pct).map(x => x.municipality);
   $('#muniBody').innerHTML = `
-    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof"><a href="profile.html?area=${muniGeoid(name)}"><span class="ms-icon" aria-hidden="true">bar_chart</span>${esc(T('Area profile: every dataset for {name}, with its rank and trend', { name }))}</a></div>` : ''}<p class="note" id="muniYearNote" hidden></p></div></div>
+    <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof">${profBtn('area=' + muniGeoid(name), T('Area profile: all data for {name}', { name }))}</div>` : ''}<p class="note" id="muniYearNote" hidden></p></div></div>
     <h3 class="sec">${icon('place', { size: 14 })}${esc(T('Visitor economy'))}</h3>
     <div class="kpis">
       <div class="kpi"><div class="v">${fmt(nPlaces)}</div><div class="l">${esc(loaded ? T('tourism places (current filters)') : T('tourism places (default filters)'))}</div></div>
@@ -661,10 +661,10 @@ map.on('click', e => {
   if ($('#lyComunidades').checked && S.comunidades) featuresAt(S.comunidades, e.latlng, () => true, 1).forEach(f => sections.push(comunidadPopup(f.properties, false)));
   const bf = $('#lyBarrios').checked && S.barrios ? featuresAt(S.barrios, e.latlng, () => true, 1)[0] : null;
   if (bf) sections.push(barrioPopup(bf.properties, false));
-  const mf = ($('#lyMuni').checked || $('#tab-muni').classList.contains('active')) && S.muniFc ? featuresAt(S.muniFc, e.latlng, () => true, 1)[0] : null;   // on the Municipality tab a click picks one, boundaries on or off
+  const mf = S.muniFc ? featuresAt(S.muniFc, e.latlng, () => true, 1)[0] : null, pick = $('#lyMuni').checked || $('#tab-muni').classList.contains('active');   // on the Municipality tab a click picks one, boundaries on or off
   const name = mf && mf.properties.municipality;
-  if (!sections.length) { if (name) selectMuni(name, { fly: false }); return; }
-  L.popup({ maxWidth: 340 }).setLatLng(e.latlng).setContent(areasPopup(sections, name)).openOn(map);   // the sections and the card are in access.js: the 3D view shows the same
+  if (!sections.length) { if (!name) return; if (pick) return void selectMuni(name, { fly: false }); sections.push(`<h4>${esc(name)}</h4>`); }   // elsewhere a card names it: the panel stays on what the visitor had open
+  L.popup({ maxWidth: 340 }).setLatLng(e.latlng).setContent(areasPopup(sections, name, name && muniGeoid(name))).openOn(map);   // the sections and the card are in access.js: the 3D view shows the same
   const b = $('#idOpenMuni'); if (b) b.onclick = () => { map.closePopup(); selectMuni(name, { fly: false }); };
 });
 
@@ -686,7 +686,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=56')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=57')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'subbarrios', 'dams', 'homes', 'hhsize', 'tracthome', 'tractloans', 'tractincome', 'businesses', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'crece', 'historic', 'townhalls', 'reservoirs', 'broadband', 'towers', 'hexgrid', 'powerlines', 'plants', 'turbines', 'ntmstops', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'tides', 'beachwater', 'air', 'districts', 'shaking', 'birds'];
 FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
@@ -775,7 +775,7 @@ function openLanduse() {
 $('#luAnalyze').onclick = openLanduse;
 // The Region tab (js/region.js and its Spanish, loaded the first time the tab opens): a region's municipios added up (docs/regions.md)
 let regionP = null;
-const regionOpen = () => (regionP = regionP || allIn([I18N.load('region'), typeof Region !== 'undefined' ? Promise.resolve() : addJs('js/region.js?v=3')]).catch(e => { regionP = null; throw e; }))
+const regionOpen = () => (regionP = regionP || allIn([I18N.load('region'), typeof Region !== 'undefined' ? Promise.resolve() : addJs('js/region.js?v=4')]).catch(e => { regionP = null; throw e; }))
   .then(() => whenReady()).then(() => Region.open(), () => toast(T('The region profile could not be loaded. Check your connection and try again.')));
 const whenReady = () => ready ? Promise.resolve() : new Promise(ok => { const t = setInterval(() => { if (ready) { clearInterval(t); ok(); } }, 100); });   // the tab adds up municipalities.json: wait for it
 async function loadLanduse() {
@@ -942,7 +942,7 @@ let rfP = null;
 /** The region filter's menu and outlines, made once: when the Reference group is first opened, at once for an address with a region, or when the two-dataset
     legend's "Groups within" picks a region (setRegionFilter). Resolves when the control is ready. */
 function regionLoad(fit) {
-  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=6')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
+  return rfP || (rfP = (window.Core.regionfilter ? Promise.resolve() : addJs('js/core/regionfilter.js?v=7')).then(() => Promise.all([fetchJson('data/geo/regions.json'), fetchJson('data/geo/districts.json').catch(() => null)])).then(([d, dj]) => {
     rfCtl = Core.regionfilter.control($('#regionFilter'), { regions: d.regions, features: S.muniFc.features, view: Core.regionfilter.leaflet(map, L), value: rgLink, fit, districts: () => fetchJson('data/legislative_districts.geojson'), places: dj && dj.districts, onPick: regionPicked, scope: () => (MapArea.on() ? T('The Insights, the list of places and its download count only the places inside it. The legends and the datasets by municipio still cover all of Puerto Rico.') : null), more: () => T('Two datasets shaded together can have their groups cut within the region: Groups within, in their legend.') });
     rgLink = rfCtl.value(); writeHash(); regionChanged();   // an unknown region in the address is dropped
   }, () => { rfP = null; $('#regionFilterNote').textContent = T('The regions could not be loaded. Check your connection and reload the page.'); }));

@@ -31,7 +31,7 @@
   root.SubstanceUsePage = { best, firstIndex, peakIndex, ageLabel };
   if (!doc || !$('#suTrend')) return;
   // Sections 5 and 6 load once the page is ready (routes.json "deferred"), in this order (both need health_deaths.js); raise a ?v= here when a file changes.
-  root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1', 'opioid_prescribing.js?v=1', 'treatment_places.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
+  root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1', 'opioid_prescribing.js?v=2', 'treatment_places.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
 
   let D, S = { view: 'n', habit: 'binge' };
   fetchJson('data/substance_use.json').then((d) => {

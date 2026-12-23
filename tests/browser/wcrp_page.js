@@ -81,6 +81,8 @@ async function anchors(lang) {
     await profile.waitFor("document.querySelectorAll('#crpIndicators tbody tr').length === 8", 60000));
   check(lang, 'the profile fits the viewport and labels its reference barrio',
     await profile.eval("document.querySelector('#crp').getBoundingClientRect().right <= innerWidth && document.querySelector('#crpIndicators select')?.value === '7206966535'"));
+  check(lang, 'the profile marks estimates with a wide margin and changes within it',
+    await profile.eval("[...document.querySelectorAll('#crpIndicators tbody tr')].every(tr => [1, 2].every(n => { const [v, m] = tr.children[n].firstChild.data.split('±').map(parseFloat); return !(m > v / 2 + .01) || tr.children[n].querySelector('small'); })) && !!document.querySelector('#crpIndicators td:last-child small')"));
   await profile.close();
   for (const id of ['crp', 'socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
     const p = await openPage(`${base}/wcrp.html?lang=${lang}#${id}`, { width: 1400, height: 900, noCache: true });

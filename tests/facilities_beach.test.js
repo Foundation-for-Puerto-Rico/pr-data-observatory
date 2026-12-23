@@ -56,6 +56,16 @@ test('a row the build could not place is not attached to a point', () => {
   assert.ok(html.includes('Named in 0 of the last 1 notices'));
 });
 
+test('a notice that every beach was suitable is shown as DRNA\'s statement about the days sampled, with its age', () => {
+  const clear = { page: N.page, notices: [{ id: 265, posted: '2026-08-19', sampled: ['2026-08-17'], finding: 'all_suitable', beaches: [] }, ...N.notices.filter(n => n.posted < '2026-08-19')] };
+  const p = D.features[0].properties, html = pop(p, { notices: clear, today: '2026-08-20' });
+  assert.match(html, /DRNA notice of [^<]+: the beaches of the program were suitable for bathers/);
+  assert.match(html, /samples of /);
+  assert.match(html, /That is DRNA's statement about the days sampled\. The water can change after a sample\./);
+  assert.doesNotMatch(html, /does not name this beach|not suitable for bathers|is safe/);
+  assert.match(pop(p, { notices: clear, today: '2026-09-30' }), /That notice is 42 days old\. Look for a newer one/);
+});
+
 test('without the notices the pop-up shows the past samples and the link to DRNA', () => {
   const p = D.features[0].properties;
   for (const extra of [{}, { notices: null }, { notices: { notices: [] } }]) {

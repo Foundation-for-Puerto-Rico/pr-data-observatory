@@ -151,9 +151,11 @@ details.more-sm > summary::after { margin-left: 0; }
 #crp .crp-scroll caption { text-align:left; padding:8px; font-size:13px; }
 #crp .crp-scroll :is(th,td) { padding:10px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid #79999a60; }
 #crp .crp-scroll th:first-child { text-align:left; white-space:normal; min-width:125px; }
+#crp .crp-scroll td small { display:block; font-size:12px; }
 #crp .crp-scroll thead, #crp .crp-scroll tr:nth-child(even) { background:#21898710; }
 @media(max-width:600px) {
-  #crpProfile:has(h3) { padding:8px; }
-  #crp .crp-scroll :is(th,td) { font-size:12px; padding:8px 4px; white-space:normal; min-width:60px; }
-  #crp .crp-scroll th:first-child { min-width:82px; }
+  #crp { padding:10px 8px; }
+  #crpProfile:has(h3) { padding:4px 0; border-width:4px 0 0; border-radius:0; }
+  #crp .crp-scroll :is(th,td) { font-size:12px; padding:8px 3px; white-space:normal; overflow-wrap:normal; }
+  #crp .crp-scroll th:first-child { min-width:82px; hyphens:auto; }
 }

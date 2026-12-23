@@ -43,7 +43,7 @@
     // the topics, with what each holds
     el('exTopics').innerHTML = `<div class="ws-tiles big">${top.map(d => `<div class="ws-tile topic"><span class="ws-tile-ic ws-tint-${TINT[d.accent] || 'blue'}">${icon(d.icon)}</span><span><b>${esc(name(d))}</b><i>${esc(I18N.text(d.description))}</i>
       <span class="ws-links"><a href="index.html#topic=${encodeURIComponent(d.id)}">${esc(T('Open on the map'))}</a><a href="data.html#domain=${encodeURIComponent(d.id)}">${esc(Tn(d.entries, 'Browse {n} dataset', 'Browse {n} datasets'))}</a></span></span></div>`).join('')}</div>`;
-    el('exCount').textContent = T('{n} topics. {snapshot}.', { n: top.length, snapshot: snapshotLabel(cat.snapshot) });
+    el('exCount').innerHTML = Th('{n} <span data-gloss="domain-in-the-dictionary">topics</span>. <span data-gloss="snapshot">{snapshot}</span>.', { n: top.length, snapshot: snapshotLabel(cat.snapshot) });   // the marked words open their glossary definition (js/core/glossary.js)
   }
   window.addEventListener('storage', saved);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
