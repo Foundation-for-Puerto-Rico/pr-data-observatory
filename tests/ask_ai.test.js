@@ -143,6 +143,7 @@ test('money by disaster: a municipio gets the sum of its disasters, and the map 
   assert.match(all.text, /suma de 5 años, de 2004 a 2024 → \$31,480,112 \(\$[\d,]+ por residente/);
   assert.match(all.text, /2017: \$29,521,304/);
   assert.match(all.text, /año en que se declaró el desastre/);
+  assert.match(all.text, /por municipio, de 2001 a 2024/);
   assert.match((await ask(q + ' en 2024', pick)).text, /2024 → \$103,026/);
   const fiona = (await ask('dinero de FEMA para Loíza por el huracán Fiona', pick)).text;
   assert.match(fiona, /2022 → \$1,078,929/); assert.doesNotMatch(fiona, /suma de/);

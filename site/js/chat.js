@@ -1398,7 +1398,7 @@ function chDecorate(out, st) {
     if (st.crimeSite && A) { notes.push(`${AP} ${esc(A.SENS_TEXT.crimeSite[es ? 'es' : 'en'])}`); approx++; }
     if (approx && !prox.length && !miss.length) { chAddWish(st.q); notes.push(esc(chTx(st.lang).noted)); }
   }
-  if (shown && k1 && st.intent !== 'sources') notes.push(esc(chAbout(k1, st.lang, prox.length + approx > 0, out.html.includes(chMoeNote(st.lang)), st.level, st.intent === 'trend' ? st.period : null)));
+  if (shown && k1 && st.intent !== 'sources') notes.push(esc(chAbout(k1, st.lang, prox.length + approx > 0, out.html.includes(chMoeNote(st.lang)), st.level, st.intent === 'trend' ? st.period : st.disaster ? [st.disaster.ys[0].y, st.disaster.ys[st.disaster.ys.length - 1].y] : null)));
   const seen = new Set();   // a sentence once: not one the answer already says, not twice among the notes
   const fresh = notes.filter(x => { const t = x.replace(/<[^>]+>/g, ''); if (seen.has(t) || out.html.includes(x)) return false; seen.add(t); return true; });
   if (fresh.length) out.html += fresh.map(x => `<p class="ch-note">${x}</p>`).join('');
