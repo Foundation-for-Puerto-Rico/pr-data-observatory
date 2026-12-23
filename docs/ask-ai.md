@@ -133,6 +133,18 @@ The deployment is billed by tokens and reserves no capacity. We found no fixed c
 
 The limit is counted on the server. When it's reached, or when the count can't be saved, the function stops calling the model and the rules answer. A question that fails after it's counted still uses one of the day's questions.
 
+## Why the instructions and the list go in the prompt
+
+Measured on 2026-12-23 with the token counter of the API: the text sent with each question has 46,858 tokens. The list of 848 layers and datasets is 45,470 of them, and the instructions are 1,388. The instructions don't list combinations. They say how to combine by kind of question, so they don't grow when data are added. The list does, by about 54 tokens for each item.
+
+| Option | For | Against |
+|---|---|---|
+| Everything in the prompt (in use) | One call. The model sees every item. The list is cached for five minutes at a tenth of the price. | Grows with the list. |
+| An [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) in the API | The model opens the instructions only when it needs them. | Every question needs them. It requires the code execution tool, whose container the model uses to read the file, so there is at least one more step before the answer. Not tested. |
+| The site searches first and sends only the closest items | A smaller prompt. | An item that the search misses can't be chosen. A plain word search left out something necessary in 17 of 99 questions, even when it sent 60 items or more. It needs a search by meaning, which is another service. |
+
+Change to the third option when the text approaches 100,000 tokens, about 1,800 items. Claude Haiku 5.5 accepts more, but above 100,000 tokens its price is five times higher ([prices](https://platform.claude.com/docs/en/about-claude/pricing)). Review it sooner if the evaluation starts to fail as the list grows.
+
 ## Privacy
 
 The visitor sees a notice under the box before writing, with the button **Answer without AI** and a link to the Privacy section of the About page. These texts say what happens to a question, and must change in the same pull request as the code:
@@ -150,30 +162,34 @@ What they state, and where it comes from:
 
 ## Evaluation
 
-80 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`: the 50 of the first test and 30 written on 2026-12-23. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
+114 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
 The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
-Two versions of the instructions for the model were compared on 2026-12-23, each run twice:
+Results of 2026-12-23. Each cell has the right answers of each run:
 
-| | First 50 | New 30 | Both, of 160 |
-|---|---|---|---|
-| Earlier instructions | 49 and 48 | 26 and 27 | 150 |
-| Instructions in use | 49 and 47 | 29 and 29 | 154 |
+| Set | Earlier instructions | Instructions in use |
+|---|---|---|
+| First, 50 questions | 49 and 47 | 48 and 48 |
+| Second, 30 questions | 29 and 29 | 30 and 30 |
+| Third, 14: farmland, regions, and questions that can be read in several ways | 2, 1 and 2 | 14 and 13 |
+| Fourth, 20: other kinds of question | Not run | 20 and 19 |
 
-The median time was 1.9 seconds, and the slowest answer took 5.1.
+The median time was 1.4 seconds, and the slowest answer took 5.0.
 
-The instructions in use tell the model to offer the closest data, and say what is missing, when the exact data don't exist. They also tell it to use a dataset when something in the question has no layer. They were written after two failures on the published site, and those two questions are in the new set. In the other 28, the earlier instructions got 52 of 56 and the ones in use got 56 of 56.
+The first two sets show that the new instructions didn't break what worked. The third set was written for the failures that the instructions correct, and its earlier column includes the buttons and regions that the earlier instructions didn't know about. In the farmland questions alone, the earlier instructions failed 10 of 12.
 
 What still fails at times:
 
-- "Where do more older people live alone?" and "hospitales en zonas inundables" failed in one of two runs.
-- "Quiero ver los mayores que viven lejos de un hospital" lost one of its two ideas in one of two runs. It didn't fail with the earlier instructions.
-- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer. The key wasn't changed after the results.
+- "In the WCRP communities, which ones have the best agricultural land?" used the Comunidades Especiales in one of two runs.
+- "Quiero ver los mayores que viven lejos de un hospital" and "Si viene un huracán, ¿qué zonas costeras habría que desalojar?" failed in one of two runs. "niños sin internet" took children under 3 in one of two.
+- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer.
+- The model says that data are missing in some answers that look complete.
 
 Limits of this test:
 
-- An AI assistant wrote 79 of the 80 questions and every expected answer. Real questions could give another result.
+- An AI assistant wrote 112 of the 114 questions and every expected answer. Real questions could give another result.
+- The instructions have examples close to some questions of the third and fourth sets, so those sets don't show how well they work with new questions.
 - The model doesn't always give the same answer. With two runs, a difference of one or two questions can be chance.
 - A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
 - The test measures the model's choices, not what the page then draws.
