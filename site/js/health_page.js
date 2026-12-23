@@ -119,20 +119,13 @@
 
   function renderTrend() {
     const i = ind(), adj = S.basis === 'adj', pr = adj ? i.pr_adj : i.pr, us = adj ? i.us_adj : i.us, ys = D.years, name = T(NAME[i.key]);
-    const W = 720, H = 300, L = 46, R = 14, Tp = 14, B = 30, top = axisMax([...pr, ...us, ...(adj ? [] : i.hi)]);
-    const x = (k) => L + (W - L - R) * k / (ys.length - 1), y = (v) => Tp + (H - Tp - B) * (1 - v / top);
-    const pts = (a) => a.map((v, k) => v == null ? null : [x(k), y(v), k]).filter(Boolean), line = (p) => p.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
-    const P = pts(pr), U = pts(us), ticks = axisTicks(top);
-    const band = adj ? '' : (() => { const up = pts(i.hi), dn = pts(i.lo).reverse(); return up.length > 1 ? `<polygon class="hc-band" points="${line(up)} ${line(dn)}"/>` : ''; })();
-    $('#hcTrend').innerHTML = `<h3 class="hc-h3">${esc(T('{name}: share of adults, {a} to {b}', { name, a: i.first, b: i.last }))}</h3>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('{name}: share of adults in Puerto Rico and in the median US state by year', { name }))}">
-      ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" class="hc-grid"/><text class="tick" x="${L - 6}" y="${y(t) + 4}" text-anchor="end">${fmt(t, 0)}%</text>`).join('')}
-      ${ys.map((yr, k) => k % 2 ? '' : `<text class="tick" x="${x(k)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join('')}
-      ${band}<polyline class="hc-us" points="${line(U)}"/><polyline class="hc-pr" points="${line(P)}"/>
-      ${U.map(q => `<circle class="hc-usdot" cx="${q[0]}" cy="${q[1]}" r="3"><title>${esc(T('Median US state, {y}: {v}%', { y: ys[q[2]], v: fmt(us[q[2]]) }))}</title></circle>`).join('')}
-      ${P.map(q => `<circle class="hc-prdot" cx="${q[0]}" cy="${q[1]}" r="4"><title>${esc(T('Puerto Rico, {y}: {v}%', { y: ys[q[2]], v: fmt(pr[q[2]]) }) + (adj || i.lo[q[2]] == null ? '' : ' (' + range(i.lo[q[2]], i.hi[q[2]]) + ')'))}</title></circle>`).join('')}
-      </svg>
-      <p class="hc-key"><span><i class="hc-k-pr"></i>${esc(T('Puerto Rico'))}</span>${adj ? '' : `<span><i class="hc-k-ci"></i>${esc(T('Range the true share is likely in (95% confidence interval)'))}</span>`}<span><i class="hc-k-ul"></i>${esc(T('Median US state'))}</span></p>`;
+    // the shared charts (js/core/charts.js): a tooltip the keyboard reaches, both themes, "Save as CSV"; the table below keeps every figure
+    Core.charts.line($('#hcTrend'), {
+      title: T('{name}: share of adults, {a} to {b}', { name, a: i.first, b: i.last }), aria: T('{name}: share of adults in Puerto Rico and in the median US state by year', { name }),
+      labels: ys.map(String), format: (v) => fmt(v) + '%', axis: (v) => fmt(v, 0) + '%', interval: T('Range (95%)'), head: T('Year'), table: false,
+      series: [Object.assign({ name: T('Puerto Rico'), role: 'pr', values: pr }, adj ? {} : { lo: i.lo, hi: i.hi }), { name: T('Median US state'), role: 'ref', values: us }],
+      tick: (l, k) => k % 2 === 0, csv: { name: `health_${i.key}${adj ? '_age_adjusted' : ''}.csv`, from: ['health_conditions.json'] },
+    });
     const k0 = ys.indexOf(i.first), k1 = ys.indexOf(i.last);
     $('#hcRead').textContent = T(WHAT[i.key]) + ' ' + (adj
       ? T('Age-adjusted, {y1}: Puerto Rico {v}%, the median US state {u}%. In {y0}, Puerto Rico had {v0}%.', { y1: i.last, v: fmt(pr[k1]), u: fmt(us[k1]), y0: i.first, v0: fmt(pr[k0]) })

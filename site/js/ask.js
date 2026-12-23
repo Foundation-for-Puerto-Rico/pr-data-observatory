@@ -99,17 +99,17 @@
   /* PROTECTED-BEGIN (tests/ask_words.js) */
   const PROTECTED = new Set(('abandonaron acercan adjusts adulta adultas ageing alquilar antillas arenas arroyos attracting autorizacion ayudan ayudar bajas bajura barcelona bares barril barros batches bateria baterias berrios ' +
     'bimbas bonito boquern botija botijas breaches brenas bridle bright busque cables caguabo caidos calida caller cambie caminan candal capitan cares carey cargan cargar caribe ' +
-    'caridad carlos carola carolinas casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cierra cifra ' +
-    'codificacion colina colleagues collective combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections cortos ' +
-    'cosechadas crecen crecer cresta critically cuales cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desarrollar desserts divida ' +
-    'diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantil estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran garage ' +
-    'generativa generative gentle gravel grazes guaonica guayabo guayabos guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian ' +
-    'irlandes islanders jaguas juntas juntos landfall landing landuse lanes latas leaking legislature liability lijas lindas lineal listan listar llanos llegan llenar llenas llevar lucero ' +
-    'lylibraries maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestrelo muestrelos naranjo ' +
-    'negron neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos ' +
-    'pasillos pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polite polluters ponche portales posadas prados preciso precisos principles ' +
-    'propia proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero ' +
-    'roofers router sabalos scopes seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden ' +
+    'caridad carlos carola carolinas casey casillas catalina catolica cayano cdbgdr cellular centra cerraran changa charge charges charters charting chivos ciara ciclos cidral cidras cierra ' +
+    'cifra codificacion colina colleagues collective combinando comentarios comercio compradores compran conditioners conductividad conductivity connecting connectors constructor contributing contribution convention conventions conversation coralina coroza corrections ' +
+    'cortos cosechadas crecen crecer cresta critically cuales cuarta cubones cuebas cuenta cuentan cuentas cueste cuesten culebras culebrina culebrinas curras curves decree desarrollado desarrollar desserts ' +
+    'divida diving dorados ejecuciones escobar especially essentially estacionales estacionar estadio estudiantil estudiantiles exenciones expressive extensive fares fatalidades fatalities finest floors founding frames fuentes fueran ' +
+    'garage gentle gravel grazes guaonica guayabo guayabos guayana hipotetica horses hostel hostels immigrants incentivos informaban inmigracion inmigrantes institutos intencional intentarlo interaction interruptions inundarian irlandes ' +
+    'islanders jaguas juntas juntos landfall landing landuse lanes latas leaking legislature liability lijas lindas lineal listan listar llanos llegan llenar llenas llevar lucero lylibraries ' +
+    'maestria maestrias maneja manejada manzanas mapper maraguez marcados marcas mareas mares marinas marini marino markers matias mediation medinas mexico morado muestrelo muestrelos naranjo negron ' +
+    'neighbourhood numera nutricion nutritional obrera occupation oceano padilla pagada pagados paints pajilla palmar palomas panell papeles parana pardas pardos pareadas pares parquet paseos pasillos ' +
+    'pastor patrimonial pavimentado pavimentar penones pequenas personales pezuela piensa pilones planillas plazos pointy policiales polite polluters ponche portales posadas prados preciso precisos principles propia ' +
+    'proyectados puerca puerco puestas qualifies qualify quemando quemaos recorralos refuse refuses relied rellenados reporter reproduction rescale residen resiliency restate retirarlos rinon rivera rivero roofers ' +
+    'router sabalos scopes seguida segura senala shading sharing sports stones stopping suites tariff tariffs tasadas terminacion terminadas terminalfl terminan terminar terminated termination tienden tiernas ' +
     'toledo topics transbordar transfiere transformation transforms transportan traves turabo urbina vailla valles varian varias varios vatios vegano vencen vender ventaja viales viendo vuelto writes ' +
     'writing yaguez').split(' '));
   /* PROTECTED-END */

@@ -156,9 +156,11 @@ test('the page loads the list with the map, after its figures, and marks what op
   assert.ok(!/<script[^>]+tourism_supply_list/.test(html), 'the page itself does not load it');
   assert.match(html, /<div class="ts-listline" id="tsListLine" hidden>/, 'the button of the list shows only once the list can open');
   assert.match(page, /TourismSupplyList\.start\(/);
-  for (const go of ['data-go="c=${a.key}"', 'data-go="t=${esc_(t.type)}"', 'data-go="m=${r.id}"', 'data-go="r=${esc_(r.name)}"', 'data-go="r=${esc_(r.name)}&amp;c=${c}"']) assert.ok(page.includes(go), go);
+  for (const go of ['data-go="c=${a.key}"', 'data-go="m=${r.id}"', 'data-go="r=${esc_(r.name)}"']) assert.ok(page.includes(go), go);
+  // the types and the regions are shared charts (core/charts.js): spec.go writes the same data-go on each row and part
+  for (const go of ['go: (k) => `t=${T0[k].type}`', 'go: (k, i) => `r=${R[k].name}` + (i == null ? \'\' : `&c=${CATS[i]}`)']) assert.ok(page.includes(go), go);
   assert.ok(L.BOXES.every(id => page.includes(`$('#${id}')`)), 'every box the list watches is one the page draws');
-  assert.match(html, /js\/common\.js\?v=\d+"><\/script>\s*<script src="js\/tourism_supply_page\.js/, 'saveFile (js/common.js) is on the page before the script that loads the list');
+  assert.match(html, /js\/common\.js\?v=\d+"><\/script>\s*(<script src="js\/core\/[a-z]+\.js\?v=\d+"><\/script>\s*)*<script src="js\/tourism_supply_page\.js/, 'saveFile (js/common.js) is on the page before the script that loads the list (the shared charts may come between)');
 });
 
 test('the tables keep the columns the list reads a category or a sign from', () => {

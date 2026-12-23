@@ -102,6 +102,8 @@ JS += [   # the strings of js/health_deaths.js, which section 5 loads for its ma
 ]
 JS += [   # the strings of site/js/opioid_prescribing.js (section 6)
     ("Opioids, % of all prescriptions", "Opioides, % de todas las recetas"), ("Long-acting, % of opioid prescriptions", "De acción prolongada, % de las recetas de opioides"),
+    ("{year} (the year on the map)", "{year} (el año del mapa)"),
+    ("95% interval", "intervalo de 95%"),   # the shared chart of section 1 (js/substance_use_page.js) names its interval with it
     ("Measure", "Medida"), ("{what}: Puerto Rico and the United States, by year", "{what}: Puerto Rico y Estados Unidos, por año"),
     ("{what}, {a} to {b}", "{what}, de {a} a {b}"), ("United States (CMS national figure)", "Estados Unidos (cifra nacional de CMS)"),
     ("Opioid prescriptions filled, Puerto Rico", "Recetas de opioides despachadas, Puerto Rico"),
@@ -178,7 +180,7 @@ def build():
     ylist_es = ", ".join(str(y) for y in y_years[:-1]) + " y " + str(y_years[-1])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 67   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "warning", "show_chart", "medication",
                                                                                               "local_bar", "groups", "local_hospital", "accessible"})
@@ -199,8 +201,8 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/substance_use.css?v=3">
+<link rel="stylesheet" href="css/health_conditions.css?v=4">
+<link rel="stylesheet" href="css/substance_use.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="substanceuse"></script>
 </head>
@@ -348,7 +350,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/substance_use_page.js?v=4"></script>
+<script src="js/substance_use_page.js?v=6"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

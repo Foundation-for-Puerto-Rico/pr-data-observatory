@@ -178,12 +178,12 @@ def build():
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,elderly_woman,explore,family_restroom,flight,gavel,grid_view,groups,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,luggage,map,medication,menu_book,monitor_heart,payments,price_change,receipt_long,rocket_launch,route,school,send,thermostat,timeline,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,diversity_3,download,elderly_woman,explore,family_restroom,flight,gavel,grid_view,groups,home_work,hourglass_bottom,info,light_mode,lightbulb,location_city,luggage,map,medication,menu_book,monitor_heart,payments,price_change,receipt_long,rocket_launch,route,school,send,table_view,thermostat,timeline,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=63">
-<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/women_labor.css?v=5">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=63" data-page="women"></script>
 </head>
@@ -319,7 +319,7 @@ def build():
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
 <script src="js/women_labor.js?v=10"></script>
-<script src="js/chatboot.js?v=71"></script>
+<script src="js/chatboot.js?v=127"></script>
 </body>
 </html>
 """

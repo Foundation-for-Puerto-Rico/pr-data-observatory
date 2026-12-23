@@ -299,6 +299,24 @@ class Safety(unittest.TestCase):
                         r["Health Center Location Type Description"] = new
                 self.stops(f"{label}: {old} renamed {new}", f, "location type the build does not know")
 
+    def test_an_unknown_designation_type_stops_the_build(self):
+        """HRSA's file of 2026-12-21 renamed "High Needs Geographic HPSA" to "HPSA Geographic High Needs": read as a facility, Vieques lost its dental value without a word."""
+        for label, files in self.sources():
+            f = self.copy(files)
+            f["hpsa_dh"][0]["Designation Type"] = "Geographic HPSA, High Needs"
+            self.stops(label, f, "designation type the build does not know")
+
+    def test_the_area_types_of_2026_12_21_are_read_as_areas(self):
+        names, fips = hs.hs.municipalities()
+        ids = list(fips)
+        pos = {f: i for i, f in enumerate(ids)}
+        rows = [row(ids[0], "1", dtype="HPSA Geographic High Needs", disc="Dental Health"), row(ids[1], "2", dtype="HPSA Population", disc="Dental Health"),
+                row(ids[2], "3", dtype="HPSA Geographic", status="Withdrawn", disc="Dental Health")]
+        out, notes = hs.hpsa(rows, pos, "Dental Health")
+        self.assertEqual(sorted(out), sorted(ids[:2]))
+        self.assertEqual((notes["area"], notes["facility"]), (2, 0))
+        self.assertEqual(notes["municipios_without_one_that_had_one_withdrawn"], 1, "a withdrawn 'HPSA Geographic' row is an area designation that was withdrawn")
+
     def test_no_van_at_all_stops_the_build(self):
         for label, files in self.sources():
             f = self.copy(files)

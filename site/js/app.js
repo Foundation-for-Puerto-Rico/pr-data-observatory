@@ -686,7 +686,7 @@ $('#lyBarrios').onchange = guarded(async e => { if (e.target.checked) await load
 // Public facilities (js/core/facilities.js, shared with the 3D view, then js/facilities.js, and their Spanish: loaded the first time one of their layers or help buttons is used; each layer's file on first use)
 let facP = null, facJs = null;
 const addJs = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
-const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=54')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
+const facLoad = () => facP || (facP = allIn([I18N.load('facilities'), facJs = facJs || (window.Core.facilities ? Promise.resolve() : addJs('js/core/facilities.js?v=57')).then(() => addJs('js/facilities.js?v=26')).catch(e => { facJs = null; throw e; })]).catch(e => { facP = null; throw e; }));
 const FAC_KEYS = ['oz', 'nmtctracts', 'qct', 'munimoney', 'femahomes', 'habitat', 'subbarrios', 'dams', 'homes', 'hhsize', 'tracthome', 'tractloans', 'tractincome', 'businesses', 'tractschool', 'pubhousing', 'lihtc', 'assisted', 'fire', 'police', 'libraries', 'schools', 'colleges', 'schoolmeasures', 'closedschools', 'privateschools', 'crece', 'historic', 'townhalls', 'reservoirs', 'broadband', 'towers', 'hexgrid', 'powerlines', 'plants', 'turbines', 'ntmstops', 'rivers', 'groundwater', 'rain', 'dumping', 'fprroutes', 'publicos', 'links', 'traffic', 'commute', 'bridges', 'airports', 'ferries', 'evcharge', 'quakes', 'tides', 'beachwater', 'air', 'districts', 'shaking', 'birds'];
 FAC_KEYS.forEach(k => { $('#' + LAYER_KEYS[k]).onchange = guarded(async e => { if (e.target.checked) { await facLoad(); await Facilities.show(k); } else if (typeof Facilities !== 'undefined') Facilities.hide(k); }); });
 // A help button whose text has not arrived: load it (the facilities' texts come with their script), then press the button again
@@ -794,7 +794,7 @@ $('#lySoil').onchange = guarded(async e => { $('#soilLegend').style.display = e.
 $('#lySlide').onchange = guarded(async e => { $('#slideLegend').style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await soilLoad(); slideOn(); } else if (typeof slideOff === 'function') slideOff(); });
 // Slope and Contour lines: js/terrain.js, loaded on first use (GIS tools step 2; docs/slope.md)
 let terrP = null;
-const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=5')]).catch(e => { terrP = null; throw e; }));
+const terrainLoad = () => terrP || (terrP = allIn([I18N.load('terrain'), addJs('js/terrain.js?v=6')]).catch(e => { terrP = null; throw e; }));
 [['lySlope', 'slopeLegend', 'slopeOn', 'slopeOff'], ['lyContours', 'contourLegend', 'contoursOn', 'contoursOff'], ['lyWatersheds', 'shedLegend', 'shedsOn', 'shedsOff']].forEach(([id, lg, on, off]) => { $('#' + id).onchange = guarded(async e => { $('#' + lg).style.display = e.target.checked ? '' : 'none'; if (e.target.checked) { await terrainLoad(); await window[on](); } else if (window[off]) window[off](); }); });
 // Land cover: js/landcover.js, loaded on first use (GeoAI sources step B; docs/land-cover.md)
 let lcLoadP = null;

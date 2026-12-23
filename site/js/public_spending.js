@@ -186,9 +186,12 @@
     const wait = () => doc.querySelectorAll('main [data-t-wait]'), done = () => wait().forEach((e) => { e.removeAttribute('data-t-wait'); if (root.Core && Core.glossary && Core.glossary.mark) Core.glossary.mark(e); });
     I18N.load('after').then(() => { wait().forEach((e) => I18N.apply(e)); }, (e) => console.error(e)).finally(() => {
       done();
-      const s = doc.createElement('script'); s.src = 'js/public_spending_charts.js?v=4';
-      s.onload = () => { drawPipeline(); drawSankey(); if (PICA && S.pv === 'hex') drawPica(); PSCharts.basis($('#psBasis'), { D, T, esc, big, pct, FUNCTION }); };
-      doc.body.appendChild(s);
+      // the shared charts (core/text.js, core/charts.js, css/charts.css) come with them, off the first load, before the file that uses them
+      const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/charts.css?v=6'; doc.head.appendChild(css);
+      const js = (src) => new Promise((ok, no) => { const s = doc.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; doc.body.appendChild(s); });
+      js('js/core/text.js?v=2').then(() => js('js/core/charts.js?v=6')).then(() => js('js/public_spending_charts.js?v=5')).then(() => {
+        drawPipeline(); drawSankey(); if (PICA && S.pv === 'hex') drawPica(); PSCharts.basis($('#psBasis'), { D, T, esc, big, pct, FUNCTION });
+      }, (e) => console.error(e));
       const x = doc.createElement('script'); x.src = 'js/public_spending_sectors.js?v=2'; x.onload = drawSector; doc.body.appendChild(x);
       const v = doc.createElement('script'); v.src = 'js/public_spending_recovery.js?v=4'; v.onload = startRecovery; doc.body.appendChild(v);
       const o = doc.createElement('script'); o.src = 'js/public_spending_outlays.js?v=2'; o.onload = () => root.PSOutlays && PSOutlays.start({ $, T, esc, big, pct, loc, fetchJson, age, FUNCTION }); doc.body.appendChild(o);
@@ -258,14 +261,15 @@
     e.textContent = old ? T('Data built {date}: older than two update cycles, a newer release may exist.', { date: d.built }) : T('Data built {date}.', { date: d.built });
   }
   function drawPipeline() {
-    if (!root.PSCharts) return;
+    if (!root.Core || !Core.charts) return;
     const years = [...new Set(D.columns.map((c) => c.year))].sort(), filter = S.f ? (r) => fn(r[3]) === S.f : null;
     const val = (y, st) => { const ci = D.columns.findIndex((c) => c.year === y && c.stage === st); return ci < 0 ? null : sumBy(ci, () => 1, filter).reduce((a, [, v]) => a + v, 0); };
     $('#psBack2').hidden = !S.f;
     $('#psPipeHead').textContent = S.f ? T('{fn}: proposed, approved and spent by fiscal year', { fn: T(FUNCTION[S.f]) }) : T('The whole budget: proposed, approved and spent by fiscal year');
-    PSCharts.pipeline($('#psPipe'), { years, stages: ['proposed', 'approved', 'actual'].map((k) => [k, T(STAGE[k]), STAGE_COLOR[k]]), value: val, money: big,
-      short: (v) => usd(v / 1e9, 1), yearLabel: (y) => T('FY{year}', { year: y }), label: T('Columns: proposed, approved and spent in each fiscal year. The table below has the figures.') });
-    $('#psPipeKey').innerHTML = ['proposed', 'approved', 'actual'].map((k) => `<span><i style="background:${STAGE_COLOR[k]}" aria-hidden="true"></i>${esc(T(STAGE[k]))}</span>`).join('');
+    // the shared charts (js/core/charts.js): one group of columns a fiscal year; the table below holds the figures, so the chart's own is left out
+    Core.charts.bar($('#psPipe'), { labels: years.map((y) => T('FY{year}', { year: y })), aria: T('Columns: proposed, approved and spent in each fiscal year. The table below has the figures.'),
+      series: ['proposed', 'approved', 'actual'].map((k) => ({ name: T(STAGE[k]), color: STAGE_COLOR[k], values: years.map((y) => val(y, k)) })),
+      format: (v) => (v == null ? '—' : big(v)), axis: (v) => (v ? usd(v / 1e9, v % 1e9 ? 1 : 0) + ' ' + T('billion') : '$0'), table: false, height: 240 });
     $('#psPipeTable').innerHTML = `<table class="ps-table"><thead><tr><th scope="col">${esc(T('Fiscal year'))}</th>${['proposed', 'approved', 'actual'].map((k) => `<th scope="col">${esc(T(STAGE[k]))}</th>`).join('')}</tr></thead><tbody>${
       years.map((y) => `<tr><th scope="row">${esc(T('FY{year}', { year: y }))}</th>${['proposed', 'approved', 'actual'].map((k) => { const v = val(y, k); return `<td>${esc(v == null ? '—' : usd(v))}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
   }

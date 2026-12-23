@@ -10,6 +10,8 @@
   'use strict';
   const { T, num, escape } = dep('text');
   const E = escape;   // every text that reaches the markup is escaped once, here
+  /** spec.go(k, i): what selecting row or bar k (of series i) means to the page, kept in data-go; the page's own click handler reads it (tourism_supply_list.js). */
+  const goAt = (spec, k, i) => { if (!spec.go) return ''; const g = spec.go(k, i); return g == null || g === '' ? '' : ` data-go="${E(g)}"`; };
   const finite = (v) => v != null && isFinite(v);
   const CW = 6.6;   // the width of a character of the 12px axis text, near enough to keep labels apart
   const DASH = ['6 3', '2 3', '8 3 2 3', '4 4', '1 3'];   // the 4th series and later are dashed, so a line never has only its color (docs/palettes.md, finding 4)
@@ -181,18 +183,26 @@
   /** Rows: horizontal bars (type 'rows') or dots with intervals (type 'dots'), one row per label; the names sit at the left, cut with "…" when long. */
   function rowPlot(spec, W, type) {
     const n = spec.labels.length, S = spec.series, m = S.length, dots = type === 'dots', sc = domain(spec, type);
-    const rowH = dots ? (m > 1 ? 12 * m + 14 : 26) : m > 1 ? 10 * m + 10 : 24, Tp = 6, B = 22, H = spec.height || Tp + B + rowH * n;
+    const st = !dots && !!spec.stacked, rowH = dots ? (m > 1 ? 12 * m + 14 : 26) : m > 1 && !st ? 10 * m + 10 : 24, Tp = 6, B = 22, H = spec.height || Tp + B + rowH * n;
     // the names at 12.5px: a capital or a digit is wider than a small letter; a name longer than the room is cut with "…", its whole name kept in a title
     const nameW = (s) => [...s].reduce((a, c) => a + (/[A-Z0-9ÁÉÍÓÚÑ%$]/.test(c) ? 9.2 : c === ' ' ? 3.8 : 7), 0), room = Math.min(W * 0.4, 300);
     const cutName = (s) => { if (nameW(s) <= room) return s; let t = s; while (t.length > 1 && nameW(t + '…') > room) t = t.slice(0, -1); return t.trimEnd() + '…'; };
     const L = Math.ceil(Math.min(room, Math.max(...spec.labels.map(l => nameW(String(l)))))) + 14;
-    const vals = !dots && (spec.values != null ? spec.values : m === 1), R = vals ? Math.ceil(Math.max(...S.flatMap(s => s.values.filter(finite).map(v => String(fmtOf(spec)(v)).length)), 1) * CW) + 12 : 14;
+    const tot = spec.labels.map((l, k) => S.reduce((a, s) => a + (finite(s.values[k]) && s.values[k] > 0 ? s.values[k] : 0), 0));   // a stacked row's length
+    const vals = !dots && (spec.values != null ? spec.values : m === 1), R = vals ? Math.ceil(Math.max(...(st ? tot : S.flatMap(s => s.values.filter(finite))).map(v => String(fmtOf(spec)(v)).length), 1) * CW) + 12 : 14;
     const x = (v) => L + (W - L - R) * (v - sc.lo) / (sc.hi - sc.lo), cy = (k) => Tp + rowH * (k + 0.5);
     const ax = thin(sc.ticks.map(String), (k) => x(sc.ticks[k]), Math.max(...sc.ticks.map(t => String((spec.axis || fmtOf(spec))(t)).length)) * CW + 10);
     let marks = '';
     spec.labels.forEach((l, k) => {
       const hot = spec.mark === k;
-      marks += `<text class="ch-name${hot ? ' ch-hotname' : ''}" x="${L - 8}" y="${fix(cy(k) + 4)}" text-anchor="end">${cutName(String(l)) !== String(l) ? `<title>${E(l)}</title>` : ''}${E(cutName(String(l)))}</text>`;
+      marks += `<text class="ch-name${hot ? ' ch-hotname' : ''}${spec.go ? ' ch-go' : ''}" x="${L - 8}" y="${fix(cy(k) + 4)}" text-anchor="end"${goAt(spec, k)}${spec.go ? ` data-gok="${k}"` : ''}>${cutName(String(l)) !== String(l) ? `<title>${E(l)}</title>` : ''}${E(cutName(String(l)))}</text>`;
+      if (st) {   // stacked: the parts of one row end to end, from zero, the total at the end
+        let acc = 0;
+        S.forEach((s, i) => { const v = s.values[k]; if (!finite(v) || v <= 0) return; const a = x(acc), b = x(acc + v); acc += v;
+          marks += `<rect class="ch-bar${spec.go ? ' ch-go' : ''}" style="--c:${E(look(s, i).color)}" x="${fix(a)}" y="${fix(cy(k) - 7)}" width="${fix(Math.max(0.5, b - a))}" height="14"${goAt(spec, k, i)}/>`; });
+        if (vals) marks += `<text class="ch-val" x="${fix(x(acc) + 5)}" y="${fix(cy(k) + 4)}">${E(fmtOf(spec)(tot[k]))}</text>`;
+        return;
+      }
       S.forEach((s, i) => {
         const v = s.values[k], o = look(s, i), sty = `style="--c:${hot && m === 1 ? 'var(--ch-mark)' : E(o.color)}"`;
         if (dots) {
@@ -203,7 +213,7 @@
         }
         if (!finite(v)) return;
         const h = m > 1 ? 9 : 14, top = cy(k) - (m > 1 ? (m * 10) / 2 - i * 10 : h / 2), a = x(Math.max(sc.lo, 0)), b = x(v);
-        marks += `<rect class="ch-bar" ${sty} x="${fix(Math.min(a, b))}" y="${fix(top)}" width="${fix(Math.max(0.5, Math.abs(b - a)))}" height="${h}"/>`;
+        marks += `<rect class="ch-bar${spec.go ? ' ch-go' : ''}" ${sty} x="${fix(Math.min(a, b))}" y="${fix(top)}" width="${fix(Math.max(0.5, Math.abs(b - a)))}" height="${h}"${goAt(spec, k, i)}/>`;
         if (s.lo && s.hi && finite(s.lo[k]) && finite(s.hi[k])) marks += `<path class="ch-whisker" d="M${fix(x(s.lo[k]))},${fix(top + h / 2)}H${fix(x(s.hi[k]))}"/>`;
         if (vals) marks += `<text class="ch-val" x="${fix(Math.max(a, b) + 5)}" y="${fix(top + h / 2 + 4)}">${E(fmtOf(spec)(v))}</text>`;
       });
@@ -221,7 +231,7 @@
   function render(type, spec, W = 720) {
     check(spec);
     const plot = PLOT[type](spec, Math.max(240, Math.round(W)));
-    const help = T(HELP[type]);
+    const help = T(HELP[type]) + (spec.go ? ' ' + (spec.goHelp || T('Press Enter to choose it.')) : '');
     const html = `${spec.title ? `<h3 class="ch-title">${E(spec.title)}</h3>` : ''}<div class="ch-plot" tabindex="0" role="group" aria-roledescription="${E(T('chart'))}" aria-label="${E((spec.aria || spec.title || '') + '. ' + help)}">${plot.svg}<div class="ch-tip" hidden></div></div><p class="sr-only ch-live" aria-live="polite"></p>${
       key(spec, type === 'line' ? 'line' : type === 'dots' ? 'dots' : 'bar')}${foot(spec)}`;
     return { html, plot };
@@ -231,11 +241,12 @@
     spec.series.forEach(s => { if (!Array.isArray(s.values) || s.values.length !== spec.labels.length) throw new Error(`charts: the series "${s.name}" has ${s.values && s.values.length} values for ${spec.labels.length} labels`); });
   }
   /** The tooltip of position k, as markup: the heading, then each series' value (strong) and name, and its interval. */
+  const shown = (spec, k) => spec.series.map((s, i) => [s, i]).filter(([s]) => !spec.stacked || finite(s.values[k]));   // a stacked chart names only the parts a position has
   function tipHtml(spec, k) {
-    return `<b class="ch-tiph">${E(tipOf(spec)(k))}</b>${spec.series.map((s, i) => { const o = look(s, i), iv = intervalText(s, k, spec); return `<span class="ch-tipr"><svg width="14" height="8" aria-hidden="true"><line x1="0" x2="14" y1="4" y2="4" stroke="${E(o.color)}" stroke-width="3"${o.dash ? ` stroke-dasharray="${E(o.dash)}"` : ''}/></svg><strong>${E(text(s.values[k], spec))}</strong> ${E(s.name)}${iv ? `<small>${E(iv)}</small>` : ''}</span>`; }).join('')}`;
+    return `<b class="ch-tiph">${E(tipOf(spec)(k))}</b>${shown(spec, k).map(([s, i]) => { const o = look(s, i), iv = intervalText(s, k, spec); return `<span class="ch-tipr"><svg width="14" height="8" aria-hidden="true"><line x1="0" x2="14" y1="4" y2="4" stroke="${E(o.color)}" stroke-width="3"${o.dash ? ` stroke-dasharray="${E(o.dash)}"` : ''}/></svg><strong>${E(text(s.values[k], spec))}</strong> ${E(s.name)}${iv ? `<small>${E(iv)}</small>` : ''}</span>`; }).join('')}`;
   }
   /** What the screen reader hears for position k. */
-  const sayOf = (spec, k) => [tipOf(spec)(k)].concat(spec.series.map((s, i) => `${spec.series.length > 1 ? s.name + ': ' : ''}${text(s.values[k], spec)}${intervalText(s, k, spec) ? ' (' + intervalText(s, k, spec) + ')' : ''}`)).join('. ');
+  const sayOf = (spec, k) => [tipOf(spec)(k)].concat(shown(spec, k).map(([s]) => `${spec.series.length > 1 ? s.name + ': ' : ''}${text(s.values[k], spec)}${intervalText(s, k, spec) ? ' (' + intervalText(s, k, spec) + ')' : ''}`)).join('. ');
 
   // ── in a page ─────────────────────────────────────────────────────────────────
   const STATE = typeof WeakMap === 'function' ? new WeakMap() : null;
@@ -253,6 +264,11 @@
       el.addEventListener('keydown', (e) => {
         if (!e.target.classList.contains('ch-plot')) return;
         const n = st.plot.n, k = st.k == null ? n - 1 : st.k, back = st.type === 'line' || st.type === 'bar' ? 'ArrowLeft' : 'ArrowUp', fwd = back === 'ArrowLeft' ? 'ArrowRight' : 'ArrowDown';
+        if (st.spec.go && (e.key === 'Enter' || e.key === ' ') && st.k != null) {   // Enter selects the row read last, as a click on its name would
+          const t = el.querySelector(`[data-gok="${st.k}"]`);
+          if (t) { e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+          return;
+        }
         const to = e.key === back ? k - 1 : e.key === fwd ? k + 1 : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : e.key === 'Escape' ? -2 : null;
         if (to == null) return;
         e.preventDefault();
