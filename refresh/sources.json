@@ -319,6 +319,27 @@
    ],
    "where": "ci"
   },
+  "sargassum": {
+   "how": "python sargassum.py --refresh (downloads the days missing from cache/sargassum/ and the last 14 again; docs/sargassum.md)",
+   "runs": [
+    "python sargassum.py --refresh"
+   ],
+   "files": [
+    "sargassum_series.json"
+   ],
+   "where": "ci"
+  },
+  "beachnotices": {
+   "how": "python beach_notices.py --refresh (reads the first pages of DRNA's list until one holds a notice its cache knows, and the notices that are new; docs/beach-notices.md)",
+   "runs": [
+    "python beach_notices.py --refresh"
+   ],
+   "files": [
+    "beach_notices.json",
+    "beach_notices_history.json"
+   ],
+   "where": "ci"
+  },
   "spending": {
    "how": "python ogp_budget.py --refresh",
    "runs": [
@@ -2377,6 +2398,32 @@
    "note": "FIRMS adds detections every few hours, so the last 12 months move every day; a monthly rebuild keeps them current without a pull request a day. The yearly file of a finished year appears in the first months of the next. Needs the FIRMS_MAP_KEY secret for the last 12 months (docs/fires.md)."
   },
   {
+   "id": "noaa_sir",
+   "name": "NOAA CoastWatch Sargassum Inundation Risk (SIR), daily map",
+   "probe": {
+    "kind": "calendar",
+    "rule": "week"
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "sargassum",
+   "review": "human",
+   "note": "NOAA publishes a new map every day; a weekly rebuild keeps the latest map and the yearly counts current without a pull request a day. The build downloads only the days its cache does not have (cache/sargassum/, kept by the rebuild workflow)."
+  },
+  {
+   "id": "drna_beach_notices",
+   "name": "DRNA notices of the beach monitoring program",
+   "probe": {
+    "kind": "calendar",
+    "rule": "week"
+   },
+   "every_days": 7,
+   "hot_months": [],
+   "unit": "beachnotices",
+   "review": "human",
+   "note": "DRNA posts a notice about once a week. A weekly run rebuilds the copy on a runner and opens a pull request that waits for a person, who reads each new notice against DRNA's page. The build stops on a new notice it cannot read. The pop-up says how old the newest notice in the copy is and links to DRNA, so a late rebuild shows as an old notice, never as a current one."
+  },
+  {
    "id": "ogp",
    "name": "OGP budget data sheets (Sábana)",
    "probe": {
@@ -3665,6 +3712,98 @@
   {
    "id": "pr_recovery_plan_2018",
    "why": "A plan submitted to Congress in August 2018 that does not change. Progress on its actions is a separate source: docs/plans.md."
+  },
+  {
+   "id": "camuy_hmp_2024",
+   "why": "An approved plan (2024) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "canovanas_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "coamo_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "guanica_hmp_2024",
+   "why": "An approved plan (2024) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "isabela_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "lajas_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "las_piedras_hmp_2024",
+   "why": "An approved plan (2024) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "loiza_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "luquillo_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "maunabo_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "naranjito_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "ponce_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "rio_grande_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "san_german_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "san_juan_hmp_2021",
+   "why": "An approved plan (2021) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "santa_isabel_hmp_2019",
+   "why": "An approved plan (2019) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "toa_alta_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "toa_baja_hmp_2024",
+   "why": "An approved plan (2024) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "vieques_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "yabucoa_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "yauco_hmp_2020",
+   "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "usgs_3dep_1m",
+   "why": "One lidar collection (flown 2023-2025). A newer one would be a new project with a new name: set PROJECT in lowspots.py and rebuild by hand (docs/low-spots.md)."
+  },
+  {
+   "id": "usgs_pr_sinkholes",
+   "why": "A finished inventory made from lidar of 2018."
   }
  ]
 }

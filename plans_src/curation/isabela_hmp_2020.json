@@ -1,0 +1,615 @@
+{
+ "about": "What a person adds to the extracted rows of the Isabela plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "redact": {
+  "PE-18": [
+   [
+    "(?<=Calle Europa) #\\d+",
+    ""
+   ]
+  ],
+  "PE-25": [
+   [
+    "(?<=Bo\\. Mora) \\(Cerca de [^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-29": [
+   [
+    "(?<=calle Honduras) \\([^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-32": [
+   [
+    " #\\d+(?=, Bo\\. Coto)",
+    ""
+   ],
+   [
+    " \\(Sra\\. [^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-38": [
+   [
+    " \\(Familia [^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-39": [
+   [
+    "(?<=Galateo Alto) \\([^)]+\\)",
+    ""
+   ]
+  ],
+  "PE-43": [
+   [
+    "(?<=calle Felicidad) #\\d+",
+    ""
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Sistema de información geográfica (GIS) y adiestramiento",
+   "en": "Geographic information system (GIS) and training"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Educar a compradores e inquilinos sobre mitigación",
+   "en": "Teach home buyers and renters about mitigation"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Reuniones en comunidades vulnerables y comité de acción",
+   "en": "Meetings in vulnerable communities and an action committee"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Ampliar las áreas naturales protegidas",
+   "en": "Expand protected natural areas",
+   "quote_words": 14
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Escuelas sismo-resistentes",
+   "en": "Earthquake-resistant schools"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Proteger instalaciones públicas contra lluvia y huracanes",
+   "en": "Protect public buildings from rain and hurricanes"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Mapas georreferenciados de zonas de riesgo con GPS y SIG",
+   "en": "Georeferenced hazard maps with GPS and GIS"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Ordenanza de multas por obstruir cuerpos de agua",
+   "en": "Ordinance fining those who block waterways"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+   "en": "Inventory of buildings in landslide-prone places"
+  },
+  "P-11": {
+   "type": "action",
+   "es": "Más acceso a fuentes de agua",
+   "en": "More access to water sources"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Evaluar daños por suelos expansivos",
+   "en": "Assess damage from expansive soils",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   },
+   "quote_words": 23
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de licuación sísmica",
+   "en": "Regulate building in seismic liquefaction zones"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Inventario de instalaciones críticas que necesitan refuerzo",
+   "en": "Inventory of critical facilities that need retrofitting"
+  },
+  "P-16": {
+   "type": "action",
+   "es": "Inventario de estructuras vulnerables a terremotos",
+   "en": "Inventory of buildings vulnerable to earthquakes"
+  },
+  "P-17": {
+   "type": "action",
+   "es": "Cumplir el Código de Construcción de 2018",
+   "en": "Enforce the 2018 building code"
+  },
+  "P-18": {
+   "type": "action",
+   "es": "Inventario de estructuras vulnerables a huracanes",
+   "en": "Inventory of buildings vulnerable to hurricane winds"
+  },
+  "P-19": {
+   "type": "action",
+   "es": "Controles de uso del suelo en zonas inundables",
+   "en": "Land-use controls in flood zones"
+  },
+  "P-20": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de maremoto",
+   "en": "Regulate building in tsunami zones"
+  },
+  "P-21": {
+   "type": "action",
+   "es": "Inventario de infraestructura en la zona de maremoto",
+   "en": "Inventory of infrastructure in the tsunami zone"
+  },
+  "P-22": {
+   "type": "action",
+   "es": "Estudio científico de la erosión costera",
+   "en": "Scientific study of coastal erosion"
+  },
+  "P-23": {
+   "type": "action",
+   "es": "Actualizar el Plan de Ordenamiento Territorial con este plan",
+   "en": "Update the land-use plan with this plan",
+   "quote_words": 18
+  },
+  "P-24": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de riesgo",
+   "en": "Regulate building in high-risk zones",
+   "quote_words": 22
+  },
+  "P-25": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de deslizamiento",
+   "en": "Regulate building in landslide zones"
+  },
+  "P-26": {
+   "type": "action",
+   "es": "Proteger el agua subterránea",
+   "en": "Protect groundwater"
+  },
+  "P-27": {
+   "type": "action",
+   "es": "Controles de construcción en suelos expansivos",
+   "en": "Building controls on expansive soils"
+  },
+  "P-28": {
+   "type": "action",
+   "es": "Estudiar zonas de riesgo por erosión y marejada",
+   "en": "Study erosion and storm surge risk zones"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Promover el seguro de inundación (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Mitigación en áreas ya expuestas a peligros",
+   "en": "Mitigation in areas already exposed to hazards"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Elevar el puente sobre la Quebrada Los Cedros (Carr. 4466)",
+   "en": "Raise the bridge over Quebrada Los Cedros (road 4466)"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Remover estructuras obsoletas que afectan las playas",
+   "en": "Remove old structures that harm the beaches"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Reevaluar los gaviones del sumidero de Brisas del Canal",
+   "en": "Reassess the gabions in the Brisas del Canal sinkhole"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Control de inundaciones y limpieza de sumideros",
+   "en": "Floodproofing and sinkhole cleanup",
+   "barrios": [
+    "Jobos"
+   ],
+   "quote_words": 12
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Cuenca de infiltración con gaviones y pozos",
+   "en": "Infiltration basin with gabions and drywells",
+   "barrios": [
+    "Jobos"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Corregir inundaciones en la PR-473, sector Roseta",
+   "en": "Fix flooding on PR-473 in Roseta",
+   "quote_words": 6
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Drenaje para la Escuela Ceferina Cordero",
+   "en": "Drainage for the Ceferina Cordero school"
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Drenaje pluvial hacia la quebrada de la Zona Industrial",
+   "en": "Storm drain to the Industrial Zone stream"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Canales de escorrentía en sector Samot",
+   "en": "Runoff channels in Samot"
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Cuenca de infiltración en el sumidero de Mora Guerrero",
+   "en": "Infiltration basin at the Mora Guerrero sinkhole",
+   "cost": {
+    "kind": "sum_of_parts",
+    "parts": 2
+   }
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Reconstruir tajeas y limpiar canal de drenaje",
+   "en": "Rebuild culvert covers and clean the drainage channel"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Cuenca de infiltración en el sumidero de Planas",
+   "en": "Infiltration basin at the Planas sinkhole",
+   "named": [
+    "Planas"
+   ],
+   "quote_words": 14
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Ampliar los tubos de la quebrada bajo la PR-446 (Planas)",
+   "en": "Enlarge the stream pipes under PR-446 (Planas)",
+   "barrios": [
+    "Planas"
+   ],
+   "named": [
+    "Planas"
+   ],
+   "quote_words": 26
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Mallas y barreras contra caída de rocas en la PR-4466",
+   "en": "Mesh and barriers against falling rocks on PR-4466",
+   "barrios": [
+    "Bajura"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Estabilizar la carretera PR-112 y rótulos de deslizamiento",
+   "en": "Stabilize PR-112 and post landslide warnings"
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Estudios y mejoras a una calle que se hunde (sector Poncito)",
+   "en": "Studies and repairs to a sinking street (Poncito)",
+   "barrios": [
+    "Llanadas"
+   ],
+   "named": [
+    "Llanadas"
+   ],
+   "quote_words": 18
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Estabilizar patios con deslizamientos en Urb. Corchado",
+   "en": "Stabilize sliding backyards in Urb. Corchado"
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Alcantarillado pluvial en sector Florida (Bo. Mora)",
+   "en": "Storm sewer in Florida (Mora)",
+   "barrios": [
+    "Mora"
+   ],
+   "quote_words": 7
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Alcantarillado pluvial en calle Florida (Bo. Bejucos)",
+   "en": "Storm sewer on Florida street (Bejucos)",
+   "barrios": [
+    "Bejucos"
+   ],
+   "quote_words": 7
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Alcantarillado pluvial en calle Dr. Pedro Hernández (Bo. Mora)",
+   "en": "Storm sewer on Dr. Pedro Hernández street (Mora)",
+   "barrios": [
+    "Mora"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Muro de gaviones por deslizamiento en Urb. Santa Rosa",
+   "en": "Gabion wall for a landslide in Urb. Santa Rosa",
+   "barrios": [
+    "Llanadas"
+   ],
+   "named": [
+    "Llanadas"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Muro de gaviones en la Carr. 466 (Bo. Jobos)",
+   "en": "Gabion wall on road 466 (Jobos)",
+   "barrios": [
+    "Jobos"
+   ],
+   "quote_words": 10
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Inundaciones frente al cementerio y Comunidad Cascajo (Bo. Coto)",
+   "en": "Flooding by the cemetery and Cascajo (Coto)",
+   "barrios": [
+    "Coto"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Cunetones en calle Malasia (Bo. Mora)",
+   "en": "Gutters on Malasia street (Mora)",
+   "barrios": [
+    "Mora"
+   ]
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Drenaje en la Calle Marginal de la Carr. 2 (Bo. Llanadas)",
+   "en": "Drainage on the road 2 service road (Llanadas)",
+   "barrios": [
+    "Llanadas"
+   ],
+   "named": [
+    "Llanadas"
+   ]
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Reforzar el muro de contención junto a la iglesia Santa Rosa de Lima",
+   "en": "Reinforce the retaining wall by the Santa Rosa de Lima church",
+   "barrios": [
+    "Llanadas"
+   ],
+   "named": [
+    "Llanadas"
+   ],
+   "quote_words": 12
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Estudios y mejoras a la carretera y muro en sector Poncito",
+   "en": "Studies and road and wall repairs in Poncito",
+   "barrios": [
+    "Llanadas"
+   ],
+   "named": [
+    "Llanadas"
+   ]
+  },
+  "PE-25": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "project",
+   "es": "Alcantarillado pluvial y sumidero en calle Dr. Pedro Hernández",
+   "en": "Storm sewer and sinkhole on Dr. Pedro Hernández street"
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Cunetones y sistema pluvial en calle Malasia (Bo. Mora)",
+   "en": "Gutters and storm drains on Malasia street (Mora)",
+   "barrios": [
+    "Mora"
+   ]
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Elevar el puente de la Quebrada Los Cedros (Carr. 466)",
+   "en": "Raise the Quebrada Los Cedros bridge (road 466)"
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Alcantarillado pluvial en calle La Sierra (Bo. Jobos)",
+   "en": "Storm sewer on La Sierra street (Jobos)",
+   "barrios": [
+    "Jobos"
+   ]
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Canales de escorrentía en sector Zamot (Bo. Guerrero)",
+   "en": "Runoff channels in Zamot (Guerrero)",
+   "barrios": [
+    "Guerrero"
+   ]
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Cuenca de infiltración en Parcelas Mora Guerrero",
+   "en": "Infiltration basin in Parcelas Mora Guerrero",
+   "barrios": [
+    "Arenales Bajos"
+   ]
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Alcantarillado pluvial en Parcelas Mora Guerrero",
+   "en": "Storm sewer in Parcelas Mora Guerrero",
+   "barrios": [
+    "Arenales Bajos"
+   ],
+   "quote_words": 11
+  },
+  "PE-32": {
+   "type": "project",
+   "es": "Muro de contención en sector Cascajo (Bo. Coto)",
+   "en": "Retaining wall in Cascajo (Coto)",
+   "barrios": [
+    "Coto"
+   ]
+  },
+  "PE-33": {
+   "type": "project",
+   "es": "Sistema pluvial en calle Golondrina (Galateo Alto)",
+   "en": "Storm drains on Golondrina street (Galateo Alto)"
+  },
+  "PE-34": {
+   "type": "project",
+   "es": "Sistema pluvial y asfalto en calle Gavilán (Galateo Alto)",
+   "en": "Storm drains and paving on Gavilán street (Galateo Alto)"
+  },
+  "PE-35": {
+   "type": "project",
+   "es": "Extender la rampa de pescadores de la Villa Pesquera (Bo. Guayabos)",
+   "en": "Extend the fishermen's ramp at the fishing village (Guayabos)",
+   "barrios": [
+    "Guayabos"
+   ],
+   "named": [
+    "Guayabos"
+   ]
+  },
+  "PE-36": {
+   "type": "project",
+   "es": "Muro y sistema pluvial en Cuesta del Pitirre (Bo. Planas)",
+   "en": "Wall and storm drains at Cuesta del Pitirre (Planas)",
+   "barrios": [
+    "Planas"
+   ],
+   "named": [
+    "Planas"
+   ]
+  },
+  "PE-37": {
+   "type": "project",
+   "es": "Muro de contención en sector Cerro Sombrero",
+   "en": "Retaining wall in Cerro Sombrero",
+   "barrios": [
+    "Arenales Altos"
+   ],
+   "quote_words": 22
+  },
+  "PE-38": {
+   "type": "project",
+   "es": "Sistema pluvial y muro en sector Correa (Galateo Alto)",
+   "en": "Storm drains and wall in Correa (Galateo Alto)",
+   "barrios": [
+    "Galateo Alto"
+   ]
+  },
+  "PE-39": {
+   "type": "project",
+   "es": "Sistema pluvial y muro en la Carr. 446 km 8.3 (Galateo Alto)",
+   "en": "Storm drains and wall on road 446 km 8.3 (Galateo Alto)",
+   "barrios": [
+    "Galateo Alto"
+   ],
+   "quote_words": 6
+  },
+  "PE-40": {
+   "type": "project",
+   "es": "Sistema pluvial y muro en tramos de Cerro Sombrero",
+   "en": "Storm drains and wall along Cerro Sombrero",
+   "barrios": [
+    "Arenales Altos"
+   ]
+  },
+  "PE-41": {
+   "type": "project",
+   "es": "Sistema pluvial y muro en calle Narso (Bo. Planas)",
+   "en": "Storm drains and wall on Narso street (Planas)",
+   "barrios": [
+    "Planas"
+   ],
+   "named": [
+    "Planas"
+   ],
+   "quote_words": 8
+  },
+  "PE-42": {
+   "type": "project",
+   "es": "Sistema pluvial en comunidad Cristal (Bo. Planas)",
+   "en": "Storm drains in the Cristal community (Planas)",
+   "barrios": [
+    "Planas"
+   ],
+   "named": [
+    "Planas"
+   ]
+  },
+  "PE-43": {
+   "type": "project",
+   "es": "Postes y luminarias en un camino municipal (Carr. 494)",
+   "en": "Street lights on a municipal road (road 494)"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Sistema de aviso de maremoto (Red Sísmica)",
+   "en": "Tsunami warning system (Seismic Network)"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "EPC-1": {
+   "type": "action",
+   "es": "Educar sobre qué hacer ante un maremoto",
+   "en": "Teach what to do in a tsunami"
+  },
+  "EPC-2": {
+   "type": "program",
+   "es": "Programa educativo sobre la erosión costera",
+   "en": "Education program on coastal erosion"
+  },
+  "EPC-3": {
+   "type": "program",
+   "es": "Programa educativo sobre lugares de riesgo",
+   "en": "Education program on hazard areas"
+  },
+  "EPC-4": {
+   "type": "action",
+   "es": "Educar sobre qué hacer en una sequía",
+   "en": "Teach what to do in a drought"
+  },
+  "EPC-5": {
+   "type": "action",
+   "es": "Educar sobre suelos expansivos",
+   "en": "Teach about expansive soils"
+  }
+ }
+}

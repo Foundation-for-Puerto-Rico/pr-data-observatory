@@ -6,9 +6,6 @@
 .in-tile small { font-size:12px; color:var(--ws-n-muted); }
 .in-tile.in-pr { border-left:4px solid var(--color-text); }
 .in-tile.in-us { border-left:4px solid var(--color-primary-dark); }
-.in-key { display:inline-block; width:16px; height:3px; margin-right:6px; vertical-align:middle; border:0 !important; }
-.in-key.in-dash { background:repeating-linear-gradient(90deg, #2A2E2E 0 5px, transparent 5px 9px); }
-.in-key.in-band { height:10px; background:rgba(42,46,46,.16); }
 .pm-table td.in-best { font-weight:700; }
 .in-narrow { max-width:620px; }
 .in-cola th, .in-cola td { padding:6px 8px; white-space:nowrap; }

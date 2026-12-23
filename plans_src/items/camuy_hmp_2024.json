@@ -1,0 +1,4535 @@
+{
+ "plan": "camuy_hmp_2024",
+ "about": "Items of the action plan (Tabla 80 to Tabla 85). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "camuy_hmp_2024:P-1",
+   "plan": "camuy_hmp_2024",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar seis viviendas a la orilla del río Camuy (Bo. Santiago)",
+    "en": "Relocate six homes on the Camuy River bank (Santiago)",
+    "translated": "en"
+   },
+   "text": "Bo. Santiago, Sector Vega: reubicación de seis viviendas a la orilla del río Camuy.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Aprobado por Programa R3.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 850000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $850,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202779349",
+     "name": "Santiago",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "336",
+    "source_locator": "Tabla 80, P-1",
+    "quote": "Bo. Santiago, Sector Vega: reubicación de seis viviendas a la orilla del río Camuy",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:P-2",
+   "plan": "camuy_hmp_2024",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar el garaje municipal por inundaciones (Bo. Yeguada)",
+    "en": "Relocate the flood-prone municipal garage (Yeguada)",
+    "translated": "en"
+   },
+   "text": "Bo. Yeguada: reubicación del garaje municipal por inundación de terreno.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se reubicó provisionalmente. Estamos identificando otra propiedad que sea permanente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $500,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202788336",
+     "name": "Yeguada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "336",
+    "source_locator": "Tabla 80, P-2",
+    "quote": "Bo. Yeguada: reubicación del garaje municipal por inundación de terreno",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-1",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de estructuras contra inundaciones en Camino Las Flores",
+    "en": "Study structures to prevent flooding on Camino Las Flores",
+    "translated": "en"
+   },
+   "text": "Bo. Membrillo: estudio de estructuras, para evitar inundaciones en Camino Las Flores.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado con fondos de FEMA y /Regulares",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202752990",
+     "name": "Membrillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "336",
+    "source_locator": "Tabla 81, PP-1",
+    "quote": "Bo. Membrillo: estudio de estructuras, para evitar inundaciones en Camino Las Flores",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-2",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reubicar el garaje municipal por inundaciones (Bo. Yeguada)",
+    "en": "Relocate the flood-prone municipal garage (Yeguada)",
+    "translated": "en"
+   },
+   "text": "Bo. Yeguada: reubicación del garaje municipal por inundación de terreno.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "En proceso, en búsqueda de estructura permanente. El garaje municipal fue reubicado a Obras Publicas provisionalmente.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 500000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $500,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202788336",
+     "name": "Yeguada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "337",
+    "source_locator": "Tabla 81, PP-2",
+    "quote": "Bo. Yeguada: reubicación del garaje municipal por inundación de terreno",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-3",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de estructuras contra inundaciones en sector Puente Pica",
+    "en": "Study structures to prevent flooding in Puente Pica",
+    "translated": "en"
+   },
+   "text": "Bo. Puente: estudio de estructuras, para evitar inundaciones en sector Puente Pica.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $50,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202765116",
+     "name": "Puente",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "337",
+    "source_locator": "Tabla 81, PP-3",
+    "quote": "Bo. Puente: estudio de estructuras, para evitar inundaciones en sector Puente Pica",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-4",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar la zanja maestra de Pueblo Norte",
+    "en": "Clean the main ditch of Pueblo Norte",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: limpieza de la zanja maestra Pueblo Norte para evitar inundaciones en el Sector Pueblo Norte.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a HMGP. Proyecto 658.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 227550,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $227,550.00"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "337",
+    "source_locator": "Tabla 81, PP-4",
+    "quote": "Bo. Pueblo: limpieza de la zanja maestra Pueblo Norte para evitar inundaciones en el Sector Pueblo Norte",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-5",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Generadores, cisterna y tormenteras en la alcaldía, policía y OMME",
+    "en": "Generators, cistern and storm shutters at city hall, police and emergency office",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: adquisición de generadores y cisterna e instalación de tormenteras en nueva alcaldía, policía municipal y OMME, donde ubica el centro de operaciones de emergencia.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Tormenteras aprobadas por FEMA fondos HMGP. Generador en evaluación de FEMA. Proyecto HMGP. Cisternas no aprobado en HMGP, en proceso de identificar fondos",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 404022,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "sum_of_parts",
+    "as_stated": "Costo estimado a 2022: $213,872 (tormenteras) $190,150 (generador)"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 81, PP-5",
+    "quote": "Bo. Pueblo: adquisición de generadores y cisterna e instalación de tormenteras en nueva alcaldía, policía municipal y OMME, donde ubica el centro de operaciones de emergencia",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PP-6",
+   "plan": "camuy_hmp_2024",
+   "code": "PP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Estudio de estructuras contra inundaciones en el sector Pueblo",
+    "en": "Study structures to prevent flooding in the Pueblo sector",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: estudio de estructuras, para evitar inundaciones en Sector Pueblo.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "No se ha Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 81, PP-6",
+    "quote": "Bo. Pueblo: estudio de estructuras, para evitar inundaciones en Sector Pueblo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-1",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar el sumidero Farmacia Nereida y canalizar aguas (Bo. Quebrada)",
+    "en": "Clean the Farmacia Nereida sinkhole and channel runoff (Quebrada)",
+    "translated": "en"
+   },
+   "text": "Sumidero Farmacia Nereida: Bo. Quebrada-limpieza de sumidero y canalización de aguas, para evitar inundaciones en las Parcelas Viejas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 300000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $300,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202766707",
+     "name": "Quebrada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 82, PRN-1",
+    "quote": "Sumidero Farmacia Nereida: Bo. Quebrada-limpieza de sumidero y canalización de aguas, para evitar inundaciones en las Parcelas Viejas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-2",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar el sumidero El Duque, que inunda 22 viviendas (Bo. Cibao)",
+    "en": "Clean the El Duque sinkhole that floods 22 homes (Cibao)",
+    "translated": "en"
+   },
+   "text": "Bo. Cibao: limpieza del Sumidero El Duque para evitar inundación que afecta 22 viviendas.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202717859",
+     "name": "Cibao",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 82, PRN-2",
+    "quote": "Bo. Cibao: limpieza del Sumidero El Duque para evitar inundación que afecta 22 viviendas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-3",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero junto a Urb. Paseo del Sol (Bo. Piedra Gorda)",
+    "en": "Clean a sinkhole by Paseo del Sol (Piedra Gorda)",
+    "translated": "en"
+   },
+   "text": "Bo. Piedra Gorda: limpieza de sumidero para evitar inundación en Urb. Paseo del Sol.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente. En espera del DRNA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 10000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $10,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202761633",
+     "name": "Piedra Gorda",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 82, PRN-3",
+    "quote": "Bo. Piedra Gorda: limpieza de sumidero para evitar inundación en Urb. Paseo del Sol",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-4",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero y canalizar aguas en Urb. Los Húcares",
+    "en": "Clean a sinkhole and channel runoff in Los Húcares",
+    "translated": "en"
+   },
+   "text": "Bo. Membrillo: limpieza de sumidero y canalización de aguas, Urb. Los Húcares.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Proyecto Completado con fondos ARPA.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 120000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $120,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202752990",
+     "name": "Membrillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 82, PRN-4",
+    "quote": "Bo. Membrillo: limpieza de sumidero y canalización de aguas, Urb. Los Húcares",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-5",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Dunas para proteger la Villa Pesquera municipal",
+    "en": "Dunes to protect the municipal fishing village",
+    "translated": "en"
+   },
+   "text": "Bo. Membrillo: construcción de dunas para evitar inundaciones en facilidades municipales de la Villa Pesquera.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $50,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202752990",
+     "name": "Membrillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 82, PRN-5",
+    "quote": "Bo. Membrillo: construcción de dunas para evitar inundaciones en facilidades municipales de la Villa Pesquera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-6",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero entre Ciénaga e Iglesia de Piedra (Bo. Abra Honda)",
+    "en": "Clean a sinkhole between Ciénaga and Iglesia de Piedra (Abra Honda)",
+    "translated": "en"
+   },
+   "text": "Bo. Abra Honda: limpieza de sumidero camino entre Ciénaga e Iglesia de Piedra.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202700100",
+     "name": "Abra Honda",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 82, PRN-6",
+    "quote": "Bo. Abra Honda: limpieza de sumidero camino entre Ciénaga e Iglesia de Piedra",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-7",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero en sector Pipo Crespo (Bo. Abra Honda)",
+    "en": "Clean a sinkhole in Pipo Crespo (Abra Honda)",
+    "translated": "en"
+   },
+   "text": "Bo. Ábra Honda: limpieza de sumidero en sector Pipo Crespo.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202700100",
+     "name": "Abra Honda",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 82, PRN-7",
+    "quote": "Bo. Ábra Honda: limpieza de sumidero en sector Pipo Crespo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-8",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero en Parcelas Espiet (Bo. Zanjas)",
+    "en": "Clean a sinkhole in Parcelas Espiet (Zanjas)",
+    "translated": "en"
+   },
+   "text": "Bo. Zanjas: limpieza de sumidero en Parcelas Espiet, camino La Joya.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 82, PRN-8",
+    "quote": "Bo. Zanjas: limpieza de sumidero en Parcelas Espiet, camino La Joya",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-9",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero y mejoras pluviales en PR-119 (Bo. Camuy Arriba)",
+    "en": "Clean a sinkhole and improve drainage on PR-119 (Camuy Arriba)",
+    "translated": "en"
+   },
+   "text": "Bo. Camuy Arriba: limpieza de sumidero y mejoras pluviales PR 119, Km. 9.0.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202711968",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202712011",
+     "name": "Camuy Arriba",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 82, PRN-9",
+    "quote": "Bo. Camuy Arriba: limpieza de sumidero y mejoras pluviales PR 119, Km. 9.0",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-10",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Limpiar sumidero en las Parcelas de Camuy Arriba",
+    "en": "Clean a sinkhole in the Parcelas of Camuy Arriba",
+    "translated": "en"
+   },
+   "text": "Bo. Camuy Arriba: limpieza de sumidero en las Parcelas (luego del negocio El Punto, primera entrada a la izquierda).",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202711968",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202712011",
+     "name": "Camuy Arriba",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 82, PRN-10",
+    "quote": "Bo. Camuy Arriba: limpieza de sumidero en las Parcelas (luego del negocio El Punto, primera entrada a la izquierda)",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-11",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reparar dunas en la costa (Bo. Pueblo)",
+    "en": "Repair coastal dunes (Pueblo)",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: reparación de dunas en la zona costera, para evitar inundaciones.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Proyecto en proceso con UPR Aguadilla",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 82, PRN-11",
+    "quote": "Bo. Pueblo: reparación de dunas en la zona costera, para evitar inundaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PRN-12",
+   "plan": "camuy_hmp_2024",
+   "code": "PRN-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mapas georreferenciados de zonas de riesgo con GPS y SIG",
+    "en": "Georeferenced hazard maps with GPS and GIS",
+    "translated": "en"
+   },
+   "text": "Preparar mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistema de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables o potencialmente inundables que no aparecen en los mapas de FEMA (Flood Insurance Rate Maps, “FIRM”) o de la Junta de Planificación. También se identificarán detalladamente todas las cuencas, micro-cuencas, sumideros y la hidrografía detallada del municipio.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta es una nueva estrategia.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Herramienta de planificación para implementación de acciones de mitigación."
+   },
+   "timeframe": {
+    "as_stated": "5 -10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Camuy (obras Publicas y OMME)"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "342",
+    "source_locator": "Tabla 82, PRN-12",
+    "quote": "Preparar mapas georreferenciados en el que se demarque en formato digital, mediante el uso de GPS (Sistema de Posicionamiento Global) y SIG (Sistemas de Información Geográfica) todas las áreas inundables",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-1",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Remover una piedra que amenaza una vivienda (Sector Los Figueroa)",
+    "en": "Remove a boulder that threatens a home (Los Figueroa)",
+    "translated": "en"
+   },
+   "text": "Barrio Quebrada, Sector Los Figueroa: demoler piedra detrás de residencia, para evitar que, ante un deslizamiento, provoque daños a la vivienda.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 5000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $5,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202766707",
+     "name": "Quebrada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PE-1",
+    "quote": "Barrio Quebrada, Sector Los Figueroa: demoler piedra detrás de residencia, para evitar que, ante un deslizamiento, provoque daños a la vivienda",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-2",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puente de hormigón en Parcelas Nuevas (Bo. Quebrada)",
+    "en": "Concrete bridge at Parcelas Nuevas (Quebrada)",
+    "translated": "en"
+   },
+   "text": "Bo. Quebrada, Puente Parcelas Nuevas: remoción de asfalto y construcción de puente en hormigón, para evitar que escorrentía pluvial derrumbe la carretera.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado con fondos FEMA regulares",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $150,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202766707",
+     "name": "Quebrada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PE-2",
+    "quote": "Bo. Quebrada, Puente Parcelas Nuevas: remoción de asfalto y construcción de puente en hormigón, para evitar que escorrentía pluvial derrumbe la carretera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-3",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-3",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Corregir la erosión de una quebrada detrás de viviendas (Parcelas Viejas)",
+    "en": "Fix stream erosion behind homes (Parcelas Viejas)",
+    "translated": "en"
+   },
+   "text": "Bo. Quebrada: erosión de terreno detrás de una vivienda Parcelas Viejas-mejoras al terreno erosionado por quebrada, para evitar deslizamiento de terrenos y viviendas.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente. Identificando fondos CDBG regulares, emergencia del huracán Fiona",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202766707",
+     "name": "Quebrada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PE-3",
+    "quote": "Parcelas Viejas-mejoras al terreno erosionado por quebrada, para evitar deslizamiento de terrenos y viviendas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-4",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-4",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras al puente Quiro del Río (Bo. Quebrada)",
+    "en": "Improve the Quiro del Río bridge (Quebrada)",
+    "translated": "en"
+   },
+   "text": "Bo. Quebrada, Puente Quiro del Río: mejoras al puente para evitar que escorrentías inunden el camino.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202766707",
+     "name": "Quebrada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 83, PE-4",
+    "quote": "Bo. Quebrada, Puente Quiro del Río: mejoras al puente para evitar que escorrentías inunden el camino",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-5",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-5",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Gaviones en la carretera 486, km 14.5",
+    "en": "Gabions on road 486, km 14.5",
+    "translated": "en"
+   },
+   "text": "Colocar gaviones carretera Coco Whiskey, carr. 486, km. 14.5 interior, para evitar desprendimiento de terreno hacia precipicio.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente. Reclamado a FEMA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PE-5",
+    "quote": "Colocar gaviones carretera Coco Whiskey, carr. 486, km. 14.5 interior, para evitar desprendimiento de terreno hacia precipicio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-6",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-6",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Puente de hormigón Los Méndez (Sector Echegaray)",
+    "en": "Los Méndez concrete bridge (Echegaray)",
+    "translated": "en"
+   },
+   "text": "Puente Los Méndez, Sector Echegaray: construcción de puente en hormigón para evitar que escorrentía pluvial derrumbe la carretera.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PE-6",
+    "quote": "Puente Los Méndez, Sector Echegaray: construcción de puente en hormigón para evitar que escorrentía pluvial derrumbe la carretera",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-7",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-7",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Estabilizar terreno en la carretera entre Cibao y Puertos",
+    "en": "Stabilize the road between Cibao and Puertos",
+    "translated": "en"
+   },
+   "text": "Mejoras al terreno para evitar deslizamiento en la carretera que une los barrios Cibao y Puertos, a través del sector Soller.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a HMGP. Proyecto 657",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 491876,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $491,876"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PE-7",
+    "quote": "Mejoras al terreno para evitar deslizamiento en la carretera que une los barrios Cibao y Puertos, a través del sector Soller",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-8",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-8",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejorar el drenaje en Parcelas de Cibao (calle Los Cuba)",
+    "en": "Improve drainage in the Cibao Parcelas (Los Cuba street)",
+    "translated": "en"
+   },
+   "text": "Bo. Cibao: mejorar sistema pluvial en Parcelas, para evitar derrumbe de calle Los Cuba.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a HMGP. Proyecto 288",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 115084,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $115,084"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202717859",
+     "name": "Cibao",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 83, PE-8",
+    "quote": "Bo. Cibao: mejorar sistema pluvial en Parcelas, para evitar derrumbe de calle Los Cuba",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-9",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-9",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras pluviales en la carretera de Cibao hacia Puertos",
+    "en": "Drainage on the road from Cibao to Puertos",
+    "translated": "en"
+   },
+   "text": "Bo. Cibao: mejoras pluviales para evitar hundimiento de carretera hacia Puertos.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido en HMGP. Proyecto 286",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 139146,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $139,146"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202717859",
+     "name": "Cibao",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 83, PE-9",
+    "quote": "Bo. Cibao: mejoras pluviales para evitar hundimiento de carretera hacia Puertos",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-10",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-10",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Más capacidad de desagüe en Urb. Estancias Membrillo",
+    "en": "More drainage capacity in Estancias Membrillo",
+    "translated": "en"
+   },
+   "text": "Bo. Membrillo: mejoras para aumentar capacidad de desagüe en el alcantarillado de la Urb. Estancias Membrillo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 125000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $125,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202752990",
+     "name": "Membrillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 83, PE-10",
+    "quote": "Bo. Membrillo: mejoras para aumentar capacidad de desagüe en el alcantarillado de la Urb. Estancias Membrillo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-11",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-11",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras pluviales detrás del parque de pelota de Membrillo",
+    "en": "Drainage behind the Membrillo ballpark",
+    "translated": "en"
+   },
+   "text": "Bo. Membrillo: mejoras pluviales para evitar escorrentías pluviales detrás del Parque de Pelota.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado con fondos regulares de FEMA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202752990",
+     "name": "Membrillo",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 83, PE-11",
+    "quote": "Bo. Membrillo: mejoras pluviales para evitar escorrentías pluviales detrás del Parque de Pelota",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-12",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-12",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y gaviones en la carretera hacia Sorondo (Sector Vega)",
+    "en": "Gutters and gabions on the road to Sorondo (Vega)",
+    "translated": "en"
+   },
+   "text": "Bo. Santiago, Sector Vega: mejoras pluviales, construcción de cunetones e instalación de gaviones, para evitar deslizamiento en carretera antigua escuelita hacia Sorondo.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a HMGP Proyecto 287",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 161372,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $161,372"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202779349",
+     "name": "Santiago",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 83, PE-12",
+    "quote": "Bo. Santiago, Sector Vega: mejoras pluviales, construcción de cunetones e instalación de gaviones, para evitar deslizamiento en carretera antigua escuelita hacia Sorondo",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-13",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-13",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Cunetones y gaviones en Sector Amado Méndez (Bo. Santiago)",
+    "en": "Gutters and gabions in Amado Méndez (Santiago)",
+    "translated": "en"
+   },
+   "text": "Bo. Santiago, Sector Amado Méndez: mejoras pluviales, construcción de cunetones e instalación de gaviones, para evitar deslizamiento.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "funded",
+    "as_stated": "Proyecto aprobado por FEMA cat. C de PA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 200000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $200,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "approved",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202779349",
+     "name": "Santiago",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 83, PE-13",
+    "quote": "Bo. Santiago, Sector Amado Méndez: mejoras pluviales, construcción de cunetones e instalación de gaviones, para evitar deslizamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-14",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-14",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Losa y vallas en la carretera de la Quebrada Angelina",
+    "en": "Concrete slab and guardrails on the Quebrada Angelina road",
+    "translated": "en"
+   },
+   "text": "Bo. Santiago, Sector Vega: instalación de loza de hormigón y vallas de seguridad en la carretera de la Quebrada Angelina.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a HMGP. Proyecto 289.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 812880,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $812,880"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202779349",
+     "name": "Santiago",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 83, PE-14",
+    "quote": "Bo. Santiago, Sector Vega: instalación de loza de hormigón y vallas de seguridad en la carretera de la Quebrada Angelina",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-15",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-15",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Vallas y camino nuevo en Quebrada El Infierno",
+    "en": "Guardrails and repaved road at Quebrada El Infierno",
+    "translated": "en"
+   },
+   "text": "Bo. Santiago, Sector Vega: instalación de vallas de seguridad y reconstrucción de camino en asfalto en Quebrada El Infierno.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "other"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 50000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $50,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202779349",
+     "name": "Santiago",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 83, PE-15",
+    "quote": "Bo. Santiago, Sector Vega: instalación de vallas de seguridad y reconstrucción de camino en asfalto en Quebrada El Infierno",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-16",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-16",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Remover piedras y malla de seguridad en el mogote, carr. 486 km 7.1",
+    "en": "Remove rocks and add safety mesh on the mogote, road 486 km 7.1",
+    "translated": "en"
+   },
+   "text": "Bo. Ábra Honda, Sector EÍ Risco: remoción de piedra e instalación de malla de seguridad en el mogote, carr. 486, km. 7.1.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Solicitado al DTOP/ELA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $1,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202700100",
+     "name": "Abra Honda",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 83, PE-16",
+    "quote": "Bo. Ábra Honda, Sector EÍ Risco: remoción de piedra e instalación de malla de seguridad en el mogote, carr. 486, km. 7.1",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-17",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-17",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Relocalizar tubería sanitaria en el puente La Bellaca",
+    "en": "Relocate the sewer pipe at La Bellaca bridge",
+    "translated": "en"
+   },
+   "text": "Bo. Yeguada: relocalización de tubería sanitaria en Puente La Bellaca.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202788336",
+     "name": "Yeguada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 83, PE-17",
+    "quote": "Bo. Yeguada: relocalización de tubería sanitaria en Puente La Bellaca",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-18",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-18",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Drenaje del camino entre PR-4119 y PR-485 (Bo. Yeguada)",
+    "en": "Drainage on the road between PR-4119 and PR-485 (Yeguada)",
+    "translated": "en"
+   },
+   "text": "Bo. Yeguada: mejoras a la infraestructura pluvial del camino conector entre PR 4119 y PR 485, frente al Potrero Brisas del Mar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido bajo HMGP. Proyecto 285",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 173875,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $173,875"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202788336",
+     "name": "Yeguada",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 83, PE-18",
+    "quote": "Bo. Yeguada: mejoras a la infraestructura pluvial del camino conector entre PR 4119 y PR 485, frente al Potrero Brisas del Mar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-19",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-19",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Demoler una estructura para mejorar la visibilidad en el cruce de Palomar",
+    "en": "Demolish a structure to improve sight lines at the Palomar crossing",
+    "translated": "en"
+   },
+   "text": "Bo. Camuy Arriba: adquisición y demolición de estructura en carr. 119, km. 8, para ampliar campo de visión en el cruce del Sector Palomar.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Pendiente",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 250000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $250,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202711968",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202712011",
+     "name": "Camuy Arriba",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 83, PE-19",
+    "quote": "Bo. Camuy Arriba: adquisición y demolición de estructura en carr. 119, km. 8, para ampliar campo de visión en el cruce del Sector Palomar",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-20",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-20",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Reforzar la verja del cementerio de Puente Peña",
+    "en": "Reinforce the Puente Peña cemetery wall",
+    "translated": "en"
+   },
+   "text": "Bo. Puente: reconstrucción de refuerzo en verja cementerio de Puente Peña para evitar deslizamiento.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Trabajándose en estos momentos.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 80000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $80,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    },
+    {
+     "level": "barrio",
+     "geoid": "7202765116",
+     "name": "Puente",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "348",
+    "source_locator": "Tabla 83, PE-20",
+    "quote": "Bo. Puente: reconstrucción de refuerzo en verja cementerio de Puente Peña para evitar deslizamiento",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-21",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-21",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejorar la entrada del camino Sector Amador, que se aísla con las crecidas",
+    "en": "Improve the Sector Amador road entrance cut off by floods",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: mejoras a la entrada del camino Sector Amador (PR 4491), la cual se queda incomunicada por la crecida del Río Camuy. Se afectan 25 familias.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a FEMA-PA Pendiente: proyecto de mitigación con CDBG",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $1,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "348",
+    "source_locator": "Tabla 83, PE-21",
+    "quote": "Bo. Pueblo: mejoras a la entrada del camino Sector Amador (PR 4491), la cual se queda incomunicada por la crecida del Río Camuy. Se afectan 25 familias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-22",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-22",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Mejoras pluviales en la Ave. Muñoz Rivera",
+    "en": "Drainage on Muñoz Rivera Avenue",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo, mejoras pluviales Ave. Muñoz Rivera para evitar inundaciones en el Sector Pueblo Norte.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Subastado y adjudicado",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $3,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "348",
+    "source_locator": "Tabla 83, PE-22",
+    "quote": "Bo. Pueblo, mejoras pluviales Ave. Muñoz Rivera para evitar inundaciones en el Sector Pueblo Norte",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:PE-23",
+   "plan": "camuy_hmp_2024",
+   "code": "PE-23",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Refugios de desalojo vertical en el municipio",
+    "en": "Vertical evacuation shelters across the municipio",
+    "translated": "en"
+   },
+   "text": "Construcción de refugios de desalojo vertical a través del Municipio.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "unknown",
+    "as_stated": "Muy Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta acción es nueva.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El beneficio de los refugios de evacuación vertical es proteger la seguridad de la vida de la comunidad."
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucción y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "349",
+    "source_locator": "Tabla 83, PE-23",
+    "quote": "Construcción de refugios de desalojo vertical a través del Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:SE-1",
+   "plan": "camuy_hmp_2024",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejorar servidores, antenas y alarmas de alerta de tsunami",
+    "en": "Upgrade tsunami warning servers, antennas and sirens",
+    "translated": "en"
+   },
+   "text": "Bo, Pueblo, mejoras a los servidores, antenas, repetidoras y alarmas de emergencia de alerta de tsunami.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "done",
+    "as_stated": "Completado por FEMA-PA",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 150000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $150,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "349",
+    "source_locator": "Tabla 84, SE-1",
+    "quote": "Bo, Pueblo, mejoras a los servidores, antenas, repetidoras y alarmas de emergencia de alerta de tsunami",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:SE-2",
+   "plan": "camuy_hmp_2024",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Refugio permanente para desastres (Bo. Pueblo)",
+    "en": "Permanent disaster shelter (Pueblo)",
+    "translated": "en"
+   },
+   "text": "Bo. Pueblo: construcción de refugio permanente, habilitado apropiadamente, para utilizar en casos de desastre.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Aprobado por CDBG-DR-CRC. Salió RFP de A/E",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": 10000000,
+    "usd_high": null,
+    "dollars_of": 2022,
+    "kind": "estimate",
+    "as_stated": "Costo estimado a 2022: $10,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "DRNA, Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "dnrea",
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "350",
+    "source_locator": "Tabla 84, SE-2",
+    "quote": "Bo. Pueblo: construcción de refugio permanente, habilitado apropiadamente, para utilizar en casos de desastre",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:ECP-1",
+   "plan": "camuy_hmp_2024",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reuniones de orientación en comunidades vulnerables",
+    "en": "Briefings in highly vulnerable communities",
+    "translated": "en"
+   },
+   "text": "Convocar reuniones de orientación en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta acción es nueva.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mantener a los residentes de estas zonas informados sobre los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "350",
+    "source_locator": "Tabla 85, ECP-1",
+    "quote": "Convocar reuniones de orientación en las comunidades localizadas en zonas de alta vulnerabilidad a peligros naturales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "camuy_hmp_2024:ECP-2",
+   "plan": "camuy_hmp_2024",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar a la población de áreas vulnerables sobre mitigación",
+    "en": "Teach residents of vulnerable areas about mitigation",
+    "translated": "en"
+   },
+   "text": "Se educará a la población de las áreas vulnerables en cuanto a las acciones de mitigación contra los diferentes peligros naturales que podrían afectar el municipio.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Esta acción es nueva.",
+    "as_of": "2023"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Mantener a los residentes de estas zonas informados sobre los riesgos a los que están expuestos y se organicen como comunidad para reducir los daños ocasionados por dichos eventos."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina de Recuperación, Reconstrucció n y Resiliencia, Municipio de Camuy"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72027",
+     "name": "Camuy",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/Actualizados%20por%20los%20municipios/Camu-FinalHMP-Approved-1.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "351",
+    "source_locator": "Tabla 85, ECP-2",
+    "quote": "Se educará a la población de las áreas vulnerables en cuanto a las acciones de mitigación contra los diferentes peligros naturales que podrían afectar el municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "d9d9fcd7ae656e0e9797a2230fa61e28888dd7135d6b40baff543badf7248b6e",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

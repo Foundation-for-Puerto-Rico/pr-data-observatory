@@ -12,6 +12,7 @@ This connector lets Claude read the PR Data Observatory's data. You can then ask
 | `get_values` | One year of a dataset for all 78 municipios, ranked, with the Puerto Rico total, margins of error and sources. |
 | `get_trend` | Every year of a dataset for one municipio, next to the Puerto Rico total. |
 | `municipality_profile` | The latest value of every dataset for one municipio, with its rank. You can filter it by domain. |
+| `show_map` | A map of one dataset for the 78 municipios: an interactive view in the Claude apps that show one, a PNG everywhere else, and the figures. |
 | `map_link` | A link that opens the map with up to two datasets shaded, zoomed to a municipio. |
 
 It covers 352 per-municipio datasets: all the `*_series.json` files, the municipio snapshot fields (flood, transit access, tourism places) and the census-block exposure counts. It doesn't read barrio, census tract or point data yet, including the WCRP RVI. `search_datasets` still finds those datasets, and `describe_dataset` explains them.
@@ -19,6 +20,31 @@ It covers 352 per-municipio datasets: all the `*_series.json` files, the municip
 Every value result carries a unit (in English and Spanish), a domain, the catalog id and sources with a link. Where a series file has no sources, or none with a link, the connector uses the catalog's. Where the dictionary has no Spanish name yet, `name_es` repeats the English name and `name_lang` is `en`. A municipio snapshot field that only copies a series (such as `municipalities.poverty_pct`) is left out of `search_datasets`, and the other tools read the series instead.
 
 The snapshot fields and exposure counts have no Puerto Rico row in their files, so the connector computes one: counts are summed, and shares are pooled with their own denominator (tourism places, 2020 residents or classified land area). Changes in medians and yes/no fields have no Puerto Rico value.
+
+### show_map
+
+`show_map` returns the same map in three forms, and each app uses the ones it can show:
+
+| Form | Who uses it |
+|---|---|
+| Figures and a one-paragraph summary (`structuredContent`) | Claude, to write the answer. The summary is inside it because Claude Code drops the text of a result that also has structured content. |
+| An interactive view, an [MCP App](https://claude.com/docs/connectors/building/mcp-apps/getting-started) | Claude on the web, desktop and mobile, according to its documentation. Point to a municipio to read its value and rank, open the table, or open the same map on the site. |
+| A PNG, 1,000 pixels wide | Claude Code, which doesn't show the view. It saves the image to a file. |
+
+The map matches the one its link opens. The site's own engine (`site/js/core`) computes the values, the fair denominator of a count, the classes, the colors and the hatching of less reliable values. `map_data.js` runs that engine when the site is published and writes `connector/data/map_data.json`, and `show_map.py` only draws it. Datasets with barrio values only, such as the WCRP indices, have no map here.
+
+Because `map_data.json` isn't on the site, `show_map` works in the hosted connector and in a copy that you prepare:
+
+```bash
+bash connector/bundle_data.sh
+OBSERVATORY_DATA="$PWD/connector/data" uv run --script connector/observatory_mcp.py
+```
+
+The `vendor/` folder holds the font of the image (DejaVu Sans, because the function's server has no fonts) and the script of the view, each with its license. To update the script, install `@modelcontextprotocol/ext-apps` in an empty folder, write the `export` line of the file's first comment to `entry.js`, run this command, and put the comment back:
+
+```bash
+npx esbuild entry.js --bundle --minify --format=iife --global-name=McpApps --legal-comments=inline --outfile=ext-apps.min.js
+```
 
 ## Use it on your computer (Claude Desktop or Claude Code)
 
@@ -87,10 +113,12 @@ uv run --script connector/observatory_mcp.py --http --port 8000
 
 When the connector reads from the site, it keeps the files in memory while it runs. Restart a local copy after a site build so it picks up new data.
 
+The function at `/api/ask`, in the same folder, is the model step of the site's chat. It's off. [docs/ask-ai.md](../docs/ask-ai.md) has its settings.
+
 ## Check it
 
 ```bash
-uv run --with "mcp>=2.3,<3" python connector/test_observatory_mcp.py
-OBSERVATORY_DATA="" uv run --with "mcp>=2.3,<3" python connector/test_observatory_mcp.py   # against the live site
-uv run --with "mcp>=2.3,<3" python connector/test_observatory_mcp.py https://observatory.foundationpr.org/api/mcp   # the hosted connector
+uv run --with "mcp>=2.3,<3" --with pillow python connector/test_observatory_mcp.py
+OBSERVATORY_DATA="" uv run --with "mcp>=2.3,<3" --with pillow python connector/test_observatory_mcp.py   # against the live site
+uv run --with "mcp>=2.3,<3" --with pillow python connector/test_observatory_mcp.py https://observatory.foundationpr.org/api/mcp   # the hosted connector
 ```

@@ -44,7 +44,7 @@ JS = [   # the strings of site/js/birds_page.js
     ("{what} in each month, on average a year, {w}", "{what} en cada mes, en promedio al año, {w}"),
     ("The most in {a} ({av}); the fewest in {b} ({bv}).", "El mayor número en {a} ({av}); el menor en {b} ({bv})."),
     ("Checklists, species and records by month, {w}", "Listas de cotejo, especies y registros por mes, {w}"),
-    ("Month", "Mes"), ("Checklists a year", "Listas de cotejo al año"), ("Records a year", "Registros al año"),
+    ("Month", "Mes"), ("Year", "Año"), ("Checklists a year", "Listas de cotejo al año"), ("Records a year", "Registros al año"),
     ("Records in eBird each year, {a} to {b}", "Registros en eBird cada año, de {a} a {b}"),
     ("Municipios, {w}: select a heading to sort", "Municipios, {w}: seleccione un encabezado para ordenar"), ("Municipio", "Municipio"), ("Puerto Rico", "Puerto Rico"),
     ("Listed birds of Puerto Rico in eBird, {w}: Puerto Rico as a whole", "Aves protegidas de Puerto Rico en eBird, {w}: Puerto Rico en conjunto"),
@@ -89,7 +89,9 @@ def build():
     n_sens = len(D["sensitive"]["taxa"])
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 100   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
+    I18N_V = 101   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "flutter_dash", "table_view", "calendar_month",
                                                                                               "shield", "gavel", "bar_chart"})
@@ -110,8 +112,9 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v={ver("css/housing.css")}">
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
-<link rel="stylesheet" href="css/health_conditions.css?v=3">
-<link rel="stylesheet" href="css/birds.css?v=1">
+<link rel="stylesheet" href="css/health_conditions.css?v=4">
+<link rel="stylesheet" href="css/birds.css?v=2">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="birds"></script>
 </head>
@@ -204,7 +207,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/birds_page.js?v=1"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/birds_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

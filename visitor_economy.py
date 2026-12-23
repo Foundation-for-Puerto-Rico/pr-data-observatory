@@ -19,7 +19,7 @@ model keeps up to date:
 ``site/data/visitor_lodging.json``  the Puerto Rico Tourism Company's room
     inventory (endorsed lodging: name, kind, municipio, rooms) and FPR's
     list of non-endorsed lodging (``visitor_lodging_non_endorsed.csv``:
-    name and municipio; the model has no room count for them).
+    name and municipio; its room counts are not published).
 
 What it reads, and what it never reads
 --------------------------------------
@@ -204,6 +204,17 @@ def _token():
         raise Unreachable('sign-in failed: %s' % e)
 
 
+def _why(e):
+    """An HTTP error with Fabric's own error code (for example
+    PowerBIEntityNotFound), and nothing else of the answer: run logs are
+    public."""
+    try:
+        code = json.loads(e.read())['error']['code']
+        return '%s (%s)' % (e, re.sub(r'[^A-Za-z_]', '', code)[:60])
+    except (AttributeError, KeyError, TypeError, ValueError, OSError):
+        return str(e)
+
+
 def _rows(payload):
     rows = payload['results'][0]['tables'][0].get('rows', [])
     return [{k.split('[')[-1].rstrip(']'): v for k, v in r.items()}
@@ -223,13 +234,18 @@ def make_reader():
         raise Unreachable('no service principal in the environment and no '
                           'Fabric CLI')
 
+    # The service principal has access to the semantic models only, not to
+    # the workspace, and the address with groups/<workspace> asks for both.
+    where = ('datasets/%s/executeQueries' if token else
+             'groups/' + ws + '/datasets/%s/executeQueries')
+
     def read(table):
-        path = 'groups/%s/datasets/%s/executeQueries' % (ws, ds)
+        path = where % ds
         if table in QUERIES:
             other = os.environ.get(QUERIES[table][0])
             if not other:
                 raise Unreachable('%s is not set' % QUERIES[table][0])
-            path = 'groups/%s/datasets/%s/executeQueries' % (ws, other)
+            path = where % other
             dax = QUERIES[table][1]
         elif table not in ALLOWED:
             raise ValueError('table not in the allowed list: %s' % table)
@@ -251,7 +267,7 @@ def make_reader():
                 with urllib.request.urlopen(req, timeout=120) as r:
                     return _rows(json.load(r))
             except (urllib.error.URLError, KeyError, ValueError) as e:
-                raise Unreachable('%s: %s' % (table, e))
+                raise Unreachable('%s: %s' % (table, _why(e)))
         with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False,
                                          encoding='utf-8') as f:
             f.write(body)
@@ -279,10 +295,11 @@ def tell(msg, level='warning'):
     if not os.environ.get('GITHUB_ACTIONS'):
         return
     if 'sign-in failed' not in msg and re.search(r'HTTP Error 40[134]', msg):
-        msg += (' (Fabric refused the identity: are the tenant settings for '
-                'service principals and the Execute Queries REST API on for '
-                'its group, and does the group have Read and Build on the '
-                'semantic model? docs/visitor-economy.md)')
+        msg += (' (Fabric refused the identity: is it a member of its security '
+                'group, does the group have Read and Build on the semantic '
+                'model, and are the tenant settings for service principals '
+                'and the Execute Queries REST API on? '
+                'docs/visitor-economy.md)')
     print('::%s title=Visitor economy::%s' % (level, msg))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
     if summary:
@@ -698,6 +715,29 @@ def municipio_namer():
     return muni
 
 
+def check_east(out):
+    """Refuse an East study whose groups do not add to its totals, or job
+    figures that were worked out from another run of the island's spending."""
+    for y, v in out['region']['values'].items():
+        for m in ('visitor_spend_total', 'unique_visitors',
+                  'total_unique_visitor_nights'):
+            if m not in v:
+                continue
+            # the model leaves the days of day visitors out of its nights
+            out_of = ('TOTAL', 'DAY') if m.endswith('_nights') else ('TOTAL',)
+            parts = sum(n or 0 for c, n in v[m].items() if c not in out_of)
+            if abs(parts - v[m]['TOTAL']) > max(10, 2e-6 * v[m]['TOTAL']):
+                raise ValueError('East study %s: the groups of %s do not add '
+                                 'to the total: %s vs %s'
+                                 % (y, m, parts, v[m]['TOTAL']))
+    isl = out['annual']['values'][str(out['annual']['years'][-1])]
+    got = out['jobs']['summary'].get('spend', [None])[-1]
+    want = isl['visitor_spend_total']['TOTAL']
+    if got is not None and abs(got - want) > max(10, 2e-6 * want):
+        raise ValueError('the job figures rest on another run of the island '
+                         'model: spending of %s vs %s' % (got, want))
+
+
 def check(out):
     """Refuse a result that would put a broken page on the site."""
     a = out['annual']
@@ -711,6 +751,7 @@ def check(out):
         raise ValueError('trend series is too short')
     if not out['jobs']['categories'] or 'total' not in out['jobs']['summary']:
         raise ValueError('job tables are empty')
+    check_east(out)
     sp = out.get('spend')
     if sp:
         for k in range(len(sp['years'])):

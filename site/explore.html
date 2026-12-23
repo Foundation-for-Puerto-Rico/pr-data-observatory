@@ -9,12 +9,12 @@
 <link rel="canonical" href="https://observatory.foundationpr.org/explore.html">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,agriculture,attractions,bolt,build,chat_bubble,close,commute,construction,dark_mode,delete,directions_bus,diversity_3,explore,flight,flood,forest,gavel,grid_view,groups,health_and_safety,history,home_work,hourglass_bottom,info,inventory_2,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,place,price_change,raven,receipt_long,rocket_launch,route,school,search,send,settings,terrain,thermostat,timer,view_in_ar,water,wifi,woman,work&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,agriculture,attractions,bolt,build,chat_bubble,close,commute,construction,dark_mode,delete,directions_bus,diversity_3,explore,flight,flood,forest,gavel,grid_view,groups,health_and_safety,history,home_work,hourglass_bottom,info,inventory_2,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,place,price_change,raven,receipt_long,rocket_launch,route,school,search,send,settings,table_view,terrain,thermostat,timer,view_in_ar,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=72">
-<link rel="stylesheet" href="css/housing.css?v=22">
-<link rel="stylesheet" href="css/chat.css?v=5">
-<link rel="stylesheet" href="css/ws.css?v=8">
-<script src="js/i18n.js?v=125" data-page="explore"></script>
+<link rel="stylesheet" href="css/housing.css?v=23">
+<link rel="stylesheet" href="css/chat.css?v=6">
+<link rel="stylesheet" href="css/ws.css?v=9">
+<script src="js/i18n.js?v=129" data-page="explore"></script>
 </head>
 <body class="research ws-page">
 <noscript><div style="padding:16px;background:#FFE9A8;color:#5A3500">This page needs JavaScript. The data dictionary lists every dataset without it.</div></noscript>
@@ -37,16 +37,16 @@
 
 <main class="ws-wrap">
   <div class="ws-head"><h1>Map Gallery</h1><p>Start from a question, reopen a saved map, or go to a topic page. <span id="exCount"></span></p></div>
-  <section class="ws-sec" aria-labelledby="exH1"><h2 id="exH1">Start from a view</h2><p class="ws-muted">Each one opens the map with a few datasets already on it. You can change everything once it is open.</p><div id="exViews" aria-live="polite"><p class="ws-muted" role="status">Loading…</p></div></section>
-  <section class="ws-sec" aria-labelledby="exH2"><h2 id="exH2">Explore by topic</h2><p class="ws-muted">Open a topic on the map for its headline figure and its maps, or browse its datasets.</p><div id="exTopics" aria-live="polite"></div></section>
+  <section class="ws-sec" aria-labelledby="exH1"><h2 id="exH1">Start from a view</h2><p class="ws-muted" data-t="html">Each one opens the map with a few <span data-gloss="dataset">datasets</span> already on it. You can change everything once it is open.</p><div id="exViews" aria-live="polite"><p class="ws-muted" role="status">Loading…</p></div></section>
+  <section class="ws-sec" aria-labelledby="exH2"><h2 id="exH2">Explore by topic</h2><p class="ws-muted" data-t="html">Open a <span data-gloss="domain-in-the-dictionary">topic</span> on the map for its headline figure and its maps, or browse its <span data-gloss="dataset">datasets</span>.</p><div id="exTopics" aria-live="polite"></div></section>
   <section class="ws-sec" aria-labelledby="exH3"><h2 id="exH3">Your saved maps</h2><div id="exSaved"></div></section>
   <section class="ws-sec" aria-labelledby="exH4"><h2 id="exH4">Topic pages and tools</h2><p class="ws-muted">Studies, analyses and tools, each on its own page.</p><div id="exPages"></div></section>
 </main>
 
 <script>I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/knowledge_items.js?v=37"></script>
-<script src="js/ws_explore.js?v=2"></script>
-<script src="js/chatboot.js?v=121"></script>
+<script src="js/knowledge_items.js?v=38"></script>
+<script src="js/ws_explore.js?v=3"></script>
+<script src="js/chatboot.js?v=130"></script>
 </body>
 </html>

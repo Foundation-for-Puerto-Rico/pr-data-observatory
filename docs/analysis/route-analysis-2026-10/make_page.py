@@ -209,7 +209,7 @@ def main():
     title = t("Knowledge Area · Public transit route profile: crossings at high-volume intersections", "Área de conocimiento · Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular")
     desc = ("An exploratory, comparative analysis of the bus routes of the ATI and of the municipal systems of the San Juan metro area and "
             "eastern Puerto Rico: service, route, peak-hour intersections, connections and nearby residents.")
-    icons = "accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,flight,gavel,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,price_change,receipt_long,rocket_launch,route,school,send,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
+    icons = "accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,compare_arrows,dark_mode,delete,directions_bus,diversity_3,explore,flight,gavel,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,payments,price_change,receipt_long,rocket_launch,route,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work"
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -224,9 +224,9 @@ def main():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names={icons}&display=block">
 <link rel="stylesheet" href="css/twin.css?v=66">
-<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/route_analysis.css?v=7">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=72" data-page="routes"></script>
 </head>
@@ -430,7 +430,7 @@ def main():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/route_analysis.js?v=8"></script>
-<script src="js/chatboot.js?v=75"></script>
+<script src="js/chatboot.js?v=130"></script>
 </body>
 </html>
 """

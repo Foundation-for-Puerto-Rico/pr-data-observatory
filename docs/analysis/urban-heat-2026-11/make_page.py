@@ -91,10 +91,10 @@ def build():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=accessible,account_balance,account_tree,bolt,chat_bubble,close,commute,dark_mode,delete,directions_bus,diversity_3,download,explore,flight,gavel,grid_on,grid_view,home_work,hourglass_bottom,info,landslide,light_mode,lightbulb,luggage,map,medication,menu_book,monitor_heart,park,payments,price_change,receipt_long,rocket_launch,route,scatter_plot,school,send,table_view,thermostat,timer,view_in_ar,warning,water,wifi,woman,work&display=block">
 <link rel="stylesheet" href="css/twin.css?v=66">
-<link rel="stylesheet" href="css/housing.css?v=22">
+<link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/urban_heat.css?v=4">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=65" data-page="urbanheat"></script>
 </head>
@@ -211,7 +211,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/urban_heat.js?v=2"></script>
-<script src="js/chatboot.js?v=75"></script>
+<script src="js/chatboot.js?v=130"></script>
 </body>
 </html>
 """

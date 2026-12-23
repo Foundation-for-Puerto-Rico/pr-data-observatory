@@ -154,6 +154,7 @@
     function mark() {
       doc.querySelectorAll('main [data-go]:not([data-on])').forEach(el => {
         el.dataset.on = '1';
+        if (el.closest('.ch-svg')) return;   // a shared chart (core/charts.js) is read and selected with its own keys: Enter selects the row it reads
         if (el.namespaceURI === 'http://www.w3.org/2000/svg') {
           const t = el.querySelector('title');
           el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); el.setAttribute('aria-label', (t ? t.textContent + ': ' : '') + hint);

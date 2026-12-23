@@ -74,6 +74,7 @@
       { id: 'lyRivers', domain: 'environment', also: ['hazards', 'infrastructure'], key: 'rivers', en: 'River flow', es: 'Caudal de los ríos', src: 'USGS', views: B },
       { id: 'lyGroundwater', domain: 'environment', also: ['infrastructure', 'hazards'], key: 'groundwater', en: 'Groundwater levels', es: 'Niveles del agua subterránea', src: 'USGS', views: B },
       { id: 'lyRain', domain: 'environment', also: ['hazards'], key: 'rain', en: 'Rainfall', es: 'Lluvia', src: 'USGS', views: B },
+      { id: 'lyBeachWater', domain: 'environment', also: ['economy.visitor-economy'], key: 'beachwater', en: 'Beach water sampling points (past samples)', es: 'Puntos de muestreo del agua de las playas (muestras pasadas)', src: 'DRNA', views: B },   // beach_water.py (docs/beach-water.md)
       { id: 'lyWatersheds', domain: 'environment', also: ['hazards'], key: 'watersheds', en: 'Watersheds and streams', es: 'Cuencas y quebradas', src: 'USGS WBD, NHDPlus HR', views: D2, why: 'a preview on the 2D map first: the 3D view has no watershed layer yet' },
       { id: 'lyBirds', domain: 'environment', also: ['economy.visitor-economy'], key: 'birds', en: 'Birds reported (eBird, hexagons of 1 km²)', es: 'Aves informadas (eBird, hexágonos de 1 km²)', src: { en: 'eBird through GBIF', es: 'eBird vía GBIF' }, views: D2, why: 'a preview on the 2D map first (decision 130, step 2): the 3D view adds nothing to a shaded hexagon' },
       { id: 'lyDumping', domain: 'environment', also: ['infrastructure'], key: 'dumping', en: 'Illegal dumping sites', es: 'Vertederos clandestinos', src: { en: 'FPR field survey', es: 'Encuesta de campo de FPR' }, views: B },
@@ -90,6 +91,7 @@
     ] },
     { id: 'hazards', en: 'Hazards', es: 'Riesgos', icon: 'flood', rows: [
       { id: 'lyFlood', domain: 'hazards', also: ['population', 'housing'], key: 'flood', en: 'Flood zones', es: 'Zonas inundables', src: 'FEMA', views: B },
+      { id: 'lyLowSpots', domain: 'hazards', also: ['environment.land', 'environment'], key: 'lowspots', en: 'Low spots where rain can pool', es: 'Hondonadas donde puede acumularse la lluvia', src: { en: 'USGS 3DEP lidar', es: 'Lidar del USGS 3DEP' }, views: D2, why: 'a preview on the 2D map first: the 3D view shows the terrain itself' },   // lowspots.py (wanted rows lidar-terrain, karst-sinkholes)
       { id: 'lySlide', domain: 'hazards', also: ['environment.land'], key: 'slide', en: 'Landslide susceptibility', es: 'Susceptibilidad a deslizamientos', src: 'USGS', views: B },
       { id: 'lySlr', domain: 'hazards', also: ['population', 'housing'], key: 'slr', en: 'Sea level rise', es: 'Aumento del nivel del mar', src: 'NOAA', views: B },
       { id: 'lyAir', domain: 'hazards', also: ['health', 'environment'], key: 'air', en: 'Air quality monitors', es: 'Monitores de calidad del aire', src: 'EPA', views: B },   // air_quality.py (wanted row air-quality)

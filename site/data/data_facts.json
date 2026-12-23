@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-19",
+ "changed": "2026-12-22",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -28501,6 +28501,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_21_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Mining and quarrying (Economic Census)",
+    "es": "Nómina anual: Minería y extracción de canteras (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_21",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 16728000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 16728000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Mining, quarrying, and oil and gas extraction (NAICS 21), annual payroll, in thousands of dollars, 16,728.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Mining, quarrying, and oil and gas extraction' (NAICS 21), nómina anual, en miles de dólares, 16,728."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Mining, quarrying, and oil and gas extraction'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Mining, quarrying, and oil and gas extraction'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_21_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Mining and quarrying (Economic Census)",
+    "es": "Nómina anual: Minería y extracción de canteras (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_21",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 8777000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 8777000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Mining, quarrying, and oil and gas extraction (NAICS 21), annual payroll, in thousands of dollars, 8,777.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Mining, quarrying, and oil and gas extraction' (NAICS 21), nómina anual, en miles de dólares, 8,777."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Mining, quarrying, and oil and gas extraction'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Mining, quarrying, and oil and gas extraction'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_22_72_2022",
    "topic": "economy",
    "label": {
@@ -28685,6 +28747,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_22_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Utilities (Economic Census)",
+    "es": "Nómina anual: Servicios públicos (energía, agua, gas) (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_22",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 264097000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 264097000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Utilities (NAICS 22), annual payroll, in thousands of dollars, 264,097.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Utilities' (NAICS 22), nómina anual, en miles de dólares, 264,097."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Utilities'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Utilities'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_22_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Utilities (Economic Census)",
+    "es": "Nómina anual: Servicios públicos (energía, agua, gas) (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_22",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 21840000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 21840000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Utilities (NAICS 22), annual payroll, in thousands of dollars, 21,840.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Utilities' (NAICS 22), nómina anual, en miles de dólares, 21,840."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Utilities'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Utilities'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_23_72_2022",
@@ -28873,6 +28997,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_23_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Construction (Economic Census)",
+    "es": "Nómina anual: Construcción (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_23",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 843284000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 843284000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Construction (NAICS 23), annual payroll, in thousands of dollars, 843,284.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Construction' (NAICS 23), nómina anual, en miles de dólares, 843,284."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Construction'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Construction'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_23_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Construction (Economic Census)",
+    "es": "Nómina anual: Construcción (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_23",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 450349000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 450349000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Construction (NAICS 23), annual payroll, in thousands of dollars, 450,349.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Construction' (NAICS 23), nómina anual, en miles de dólares, 450,349."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Construction'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Construction'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_31_33_72_2022",
    "topic": "economy",
    "label": {
@@ -29057,6 +29243,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_31_33_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Manufacturing (Economic Census)",
+    "es": "Nómina anual: Manufactura (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_31_33",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 3347077000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 3347077000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Manufacturing (NAICS 31-33), annual payroll, in thousands of dollars, 3,347,077.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Manufacturing' (NAICS 31-33), nómina anual, en miles de dólares, 3,347,077."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Manufacturing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Manufacturing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_31_33_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Manufacturing (Economic Census)",
+    "es": "Nómina anual: Manufactura (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_31_33",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 2854815000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 2854815000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Manufacturing (NAICS 31-33), annual payroll, in thousands of dollars, 2,854,815.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Manufacturing' (NAICS 31-33), nómina anual, en miles de dólares, 2,854,815."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Manufacturing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Manufacturing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_42_72_2022",
@@ -29245,6 +29493,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_42_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Wholesale trade (Economic Census)",
+    "es": "Nómina anual: Comercio al por mayor (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_42",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 1375942000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1375942000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Wholesale trade (NAICS 42), annual payroll, in thousands of dollars, 1,375,942.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Wholesale trade' (NAICS 42), nómina anual, en miles de dólares, 1,375,942."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Wholesale trade'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Wholesale trade'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_42_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Wholesale trade (Economic Census)",
+    "es": "Nómina anual: Comercio al por mayor (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_42",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 1114254000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1114254000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Wholesale trade (NAICS 42), annual payroll, in thousands of dollars, 1,114,254.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Wholesale trade' (NAICS 42), nómina anual, en miles de dólares, 1,114,254."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Wholesale trade'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Wholesale trade'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_44_45_72_2022",
    "topic": "economy",
    "label": {
@@ -29429,6 +29739,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_44_45_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Retail trade (Economic Census)",
+    "es": "Nómina anual: Comercio al por menor (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_44_45",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 3081338000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 3081338000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Retail trade (NAICS 44-45), annual payroll, in thousands of dollars, 3,081,338.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Retail trade' (NAICS 44-45), nómina anual, en miles de dólares, 3,081,338."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Retail trade'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Retail trade'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_44_45_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Retail trade (Economic Census)",
+    "es": "Nómina anual: Comercio al por menor (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_44_45",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 2368082000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 2368082000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Retail trade (NAICS 44-45), annual payroll, in thousands of dollars, 2,368,082.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Retail trade' (NAICS 44-45), nómina anual, en miles de dólares, 2,368,082."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Retail trade'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Retail trade'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_48_49_72_2022",
@@ -29617,6 +29989,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_48_49_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Transportation and warehousing (Economic Census)",
+    "es": "Nómina anual: Transportación y almacenamiento (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_48_49",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 599627000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 599627000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Transportation and warehousing (NAICS 48-49), annual payroll, in thousands of dollars, 599,627.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Transportation and warehousing' (NAICS 48-49), nómina anual, en miles de dólares, 599,627."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Transportation and warehousing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Transportation and warehousing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_48_49_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Transportation and warehousing (Economic Census)",
+    "es": "Nómina anual: Transportación y almacenamiento (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_48_49",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 424650000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 424650000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Transportation and warehousing (NAICS 48-49), annual payroll, in thousands of dollars, 424,650.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Transportation and warehousing' (NAICS 48-49), nómina anual, en miles de dólares, 424,650."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Transportation and warehousing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Transportation and warehousing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_51_72_2022",
    "topic": "economy",
    "label": {
@@ -29801,6 +30235,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_51_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Information (Economic Census)",
+    "es": "Nómina anual: Información (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_51",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 865925000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 865925000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Information (NAICS 51), annual payroll, in thousands of dollars, 865,925.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Information' (NAICS 51), nómina anual, en miles de dólares, 865,925."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Information'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Information'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_51_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Information (Economic Census)",
+    "es": "Nómina anual: Información (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_51",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 841980000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 841980000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Information (NAICS 51), annual payroll, in thousands of dollars, 841,980.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Information' (NAICS 51), nómina anual, en miles de dólares, 841,980."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Information'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Information'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_52_72_2022",
@@ -29989,6 +30485,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_52_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Finance and insurance (Economic Census)",
+    "es": "Nómina anual: Finanzas y seguros (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_52",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 2035115000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 2035115000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Finance and insurance (NAICS 52), annual payroll, in thousands of dollars, 2,035,115.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Finance and insurance' (NAICS 52), nómina anual, en miles de dólares, 2,035,115."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Finance and insurance'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Finance and insurance'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_52_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Finance and insurance (Economic Census)",
+    "es": "Nómina anual: Finanzas y seguros (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_52",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 1444679000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1444679000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Finance and insurance (NAICS 52), annual payroll, in thousands of dollars, 1,444,679.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Finance and insurance' (NAICS 52), nómina anual, en miles de dólares, 1,444,679."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Finance and insurance'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Finance and insurance'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_53_72_2022",
    "topic": "economy",
    "label": {
@@ -30173,6 +30731,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_53_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Real estate and rental and leasing (Economic Census)",
+    "es": "Nómina anual: Bienes raíces, alquiler y arrendamiento (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_53",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 362689000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 362689000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Real estate and rental and leasing (NAICS 53), annual payroll, in thousands of dollars, 362,689.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Real estate and rental and leasing' (NAICS 53), nómina anual, en miles de dólares, 362,689."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Real estate and rental and leasing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Real estate and rental and leasing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_53_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Real estate and rental and leasing (Economic Census)",
+    "es": "Nómina anual: Bienes raíces, alquiler y arrendamiento (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_53",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 322424000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 322424000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Real estate and rental and leasing (NAICS 53), annual payroll, in thousands of dollars, 322,424.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Real estate and rental and leasing' (NAICS 53), nómina anual, en miles de dólares, 322,424."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Real estate and rental and leasing'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Real estate and rental and leasing'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_54_72_2022",
@@ -30361,6 +30981,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_54_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Professional, scientific and technical services (Economic Census)",
+    "es": "Nómina anual: Servicios profesionales, científicos y técnicos (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_54",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 1792787000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1792787000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Professional, scientific, and technical services (NAICS 54), annual payroll, in thousands of dollars, 1,792,787.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Professional, scientific, and technical services' (NAICS 54), nómina anual, en miles de dólares, 1,792,787."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Professional, scientific, and technical services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Professional, scientific, and technical services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_54_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Professional, scientific and technical services (Economic Census)",
+    "es": "Nómina anual: Servicios profesionales, científicos y técnicos (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_54",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 1231711000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1231711000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Professional, scientific, and technical services (NAICS 54), annual payroll, in thousands of dollars, 1,231,711.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Professional, scientific, and technical services' (NAICS 54), nómina anual, en miles de dólares, 1,231,711."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Professional, scientific, and technical services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Professional, scientific, and technical services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_55_72_2022",
    "topic": "economy",
    "label": {
@@ -30545,6 +31227,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_55_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Management of companies (Economic Census)",
+    "es": "Nómina anual: Gerencia de compañías (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_55",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 501653000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 501653000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Management of companies and enterprises (NAICS 55), annual payroll, in thousands of dollars, 501,653.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Management of companies and enterprises' (NAICS 55), nómina anual, en miles de dólares, 501,653."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Management of companies and enterprises'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Management of companies and enterprises'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_55_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Management of companies (Economic Census)",
+    "es": "Nómina anual: Gerencia de compañías (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_55",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 342976000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 342976000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Management of companies and enterprises (NAICS 55), annual payroll, in thousands of dollars, 342,976.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Management of companies and enterprises' (NAICS 55), nómina anual, en miles de dólares, 342,976."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Management of companies and enterprises'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Management of companies and enterprises'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_56_72_2022",
@@ -30733,6 +31477,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_56_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Administrative, support and waste services (Economic Census)",
+    "es": "Nómina anual: Servicios administrativos, de apoyo y de manejo de desperdicios (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_56",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 1668074000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1668074000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Administrative and support and waste management and remediation services (NAICS 56), annual payroll, in thousands of dollars, 1,668,074.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Administrative and support and waste management and remediation services' (NAICS 56), nómina anual, en miles de dólares, 1,668,074."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Administrative and support and waste management and remediation services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Administrative and support and waste management and remediation services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_56_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Administrative, support and waste services (Economic Census)",
+    "es": "Nómina anual: Servicios administrativos, de apoyo y de manejo de desperdicios (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_56",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 1445280000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1445280000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Administrative and support and waste management and remediation services (NAICS 56), annual payroll, in thousands of dollars, 1,445,280.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Administrative and support and waste management and remediation services' (NAICS 56), nómina anual, en miles de dólares, 1,445,280."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Administrative and support and waste management and remediation services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Administrative and support and waste management and remediation services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_61_72_2022",
    "topic": "economy",
    "label": {
@@ -30917,6 +31723,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_61_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Educational services (Economic Census)",
+    "es": "Nómina anual: Servicios educativos (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_61",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 195020000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 195020000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Educational services (NAICS 61), annual payroll, in thousands of dollars, 195,020.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Educational services' (NAICS 61), nómina anual, en miles de dólares, 195,020."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Educational services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Educational services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_61_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Educational services (Economic Census)",
+    "es": "Nómina anual: Servicios educativos (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_61",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 149688000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 149688000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Educational services (NAICS 61), annual payroll, in thousands of dollars, 149,688.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Educational services' (NAICS 61), nómina anual, en miles de dólares, 149,688."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Educational services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Educational services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_62_72_2022",
@@ -31105,6 +31973,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_62_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Health care and social assistance (Economic Census)",
+    "es": "Nómina anual: Cuidado de la salud y asistencia social (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_62",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 2691556000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 2691556000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Health care and social assistance (NAICS 62), annual payroll, in thousands of dollars, 2,691,556.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Health care and social assistance' (NAICS 62), nómina anual, en miles de dólares, 2,691,556."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Health care and social assistance'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Health care and social assistance'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_62_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Health care and social assistance (Economic Census)",
+    "es": "Nómina anual: Cuidado de la salud y asistencia social (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_62",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 2085097000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 2085097000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Health care and social assistance (NAICS 62), annual payroll, in thousands of dollars, 2,085,097.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Health care and social assistance' (NAICS 62), nómina anual, en miles de dólares, 2,085,097."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Health care and social assistance'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Health care and social assistance'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_71_72_2022",
    "topic": "economy",
    "label": {
@@ -31289,6 +32219,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_71_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Arts, entertainment and recreation (Economic Census)",
+    "es": "Nómina anual: Artes, entretenimiento y recreación (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_71",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 104234000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 104234000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Arts, entertainment, and recreation (NAICS 71), annual payroll, in thousands of dollars, 104,234.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Arts, entertainment, and recreation' (NAICS 71), nómina anual, en miles de dólares, 104,234."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Arts, entertainment, and recreation'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Arts, entertainment, and recreation'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_71_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Arts, entertainment and recreation (Economic Census)",
+    "es": "Nómina anual: Artes, entretenimiento y recreación (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_71",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 67179000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 67179000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Arts, entertainment, and recreation (NAICS 71), annual payroll, in thousands of dollars, 67,179.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Arts, entertainment, and recreation' (NAICS 71), nómina anual, en miles de dólares, 67,179."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Arts, entertainment, and recreation'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Arts, entertainment, and recreation'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "ecn_estab_72_72_2022",
@@ -31477,6 +32469,68 @@
    "read": "2026-12-15"
   },
   {
+   "id": "ecn_pay_72_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Accommodation and food services (Economic Census)",
+    "es": "Nómina anual: Alojamiento y servicios de comida (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_72",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 1362642000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1362642000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Accommodation and food services (NAICS 72), annual payroll, in thousands of dollars, 1,362,642.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Accommodation and food services' (NAICS 72), nómina anual, en miles de dólares, 1,362,642."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Accommodation and food services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Accommodation and food services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_72_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Accommodation and food services (Economic Census)",
+    "es": "Nómina anual: Alojamiento y servicios de comida (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_72",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 1084616000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 1084616000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Accommodation and food services (NAICS 72), annual payroll, in thousands of dollars, 1,084,616.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Accommodation and food services' (NAICS 72), nómina anual, en miles de dólares, 1,084,616."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Accommodation and food services'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Accommodation and food services'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
    "id": "ecn_estab_81_72_2022",
    "topic": "economy",
    "label": {
@@ -31661,6 +32715,68 @@
     }
    },
    "read": "2026-12-15"
+  },
+  {
+   "id": "ecn_pay_81_72_2022",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Other services (except public administration) (Economic Census)",
+    "es": "Nómina anual: Otros servicios (excepto administración pública) (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_81",
+   "place": "Puerto Rico",
+   "year": 2022,
+   "value": 339094000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 339094000,
+   "ok": true,
+   "says": {
+    "en": "2022 Economic Census of Island Areas, table IA2200BASIC01, read 2026-12-21: Puerto Rico, Other services (except public administration) (NAICS 81), annual payroll, in thousands of dollars, 339,094.",
+    "es": "Censo Económico de las Áreas Insulares de 2022, tabla IA2200BASIC01, leído el 2026-12-21: Puerto Rico, 'Other services (except public administration)' (NAICS 81), nómina anual, en miles de dólares, 339,094."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2022 Economic Census of Island Areas, table IA2200BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2022.IA2200BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Other services (except public administration)'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Other services (except public administration)'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
+  },
+  {
+   "id": "ecn_pay_81_72_2017",
+   "topic": "economy",
+   "label": {
+    "en": "Annual payroll: Other services (except public administration) (Economic Census)",
+    "es": "Nómina anual: Otros servicios (excepto administración pública) (Censo Económico)"
+   },
+   "doc": "econ_census.ecn_pay_81",
+   "place": "Puerto Rico",
+   "year": 2017,
+   "value": 250707000,
+   "tol": {
+    "abs": 0
+   },
+   "unit": "$",
+   "published": 250707000,
+   "ok": true,
+   "says": {
+    "en": "2017 Economic Census of Island Areas, table IA1700BASIC01, read 2026-12-21: Puerto Rico, Other services (except public administration) (NAICS 81), annual payroll, in thousands of dollars, 250,707.",
+    "es": "Censo Económico de las Áreas Insulares de 2017, tabla IA1700BASIC01, leído el 2026-12-21: Puerto Rico, 'Other services (except public administration)' (NAICS 81), nómina anual, en miles de dólares, 250,707."
+   },
+   "source": {
+    "name": "U.S. Census Bureau, 2017 Economic Census of Island Areas, table IA1700BASIC01",
+    "url": "https://data.census.gov/table/ISLANDAREAS2017.IA1700BASIC01",
+    "where": {
+     "en": "row Puerto Rico, 'Other services (except public administration)'; column 'Annual payroll ($1,000)'",
+     "es": "fila Puerto Rico, 'Other services (except public administration)'; columna 'Annual payroll ($1,000)'"
+    }
+   },
+   "read": "2026-12-21"
   },
   {
    "id": "pep_age0to4_72127_2015",

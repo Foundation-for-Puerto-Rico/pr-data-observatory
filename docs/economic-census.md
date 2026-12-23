@@ -15,13 +15,14 @@ Added 2026-12-09 (2022, all sectors). On 2026-12-14 the 2017 census and the 18 s
 
 All are the row "Total for all sectors" of each municipio and of Puerto Rico.
 
-**Each sector**, 2017 and 2022, in `site/data/econ_census_series.json`, group "Jobs and employers · Economic Census by sector": 54 series, three for each of the 18 sectors.
+**Each sector**, 2017 and 2022, in `site/data/econ_census_series.json`, group "Jobs and employers · Economic Census by sector": 72 series, four for each of the 18 sectors.
 
 | Key | What it is |
 |---|---|
 | `ecn_estab_<sector>` | Establishments with paid employees in the sector |
 | `ecn_emp_<sector>` | Their paid employees in the pay period that includes March 12 |
 | `ecn_sales_<sector>` | Their sales, value of shipments or revenue, in dollars of the census year |
+| `ecn_pay_<sector>` | Their annual payroll (wages, salaries, bonuses and paid leave before deductions), in dollars of the census year |
 
 `<sector>` is the NAICS sector code, with an underscore where the code has a dash: `23`, `31_33`, `44_45`, `48_49`, `72`.
 
@@ -87,10 +88,30 @@ The Bureau protects single businesses by adding statistical noise to dollar and 
 - The year 2017 includes the months after Hurricanes Irma and María (September 2017).
 - Dollars are those of each census year, not adjusted for inflation.
 
+## Subsectors (three digits)
+
+Added 2026-12-22. `site/data/econ_census_industries.json`, built by `econ_census_industries.py` from the same two files. It is a table for download (Data page), not map series: there are 89 subsector codes, and a municipio has a row for 27 of them on average.
+
+For each municipio and Puerto Rico, and each census year, `rows[geoid][year]` lists the subsectors with a published row. Each is a list in the order of `columns`: the code, establishments, employees, sales, payroll, and the figures of the row that carry the high noise flag (J). `industries` gives each code's sector, its title in each year, and the years it is in.
+
+| | 2017 | 2022 |
+|---|---|---|
+| Subsector codes | 81 | 76 |
+| Rows of municipios | 2,016 | 2,111 |
+| Rows with a figure held back (flag S) | 177 | 0 |
+
+How to read it:
+
+- **A subsector that is not listed has no published row. It is not zero.**
+- **A null is a figure the Bureau held back** (2017, flag S). The count of establishments is still given.
+- **21 codes are in only one year** (`notes.only_one_year`). NAICS 2022 renumbered subsectors of retail trade (442 to 454 became 449 to 459) and information (511 and 515 became 513 and 516). They are not industries that appeared or disappeared. A retail code that is in both years may also cover a somewhat different set of stores in each; compare retail at the sector level (44-45).
+- Puerto Rico's row is the Bureau's own figure, not a sum of the municipios.
+- The build stops when the subsectors of a sector have more establishments in a municipio than the sector itself.
+
 ## Not built yet
 
-- Payroll by sector.
-- The industries below the sector (three to five digits of NAICS). The files hold them.
+- The industries below the subsector (four and five digits of NAICS). The files hold them: 2,820 and 3,087 rows of municipios in 2017, 3,194 and 3,480 in 2022.
+- A view of the subsectors on the profile or the map.
 
 ## Tests
 

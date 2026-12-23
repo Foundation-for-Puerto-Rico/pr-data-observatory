@@ -86,3 +86,72 @@ test('what drains here: the walk upstream follows dn and the minor branches (via
   const at = S.locate(fc.features.map(x => x.geometry));
   assert.strictEqual(at(-65.0, 18.0), -1, 'the sea is in no catchment');
 });
+
+test('elevation tint skips sea and uses the five legend bands', () => {
+  const { paintElevation } = load();
+  let pixels;
+  paintElevation({ createImageData: () => ({data: new Uint8ClampedArray(32)}), putImageData: image => { pixels = image.data; } },
+    [-1, 0, 99, 100, 300, 600, 900, 1338]);
+  assert.deepStrictEqual(Array.from(pixels.filter((_, i) => i % 4 === 0)), [0,0,22,120,237,212,137,137]);
+  assert.equal(pixels[7], 0);
+  assert.equal(pixels[11], 145);
+});
+
+test('elevation reads the displayed tile at the requested zoom and ignores missing or ocean pixels', () => {
+  const { sampleElevation } = load();
+  const samples = new Float32Array(65536);
+  samples[256] = 421.8;
+  const layer = { _tiles: { '2:3:15': { el: { samples } } } };
+  const point = { x: 512.3, y: 769.5 };
+  assert.equal(sampleElevation(layer, point, 15), 422);
+  assert.equal(sampleElevation(layer, point, 14), null);
+  assert.equal(sampleElevation(layer, {x:511.9,y:769}, 15), null);
+  assert.equal(sampleElevation(layer, {x:512,y:768}, 15), null);
+});
+
+test('contour legend keeps the tint on zoom and clicks use native zoom above 15', () => {
+  const ui = { '#contourLegend': { insertAdjacentHTML(_, html) { this.innerHTML += html; } },
+    '#elevationTint': {}, '#elevationScale': {} };
+  const pane = { style: {} };
+  let draws = 0, zoom = 10;
+  const map = { createPane() {}, getPane: () => pane, getZoom: () => zoom, hasLayer: () => true,
+    project(ll, z) { assert.equal(z, 15); return {x:0, y:0}; } };
+  const ctx = { map, L: {GridLayer:{extend: o => o}}, $: id => ui[id], esc: s => s, T: s => s,
+    layer: {redraw() { draws++; }, _tiles: {'0:0:15': {el: {samples:[132.5]}}}} };
+  ctx.window = ctx;
+  vm.runInNewContext(read('js/terrain.js') + '\ncontourLayer = layer; contourLegend();', ctx);
+  ui['#elevationTint'].onchange({target:{checked:true}});
+  assert.equal(draws, 1);
+  assert.equal(ui['#elevationScale'].hidden, false);
+  zoom = 18;
+  ctx.contourLegend();
+  assert.match(ui['#contourLegend'].innerHTML, /id="elevationTint" checked/);
+  assert.match(ctx.elevationAt({})[0], /133 m/);
+  zoom = 8;
+  assert.equal(ctx.elevationAt({}).length, 0);
+});
+
+test('low spots: the pop-up finds the small one inside a large one, leaves holes out, and gives a sinkhole no runoff figure', () => {
+  const sq = (x, y, s) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s], [x, y]];
+  const data = { min_depth_m: 0.3, features: [
+    { properties: { d: 4, a: 9000, v: 100, mm: 40 }, geometry: { type: 'Polygon', coordinates: [sq(0, 0, 10), sq(6, 6, 2)] } },
+    { properties: { d: 9.5, a: 1000, v: 50, k: 1 }, geometry: { type: 'MultiPolygon', coordinates: [[sq(1, 1, 1)], [sq(20, 20, 1)]] } }] };
+  const ui = { '#lowLegend': {}, '#lowProp': { focus() {} } }, pane = { style: {} };
+  let painted = 0;
+  const ctx = { map: { createPane() {}, getPane: () => pane }, L: { GridLayer: { extend: o => o } }, $: id => ui[id], esc: s => s, fmt: (v, n) => Number(v).toFixed(n),
+    T: (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]), data, layer: { setStyle() { painted++; } } };
+  ctx.window = ctx;
+  vm.runInNewContext(read('js/terrain.js') + '\nlowData = data; lowLayer = layer; lowLegend(); this.color = lowColor;', ctx);
+  assert.match(ctx.lowAt({ lng: 5, lat: 5 })[0], /4\.0 m.*about 40 mm/);
+  const sink = ctx.lowAt({ lng: 1.5, lat: 1.5 })[0];
+  assert.match(sink, /Sinkhole \(checked by USGS\).*9\.5 m/);
+  assert.doesNotMatch(sink, / mm/);
+  assert.equal(ctx.lowAt({ lng: 7, lat: 7 }).length, 0, 'a hole');
+  assert.equal(ctx.lowAt({ lng: 15, lat: 15 }).length, 0);
+  assert.match(ui['#lowLegend'].innerHTML, /0\.3 m to 1 m.*5 m or more/s);
+  assert.notEqual(ctx.color({ d: 4, mm: 40 }), ctx.color({ d: 9.5, k: 1 }));
+  ui['#lowProp'].value = 'mm'; ui['#lowProp'].onchange();
+  assert.equal(painted, 1);
+  assert.match(ui['#lowLegend'].innerHTML, /Less than 10 mm.*150 mm or more.*No figure/s);
+  assert.equal(ctx.color({ d: 4, mm: 4 }), '#5E1FA0', 'fills with the least: the darkest');
+});

@@ -1,0 +1,342 @@
+{
+ "about": "What a person adds to the extracted rows of the Toa Alta plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Convocar al comité del plan de mitigación",
+   "en": "Convene the mitigation plan committee"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación en los planes de emergencia",
+   "en": "Build the mitigation plan into the emergency plans"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Políticas de uso del suelo para desarrollar en lugares seguros",
+   "en": "Land-use policies to build in safe places"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Políticas de mitigación en áreas ya expuestas a peligros",
+   "en": "Mitigation policies for areas already exposed to hazards"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Adquirir un sistema de información geográfica",
+   "en": "Acquire a geographic information system"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Reglamentar la construcción en zonas de licuación sísmica",
+   "en": "Regulate building in seismic liquefaction zones"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Escuelas sismo-resistentes",
+   "en": "Earthquake-resistant schools"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Inventario digital de instalaciones críticas a reforzar",
+   "en": "Digital inventory of critical facilities to retrofit"
+  },
+  "P-9": {
+   "type": "action",
+   "es": "Inventario digital de viviendas a reforzar",
+   "en": "Digital inventory of homes to retrofit"
+  },
+  "P-10": {
+   "type": "action",
+   "es": "Mitigación no estructural en instalaciones críticas nuevas",
+   "en": "Non-structural mitigation in new critical facilities"
+  },
+  "P-11": {
+   "type": "program",
+   "es": "Programa de mitigación no estructural contra terremotos",
+   "en": "Non-structural earthquake mitigation program"
+  },
+  "P-12": {
+   "type": "action",
+   "es": "Nuevas edificaciones conforme a los códigos de construcción",
+   "en": "New buildings to meet building codes"
+  },
+  "P-13": {
+   "type": "action",
+   "es": "Inventario digital de estructuras vulnerables a vientos",
+   "en": "Digital inventory of buildings vulnerable to wind"
+  },
+  "P-14": {
+   "type": "action",
+   "es": "Renovar el centro urbano junto a la AEE",
+   "en": "Renew the town center with the power authority"
+  },
+  "P-15": {
+   "type": "action",
+   "es": "Controlar inundaciones y erosión mediante el plan territorial",
+   "en": "Control flooding and erosion through the land-use plan"
+  },
+  "P-16": {
+   "type": "action",
+   "es": "Vigilar el uso del suelo en zonas inundables",
+   "en": "Monitor land use in flood zones"
+  },
+  "P-17": {
+   "type": "action",
+   "es": "Ordenanza de multas por obstruir cuerpos de agua",
+   "en": "Ordinance fining those who block waterways"
+  },
+  "P-18": {
+   "type": "action",
+   "es": "Mapas georreferenciados de zonas de riesgo",
+   "en": "Georeferenced hazard maps"
+  },
+  "P-19": {
+   "type": "action",
+   "es": "Promover el seguro contra inundaciones (NFIP)",
+   "en": "Promote flood insurance (NFIP)"
+  },
+  "P-20": {
+   "type": "action",
+   "es": "Solicitar entrar al Community Rating System del NFIP",
+   "en": "Apply to join the NFIP Community Rating System"
+  },
+  "P-21": {
+   "type": "action",
+   "es": "Ordenanza para moratorias de reconstrucción tras un desastre",
+   "en": "Ordinance for rebuilding moratoriums after a disaster"
+  },
+  "P-22": {
+   "type": "action",
+   "es": "Vivienda permanente para familias antes de las moratorias",
+   "en": "Permanent housing for families before moratoriums"
+  },
+  "P-23": {
+   "type": "action",
+   "es": "Regular la construcción en zonas de deslizamiento",
+   "en": "Regulate building in landslide zones"
+  },
+  "P-24": {
+   "type": "action",
+   "es": "Inventario de estructuras en lugares propensos a deslizamientos",
+   "en": "Inventory of buildings in landslide-prone places"
+  },
+  "P-25": {
+   "type": "action",
+   "es": "Estudio geológico de deslizamientos y erosión de laderas",
+   "en": "Geologic study of landslides and slope erosion"
+  },
+  "P-26": {
+   "type": "action",
+   "es": "Evaluar alternativas donde los deslizamientos han causado daños",
+   "en": "Assess options where landslides have caused damage"
+  },
+  "P-27": {
+   "type": "action",
+   "es": "Planes de contingencia para sequía",
+   "en": "Drought contingency plans"
+  },
+  "P-28": {
+   "type": "action",
+   "es": "Planificar el manejo de escombros de desastres",
+   "en": "Plan disaster debris management"
+  },
+  "P-29": {
+   "type": "action",
+   "es": "Actualizar el plan de desalojo de la represa La Plata",
+   "en": "Update the La Plata dam evacuation plan"
+  },
+  "P-30": {
+   "type": "action",
+   "es": "Reducir daños por una rotura de la represa La Plata",
+   "en": "Reduce damage from a La Plata dam failure"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Tormenteras en instalaciones críticas",
+   "en": "Storm shutters for critical facilities"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Plan de manejo de la cuenca del Río La Plata",
+   "en": "Watershed plan for the La Plata River"
+  },
+  "PRN-2": {
+   "type": "action",
+   "es": "Ampliar las áreas naturales protegidas",
+   "en": "Expand protected natural areas"
+  },
+  "PRN-3": {
+   "type": "action",
+   "es": "Proteger las fuentes de agua superficial y subterránea",
+   "en": "Protect surface and groundwater supplies"
+  },
+  "PRN-4": {
+   "type": "action",
+   "es": "Ampliar el acceso a fuentes de agua",
+   "en": "Widen access to water sources"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Estudio de suelo y anclaje en una carretera que da acceso a 885 personas",
+   "en": "Soil study and anchoring on a road serving 885 people"
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Estudio de suelo y estabilizar una carretera de acceso comunitario",
+   "en": "Soil study and stabilizing a community access road"
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Reconstruir y elevar un puente vado",
+   "en": "Rebuild and raise a ford bridge"
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Estudio de control de inundaciones en El Madril (Bo. Piñas)",
+   "en": "Flood control study in El Madril (Piñas)",
+   "barrios": [
+    "Piñas"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Evaluar el puente Los Cocos (PR-824)",
+   "en": "Assess the Los Cocos bridge (PR-824)"
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Estudio de inundaciones del Río Bucarabones sobre un puente",
+   "en": "Study of Bucarabones River flooding over a bridge",
+   "barrios": [
+    "Mucarabones"
+   ]
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Estudio de inundaciones de las quebradas del Río Bucarabones",
+   "en": "Study of flooding from Bucarabones River tributaries",
+   "barrios": [
+    "Ortíz"
+   ]
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Estudio de drenaje en la carretera PR-861",
+   "en": "Drainage study on road PR-861"
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Control de inundaciones de la quebrada de Galateo sobre cinco puentes",
+   "en": "Flood control on the Galateo stream at five bridges",
+   "barrios": [
+    "Galateo"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Acelerar la compra de terrenos para obras de control de inundaciones",
+   "en": "Speed up land purchases for flood control works"
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Reparar la infraestructura del relleno sanitario",
+   "en": "Repair the landfill infrastructure"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Instalar el sistema de alerta IPAWS",
+   "en": "Install the IPAWS alert system"
+  },
+  "SE-2": {
+   "type": "action",
+   "es": "Generador para el Senior Center",
+   "en": "Generator for the senior center"
+  },
+  "SE-3": {
+   "type": "action",
+   "es": "Generador para la Cancha Laura Dávila",
+   "en": "Generator for the Laura Dávila court"
+  },
+  "SE-4": {
+   "type": "action",
+   "es": "Energía solar para la Casa Alcaldía",
+   "en": "Solar power for city hall"
+  },
+  "SE-5": {
+   "type": "action",
+   "es": "Energía solar para el edificio de OMMEAD",
+   "en": "Solar power for the emergency management office"
+  },
+  "SE-6": {
+   "type": "action",
+   "es": "Energía solar para la Policía Municipal",
+   "en": "Solar power for the municipal police station"
+  },
+  "SE-7": {
+   "type": "action",
+   "es": "Energía solar para la Cancha Lauro Dávila",
+   "en": "Solar power for the Lauro Dávila court"
+  },
+  "SE-8": {
+   "type": "action",
+   "es": "Energía solar para el Senior Center",
+   "en": "Solar power for the senior center"
+  },
+  "SE-9": {
+   "type": "action",
+   "es": "Reforzar la Cancha Laura Dávila como cuarto seguro",
+   "en": "Retrofit the Laura Dávila court as a safe room"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Portal educativo en Internet sobre mitigación",
+   "en": "Online education portal on mitigation"
+  },
+  "ECP-2": {
+   "type": "action",
+   "es": "Material educativo para compradores y arrendatarios",
+   "en": "Education material for buyers and renters"
+  },
+  "ECP-3": {
+   "type": "action",
+   "es": "Reuniones en comunidades muy vulnerables y comités de acción",
+   "en": "Meetings in highly vulnerable communities and action committees"
+  },
+  "ECP-4": {
+   "type": "action",
+   "es": "Charlas sobre el riesgo de huracanes",
+   "en": "Talks on hurricane risk"
+  },
+  "ECP-5": {
+   "type": "action",
+   "es": "Educar sobre cómo impermeabilizar estructuras",
+   "en": "Teach how to floodproof buildings"
+  },
+  "ECP-6": {
+   "type": "action",
+   "es": "Educar sobre inundaciones del Río La Plata",
+   "en": "Teach about La Plata River flooding"
+  },
+  "ECP-7": {
+   "type": "program",
+   "es": "Programa educativo sobre lugares propensos a deslizamientos",
+   "en": "Education program on landslide-prone places"
+  },
+  "ECP-8": {
+   "type": "action",
+   "es": "Charlas sobre qué hacer en caso de sequía",
+   "en": "Talks on what to do in a drought"
+  },
+  "ECP-9": {
+   "type": "action",
+   "es": "Capacitar para manejar desechos después de un desastre",
+   "en": "Training on waste management after a disaster"
+  },
+  "ECP-10": {
+   "type": "action",
+   "es": "Educación pública sobre manejo sostenible de desechos",
+   "en": "Public education on sustainable waste management"
+  }
+ }
+}

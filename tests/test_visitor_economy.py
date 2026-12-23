@@ -140,6 +140,24 @@ class Shaping(unittest.TestCase):
         with self.assertRaises(ValueError):
             V.check(out)
 
+    def test_check_refuses_an_east_study_that_does_not_add_up(self):
+        out = V.build(fake)
+        V.check(out)
+        nights = {"HOTEL_END": 50, "STR": 50, "DAY": 30, "TOTAL": 100}
+        out["region"]["values"]["2026"]["total_unique_visitor_nights"] = nights
+        V.check(out)   # the days of day visitors are not in the total of nights
+        nights["STR"] = 90
+        with self.assertRaisesRegex(ValueError, "East study 2026"):
+            V.check(out)
+
+    def test_check_refuses_jobs_from_another_run_of_the_island(self):
+        out = V.build(fake)
+        out["jobs"]["summary"]["spend"] = [1000, 1100]
+        V.check(out)
+        out["jobs"]["summary"]["spend"] = [1000, 1200]
+        with self.assertRaisesRegex(ValueError, "another run"):
+            V.check(out)
+
     def test_check_refuses_parts_that_do_not_add_up(self):
         out = V.build(fake)
         out["annual"]["values"]["2026"]["visitor_spend_total"]["STR"] = 1
@@ -280,6 +298,23 @@ class Limits(unittest.TestCase):
             read = V.make_reader()
         with self.assertRaises(ValueError):
             read("fact_hotel_rates_raw")
+
+    def test_the_service_principal_asks_for_the_model_not_the_workspace(self):
+        import io, urllib.error
+        env = {"FABRIC_WORKSPACE_ID": "w", "FABRIC_DATASET_ID": "d", "FABRIC_DATASET_AIR_ID": "a"}
+        asked = []
+
+        def refuse(req, timeout=None):
+            asked.append(req.full_url)
+            raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b'{"error": {"code": "PowerBIEntityNotFound", "message": "private"}}'))
+        with mock.patch.dict(os.environ, env, clear=True), mock.patch.object(V, "_token", return_value="t"), mock.patch("urllib.request.urlopen", refuse):
+            read = V.make_reader()
+            for table in ("lodging_model_yoy", "air_arrivals"):
+                with self.assertRaises(V.Unreachable) as e:
+                    read(table)
+                self.assertIn("HTTP Error 404: Not Found (PowerBIEntityNotFound)", str(e.exception), "the log names Fabric's error code")
+                self.assertNotIn("private", str(e.exception), "and nothing else of the answer")
+        self.assertEqual(asked, [V.API + "/datasets/d/executeQueries", V.API + "/datasets/a/executeQueries"], "the identity has no role in the workspace")
 
     def test_no_sign_in_keeps_the_file(self):
         before = FILE.read_bytes()

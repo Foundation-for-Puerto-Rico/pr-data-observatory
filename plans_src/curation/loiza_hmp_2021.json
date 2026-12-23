@@ -1,0 +1,578 @@
+{
+ "about": "What a person adds to the extracted rows of the Loíza plan: a short title in Spanish and English (the English is a translation; titles written by Claude (AI) from the plan's words, not yet reviewed), the kind of item, the places the plan names (barrios it names, and WCRP communities it names by name), where the text tools mix columns, a shorter quote (quote_words) or a row left out (skip), and text to leave out (a regular expression, so that this file never holds the text it removes: names of residents, house numbers and coordinates of private homes). tools/plans/extract_municipal_hmp.py merges this file with the table it reads.",
+ "redact": {
+  "PE-16": [
+   [
+    "Sucn\\. \\w+, Sucn\\. \\w+, ",
+    ""
+   ]
+  ],
+  "PE-30": [
+   [
+    "(?<=en )Sucn\\. \\w+, ",
+    ""
+   ]
+  ]
+ },
+ "items": {
+  "P-1": {
+   "type": "action",
+   "es": "Fiscalizar desarrollos en la costa",
+   "en": "Oversee development on the coast"
+  },
+  "P-2": {
+   "type": "action",
+   "es": "Profesionales al día con los códigos de construcción",
+   "en": "Keep builders up to date on building codes"
+  },
+  "P-3": {
+   "type": "action",
+   "es": "Incorporar el plan de mitigación al Plan de Ordenamiento Territorial",
+   "en": "Build the mitigation plan into the land-use plan"
+  },
+  "P-4": {
+   "type": "action",
+   "es": "Oficina de propuestas para buscar fondos",
+   "en": "Grants office to seek funding"
+  },
+  "P-5": {
+   "type": "action",
+   "es": "Participar en programas de asistencia técnica",
+   "en": "Join technical assistance programs"
+  },
+  "P-6": {
+   "type": "action",
+   "es": "Lista de activos e instalaciones críticas",
+   "en": "List of assets and critical facilities"
+  },
+  "P-7": {
+   "type": "action",
+   "es": "Estrategias según recomendaciones del DRNA y otros",
+   "en": "Strategies from DRNA and other agencies' findings"
+  },
+  "P-8": {
+   "type": "action",
+   "es": "Lista de líderes comunitarios que conocen a las personas vulnerables",
+   "en": "List of community leaders who know vulnerable residents"
+  },
+  "PP-1": {
+   "type": "action",
+   "es": "Cuarto seguro en la comisaría de la policía",
+   "en": "Safe room at the police station"
+  },
+  "PP-2": {
+   "type": "action",
+   "es": "Cuarto seguro en la Biblioteca Pública de Piñones",
+   "en": "Safe room at the Piñones public library"
+  },
+  "PP-3": {
+   "type": "action",
+   "es": "Cuarto seguro en la Escuela Carlos López Escobar",
+   "en": "Safe room at the Carlos López Escobar school"
+  },
+  "PP-4": {
+   "type": "action",
+   "es": "Cuarto seguro (LOI 1905)",
+   "en": "Safe room (LOI 1905)"
+  },
+  "PP-5": {
+   "type": "action",
+   "es": "Cuarto seguro en la Casa Alcaldía",
+   "en": "Safe room at city hall"
+  },
+  "PP-6": {
+   "type": "action",
+   "es": "Cuarto seguro en la subestación de la Policía en la PR-188",
+   "en": "Safe room at the PR-188 police substation"
+  },
+  "PP-7": {
+   "type": "action",
+   "es": "Cuarto seguro en la estación de la Policía",
+   "en": "Safe room at the police station"
+  },
+  "PP-8": {
+   "type": "action",
+   "es": "Adquirir inmuebles y demoler estructuras",
+   "en": "Buy out and demolish buildings"
+  },
+  "PP-9": {
+   "type": "action",
+   "es": "Cuarto seguro (LOI 2087)",
+   "en": "Safe room (LOI 2087)"
+  },
+  "PP-10": {
+   "type": "action",
+   "es": "Modificar una escuela con cuarto seguro",
+   "en": "Retrofit a school with a safe room"
+  },
+  "PP-11": {
+   "type": "action",
+   "es": "Mitigación no estructural en edificios municipales nuevos",
+   "en": "Non-structural mitigation in new municipal buildings"
+  },
+  "PP-12": {
+   "type": "action",
+   "es": "Estudios de vulnerabilidad del embalse Carraízo",
+   "en": "Vulnerability studies of the Carraízo reservoir"
+  },
+  "PRN-1": {
+   "type": "action",
+   "es": "Vegetación en áreas de riesgo de deslizamiento",
+   "en": "Plants in landslide risk areas"
+  },
+  "PRN-2": {
+   "skip": true,
+   "skip_note": "The text tools mix this row with the next column, so no quote of it could be checked on its page; left out until a person reads it.",
+   "type": "action",
+   "es": "Proteger manglares con infraestructura verde",
+   "en": "Protect mangroves with green infrastructure"
+  },
+  "PE-1": {
+   "type": "project",
+   "es": "Manejo pluvial al este de la Urb. Santiago",
+   "en": "Storm drainage east of Urb. Santiago",
+   "barrios": [
+    "Loíza"
+   ]
+  },
+  "PE-2": {
+   "type": "project",
+   "es": "Alcantarillado sanitario al este de la Urb. Santiago",
+   "en": "Sewer improvements east of Urb. Santiago",
+   "barrios": [
+    "Loíza"
+   ]
+  },
+  "PE-3": {
+   "type": "project",
+   "es": "Alcantarillado sanitario al sur de la PR-951",
+   "en": "Sewer improvements south of PR-951",
+   "barrios": [
+    "Canóvanas"
+   ]
+  },
+  "PE-4": {
+   "type": "project",
+   "es": "Manejo pluvial en la PR-951 y PR-187",
+   "en": "Storm drainage on PR-951 and PR-187",
+   "barrios": [
+    "Canóvanas"
+   ]
+  },
+  "PE-5": {
+   "type": "project",
+   "es": "Manejo pluvial en la PR-188 y PR-187, Villa Cañona",
+   "en": "Storm drainage at PR-188 and PR-187, Villa Cañona",
+   "barrios": [
+    "Loíza"
+   ],
+   "named": [
+    "Villa Cañona"
+   ]
+  },
+  "PE-6": {
+   "type": "project",
+   "es": "Manejo pluvial en la PR-188, Jardines de Loíza",
+   "en": "Storm drainage on PR-188, Jardines de Loíza",
+   "barrios": [
+    "Loíza"
+   ]
+  },
+  "PE-7": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras en el puente Herrera",
+   "en": "Storm drainage and sidewalks at the Herrera bridge",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-8": {
+   "type": "project",
+   "es": "Manejo pluvial y cunetones en sector La Gallera",
+   "en": "Storm drainage and gutters in La Gallera",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-9": {
+   "type": "project",
+   "es": "Manejo pluvial y cunetones en el camino Los Millonarios",
+   "en": "Storm drainage and gutters on Los Millonarios road",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-10": {
+   "type": "project",
+   "es": "Manejo pluvial en Urb. Palmarena",
+   "en": "Storm drainage in Urb. Palmarena",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-11": {
+   "type": "project",
+   "es": "Manejo pluvial en Urb. Palmarena (segundo tramo)",
+   "en": "Storm drainage in Urb. Palmarena (second section)",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-12": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras en calle Las Gardenias",
+   "en": "Storm drainage and sidewalks on Las Gardenias street",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-13": {
+   "type": "project",
+   "es": "Manejo pluvial en sector Pompeya",
+   "en": "Storm drainage in Pompeya",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-14": {
+   "type": "project",
+   "es": "Manejo pluvial junto a Reparto El Cabo, comunidad El Jobo",
+   "en": "Storm drainage by Reparto El Cabo, El Jobo",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-15": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras al norte de la PR-187",
+   "en": "Storm drainage and sidewalks north of PR-187",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-16": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras al suroeste de la PR-187 (El Mamey)",
+   "en": "Storm drainage and sidewalks southwest of PR-187 (El Mamey)",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-17": {
+   "type": "project",
+   "es": "Rompeolas y aceras en Villa Cristiana y la PR-965",
+   "en": "Breakwater and sidewalks in Villa Cristiana and PR-965",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-18": {
+   "type": "project",
+   "es": "Rompeolas y aceras en el complejo deportivo de Las Carreras",
+   "en": "Breakwater and sidewalks at the Las Carreras sports complex",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-19": {
+   "type": "project",
+   "es": "Manejo pluvial en los puentes del Río Grande de Loíza",
+   "en": "Storm drainage at the Río Grande de Loíza bridges",
+   "barrios": [
+    "Loíza",
+    "Medianía Alta"
+   ]
+  },
+  "PE-20": {
+   "type": "project",
+   "es": "Rompeolas en Tocones y Colobó",
+   "en": "Breakwater in Tocones and Colobó",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-21": {
+   "type": "project",
+   "es": "Manejo pluvial en el complejo deportivo de El Ceiba",
+   "en": "Storm drainage at the El Ceiba sports complex",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-22": {
+   "type": "project",
+   "es": "Manejo pluvial junto a la Parroquia Santiago Apóstol",
+   "en": "Storm drainage by the Santiago Apóstol parish",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-23": {
+   "type": "project",
+   "es": "Manejo pluvial en Villa Colobó",
+   "en": "Storm drainage in Villa Colobó",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-24": {
+   "type": "project",
+   "es": "Manejo pluvial en Palmarejo (Loíza Sur)",
+   "en": "Storm drainage in Palmarejo (Loíza Sur)",
+   "barrios": [
+    "Canóvanas"
+   ]
+  },
+  "PE-25": {
+   "type": "project",
+   "es": "Manejo pluvial en Urb. Country View (Loíza Sur)",
+   "en": "Storm drainage in Country View (Loíza Sur)"
+  },
+  "PE-26": {
+   "type": "project",
+   "es": "Manejo pluvial y cunetones en Piñones",
+   "en": "Storm drainage and gutters in Piñones",
+   "barrios": [
+    "Torrecilla Baja"
+   ]
+  },
+  "PE-27": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras en sector La Torre",
+   "en": "Storm drainage and sidewalks in La Torre",
+   "barrios": [
+    "Torrecilla Baja"
+   ]
+  },
+  "PE-28": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras en Los Sánchez y Las Minas",
+   "en": "Storm drainage and sidewalks in Los Sánchez and Las Minas",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-29": {
+   "type": "project",
+   "es": "Manejo pluvial y aceras en Estancias del Río",
+   "en": "Storm drainage and sidewalks in Estancias del Río",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-30": {
+   "type": "project",
+   "es": "Rompeolas y aceras en sector El Richard",
+   "en": "Breakwater and sidewalks in El Richard",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-31": {
+   "type": "project",
+   "es": "Rompeolas, aceras y vía en Villa Kennedy y Santillana del Mar",
+   "en": "Breakwater, sidewalks and road in Villa Kennedy and Santillana del Mar",
+   "barrios": [
+    "Medianía Baja"
+   ]
+  },
+  "PE-32": {
+   "type": "project",
+   "es": "Rompeolas en El Richard y Villa Kennedy",
+   "en": "Breakwater in El Richard and Villa Kennedy"
+  },
+  "PE-33": {
+   "type": "project",
+   "es": "Rompeolas y aceras en Parcelas Suárez",
+   "en": "Breakwater and sidewalks in Parcelas Suárez",
+   "barrios": [
+    "Medianía Alta"
+   ]
+  },
+  "PE-34": {
+   "type": "project",
+   "es": "Elevar las carreteras PR-187 y PR-188",
+   "en": "Raise roads PR-187 and PR-188"
+  },
+  "PE-35": {
+   "type": "project",
+   "es": "Refugios de desalojo vertical",
+   "en": "Vertical evacuation shelters"
+  },
+  "PE-36": {
+   "type": "project",
+   "es": "Estudio para canalizar el Río Grande de Loíza",
+   "en": "Study to channel the Río Grande de Loíza"
+  },
+  "PE-37": {
+   "type": "project",
+   "es": "Microrredes de energía en varios sectores",
+   "en": "Energy microgrids in several sectors"
+  },
+  "PE-38": {
+   "type": "project",
+   "es": "Adquirir viviendas para demolición",
+   "en": "Buy out homes for demolition"
+  },
+  "PE-39": {
+   "type": "project",
+   "es": "Adquirir viviendas para demolición en Las Carreras, Colobó y otros",
+   "en": "Buy out homes for demolition in Las Carreras, Colobó and others"
+  },
+  "PE-40": {
+   "type": "project",
+   "es": "Ruta de evacuación PR-187 a PR-188",
+   "en": "Evacuation route PR-187 to PR-188"
+  },
+  "PE-41": {
+   "type": "project",
+   "es": "Estaciones de bombas en Villa Santos, Melilla y Miñi-Miñi",
+   "en": "Pump stations in Villa Santos, Melilla and Miñi-Miñi"
+  },
+  "PE-42": {
+   "type": "project",
+   "es": "Alcantarillado, drenaje y bombeo en Los Vizcarrondo y otros sectores",
+   "en": "Sewer, drainage and pumping in Los Vizcarrondo and other sectors"
+  },
+  "PE-43": {
+   "type": "project",
+   "es": "Mejorar el drenaje del Río Herrera",
+   "en": "Improve drainage of the Herrera River"
+  },
+  "PE-44": {
+   "type": "project",
+   "es": "Mejorar el drenaje en Los Pizarro y Honduras",
+   "en": "Improve drainage in Los Pizarro and Honduras"
+  },
+  "PE-45": {
+   "type": "project",
+   "es": "Control de erosión en la playa al norte de la PR-187",
+   "en": "Erosion control on the beach north of PR-187"
+  },
+  "PE-46": {
+   "type": "project",
+   "es": "Readaptar estructuralmente edificios existentes",
+   "en": "Structural retrofit of existing buildings"
+  },
+  "PE-47": {
+   "type": "project",
+   "es": "Proyectos de reducción del riesgo de inundación (LOI 1886)",
+   "en": "Flood risk reduction projects (LOI 1886)"
+  },
+  "PE-48": {
+   "type": "project",
+   "es": "Proyectos de reducción del riesgo de inundación (LOI 1917)",
+   "en": "Flood risk reduction projects (LOI 1917)"
+  },
+  "PE-49": {
+   "type": "project",
+   "es": "Mejoras a un puente del municipio",
+   "en": "Improvements to a municipal bridge"
+  },
+  "PE-50": {
+   "type": "project",
+   "es": "Estabilizar el suelo junto al Río Grande de Loíza",
+   "en": "Stabilize soil along the Río Grande de Loíza"
+  },
+  "PE-51": {
+   "type": "project",
+   "es": "Estabilización del suelo (LOI 1953)",
+   "en": "Soil stabilization (LOI 1953)"
+  },
+  "PE-52": {
+   "type": "project",
+   "es": "Rehabilitar el alcantarillado",
+   "en": "Rehabilitate the sewer system"
+  },
+  "PE-53": {
+   "type": "project",
+   "es": "Mejorar el sistema de bombeo",
+   "en": "Improve the pumping system"
+  },
+  "PE-54": {
+   "type": "project",
+   "es": "Drenaje en Piñones Adentro (LOI 1991)",
+   "en": "Drainage in Piñones Adentro (LOI 1991)"
+  },
+  "PE-55": {
+   "type": "project",
+   "es": "Impermeabilizar estructuras no residenciales",
+   "en": "Floodproof non-residential buildings"
+  },
+  "PE-56": {
+   "type": "project",
+   "es": "Drenaje con infraestructura verde (ruta de bicicleta)",
+   "en": "Green infrastructure drainage (bike path)"
+  },
+  "PE-57": {
+   "type": "project",
+   "es": "Drenaje en Piñones Adentro (LOI 2016)",
+   "en": "Drainage in Piñones Adentro (LOI 2016)"
+  },
+  "PE-58": {
+   "type": "project",
+   "es": "Drenaje en Miñi-Miñi",
+   "en": "Drainage in Miñi-Miñi"
+  },
+  "PE-59": {
+   "type": "project",
+   "es": "Proyectos de reducción del riesgo de inundación (LOI 2065)",
+   "en": "Flood risk reduction projects (LOI 2065)"
+  },
+  "PE-60": {
+   "type": "project",
+   "es": "Restaurar dunas",
+   "en": "Dune restoration"
+  },
+  "PE-61": {
+   "type": "project",
+   "es": "Rompeolas sumergido",
+   "en": "Submerged breakwater"
+  },
+  "PE-62": {
+   "type": "project",
+   "es": "Drenaje en La Torre y Tocones",
+   "en": "Drainage in La Torre and Tocones"
+  },
+  "PE-63": {
+   "type": "project",
+   "es": "Bombeo para drenaje en La Torre",
+   "en": "Drainage pumping in La Torre"
+  },
+  "PE-64": {
+   "type": "project",
+   "es": "Bombeo para drenaje en Tocones",
+   "en": "Drainage pumping in Tocones"
+  },
+  "PE-65": {
+   "type": "project",
+   "es": "Control de erosión costera en Villa Kennedy",
+   "en": "Coastal erosion control in Villa Kennedy"
+  },
+  "PE-66": {
+   "type": "project",
+   "es": "Evaluar la falta de alcantarillado en Sector La 23",
+   "en": "Assess the lack of sewers in Sector La 23"
+  },
+  "SE-1": {
+   "type": "action",
+   "es": "Alerta temprana y medidores de lluvia",
+   "en": "Early warning and rain gauges"
+  },
+  "ECP-1": {
+   "type": "action",
+   "es": "Currículo sobre tsunamis con la UPR Mayagüez",
+   "en": "Tsunami curriculum with UPR Mayagüez"
+  },
+  "ECP-2": {
+   "type": "program",
+   "es": "Programa educativo (LOI 2096)",
+   "en": "Education program (LOI 2096)"
+  },
+  "ECP-3": {
+   "type": "action",
+   "es": "Campañas de reciclaje",
+   "en": "Recycling campaigns"
+  }
+ }
+}

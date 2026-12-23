@@ -359,6 +359,7 @@
         "reliability",
         "labels_housing",
         "knowledge",
+        "charts",
         "chat"
       ],
       "scripts": [
@@ -372,6 +373,7 @@
         "core/legend.js",
         "icons.js",
         "core/knowledge.js",
+        "core/charts.js",
         "housing.js",
         "chatboot.js"
       ],
@@ -722,12 +724,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "women_labor",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "women_labor.js",
         "chatboot.js"
       ],
@@ -1012,12 +1016,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "public_money",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "public_money.js",
         "chatboot.js"
       ],
@@ -1063,9 +1069,11 @@
         },
         "after": {
           "scopes": [
+            "charts",
             "public_spending_after"
           ],
           "scripts": [
+            "core/charts.js",
             "public_spending_charts.js",
             "public_spending_sectors.js",
             "public_spending_recovery.js",
@@ -1197,12 +1205,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "inflation",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "inflation.js",
         "chatboot.js"
       ],
@@ -1282,12 +1292,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "reservoirs",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "reservoirs_page.js",
         "chatboot.js"
       ],
@@ -1347,12 +1359,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "energy",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "energy_page.js",
         "chatboot.js"
       ],
@@ -1375,12 +1389,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "power",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "power_reliability_page.js",
         "chatboot.js"
       ],
@@ -1557,12 +1573,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "birds",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "birds_page.js",
         "chatboot.js"
       ],
@@ -1585,12 +1603,15 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "tourism_supply",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/text.js",
+        "core/charts.js",
         "tourism_supply_page.js",
         "chatboot.js"
       ],
@@ -1797,12 +1818,14 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "health_conditions",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
         "core/units.js",
         "health_page.js",
         "health_deaths.js",
@@ -1871,6 +1894,33 @@
         "core/knowledge.js",
         "health_deaths.js",
         "ssi_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "cropsbyregion": {
+      "file": "crops-by-region.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "cropsbyregion",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2660,6 +2710,21 @@
     },
     {
       "file": "fires_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "sargassum_series.json",
       "paths": [
         "vars[].label",
         "vars[].group",

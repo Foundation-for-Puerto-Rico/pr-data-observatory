@@ -5508,6 +5508,40 @@
    "note": "Counts for the 78 municipios and Puerto Rico (the key list ends with 72) of VIIRS 375 m active fire detections on NOAA-20 that FIRMS tags as presumed vegetation fires (type 0) with nominal or high confidence: each complete year from 2019 (yearly country files, no key) and the last 12 months (area API with the FIRMS_MAP_KEY secret; near-real-time detections near a static land source left out). A detection belongs to the municipio of the barrio that holds its pixel's center. No point is published. Built by fires.py in GitHub Actions (.github/workflows/fires.yml, refresh unit fires); docs/fires.md."
   },
   {
+   "id": "sargassum_series",
+   "file": "sargassum_series.json",
+   "title": {
+    "en": "Sargassum risk on the coast by municipio: days with medium or high risk each year since July 2025, and the latest daily map (NOAA CoastWatch)",
+    "es": "Riesgo de sargazo en la costa por municipio: días con riesgo medio o alto cada año desde julio de 2025, y el mapa diario más reciente (NOAA CoastWatch)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2025,
+    "last": 2026,
+    "years_path": "years"
+   },
+   "sources": [
+    "noaa_sir",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Figures for the 78 municipios and Puerto Rico (the key list ends with 72) from NOAA's experimental Sargassum Inundation Risk, one map a day since 2025-07-01: the days in each year on which a municipio's coast has a stretch at medium or high risk, their share of the days with a map, and the share of its coast at medium or high risk on the latest map. A stretch of NOAA's coastline belongs to the municipio of the nearest barrio within about 3 km; municipios with no coast have no value. No line is published. Built by sargassum.py (refresh unit sargassum); docs/sargassum.md."
+  },
+  {
    "id": "night_heat_series",
    "file": "night_heat_series.json",
    "title": {
@@ -8197,6 +8231,35 @@
    "review": []
   },
   {
+   "id": "low_spots",
+   "file": "low_spots.geojson",
+   "title": {
+    "en": "Low spots of the ground where rain can pool, with their depth, area, volume and the runoff that fills them (USGS 3DEP lidar)",
+    "es": "Hondonadas del terreno donde puede acumularse la lluvia, con su profundidad, área, volumen y la escorrentía que las llena (lidar del USGS 3DEP)"
+   },
+   "geography": {
+    "level": "polygon",
+    "key": null
+   },
+   "domains": [
+    "hazards",
+    "environment.land"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_1m",
+    "usgs_pr_sinkholes"
+   ],
+   "tier": "large",
+   "note": "36,617 closed depressions 0.3 m deep or more and 1,000 m2 or larger, largest first: d (greatest depth, m), a (area, m2), v (volume, m3), k (1: a sinkhole in USGS's checked inventory of the northwest karst) and mm (runoff that fills it, mm; absent for sinkholes and where the land that drains to it goes beyond what was studied). 16.9 MB, 3.6 MB compressed; loaded only when the layer is switched on. Built by hand with lowspots.py (lidar-rs); docs/low-spots.md."
+  },
+  {
    "id": "watersheds",
    "file": "watersheds.geojson",
    "title": {
@@ -8823,7 +8886,7 @@
    "cadence": "monthly",
    "tier": "small",
    "published": "2026-12",
-   "note": "Section 4 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 117; docs/visitor-economy.md). A first estimate by FPR's Visitor Economy Performance model (notebook 16_ve_regions, table ve_regions_yoy): the island's figures of each lodging type split among the seven tourism regions by one measure of each region's size. Endorsed hotels follow the region's endorsed rooms and non-endorsed lodging its non-endorsed rooms; short-term rentals follow a proxy (seasonal housing units, ACS 2020-2024) and stays with family or friends another (residents, ACS 2020-2024); cruise passengers are all placed in the Metro region; day visitors between regions are not estimated. Every region uses the island's averages (length of stay, people per room, part of non-resident guests, spending per day), so the regions add up to Puerto Rico and visitor_economy.py refuses a file where they do not. The file also carries each region's part of the island by lodging type, its municipios and its outline for the page's map. No input of the model is in the file: no room count of any place."
+   "note": "Section 4 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 117; docs/visitor-economy.md). A first estimate by FPR's Visitor Economy Performance model (notebook 16_ve_regions, table ve_regions_yoy): the island's figures of each lodging type split among the seven tourism regions by one measure of each region's size. Endorsed hotels follow the region's endorsed rooms and non-endorsed lodging its non-endorsed rooms (the model has a count for 90 of the 109 places; the other 19 are left blank); short-term rentals follow a proxy (seasonal housing units, ACS 2020-2024) and stays with family or friends another (residents, ACS 2020-2024); cruise passengers are all placed in the Metro region; day visitors between regions are not estimated. Every region uses the island's averages (length of stay, people per room, part of non-resident guests, spending per day), so the regions add up to Puerto Rico and visitor_economy.py refuses a file where they do not. The file also carries each region's part of the island by lodging type, its municipios and its outline for the page's map. No input of the model is in the file: no room count of any place."
   },
   {
    "id": "visitor_air",
@@ -8879,7 +8942,7 @@
    "cadence": "as-needed",
    "tier": "small",
    "published": "2026-12",
-   "note": "Section 7 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Endorsed lodging: the Puerto Rico Tourism Company's room inventory as FPR's model keeps it (name, kind, municipio, rooms). Non-endorsed lodging: FPR's own list of hotels and inns outside that inventory (visitor_lodging_non_endorsed.csv: name and municipio; the room counts of that list in the model are placeholders and are not published). No address, no point, no rate. Short-term rentals are in neither list."
+   "note": "Section 7 of the Knowledge Area page visitor-economy.html, which loads it after the page is ready (visitor_economy.py; HANDOFF decision 116; docs/visitor-economy.md). Endorsed lodging: the Puerto Rico Tourism Company's room inventory as FPR's model keeps it (name, kind, municipio, rooms). Non-endorsed lodging: FPR's own list of hotels and inns outside that inventory (visitor_lodging_non_endorsed.csv: name and municipio; the room counts of that list in the model are not published). No address, no point, no rate. Short-term rentals are in neither list."
   },
   {
    "id": "legislative_districts",
@@ -9535,8 +9598,8 @@
    "id": "econ_census_series",
    "file": "econ_census_series.json",
    "title": {
-    "en": "Establishments, employees and sales of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
-    "es": "Establecimientos, empleados y ventas de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+    "en": "Establishments, employees, sales and payroll of businesses by sector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por sector y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
    },
    "domains": [
     "economy"
@@ -9560,7 +9623,39 @@
    "cadence": "static",
    "tier": "small",
    "published": "2026-12",
-   "note": "Three figures (establishments with paid employees, their employees, their sales) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "note": "Four figures (establishments with paid employees, their employees, their sales, their annual payroll) for each of the 18 sectors of the Economic Census of Island Areas, for each municipio and Puerto Rico, in 2017 and 2022. A cell with no value is not zero: the Bureau publishes no row for the sector in the municipio, or, in 2017, the figure did not meet its publication standards (flag S). Puerto Rico's value is the Bureau's own, not a sum of the municipios. The Bureau adds statistical noise to the employee and dollar figures; notes.high_noise lists the municipios whose figure has the high flag. Dollars are those of the census year. The four all-sector figures are in economy_series.json.",
+   "review": []
+  },
+  {
+   "id": "econ_census_industries",
+   "file": "econ_census_industries.json",
+   "title": {
+    "en": "Establishments, employees, sales and payroll of businesses by industry subsector and municipio, 2017 and 2022 (Census Bureau, Economic Census of Island Areas)",
+    "es": "Establecimientos, empleados, ventas y nómina de los negocios por subsector industrial y municipio, 2017 y 2022 (Negociado del Censo, Censo Económico de las Áreas Insulares)"
+   },
+   "domains": [
+    "economy"
+   ],
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "point",
+    "first": 2017,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "sources": [
+    "econ_census_2022",
+    "econ_census_2017"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "The level below the sector: for each municipio and Puerto Rico, in 2017 and 2022, each three-digit NAICS subsector with a published row (econ_census_industries.py), with its establishments, employees, sales and payroll. A table for download, not map series. A subsector that is not listed for a municipio has no published row: it is not zero. A null is a figure the Bureau held back in 2017 (flag S). Puerto Rico's row is the Bureau's own figure, not a sum of the municipios. NAICS 2022 renumbered subsectors of retail trade and information, so 21 codes are in only one of the two years (notes.only_one_year): do not read them as industries that appeared or disappeared. Dollars are those of the census year.",
    "review": []
   },
   {
@@ -9594,7 +9689,69 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary."
+   "note": "One point for each of the 35 places where the beach monitoring program sampled the water in 2024 or 2025 (beach_water.py): results, first and last sample date, the last result, the highest, and the results above the Beach Action Value of 70 colonies of enterococci per 100 mL. A record of past samples, not a notice about the water today: 'vintage' is the date of the newest sample (2025-12-16) and each point carries its own 'last'. Each point also has 'by_year': its results, results above 70 and highest result in each calendar year since 2020, the first year in which every result of the source has a number (5,431 results from 2020 to 2025). A year with fewer results was sampled less. Fewer results above 70 in such a year do not show that the water was cleaner. The 14 sampling points with no result in the period are left out and named in notes.left_out. Not a map layer yet: the file is on the Data page and in the dictionary. Each point also has 'earlier': its yearly counts from 2008 to 2019, where a result with no number is read from the laboratory's limit only when the limit settles it (below a limit of 70 or less, or above a limit of 70 or more) and is 'untold' otherwise; 2013 and 2014 have no result in the source."
+  },
+  {
+   "id": "beach_notices",
+   "file": "beach_notices.json",
+   "title": {
+    "en": "Beach notices: the beaches DRNA's monitoring program named as above its action value in each of its newest notices, for the map's beach water layer",
+    "es": "Notificaciones de playas: las playas que el programa de monitoría del DRNA nombró sobre su valor de acción en cada una de sus notificaciones más recientes, para la capa de agua de las playas del mapa"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "notices[].beaches[].station (the program's station code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2026,
+    "last": 2026,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "drna_beach_notices"
+   ],
+   "licence_class": "unstated",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "A copy of the notices on the first page of DRNA's list (beach_notices.py, docs/beach-notices.md): 12 notices posted from 2026-08-31 to 2026-12-21. For each: the date DRNA posted it, the days of the samples it reports, its finding (not_suitable, with the beaches it names as written; or all_suitable, DRNA's statement that the beaches of the program were suitable for bathers on the days sampled). Not the water today: a notice is days old when read, a beach it does not name is not shown to be safe, and a week with no notice is not a week with no beach above the value. A row that does not match the sampling point of its station code is marked 'differs' and carries no geoid (one row, notice 271)."
+  },
+  {
+   "id": "beach_notices_history",
+   "file": "beach_notices_history.json",
+   "title": {
+    "en": "Beach notices since March 2024: every notice of DRNA's beach monitoring program on its list, with the beaches each one names",
+    "es": "Notificaciones de playas desde marzo de 2024: cada notificación del programa de monitoría de playas del DRNA en su lista, con las playas que cada una nombra"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "notices[].beaches[].station (the program's station code)"
+   },
+   "time": {
+    "type": "period",
+    "first": 2024,
+    "last": 2026,
+    "years_path": "notes.years"
+   },
+   "sources": [
+    "drna_beach_notices"
+   ],
+   "licence_class": "unstated",
+   "cadence": "weekly",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Every notice on DRNA's list that the build could read (beach_notices.py, docs/beach-notices.md): 114 notices posted from 2024-03-15 to 2026-12-21, eight of them DRNA's statement that the beaches of the program were suitable for bathers on the days sampled (finding all_suitable, no beach named). notes.by_year counts notices by the year DRNA posted them; notes.by_point counts the notices that name each sampling point. One notice on the list could not be read (a station code written 'RWW-28') and is listed in notes.unread, in no count. Not a record of the water: DRNA lists notices only from March 2024, a point that no notice names is not shown to be safe, and the count of a point depends on how often it was sampled. Eight rows do not match the sampling point of their station code; they are marked 'differs' and carry no geoid."
   },
   {
    "id": "private_schools",
@@ -9720,7 +9877,28 @@
     "wcrp_ingenio_2025",
     "wcrp_villa_calma_1_2025",
     "wcrp_villa_calma_2_2025",
-    "wcrp_centro_urbano_de_yauco_2026"
+    "wcrp_centro_urbano_de_yauco_2026",
+    "camuy_hmp_2024",
+    "canovanas_hmp_2021",
+    "coamo_hmp_2021",
+    "guanica_hmp_2024",
+    "isabela_hmp_2020",
+    "lajas_hmp_2021",
+    "las_piedras_hmp_2024",
+    "loiza_hmp_2021",
+    "luquillo_hmp_2020",
+    "maunabo_hmp_2021",
+    "naranjito_hmp_2020",
+    "ponce_hmp_2020",
+    "rio_grande_hmp_2020",
+    "san_german_hmp_2020",
+    "san_juan_hmp_2021",
+    "santa_isabel_hmp_2019",
+    "toa_alta_hmp_2020",
+    "toa_baja_hmp_2024",
+    "vieques_hmp_2020",
+    "yabucoa_hmp_2020",
+    "yauco_hmp_2020"
    ],
    "licence_class": "unstated",
    "cadence": "as-needed",

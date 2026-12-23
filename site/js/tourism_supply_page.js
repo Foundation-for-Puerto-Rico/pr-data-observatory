@@ -20,6 +20,7 @@
   const CATS = ['ATTRACTIONS', 'GASTRONOMY', 'ACCOMMODATIONS', 'VISITOR_SERVICES'];
   const CAT_LABEL = { ATTRACTIONS: 'Attractions', GASTRONOMY: 'Gastronomy', ACCOMMODATIONS: 'Accommodations', VISITOR_SERVICES: 'Visitor Services' };
   const CAT_CLASS = { ATTRACTIONS: 'ts-a', GASTRONOMY: 'ts-g', ACCOMMODATIONS: 'ts-l', VISITOR_SERVICES: 'ts-v' };
+  const CAT_COLOR = { ATTRACTIONS: 'var(--cat-attractions)', GASTRONOMY: 'var(--cat-gastronomy)', ACCOMMODATIONS: 'var(--cat-accommodations)', VISITOR_SERVICES: 'var(--cat-services)' };   // the same colours as CAT_CLASS, for the shared charts
   const MEASURES = [['places', 'All tourism places'], ...CATS.map(c => [c, CAT_LABEL[c]])];
   const SIGNS = [['with_website', 'With a website'], ['with_phone', 'With a telephone'], ['with_social', 'With a social account'], ['presence3', 'With all three']];
   const LEVELS = ['presence0', 'presence1', 'presence2', 'presence3'];
@@ -178,13 +179,11 @@
   function types() {
     const N = tallyCube(D, S.f);
     const T0 = D.types.map((t, j) => ({ ...t, places: N.types[j] })).filter(t => t.places > 0).sort((a, b) => b.places - a.places || a.type.localeCompare(b.type));
-    const top = Math.max(1, ...T0.map(t => t.places)), W = 720, L = 250, Rm = 70, rowH = 22, H = T0.length * rowH + 8;
     const title = tr('Tourism places by type: {what}', { what: area() });
     if (!T0.length) { $('#tsTypes').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><p class="pm-p">${esc_(tr('No place passes this choice.'))}</p>`; return; }
-    $('#tsTypes').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${T0.map((t, i) => {
-      const y = 4 + i * rowH, w = Math.max(1, (W - L - Rm) * t.places / top);
-      return `<g data-go="t=${esc_(t.type)}"><text class="lab" x="${L - 8}" y="${y + 14}" text-anchor="end">${esc_(tr(t.type))}</text><rect class="${CAT_CLASS[t.category]}" x="${L}" y="${y + 2}" width="${w.toFixed(1)}" height="${rowH - 6}" rx="2"><title>${esc_(tr('{type} ({what}): {n} places', { type: tr(t.type), what: catName(t.category), n: fmt(t.places) }))}</title></rect><text class="val" x="${(L + w + 6).toFixed(1)}" y="${y + 14}">${fmt(t.places)}</text></g>`;
-    }).join('')}</svg></div><p class="hc-key">${CATS.filter(c => N.cats[c] > 0).map(c => `<span>${key(c)}${esc_(catName(c))}</span>`).join('')}</p>`;
+    root.Core.charts.rows($('#tsTypes'), { title, labels: T0.map(t => tr(t.type)), stacked: true, values: true, table: false, format: (v) => fmt(v),
+      series: CATS.filter(c => N.cats[c] > 0).map(c => ({ name: catName(c), color: CAT_COLOR[c], values: T0.map(t => (t.category === c ? t.places : null)) })),
+      go: (k) => `t=${T0[k].type}`, goHelp: tr('Press Enter to see the list of its places.') });
   }
 
   // the pin map: Leaflet, its marker clusters, the map's own script and the places load once the figures are drawn, off the first load (docs/tourism-supply.md)
@@ -192,7 +191,7 @@
   const LIBS = [
     { href: CDN + 'leaflet/1.9.4/leaflet.min.css', integrity: 'sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb' },
     { src: CDN + 'leaflet/1.9.4/leaflet.min.js', integrity: 'sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO' },
-    { src: 'js/tourism_supply_map.js?v=3' }, { src: 'js/tourism_supply_list.js?v=2' },
+    { src: 'js/tourism_supply_map.js?v=3' }, { src: 'js/tourism_supply_list.js?v=3' },
   ];
   const GROUPS = [   // only when the groups are chosen
     { href: CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.min.css', integrity: 'sha384-uIZNAcoEHVWMk8LrCSX95DJk6FQzH6zG00LQC9BykRY1UKKpkDzDhbDLYQ1Ho3mI' },
@@ -270,13 +269,10 @@
 
   // 3 the seven tourism regions: one bar a region, a part a category
   function regions() {
-    const R = rows(D.regions, ['places', -1]), top = Math.max(1, ...R.map(r => r.places)), W = 720, L = 170, Rm = 70, rowH = 30, H = R.length * rowH + 8;
-    const title = tr('Tourism places of each tourism region, by category');
-    $('#tsRegions').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${R.map((r, i) => {
-      const y = 4 + i * rowH; let x = L;
-      const parts = CATS.map(c => { const w = (W - L - Rm) * r[c] / top, s = `<rect class="${CAT_CLASS[c]}" x="${x.toFixed(1)}" y="${y + 3}" width="${Math.max(0, w).toFixed(1)}" height="${rowH - 10}" data-go="r=${esc_(r.name)}&amp;c=${c}"><title>${esc_(tr('{name}, {what}: {n} places', { name: r.name, what: catName(c), n: fmt(r[c]) }))}</title></rect>`; x += w; return s; }).join('');
-      return `<text class="lab" x="${L - 8}" y="${y + 18}" text-anchor="end">${esc_(r.name)}</text>${parts}<text class="val" x="${(x + 6).toFixed(1)}" y="${y + 18}">${fmt(r.places)}</text>`;
-    }).join('')}</svg></div><p class="hc-key">${CATS.map(c => `<span>${key(c)}${esc_(catName(c))}</span>`).join('')}</p>`;
+    const R = rows(D.regions, ['places', -1]), title = tr('Tourism places of each tourism region, by category');
+    root.Core.charts.rows($('#tsRegions'), { title, labels: R.map(r => r.name), stacked: true, values: true, table: false, format: (v) => fmt(v),
+      series: CATS.map(c => ({ name: catName(c), color: CAT_COLOR[c], values: R.map(r => r[c]) })),
+      go: (k, i) => `r=${R[k].name}` + (i == null ? '' : `&c=${CATS[i]}`), goHelp: tr('Press Enter to see the list of its places.') });
     $('#tsRegionTable').innerHTML = `<table class="pm-table hc-table"><caption>${esc_(tr('The seven tourism regions: municipios, residents and tourism places by category'))}</caption>
       <thead><tr><th scope="col">${esc_(tr('Tourism region'))}</th><th scope="col" class="num">${esc_(tr('Municipios'))}</th><th scope="col" class="num">${esc_(tr('Residents (2020)'))}</th><th scope="col" class="num">${esc_(tr('All places'))}</th>${CATS.map(c => `<th scope="col" class="num">${esc_(catName(c))}</th>`).join('')}</tr></thead>
       <tbody>${R.map(r => `<tr data-go="r=${esc_(r.name)}"><th scope="row">${esc_(r.name)}</th><td class="num">${fmt(r.municipios)}</td><td class="num">${fmt(r.residents)}</td><td class="num">${fmt(r.places)}</td>${CATS.map(c => `<td class="num">${fmt(r[c])}</td>`).join('')}</tr>`).join('')}
@@ -303,12 +299,10 @@
       <tbody>${R.map(r => `<tr${r.key === 'all' ? ' class="hd-pr"' : ''}><th scope="row">${r.key === 'all' ? '' : key(r.key)}${esc_(rowName(r))}</th><td class="num">${fmt(r.places)}</td>${SIGNS.map(([k]) => barCell(r[k], r.places)).join('')}</tr>`).join('')}</tbody></table>`;
   }
   function levels() {
-    const R = presenceByCategory(D.types), W = 720, L = 190, Rm = 12, rowH = 30, H = R.length * rowH + 8, title = tr('Tourism places by how many of the three signs their listing had');
-    $('#tsLevels').innerHTML = `<h3 class="hc-h3">${esc_(title)}</h3><div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc_(title)}">${R.map((r, i) => {
-      const y = 4 + i * rowH; let x = L;
-      const parts = LEVELS.map((k, j) => { const w = r.places > 0 ? (W - L - Rm) * r[k] / r.places : 0, t = `<rect class="hd-c${j + 1}" x="${x.toFixed(1)}" y="${y + 3}" width="${w.toFixed(1)}" height="${rowH - 10}"><title>${esc_(tr('{name}, {level}: {n} places, {p}', { name: rowName(r), level: tr(LEVEL_LABEL[j]), n: fmt(r[k]), p: pc(r[k], r.places) }))}</title></rect>`; x += w; return t; }).join('');
-      return `<text class="lab" x="${L - 8}" y="${y + 18}" text-anchor="end">${esc_(rowName(r))}</text>${parts}`;
-    }).join('')}</svg></div><p class="hc-key">${LEVELS.map((k, j) => `<span><i class="hd-c${j + 1}"></i>${esc_(tr(LEVEL_LABEL[j]))}</span>`).join('')}</p>`;
+    const R = presenceByCategory(D.types);
+    root.Core.charts.rows($('#tsLevels'), { title: tr('Tourism places by how many of the three signs their listing had'), labels: R.map(rowName), stacked: true, domain: [0, 100],
+      format: (v) => (v == null ? '—' : fmt(v, 0) + '%'), axis: (v) => v + '%',
+      series: LEVELS.map((k, j) => ({ name: tr(LEVEL_LABEL[j]), color: `var(--ramp-${j + 2})`, values: R.map(r => (r.places > 0 ? 100 * r[k] / r.places : null)) })) });
   }
   function presenceControls() {
     $('#tsPControls').innerHTML = `<label>${esc_(tr('Shade by the share'))} <select id="tsSign">${SIGNS.map(([k, l]) => `<option value="${k}"${k === S.sign ? ' selected' : ''}>${esc_(tr(l))}</option>`).join('')}</select></label>`;

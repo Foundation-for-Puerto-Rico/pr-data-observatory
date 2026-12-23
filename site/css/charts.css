@@ -3,12 +3,12 @@
    same hue, so a series keeps its identity when the theme changes. Puerto Rico ("pr") is the site's blue; a comparison ("ref") is the muted text color, dashed.
    Text never wears a series color, except the name at the end of a line, which sits beside its own line. */
 :root {
-  --ch-1: #2A2E2E; --ch-2: #205D7B; --ch-3: #B82415; --ch-4: #79901E; --ch-5: #B56D00; --ch-6: #338CB3; --ch-7: #FF4D38; --ch-8: #A6BF33;
+  --ch-1: #2A2E2E; --ch-2: #3C8A39; --ch-3: #8B6BBE; --ch-4: #B82415; --ch-5: #089099; --ch-6: #79901E; --ch-7: #8C180D; --ch-8: #E66101;
   --ch-pr: #205D7B; --ch-ref: #6B7177; --ch-mark: #B56D00; --ch-plain: #338CB3;
   --ch-grid: #E4E7EC; --ch-axis: #8C8E8E; --ch-ink: #2A2E2E; --ch-muted: #5B6475; --ch-tipbg: #FFFFFF; --ch-tipline: #C9CED8;
 }
 html[data-theme=dark] {
-  --ch-1: #EEF1F3; --ch-2: #5FAFDA; --ch-3: #FF8270; --ch-4: #A6BF33; --ch-5: #FFA600; --ch-6: #8FCAE8; --ch-7: #FFAB9F; --ch-8: #E4EFB8;
+  --ch-1: #EEF1F3; --ch-2: #B7DD8F; --ch-3: #E0B3F0; --ch-4: #FF6B5A; --ch-5: #96D0D1; --ch-6: #C2D85E; --ch-7: #FFD0C9; --ch-8: #FFA600;
   --ch-pr: #5FAFDA; --ch-ref: #98A2AB; --ch-mark: #FFC83C; --ch-plain: #5FAFDA;
   --ch-grid: #283039; --ch-axis: #6E7780; --ch-ink: #EEF1F3; --ch-muted: #98A2AB; --ch-tipbg: #1D242A; --ch-tipline: #3A444E;
 }
@@ -29,8 +29,14 @@ html[data-theme=dark] {
 .ch-line { fill: none; stroke: var(--c, var(--ch-plain)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .ch-line.ch-ref { stroke-width: 1.8; }
 .ch-band { fill: var(--c, var(--ch-plain)); opacity: .18; stroke: none; }
+.ch-band.ch-band2 { opacity: .09; }   /* the outer interval (lo2, hi2), lighter than the inner one */
+.ch-projarea, .ch-projkey { fill: var(--ch-ink); opacity: .05; }   /* the part of the chart that is projected (spec.from) */
+.ch-projkey { opacity: .14; }
+.ch-projlab { font-size: 12px; fill: var(--ch-muted); }
+.ch-bar.ch-proj { fill-opacity: .4; stroke: var(--c, var(--ch-plain)); stroke-dasharray: 2 2; }
 .ch-dot, .ch-end { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1.5; }
 .ch-bar { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 1; }
+.ch-bar.ch-thin { stroke: none; }   /* bars under 3 px (a month in 30 years): the edge would hide them */
 .ch-pt { fill: var(--c, var(--ch-plain)); stroke: var(--color-surface, #fff); stroke-width: 2; }
 .ch-int { stroke: var(--c, var(--ch-plain)); stroke-width: 3; stroke-linecap: round; opacity: .45; }
 .ch-whisker { fill: none; stroke: var(--ch-ink); stroke-width: 1.2; opacity: .7; }
@@ -72,3 +78,7 @@ html[data-theme=dark] {
   .ch-tip { border-color: CanvasText; }
 }
 @media print { .ch-foot, .ch-tip { display: none; } }
+/* a chart whose rows the page lets you select (spec.go): the bars and names say so */
+.ch-go { cursor: pointer; }
+.ch-bar.ch-go:hover { fill-opacity: .8; }
+.ch-name.ch-go:hover { text-decoration: underline; }

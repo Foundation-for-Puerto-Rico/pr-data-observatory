@@ -34,11 +34,11 @@ async function profRest() {
 }
 
 /** The page's place: a region (profile_region.js) or a municipio. */
-const draw = () => { const r = P.reg ? (profNews(null), ProfRegion.render(P.reg, regionCtx())) : render(P.area); tourism(); return r; };
+const draw = () => { const r = P.reg ? (profNews(null), ProfRegion.render(P.reg, regionCtx())) : render(P.area); tourism(); find(); return r; };
 /** The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6): a municipio, a tourism region or the Eastern Region. */
 const tourism = () => window.ProfTourism && ProfTourism.show($('#pTourism'), P.reg ? { reg: P.reg } : { id: geoidOf(P.area), name: E().geo.names[P.area] }, { T, Tn, fmt, esc, lang: I18N.lang === 'es' ? 'es' : 'en' });
 const dnameOf = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
-const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, year: P.y, yearNote, yearMenu, lang: I18N.lang === 'es' ? 'es' : 'en' });
+const regionCtx = () => ({ X: E(), prIdx: pr(), P, dname: dnameOf, spark, head, groupRow, year: P.y, yearNote, yearMenu, lang: I18N.lang === 'es' ? 'es' : 'en' });
 
 const E = () => P.E;
 const pr = () => P.E.geo.pr;
@@ -90,6 +90,44 @@ function profNews(i) {
   newsP = newsP || Promise.all([I18N.load('news'), js('js/core/news.js?v=1').then(() => js('js/news.js?v=2'))]).catch(e => { newsP = null; throw e; });
   newsP.then(() => { if (P.area === i && !el.hidden) News.panel(el, geoidOf(i), E().geo.names[i], { mode: 'full' }).then(() => { if (location.hash === '#news' && !P.newsSeen) { P.newsSeen = true; el.scrollIntoView(); } }); }, () => { el.hidden = true; });
 }
+/** The columns of a table. Each group of datasets opens with a row that names the group and the columns, and that row stays under the search box while its
+    datasets scroll (css/profile.css). The table's own head is for screen readers, which would otherwise hear the names once per group. cols: [name, number?]. */
+const head = (cols) => `<thead><tr><th scope="col"><span class="sr-only">${esc(T('Dataset'))}</span></th>${cols.map(([c]) => `<th scope="col"><span class="sr-only">${esc(c)}</span></th>`).join('')}</tr></thead>`;
+const groupRow = (g, cols) => `<tr class="pf-g"><th scope="rowgroup">${esc(T(g))}</th>${cols.map(([c, num]) => `<td${num ? ' class="num"' : ''}><span aria-hidden="true">${esc(c)}</span></td>`).join('')}</tr>`;
+
+/** The search box over the tables: keeps the rows whose dataset, group or field has every word typed (accents and capitals do not count), and hides the
+    groups, fields and links of the side menu left with none. It runs again after each drawing, so the search stays when the place or the year changes. */
+function find() {
+  const box = $('#pFind'), words = norm(box.value).split(/\s+/).filter(Boolean), all = document.querySelectorAll('#pSections .pf-sec'); let n = 0, total = 0;
+  all.forEach(sec => {
+    const field = norm(sec.querySelector('h2').firstChild.textContent); let k = 0;
+    sec.querySelectorAll('tbody').forEach(tb => {
+      const group = norm(tb.querySelector('.pf-g th').textContent); let shown = 0;
+      tb.querySelectorAll('tr:not(.pf-g)').forEach(tr => {
+        const text = `${field} ${group} ${norm(tr.querySelector('th').textContent)}`, on = words.every(w => text.includes(w));
+        tr.hidden = !on; total++; if (on) shown++;
+      });
+      tb.hidden = !shown; k += shown;
+    });
+    sec.hidden = !k; n += k;
+    const a = document.querySelector(`#profNav a[href="#${sec.id}"]`); if (a) { a.hidden = !k; a.querySelector('small').textContent = k; }
+    sec.querySelector('h2 small').textContent = Tn(k, '{n} dataset', '{n} datasets');
+  });
+  fits();
+  $('#pFound').textContent = !words.length ? '' : !P.complete ? T('Loading the other fields…') : n ? T('{n} of {total} datasets', { n: fmt(n), total: fmt(total) }) : T('No dataset has those words. Try a shorter word.');
+}
+/** Marks the tables that fit the page's width: only those can keep a group's row in view (css/profile.css); a wider one scrolls sideways in its frame. */
+function fits() {
+  const all = [...document.querySelectorAll('#pSections .tbl-wrap')], ok = all.map(w => w.scrollWidth <= w.clientWidth + 1);
+  all.forEach((w, k) => w.classList.toggle('fits', ok[k]));
+}
+/** Typing far down the list brings its start back under the box: the rows that match may all be above. */
+function findTyped() {
+  find();
+  const bar = $('#pFindBar').getBoundingClientRect(), top = $('#pSections').getBoundingClientRect().top;
+  if (top < bar.bottom - 1) window.scrollBy(0, top - bar.bottom - 8);
+}
+
 function render(i) {
   const X = E(), name = X.geo.names[i], m = P.muni[name] || {}, peers = peersOf(i);
   P.area = i;
@@ -116,11 +154,12 @@ function render(i) {
     const same = r.norm === 'value', cmp = r.cmp == null ? '—' : same ? '' : esc(X.fmt(r.L, r.cmp));
     return `<tr><th scope="row">${esc(T(r.v.label))}<small>${esc(r.chip)}</small></th><td class="num">${val}</td><td class="num">${same ? '' : `${cmp}<small>${esc(X.normLabel(r.L))}</small>`}</td><td class="num">${r.rk ? esc(T('#{rank} of {n}', r.rk)) : '—'}</td><td class="num">${r.prv == null ? '—' : esc(X.fmt(r.L, r.prv))}</td><td>${spark(r.trend, r.L)}</td></tr>`;
   };
+  const cols = [[T('Value'), 1], [T('As a shaded map compares it'), 1], [T('Rank among the 78'), 1], [T('Puerto Rico'), 1], [T('Trend')]];
   $('#pSections').innerHTML = order.map(id => {
     const rows = byDom.get(id), groups = new Map(); rows.forEach(r => { const g = r.v.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
     return `<section class="d-block pf-sec" id="dom-${esc(id)}" aria-labelledby="h-${esc(id)}"><h2 id="h-${esc(id)}">${esc(dname(id))} <small>${esc(Tn(rows.length, '{n} dataset', '{n} datasets'))}</small></h2>
-      <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('{field}: datasets for {name}, scrollable', { field: dname(id), name }))}"><table class="pt pf-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th><th scope="col" class="num">${esc(T('Value'))}</th><th scope="col" class="num">${esc(T('As a shaded map compares it'))}</th><th scope="col" class="num">${esc(T('Rank among the 78'))}</th><th scope="col" class="num">${esc(T('Puerto Rico'))}</th><th scope="col">${esc(T('Trend'))}</th></tr></thead>
-      ${[...groups].map(([g, rs]) => `<tbody><tr class="pf-g"><th colspan="6" scope="colgroup">${esc(T(g))}</th></tr>${rs.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('{field}: datasets for {name}, scrollable', { field: dname(id), name }))}"><table class="pt pf-tbl">${head(cols)}
+      ${[...groups].map(([g, rs]) => `<tbody>${groupRow(g, cols)}${rs.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
   }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
   $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
   const left = X.list().length - made.length;
@@ -155,6 +194,7 @@ function csv() {
 }
 
 async function profInit() {
+  $('#pFind').oninput = findTyped; window.addEventListener('resize', fits);
   try { await profLoad(); } catch (e) { $('#pTitle').textContent = T('The profile could not be loaded'); $('#pLede').textContent = T('The data did not load ({error}). Check your connection and reload the page.', { error: e.message }); return; }
   $('#snapshotLabel').innerHTML = `<b>${esc(snapshotLabel(P.meta.label))}</b>`;
   const X = E(), names = X.geo.names.slice(0, pr());
@@ -183,7 +223,7 @@ async function profInit() {
     if (val === 'r:custom') { P.reg = own; draw(); window.scrollTo(0, 0); return; }
     if (val.startsWith('r:')) { P.reg = P.regions.find(r => r.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('district'); u.searchParams.set('region', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
     if (val.startsWith('d:')) { P.reg = P.districts.find(d => d.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('region'); u.searchParams.set('district', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
-    const k = +val; u.searchParams.delete('region'); u.searchParams.delete('district'); u.searchParams.set('area', geoidOf(k)); history.replaceState(null, '', u); render(k); window.scrollTo(0, 0); };
+    const k = +val; u.searchParams.delete('region'); u.searchParams.delete('district'); u.searchParams.set('area', geoidOf(k)); history.replaceState(null, '', u); P.area = k; P.reg = null; draw(); window.scrollTo(0, 0); };
   $('#pCsv').onclick = async () => {   // the file holds every dataset: wait for the other files
     if (!P.complete) {
       const btn = $('#pCsv'), lbl = btn.lastChild, text = lbl.textContent;

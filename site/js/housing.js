@@ -8,7 +8,7 @@ if (typeof Chart === 'undefined' || typeof L === 'undefined') {
   throw new Error('Chart.js or Leaflet unavailable');
 }
 const money = (n) => n == null ? '—' : '$' + fmt(n);   // locale-aware: Spanish in Puerto Rico writes $1,234 too
-const RAMP = Core.palettes.RAMPS.blue, DIV = Core.palettes.DIVERGING, LINES = Core.palettes.LINES;
+const RAMP = Core.palettes.RAMPS.blue, DIV = Core.palettes.DIVERGING;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
@@ -197,11 +197,13 @@ function renderTable2() {
   const tw = $('#table2').querySelector('.tbl-wrap'); tw.tabIndex = 0; tw.setAttribute('role', 'region'); tw.setAttribute('aria-label', T("Table 2, Puerto Rico's population change, scrollable"));
 }
 function renderPopTrend() {
-  const v = S.V.population, labels = v.ys, data = labels.map(y => prVal('population', y));
-  const cfg = { type: 'line', data: { labels, datasets: [{ label: T('Puerto Rico residents'), data, borderColor: '#205D7B', backgroundColor: '#205D7B', tension: .15, pointRadius: labels.map(y => y === 2010 || y === 2020 ? 6 : 3), pointStyle: labels.map(y => y === 2010 || y === 2020 ? 'triangle' : 'circle'), segment: { borderDash: c => c.p0.parsed.x === 9 ? [4, 4] : undefined } }] },
-    options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: t => { const b = (v.basis || {})[labels[t.dataIndex]]; return ` ${fmt(t.raw)} · ${b ? T(b) : ''}`; } } } }, scales: { y: { ticks: { callback: x => (x / 1e6).toFixed(2) + ' M' }, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } } } };
-  if (S.charts.pop) { S.charts.pop.data.labels = labels; S.charts.pop.data.datasets[0].data = data; S.charts.pop.update('none'); } else { const c = $('#popTrend'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('Line chart of Puerto Rico resident population by year, 2010 to 2025')); S.charts.pop = new Chart(c, cfg); }
-  $('#popBreak').innerHTML = Th('<b>Reading the line.</b> Triangles are the 2010 and 2020 census counts. {note} The dashed segment marks that change of base.', { note: T(S.series.notes.pop_break) });
+  const v = S.V.population, labels = v.ys, data = labels.map(y => prVal('population', y)), basis = v.basis || {};
+  const on = (a, b) => labels.map((y, k) => y >= a && y <= b ? data[k] : null);
+  Core.charts.line($('#popTrend'), { title: T('Puerto Rico resident population'), aria: T('Line chart of Puerto Rico resident population by year, 2010 to 2025'), labels,
+    series: [{ name: T('Estimates on the 2010 census base'), values: on(2010, 2019), role: 'pr' }, { name: T('Estimates on the 2020 census base'), values: on(2020, 9999), color: 'var(--ch-8)' }],
+    format: x => fmt(x), axis: x => (x / 1e6).toFixed(2) + ' M', zero: false, height: 240, ends: false, tip: k => `${labels[k]} · ${basis[labels[k]] ? T(basis[labels[k]]) : ''}`,
+    csv: { name: 'pr_population_2010_2025.csv', from: ['housing_series.json'] } });
+  $('#popBreak').innerHTML = Th('<b>Reading the line.</b> 2010 and 2020 are census counts; the other years are estimates. {note} The line breaks between 2019 and 2020 at that change of base.', { note: T(S.series.notes.pop_break) });
 }
 // Table 6 (affordability by age of householder) and Table 7 (owners by age): the published figures and the live version for the selected year
 function payment(income) { const pmt = income * .3 / 12, pi = pmt * 430 / 549, r = .05 / 12; return [pmt, pi, pi * (1 - Math.pow(1 + r, -360)) / r]; }
@@ -223,18 +225,18 @@ function renderTable7() {
   const live = S.series.tables.t7_owner_age, years = Object.keys(live).map(Number).sort((a, b) => a - b);
   const want = S.year == null ? years[years.length - 1] : [...years].filter(y => y <= S.year).pop() || years[0], data = live[want];
   S.STATIC.table7 = { title: `Table 7 · Owner-occupied units by age of householder (${T('as published and live')})`, source: 'Foundation for Puerto Rico (2023), Table 7; US Census Bureau ACS 5-year B25007', head: [T('Age of householder'), T('Study, % of owner-occupied units'), ...years.map(y => `ACS ${winText(y)}, %`)], rows: bins.map((b, i) => [b, pub[i], ...years.map(y => live[y][i])]), note: T('Owner-occupied units by age of the householder, as a share of all owner-occupied units in Puerto Rico.') };
-  const ds = [{ label: T('Study (Table 7)'), data: pub, backgroundColor: '#FFC83C', borderRadius: 4 }, { label: `ACS ${winText(want)}`, data, backgroundColor: RAMP[3], borderRadius: 4 }];
-  if (S.charts.t7) { S.charts.t7.data.datasets = ds; S.charts.t7.update('none'); }
-  else { const c = $('#table7'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('Owner-occupied units by age of householder, as published in Table 7 and from the latest ACS')); S.charts.t7 = new Chart(c, { type: 'bar', data: { labels: bins, datasets: ds }, options: { plugins: { tooltip: { callbacks: { label: t => ` ${T('{label}: {value}% of owner-occupied units', { label: t.dataset.label, value: t.raw })}` } } }, scales: { y: { ticks: { callback: v => v + '%' }, grid: { color: '#f0f0f0' } } } } }); }
+  const ds = [{ name: T('Study (Table 7)'), values: pub, color: '#FFC83C' }, { name: `ACS ${winText(want)}`, values: data, color: RAMP[3] }];
+  Core.charts.bar($('#table7'), { title: T('Owner-occupied units by age of householder'), aria: T('Owner-occupied units by age of householder, as published in Table 7 and from the latest ACS'), labels: bins,
+    series: ds, format: v => v == null ? '—' : v + '%', axis: v => v + '%', height: 240, tip: k => T('Householder {age}', { age: bins[k] }) });
 }
 const BURDEN_BUCKETS = ['< 10%', '10–14.9%', '15–19.9%', '20–24.9%', '25–29.9%', '30–34.9%', '35–39.9%', '40–49.9%', '50%+'];
 function renderBurdenCharts() {
   [['grapi', '#grapi', T('renter households'), T('Renters'), '52%'], ['smocapi', '#smocapi', T('owner households with a mortgage'), T('Owners with a mortgage'), '38%']].forEach(([tk, id, who, label, study]) => {
     const live = S.series.tables[tk], years = Object.keys(live).map(Number).sort((a, b) => a - b), want = S.year == null ? years[years.length - 1] : [...years].filter(y => y <= S.year).pop() || years[0], data = live[want];
     S.STATIC[tk + 'live'] = { title: T('{label}: share of households by cost as a % of income, every year', { label }), source: `US Census Bureau ACS 5-year ${tk === 'grapi' ? 'B25070' : 'B25091'}, Puerto Rico`, head: [T('ACS window'), ...BURDEN_BUCKETS.map(b => T('{bucket} of income', { bucket: b }))], rows: years.map(y => [winText(y), ...live[y]]), note: T('Percent of households; the last four classes (30% and above) are the cost-burdened.') };
-    const colors = BURDEN_BUCKETS.map((b, i) => i >= 5 ? '#B82415' : RAMP[3]);
-    if (S.charts[tk]) { S.charts[tk].data.datasets[0].data = data; S.charts[tk].update('none'); }
-    else { const c = $(id); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('{label}: share of households by cost as a share of income, island-wide', { label })); S.charts[tk] = new Chart(c, { type: 'bar', data: { labels: BURDEN_BUCKETS, datasets: [{ label, data, backgroundColor: colors, borderRadius: 4 }] }, options: { plugins: { legend: { display: false }, tooltip: { callbacks: { label: t => ` ${T('{pct}% of households', { pct: fmt(t.raw, 1) })}` } } }, scales: { y: { ticks: { callback: v => v + '%' }, grid: { color: '#f0f0f0' } } } } }); }
+    Core.charts.bar($(id), { title: label, aria: T('{label}: share of households by cost as a share of income, island-wide', { label }), labels: BURDEN_BUCKETS, stacked: true, height: 200,
+      series: [{ name: T('Under 30% of income'), values: data.map((v, i) => i < 5 ? v : null), color: RAMP[3] }, { name: T('30% or more (cost-burdened)'), values: data.map((v, i) => i >= 5 ? v : null), color: '#B82415' }],
+      format: v => v == null ? '—' : fmt(v, 1) + '%', axis: v => v + '%', tip: k => T('{bucket} of income', { bucket: BURDEN_BUCKETS[k] }) });
     const burdened = data.slice(5).reduce((x, y) => x + y, 0), el = $(id).closest('.card'); let n = el.querySelector('.note.live'); if (!n) { n = document.createElement('div'); n.className = 'note live'; el.appendChild(n); }
     n.innerHTML = Th('<b>{pct}%</b> of {who} pay 30% or more of income (red bars), ACS {window}. Study: {study}.', { pct: fmt(burdened, 1), who, window: winText(want), study });
   });
@@ -263,7 +265,6 @@ function renderPaperTables() {
     [fmt(3285694), T('residents, 2020 census'), T('study Table 2')],
   ].map(([v, l, s]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`).join('');
   S.STATIC.table2study = null;
-  [['#table7', T('Owner-occupied units by age of householder, Table 7')]].forEach(([id, t]) => { const c = $(id); if (c) { c.setAttribute('role', 'img'); c.setAttribute('aria-label', t); } });
   const li = p.lihtc || [];
   S.STATIC.table10 = { title: `Table 10 · LIHTC projects funded with CDBG-DR (${T('as published')})`, source: 'Foundation for Puerto Rico (2023), Table 10', head: [T('Project'), T('Location'), T('Type'), T('Units'), T('Beneficiaries'), T('Est. development cost'), T('Est. CDBG-DR grant')], rows: li.map(r => [r.name, r.municipality, T(r.type), r.units, T(r.beneficiaries), r.cost, r.cdbg_dr]), note: T('As published. Locations are shown at the municipality.') };
   $('#table10').innerHTML = table('', [T('Project'), T('Location'), T('Type'), T('Units'), T('Beneficiaries'), T('Est. development cost'), T('Est. CDBG-DR grant')], li.map(r => [esc(r.name), `<a href="#profile" data-m="${esc(r.municipality)}">${esc(r.municipality)}</a>`, esc(T(r.type)), fmt(r.units), esc(T(r.beneficiaries)), money(r.cost), money(r.cdbg_dr)]), [T('Total'), '', '', fmt(li.reduce((a, r) => a + r.units, 0)), '', money(li.reduce((a, r) => a + r.cost, 0)), money(li.reduce((a, r) => a + r.cdbg_dr, 0))]);
@@ -345,7 +346,7 @@ function selectMuni(name) {
 const prVal2 = null;
 
 // ── Full data: every dataset opens in a dialog with all years, all municipalities, margins of error and CSV ──
-const DS = { key: null, sort: { col: 'name', dir: 1 }, find: '', moe: false, picks: new Set(), chart: null, opener: null };
+const DS = { key: null, sort: { col: 'name', dir: 1 }, find: '', moe: false, picks: new Set(), opener: null };
 // The sources a saved table names (js/download.js), by the kind of the series
 const HS_FROM = { pop: ['housing_pep'], census: ['housing_census'], acs: ['housing_acs'], derived: ['housing_acs', 'housing_derived'], fema: ['housing_fema'] };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
@@ -379,11 +380,9 @@ function renderDsTable() {
 function renderDsChart() {
   const v = S.V[DS.key], years = v.ys, wrap = $('#dsChartWrap');
   if (years.length < 2) { wrap.hidden = true; return; } wrap.hidden = false;
-  const picks = [...DS.picks].sort((a, b) => a - b), color = (n) => LINES[n % LINES.length];
-  const ds = picks.map((i, n) => ({ label: S.NM[i], data: years.map(y => (arr(DS.key, y) || [])[i] ?? null), borderColor: color(n), backgroundColor: color(n), borderWidth: i === S.PR ? 3 : 2, pointRadius: years.length < 6 ? 4 : 2.5, spanGaps: true, tension: .1 }));
-  if (DS.chart) { DS.chart.data.labels = years; DS.chart.data.datasets = ds; DS.chart.update('none'); return; }
-  const c = $('#dsChart'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', T('Trend of the selected municipalities over the years'));
-  DS.chart = new Chart(c, { type: 'line', data: { labels: years, datasets: ds }, options: { maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true } }, tooltip: { callbacks: { label: t => ` ${t.dataset.label}: ${fv(DS.key, t.raw)}` } } }, scales: { y: { ticks: { callback: x => fv(DS.key, x) }, grid: { color: '#f0f0f0' } }, x: { grid: { display: false } } } } });
+  const picks = [...DS.picks].sort((a, b) => a - b);
+  Core.charts.line(wrap, { title: T('Trend of the selected municipalities'), aria: T('Trend of the selected municipalities over the years'), labels: years, zero: false, height: 240, table: false,
+    series: picks.map(i => ({ name: S.NM[i], values: years.map(y => (arr(DS.key, y) || [])[i] ?? null), role: i === S.PR ? 'pr' : undefined })), format: x => x == null ? '—' : fv(DS.key, x) });
 }
 function dsCsv() {
   const v = S.V[DS.key], years = v.ys, hasMoe = !!v.moe, header = ['GEOID', T('Municipality'), ...years.flatMap(y => hasMoe ? [`${y}`, T('{year} margin of error', { year: y })] : [`${y}`])];
@@ -394,12 +393,11 @@ function openDataset(key, opener) {
   const v = S.V[key]; if (!v) return;
   Object.assign(DS, { key, sort: { col: 'name', dir: 1 }, find: '', moe: false, opener: opener || document.activeElement });
   DS.picks = new Set([S.PR, idxOf(S.selected)].filter(i => i >= 0));
-  if (DS.chart) { DS.chart.destroy(); DS.chart = null; }
   const title = titleOf(key, resolve(key).y);
   $('#dlgTitle').textContent = title;
   $('#dlgBody').innerHTML = `<div class="ds-tags"><span class="tag paper">${esc(v.ref)}</span><span class="tag live">${esc(T(v.group))}</span></div>${dsMeta(v)}
     <div class="ds-tools"><label class="ds-find">${esc(T('Find a municipality'))} <input type="search" id="dsFind" placeholder="${esc(T('Type a name'))}" autocomplete="off"></label>${v.moe ? `<label class="ds-check"><input type="checkbox" id="dsMoe"> ${esc(T('Show margin of error (±)'))}</label>` : ''}<span id="dsCount" class="ds-count" aria-live="polite"></span><button type="button" class="btn" id="dsCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>
-    <div id="dsChartWrap" class="ds-chart"><canvas id="dsChart"></canvas></div>
+    <div id="dsChartWrap" class="ds-chart"></div>
     <div class="ds-hint">${esc(T('Tick municipalities in the first column to draw their trend. Click a column heading to sort.'))}</div>
     <div class="ds-table" id="dsTable" tabindex="0" role="region" aria-label="${esc(T('{title}: full data, scrollable', { title }))}"></div>`;
   $('#dsFind').oninput = e => { DS.find = e.target.value; renderDsTable(); };
@@ -415,7 +413,6 @@ function openDataset(key, opener) {
 function openStatic(id, opener) {
   const t = S.STATIC[id]; if (!t) return;
   DS.opener = opener || document.activeElement; DS.key = null;
-  if (DS.chart) { DS.chart.destroy(); DS.chart = null; }
   $('#dlgTitle').textContent = t.title;
   $('#dlgBody').innerHTML = `<div class="ds-meta"><div><b>${esc(T('Source:'))}</b> ${esc(t.source)}</div></div><div class="ds-tools"><span class="ds-count">${esc(Tn(t.rows.length, '{n} row', '{n} rows'))}</span><button type="button" class="btn" id="dsCsv"><span class="ms-icon" aria-hidden="true">download</span>${esc(T('Download CSV'))}</button></div>
     <div class="ds-table" tabindex="0" role="region" aria-label="${esc(T('{title}, scrollable', { title: t.title }))}"><table class="pt ds"><thead><tr>${t.head.map((h, i) => `<th scope="col" class="${i ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c == null ? '—' : typeof c === 'number' ? (c > 1000 ? fmt(c) : c) : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${t.note ? `<div class="note">${esc(t.note)}</div>` : ''}`;
@@ -428,7 +425,7 @@ function initDialog() {
   const d = $('#dataDlg');
   $('#dlgClose').onclick = () => d.close();
   d.addEventListener('click', e => { if (e.target === d) d.close(); });   // a click on the backdrop
-  d.addEventListener('close', () => { if (DS.chart) { DS.chart.destroy(); DS.chart = null; } const u = new URL(location.href); if (u.searchParams.has('d')) { u.searchParams.delete('d'); history.replaceState(null, '', u); } if (DS.opener && document.contains(DS.opener) && DS.opener.focus) DS.opener.focus({ preventScroll: true }); });
+  d.addEventListener('close', () => { const u = new URL(location.href); if (u.searchParams.has('d')) { u.searchParams.delete('d'); history.replaceState(null, '', u); } if (DS.opener && document.contains(DS.opener) && DS.opener.focus) DS.opener.focus({ preventScroll: true }); });
   document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (!b) return; e.preventDefault(); const id = b.dataset.open; S.V[id] ? openDataset(id, b) : openStatic(id, b); });
 }
 

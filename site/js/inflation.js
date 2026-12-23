@@ -1,7 +1,7 @@
 /* PR Data Observatory: the Inflation page (inflation.html, Knowledge Area, Economy; HANDOFF decision 95, docs/inflation-plan-2026-11.md).
    Loads data/inflation.json (inflation.py): the consumer price indexes of Puerto Rico (DTRH) and the United States (BLS CPI-U), their 12-month rates
    since 2000, the projection to five years ahead with 80% and 95% bands (the Cleveland Fed's expected US inflation; the bands are the method's own past
-   errors), the backtest, the 8 major groups, household income and Social Security's adjustments. Draws the charts as SVG, the tables, the CSV files and
+   errors), the backtest, the 8 major groups, household income and Social Security's adjustments. Draws the charts with the shared charts (js/core/charts.js), the tables, the CSV files and
    the budget calculator. Every visible string goes through T(): its Spanish is in i18n_src/es/inflation.json, written by
    docs/analysis/inflation-2026-11/make_page.py. The chart's start and bands are kept in the address (#from=2000&bands=pr). */
 (function (root) {
@@ -13,7 +13,6 @@
   const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
   const usd = (v, d = 0) => v == null || !isFinite(v) ? '—' : '$' + fmt(v, d);
   const esc_ = (s) => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
-  const C = { pr: '#2A2E2E', us: '#205D7B', grid: '#e4e7ec', muted: '#5b6475' };   // palettes.js LINES: Puerto Rico first (charcoal), then blue
   const GROUP = { food: 'Food and beverages', housing: 'Housing', apparel: 'Apparel', transport: 'Transportation', medical: 'Medical care', recreation: 'Recreation', educom: 'Education and communication', other: 'Other goods and services' };
   const S = { from: 2000, bands: 'pr' };
   let D;
@@ -71,45 +70,23 @@
     history.replaceState(null, '', '#' + h.toString());
   }
 
-  // ── 1. The headline chart: 12-month inflation, history and projection ──
+  // ── 1. The headline chart: 12-month inflation, history and projection (the shared charts, Core.charts; the projection from the first projected month) ──
+  const COL = { pr: 'var(--ch-1)', us: 'var(--ch-2)' };   // palettes.js LINES: Puerto Rico first (charcoal), then green
+  const NAME = { pr: 'Puerto Rico', us: 'United States' };
   function drawMain() {
-    const rows = series(D).filter(r => r.i >= S.from * 12);
-    const W = 900, H = 400, L = 52, R = 18, Tp = 16, B = 40;
-    const vals = rows.flatMap(r => [r.pr, r.us, r.prP, r.usP, ...(S.bands === 'none' ? [] : [S.bands !== 'us' ? r.prl9 : null, S.bands !== 'us' ? r.prh9 : null, S.bands !== 'pr' ? r.usl9 : null, S.bands !== 'pr' ? r.ush9 : null])]).filter(v => v != null);
-    const y0 = Math.floor(Math.min(0, ...vals)), y1 = Math.ceil(Math.max(...vals));
-    const i0 = rows[0].i, i1 = rows[rows.length - 1].i;
-    const X = (i) => L + (i - i0) / (i1 - i0) * (W - L - R), Y = (v) => Tp + (y1 - v) / (y1 - y0) * (H - Tp - B);
-    let s = '';
-    const step = y1 - y0 > 12 ? 2 : 1;
-    for (let v = y0; v <= y1; v += step) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? '#8c8e8e' : C.grid}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${esc_(pct(v, 0))}</text>`;
-    const yStep = S.from === 2000 ? 5 : S.from === 2010 ? 2 : 1;
-    for (let y = Math.ceil(i0 / 12); y * 12 <= i1; y++) if (y % yStep === 0) s += `<line x1="${X(y * 12)}" x2="${X(y * 12)}" y1="${H - B}" y2="${H - B + 4}" stroke="${C.muted}"/><text x="${X(y * 12)}" y="${H - B + 17}" text-anchor="middle" class="tick">${y}</text>`;
-    const o = mi(D.projection.origin.pr);
-    s += `<rect x="${X(o)}" y="${Tp}" width="${W - R - X(o)}" height="${H - Tp - B}" fill="#f6f7f9"/>`;
-    s += `<text x="${X(o) + 6}" y="${Tp + 13}" class="axis">${esc_(T('Projection'))}</text>`;
-    const area = (who, lo, hi, op) => { const pts = rows.filter(r => r[who + lo] != null); if (!pts.length) return ''; return `<path d="M${pts.map(r => `${X(r.i).toFixed(1)},${Y(r[who + hi]).toFixed(1)}`).join('L')}L${pts.slice().reverse().map(r => `${X(r.i).toFixed(1)},${Y(r[who + lo]).toFixed(1)}`).join('L')}Z" fill="${C[who]}" fill-opacity="${op}" stroke="none"/>`; };
-    for (const who of ['us', 'pr']) if (S.bands === who || S.bands === 'both') s += area(who, 'l9', 'h9', 0.08) + area(who, 'l8', 'h8', 0.14);
-    const line = (key, color, dash) => { let d = '', pen = false; rows.forEach(r => { const v = r[key]; if (v == null) { pen = false; return; } d += `${pen ? 'L' : 'M'}${X(r.i).toFixed(1)},${Y(v).toFixed(1)}`; pen = true; }); return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${dash ? 2 : 1.8}"${dash ? ' stroke-dasharray="5 4"' : ''}/>`; };
-    s += line('us', C.us) + line('pr', C.pr) + line('usP', C.us, true) + line('prP', C.pr, true);
-    s += `<line id="inRule" x1="0" x2="0" y1="${Tp}" y2="${H - B}" stroke="${C.muted}" stroke-dasharray="2 3" visibility="hidden"/><g id="inTip" visibility="hidden"><rect rx="6" fill="#fff" stroke="#c9ced8"/><text class="lab"></text></g>`;
-    s += `<rect id="inHit" x="${L}" y="${Tp}" width="${W - L - R}" height="${H - Tp - B}" fill="transparent"/>`;
-    const last = D.headline;
-    const label = T('Line chart: 12-month inflation in Puerto Rico and the United States from {from} to {to}, then the projection to {end} with bands. Latest: Puerto Rico {pr}, United States {us}.', { from: S.from, to: monthName(D.latest.pr), end: monthName(D.projection.end), pr: pct(last.pr_yoy), us: pct(last.us_yoy) });
-    $('#inMain').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc_(label)}">${s}</svg>`;
-    const svg = $('#inMain svg'), hit = $('#inHit'), tip = $('#inTip'), rule = $('#inRule');
-    const show = (ev) => {
-      const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-      const i = Math.round(i0 + (p.x - L) / (W - L - R) * (i1 - i0)), r = rows.find(x => x.i === i); if (!r) return;
-      const lines = [monthName(r.k, 'short')];
-      if (r.pr != null) lines.push(`${T('Puerto Rico')}: ${pct(r.pr)}`); else if (r.prP != null) lines.push(`${T('Puerto Rico')}: ${pct(r.prP)} (${pct(r.prl8)} – ${pct(r.prh8)})`);
-      if (r.us != null) lines.push(`${T('United States')}: ${pct(r.us)}`); else if (r.usP != null) lines.push(`${T('United States')}: ${pct(r.usP)} (${pct(r.usl8)} – ${pct(r.ush8)})`);
-      const t = tip.querySelector('text'); t.innerHTML = lines.map((l, j) => `<tspan x="10" dy="${j ? 16 : 18}"${j ? '' : ' font-weight="600"'}>${esc_(l)}</tspan>`).join('');
-      const w = Math.max(...lines.map(l => l.length)) * 6.6 + 20, h = lines.length * 16 + 12, x = X(i) + 12 + w > W ? X(i) - w - 12 : X(i) + 12;
-      tip.querySelector('rect').setAttribute('width', w); tip.querySelector('rect').setAttribute('height', h); tip.setAttribute('transform', `translate(${x},${Tp + 20})`);
-      rule.setAttribute('x1', X(i)); rule.setAttribute('x2', X(i)); rule.setAttribute('visibility', 'visible'); tip.setAttribute('visibility', 'visible');
+    const rows = series(D).filter(r => r.i >= S.from * 12), from = rows.findIndex(r => r.i > mi(D.projection.origin.pr));
+    const yStep = S.from === 2000 ? 5 : S.from === 2010 ? 2 : 1, shows = (who) => S.bands === who || S.bands === 'both';
+    const one = (who) => {
+      const s = { name: T(NAME[who]), color: COL[who], dash: false, values: rows.map(r => (r[who] != null ? r[who] : r[who + 'P'] != null ? r[who + 'P'] : null)) };
+      if (shows(who)) Object.assign(s, { lo: rows.map(r => r[who + 'l8']), hi: rows.map(r => r[who + 'h8']), lo2: rows.map(r => r[who + 'l9']), hi2: rows.map(r => r[who + 'h9']) });
+      return s;
     };
-    hit.addEventListener('mousemove', show);
-    hit.addEventListener('mouseleave', () => { rule.setAttribute('visibility', 'hidden'); tip.setAttribute('visibility', 'hidden'); });
+    Core.charts.line($('#inMain'), {
+      aria: T('Line chart: 12-month inflation in Puerto Rico and the United States from {from} to {to}, then the projection to {end} with bands. Latest: Puerto Rico {pr}, United States {us}.', { from: S.from, to: monthName(D.latest.pr), end: monthName(D.projection.end), pr: pct(D.headline.pr_yoy), us: pct(D.headline.us_yoy) }),
+      labels: rows.map(r => r.k), series: [one('pr'), one('us')], from: from > 0 ? from : null, height: 360,
+      format: (v) => pct(v), axis: (v) => pct(v, v % 1 ? 1 : 0).replace(/\s/g, ''), interval: T('80% band'), interval2: T('95% band'), head: T('Month'), order: 'desc',
+      tick: (k) => k.endsWith('-01') && Number(k.slice(0, 4)) % yStep === 0, short: (k) => k.slice(0, 4), tip: (k) => monthName(rows[k].k, 'short'),
+    });
   }
 
   // ── 2. Inflation by year: calendar-year averages, history and projection ──
@@ -120,23 +97,14 @@
     return rows;
   }
   function drawYears() {
-    const rows = yearRows(), W = 900, H = 330, L = 46, R = 12, Tp = 14, B = 34;
-    const vals = rows.flatMap(r => [r.pr, r.us, r.pl, r.ph, r.ul, r.uh]).filter(v => v != null);
-    const y0 = Math.floor(Math.min(0, ...vals)), y1 = Math.ceil(Math.max(...vals));
-    const bw = (W - L - R) / rows.length, Y = (v) => Tp + (y1 - v) / (y1 - y0) * (H - Tp - B);
-    let s = '';
-    for (let v = y0; v <= y1; v++) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? '#8c8e8e' : C.grid}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${esc_(pct(v, 0))}</text>`;
-    rows.forEach((r, j) => {
-      const x = L + j * bw;
-      [['pr', r.pr, r.pl, r.ph], ['us', r.us, r.ul, r.uh]].forEach(([who, v, lo, hi], q) => {
-        if (v == null) return;
-        const bx = x + bw * (0.12 + q * 0.38), w = bw * 0.36;
-        s += `<rect x="${bx.toFixed(1)}" y="${Math.min(Y(v), Y(0)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.abs(Y(v) - Y(0)).toFixed(1)}" fill="${C[who]}" fill-opacity="${r.proj ? 0.35 : 1}"${r.proj ? ` stroke="${C[who]}" stroke-dasharray="2 2"` : ''}><title>${esc_(`${r.year} · ${T(who === 'pr' ? 'Puerto Rico' : 'United States')}: ${pct(v)}${r.proj ? ' (' + T('projected') + ')' : ''}`)}</title></rect>`;
-        if (lo != null && hi != null) s += `<line x1="${(bx + w / 2).toFixed(1)}" x2="${(bx + w / 2).toFixed(1)}" y1="${Y(hi).toFixed(1)}" y2="${Y(lo).toFixed(1)}" stroke="${C[who]}" stroke-width="1.2"/>`;
-      });
-      if (r.year % 5 === 0) s += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - B + 16}" text-anchor="middle" class="tick">${r.year}</text>`;
+    const rows = yearRows(), from = rows.findIndex(r => r.proj);
+    Core.charts.bar($('#inYears'), {
+      aria: T('Bar chart: average inflation of each calendar year in Puerto Rico and the United States; lighter bars are projected, with their 80% range'),
+      labels: rows.map(r => String(r.year)), from: from >= 0 ? from : null, format: (v) => pct(v), axis: (v) => pct(v, v % 1 ? 1 : 0).replace(/\s/g, ''), interval: T('80% band'), head: T('Year'), table: false,
+      series: [{ name: T('Puerto Rico'), color: COL.pr, values: rows.map(r => r.pr), lo: rows.map(r => r.pl), hi: rows.map(r => r.ph) },
+        { name: T('United States'), color: COL.us, values: rows.map(r => r.us), lo: rows.map(r => r.ul), hi: rows.map(r => r.uh) }],
+      tick: (l) => Number(l) % 5 === 0,
     });
-    $('#inYears').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc_(T('Bar chart: average inflation of each calendar year in Puerto Rico and the United States; lighter bars are projected, with their 80% range'))}">${s}</svg>`;
     const head = `<tr><th scope="col">${esc_(T('Year'))}</th><th scope="col" class="num">${esc_(T('Puerto Rico'))}</th><th scope="col" class="num">${esc_(T('United States'))}</th><th scope="col" class="num">${esc_(T('Difference (points)'))}</th><th scope="col">${esc_(T('Note'))}</th></tr>`;
     const body = rows.slice().reverse().map(r => `<tr><th scope="row">${r.year}</th><td class="num">${esc_(pct(r.pr))}${r.proj && r.pl != null ? `<br><span class="pm-small">${esc_(pct(r.pl))} – ${esc_(pct(r.ph))}</span>` : ''}</td><td class="num">${esc_(pct(r.us))}${r.proj && r.ul != null ? `<br><span class="pm-small">${esc_(pct(r.ul))} – ${esc_(pct(r.uh))}</span>` : ''}</td><td class="num">${r.pr != null && r.us != null ? esc_(fmt(Math.round((r.pr - r.us) * 10) / 10 + 0, 1)) : '—'}</td><td>${r.proj ? esc_(r.part ? T('{n} months observed, the rest projected', { n: r.part }) : T('projected (80% range)')) : ''}</td></tr>`).join('');
     $('#inYearTable').innerHTML = `<table class="pm-table"><caption class="pm-small">${esc_(T('Average of the 12 monthly index values of each year over the year before.'))}</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
@@ -148,16 +116,10 @@
     const body = g.map(r => `<tr><th scope="row">${esc_(T(GROUP[r.key]))}</th><td class="num">${esc_(pct(r.weight))}</td><td class="num">${esc_(pct(r.pr_yoy))}</td><td class="num">${esc_(pct(r.us_yoy))}</td><td class="num">${esc_(pct(r.pr_since2020))}</td><td class="num">${esc_(pct(r.us_since2020))}</td></tr>`).join('');
     $('#inGroups').innerHTML = `<table class="pm-table"><thead><tr>${head.map((h, j) => `<th scope="col"${j ? ' class="num"' : ''}>${esc_(T(h))}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table>`;
     // since January 2020, a pair of bars per group
-    const W = 900, rowH = 30, L = 210, R = 60, H = g.length * rowH + 30;
-    const mx = Math.max(...g.flatMap(r => [r.pr_since2020, r.us_since2020])), X = (v) => L + v / mx * (W - L - R);
-    let s = '';
-    g.forEach((r, j) => {
-      const y = 10 + j * rowH;
-      s += `<text x="${L - 8}" y="${y + 16}" text-anchor="end" class="lab">${esc_(T(GROUP[r.key]))}</text>`;
-      s += `<rect x="${L}" y="${y + 3}" width="${(X(r.pr_since2020) - L).toFixed(1)}" height="10" fill="${C.pr}"/><text x="${(X(r.pr_since2020) + 4).toFixed(1)}" y="${y + 12}" class="val">${esc_(pct(r.pr_since2020, 0))}</text>`;
-      s += `<rect x="${L}" y="${y + 14}" width="${(X(r.us_since2020) - L).toFixed(1)}" height="10" fill="${C.us}"/><text x="${(X(r.us_since2020) + 4).toFixed(1)}" y="${y + 23}" class="val">${esc_(pct(r.us_since2020, 0))}</text>`;
+    Core.charts.rows($('#inGroupBars'), {
+      aria: T('Bar chart: the rise in prices of each group since January 2020, Puerto Rico and the United States'), labels: g.map(r => T(GROUP[r.key])), values: true, table: false,
+      format: (v) => pct(v, 0), series: [{ name: T('Puerto Rico'), color: COL.pr, values: g.map(r => r.pr_since2020) }, { name: T('United States'), color: COL.us, values: g.map(r => r.us_since2020) }],
     });
-    $('#inGroupBars').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc_(T('Bar chart: the rise in prices of each group since January 2020, Puerto Rico and the United States'))}">${s}</svg>`;
   }
 
   // ── 4. The projection's inputs and the backtest ──
@@ -174,22 +136,16 @@
 
   // ── 5. People and families ──
   function drawIncome() {
-    const rows = D.income.rows, W = 900, H = 310, L = 52, R = 120, Tp = 26, B = 34;
-    const base = rows[0], idxv = (r, who) => 100 * r[who + '_real'] / base[who + '_real'];
-    const vals = rows.flatMap(r => [idxv(r, 'pr'), idxv(r, 'us')]), y0 = Math.floor(Math.min(...vals) / 5) * 5, y1 = Math.ceil(Math.max(...vals) / 5) * 5;
-    const a = rows[0].year, z = rows[rows.length - 1].year, X = (y) => L + (y - a) / (z - a) * (W - L - R), Y = (v) => Tp + (y1 - v) / (y1 - y0) * (H - Tp - B);
-    let s = '';
-    for (let v = y0; v <= y1; v += 5) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 100 ? '#8c8e8e' : C.grid}"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" class="tick">${v}</text>`;
-    for (let y = a; y <= z; y++) if (y % 2 === 0) s += `<text x="${X(y)}" y="${H - B + 16}" text-anchor="middle" class="tick">${y}</text>`;
-    s += `<text x="${L - 40}" y="12" class="axis">${esc_(T('Median household income after inflation, {a} = 100', { a }))}</text>`;
-    for (const who of ['us', 'pr']) {
-      let d = '', prev = null;
-      rows.forEach(r => { d += `${prev != null && r.year - prev > 1 ? 'M' : (d ? 'L' : 'M')}${X(r.year).toFixed(1)},${Y(idxv(r, who)).toFixed(1)}`; prev = r.year; });
-      s += `<path d="${d}" fill="none" stroke="${C[who]}" stroke-width="2"/>` + rows.map(r => `<circle cx="${X(r.year).toFixed(1)}" cy="${Y(idxv(r, who)).toFixed(1)}" r="3" fill="${C[who]}"><title>${esc_(`${r.year} · ${T(who === 'pr' ? 'Puerto Rico' : 'United States')}: ${usd(r[who + '_real'])} (${usd(r[who])} ${T('current dollars')})`)}</title></circle>`).join('');
-      const lr = rows[rows.length - 1];
-      s += `<text x="${X(lr.year) + 6}" y="${Y(idxv(lr, who)) + 4}" class="val" fill="${C[who]}">${esc_(T(who === 'pr' ? 'Puerto Rico' : 'United States'))}</text>`;
-    }
-    $('#inIncome').innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc_(T('Line chart: median household income after inflation, {a} = 100, Puerto Rico and the United States, {a} to {z}', { a, z }))}">${s}</svg>`;
+    const rows = D.income.rows, base = rows[0], a = rows[0].year, z = rows[rows.length - 1].year, by = Object.fromEntries(rows.map(r => [r.year, r]));
+    const years = []; for (let y = a; y <= z; y++) years.push(y);   // a year with no release (2020) is a blank: the line breaks there
+    const idx = (y, who) => (by[y] ? 100 * by[y][who + '_real'] / base[who + '_real'] : null);
+    Core.charts.line($('#inIncome'), {
+      title: T('Median household income after inflation, {a} = 100', { a }),
+      aria: T('Line chart: median household income after inflation, {a} = 100, Puerto Rico and the United States, {a} to {z}', { a, z }),
+      labels: years.map(String), zero: false, table: false, format: (v) => fmt(v, 1), axis: (v) => fmt(v, 0),
+      series: ['pr', 'us'].map(who => ({ name: T(NAME[who]), color: COL[who], dash: false, values: years.map(y => idx(y, who)) })),
+      tick: (l) => Number(l) % 2 === 0,
+    });
     const ref = D.income.ref_year;
     const head = ['Year', 'Puerto Rico, current dollars', 'Puerto Rico, dollars of {y}', 'United States, current dollars', 'United States, dollars of {y}'];
     const body = rows.slice().reverse().map(r => `<tr><th scope="row">${r.year}</th><td class="num">${esc_(usd(r.pr))} <span class="pm-small">± ${esc_(fmt(r.pr_moe, 0))}</span></td><td class="num">${esc_(usd(r.pr_real))}</td><td class="num">${esc_(usd(r.us))} <span class="pm-small">± ${esc_(fmt(r.us_moe, 0))}</span></td><td class="num">${esc_(usd(r.us_real))}</td></tr>`).join('');

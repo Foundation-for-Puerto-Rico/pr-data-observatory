@@ -1,0 +1,2628 @@
+{
+ "plan": "guanica_hmp_2024",
+ "about": "Items of the action plan (Tabla 72 to Tabla 77). Draft: verify.py checks each quote on its page; a person reviews each item before review.status becomes 'reviewed'.",
+ "items": [
+  {
+   "id": "guanica_hmp_2024:P-1",
+   "plan": "guanica_hmp_2024",
+   "code": "P-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Ordenanza de multas por botar relleno y basura en cauces",
+    "en": "Ordinance fining dumping in waterways",
+    "translated": "en"
+   },
+   "text": "Preparar ordenanza municipal y que la misma sea aprobada por la Asamblea Municipal para imponer multas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el flujo natural de las aguas reduciendo la capacidad de flujo de los ríos, quebradas y humedales y/o que deterioren la calidad de sus aguas. Plan 2020, Meta 1, Actividad 1.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se sugiere se elimine. Existen las regulaciones y leyes que atienden esta medida a nivel estatal y federal. El municipio, como parte de su deber ministerial, vigila por el cumplimiento de estas.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Presupuesto Operacional del Municipio de Guánica",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir un evento de inundación; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Legislatura Municipal • Policía Municipal • Obras Publicas Municipal • Oficina local de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=331",
+    "page": 331,
+    "page_end": 331,
+    "printed_page": "329",
+    "source_locator": "Tabla 72, P-1",
+    "quote": "Preparar ordenanza municipal y que la misma sea aprobada por la Asamblea Municipal para imponer multas a individuos que dispongan de relleno, basura, escombros y otros materiales que obstruyan el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-2",
+   "plan": "guanica_hmp_2024",
+   "code": "P-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Moratorias de construcción en zonas de alto riesgo",
+    "en": "Building moratoriums in high-risk zones",
+    "translated": "en"
+   },
+   "text": "Aprobar ordenanzas municipales para implantar moratorias de construcción y/o reconstrucción de viviendas o de otras estructuras que están ubicadas en zonas de alto riesgo luego de un desastre. Plan 2020, Meta 1, Actividad 2.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Con relación a las moratorias o cualquier tipo de permiso de construcción, se debe cumplir con los procedimientos y reglamentos de OGPe.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Presupuesto Operacional del Municipio de Guánica",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir un evento de inundación; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Municipio de Guánica Oficina del Alcalde • Legislatura Municipal • Oficina de Administración del Municipio • Oficina de Secretaría Municipal • Oficina local de Manejo de Emergencias • Oficina de Planificación/Asesor de Planificación y/o Oficina Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=332",
+    "page": 332,
+    "page_end": 332,
+    "printed_page": "330",
+    "source_locator": "Tabla 72, P-2",
+    "quote": "Aprobar ordenanzas municipales para implantar moratorias de construcción y/o reconstrucción de viviendas o de otras estructuras que están ubicadas en zonas de alto riesgo luego de un desastre. Plan 2020,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-3",
+   "plan": "guanica_hmp_2024",
+   "code": "P-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario georreferenciado de instalaciones vulnerables a terremotos",
+    "en": "GIS inventory of buildings vulnerable to earthquakes",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de todas las instalaciones que son muy vulnerables a terremotos: instalaciones/estructuras críticas del Municipio, residencias, instalaciones privadas y/o comerciales. Plan 2020, Meta 1, Actividad 3.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "El municipio debe identificar fondos para la adquisición de los programas. El municipio no cuenta con presupuesto para la adquisición de los programas para geo referencia.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "Oficina del Alcalde – Responsable de implementar la acción • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina de Planificación/Asesor de Planificación y/o Oficina Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=333",
+    "page": 333,
+    "page_end": 333,
+    "printed_page": "331",
+    "source_locator": "Tabla 72, P-3",
+    "quote": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de todas las instalaciones que son muy vulnerables a terremotos: instalaciones/estructuras críticas del Municipio, residencias, instalaciones",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-4",
+   "plan": "guanica_hmp_2024",
+   "code": "P-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario georreferenciado de propiedades municipales e instalaciones críticas",
+    "en": "GIS inventory of municipal property and critical facilities",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las propiedades del Municipio y de instalaciones críticas y/o sensitivas a deslizamientos de terrenos. Plan 2020, Meta 1, Actividad 4.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "El municipio debe identificar fondos para la adquisición de los programas. El municipio no cuenta con presupuesto para la adquisición de los programas para geo referencia.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA a través de (HMGP)/Pre-Disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Administración del Municipio • Oficina de Planificación/Asesor de Planificación y/o Oficina Fondos Federales • Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=333",
+    "page": 333,
+    "page_end": 333,
+    "printed_page": "331",
+    "source_locator": "Tabla 72, P-4",
+    "quote": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de las propiedades del Municipio y de instalaciones críticas y/o sensitivas a deslizamientos de terrenos. Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-5",
+   "plan": "guanica_hmp_2024",
+   "code": "P-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Inventario georreferenciado de estructuras susceptibles a deslizamientos",
+    "en": "GIS inventory of buildings at risk of landslides",
+    "translated": "en"
+   },
+   "text": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de todas las residencias y facilidades privadas susceptibles a deslizamientos u otros movimientos de terrenos. Plan 2020, Meta 1, Actividad 5.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "landslide"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "El municipio debe identificar fondos para la adquisición de los programas. El municipio no cuenta con presupuesto para la adquisición de los programas para geo referencia.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 100000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $100,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA a través de (HMGP)/Pre-Disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Administración del Municipio • Oficina de Planificación/Asesor de Planificación u Oficina de Fondos Federales • Oficina de Obras Públicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=334",
+    "page": 334,
+    "page_end": 334,
+    "printed_page": "332",
+    "source_locator": "Tabla 72, P-5",
+    "quote": "Realizar un inventario digital, georreferenciado, utilizando GPS y un sistema de información geográfica (GIS), de todas las residencias y facilidades privadas susceptibles a deslizamientos u otros movimientos de terrenos. Plan",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-6",
+   "plan": "guanica_hmp_2024",
+   "code": "P-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reemplazar postes y cables eléctricos deteriorados",
+    "en": "Replace deteriorated power poles and lines",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo el reemplazo los postes y/o cables del sistema eléctrico que se encuentra en deterioro mediante un proyecto de implantar un sistema de energía soterrado. Plan 2020, Meta 2, Actividad 3.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "in_progress",
+    "as_stated": "Estrategia viene del primer plan. LUMA no ha comenzado a trabajar con el soterrado. Solamente han reemplazado algunos postes y tendido eléctrico. Bajo el programa de revitalización de los centros urbanos. Se está trabajando en el Malecón y Plaza Pública.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad; Fomentar un modelo de infraestructura más resiliente; Protección de instalaciones críticas."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• LUMA • Obras Públicas Municipal • Oficina de Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=335",
+    "page": 335,
+    "page_end": 335,
+    "printed_page": "333",
+    "source_locator": "Tabla 72, P-6",
+    "quote": "Llevar a cabo el reemplazo los postes y/o cables del sistema eléctrico que se encuentra en deterioro mediante un proyecto de implantar un sistema de energía soterrado. Plan 2020, Meta",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-7",
+   "plan": "guanica_hmp_2024",
+   "code": "P-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Apoyar el proyecto de control de inundaciones",
+    "en": "Support the flood control project",
+    "translated": "en"
+   },
+   "text": "Colaborar con las actividades que sean necesarias para que se cumpla y se comience con el desarrollo del Proyecto de Control de Inundaciones en el Río Loco, según establecido en el PICA vigente. Plan 2020, Meta 2, Actividad 4.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Búsqueda de ayudas, programas o fondos disponibles para esta actividad. Se coordinará comunicación con la Guardia Nacional y el Cuerpo de Ingenieros.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir eventos de inundación."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• USACE Municipio de Guánica Oficina del Alcalde • Oficina de Planificación/Fondos Federales • Obras Públicas Municipal • Oficina local de Manejo de Emergencias • Departamento de Recursos Naturales y Ambientales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=336",
+    "page": 336,
+    "page_end": 336,
+    "printed_page": "334",
+    "source_locator": "Tabla 72, P-7",
+    "quote": "Colaborar con las actividades que sean necesarias para que se cumpla y se comience con el desarrollo del Proyecto de Control de Inundaciones en el Río Loco, según establecido en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-8",
+   "plan": "guanica_hmp_2024",
+   "code": "P-8",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejorar las bombas del Malecón (AAA)",
+    "en": "Upgrade the Malecón pumps (AAA)",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo mejoras al Sistema de Bombas del Malecón de Guánica que pertenecen a la AAA, para adecuar su capacidad de bombeo de manera que se puedan evitar las inundaciones a consecuencia de su insuficiencia operacional actual. Plan 2020, Meta 2, Actividad 5.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Sometido a FEMA a través de HMPG y se obligaron los fondos por el daño ocasionado por Huracán María para la reparación.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 1000000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $1,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA a través de (HMGP)/Pre-Disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• AAA • Municipio de Guánica Oficina del Alcalde • Oficina de Planificación/Fondos Federales • Obras Publicas Municipal • Oficina local de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=336",
+    "page": 336,
+    "page_end": 336,
+    "printed_page": "334",
+    "source_locator": "Tabla 72, P-8",
+    "quote": "Llevar a cabo mejoras al Sistema de Bombas del Malecón de Guánica que pertenecen a la AAA, para adecuar su capacidad de bombeo de manera que se puedan evitar las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-9",
+   "plan": "guanica_hmp_2024",
+   "code": "P-9",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Mejorar el drenaje de la Avenida 25 de Julio",
+    "en": "Improve drainage on 25 de Julio Avenue",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo mejoras al Sistema de Drenaje ubicado en la Avenida 25 de Julio y en el lado Oeste de esa vía. Plan 2020, Meta 2, Actividad 6.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se sometió propuesta a FEMA. Sistema de alcantarillado, charcas de retención en PR-333, Calle Ochoa y gaviones.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 3000000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $3,000,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA a través de (HMGP)/Pre-Disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "3 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Planificación/Fondos Federales • Obras Publicas Municipal • Oficina local de Manejo de Emergencias • AAA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=337",
+    "page": 337,
+    "page_end": 337,
+    "printed_page": "335",
+    "source_locator": "Tabla 72, P-9",
+    "quote": "Llevar a cabo mejoras al Sistema de Drenaje ubicado en la Avenida 25 de Julio y en el lado Oeste de esa vía. Plan 2020, Meta 2, Actividad 6",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-10",
+   "plan": "guanica_hmp_2024",
+   "code": "P-10",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Activar el comité del plan de mitigación",
+    "en": "Activate the mitigation plan committee",
+    "translated": "en"
+   },
+   "text": "Activar y/o reorganizar (de ser necesario) al Comité de Planificación del Plan de Mitigación contra Peligros Naturales Múltiples del Municipio para comenzar los trabajos de implantación de las estrategias/acciones recomendadas una vez sea aprobado por FEMA. Plan 2020, Meta 3, Actividad 1.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "En evaluación posibles candidatos para el Comité.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad; Establecer un modelo de desarrollo sostenible; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo; Optimización de recursos gubernamentales; Incrementar la resiliencia de residentes."
+   },
+   "timeframe": {
+    "as_stated": "1 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Planificación/Fondos Federales /Asesor de Planificación • Oficina Local para el Manejo de Emergencias • Oficina de Administración • Otras dependencias del gobierno local que sean necesarias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=338",
+    "page": 338,
+    "page_end": 338,
+    "printed_page": "336",
+    "source_locator": "Tabla 72, P-10",
+    "quote": "Activar y/o reorganizar (de ser necesario) al Comité de Planificación del Plan de Mitigación contra Peligros Naturales Múltiples del Municipio para comenzar los trabajos de implantación de las estrategias/acciones recomendadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-11",
+   "plan": "guanica_hmp_2024",
+   "code": "P-11",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Incorporar el plan de mitigación en los planes de emergencia",
+    "en": "Build the mitigation plan into the emergency plans",
+    "translated": "en"
+   },
+   "text": "Incorporar los hallazgos y/o recomendaciones del Plan de Mitigación del Municipio en los planes de manejo de emergencias (preparación, respuesta, recuperación) dentro del contexto/ políticas/requisitos de mitigación contra los peligros naturales múltiples. Plan 2020, Meta 3, Actividad 2.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En desarrollo al contemplarse la aprobación del Plan actual.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad; Establecer un modelo de desarrollo sostenible; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo; Optimización de recursos gubernamentales; Incrementar la resiliencia de residentes."
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Planificación/Fondos Federales • Oficina Local para el Manejo de Emergencias • Oficina local de Bomberos • Policía Municipal • Representante de la Legislatura Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=339",
+    "page": 339,
+    "page_end": 339,
+    "printed_page": "337",
+    "source_locator": "Tabla 72, P-11",
+    "quote": "Incorporar los hallazgos y/o recomendaciones del Plan de Mitigación del Municipio en los planes de manejo de emergencias (preparación, respuesta, recuperación) dentro del contexto/ políticas/requisitos de mitigación contra los peligros",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-12",
+   "plan": "guanica_hmp_2024",
+   "code": "P-12",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Actualizar los planes de contingencia para sequía",
+    "en": "Update drought contingency plans",
+    "translated": "en"
+   },
+   "text": "Revisar y actualizar, de ser necesario, los planes operacionales de contingencia que tiene el Municipio para lidiar con el impacto de eventos de sequía y el racionamiento y/o distribución de agua a través de las comunidades del Municipio. Plan 2020, Meta 3, Actividad 3.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "OMME – Plan establecido y vigente.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "A través del presupuesto operacional existente en el Municipio de Guánica, AAA. Propuestas a FEMA para solicitar fondos de HMGP, y Pre-Disaster Mitigation (PDM)",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir un evento de sequía; Asegurar un desarrollo urbano sostenible para maximizar el recurso agua y minimizar su-uso sub-óptimo."
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina Servicios a la Comunidad • Oficina de Administración del Municipio • Oficina de Planificación/Asesor de Planificación y/u Oficina Fondos Federales"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=340",
+    "page": 340,
+    "page_end": 340,
+    "printed_page": "338",
+    "source_locator": "Tabla 72, P-12",
+    "quote": "Revisar y actualizar, de ser necesario, los planes operacionales de contingencia que tiene el Municipio para lidiar con el impacto de eventos de sequía y el racionamiento y/o distribución de",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-13",
+   "plan": "guanica_hmp_2024",
+   "code": "P-13",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Políticas de mitigación en el uso del suelo",
+    "en": "Mitigation policies in land use",
+    "translated": "en"
+   },
+   "text": "Promover y auspiciar políticas/estrategias de mitigación en la planificación del uso los terrenos (suelo) incluyendo reglamentaciones de la Legislatura municipal, para que los desarrollos del Municipio sean localizados en lugares dónde la nueva infraestructura pública y/o privada no sea afectada por los peligros naturales identificados en el Plan. Plan 2020, Meta 3, Actividad 4.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "flood",
+    "landslide",
+    "storm_surge",
+    "tsunami",
+    "wind"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Con relación a las políticas, estrategias, planificación o reglamentación, se debe cumplir con los procedimientos y reglamentos de OGPe.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Guánica – Se manejará a través del presupuesto de operación del Municipio.",
+    "programs": [],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de un desastre ambiental; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "18 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Planificación/Asesor • Oficina de Administración Municipal • Oficina Municipal de Obras Públicas • Legislatura"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=341",
+    "page": 341,
+    "page_end": 341,
+    "printed_page": "339",
+    "source_locator": "Tabla 72, P-13",
+    "quote": "Promover y auspiciar políticas/estrategias de mitigación en la planificación del uso los terrenos (suelo) incluyendo reglamentaciones de la Legislatura municipal, para que los desarrollos del Municipio sean localizados en lugares",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-14",
+   "plan": "guanica_hmp_2024",
+   "code": "P-14",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Plan de manejo de la cuenca del Río Loco",
+    "en": "Río Loco watershed management plan",
+    "translated": "en"
+   },
+   "text": "Crear un Comité con personal cualificado para que puedan diseñar y desarrollar un Plan Integral de Manejo de la Cuenca Hidrográfica del Río Loco y sus tributarios según establecido en el PICA. Plan 2020, Meta 3, Actividad 5.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Verificación de personal necesario en el Comité. Cuenca del Rio Loco empieza en el pueblo de Yauco y se debe establecer representación del mismo.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Se continua el esfuerzo a través de acuerdos de entendimiento entre el municipio y agencias reguladores. Se subvencionará con fondos de los presupuestos operacionales del Municipio de Guánica, del DRNA, AEE, PRJP, FEMA.",
+    "programs": [
+     "dnrea",
+     "fema",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad; Establecer un modelo de desarrollo sostenible; Protección de instalaciones críticas; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "18 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina de Planificación/Asesor de Planificación/Oficina Fondos Federales • USACE • DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=342",
+    "page": 342,
+    "page_end": 342,
+    "printed_page": "340",
+    "source_locator": "Tabla 72, P-14",
+    "quote": "Crear un Comité con personal cualificado para que puedan diseñar y desarrollar un Plan Integral de Manejo de la Cuenca Hidrográfica del Río Loco y sus tributarios según establecido en",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:P-15",
+   "plan": "guanica_hmp_2024",
+   "code": "P-15",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adquirir terrenos junto a la Laguna de Guánica",
+    "en": "Acquire land by the Guánica lagoon",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo proyectos de adquisición de terrenos en el área de la Laguna de Guánica que sean necesarios para así restringir su uso, de manera que se aumenten las áreas naturales protegidas. Esta acción garantizará su conservación / preservación de la función natural y beneficios que proveen para el medioambiente del municipio. Plan 2020, Meta 3, Actividad 6.",
+   "lang": "es",
+   "category": "Prevención",
+   "hazards": [
+    "earthquake",
+    "flood"
+   ],
+   "priority": {
+    "value": "low",
+    "as_stated": "Baja"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Estableciendo estrategias de como adquirir terrenos ya que son del estado. Comunidad aledaña se encuentra organizada y en espera de este proyecto.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 5000000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $5,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Subvenciones a través de propuestas del Municipio a: PR DRNA, Fideicomiso de Conservación de Puerto Rico, US Fish and Wildlife Service y solicitud de Asignaciones Legislativas. El costo aproximado de este proyecto es de",
+    "programs": [
+     "dnrea"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina de Planificación/Asesor de Planificación/Oficina Fondos Federales • PR-DRNA – Oficina de Patrimonio Natural"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=343",
+    "page": 343,
+    "page_end": 343,
+    "printed_page": "341",
+    "source_locator": "Tabla 72, P-15",
+    "quote": "Llevar a cabo proyectos de adquisición de terrenos en el área de la Laguna de Guánica que sean necesarios para así restringir su uso, de manera que se aumenten las",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:PP-1",
+   "plan": "guanica_hmp_2024",
+   "code": "PP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Tormenteras en instalaciones gubernamentales y críticas",
+    "en": "Storm shutters for government and critical facilities",
+    "translated": "en"
+   },
+   "text": "Proteger todas las facilidades gubernamentales y las facilidades críticas que necesitan tormenteras incluyendo refugios, centros de salud, hogares para personas de edad avanzada, etc., que así lo requieran a fin de reducir su vulnerabilidad a daños por el viento y la lluvia de eventos atmosféricos (tormentas, huracanes, ondas tropicales, etc.). Plan 2020, Meta 2, Actividad 2.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Búsqueda de fondos y propuestas federales para este tipo de actividad (MIT, etc.)",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 8000000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $8,000,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA por el Municipio de Guánica, para obtener subvención de HMGP o de fondos competitivos de PDM (Pre-Disaster Mitigation Grants) así como solicitando auspicio privado proveniente de instituciones privadas y/o organizaciones cívicas",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "private"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Planificación/Fondos Federales • Oficina de Sistemas de Información dl Municipio • Obras Publicas Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=344",
+    "page": 344,
+    "page_end": 344,
+    "printed_page": "342",
+    "source_locator": "Tabla 73, PP-1",
+    "quote": "Proteger todas las facilidades gubernamentales y las facilidades críticas que necesitan tormenteras incluyendo refugios, centros de salud, hogares para personas de edad avanzada, etc., que así lo requieran a fin",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:PP-2",
+   "plan": "guanica_hmp_2024",
+   "code": "PP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Reforzar las 12 escuelas del municipio",
+    "en": "Retrofit the municipio's 12 schools",
+    "translated": "en"
+   },
+   "text": "Desarrollar proyectos de mejoras las 12 escuelas del Municipio de Guánica. Estas mejoras incluyen refuerzo y modificaciones a las estructuras para que sean resistentes a terremotos y que cumplan con el Nuevo Código de Construcción del 2018. Se instalarán cisternas y generadores de emergencia para proveer energía eléctrica. Las escuelas están distribuidas a través del municipio y son utilizadas como refugios. Plan 2020, Meta 2, Actividad 7.",
+   "lang": "es",
+   "category": "Protección de la propiedad",
+   "hazards": [
+    "earthquake"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "dropped",
+    "as_stated": "Se eliminará esta estrategia en la próxima revisión, por tratarse de un deber de Departamento de Educación. El municipio se mantiene en comunicación con departamento.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 15000000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $15, 000,000.00."
+   },
+   "funding": {
+    "sources_as_stated": "Subvención a través de HMGP y PDM de FEMA, del presupuesto operacional existente del Municipio de Guánica y las agencias estatales/federales concernidas. El costo de estos proyectos es aproximadamente",
+    "programs": [
+     "federal_unspecified",
+     "fema_hmgp",
+     "fema_pdm",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina de Planificación/Asesor de Planificación y/u Oficina Fondos Federales •Departamento de Educación •Edificios Públicos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=345",
+    "page": 345,
+    "page_end": 345,
+    "printed_page": "343",
+    "source_locator": "Tabla 73, PP-2",
+    "quote": "Desarrollar proyectos de mejoras las 12 escuelas del Municipio de Guánica. Estas mejoras incluyen refuerzo y modificaciones a las estructuras para que sean resistentes a terremotos y que cumplan con",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:PRN-1",
+   "plan": "guanica_hmp_2024",
+   "code": "PRN-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Coordinar la limpieza de ríos con agencias estatales",
+    "en": "Coordinate river cleanup with state agencies",
+    "translated": "en"
+   },
+   "text": "Coordinar trabajos de limpieza en los ríos y sus afluyentes con otras agencias estatales.",
+   "lang": "es",
+   "category": "Protección de los recursos naturales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Es acción es nueva en esta actualización. Trabajo que tiene continuidad.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Estatal y Municipal",
+    "programs": [
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Minimizar el riesgo en la pérdida de vida humana, la inversión de recuperación es menos costosa."
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "OMME coordinará con DRNA"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=346",
+    "page": 346,
+    "page_end": 346,
+    "printed_page": "344",
+    "source_locator": "Tabla 74, PRN-1",
+    "quote": "Coordinar trabajos de limpieza en los ríos y sus afluyentes con otras agencias estatales",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:PE-1",
+   "plan": "guanica_hmp_2024",
+   "code": "PE-1",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Nuevo Centro de Operaciones de Emergencia municipal",
+    "en": "New municipal emergency operations center",
+    "translated": "en"
+   },
+   "text": "Reubicar y Construir un nuevo Centro de Operaciones de Emergencias (COE) Municipal. Plan 2020, Meta 2, Actividad 1.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se sometió propuesta a FEMA a través de HMPG, y se obligaron los fondos por el daño ocasionado por huracán María para la reparación.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 3500000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $3,500,000.00"
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales a través de Propuesta del Municipio a FEMA HMGP/PreDisaster Mitigation (PDM) y fondos locales de acuerdo con los requisitos de pareo de fondos del Programa HMGP",
+    "programs": [
+     "federal_unspecified",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina Local de Manejo de Emergencias • Oficina local de Planificación y/o de Proyectos Federales • Oficina de Administración Municipal • Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 75, PE-1",
+    "quote": "Reubicar y Construir un nuevo Centro de Operaciones de Emergencias (COE) Municipal. Plan 2020, Meta 2, Actividad 1",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:PE-2",
+   "plan": "guanica_hmp_2024",
+   "code": "PE-2",
+   "printed_code": null,
+   "type": "project",
+   "title": {
+    "es": "Refugios de desalojo vertical",
+    "en": "Vertical evacuation shelters",
+    "translated": "en"
+   },
+   "text": "Construcción de refugios de desalojo vertical a través del Municipio.",
+   "lang": "es",
+   "category": "Proyectos estructurales",
+   "hazards": [
+    "tsunami"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta acción se documenta nueva en esta actualización.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos Federales a través de Propuesta del Municipio a FEMA HMGP/PreDisaster Mitigation (PDM) y fondos locales de acuerdo con los requisitos de pareo de fondos del Programa HMGP",
+    "programs": [
+     "federal_unspecified",
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "El beneficio de los refugios de evacuación vertical es proteger la seguridad de la vida de la comunidad."
+   },
+   "timeframe": {
+    "as_stated": "10 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina Local de Manejo de Emergencias • Oficina local de Planificación y/o de Proyectos Federales • Oficina de Administración Municipal • Oficina Municipal de Obras Públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=347",
+    "page": 347,
+    "page_end": 347,
+    "printed_page": "345",
+    "source_locator": "Tabla 75, PE-2",
+    "quote": "Construcción de refugios de desalojo vertical a través del Municipio",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:SE-1",
+   "plan": "guanica_hmp_2024",
+   "code": "SE-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adiestrar a líderes comunitarios para emergencias",
+    "en": "Train community leaders for emergencies",
+    "translated": "en"
+   },
+   "text": "Identificación de líderes comunitarios para adiestramientos efectivos y coordinados para manejar eventos de emergencias.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta acción es nueva en esta actualización.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Salvar vidas y propiedades."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 76, SE-1",
+    "quote": "Identificación de líderes comunitarios para adiestramientos efectivos y coordinados para manejar eventos de emergencias",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:SE-2",
+   "plan": "guanica_hmp_2024",
+   "code": "SE-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Equipo y maquinaria para bombeo de aguas",
+    "en": "Water pumping equipment",
+    "translated": "en"
+   },
+   "text": "Adquisición de equipo y maquinaria para bombeo de aguas.",
+   "lang": "es",
+   "category": "Servicios de emergencia",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "proposed",
+    "as_stated": "Esta acción es nueva en esta actualización.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Gobierno Municipal, Estatal y Federal",
+    "programs": [
+     "federal_unspecified",
+     "municipal",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Salvar vidas y propiedades."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Oficina local de Manejo de Emergencias"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=348",
+    "page": 348,
+    "page_end": 348,
+    "printed_page": "346",
+    "source_locator": "Tabla 76, SE-2",
+    "quote": "Adquisición de equipo y maquinaria para bombeo de aguas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-1",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-1",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Información de mitigación en el portal municipal",
+    "en": "Mitigation information on the municipal website",
+    "translated": "en"
+   },
+   "text": "Modificar y ampliar el portal de Internet municipal para que provea información sobre la mitigación de riesgos contra peligros naturales múltiples que pueden impactar al Municipio de Guánica. Plan 2020, Meta 4, Actividad 1.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se contrató una compañía para manejar una aplicación del Municipio de Guánica. Establecer un plan de comunicación y propaganda en las redes sociales del municipio En facebook hay una página oficial del Municipio donde se publican las iniciativas de mitigación.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 35000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $35,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA por el Municipio de Guánica, para obtener subvención de HMGP o de PDM (Pre-Disaster Mitigation Grants) así como solicitando auspicio privado proveniente de instituciones educativas, bancarias, financieras, empresas y organizaciones cívicas. Fondos/asistencia de FEMA a la Agencia Estatal para Manejo de Emergencias (AEMEAD) para el Programa de Huracanes y el Programa de Terremotos.",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "private",
+     "state"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Sistemas de Información del Municipio • Oficina de Servicios al ciudadano •Oficina de asuntos públicos, relaciones públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=349",
+    "page": 349,
+    "page_end": 349,
+    "printed_page": "347",
+    "source_locator": "Tabla 77, ECP-1",
+    "quote": "Modificar y ampliar el portal de Internet municipal para que provea información sobre la mitigación de riesgos contra peligros naturales múltiples que pueden impactar al Municipio de Guánica. Plan 2020,",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-2",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-2",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Educar a compradores e inquilinos sobre mitigación",
+    "en": "Teach home buyers and renters about mitigation",
+    "translated": "en"
+   },
+   "text": "Educar a los compradores y arrendatarios de viviendas sobre las diversas medidas de mitigación de desastres mediante la distribución de material educativo impreso que podrá estar disponible en diferentes instituciones/establecim ientos públicos y privados (oficinas del municipio, banca, financieras, ferreterías, etc.), así como a través del portal de Internet municipal. Plan 2020, Meta 4, Actividad 2.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "under_evaluation",
+    "as_stated": "Identificación de fondos y adquisición de materiales.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 15000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $15,000"
+   },
+   "funding": {
+    "sources_as_stated": "Propuesta a FEMA por el Municipio de Guánica, para obtener subvención de HMGP o de PDM (Pre-Disaster Mitigation Grants) así como solicitando auspicio privado proveniente de instituciones educativas, bancarias, financieras, empresas y organizaciones cívicas",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "private"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "Continua",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Sistemas de Información del Municipio • Oficina de Servicios al Ciudadano • Oficina de asuntos públicos, relaciones públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=350",
+    "page": 350,
+    "page_end": 350,
+    "printed_page": "348",
+    "source_locator": "Tabla 77, ECP-2",
+    "quote": "Educar a los compradores y arrendatarios de viviendas sobre las diversas medidas de mitigación de desastres mediante la distribución de material educativo impreso que podrá estar disponible en diferentes instituciones/establecim",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-3",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-3",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Promover el seguro de inundación (NFIP)",
+    "en": "Promote flood insurance (NFIP)",
+    "translated": "en"
+   },
+   "text": "Educar y Promover la importancia de adquirir el Seguro Nacional contra Inundaciones (propiedad y/o contenido) del “National Flood Insurance Program” (NFIP) para todo dueño de propiedad personal o comercial que tenga su propiedad salda y/o seguro de contenido, tanto para el propietario o como para el que es arrendatario. Plan 2020, Meta 4, Actividad 3.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "flood"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Municipio está en búsqueda de información respecto seguros.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir el impacto económico de las inundaciones; Reducir la vulnerabilidad económica entre la población del municipio."
+   },
+   "timeframe": {
+    "as_stated": "12 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina local de Planificación/A sesor de Planificación •Junta de Planificación"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=351",
+    "page": 351,
+    "page_end": 351,
+    "printed_page": "349",
+    "source_locator": "Tabla 77, ECP-3",
+    "quote": "Educar y Promover la importancia de adquirir el Seguro Nacional contra Inundaciones (propiedad y/o contenido) del “National Flood Insurance Program” (NFIP) para todo dueño de propiedad personal o comercial que",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-4",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-4",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Guías de mitigación no estructural",
+    "en": "Guides on non-structural mitigation",
+    "translated": "en"
+   },
+   "text": "Desarrollar y diseminar guías/manuales dónde se indiquen las medidas de mitigación no estructurales que son recomendadas por FEMA u otras entidades acreditadas, a tales fines. Estas medidas deben ser incorporadas en las facilidades críticas y edificios gubernamentales, y en las residencias en general. Estas guías deben de ser entregadas a dueños y/o administradores de las facilidades y a los residentes del Municipio para que sean implantadas de acuerdo con las necesidades y usos particulares de cada facilidad. Plan 2020, Meta 4, Actividad 4.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "all"
+   ],
+   "priority": {
+    "value": "medium",
+    "as_stated": "Mediana"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En búsqueda de información para preparación guías e implementar.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": 25000,
+    "usd_high": null,
+    "dollars_of": 2024,
+    "kind": "estimate",
+    "as_stated": "Costo estimado: $25,000"
+   },
+   "funding": {
+    "sources_as_stated": "Municipio de Guánica (fondos operacionales) y/o Propuesta a FEMA (HMGP)/ (PDM), Programa de Terremotos de AEMEAD con fondos de FEMA y PR Departamento de Educación. Pública, entre otros",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm",
+     "municipal"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": null
+   },
+   "timeframe": {
+    "as_stated": "18 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina de Administración del Municipio • Oficina local de Manejo de Emergencias • Oficina de Planificación/A sesor de Planificación y/u Oficina Fondos Federales • Oficina de asuntos públicos, relaciones públicas"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=352",
+    "page": 352,
+    "page_end": 352,
+    "printed_page": "350",
+    "source_locator": "Tabla 77, ECP-4",
+    "quote": "Desarrollar y diseminar guías/manuales dónde se indiquen las medidas de mitigación no estructurales que son recomendadas por FEMA u otras entidades acreditadas, a tales fines. Estas medidas deben ser incorporadas",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-5",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-5",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Adiestrar al personal de mantenimiento en mitigación",
+    "en": "Train maintenance staff in mitigation",
+    "translated": "en"
+   },
+   "text": "Se diseñará y proveerá adiestramiento, según sea necesario, para todo el personal de mantenimiento que haga labores de carpintería, electricidad y reparaciones generales en las propiedades del municipio siguiendo el Nuevo Código de Construcción de 2018. Plan 2020, Meta 4, Actividad 5.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "earthquake",
+    "wind"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En búsqueda de recursos para implementar adiestramientos necesarios.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad al incrementar el conocimiento/ capacidad del personal municipal sobre métodos, técnicas y requerimientos establecidos en el Código de Construcción más reciente."
+   },
+   "timeframe": {
+    "as_stated": "36 meses",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina de Administración del Municipio • Oficina de Planificación/A sesor de Planificación y Oficina de Fondos Federales •Oficina de Obras Públicas •Oficina de Vivienda Municipal"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=353",
+    "page": 353,
+    "page_end": 353,
+    "printed_page": "351",
+    "source_locator": "Tabla 77, ECP-5",
+    "quote": "Se diseñará y proveerá adiestramiento, según sea necesario, para todo el personal de mantenimiento que haga labores de carpintería, electricidad y reparaciones generales en las propiedades del municipio siguiendo el",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-6",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-6",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas educativas sobre la sequía",
+    "en": "Public campaigns about drought",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo campañas educativas, según sea necesario, para que la población cree conciencia sobre qué situaciones atmosféricas causan períodos de sequías en la Isla y en el área del Caribe y qué medidas de mitigación son apropiadas para enfrentar estos períodos de manera efectiva. Plan 2020, Meta 4, Actividad 6.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "drought"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "En búsqueda de recursos para implementar.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir sequías; Incrementar la resiliencia de los ciudadanos del municipio ante desastres ambientales; Integración de comunidad en procesos de planificación; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Manejo de Emergencias • Oficina Relaciones/Ser vicios a la Comunidad • Oficina de Administración del Municipio • Oficina de Planificación/A sesor de Planificación y/u Oficina Fondos Federales •Oficina de asuntos públicos, relaciones públicas •Negociado de Bomberos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=354",
+    "page": 354,
+    "page_end": 354,
+    "printed_page": "352",
+    "source_locator": "Tabla 77, ECP-6",
+    "quote": "Llevar a cabo campañas educativas, según sea necesario, para que la población cree conciencia sobre qué situaciones atmosféricas causan períodos de sequías en la Isla y en el área del",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  },
+  {
+   "id": "guanica_hmp_2024:ECP-7",
+   "plan": "guanica_hmp_2024",
+   "code": "ECP-7",
+   "printed_code": null,
+   "type": "action",
+   "title": {
+    "es": "Campañas sobre sequía e incendios forestales",
+    "en": "Campaigns on drought and wildfires",
+    "translated": "en"
+   },
+   "text": "Llevar a cabo campañas educativas para que la población cree conciencia sobre la relación de los períodos de sequías y la incidencia de fuegos de malezas/árboles u otra vegetación, así como en las residencias, y qué medidas de mitigación son apropiadas para evitar y/o minimizar los incendios que ocurren durante estos períodos. Plan 2020, Meta 4, Actividad 7.",
+   "lang": "es",
+   "category": "Educación y concientización pública",
+   "hazards": [
+    "drought",
+    "fire"
+   ],
+   "priority": {
+    "value": "high",
+    "as_stated": "Alta"
+   },
+   "status": {
+    "value": "unknown",
+    "as_stated": "Se está llevando a cabo por la OMME a través de simulacros, charlas y la página de Facebook.",
+    "as_of": "2024"
+   },
+   "cost": {
+    "usd": null,
+    "usd_high": null,
+    "dollars_of": null,
+    "kind": null,
+    "as_stated": null
+   },
+   "funding": {
+    "sources_as_stated": "Fondos del presupuesto general del Municipio de Guánica, fondos de mitigación a través de Propuesta a FEMA-HMGP/Pre-Disaster Mitigation (PDM).",
+    "programs": [
+     "fema_hmgp",
+     "fema_pdm"
+    ],
+    "secured": "not_stated",
+    "benefit_as_stated": "Reducir pérdida de vida y propiedad ante la eventualidad de sufrir sequías y/o fuegos forestales; Incrementar la resiliencia de los ciudadanos del municipio ante desastres ambientales; Integración de comunidad en procesos de planificación; Evitar desarrollos futuros en zonas de alto riesgo."
+   },
+   "timeframe": {
+    "as_stated": "5 años",
+    "start": null,
+    "end": null
+   },
+   "lead": {
+    "as_stated": "• Municipio de Guánica Oficina del Alcalde • Oficina local de Bomberos • Oficina local de Manejo de Emergencias • Oficina Relaciones/Ser vicios a la Comunidad • Oficina de Administración del Municipio • Oficina de Planificación/A sesor de Planificación y Oficina de Fondos Federales • Oficina de asuntos públicos, relaciones públicas • Negociado de Bomberos"
+   },
+   "places": [
+    {
+     "level": "municipio",
+     "geoid": "72055",
+     "name": "Guánica",
+     "basis": "stated"
+    }
+   ],
+   "named_places": [],
+   "place_note": null,
+   "domains": [
+    "hazards"
+   ],
+   "citation": {
+    "source": "https://docs.pr.gov/files/JP-Junta%20de%20Planificacion/Planes%20de%20Mitigaci%C3%B3n%20Aprobados/HMP-GUAN-Approved-240812.pdf#page=355",
+    "page": 355,
+    "page_end": 355,
+    "printed_page": "353",
+    "source_locator": "Tabla 77, ECP-7",
+    "quote": "Llevar a cabo campañas educativas para que la población cree conciencia sobre la relación de los períodos de sequías y la incidencia de fuegos de malezas/árboles u otra vegetación, así",
+    "verification_note": null
+   },
+   "extraction": {
+    "method": "ai_assisted",
+    "tool": "tools/plans/extract_municipal_hmp.py",
+    "date": "2026-12-22",
+    "note": "Table read with tools/plans/hmp_tables.py; titles, kinds and places added by Claude (AI) from the plan's own words."
+   },
+   "review": {
+    "status": "draft",
+    "by": null,
+    "date": null,
+    "quote_check": {
+     "date": "2026-12-22",
+     "sha256": "7503fc2795c281704f1604697a3a390af7ea4cba143212afa27cd0d2b0b8d48b",
+     "method": "exact",
+     "ok": true
+    }
+   }
+  }
+ ]
+}

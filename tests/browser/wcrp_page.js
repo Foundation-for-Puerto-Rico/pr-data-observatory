@@ -76,11 +76,23 @@ async function page(lang, width) {
 }
 
 async function anchors(lang) {
-  for (const id of ['socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
+  const profile = await openPage(`${base}/wcrp.html?lang=${lang}&community=72069%3APunta%20Santiago#crp`, { width: 390, height: 844, noCache: true });
+  check(lang, 'Punta Santiago profile loads eight barrio indicators',
+    await profile.waitFor("document.querySelectorAll('#crpIndicators tbody tr').length === 8", 60000));
+  check(lang, 'the profile fits the viewport and labels its reference barrio',
+    await profile.eval("document.querySelector('#crp').getBoundingClientRect().right <= innerWidth && document.querySelector('#crpIndicators select')?.value === '7206966535'"));
+  check(lang, 'the profile marks estimates with a wide margin and changes within it',
+    await profile.eval("[...document.querySelectorAll('#crpIndicators tbody tr')].every(tr => [1, 2].every(n => { const [v, m] = tr.children[n].firstChild.data.split('±').map(parseFloat); return !(m > v / 2 + .01) || tr.children[n].querySelector('small'); })) && !!document.querySelector('#crpIndicators td:last-child small')"));
+  await profile.close();
+  for (const id of ['crp', 'socialAbout', 'socialNotes', 'ceAbout', 'care', 'method', 'compare', 'sources']) {
     const p = await openPage(`${base}/wcrp.html?lang=${lang}#${id}`, { width: 1400, height: 900, noCache: true });
     await p.waitFor(ready, 60000); await sleep(800);
     const r = await p.eval(`(() => { const e = document.getElementById('${id}'), b = e.getBoundingClientRect(); return { open: e.closest('details').open, inView: b.top >= 0 && b.top < innerHeight - 40 }; })()`);
     check(`${lang} #${id}`, 'a link opens it, in view', r.open && r.inView, r);
+    if (id === 'crp') {
+      check(lang, 'CRP actions link to PDF pages', await p.waitFor("!!document.querySelector('#crpList a[href*=\"#page=\"]')", 15000));
+      check(lang, 'no export for empty search', await p.eval("(() => { const q=document.querySelector('#crpQ'); q.value='zzzzz99999'; q.oninput(); return document.querySelector('#crpExport').disabled; })()"));
+    }
     await p.close();
   }
   const p = await openPage(`${base}/wcrp.html?lang=${lang}#a=econ&v=change`, { width: 1400, height: 900, noCache: true });

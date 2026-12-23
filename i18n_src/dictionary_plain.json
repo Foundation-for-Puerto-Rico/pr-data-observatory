@@ -2409,16 +2409,16 @@
   "es": "El botón de información junto a un conjunto de datos abre una ventana con su definición, años, fuentes y licencias. También enlaza a su ficha en el diccionario y permite descargar todos sus años como archivo CSV (valores separados por comas)."
  },
  "layers.chat": {
-  "en": "'Ask the observatory' is a chat box that answers questions about the Analysis tab's datasets, in English or Spanish. It is not a language model. Every answer is built from numbers computed in your browser, and nothing you type leaves your browser unless you choose to open the GitHub request form.",
-  "es": "\"Preguntar al observatorio\" es un chat que contesta preguntas sobre los conjuntos de datos de la pestaña Análisis, en inglés o en español. No es un modelo de lenguaje. Cada respuesta se arma con números calculados en el navegador, y nada de lo que se escribe sale del navegador, a menos que se decida abrir el formulario de solicitud de GitHub."
+  "en": "'Ask the observatory' is a chat box that answers questions about the Analysis tab's datasets, in English or Spanish. An artificial intelligence model (Claude, by Anthropic) reads the question and chooses the layers and datasets. The observatory computes every number and writes every answer. You can turn the model off under the box.",
+  "es": "\"Preguntar al observatorio\" es un chat que contesta preguntas sobre los conjuntos de datos de la pestaña Análisis, en inglés o en español. Un modelo de inteligencia artificial (Claude, de Anthropic) lee la pregunta y escoge las capas y los conjuntos de datos. El observatorio calcula cada número y redacta cada respuesta. El modelo se puede apagar debajo del cuadro."
  },
  "layers.chat_answers": {
   "en": "The chat gives one of about twenty kinds of answer, chosen by rules from the words in your question. This entry lists them with an example of each.",
   "es": "El chat da uno de unos veinte tipos de respuesta, elegido mediante reglas a partir de las palabras de la pregunta. Esta ficha los enumera con un ejemplo de cada uno."
  },
  "layers.chat_privacy": {
-  "en": "The chat runs in your browser. What you type is not sent to Foundation for Puerto Rico (FPR) or to any other server, unless you press the button that opens the GitHub request form. Two small items are kept on your device: your language choice and a wishlist of questions the chat could not answer.",
-  "es": "El chat funciona en el navegador. Lo que se escribe no se envía a Foundation for Puerto Rico (FPR) ni a ningún otro servidor, a menos que se oprima el botón que abre el formulario de solicitud de GitHub. Se guardan dos datos pequeños en el dispositivo: el idioma elegido y una lista de preguntas que el chat no pudo contestar."
+  "en": "What you type in the chat is sent to Claude, an artificial intelligence model by Anthropic, a company in the United States, which chooses the data to show. The observatory does not save it. If you choose 'Answer without AI' under the box, it stays in your browser. Your language, that choice and a wishlist of questions the chat could not answer are kept on your device.",
+  "es": "Lo que se escribe en el chat se envía a Claude, un modelo de inteligencia artificial de Anthropic, una empresa de Estados Unidos, que escoge los datos que se muestran. El observatorio no lo guarda. Si se escoge \"Contestar sin IA\" debajo del cuadro, se queda en el navegador. En el dispositivo se guardan el idioma, esa preferencia y una lista de preguntas que el chat no pudo contestar."
  },
  "layers.chat_correlation": {
   "en": "When you ask how two datasets relate, the chat measures how closely they move together across the municipalities. The number is called r and runs from −1 to 1. If the link is not weak, the chat names the biggest exceptions.",
@@ -3759,6 +3759,22 @@
  "fires.fire_n_12m": {
   "en": "How many times a satellite saw a grass or brush fire burning in the area in the last 12 months.",
   "es": "Cuántas veces un satélite vio un fuego de pastos o maleza ardiendo en el área en los últimos 12 meses."
+ },
+ "sargassum.sarg_days_high": {
+  "en": "How many days in the year NOAA's daily map put part of the area's coast at high risk of sargassum arriving.",
+  "es": "Cuántos días del año el mapa diario de NOAA puso parte de la costa del área en riesgo alto de que llegue sargazo."
+ },
+ "sargassum.sarg_share_high": {
+  "en": "Of the days NOAA published a map, the share on which part of the area's coast was at high risk of sargassum.",
+  "es": "De los días en que NOAA publicó un mapa, la proporción en que parte de la costa del área tuvo riesgo alto de sargazo."
+ },
+ "sargassum.sarg_days_mh": {
+  "en": "How many days in the year NOAA's daily map put part of the area's coast at medium or high risk of sargassum arriving.",
+  "es": "Cuántos días del año el mapa diario de NOAA puso parte de la costa del área en riesgo medio o alto de que llegue sargazo."
+ },
+ "sargassum.sarg_coast_mh_now": {
+  "en": "On NOAA's latest daily map, how much of the area's coast is at medium or high risk of sargassum arriving.",
+  "es": "En el mapa diario más reciente de NOAA, cuánta de la costa del área tiene riesgo medio o alto de que llegue sargazo."
  },
  "methods.broadband": {
   "en": "Where homes and businesses can get fast internet at home, from what internet providers report to the FCC twice a year: how many places are served at 100/20 Mbps or more, underserved or unserved, and where fiber is available, for every barrio and municipio since 2023.",
@@ -5347,5 +5363,9 @@
  "layers.ntm_stops": {
   "en": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
   "es": "Una capa del mapa con las paradas de guaguas y trolleys de los servicios municipales que no publican horarios, según las lista el National Transit Map."
+ },
+ "classes.sargassum_risk_levels": {
+  "en": "Which edition of the list “Sargassum inundation risk levels (NOAA SIR)” the observatory uses, where it comes from and which files hold it.",
+  "es": "Qué edición de la lista «Niveles de riesgo de llegada de sargazo (NOAA SIR)» usa el observatorio, de dónde viene y qué archivos la contienen."
  }
 }

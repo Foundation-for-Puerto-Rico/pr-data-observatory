@@ -136,3 +136,59 @@ test('every page that draws a shared chart loads the module, its text helper fir
     assert.ok(html.indexOf('js/core/text.js') > -1 && html.indexOf('js/core/text.js') < html.indexOf('js/core/charts.js'), `${f} loads core/text.js before core/charts.js`);
   }
 });
+
+test('a projection: a shaded area from spec.from with its name, the line dashed after it, lighter bars, an outer band, and "(projected)" in the tooltip and the table', () => {
+  const s = { labels: ['2023', '2024', '2025', '2026'], from: 2, interval: '80%', interval2: '90%',
+    series: [{ name: 'PR', role: 'pr', values: [1, 2, 3, 4], lo: [null, null, 2.5, 3], hi: [null, null, 3.5, 5], lo2: [null, null, 2, 2], hi2: [null, null, 4, 6] }] };
+  const l = C.render('line', s, 600).html;
+  assert.match(l, /class="ch-projarea"/);
+  assert.match(l, /class="ch-projlab"[^>]*>Projection</);
+  assert.strictEqual((l.match(/ch-projline/g) || []).length, 1, 'one dashed piece for the projected values');
+  assert.match(l, /class="ch-band ch-band2"/);
+  assert.match(l, /2025 \(projected\)/, 'the table marks projected rows');
+  assert.match(C.tipHtml(s, 3), /2026 \(projected\)[\s\S]*80%: 3 to 5; 90%: 2 to 6/);
+  assert.match(C.tipHtml(s, 1), /<b class="ch-tiph">2024<\/b>/);
+  assert.deepStrictEqual(C.rowsOf(s)[0], ['', 'PR', 'PR, low', 'PR, high', 'PR, wider low', 'PR, wider high']);
+  assert.strictEqual(C.extent(s.series)[1], 6, 'the outer band is inside the scale');
+  const b = C.render('bar', { labels: ['a', 'b', 'c'], from: 1, series: [{ name: 'x', values: [1, 2, 3] }, { name: 'y', values: [1, 2, 3] }] }, 600).html;
+  assert.strictEqual((b.match(/class="ch-bar ch-proj"/g) || []).length, 4);
+  assert.match(b, /ch-projkey/, 'the key names the projection');
+  assert.doesNotMatch(C.render('line', spec(), 600).html, /ch-proj/, 'no projection without spec.from');
+});
+
+test('bars thinner than 3 px lose their edge, so many months still show', () => {
+  const labels = Array.from({ length: 300 }, (_, k) => String(k));
+  const h = C.render('bar', { labels, series: [{ name: 'x', values: labels.map(() => 1) }] }, 600).html;
+  assert.strictEqual((h.match(/class="ch-bar ch-thin"/g) || []).length, 300);
+});
+
+test('dots: two series in a row sit on lines of their own, so their intervals never hide each other', () => {
+  const h = C.render('dots', { labels: ['a'], series: [{ name: 'x', values: [5], lo: [4], hi: [6] }, { name: 'y', values: [5], lo: [4], hi: [6] }] }, 600).html;
+  const ys = [...h.matchAll(/class="ch-pt"[^>]*cy="([\d.]+)"/g)].map(m => +m[1]);
+  assert.strictEqual(ys.length, 2);
+  assert.ok(Math.abs(ys[0] - ys[1]) >= 10);
+});
+
+test('stacked rows: the parts of a row end to end from zero, the total at the end, and the tooltip names only the parts a row has', () => {
+  const s = { labels: ['North', 'South'], stacked: true, values: true, format: (v) => fmt(v),
+    series: [{ name: 'Hotels', values: [30, null] }, { name: 'Bars', values: [10, 25] }] };
+  const h = C.render('rows', s, 600).html, bars = [...h.matchAll(/<rect class="ch-bar" [^>]*x="([\d.]+)"[^>]*width="([\d.]+)"/g)].map(m => [+m[1], +m[2]]);
+  assert.strictEqual(bars.length, 3);
+  assert.ok(Math.abs(bars[0][0] + bars[0][1] - bars[1][0]) < 0.2, 'the second part starts where the first ends');
+  assert.ok(Math.abs(bars[0][1] - 3 * bars[1][1]) < 0.5, 'the parts keep their sizes');
+  assert.deepStrictEqual([...h.matchAll(/class="ch-val"[^>]*>([^<]+)</g)].map(m => m[1]), ['40', '25']);
+  const tip = C.tipHtml(s, 1);
+  assert.ok(!/Hotels/.test(tip) && /Bars/.test(tip));
+  assert.ok(!/Hotels/.test(C.sayOf(s, 1)));
+});
+
+test('rows the page can select (spec.go): each name and part carries its data-go, escaped, and the help says Enter selects', () => {
+  const s = { labels: ['A & B', 'C'], stacked: true, series: [{ name: 'x', values: [1, 2] }, { name: 'y', values: [3, null] }],
+    go: (k, i) => (k === 0 ? 'r=A & B' : 'r=C') + (i == null ? '' : '&c=' + i), goHelp: 'Press Enter to open its list.' };
+  const h = C.render('rows', s, 600).html;
+  assert.ok(h.includes('data-go="r=A &amp; B" data-gok="0"'), 'the name of a row carries its own selection');
+  assert.ok(h.includes('data-go="r=A &amp; B&amp;c=1"'), 'a part carries the row and its series');
+  assert.strictEqual((h.match(/class="ch-bar ch-go"/g) || []).length, 3);
+  assert.ok(h.includes('Press Enter to open its list.'));
+  assert.ok(!C.render('rows', { labels: ['a'], series: [{ name: 'x', values: [1] }] }, 600).html.includes('data-go'), 'no go, no data-go');
+});

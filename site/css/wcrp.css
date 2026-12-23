@@ -129,3 +129,33 @@ details.more-sm > summary::after { margin-left: 0; }
 .wm-ticks span { flex: 1; text-align: center; }
 .wm-ticks span:first-child { text-align: left; } .wm-ticks span:last-child { text-align: right; }
 .wm-vernote { font-size: 12px; color: var(--color-text-muted); margin: 6px 0 0; }
+#crp { margin: 18px 0; padding: 15px; border: 1px solid #82999d; border-radius: 12px; font-size: 15px; line-height: 1.5; text-align: left; overflow-wrap: anywhere; }
+#crp summary { cursor:pointer; font-weight: 650; }
+#crp > summary { font-size: 18px; }
+#crp .crp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:12px; }
+#crp .crp-tools { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin:16px 0; }
+#crp label { min-width:0; font-size:14px; font-weight:600; }
+#crp input, #crp select, #crp button { font:inherit; padding:9px; border-radius:6px; border:1px solid #79999a; }
+#crp select, #crp input { display:block; width:100%; box-sizing:border-box; }
+#crp button { cursor:pointer; background:#075d62; color:white; }
+#crp button:disabled { opacity:.55; cursor:default; }
+#crpList details { border-top:1px solid #82999d80; padding:12px 0; }
+#crpList small { display:block; font-weight:400; margin-top:4px; }
+#crpBody p { margin:12px 0; font-size:14px; }
+#crpProfile:has(h3) { padding:16px; border-radius:10px; border:1px solid #79999a80; border-top:4px solid #158989; }
+#crpProfile h3, #crpIndicators h4 { font-size:1.2rem; margin:12px 0; }
+#crpIndicators { margin-top:18px; }
+#crpIndicators select { width:auto; max-width:100%; }
+#crp .crp-scroll { overflow-x:auto; max-width:100%; }
+#crp .crp-scroll table { width:100%; font-size:14px; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+#crp .crp-scroll caption { text-align:left; padding:8px; font-size:13px; }
+#crp .crp-scroll :is(th,td) { padding:10px 8px; text-align:right; white-space:nowrap; border-bottom:1px solid #79999a60; }
+#crp .crp-scroll th:first-child { text-align:left; white-space:normal; min-width:125px; }
+#crp .crp-scroll td small { display:block; font-size:12px; }
+#crp .crp-scroll thead, #crp .crp-scroll tr:nth-child(even) { background:#21898710; }
+@media(max-width:600px) {
+  #crp { padding:10px 8px; }
+  #crpProfile:has(h3) { padding:4px 0; border-width:4px 0 0; border-radius:0; }
+  #crp .crp-scroll :is(th,td) { font-size:12px; padding:8px 3px; white-space:normal; overflow-wrap:normal; }
+  #crp .crp-scroll th:first-child { min-width:82px; hyphens:auto; }
+}

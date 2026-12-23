@@ -1,7 +1,6 @@
 /* PR Data Observatory: the Public spending page's after-ready charts (Public spending PR 7, HANDOFF decision 85). public_spending.js loads this file
-   once the budget is drawn and calls it with the figures; nothing here reads data or the address. Three drawings, each an SVG with a text equivalent
-   in the page's tables:
-   - pipeline(box, o): for each fiscal year, the proposed, approved and spent columns of the budget side by side (one function or all);
+   once the budget is drawn and calls it with the figures; nothing here reads data or the address. Two drawings, each an SVG with a text equivalent
+   in the page's tables (the proposed, approved and spent columns by fiscal year are drawn by the shared charts, js/core/charts.js):
    - sankey(box, o): one budget column as bands from the fund the money comes from to the function it pays for;
    - hexMap(): the 78 municipios as equal hexagons (HEX, written by docs/analysis/public-spending-2026-11/make_hex.py), in the same shape as the
      outline map's paths, so the capital projects map can switch between the two.
@@ -14,33 +13,6 @@
   function el(tag, attrs, parent) { const e = root.document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   const width = (box) => Math.max(320, box.clientWidth || 800);
   function wrapText(s, n) { const out = []; let line = ''; for (const w of String(s).split(/\s+/)) { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; }
-
-  // ── Proposed, approved and spent for each fiscal year ──
-  // o: { years: [..], stages: [[key, label, color], ..], value(year, stage) -> number|null, money(v), short(v), label: aria label, t: {none} }
-  function pipeline(box, o) {
-    const W = width(box), H = 210, top = 26, base = H - 30, n = o.years.length, ns = o.stages.length;
-    const vals = o.years.map((y) => o.stages.map(([s]) => o.value(y, s)));
-    const max = Math.max(1, ...vals.flat().filter((v) => v != null));
-    const gw = (W - 8) / n, bw = Math.min(46, (gw - 18) / ns);
-    box.innerHTML = '';
-    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': o.label }, box);
-    el('line', { x1: 0, x2: W, y1: base, y2: base, class: 'grid' }, svg);
-    o.years.forEach((y, i) => {
-      const x0 = 4 + i * gw + (gw - bw * ns) / 2;
-      o.stages.forEach(([s, lab, col], k) => {
-        const v = vals[i][k], x = x0 + k * bw;
-        if (v == null) {
-          el('text', { x: x + bw / 2, y: base - 6, class: 'tick', 'text-anchor': 'middle' }, svg).textContent = '·';
-          return;
-        }
-        const h = (base - top) * Math.max(0, v) / max, g = el('g', {}, svg);
-        el('title', {}, g).textContent = `${o.yearLabel(y)}, ${lab}: ${o.money(v)}`;
-        el('rect', { x: x + 2, y: base - h, width: bw - 4, height: h, rx: 3, fill: col }, g);
-        if (bw >= 30) el('text', { x: x + bw / 2, y: base - h - 6, class: 'val', 'text-anchor': 'middle' }, g).textContent = o.short(v);
-      });
-      el('text', { x: x0 + bw * ns / 2, y: base + 18, class: 'lab', 'text-anchor': 'middle' }, svg).textContent = o.yearLabel(y);
-    });
-  }
 
   // ── One budget column from fund to function ──
   // o: { left: [[key, label, color, value]], right: [[key, label, value]], flows: [[leftKey, rightKey, value]], money(v), label, minLabel }
@@ -122,5 +94,5 @@
       `<div><h4>${esc(T('Largest agencies'))}</h4><ul class="ps-list">${top(ags, (a) => D.agencies[a] || a)}</ul></div></div>`;
   }
 
-  root.PSCharts = { pipeline, sankey, hexMap, basis, concept };
+  root.PSCharts = { sankey, hexMap, basis, concept };
 })(typeof window !== 'undefined' ? window : globalThis);

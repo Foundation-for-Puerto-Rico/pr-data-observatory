@@ -8,24 +8,16 @@
 .pr-toggle { display:inline-flex; gap:0; border:1px solid var(--color-border); border-radius:var(--radius-md); overflow:hidden; margin:4px 0 8px; }
 .pr-toggle button { border:0; background:var(--color-surface); color:inherit; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
 .pr-toggle button[aria-pressed="true"] { background:var(--ramp-5); color:#fff; }
-.pm-chart svg { width:100%; max-width:780px; height:auto; touch-action:pan-y; display:block; }
+.pm-chart > svg { width:100%; max-width:780px; height:auto; touch-action:pan-y; display:block; }
 .pm-chart svg .grid { stroke:#E1E0D9; stroke-width:1; }
 .pm-chart svg .hov { fill:var(--color-surface); stroke:var(--ramp-5); stroke-width:2; pointer-events:none; }
 .pm-chart svg .pr-fy { fill:none; stroke:var(--ramp-2); stroke-width:1.6; stroke-linejoin:round; }
 .pm-chart svg .pr-fy.cur { stroke:var(--ramp-5); stroke-width:3; }
 .pm-chart svg .pr-fylab { font-size:11px; fill:var(--color-text-muted); }
 .pm-chart svg .pr-fylab.cur { fill:var(--ramp-5); font-weight:700; }
-.pm-chart svg .pr-dbar { fill:var(--ramp-3); }
-.pm-chart svg .pr-sysline { fill:none; stroke:var(--color-text); stroke-width:1.6; stroke-dasharray:5 3; }
-.pm-chart svg .pr-dist { fill:var(--ramp-4); }
-.pm-chart svg .pr-trans { fill:var(--ramp-2); }
 .pm-legend span { margin-right:14px; }
 .pm-legend i.pr-key { display:inline-block; vertical-align:middle; margin-right:6px; width:18px; height:3px; background:var(--ramp-2); border-radius:0; }
 .pm-legend i.pr-key.cur { height:4px; background:var(--ramp-5); }
-.pm-legend i.pr-key.bar { width:12px; height:10px; background:var(--ramp-3); }
-.pm-legend i.pr-key.sys { height:0; background:none; border-top:2px dashed var(--color-text); }
-.pm-legend i.pr-key.dist { width:12px; height:10px; background:var(--ramp-4); }
-.pm-legend i.pr-key.trans { width:12px; height:10px; background:var(--ramp-2); }
 .pr-table th[scope="row"] { text-align:left; font-weight:400; }
 .pr-table th[scope="row"] b { margin-right:6px; }
 .pr-table th[scope="row"] small { color:var(--color-text-muted); margin-right:6px; }

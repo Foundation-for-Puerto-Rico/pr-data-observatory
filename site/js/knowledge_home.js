@@ -39,7 +39,7 @@
   function statusBadge(it) {
     if (!marked(it)) return `<span class="kh-badge kh-pub-b">${esc(T('Published'))}</span>`;
     const who = (it.reviewer || []).map(r => L(K.reviewers[r])).filter(Boolean);
-    return `<span class="kh-badge kh-rev-b">${esc(who.length ? T('In review · {who}', { who: who.join(', ') }) : T('In review'))}</span>`;
+    return `<span class="kh-badge kh-rev-b"><span data-gloss="in-review">${esc(T('In review'))}</span>${who.length ? ' · ' + esc(who.join(', ')) : ''}</span>`;   // only the status opens its definition
   }
   function card(it) {
     const also = it.domains.slice(1).map(d => L((dom[d] || {}).name)).filter(Boolean);
@@ -53,7 +53,7 @@
       `<h3><span class="ms-icon" aria-hidden="true">${esc(it.icon)}</span><a href="${esc(it.page)}">${esc(L(it.title))}</a></h3>` +
       `<p class="kh-sum">${esc(L(it.summary))}</p>` +
       `<p class="kh-meta">${esc(meta.join(' · '))}</p>` +
-      (ds.length ? `<p class="kh-meta"><b>${esc(T('Data'))}:</b> ${esc(dsText)}</p>` : '') +
+      (ds.length ? `<p class="kh-meta"><b><span data-gloss="dataset">${esc(T('Data'))}</span>:</b> ${esc(dsText)}</p>` : '') +
       (rel.length ? `<p class="kh-meta"><b>${esc(T('Related'))}:</b> ${rel.map(r => `<a href="${esc(r.page)}">${esc(L(r.title))}</a>`).join(', ')}</p>` : '') +
       `<p class="kh-links"><a href="${esc(it.page)}">${esc(T('Open page'))}</a><a href="index.html#topic=${esc(top(it.domains[0]))}">${esc(T('On the map'))}</a><a href="${esc(it.page + it.cite)}">${esc(T('Sources and how to cite'))}</a></p>` +
       `</article>`;

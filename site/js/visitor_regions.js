@@ -17,7 +17,7 @@
   ];
   /* what the model splits each group by, and what that is: m model data, p a proxy, a an assumption */
   const BASIS = {
-    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Rooms of the non-endorsed places the model follows', 'm'],
+    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Rooms of the non-endorsed places in each region (counts for 90 of 109)', 'm'],
     STR: ['Seasonal housing units in each region (Census, 2020-2024)', 'p'], VFR: ['Residents of each region (Census, 2020-2024)', 'p'],
     CRUISE: ['All in the Metro region, where the port of San Juan is', 'a'],
   };
@@ -62,18 +62,35 @@
       return [c, all ? (mine[c] || 0) / all : null, mine[c] || 0];
     });
   }
-  root.VisitorRegions = { stat, island, ranked, parts, cube, STAT, BASIS };
+  /** The two sets of figures of the East in a year: the East study (table ve_region_yoy, official) and the estimate by region (table ve_regions_yoy). D is
+      data/visitor_economy.json. [{ key, study, est }, ...]; est is null for day visitors, which the estimate does not count. Every figure is the model's; only the
+      shares of the island and the visitors who stay overnight (all visitors less day visitors) are worked out here. */
+  function twoSets(R, D, year, id = 'reg-mar') {
+    const s = D.region.values[year], e = (R.values[id] || {})[year], isl = D.annual.values[year];
+    if (!s || !e || !isl) return null;
+    const S = 'visitor_spend_total', U = 'unique_visitors', N = 'total_unique_visitor_nights', all = isl[S].TOTAL, night = (m) => s[m].TOTAL - (s[m].DAY || 0);
+    return [
+      ...D.region.categories.filter(c => c !== 'TOTAL').map(c => ({ key: c, study: s[S][c], est: c === 'DAY' ? null : e[S][c] })),
+      { key: 'spend', study: s[S].TOTAL, est: e[S].TOTAL },
+      { key: 'share', study: s[S].TOTAL / all, est: e[S].TOTAL / all },
+      { key: 'shareNight', study: night(S) / all, est: e[S].TOTAL / all },
+      { key: 'overnight', study: night(U), est: e[U].TOTAL },
+      { key: 'day', study: s[U].DAY, est: null },
+      { key: 'nights', study: s[N].TOTAL, est: e[N].TOTAL },
+    ];
+  }
+  root.VisitorRegions = { stat, island, ranked, parts, cube, twoSets, STAT, BASIS };
   if (!doc || !$('#vrMap')) return;
 
-  const pct = V.pct, compact = V.compact, change = V.change, CAT = V.CAT;   // esc, T and fetchJson are the page's globals (js/common.js, js/i18n.js)
-  let R, S = { year: null, stat: 'spend', region: 'reg-mar' };
+  const pct = V.pct, compact = V.compact, CAT = V.CAT;   // esc, T and fetchJson are the page's globals (js/common.js, js/i18n.js)
+  let R, D, S = { year: null, stat: 'spend', region: 'reg-mar' };
   const money = (v) => v ? compact(v, true) : '$0';
   const fmt = (key, v) => v == null ? '—' : key === 'spend' ? money(v) : key === 'stay' ? nf(v, 1) : key === 'day' ? '$' + nf(v) : compact(v);
   const full = (key, v) => v == null ? '—' : key === 'spend' ? '$' + nf(v) : key === 'stay' ? nf(v, 2) : key === 'day' ? '$' + nf(v, 2) : nf(v);
   const region = (id) => R.regions.find(r => r.id === id), name = (r) => T(r.plain) + ' · ' + r.name;
 
-  const start = () => fetchJson('data/visitor_regions.json').then((d) => {
-    R = d; S.year = (V.year && V.year() && d.kind[V.year()]) ? V.year() : String(d.years[d.years.length - 1]);
+  const start = () => Promise.all([fetchJson('data/visitor_regions.json'), V.ready]).then(([d, all]) => {
+    R = d; D = all; S.year = (V.year && V.year() && d.kind[V.year()]) ? V.year() : String(d.years[d.years.length - 1]);
     if (!region(S.region)) S.region = d.regions[0].id;
     const el = $('#vrStat'), label = T('Shade the map by');
     el.innerHTML = `<span class="ve-ctl"><span>${esc(label)}</span><span class="ve-seg" role="group" aria-label="${esc(label)}">${STAT.map(s => `<button type="button" data-v="${s[0]}" aria-pressed="${s[0] === S.stat}">${esc(T(s[2]))}</button>`).join('')}</span></span>`;
@@ -98,7 +115,7 @@
       R.regions.map(r => { const q = by[r.id] || { v: null, cls: 0 }, lab = name(r) + ': ' + fmt(S.stat, q.v);
         return `<path class="vr-reg" d="${r.d}" fill="${RAMP[q.cls]}" data-id="${r.id}" tabindex="0" role="button" aria-pressed="${r.id === S.region}" aria-label="${esc(lab)}" data-tip="${esc(tip(r, q))}"/>`; }).join('')}
       <path class="vr-sel" d="${region(S.region).d}"/>
-      ${R.regions.map(r => `<text class="vr-lab" x="${r.at[0]}" y="${r.at[1] - 8}" text-anchor="middle"><tspan class="n" x="${r.at[0]}">${esc(T(r.plain))}</tspan><tspan x="${r.at[0]}" dy="42">${esc(fmt(S.stat, (by[r.id] || {}).v))}</tspan></text>`).join('')}</svg>`;
+      ${R.regions.map(r => `<text class="vr-lab" x="${r.at[0]}" y="${r.at[1] - 8}" text-anchor="middle"><tspan class="n" x="${r.at[0]}">${esc(T(r.plain))}</tspan><tspan x="${r.at[0]}" dy="42">${esc(fmt(S.stat, (by[r.id] || {}).v).replace(' millones', ' M'))}</tspan></text>`).join('')}</svg>`;
     const vs = rows.map(r => r.v), lo = st[3] ? 0 : Math.min(...vs), hi = Math.max(...vs);
     $('#vrLegend').innerHTML = `<span>${esc(fmt(S.stat, lo))}</span><span class="sw">${RAMP.map(c => `<i style="background:${c}"></i>`).join('')}</span><span>${esc(fmt(S.stat, hi))}</span>`;
 
@@ -107,18 +124,25 @@
       return `<button type="button" class="vr-row" data-id="${q.id}" aria-pressed="${q.id === S.region}"><span class="n"><i style="background:${RAMP[q.cls]}"></i>${esc(name(r))}</span><span class="x">${esc(fmt(S.stat, q.v))}${q.share == null ? '' : `<small>${pct(q.share)}</small>`}</span><span class="t"><i style="width:${(q.v / hi * 100).toFixed(1)}%"></i></span></button>`; }).join('');
 
     /* the profile of the region selected */
-    const r = region(S.region), C = cube(R, r.id), y = S.year, p = String(+y - 1), has = !!R.kind[p];
+    const r = region(S.region), C = cube(R, r.id), y = S.year;
     const g = (k, yr) => stat(R, r.id, yr, k), isl = (k) => island(R, y, k), sh = (yr) => g('spend', yr) / island(R, yr, 'spend');
     const cmp = (label, value, sub) => `<div class="card ve-tile"><span class="k">${esc(label)}</span><span class="v">${value}</span><span class="d">${sub}</span></div>`;
-    $('#vrTitle').innerHTML = esc(name(r)) + ' · ' + esc(y) + V.ui.badge(proj);
+    $('#vrTitle').innerHTML = esc(name(r)) + ' · ' + esc(y) + ` <span class="vr-chip p">${esc(T('Estimate for comparing regions'))}</span>` + V.ui.badge(proj);
+    const two = D && twoSets(R, D, y), of = (k) => two.find(q => q.key === k), offi = $('#vrOfficial');
+    offi.hidden = !(two && r.id === 'reg-mar');
+    if (!offi.hidden) offi.innerHTML = `<b>${esc(T('For the East, use the East study.'))}</b> ${esc(T('It has the official figures for {y}: {spend} of visitor spending, {share} of the island\'s. The figures below are the estimate for comparing regions.', { y, spend: compact(of('spend').study, true), share: pct(of('share').study) }))} <a href="#east">${esc(T('See the two sets side by side'))}</a>`;
+    if (two) renderTwo(two, y, proj);
     $('#vrMunis').textContent = T('{n} municipios: {list}.', { n: r.municipios.length, list: r.municipios.join(', ') });
     $('#vrTiles').innerHTML =
-      V.ui.tile(T('Visitor spending'), compact(g('spend', y), true), has ? change(g('spend', p), g('spend', y)) : null, p) +
-      cmp(T('Share of the island\'s visitor spending'), pct(sh(y)), has ? esc(T('{v} in {y}', { v: pct(sh(p)), y: p })) : '&nbsp;') +
-      V.ui.tile(T('Overnight visitors (non-residents)'), compact(g('visitors', y)), has ? change(g('visitors', p), g('visitors', y)) : null, p) +
-      V.ui.tile(T('Visitor nights'), compact(g('nights', y)), has ? change(g('nights', p), g('nights', y)) : null, p) +
+      V.ui.tile(T('Visitor spending'), compact(g('spend', y), true)) +
+      V.ui.tile(T('Share of the island\'s visitor spending'), pct(sh(y))) +
+      V.ui.tile(T('Overnight visitors (non-residents)'), compact(g('visitors', y))) +
+      V.ui.tile(T('Visitor nights'), compact(g('nights', y))) +
       cmp(T('Average stay, in nights'), nf(g('stay', y), 1), esc(T('Puerto Rico: {v}', { v: nf(isl('stay'), 1) }))) +
       cmp(T('Spending per overnight visitor per day'), '$' + nf(g('day', y)), esc(T('Puerto Rico: {v}', { v: '$' + nf(isl('day')) })));
+    const what = proj ? T('{y} projection', { y }) : T('{y} estimate', { y });
+    V.ui.cite($('#vrCite'), T('How to cite this region.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.', { r: name(r), what, date: V.ui.citeDate(R.read) }), '#regions',
+      r.id === 'reg-mar' ? T('It covers the estimate by region only. The official figures for the East are those of the East study below, which has its own citation.') : '');
     $('#vrSplit').innerHTML = V.ui.split(C, y, 'visitor_spend_total', true);
 
     /* what each part of the estimate rests on */
@@ -134,5 +158,19 @@
     $('#vrAll').innerHTML = `<table class="pm-table vr-all"><caption class="sr-only">${esc(T('The seven tourism regions and Puerto Rico, {y}', { y }))}</caption><thead><tr><th scope="col">${esc(T('Region'))}</th>${STAT.map(s => `<th scope="col" class="num">${esc(T(s[1]))}</th>`).join('')}<th scope="col" class="num">${esc(T('Share of the island\'s visitor spending'))}</th></tr></thead><tbody>${
       order.map(q => `<tr${q.id === r.id ? ' class="sel"' : ''}><th scope="row">${esc(name(region(q.id)))}</th>${cols.map(k => cell(k, stat(R, q.id, y, k))).join('')}<td class="num">${pct(q.share)}</td></tr>`).join('')}</tbody>
       <tfoot><tr><th scope="row">${esc(T('Puerto Rico'))}</th>${cols.map(k => cell(k, isl(k))).join('')}<td class="num">${pct(1)}</td></tr></tfoot></table>`;
+  }
+
+  /* the East's two sets of figures side by side: spending by group first, then what they add up to */
+  function renderTwo(two, y, proj) {
+    const NAME = { spend: 'Visitor spending', share: 'Share of the island\'s visitor spending', shareNight: 'The same share, without day visitors', overnight: 'Overnight visitors (non-residents)', day: 'Day visitors', nights: 'Visitor nights' };
+    const isShare = (k) => k === 'share' || k === 'shareNight', usd = (k) => k === 'spend' || CAT[k];
+    const amount = (v, on) => compact(v, on).replace(/\u00a0/g, ' ');   // on a phone the unit goes to a second line
+    const show = (k, v) => v == null ? esc(T('not counted')) : isShare(k) ? pct(v) : amount(v, !!usd(k));
+    const diff = (q) => { const d = q.study - (q.est || 0), sg = d < 0 ? '−' : '+'; return isShare(q.key) ? T('{v} points', { v: sg + nf(Math.abs(d) * 100, 1) }) : sg + amount(Math.abs(d), !!usd(q.key)); };
+    const row = (q) => `<tr${q.key === 'spend' ? ' class="sel"' : ''}><th scope="row">${esc(T(CAT[q.key] || NAME[q.key]))}</th><td class="num">${show(q.key, q.study)}</td><td class="num${q.est == null ? ' na' : ''}">${show(q.key, q.est)}</td><td class="num">${esc(diff(q))}</td></tr>`;
+    const head = (label) => `<tr class="vr-grp"><th scope="rowgroup" colspan="4">${esc(T(label))}</th></tr>`;
+    $('#vrTwoTitle').innerHTML = esc(T('The two sets of figures of the East, {y}', { y })) + V.ui.badge(proj);
+    $('#vrTwo').innerHTML = `<table class="pm-table vr-all vr-two"><caption class="sr-only">${esc(T('The two sets of figures of the East, {y}', { y }))}</caption><thead><tr><td></td><th scope="col" class="num">${esc(T('East study (official)'))}</th><th scope="col" class="num">${esc(T('Estimate by region'))}</th><th scope="col" class="num">${esc(T('Difference'))}</th></tr></thead>
+      <tbody>${head('Visitor spending by group')}${two.filter(q => CAT[q.key]).map(row).join('')}</tbody><tbody>${head('In all')}${two.filter(q => !CAT[q.key]).map(row).join('')}</tbody></table>`;
   }
 })(typeof window !== 'undefined' ? window : globalThis);
