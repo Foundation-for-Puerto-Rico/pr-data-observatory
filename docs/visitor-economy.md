@@ -82,6 +82,8 @@ the number of day visitors in the East, which is a projection today; and rental 
 `check_east()` refuses a file in which the study's groups do not add to its totals, or in which the jobs rest on another run of the island's spending.
 `tests/visitor_east.test.js` keeps the two sets apart and labelled.
 
+The comparison takes the page's scripts from 55.7 to 57.7 KB compressed, so its limit in `dictionary_src/routes.json` went from 56 to 58 KB (2026-12-23).
+
 ## What is published, and what is not
 
 The rule: **results are published; inputs are not.**

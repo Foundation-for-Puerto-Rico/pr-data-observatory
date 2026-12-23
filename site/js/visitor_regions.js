@@ -164,8 +164,9 @@
   function renderTwo(two, y, proj) {
     const NAME = { spend: 'Visitor spending', share: 'Share of the island\'s visitor spending', shareNight: 'The same share, without day visitors', overnight: 'Overnight visitors (non-residents)', day: 'Day visitors', nights: 'Visitor nights' };
     const isShare = (k) => k === 'share' || k === 'shareNight', usd = (k) => k === 'spend' || CAT[k];
-    const show = (k, v) => v == null ? esc(T('not counted')) : isShare(k) ? pct(v) : compact(v, !!usd(k));
-    const diff = (q) => { const d = q.study - (q.est || 0), sg = d < 0 ? '−' : '+'; return isShare(q.key) ? T('{v} points', { v: sg + nf(Math.abs(d) * 100, 1) }) : sg + compact(Math.abs(d), !!usd(q.key)); };
+    const amount = (v, on) => compact(v, on).replace(/\u00a0/g, ' ');   // on a phone the unit goes to a second line
+    const show = (k, v) => v == null ? esc(T('not counted')) : isShare(k) ? pct(v) : amount(v, !!usd(k));
+    const diff = (q) => { const d = q.study - (q.est || 0), sg = d < 0 ? '−' : '+'; return isShare(q.key) ? T('{v} points', { v: sg + nf(Math.abs(d) * 100, 1) }) : sg + amount(Math.abs(d), !!usd(q.key)); };
     const row = (q) => `<tr${q.key === 'spend' ? ' class="sel"' : ''}><th scope="row">${esc(T(CAT[q.key] || NAME[q.key]))}</th><td class="num">${show(q.key, q.study)}</td><td class="num${q.est == null ? ' na' : ''}">${show(q.key, q.est)}</td><td class="num">${esc(diff(q))}</td></tr>`;
     const head = (label) => `<tr class="vr-grp"><th scope="rowgroup" colspan="4">${esc(T(label))}</th></tr>`;
     $('#vrTwoTitle').innerHTML = esc(T('The two sets of figures of the East, {y}', { y })) + V.ui.badge(proj);

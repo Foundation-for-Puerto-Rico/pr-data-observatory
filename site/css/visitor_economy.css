@@ -172,7 +172,8 @@ html[data-theme=dark] .vt-legend i.b.p { background:color-mix(in srgb, var(--vt-
 .vr-part { font-size:19px; margin:18px 0 6px; } .vr-east > .vr-part { margin-top:0; }
 .vr-official a { font-weight:600; }
 .vr-two .vr-grp th { font-size:12.5px; color:var(--color-text-muted); font-weight:600; padding-top:12px; } .vr-two td.na { color:var(--color-text-muted); }
-@media (max-width:640px) { .vr-two { font-size:12px; table-layout:fixed; } .vr-two th, .vr-two td { padding:6px 5px; overflow-wrap:break-word; } .vr-two thead td { width:31%; } .vr-two thead th { font-size:11.5px; } }
+#vrTwo { max-height:none; }
+@media (max-width:640px) { .vr-two { font-size:12px; table-layout:fixed; } .vr-two th, .vr-two td { padding:6px 5px; overflow-wrap:break-word; } .vr-two thead td { width:31%; } .vr-two td.num { white-space:normal; } .vr-two thead th { font-size:11.5px; } }
 /* jobs */
 .ve-jobs th[scope="row"] { font-weight:600; min-width:170px; }
 .ve-jobs td.barc { min-width:150px; width:24%; }
