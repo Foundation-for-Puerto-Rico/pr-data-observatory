@@ -162,7 +162,7 @@ const HELPERS = `window.__k = (() => {
     // a pixel in a flood zone where a column of one municipality is drawn over the ground of another (columns on, camera tilted)
     colSpot() { const r = R(); for (let y = 150; y < r.height - 180; y += 13) for (let x = 50; x < r.width - 100; x += 13) { const q = { x, y }; if (!onCanvas(q)) continue; const fs = at(q), col = fs.find(f => f.layer.id === 'muni-cols'), hit = fs.find(f => f.layer.id === 'muni-hit');
       if (!col || !hit || col.properties.municipality === hit.properties.municipality || !fs.some(f => f.layer.id === 'flood-fill') || small(q, 6).length || anyDeck(q)) continue;
-      return { ...page(q), col: col.properties.municipality, ground: hit.properties.municipality, link: T('Open the {name} profile', { name: hit.properties.municipality }) }; } return null; },
+      return { ...page(q), col: col.properties.municipality, ground: hit.properties.municipality, link: T('Key figures for {name}', { name: hit.properties.municipality }) }; } return null; },
     transportText(i) { return text(transportPopup(S.transport[i])); },
     muniText(name) { return text(muniCard(name)); },
   };

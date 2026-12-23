@@ -36,7 +36,7 @@ The pooled pairs (`POOL` in `site/js/profile_region.js`) were checked on 2026-10
 
 ## The regional area profile: `profile.html?region=<id>`
 
-`site/js/profile_region.js`, with `profile.js`. Every dataset of the area profile, with three values: the region, the rest of Puerto Rico (the other municipios, built the same way) and Puerto Rico, plus the region's trend. Ranks and similar municipios are not shown for a region. The page's selector lists the regions first, then the municipios. "Download CSV" saves every row with its method.
+`site/js/profile_region.js`, with `profile.js`. Every dataset of the area profile, with three values: the region, the rest of Puerto Rico (the other municipios, built the same way; `weights` says which part of each municipio is in the region and which in the rest) and Puerto Rico, plus the region's trend. From 2026-12-09 to 2026-12-23 the rest of a region wrongly included the region's own municipios, so it equaled Puerto Rico; districts were right. A test now checks that a region and its rest add up to the island. Ranks and similar municipios are not shown for a region. The page's selector lists the regions first, then the municipios. "Download CSV" saves every row with its method.
 
 ## The region filter of the Layers tab (2026-11-24, HANDOFF decision 113)
 
