@@ -1,12 +1,6 @@
 /* The Substance use page (substance-use.html, Knowledge Area): what it adds to public_money.css and health_conditions.css.
-   Sections 1 to 3 draw their charts with the shared module (js/core/charts.js, css/charts.css); what is left here is section 6's chart (js/opioid_prescribing.js),
-   where Puerto Rico is the site's blue and the United States a muted grey dashed line, and the tables. */
-#suTrend, #suDrugs, #suAdultTrend { padding:10px; }
-.su-pr { fill:none; stroke:var(--ramp-5); stroke-width:2.4; }
-.su-us { fill:none; stroke:var(--color-text-muted); stroke-width:1.8; stroke-dasharray:4 3; }
-.su-pr-dot { fill:var(--ramp-5); } .su-us-dot { fill:var(--color-text-muted); }
-.hc-key i.su-pr-k { background:var(--ramp-5); }
-.hc-key i.su-us-k { height:0; border-top:2px dashed var(--color-text-muted); border-radius:0; }
+   Sections 1 to 3 and section 6's chart (js/opioid_prescribing.js) draw with the shared module (js/core/charts.js, css/charts.css); what is left here is the tables. */
+#suTrend, #suDrugs, #suAdultTrend, #opChart { padding:10px; }
 .su-youth caption { text-align:left; font-weight:600; padding:6px 8px; }
 @media (max-width: 560px) {
   .su-youth th:nth-child(2), .su-youth td:nth-child(2), .su-youth th:nth-child(3), .su-youth td:nth-child(3) { display:none; }

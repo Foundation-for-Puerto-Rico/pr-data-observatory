@@ -41,6 +41,7 @@ TYPES = [   # the types of build.py's taxonomy, with the Spanish the map already
 ]
 JS = [   # the strings of site/js/tourism_supply_page.js
     ("The data could not be loaded ({error}). Check your connection and reload.", "No se pudieron cargar los datos ({error}). Verifique su conexión y vuelva a cargar la página."),
+    ("Press Enter to see the list of its places.", "Pulse Enter para ver la lista de sus lugares."),
     ("Attractions", "Atracciones"), ("Gastronomy", "Gastronomía"), ("Accommodations", "Alojamientos"), ("Visitor Services", "Servicios para visitantes"),
     ("All tourism places", "Todos los lugares turísticos"), ("tourism places", "lugares turísticos"),
     ("The {n} tourism places of {area} by category", "Los {n} lugares turísticos de {area} por categoría"),
@@ -150,6 +151,8 @@ def num(v):
 
 
 def build():
+    cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
+    cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
     D = json.loads((ROOT / "site" / "data" / "tourism_supply.json").read_text(encoding="utf-8"))
     P, M = D["pr"], D["municipios"]
     missing = sorted({x["type"] for x in D["types"]} - {en for en, _ in TYPES})
@@ -181,7 +184,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 111   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 112   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})
@@ -203,7 +206,8 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/tourism_supply.css?v=6">
+<link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
+<link rel="stylesheet" href="css/tourism_supply.css?v=7">
 <link rel="stylesheet" href="css/ws.css?v=3">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="tourismsupply"></script>
 </head>
@@ -352,7 +356,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/tourism_supply_page.js?v=9"></script>
+<script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
+<script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
+<script src="js/tourism_supply_page.js?v=10"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

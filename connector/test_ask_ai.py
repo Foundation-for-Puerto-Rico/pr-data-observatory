@@ -11,6 +11,7 @@ from unittest import mock
 import ask_ai
 
 ON = {"ASK_AI_ENABLED": "1", "ANTHROPIC_FOUNDRY_RESOURCE": "example", "ANTHROPIC_FOUNDRY_API_KEY": "not-a-key", "ASK_AI_COUNTER_URL": "https://example.invalid/t"}
+CLAUDE = {"ASK_AI_ENABLED": "1", "ANTHROPIC_API_KEY": "not-a-key", "ASK_AI_COUNTER_URL": "https://example.invalid/t"}
 PICK = {"layers": ["lySlide"], "datasets": ["poverty_pct"], "place": None, "order": "highest", "missing": None}
 
 
@@ -49,13 +50,15 @@ class Table:
 class AskAi(unittest.TestCase):
     def setUp(self):
         ask_ai._recent.clear()
+        ask_ai._today.update(day=None, n={})
         ask_ai._client = None
 
     def test_off_unless_every_setting_is_present(self):
         with mock.patch.object(ask_ai, "ask_model") as model:
-            for missing in ON:
-                with mock.patch.dict(os.environ, {k: v for k, v in ON.items() if k != missing}, clear=True):
-                    self.assertEqual(ask(), (503, {"error": "off"}), missing)
+            for settings in (ON, CLAUDE):
+                for missing in settings:
+                    with mock.patch.dict(os.environ, {k: v for k, v in settings.items() if k != missing}, clear=True):
+                        self.assertEqual(ask(), (503, {"error": "off"}), missing)
             model.assert_not_called()
 
     @mock.patch.dict(os.environ, ON)
@@ -90,6 +93,26 @@ class AskAi(unittest.TestCase):
         self.assertFalse(ask_ai.too_fast("b", now=1e12))   # a minute later
 
     @mock.patch.dict(os.environ, ON)
+    def test_one_visitor_cannot_use_up_the_day(self):
+        with mock.patch.object(ask_ai, "ask_model", return_value=PICK), mock.patch.object(ask_ai, "take_one", return_value=True) as count, mock.patch.object(ask_ai, "too_fast", return_value=False):
+            codes = [ask(visitor="b")[0] for _ in range(ask_ai.VISITOR_CAP)]
+            self.assertEqual(set(codes), {200})
+            self.assertEqual(ask(visitor="b"), (429, {"error": "visitor"}))
+            self.assertEqual(count.call_count, ask_ai.VISITOR_CAP)
+            self.assertEqual(ask(visitor="c")[0], 200)
+            with mock.patch.object(ask_ai, "today", return_value="2999-01-01"):
+                self.assertEqual(ask(visitor="b")[0], 200)
+                self.assertEqual(list(ask_ai._today["n"]), ["b"])   # yesterday's visitors are forgotten
+
+    def test_a_visitor_is_a_code_that_ignores_the_port(self):
+        one = ask_ai.visitor_of("203.0.113.7:50123")
+        self.assertEqual(one, ask_ai.visitor_of("203.0.113.7:61000, 10.0.0.1"))
+        self.assertEqual(one, ask_ai.visitor_of("203.0.113.7"))
+        self.assertNotEqual(one, ask_ai.visitor_of("203.0.113.8:50123"))
+        self.assertEqual(ask_ai.visitor_of("[2001:db8::1]:443"), ask_ai.visitor_of("2001:db8::1"))
+        self.assertNotIn("203", one)
+
+    @mock.patch.dict(os.environ, ON)
     def test_a_count_that_cannot_be_kept_stops_the_question(self):
         with mock.patch.object(ask_ai, "ask_model") as model, mock.patch.object(ask_ai, "take_one", side_effect=OSError), self.assertLogs(level="WARNING"):
             self.assertEqual(ask()[0], 502)
@@ -122,9 +145,19 @@ class AskAi(unittest.TestCase):
             self.assertEqual(sent["messages"], [{"role": "user", "content": "a question"}])
             self.assertIn("poverty_pct | ", sent["system"][0]["text"])
             self.assertEqual(sent["system"][0]["cache_control"], {"type": "ephemeral"})
+            self.assertNotIn("inference_geo", sent)
             for stop in ("refusal", "max_tokens"):
                 reply.stop_reason = stop
                 self.assertRaises(ValueError, ask_ai.ask_model, "a question")
+
+    @mock.patch.dict(os.environ, CLAUDE, clear=True)
+    def test_with_a_key_of_the_claude_api(self):
+        reply = types.SimpleNamespace(stop_reason="end_turn", content=[types.SimpleNamespace(type="text", text=json.dumps(PICK))])
+        with mock.patch("anthropic.Anthropic") as make:
+            make.return_value.messages.create.return_value = reply
+            self.assertEqual(ask_ai.ask_model("a question"), PICK)
+            sent = make.return_value.messages.create.call_args.kwargs
+        self.assertEqual((make.call_args.kwargs["max_retries"], sent["model"], sent["inference_geo"]), (0, "claude-haiku-5-5", "us"))
 
     def test_the_function_takes_json_only(self):
         sys.path.insert(0, str(ask_ai.HERE))
