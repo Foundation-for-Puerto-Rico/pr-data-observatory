@@ -17,7 +17,7 @@
   ];
   /* what the model splits each group by, and what that is: m model data, p a proxy, a an assumption */
   const BASIS = {
-    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Placeholder room counts of the non-endorsed places, until real counts exist', 'a'],
+    HOTEL_END: ['Endorsed rooms in each region (Tourism Company inventory)', 'm'], HOTEL_NEND: ['Rooms of the non-endorsed places in each region (counts for 90 of 109)', 'm'],
     STR: ['Seasonal housing units in each region (Census, 2020-2024)', 'p'], VFR: ['Residents of each region (Census, 2020-2024)', 'p'],
     CRUISE: ['All in the Metro region, where the port of San Juan is', 'a'],
   };
