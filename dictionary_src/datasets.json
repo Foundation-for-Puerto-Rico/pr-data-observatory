@@ -10079,6 +10079,52 @@
    "review": [],
    "tier": "small",
    "note": "15 series for the 78 municipios and Puerto Rico (the key list ends with 72), 1 July of each year 2010-2025: people and share of residents under 5, 5-17, 18-24, 25-44, 45-64, 65 and over and 85 and over, and the median age (Puerto Rico's computed from five-year groups). 2010-2019 from Vintage 2020, 2020-2025 from Vintage 2025. Built by pep_age.py (roadmap DX-4, wanted row pop-estimates)."
+  },
+  {
+   "id": "municipal_news_pilot",
+   "file": "municipal_news_pilot.json",
+   "title": {
+    "en": "Local news headlines by municipio, December 1 to 23, 2026 (pilot)",
+    "es": "Titulares de noticias locales por municipio, 1 al 23 de diciembre de 2026 (piloto)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geoids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "window",
+    "first": 2026,
+    "last": 2026
+   },
+   "domains": [
+    "communities"
+   ],
+   "sources": [
+    "fpr_muninews"
+   ],
+   "licence_class": "unstated",
+   "cadence": "static",
+   "published": "2026-12",
+   "tier": "medium",
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "opened": "2026-12-21",
+     "owner": "legal-reviewer",
+     "due": "2027-01-20",
+     "fields": [
+      "stories"
+     ],
+     "note": "Headlines belong to their outlets, and the links pass through Google News. FPR's legal counsel has not reviewed the source list or the use of Google News (the news project's README). The pilot is for a local preview; it must not be published before that review.",
+     "summary": {
+      "en": "legal review of the news sources and of the use of Google News",
+      "es": "revisión legal de las fuentes de noticias y del uso de Google News"
+     }
+    }
+   ],
+   "note": "Pilot, not a feed: headlines published December 1 to 23, 2026, from a frozen copy of FPR's municipal news scan (municipal_news.py; docs/municipal-news-pilot.md). A story is listed under a municipio only when a rule matched it (confidence 0.6 or more) and an AI-assisted review says it occurred there or affects it. Headlines, outlets, dates and links only; no article text. Machine-translated headlines and AI-generated overviews, each sentence citing its stories. Crime reports, deaths and injuries of private individuals, and sports are left out. The number of stories does not measure a municipio. Nothing here is confirmed, and none of it feeds an indicator."
   }
  ]
 }

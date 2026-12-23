@@ -300,9 +300,12 @@ function bar(label, v, total, color, iconName, cat) {
   return `<div class="bar">${typeIcon(null, cat, 22)}<div><div style="display:flex;justify-content:space-between;font-size:12px"><span>${esc(label)}</span><em>${fmt(v)} · ${pct.toFixed(0)}%</em></div><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div></div><span></span></div>`;
 }
 const muniGeoid = (name) => { const f = S.muniFc && S.muniFc.features.find(x => x.properties.municipality === name); return f ? String(f.properties.GEOID).slice(0, 5) : ''; };   // the code the area profile (profile.html) is opened with
+// Local news of the selected municipality, December 2026 pilot (js/news.js, docs/municipal-news-pilot.md): its scripts, styles, Spanish and data load on first use
+let newsP; const muniNews = (name) => { const g = muniGeoid(name); if (g) (newsP || (newsP = allIn([I18N.load('news'), addJs('js/core/news.js?v=1').then(() => addJs('js/news.js?v=2'))]).catch(e => { newsP = null; throw e; }))).then(() => { const el = $('#muniNews'); if (el && S.selected === name) News.panel(el, g, name); }, () => { /* the panel works without it */ }); };
 function renderMuni(name) {
   const m = S.muni[name];
   if (!m) { $('#muniBody').innerHTML = `<div class="empty">${esc(T('No data for this municipality.'))}</div>`; return; }
+  queueMicrotask(() => muniNews(name));   // after the panel below is in the page
   const loaded = S.placesLoaded;   // without the listings the panel shows the figures stored for the default filters (confidence 0.50 or higher, no places of worship)
   const live = loaded ? S.places.filter(p => p.municipality === name && visible(p)) : [];
   const liveSfha = live.filter(p => p.sfha).length, listSfha = live.filter(p => p.sfha && placeDrawn(p));
@@ -317,6 +320,7 @@ function renderMuni(name) {
   const rankSfha = Object.values(S.muni).filter(x => x.sfha_pct != null).sort((a, b) => b.sfha_pct - a.sfha_pct).map(x => x.municipality);
   $('#muniBody').innerHTML = `
     <div class="muni-head"><div><h2>${esc(name)}</h2><small>${esc(T('{region} · {pop} residents (Census 2020) · {area} km²', { region: m.region, pop: fmt(m.population_2020), area: fmt(m.land_km2) }))}</small>${muniGeoid(name) ? `<div class="muni-prof">${profBtn('area=' + muniGeoid(name), T('Area profile: all data for {name}', { name }))}</div>` : ''}<p class="note" id="muniYearNote" hidden></p></div></div>
+    <div id="muniNews" data-t="skip"></div>
     <h3 class="sec">${icon('place', { size: 14 })}${esc(T('Visitor economy'))}</h3>
     <div class="kpis">
       <div class="kpi"><div class="v">${fmt(nPlaces)}</div><div class="l">${esc(loaded ? T('tourism places (current filters)') : T('tourism places (default filters)'))}</div></div>

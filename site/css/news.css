@@ -1,0 +1,70 @@
+/* PR Data Observatory: the "Local news" section of a municipio (js/news.js; docs/municipal-news-pilot.md).
+   Loaded on first use, on the map's Place panel and on the area profile. Colors come from the site's own variables, so both themes follow. */
+.nw { margin: 10px 0 14px; padding: 10px 12px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font-size: 13px; line-height: 1.45; }
+.nw-full { padding: 16px 18px 12px; font-size: 14px; max-width: 980px; }
+.nw .nw-h { margin: 0 0 4px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.nw-full .nw-h { font-size: 20px; }
+.nw-pilot { font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; padding: 1px 7px; border-radius: 10px; background: var(--tint-yellow-bg); color: var(--tint-yellow-fg); }
+.nw-meta { margin: 0 0 8px; color: var(--color-text-muted); font-size: 12px; }
+.nw-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; align-items: center; }
+.nw-rowl { font-size: 12px; color: var(--color-text-muted); }
+.nw .nw-chip { background: var(--color-bg); color: var(--color-text); border: 1px solid var(--color-border); padding: 3px 9px; font-size: 12px; }
+.nw .nw-chip b { font-weight: 600; color: var(--color-text-muted); }
+.nw .nw-chip[aria-pressed="true"], .nw .nw-chip.on { background: var(--tint-blue-bg); color: var(--tint-blue-fg); border-color: var(--tint-blue-fg); }
+.nw .nw-chip[aria-pressed="true"] b { color: inherit; }
+.nw span.nw-chip { cursor: default; }
+.nw-chip:focus-visible, .nw .linklike:focus-visible, .nw a:focus-visible, .nw summary:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.nw-dates { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 0 0 10px; font-size: 13px; }
+.nw-dates input { font: inherit; padding: 3px 6px; border: 1px solid var(--color-border); border-radius: var(--radius-sm, 6px); background: var(--color-bg); color: var(--color-text); }
+.nw-err { color: var(--color-danger, #B82415); font-size: 12.5px; }
+.nw-ov { margin: 0 0 10px; padding: 9px 11px; border-radius: var(--radius-md); background: var(--tint-blue-bg); color: var(--color-text); border-left: 3px solid var(--tint-blue-fg); }
+.nw-ovh { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin-bottom: 4px; font-size: 12px; color: var(--color-text-muted); }
+.nw-ovh b { color: var(--tint-blue-fg); font-size: 12.5px; }
+.nw-ai::before { content: "✦ "; }
+.nw-ovt { margin: 0 0 6px; }
+.nw-hl { margin: 0 0 6px; padding-left: 18px; }
+.nw-hl li { margin: 2px 0; }
+.nw-cite { font-size: 11px; font-weight: 600; text-decoration: none; margin-left: 1px; white-space: nowrap; }
+.nw-fine { margin: 4px 0 0; font-size: 11.5px; color: var(--color-text-muted); }
+.nw-count { margin: 0 0 6px; font-size: 12px; color: var(--color-text-muted); }
+.nw-status { margin: 6px 0; color: var(--color-text-muted); }
+.nw-list { list-style: none; margin: 0; padding: 0; }
+.nw-card { position: relative; padding: 8px 0; border-top: 1px solid var(--color-border-light, var(--color-border)); }
+.nw-t { font-weight: 600; font-size: 13.5px; }
+.nw-full .nw-t { font-size: 15px; }
+.nw-t a { color: var(--color-primary-dark); text-decoration: none; }
+.nw-t a:hover { text-decoration: underline; }
+.nw-orig { font-style: italic; }
+.nw-by { margin: 2px 0 4px; font-size: 12px; color: var(--color-text-muted); }
+.nw-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.nw-tag { font-size: 11px; padding: 1px 7px; border-radius: 9px; background: var(--tint-gray-bg); color: var(--tint-gray-fg); }
+.nw-tag.mt { background: var(--tint-blue-bg); color: var(--tint-blue-fg); }
+.nw-tag.loc { background: var(--tint-green-bg); color: var(--tint-green-fg); }
+.nw-tag.claim, .nw-tag.warn { background: var(--tint-yellow-bg); color: var(--tint-yellow-fg); }
+.nw-tag.ev { background: transparent; border: 1px dashed var(--color-border); color: var(--color-text-muted); }
+.nw-act { display: flex; gap: 14px; margin-top: 4px; }
+.nw .linklike { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--color-primary-dark); text-decoration: underline; cursor: pointer; }
+.nw-pop { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); box-shadow: var(--shadow-md); }
+.nw-pop[hidden] { display: none; }
+.nw-float .nw-pop { position: absolute; z-index: 20; left: 0; right: 0; top: 100%; margin-top: -2px; max-width: 460px; }
+.nw-lbl { display: block; font-size: 11px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 3px; }
+.nw-src { padding-left: 9px; border-left: 3px solid var(--color-text-muted); }
+.nw-srct { margin: 0 0 3px; font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; }
+.nw-url { margin: 0; font-size: 12px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.nw-tr { margin-top: 9px; padding: 7px 9px; border-radius: var(--radius-sm, 6px); background: var(--tint-blue-bg); border-left: 3px solid var(--tint-blue-fg); }
+.nw-tr p { margin: 0; }
+.nw-tr .nw-lbl { color: var(--tint-blue-fg); }
+.nw-popact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+.nw-all { margin: 8px 0 4px; font-weight: 600; }
+.nw-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
+.nw-copied { font-size: 12px; color: var(--color-text-muted); }
+.nw-about { margin-top: 8px; font-size: 12px; color: var(--color-text-muted); }
+.nw-about summary { cursor: pointer; font-weight: 600; }
+.nw-about p { margin: 5px 0; }
+.prof-news { margin-top: 14px; scroll-margin-top: 70px; }
+@media (max-width: 640px) { .nw-float .nw-pop { position: static; } .nw-full { padding: 12px; } .nw-act { gap: 18px; } .nw .linklike { padding: 4px 0; } }
+@media print { .nw-act, .nw-foot, .nw-dates, .nw-row { display: none; } }
+/* investment announcements: candidates read from headlines */
+.nw-inv { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--color-border); }
+.nw-invh { margin: 0 0 2px; font-size: 14px; }
+.nw-invi > summary { margin: 8px 0 4px; }

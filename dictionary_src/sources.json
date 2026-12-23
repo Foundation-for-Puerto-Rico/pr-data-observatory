@@ -7952,5 +7952,29 @@
    "status": "verified"
   },
   "authority": "authoritative"
+ },
+ "fpr_muninews": {
+  "id": "fpr_muninews",
+  "kind": "data",
+  "name": "Municipal news scan, December 2026 pilot snapshot (FPR prototype; headlines from Puerto Rico news outlets through Google News search)",
+  "publisher": "The news outlets named on each headline; collected by Foundation for Puerto Rico's municipal news scan prototype",
+  "url": "https://news.google.com/",
+  "more_links": [],
+  "licence": "No license. Each headline belongs to its outlet. The observatory shows the headline, the outlet's name, the date and a link, and no article text. FPR's legal counsel has not reviewed the source list or the use of Google News (the news project's README, 21 December 2026).",
+  "licence_class": "unstated",
+  "licence_url": "https://policies.google.com/terms",
+  "credit": "Headlines: the outlet named on each story, collected through Google News search by FPR's municipal news scan (December 1 to 23, 2026, pilot)",
+  "access": "Not downloaded by the observatory. municipal_news.py reads a frozen copy of the news project's December archive (news_src/pilot-2026-12/source); the scan itself ran one Google News RSS search per municipio per week and read outlet feeds.",
+  "cadence": "None. A one-time pilot snapshot captured on 21 December 2026; no collection is scheduled.",
+  "used_for": "The Local news section of a municipio on the map's Place panel and on the area profile (municipal_news_pilot.json).",
+  "verified": {
+   "date": "2026-12-21",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "secondary",
+  "terms_note": "Terms not reviewed. Pilot for internal road-testing; not approved for publication.",
+  "lineage": {
+   "en": "A compilation of headlines that news outlets publish and Google News indexes; FPR's scan matched each headline to a municipio by fixed rules; an AI-assisted review kept the ones that say the story happened in or affects the municipio and translated the headlines. Nobody read the articles or confirmed the reporting."
+  }
  }
 }
