@@ -7,7 +7,6 @@
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const key = c => c.geoid + ':' + c.comunidad;
   const unique = a => [...new Set(a)].sort((a,b) => a.localeCompare(b,lang));
-  document.getElementById('crpTitle').textContent = t('Explorar acciones de los CRP y descargar datos', 'Explore CRP actions and download data');
   let loading = false;
   async function open() {
     if (!box.open || loading) return;
@@ -35,6 +34,62 @@
     });
   }
 
+  const measures = [
+    ['poverty_pct',t('Población bajo el nivel de pobreza','People below poverty level')],
+    ['acs_age65plus_pct',t('Población de 65 años o más','People aged 65+')],
+    ['vacancy_pct',t('Viviendas vacantes','Vacant housing units')],
+    ['unemployment_rate_pct',t('Tasa de desempleo','Unemployment rate')],
+    ['acs_disability_pct',t('Población con discapacidad','People with disabilities')],
+    ['acs_uninsured_pct',t('Población sin seguro médico','People without health insurance')],
+    ['no_vehicle_hh_pct',t('Hogares sin vehículo','Households without a vehicle')],
+    ['internet_subscription_pct',t('Hogares con suscripción a internet','Households with an internet subscription')]
+  ];
+  let census;
+  async function indicators(panel, codes) {
+    if (!codes.length) {
+      panel.textContent=t('Sin enlace geográfico a un barrio en el catálogo.','No barrio match in the catalog.');
+      return;
+    }
+    panel.textContent=t('Cargando indicadores…','Loading indicators…');
+    try {
+      const [acs,areas] = await Promise.all([census ||= fetchJson('data/acs_barrio.json'),geo()]);
+      if (!panel.isConnected) return;
+      const names = new Map(areas.features.map(({properties:p})=>[p.geoid,p.barrio+' · '+p.municipality]));
+      const years = acs.windows.slice().sort((a,b)=>a-b);
+      const first=years[0], last=years[years.length-1];
+      const fmt = n=>n.toLocaleString(lang==='es'?'es-PR':'en-US',{minimumFractionDigits:1,maximumFractionDigits:2});
+      const weak = (v,m)=>Number.isFinite(v) && (v===100 ? !(m>0) : m>0 && m>Math.abs(v)/2);   // the rule of chat.js (chUnreliable, chWhole)
+      const tag = s=>`<small>${s}</small>`;
+      const cell = (v,m)=>Number.isFinite(v)?fmt(v)+'%'+(Number.isFinite(m)?' ± '+fmt(m):'')+(weak(v,m)?tag(t('poco confiable','unreliable')):''):'—';
+      const shared = Math.max(0,5-(last-first))/5;   // years the two periods share: the Census Bureau's test for overlapping estimates
+      const unclear = (d,a,b)=>!(a>=0 && b>=0) || Math.abs(d)<=Math.sqrt((1-shared)*(a*a+b*b));
+      panel.innerHTML=`<h4>${t('Indicadores del barrio','Barrio indicators')}</h4>
+        <label>${t('Barrio de referencia','Reference barrio')}<select>${codes.map(id=>`<option value="${esc(id)}">${esc(names.get(id)||id)}</option>`).join('')}</select></label>
+        <p>${t('Los valores cubren el barrio completo. Se muestra por separado cada barrio que abarca más del 1% del polígono comunitario aproximado.','Values cover the entire barrio. Each barrio covering more than 1% of the approximate community outline is shown separately.')}</p>
+        <div class="crp-scroll" tabindex="0"><table><caption>${t('Estimación ± margen de error disponible (puntos porcentuales)','Estimate ± available margin of error (percentage points)')}</caption>
+        <thead><tr><th scope="col">${t('Indicador','Indicator')}</th><th scope="col">${first-4}–${first}</th><th scope="col">${last-4}–${last}</th><th scope="col">${t('Cambio','Change')} (pp)</th></tr></thead><tbody></tbody></table></div>
+        <p>${t('Fuente: Oficina del Censo de EE. UU., ACS de cinco años. Los períodos se solapan. Las diferencias son descriptivas. No establecen una línea base del plan ni miden el impacto del programa. — indica un dato ausente.','Source: U.S. Census Bureau, five-year ACS. The periods overlap. Differences are descriptive. They do not establish a plan baseline or measure program impact. — indicates missing data.')}</p>
+        <p>${t('Poco confiable: el margen de error es mayor que la mitad del estimado, o el estimado es exactamente 100% sin margen. Sin cambio claro: la diferencia no supera el margen de error, al 90% de confianza.','Unreliable: the margin of error is larger than half the estimate, or the estimate is exactly 100% with no margin. No clear change: the difference is within the margin of error, at 90% confidence.')}</p>`;
+      const selector=panel.querySelector('select');
+      function draw() {
+        const i=acs.geo.ids.indexOf(selector.value);
+        panel.querySelector('tbody').innerHTML=measures.map(([k,label])=>{
+          const series=acs.vars.find(v=>v.key===k);
+          const a=series?.years[first]?.[i], b=series?.years[last]?.[i];
+          const delta=Number.isFinite(a)&&Number.isFinite(b)?Math.round((b-a)*100)/100:null;
+          const ma=series?.moe?.[first]?.[i], mb=series?.moe?.[last]?.[i];
+          return `<tr><th scope="row">${label}</th><td>${cell(a,ma)}</td><td>${cell(b,mb)}</td><td>${delta===null?'—':(delta>0?'+':'')+fmt(delta||0)+(unclear(delta,ma,mb)?tag(t('sin cambio claro','no clear change')):'')}</td></tr>`;
+        }).join('');
+      }
+      selector.onchange=draw;
+      draw();
+    } catch {
+      census=null;
+      panel.innerHTML=`<button type="button">${t('Reintentar carga de indicadores','Retry loading indicators')}</button>`;
+      panel.querySelector('button').onclick=()=>indicators(panel,codes);
+    }
+  }
+
   function render(doc,geo) {
     const outlines = new Map(geo.features.map(f => [key(f.properties),f.properties]));
     const communities = W.comm.features.map(f => f.properties);
@@ -58,6 +113,7 @@
     body.innerHTML = `
       <p>${t('Catálogo de acciones','Action catalog')} · ${esc(doc.built)} · <b>${owners.size} CRP</b> · ${rows.length} ${t('acciones','actions')}</p>
       <p>${t('Los planes describen intenciones. La ejecución y los fondos quedan por verificar. Las extracciones con IA pendientes de revisión humana se cotejaron automáticamente con la página citada.','Plans describe intentions. Implementation and funding remain unverified. AI extractions awaiting human review were checked automatically against the cited page.')}</p>
+      <p>${t('Seleccione una comunidad para abrir su perfil o consulte','Select a community to open its profile or explore')} <a href="?lang=${lang}&amp;community=72069%3APunta%20Santiago#crp">Punta Santiago ↗</a></p>
       <div class="crp-grid">
         <label>${t('Municipio','Municipality')}<select id="crpM">${all}${opts(unique(communities.map(c=>c.municipio)))}</select></label>
         <label>${t('Comunidad','Community')}<select id="crpC"></select></label>
@@ -78,6 +134,7 @@
       csel.innerHTML = allF + opts(communities.filter(c=>!m.value || c.municipio===m.value).map(key), x=>x.split(':').slice(1).join(':'));
       refresh();
     }
+    let lastProfile;
     function refresh() {
       const selected = profiles.filter(({c})=>(!m.value || m.value===c.municipio) && (!csel.value || key(c)===csel.value));
       const ids = new Set(selected.flatMap(p=>p.ids));
@@ -86,19 +143,34 @@
         norm([r.title_es,r.title_en,r.text,r.category,r.lead,r.code,r.printed_code].join(' ')).includes(term));
       const count = selected.filter(p=>p.g).length;
       const matches = new Set(filtered.map(r=>r.plan)).size;
-      find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')} · ${selected.length} &nbsp; | &nbsp; ${t('Polígonos aproximados','Approximate boundaries')} · ${count} &nbsp; | &nbsp; ${t('Planes indexados','Indexed plans')} · ${ids.size}</p>`;
-      if (selected.length===1) {
-        const {c,g} = selected[0];
-        find('crpProfile').innerHTML += `<h3>${esc(c.comunidad)} · ${esc(c.municipio)}</h3>
-          <p>${esc(c.subrecipiente || '')} · ${c.estado==='plan_aprobado'?t('Plan aprobado','Plan approved'):t('Plan en proceso','Plan in progress')}</p>
-          <p>${g ? esc(g.fuente) : t('Sin polígono disponible','Boundary unavailable')}</p>
-          ${[...ids].map(id=>`<a target="_blank" rel="noopener" href="${esc(plans.get(id).url)}">${esc(plans.get(id).short[lang])} ↗</a>`).join(' ')}`;
+      const identity=selected.length===1?key(selected[0].c):'all:'+m.value;
+      if (lastProfile!==identity) {
+        lastProfile=identity;
+        showProfile(selected,ids,count);
       }
       find('crpCount').textContent = !ids.size ? t('Sin acciones indexadas para esta selección.','No actions indexed for this selection.') :
         filtered.length + (filtered.length===1?t(' acción en ',' action in '):t(' acciones en ',' actions in ')) + matches + ' CRP';
       find('crpExport').disabled = !filtered.length;
       limit=10;
       list();
+    }
+    function showProfile(selected,ids,count) {
+      find('crpProfile').innerHTML = `<p>${t('Comunidades','Communities')}: ${selected.length} · ${t('Polígonos aproximados','Approximate boundaries')}: ${count} · ${t('Planes indexados','Indexed plans')}: ${ids.size}</p>`;
+      if (selected.length===1) {
+        const {c,g} = selected[0];
+        find('crpProfile').innerHTML += `<h3>${esc(c.comunidad)} · ${esc(c.municipio)}</h3>
+          <p>${esc(c.subrecipiente || '')} · ${c.estado==='plan_aprobado'?t('Plan aprobado','Plan approved'):t('Plan en proceso','Plan in progress')}</p>
+          <p>${g ? esc(g.fuente) : t('Sin polígono disponible','Boundary unavailable')}</p>
+          ${[...ids].map(id=>`<a target="_blank" rel="noopener" href="${esc(plans.get(id).url)}">${esc(plans.get(id).short[lang])} ↗</a>`).join(' ')}`;
+        const allRows=rows.filter(r=>ids.has(r.plan));
+        const match=doc.by_wcrp_community.find(b=>b.municipio===c.geoid && b.comunidad===c.comunidad);
+        find('crpProfile').insertAdjacentHTML('beforeend',`
+          <p><a href="?lang=${lang}&amp;community=${encodeURIComponent(key(c))}#crp">${t('Enlace al perfil','Profile permalink')}</a></p>
+          ${allRows.length?`<p><b>${t('Plan completo','Full plan')}</b> · ${allRows.length} ${t('acciones','actions')} · ${allRows.filter(r=>r.status==='prioritized').length} ${t('priorizadas','prioritized')} · ${allRows.filter(r=>r.cost_as_stated).length} ${t('con información de costo','with cost information')}</p>
+          <p>${t('Financiamiento sin confirmar','Funding unverified')} · ${allRows.filter(r=>r.funding_secured==='not_stated').length} / ${allRows.length}. ${t('No se puede calcular la brecha sin validar costos y fondos.','A funding gap requires verified costs and commitments.')}</p>`:''}
+          <div id="crpIndicators"></div>`);
+        indicators(find('crpIndicators'),match?.barrios||[]);
+      }
     }
     function list() {
       find('crpList').innerHTML = filtered.slice(0,limit).map(r=>{
@@ -123,5 +195,10 @@
       ...filtered.map(r=>[r.id,owners.get(r.plan).municipio,owners.get(r.plan).comunidad,r.title_es,r.title_en,r.domains.join('|'),r.status,plans.get(r.plan).date,r.lead,r.timeframe,r.cost_as_stated,r.funding_as_stated,r.source,r.page,r.reviewed?'sí':'pendiente',...Array(12).fill('')])
     ], unique(filtered.map(r=>r.plan)));
     options();
+    const initial=new URLSearchParams(location.search).get('community');
+    if (communities.some(c=>key(c)===initial)) {
+      csel.value=initial;
+      refresh();
+    }
   }
 })();

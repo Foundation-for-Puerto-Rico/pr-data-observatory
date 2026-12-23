@@ -7902,5 +7902,55 @@
   "lineage": {
    "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
   }
+ },
+ "usgs_3dep_1m": {
+  "id": "usgs_3dep_1m",
+  "kind": "data",
+  "name": "USGS — 3D Elevation Program (3DEP), 1-meter digital elevation model from lidar (Puerto Rico, 2023-2025 flights)",
+  "publisher": "US Geological Survey (USGS), National Geospatial Program",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "more_links": [
+   {
+    "label": "The files the build reads: project PR_PuertoRicoUSVI_D24 on AWS",
+    "url": "https://prd-tnm.s3.amazonaws.com/index.html?prefix=StagedProducts/Elevation/1m/Projects/PR_PuertoRicoUSVI_D24/TIFF/"
+   },
+   {
+    "label": "lidar-rs, the open-source program that finds the low spots",
+    "url": "https://github.com/opengeos/lidar-rs"
+   }
+  ],
+  "licence": "US Government work, public domain; USGS asks for credit",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: USGS 3D Elevation Program, 1-meter DEM, project PR_PuertoRicoUSVI_D24, courtesy of the U.S. Geological Survey",
+  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. The site never calls USGS. No image of heights is published.",
+  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots are rebuilt by hand if USGS publishes a newer one.",
+  "used_for": "The layer Low spots where rain can pool of the 2D map (low_spots.geojson).",
+  "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
+  "verified": {
+   "date": "2026-12-23",
+   "status": "verified"
+  },
+  "authority": "authoritative"
+ },
+ "usgs_pr_sinkholes": {
+  "id": "usgs_pr_sinkholes",
+  "kind": "data",
+  "name": "USGS — Lidar-derived closed depressions in the karst of northwest Puerto Rico (Doctor, Smith and Cox)",
+  "publisher": "US Geological Survey (USGS), Florence Bascom Geoscience Center",
+  "url": "https://doi.org/10.5066/P9FEGQZG",
+  "licence": "US Government work, public domain; the data release states CC0 1.0",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: Doctor, D.H., Smith, L.G., and Cox, C.L., Lidar-derived closed depression polygons and density raster in the karst region of northwest Puerto Rico: U.S. Geological Survey data release, https://doi.org/10.5066/P9FEGQZG",
+  "access": "lowspots.py downloads the outlines (PR_Karst_Sink_Polys.zip, 68 MB) from the ScienceBase release, no account. The outlines themselves are not published here.",
+  "cadence": "Static: made from lidar of 2018; the release's page was last updated on 3 November 2026.",
+  "used_for": "To tell which low spots are sinkholes, and as the independent check of the method (low_spots.geojson).",
+  "terms_note": "No constraints if properly cited. Made for use at a scale of 1:20,000. USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
+  "verified": {
+   "date": "2026-12-23",
+   "status": "verified"
+  },
+  "authority": "authoritative"
  }
 }

@@ -226,7 +226,7 @@ def build(check=False):
     cw = json.loads((DATA / "geo" / "crosswalk.json").read_text(encoding="utf-8"))["units"]["barrio"]
     names = {r[0]: r for r in cw}
     pct = lambda s: round(1000 * s["along"] / N.len[s["edge"]]) if N.len[s["edge"]] else 0   # noqa: E731
-    keep = sorted((k for k, t in enumerate(N.base) if t < INF), key=lambda k: (snaps[k]["edge"], snaps[k]["along"], k))
+    keep = sorted((k for k, t in enumerate(N.base) if t < INF), key=lambda k: (snaps[k]["edge"], snaps[k]["along"], blocks[k][0]))
     used = sorted({block_barrio[k] for k in keep})
     at = {b: i for i, b in enumerate(used)}
     edges = [snaps[k]["edge"] for k in keep]
