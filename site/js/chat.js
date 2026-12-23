@@ -1410,7 +1410,7 @@ function chDecorate(out, st) {
 // ── The model step (docs/ask-ai.md): off. A model reads the question and names layers and datasets of the observatory; everything after that is the code of this file. ──
 // To turn it on for everyone, set `all` to true in the same pull request that changes the privacy text (about.html). Until then only a page opened with ?ai=1 uses it,
 // and only if the site's function has its settings; otherwise the function answers "off" and the rules' reading stands.
-const CH_AI = { all: true, url: '/api/ask', ms: 9000, off: 'twin.ask.noai', quit: null };
+const CH_AI = { all: true, url: '/api/ask', ms: 15000, off: 'twin.ask.noai', quit: null };
 const CH_AI_FOR = new Set(['show', 'value', 'rank', 'trend', 'layers', 'unknown', 'nodata']);   // questions of what to show; a comparison, a profile, a source or a command stay with the rules
 const CH_AI_PRIVATE = /@|\b\d{3}[-. ]\d{4}\b|\b\d{3}-\d{2}-\d{4}\b|\d{7,}/;   // an email, a telephone, a Social Security or an account number: never sent
 const chAiOn = () => { if (!CH_AI.all) return false; if (CH_AI.quit != null) return !CH_AI.quit; try { return localStorage.getItem(CH_AI.off) !== '1'; } catch { return true; } };

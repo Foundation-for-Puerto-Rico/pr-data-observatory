@@ -59,7 +59,7 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 | 400 | `question` | No question, or more than 400 characters |
 | 415 | `type` | Not JSON. This also stops other websites from using the function from a browser. |
 | 429 | `pace`, `visitor` or `cap` | One of the [limits](#limits-and-spending) was reached |
-| 502 | `model` | The model or the counter failed, or took more than 8 seconds |
+| 502 | `model` | The model or the counter failed, or took more than 8 seconds. The page waits 15 seconds, because the function takes several more to start after a time without use. |
 | 503 | `off` | The step is off |
 
 The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published.
@@ -71,9 +71,9 @@ The code is in `connector/ask_ai.py`. The instructions for the model are in `con
 | Length of a question | 400 characters | The page and the function |
 | Questions from one visitor | 10 a minute and 40 a day | The function, in memory |
 | Questions for the whole site | 120 a day | The function, in a table |
-| Spending | US$25 a month | A Claude Console workspace that only this key uses |
+| Spending | US$50 a month | A Claude Console workspace that only this key uses |
 
-At the highest estimated price, 120 questions a day cost about US$24 in a month of 31 days. The limit in the Console covers an error in that estimate.
+At the highest estimated price, 120 questions a day cost about US$24 in a month of 31 days. The limit in the Console is a second stop, in case that estimate is wrong.
 
 When a limit is reached, the visitor gets the answer of the rules, with no error message.
 
@@ -146,8 +146,8 @@ The last row passes the model's recorded answers through this code. The two miss
 Limits of this test:
 
 - An AI assistant wrote 49 of the 50 questions and every expected answer. Five were chosen because the rules fail them. Real questions from the team could give another result.
-- The test called the model through Anthropic's API. The browser check of this code used recorded answers.
-- The list tested has the same 830 ids as the published one, but 141 lines had other names. Repeat the test with the published list before turning the step on. It costs about $0.32.
+- The test called the model through Anthropic's API. On 2026-12-23, after publishing, five questions were asked through the published site. Three got the expected layers or datasets. "Where do more older people live alone?" got no dataset, although the observatory has one-person households, and "hospitales en zonas inundables" got the flood zones without the hospital datasets. The first question took 9 seconds and the others 1.7 to 4.1.
+- The list tested has the same 830 ids as the published one, but 141 lines had other names. The full test hasn't been repeated with the published list. It costs about $0.32.
 
 A correct choice of layers doesn't mean that the map answers the whole question. For example, the map shows communities over landslide susceptibility, but it doesn't compute which communities are inside a zone.
 
@@ -155,7 +155,7 @@ A correct choice of layers doesn't mean that the map answers the whole question.
 
 You need an administrator of the Claude Console organization and the Contributor role on the site's resource group. Never write the key or the table's URL in the repository, an issue, or a chat.
 
-1. **Claude Console.** Create a workspace for this use only, set its monthly spend limit to US$25, and create an API key in it.
+1. **Claude Console.** Create a workspace for this use only, set its monthly spend limit (US$50 now), and create an API key in it.
 2. **Azure Storage.** Create the table `askcounter` in the site's storage account, and a shared access signature for that table only, with permission to read, add and update, HTTPS only, and an expiry date. When it expires, the rules answer every question.
 3. **Static Web App > Environment variables.** Add `ANTHROPIC_API_KEY`, `ASK_AI_COUNTER_URL` and `ASK_AI_ENABLED` with the value `1`.
 4. **Publish** the page with `CH_AI.all` set to `true` and the privacy texts. Without the settings, the page works and the rules answer.
