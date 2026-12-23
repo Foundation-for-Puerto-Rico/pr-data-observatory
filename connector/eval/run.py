@@ -26,14 +26,22 @@ def norm(s):
 
 
 def judge(key, r):
-    """What is wrong with an answer; empty when it is right. `need` holds one list of accepted ids for each idea; with none, the right answer shows nothing or says that data are missing."""
+    """What is wrong with an answer; empty when it is right. `unclear` and `options` are about the other readings offered. `need` holds one list of accepted ids for each idea; with none, the right answer shows nothing or says that data are missing."""
     if r.get("error"):
         return ["error: " + r["error"]]
     shown = r["layers"] + r["datasets"]
     hit = lambda ids: any(fnmatch.filter(shown, p) for p in ids)
+    if key.get("unclear"):   # nobody could tell what is asked: the answer is a choice of readings, and nothing on the map
+        return [] if not shown and len(r["options"]) > 1 else ["shows %s with %d options" % (shown, len(r["options"]))]
+    if key.get("options") and not r["options"]:
+        return ["offers no other reading"]
+    if not key["need"] and key.get("options"):
+        return []
     if not key["need"]:
         return [] if not shown or r["missing"] else ["shows %s without saying that the data are missing" % shown]
     why = ["lacks " + " / ".join(ids[:3]) for ids in key["need"] if not hit(ids)]
+    if key.get("no_missing") and r["missing"]:
+        why.append("says that data are missing")
     if hit(key.get("not", [])):
         why.append("shows a rejected id")
     if key.get("place") and norm(r["place"]) != norm(key["place"]):
@@ -58,6 +66,9 @@ def report(keys, runs):
     for name in dict.fromkeys(k["set"] for k in keys):
         part = [k for k in keys if k["set"] == name]
         print("%s set: %s of %d" % (name, " and ".join(str(sum(not judge(k, run[k["id"]]) for k in part)) for run in runs), len(part)))
+    given = [bool(run[k["id"]].get("options")) for run in runs for k in keys if k["set"] != "third"]
+    if given:
+        print("answers with other readings, without the third set: %d of %d" % (sum(given), len(given)))
     for k in keys:
         bad = [(run[k["id"]], judge(k, run[k["id"]])) for run in runs if judge(k, run[k["id"]])]
         if bad:
@@ -73,8 +84,10 @@ def main():
     ap.add_argument("--prompt", type=pathlib.Path)
     ap.add_argument("--save", type=pathlib.Path)
     ap.add_argument("--score", type=pathlib.Path)
+    ap.add_argument("--only", help="one set of questions: first, second, third, fourth or fifth")
     a = ap.parse_args()
     keys = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
+    keys = [k for k in keys if a.only in (None, k["set"])]
     if a.score:
         return report(keys, json.loads(a.score.read_text(encoding="utf-8")))
     import anthropic

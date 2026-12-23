@@ -151,6 +151,7 @@ function env({ chatSrc, askSrc, lang = 'en', view = '2d', data = 'branch' } = {}
     'data/glossary_defs_en.json': JSON.parse(read('site/data/glossary_defs_en.json') || '{}'), 'data/glossary_defs_es.json': JSON.parse(read('site/data/glossary_defs_es.json') || '{}'),
   };
   const cwp = path.join(ROOT, 'site', 'data', 'geo', 'crosswalk.json'); if (fs.existsSync(cwp)) { let cw = null; Object.defineProperty(files, 'data/geo/crosswalk.json', { get: () => cw || (cw = JSON.parse(fs.readFileSync(cwp, 'utf8'))), enumerable: true }); }   // the barrio names (chat.js reads them for a barrio named alone)
+  files['data/geo/regions.json'] = readData('geo/regions.json');
   const gaz = path.join(ROOT, 'site', 'data', 'gazetteer.json'); if (fs.existsSync(gaz)) Object.defineProperty(files, 'data/gazetteer.json', { get: () => JSON.parse(fs.readFileSync(gaz, 'utf8')), enumerable: true });
   const rec = { calls: [], layers: new Set(), bench: null, compose: null, zoom: null, busy: () => !!(CHAT && CHAT.CH.busy), ctx2: [], ctx3: [] };
   // the point layers economy.js switches on (never off) and the ones ask3d.js can switch on, as the page under test declares them
@@ -206,7 +207,7 @@ function env({ chatSrc, askSrc, lang = 'en', view = '2d', data = 'branch' } = {}
     const text = String(out.html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
     return {
       q, intent: st.intent || null, lang: st.lang || null, keys: (st.keys || []).slice(), data: rec.data(), modes: rec.dataModes(), layers: [...rec.layers].sort(), select: rec.state.select, zoom: rec.zoom,
-      bench: rec.bench, compose: rec.compose, metric: rec.metric || null, text, html: out.html || '', actions: (out.actions || []).map(a => a.label), follow: [...(out.follow || []), ...(out.chips || [])], plan: out.plan || null, error: err ? String(err.stack || err) : null,
+      bench: rec.bench, compose: rec.compose, metric: rec.metric || null, text, html: out.html || '', actions: (out.actions || []).map(a => a.label), follow: [...(out.follow || []), ...(out.chips || [])], refine: out.refine ? out.refine.items.map(i => i.label) : [], hrefs: (out.actions || []).map(a => a.href).filter(Boolean), plan: out.plan || null, error: err ? String(err.stack || err) : null,
     };
   }
   return { answer, chat: CHAT, api, rec, X, T, Ask };

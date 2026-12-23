@@ -12,7 +12,7 @@ import ask_ai
 
 ON = {"ASK_AI_ENABLED": "1", "ANTHROPIC_FOUNDRY_RESOURCE": "example", "ANTHROPIC_FOUNDRY_API_KEY": "not-a-key", "ASK_AI_COUNTER_URL": "https://example.invalid/t"}
 CLAUDE = {"ASK_AI_ENABLED": "1", "ANTHROPIC_API_KEY": "not-a-key", "ASK_AI_COUNTER_URL": "https://example.invalid/t"}
-PICK = {"layers": ["lySlide"], "datasets": ["poverty_pct"], "place": None, "order": "highest", "missing": None}
+PICK = {"layers": ["lySlide"], "datasets": ["poverty_pct"], "place": None, "order": "highest", "missing": None, "options": ["unemployment_rate_pct"]}
 
 
 def ask(q="where is poverty highest?", visitor="a"):
@@ -76,8 +76,9 @@ class AskAi(unittest.TestCase):
 
     def test_only_known_ids_and_no_text_of_the_model(self):
         got = ask_ai.clean({"layers": ["lyMuni", "lySlide", "<img>"], "datasets": ["poverty_pct", "made_up", "poverty_pct"], "place": 7, "order": "best",
-                            "missing": "call this number"})
-        self.assertEqual(got, {"layers": ["lySlide"], "datasets": ["poverty_pct"], "place": None, "order": None, "missing": True})
+                            "missing": "call this number", "options": ["lySlide", "made_up", "lyFlood", "poverty_pct", "median_hh_income", "lyMuni", "lyFlood", "population", "gini"]})
+        self.assertEqual(got, {"layers": ["lySlide"], "datasets": ["poverty_pct"], "place": None, "order": None, "missing": True,
+                               "options": ["lyFlood", "median_hh_income", "population"]})   # never what is already shown, three at most
         self.assertEqual(ask_ai.clean({"layers": ["lyMuni"]})["layers"], ["lyMuni"])
 
     @mock.patch.dict(os.environ, ON)
