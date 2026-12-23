@@ -378,7 +378,7 @@ def build():
 <link rel="stylesheet" href="css/public_spending.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=76" data-page="publicspending"></script>
+<script src="js/i18n.js?v=78" data-page="publicspending"></script>
 </head>
 <body class="research">
 <a class="skip" href="#budget">{T("Skip to the content", "Saltar al contenido")}</a>
@@ -455,7 +455,7 @@ def build():
     <p class="ps-p" data-t-wait><a href="money-cycle.html#stages">{T("See every stage and who does what", "Vea todas las etapas y quién hace qué")}</a></p>
     <p class="ps-p" data-t-wait>{T("Select a function in the treemap above to see only that function here. The chart then stays on that function: “All functions”, here and above, brings the whole budget back.",
                       "Seleccione una función en el mapa de árbol de arriba para ver aquí solo esa función. El gráfico se queda entonces en esa función: «Todas las funciones», aquí y arriba, devuelve todo el presupuesto.")}</p>
-    <div class="card ps-chart"><div class="ps-head"><button type="button" class="btn" id="psBack2" hidden><span class="ms-icon" aria-hidden="true">arrow_back</span>{T("All functions", "Todas las funciones")}</button><span id="psPipeHead" aria-live="polite"></span></div><div id="psPipe"></div><div class="ps-legend" id="psPipeKey"></div>
+    <div class="card ps-chart"><div class="ps-head"><button type="button" class="btn" id="psBack2" hidden><span class="ms-icon" aria-hidden="true">arrow_back</span>{T("All functions", "Todas las funciones")}</button><span id="psPipeHead" aria-live="polite"></span></div><div id="psPipe"></div>
       <p class="ps-small" data-t-wait>{T("Where “spent” comes from: the “Gastado” column of OGP's data sheets, which is what each agency reported in the next budget process. It is not a figure of the Treasury Department (Hacienda) and it is not audited.",
                              "De dónde sale «gastado»: de la columna «Gastado» de las hojas de datos de la OGP, que es lo que cada agencia informó en el siguiente proceso presupuestario. No es una cifra del Departamento de Hacienda y no está auditada.")}</p>
       <details class="ps-more"><summary>{T("See the figures as a table", "Ver las cifras en una tabla")}</summary><div class="ps-tablebox" id="psPipeTable"></div></details>
@@ -669,7 +669,7 @@ def build():
 <script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
-<script src="js/public_spending.js?v=27"></script>
+<script src="js/public_spending.js?v=32"></script>
 <script src="js/chatboot.js?v=127"></script>
 </body>
 </html>

@@ -1051,9 +1051,11 @@
         },
         "after": {
           "scopes": [
+            "charts",
             "public_spending_after"
           ],
           "scripts": [
+            "core/charts.js",
             "public_spending_charts.js",
             "public_spending_sectors.js",
             "public_spending_recovery.js",
