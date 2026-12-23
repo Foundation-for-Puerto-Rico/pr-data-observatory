@@ -28,8 +28,37 @@ If any step fails, the visitor gets the answer of the rules. There is no error m
 | A place, when the visitor's own words didn't match one | Finds the place among its municipios, or ignores it |
 | Highest or lowest | The ranking |
 | Whether something asked for is missing | The words that say so |
+| Up to 3 other readings of the question, by id | The buttons, with the observatory's own names |
 
 No text written by the model reaches the page.
+
+### Other readings of a question
+
+A question such as "which communities have the best agricultural land?" can be read in several ways. The page answers at once with the model's best reading, and then offers up to three others as buttons ("Did you mean something else?"). A clear question has no buttons.
+
+When the model can't tell what the question asks, it returns nothing to show and the three readings it thinks most likely. The page then asks the visitor to choose one, and puts nothing on the map.
+
+The other readings come in the same answer of the model. A button shows its reading without calling the model again, so it adds no wait and doesn't count against the limits. A dataset replaces the answer's datasets. A layer is added to its layers.
+
+### Regions
+
+The page itself reads the names of the regions in `site/data/geo/regions.json`: the Eastern Region and the seven tourism regions ([regions.md](regions.md)). The model isn't asked about them.
+
+- A question about a region alone ("tell me about the Eastern Region") isn't sent. The answer has the region's municipios, its residents and a link to its profile, and the 2D map outlines it.
+- A question about data in a region ("poverty in Porta Caribe") is sent. The model chooses the data, and the page lists the values of the region's municipios. It gives the region's own figure only when it's an exact sum. For a rate or a median, the answer links to the regional profile, which has the rules for it.
+- A question that says "region" and names none gets the list, to choose one.
+
+### Layers that must be compared
+
+The page draws several layers and a dataset together, but it doesn't calculate where they coincide. When an answer has more than one, the page says so and asks the visitor to compare them on the map. The page adds this sentence by itself, so it doesn't depend on the model.
+
+### Money by disaster
+
+In the FEMA datasets of assistance and mitigation, each year is the year that a disaster was declared, or the year of the grant. The latest year is only the latest disaster, which can be a small one. When the question names no year:
+
+- A question about one municipio gets the sum of all its years, the amount per resident, and the amount of each year.
+- The map and the ranks use the year with the most money for Puerto Rico (2017), and the answer says so.
+- "Maria", "Irma" and "Fiona" choose their year. "Latest" keeps the latest one.
 
 ### What is never sent
 
@@ -51,7 +80,7 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 ```
 
 ```json
-{"layers": [], "datasets": ["poverty_pct"], "place": null, "order": "highest", "missing": false}
+{"layers": [], "datasets": ["poverty_pct"], "place": null, "order": "highest", "missing": false, "options": []}
 ```
 
 | Status | `error` | Meaning |
@@ -62,7 +91,7 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 | 502 | `model` | The model or the counter failed, or took more than 8 seconds. The page waits 15 seconds, because the function takes several more to start after a time without use. |
 | 503 | `off` | The step is off |
 
-The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published.
+The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published. Two layers, soils and the land use plan, carry a few words on what they show, because their names don't say it.
 
 ## Limits and spending
 
@@ -116,6 +145,18 @@ The deployment is billed by tokens and reserves no capacity. We found no fixed c
 
 The limit is counted on the server. When it's reached, or when the count can't be saved, the function stops calling the model and the rules answer. A question that fails after it's counted still uses one of the day's questions.
 
+## Why the instructions and the list go in the prompt
+
+Measured on 2026-12-23 with the token counter of the API: the text sent with each question has 46,858 tokens. The list of 848 layers and datasets is 45,470 of them, and the instructions are 1,388. The instructions don't list combinations. They say how to combine by kind of question, so they don't grow when data are added. The list does, by about 54 tokens for each item.
+
+| Option | For | Against |
+|---|---|---|
+| Everything in the prompt (in use) | One call. The model sees every item. The list is cached for five minutes at a tenth of the price. | Grows with the list. |
+| An [Agent Skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) in the API | The model opens the instructions only when it needs them. | Every question needs them. It requires the code execution tool, whose container the model uses to read the file, so there is at least one more step before the answer. Not tested. |
+| The site searches first and sends only the closest items | A smaller prompt. | An item that the search misses can't be chosen. A plain word search left out something necessary in 17 of 99 questions, even when it sent 60 items or more. It needs a search by meaning, which is another service. |
+
+Change to the third option when the text approaches 100,000 tokens, about 1,800 items. Claude Haiku 5.5 accepts more, but above 100,000 tokens its price is five times higher ([prices](https://platform.claude.com/docs/en/about-claude/pricing)). Review it sooner if the evaluation starts to fail as the list grows.
+
 ## Privacy
 
 The visitor sees a notice under the box before writing, with the button **Answer without AI** and a link to the Privacy section of the About page. These texts say what happens to a question, and must change in the same pull request as the code:
@@ -133,31 +174,37 @@ What they state, and where it comes from:
 
 ## Evaluation
 
-80 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`: the 50 of the first test and 30 written on 2026-12-23. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
+118 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
 The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
-Two versions of the instructions for the model were compared on 2026-12-23, each run twice:
+Results of 2026-12-23. Each cell has the right answers of each run:
 
-| | First 50 | New 30 | Both, of 160 |
-|---|---|---|---|
-| Earlier instructions | 49 and 48 | 26 and 27 | 150 |
-| Instructions in use | 49 and 47 | 29 and 29 | 154 |
+| Set | Before this guide | Instructions in use |
+|---|---|---|
+| First, 50 questions | 49 and 47 | 49, 47, 50, 49 and 48 |
+| Second, 30 questions | 29 and 29 | 29, 28, 29, 30 and 30 |
+| Third, 14: farmland, regions, and questions that can be read in several ways | 2, 1 and 2 | 14 in all five |
+| Fourth, 20: other kinds of question | Not run | 20, 19, 19, 19 and 19 |
+| Fifth, 4: FEMA money, and layers to compare | Not run | 4, 4, 3, 3 and 4 |
+| All, 118 questions | Not run | 116, 112, 115, 115 and 115 |
 
-The median time was 1.9 seconds, and the slowest answer took 5.1.
+The median time was 1.4 seconds, and the slowest answer took 5.6.
 
-The instructions in use tell the model to offer the closest data, and say what is missing, when the exact data don't exist. They also tell it to use a dataset when something in the question has no layer. They were written after two failures on the published site, and those two questions are in the new set. In the other 28, the earlier instructions got 52 of 56 and the ones in use got 56 of 56.
+The first two sets show that the new instructions didn't break what worked. The third set was written for the failures that the instructions correct, and its earlier column includes the buttons and regions that the earlier instructions didn't know about.
 
-What still fails at times:
+What still fails, in five runs:
 
-- "Where do more older people live alone?" and "hospitales en zonas inundables" failed in one of two runs.
-- "Quiero ver los mayores que viven lejos de un hospital" lost one of its two ideas in one of two runs. It didn't fail with the earlier instructions.
-- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer. The key wasn't changed after the results.
+- "Zonas donde sube el mar y hay hoteles" failed in four, mostly because the answer key doesn't accept lodging listings, which are a reasonable answer.
+- "niños sin internet" failed in four: it took children under 3.
+- "hospitales en zonas inundables", "Si viene un huracán, ¿qué zonas costeras habría que desalojar?", "carreteras en mal estado" and "¿Cuánto dinero de FEMA ha recibido Loíza por residente?" failed in two each. In the last one the data are right, but the model says that something is missing.
+- The model says that data are missing in about 35 of the 118 answers, and some of them look complete.
 
 Limits of this test:
 
-- An AI assistant wrote 79 of the 80 questions and every expected answer. Real questions could give another result.
-- The model doesn't always give the same answer. With two runs, a difference of one or two questions can be chance.
+- An AI assistant wrote nearly all the questions and every expected answer. Real questions could give another result.
+- The instructions have examples close to some questions of the third and fourth sets, so those sets don't show how well they work with new questions.
+- The model doesn't always give the same answer. The same instructions gave from 112 to 116, so a small difference between two versions can be chance.
 - A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
 - The test measures the model's choices, not what the page then draws.
 
