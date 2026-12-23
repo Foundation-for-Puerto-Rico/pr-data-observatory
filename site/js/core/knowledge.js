@@ -77,7 +77,7 @@
   }
 
   // Load the menu and footer after first paint.
-  const ITEMS_V = 38, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 39, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';
