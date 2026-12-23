@@ -1,7 +1,7 @@
 """Crops by agricultural region — site/data/ag_regions.json.
 
 The 2022 Census of Agriculture publishes each crop of Puerto Rico for the island and for eight agricultural
-regions, never for a municipio: Tables 44 to 78 of the Puerto Rico volume (USDA NASS, Volume 1, Part 52), the
+regions, never for a municipio: Tables 44 to 81 of the Puerto Rico volume (USDA NASS, Volume 1, Part 52), the
 same file agriculture.py reads for the municipio tables. Each table gives 2022 and 2018 (rambutan: 2022 only).
 
   https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt
@@ -35,7 +35,7 @@ YEARS = (2022, 2018)   # the order of the two columns of each item
 TITLE = re.compile(r"^Table (\d+)\.\s+(.*?):\s+2022( and 2018)?\s*$")
 MEMBER = re.compile(r"^(\S.*?)\tR([1-8])\s*$")
 SYMBOLS = {"(D)": "D", "(NA)": "NA", "(Z)": "Z"}
-UNITS = {"cwt": "hundredweight (100 pounds)", "tons": "tons", "thousands": "thousands of fruit", "hundreds": "hundreds of fruit"}
+UNITS = {"cwt": "hundredweight (100 pounds)", "tons": "tons", "thousands": "thousands of fruit", "hundreds": "hundreds of fruit", "pounds": "pounds"}
 
 # table: (key, name as the table gives it, unit of the quantity harvested, position of farms / cuerdas / quantity among the items of a row)
 CROPS = {44: ("coffee", "Coffee", "cwt", (0, 1, 5)), 45: ("pineapples", "Pineapples", "tons", (0, 1, 5)), 46: ("plantains", "Plantains", "thousands", (0, 1, 5)),
@@ -51,6 +51,27 @@ CROPS = {44: ("coffee", "Coffee", "cwt", (0, 1, 5)), 45: ("pineapples", "Pineapp
          75: ("lemons_limes", "Lemons and Limes", "hundreds", (0, 1, 6)), 76: ("starfruit", "Starfruit", "hundreds", (0, 1, 6)), 77: ("rambutan", "Rambutan", "hundreds", (0, 1, 6)),
          78: ("other_fruit", "Other Fruit", "cwt", (0, 1, 6))}
 MEASURES = ("farms", "cuerdas", "quantity")
+
+# Tables that hold several items each (added 2026-12-23). Table 62 is the total of fruits and coconuts; 79 and 81 give
+# each item side by side, in blocks; 80 gives each item in rows, with a column for the island and each region.
+# table: (group, unit of the quantity or None, title, {heading of the item in the table: (key, measures)})
+#   A total is the table's own total. It covers more than the items the table lists, and is never added up here.
+FMQ, FM, FMS = ("farms", "cuerdas", "quantity"), ("farms", "cuerdas"), ("farms", "cuerdas", "sales")
+GROUPED = {
+    62: ("fruits", None, "Fruits and Coconuts", {"Total": ("fruits_coconuts_total", FM)}),
+    79: ("vegetables", "pounds", "Selected Vegetables or Melons", {
+        "Total vegetables": ("vegetables_total", FMQ), "Tomatoes (including hydroponics)": ("tomatoes", FMQ), "Peppers (including hydroponics)": ("peppers", FMQ),
+        "Pumpkins": ("pumpkins", FMQ), "Watermelons": ("watermelons", FMQ), "Herbs, spices, and aromatic plants (including hydroponics)": ("herbs_spices", FMQ)}),
+    81: ("grasses", "tons", "Grasses", {
+        "All grasses harvested": ("grasses_total", FMQ), "Dry hay from Paragrass": ("hay_paragrass", FMQ), "Dry hay from Guinea grass": ("hay_guinea", FMQ),
+        "Dry hay from Merker grass": ("hay_merker", FMQ), "Dry hay from Pangola grass": ("hay_pangola", FMQ), "Dry hay from Star grass": ("hay_star", FMQ),
+        "Dry hay from Pajón grass": ("hay_pajon", FMQ), "Dry hay from Maralfalfa grass": ("hay_maralfalfa", FMQ), "Dry hay from other grass": ("hay_other", FMQ),
+        "Haylage or greenchop from grasses": ("haylage_greenchop", FMQ), "Other silage (including corn and sorghum)": ("other_silage", FMQ)})}
+TOTALS = {"fruits_coconuts_total", "vegetables_total", "grasses_total"}
+# parts of those tables that are not read: irrigated land (not read in Tables 44 to 78 either) and farms by size
+SKIPPED = {"Irrigated land": 4, "Grasses harvested from irrigated land": 4, "Farms with -": None}
+NURSERY = (80, "nursery", "Nursery and Greenhouse Crops, Floriculture, and Sod")
+ROW80 = {"Farms": "farms", "Cuerdas": "cuerdas", "Sales (dollars)": "sales"}
 IDS = ["PR"] + [f"R{i}" for i in range(1, 9)]
 ITEMS = {44: 6, 45: 6, 46: 6, 47: 6, 62: 4, **{t: 3 for t in range(48, 62)}, **{t: 7 for t in range(63, 79)}}   # items in the first block of each table
 
@@ -117,6 +138,95 @@ def tables(text):
     return out
 
 
+def grouped(text):
+    """{key: (table, heading, measures, {measure: {year: nine cells}})} for the items of Tables 62, 79 and 81."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    out = {}
+    for n, (_, unit, title, items) in GROUPED.items():
+        i = next((k for k, l in enumerate(lines) if (m := TITLE.match(l)) and int(m.group(1)) == n), None)
+        if i is None or TITLE.match(lines[i]).group(2) != title or not TITLE.match(lines[i]).group(3):
+            raise SystemExit(f"Table {n} is not {title!r} for 2022 and 2018: the volume changed")
+        j, seen = i + 1, set()
+        while j < len(lines) and not lines[j].startswith("Table "):
+            if not lines[j].startswith("Puerto Rico ..."):
+                j += 1
+                continue
+            h, head = j - 2, []
+            while not lines[h].startswith("---"):
+                head.append(lines[h])
+                h -= 1
+            names = [" ".join(c.split()) for c in head[-1].split(":")[1:]]
+            rows = []
+            while lines[j].strip() and not lines[j].startswith("---"):
+                g, _, v = lines[j].partition(":")
+                if v.strip():
+                    rows.append((g.rstrip(" ."), v.split()))
+                j += 1
+            if len(rows) != 9 or rows[0][0] != "Puerto Rico" or any(not r[0].startswith(f"Region {k} - ") for k, r in enumerate(rows[1:], 1)):
+                raise SystemExit(f"Table {n}: a block is not the island and eight regions")
+            if names == ["Farms with -"]:
+                continue
+            at = 0
+            for name in names:
+                if name in SKIPPED:
+                    at += SKIPPED[name]
+                    continue
+                if name not in items:
+                    raise SystemExit(f"Table {n} has an item the build does not know: {name!r}")
+                key, measures = items[name]
+                if "quantity" in measures and unit not in " ".join(head).lower():
+                    raise SystemExit(f"Table {n} does not give its quantity in {unit}")
+                out[key] = (n, name, measures, {m: {str(y): [r[1][at + 2 * a + b] for r in rows] for b, y in enumerate(YEARS)} for a, m in enumerate(measures)})
+                seen.add(name)
+                at += 2 * len(measures)
+            if any(len(r[1]) != at for r in rows):
+                raise SystemExit(f"Table {n}: {at} figures were expected in each row of a block")
+        if seen != set(items):
+            raise SystemExit(f"Table {n}: items not found: {sorted(set(items) - seen)}")
+    return out
+
+
+def nursery(text):
+    """[(key, heading, {measure: {year: nine cells}})] for the items of Table 80, in the table's order. Each item has farms, cuerdas and sales in dollars."""
+    lines = text.replace("\r\n", "\n").split("\n")
+    n, _, title = NURSERY
+    i = next((k for k, l in enumerate(lines) if (m := TITLE.match(l)) and int(m.group(1)) == n), None)
+    if i is None or TITLE.match(lines[i]).group(2) != title:
+        raise SystemExit(f"Table {n} is not {title!r}: the volume changed")
+    top, low = lines[i + 3], lines[i + 4]   # the two lines of the column heads: "Region 1 -" on the upper, "Puerto Rico" on the lower
+    order = [low.find("Puerto Rico")] + [top.find(f"Region {k} -") for k in range(1, 9)]
+    if min(order) < 0 or order != sorted(order):
+        raise SystemExit(f"Table {n}: the columns are not the island and then Regions 1 to 8")
+    out, item, measure = [], None, None
+    for l in lines[i + 6:]:
+        if l.startswith("Table "):
+            break
+        a = re.match(r"^(\S.*?):\s*:\s*$", l)
+        b = re.match(r"^\s+(\S.*?) \.+(2022):(.*)$", l)
+        c = re.match(r"^\s+(2018):(.*)$", l)
+        if a:
+            item, measure = {}, None
+            out.append((a.group(1), item))
+        elif b or c:
+            if b:
+                if item is None or b.group(1) not in ROW80:
+                    raise SystemExit(f"Table {n} has a row the build does not know: {l.strip()[:60]!r}")
+                measure = ROW80[b.group(1)]
+            year, cells = (b or c).group(2 if b else 1), (b or c).group(3 if b else 2).split()
+            if measure is None or len(cells) != 9 or year in item.setdefault(measure, {}):
+                raise SystemExit(f"Table {n}: a row is not nine figures for one year: {l.strip()[:60]!r}")
+            item[measure][year] = cells
+        elif l.strip() and not l.startswith("---"):
+            raise SystemExit(f"Table {n} has a line the build does not know: {l.strip()[:60]!r}")
+    if not out or any(set(v) != set(FMS) or any(set(y) != {"2022", "2018"} for y in v.values()) for _, v in out):
+        raise SystemExit(f"Table {n}: every item should give farms, cuerdas and sales for 2022 and 2018")
+    key = lambda name: "nursery_" + re.sub(r"_+", "_", re.sub(r"[^a-z]+", "_", re.sub(r"\(.*?\)", "", name.lower()))).strip("_")
+    keys = [key(name) for name, _ in out]
+    if len(set(keys)) != len(keys):
+        raise SystemExit(f"Table {n}: two items would share a key")
+    return [(k, name, v) for k, (name, v) in zip(keys, out)]
+
+
 def compute(refresh=False, offline=False):
     text = ag.get(refresh, offline)
     names, ids = hs.municipalities()
@@ -125,15 +235,28 @@ def compute(refresh=False, offline=False):
     T = tables(text)
     region_names = T[44][0][1:]
     values, flags, crops, unchecked = {}, {}, [], 0
+    todo = []   # (table, key, crop record, {measure: {year: nine cells as printed}})
     for n, (key, name, unit, pos) in CROPS.items():
         _, rows, both = T[n]
         years = YEARS if both else (2022,)
-        crops.append({"key": key, "name": name, "table": n, "quantity_unit": unit, "quantity_unit_long": UNITS[unit], "years": sorted(years)})
+        todo.append((n, key, {"key": key, "name": name, "table": n, "group": "crops", "measures": list(MEASURES), "quantity_unit": unit, "quantity_unit_long": UNITS[unit], "years": sorted(years)},
+                     {m: {str(y): [r[p * len(years) + k] for r in rows] for k, y in enumerate(years)} for m, p in zip(MEASURES, pos)}))
+    for key, (n, name, measures, by) in grouped(text).items():
+        group, unit = GROUPED[n][0], GROUPED[n][1] if "quantity" in measures else None
+        todo.append((n, key, {"key": key, "name": GROUPED[n][2] + ", total" if n == 62 else name, "table": n, "group": group, "measures": list(measures), **({"total": True} if key in TOTALS else {}),
+                              "quantity_unit": unit, "quantity_unit_long": UNITS[unit] if unit else None, "years": sorted(YEARS)}, by))
+    for key, name, by in nursery(text):
+        todo.append((NURSERY[0], key, {"key": key, "name": name, "table": NURSERY[0], "group": NURSERY[1], "measures": list(FMS), "quantity_unit": None, "quantity_unit_long": None,
+                                       "sales_unit": "dollars", "years": sorted(YEARS)}, by))
+    todo.sort(key=lambda x: x[0])   # stable: the order of the census tables, and of the items inside each
+    for n, key, record, by in todo:
+        crops.append(record)
         values[key] = {}
-        for measure, p in zip(MEASURES, pos):
+        for measure in record["measures"]:
             values[key][measure] = {}
-            for k, y in enumerate(years):
-                col = [cell(r[p * len(years) + k]) for r in rows]
+            for y in sorted(by[measure], reverse=True):
+                y = int(y)
+                col = [cell(c) for c in by[measure][str(y)]]
                 vals = [v for v, _ in col]
                 values[key][measure][str(y)] = vals
                 marks = {IDS[i]: f for i, (_, f) in enumerate(col) if f}
@@ -148,17 +271,20 @@ def compute(refresh=False, offline=False):
     regs = [{"id": f"R{i}", "name": region_names[i - 1],
              "municipios": [code[m] for m in members[f"R{i}"]], "municipio_names": members[f"R{i}"]} for i in range(1, 9)]
     withheld = sum(1 for c in flags.values() for m in c.values() for y in m.values() for f in y.values() if f == "D")
-    return {"source": "USDA NASS, 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52), Tables 44 to 78",
+    return {"source": "USDA NASS, 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52), Tables 44 to 81",
             "source_id": "usda_agcensus_pr", "url": ag.PAGE, "license": "US federal government work, public domain (17 U.S.C. 105)",
             "geography": "Puerto Rico and its eight agricultural regions. The census does not publish crops by municipio.",
-            "years": sorted(YEARS), "ids": IDS, "measures": list(MEASURES),
-            "measure_names": {"farms": "Farms that grow the crop", "cuerdas": "Cuerdas in the crop", "quantity": "Quantity harvested"},
+            "years": sorted(YEARS), "ids": IDS, "measures": list(MEASURES) + ["sales"],
+            "measure_names": {"farms": "Farms that grow the crop", "cuerdas": "Cuerdas in the crop", "quantity": "Quantity harvested", "sales": "Sales, in dollars"},
+            "groups": {"crops": "One crop in each census table (Tables 44 to 78)", "fruits": "Fruits and coconuts together (Table 62)", "vegetables": "Selected vegetables or melons (Table 79)",
+                       "nursery": "Nursery and greenhouse crops, floriculture and sod (Table 80)", "grasses": "Grasses (Table 81)"},
             "area_unit": "cuerdas (one cuerda is 0.9712 acre)",
             "symbols": {"D": "Withheld by USDA to avoid disclosing data for individual farms. No value, not zero.", "NA": "Not available. No value, not zero.",
                         "Z": "Less than half of the unit shown. Kept as 0."},
             "regions": regs, "crops": crops, "values": values, "flags": flags,
             "notes": {"rule": "A regional figure is the region's. It is not divided among the municipios of the region and is not the figure of any of them.",
                       "withheld_cells": withheld, "totals_not_checked": unchecked,
+                      "totals": "An item marked total is the total of its census table. It can cover more than the items listed with it, and it is not added up from them.",
                       "census_years": "The census of 2022 and the census of 2018. Each counts the calendar year. 2018 followed Hurricane María (September 2017)."}}
 
 
@@ -181,6 +307,7 @@ if __name__ == "__main__":
         d = compute(offline=True)
         for c in d["crops"]:
             v = d["values"][c["key"]]
-            print(f"Table {c['table']}  {c['name']:28} farms {v['farms']['2022'][0]}  cuerdas {v['cuerdas']['2022'][0]}  {c['quantity_unit']} {v['quantity']['2022'][0]}")
+            third = c["measures"][2] if len(c["measures"]) > 2 else None
+            print(f"Table {c['table']}  {c['name'][:44]:44} farms {v['farms']['2022'][0]}  cuerdas {v['cuerdas']['2022'][0]}" + (f"  {c['quantity_unit'] or 'dollars'} {v[third]['2022'][0]}" if third else ""))
         raise SystemExit(0)
     raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))

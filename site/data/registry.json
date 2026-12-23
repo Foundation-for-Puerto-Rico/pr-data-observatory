@@ -1,7 +1,7 @@
 {
  "built": "2026-12-23",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 180966378,
+ "total_bytes": 180992080,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 287,
-  "bytes": 180966378,
-  "records": 11842276,
+  "bytes": 180992080,
+  "records": 11842460,
   "fields": 3627,
-  "values": 16696899,
+  "values": 16698853,
   "items": 1580,
   "vertices": 4747583,
   "counted_files": 242,
@@ -621,10 +621,10 @@
   {
    "date": "2026-12-23",
    "files": 287,
-   "bytes": 180966378,
-   "records": 11842276,
+   "bytes": 180992080,
+   "records": 11842460,
    "fields": 3627,
-   "values": 16696899,
+   "values": 16698853,
    "items": 1580
   }
  ],
@@ -928,11 +928,11 @@
   },
   {
    "file": "ag_regions.json",
-   "title": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
-   "bytes": 22087,
-   "gzip_bytes": 6229,
+   "title": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture)",
+   "bytes": 44905,
+   "gzip_bytes": 10628,
    "loaded_by": [],
-   "title_es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)",
+   "title_es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA)",
    "domains": [
     "economy.agriculture"
    ],
@@ -940,15 +940,15 @@
    "tier": "small",
    "geography": "none",
    "time": "point",
-   "built": "2026-12-14",
+   "built": "2026-12-23",
    "kind": "data",
-   "records": 209,
+   "records": 393,
    "fields": 15,
-   "values": 2203,
+   "values": 4157,
    "vertices": null,
    "first_published": "2026-12-17",
-   "last_updated": "2026-12-17",
-   "versions": 1,
+   "last_updated": "2026-12-23",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
@@ -1944,8 +1944,8 @@
   {
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
-   "bytes": 38649,
-   "gzip_bytes": 11493,
+   "bytes": 38650,
+   "gzip_bytes": 11489,
    "loaded_by": [
     {
      "route": "map",
@@ -1980,7 +1980,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-23",
-   "versions": 566,
+   "versions": 569,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3209,8 +3209,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7628292,
-   "gzip_bytes": 1551649,
+   "bytes": 7629529,
+   "gzip_bytes": 1552061,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3229,7 +3229,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-23",
-   "versions": 407,
+   "versions": 408,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3297,8 +3297,8 @@
   {
    "file": "dictionary_detail_economy.json",
    "title": "Data dictionary page: the full entries of the Economy domain, read when one is opened",
-   "bytes": 1209462,
-   "gzip_bytes": 191469,
+   "bytes": 1210608,
+   "gzip_bytes": 191824,
    "loaded_by": [],
    "title_es": "Página del diccionario de datos: las entradas completas del dominio Economía, que se leen al abrir una",
    "domains": [
@@ -3315,8 +3315,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-22",
-   "versions": 58,
+   "last_updated": "2026-12-23",
+   "versions": 59,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3877,8 +3877,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2621246,
-   "gzip_bytes": 560847,
+   "bytes": 2621412,
+   "gzip_bytes": 560918,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3902,7 +3902,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-23",
-   "versions": 309,
+   "versions": 310,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3980,8 +3980,8 @@
   {
    "file": "dictionary_words.json",
    "title": "Data dictionary search words: the words of each entry's definition, method, geography, source notes, how to read it and cautions, for the page's search",
-   "bytes": 1704419,
-   "gzip_bytes": 431562,
+   "bytes": 1704753,
+   "gzip_bytes": 431699,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -4004,7 +4004,7 @@
    "vertices": null,
    "first_published": "2026-11-16",
    "last_updated": "2026-12-23",
-   "versions": 140,
+   "versions": 141,
    "documented_by": 0,
    "review": {
     "status": "none",

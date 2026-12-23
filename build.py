@@ -830,7 +830,7 @@ def main():
     reservoirs.build(args.refresh)   # reservoir levels (USGS Water Data): the reservoirs, their last 120 days and the usual level of each week; the page reads the latest live (needs municipios.geojson; docs/facilities.md)
     nonprofits.build(args.refresh)   # tax-exempt organizations by municipio and NTEE major group, counts only (IRS EO BMF; docs/facilities.md)
     agriculture.build(args.refresh)   # farms, land, sales and operators by municipio (USDA 2022 Census of Agriculture, Table 88; docs/agriculture.md)
-    ag_regions.build(args.refresh)   # farms, cuerdas and harvest of each crop by agricultural region, 2018 and 2022 (the same census, Tables 44 to 78; regional figures stay regional; docs/agriculture.md)
+    ag_regions.build(args.refresh)   # farms, cuerdas and harvest of each crop by agricultural region, 2018 and 2022 (the same census, Tables 44 to 81; regional figures stay regional; docs/agriculture.md)
     beach_water.build(args.refresh)   # the beach program's sampling points with their enterococci results of the last two years (Water Quality Portal; a record of past samples, not a notice; docs/beach-water.md)
     beach_notices.build(args.refresh)   # DRNA's beach notices, as written: the newest for the pop-up of the beach water layer, and every one on its list (beach_notices_history.json) (reads beach_water.geojson; docs/beach-notices.md)
     econ_census.build(args.refresh)   # establishments, employees and sales of each sector by municipio, 2017 and 2022 (Economic Census of Island Areas; docs/economic-census.md)
