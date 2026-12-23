@@ -12,7 +12,6 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
     if not (req.headers.get("Content-Type") or "").startswith("application/json"):
         status, body = 415, {"error": "type"}
     else:
-        visitor = (req.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-        status, body = ask_ai.handle(req.get_body(), visitor)
+        status, body = ask_ai.handle(req.get_body(), ask_ai.visitor_of(req.headers.get("X-Forwarded-For")))
     return func.HttpResponse(json.dumps(body, ensure_ascii=False), status_code=status, mimetype="application/json",
                              headers={"Cache-Control": "no-store"})

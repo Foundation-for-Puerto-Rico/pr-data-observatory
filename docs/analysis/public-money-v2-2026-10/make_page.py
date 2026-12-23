@@ -137,7 +137,7 @@ def build():
 <link rel="stylesheet" href="css/housing.css?v=23">
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
-<link rel="stylesheet" href="css/chat.css?v=5">
+<link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
 <script src="js/i18n.js?v=89" data-page="publicmoney"></script>
 </head>
@@ -235,7 +235,7 @@ def build():
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
 <script src="js/public_money.js?v=6"></script>
-<script src="js/chatboot.js?v=75"></script>
+<script src="js/chatboot.js?v=127"></script>
 </body>
 </html>
 """
