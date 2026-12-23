@@ -187,7 +187,7 @@
     I18N.load('after').then(() => { wait().forEach((e) => I18N.apply(e)); }, (e) => console.error(e)).finally(() => {
       done();
       // the shared charts (core/text.js, core/charts.js, css/charts.css) come with them, off the first load, before the file that uses them
-      const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/charts.css?v=6'; doc.head.appendChild(css);
+      const css = doc.createElement('link'); css.rel = 'stylesheet'; css.href = 'css/charts.css?v=7'; doc.head.appendChild(css);
       const js = (src) => new Promise((ok, no) => { const s = doc.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; doc.body.appendChild(s); });
       js('js/core/text.js?v=2').then(() => js('js/core/charts.js?v=6')).then(() => js('js/public_spending_charts.js?v=5')).then(() => {
         drawPipeline(); drawSankey(); if (PICA && S.pv === 'hex') drawPica(); PSCharts.basis($('#psBasis'), { D, T, esc, big, pct, FUNCTION });

@@ -200,7 +200,7 @@ function renderPopTrend() {
   const v = S.V.population, labels = v.ys, data = labels.map(y => prVal('population', y)), basis = v.basis || {};
   const on = (a, b) => labels.map((y, k) => y >= a && y <= b ? data[k] : null);
   Core.charts.line($('#popTrend'), { title: T('Puerto Rico resident population'), aria: T('Line chart of Puerto Rico resident population by year, 2010 to 2025'), labels,
-    series: [{ name: T('Estimates on the 2010 census base'), values: on(2010, 2019), role: 'pr' }, { name: T('Estimates on the 2020 census base'), values: on(2020, 9999), color: 'var(--ch-5)' }],
+    series: [{ name: T('Estimates on the 2010 census base'), values: on(2010, 2019), role: 'pr' }, { name: T('Estimates on the 2020 census base'), values: on(2020, 9999), color: 'var(--ch-8)' }],
     format: x => fmt(x), axis: x => (x / 1e6).toFixed(2) + ' M', zero: false, height: 240, ends: false, tip: k => `${labels[k]} · ${basis[labels[k]] ? T(basis[labels[k]]) : ''}`,
     csv: { name: 'pr_population_2010_2025.csv', from: ['housing_series.json'] } });
   $('#popBreak').innerHTML = Th('<b>Reading the line.</b> 2010 and 2020 are census counts; the other years are estimates. {note} The line breaks between 2019 and 2020 at that change of base.', { note: T(S.series.notes.pop_break) });
