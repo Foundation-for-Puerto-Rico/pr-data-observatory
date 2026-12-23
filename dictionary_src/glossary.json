@@ -17898,5 +17898,63 @@
   "see_also": [
    "layers.school_measures"
   ]
+ },
+ {
+  "id": "in-review",
+  "term": "In review",
+  "term_es": "En revisión",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A marker on a Knowledge item that is still being reviewed. Its content may change while the review is open, and an item not yet published shows only a short notice until the review is done. When the reviewer is known, the card says who it is, for example Compliance or leadership.",
+  "plain_es": "Marca de un elemento de Conocimiento que todavía se está revisando. Su contenido puede cambiar mientras siga la revisión, y un elemento que aún no se ha publicado muestra solo un aviso breve hasta que termine. Si se sabe quién lo revisa, la tarjeta lo indica; por ejemplo, Cumplimiento o la dirección.",
+  "source": {
+   "name": "PR Data Observatory, Knowledge: About this page (In review)",
+   "name_es": "Observatorio de Datos de PR, Conocimiento: Sobre esta página (En revisión)",
+   "url": "https://observatory.foundationpr.org/knowledge.html#about-review",
+   "checked": "2026-12-23"
+  },
+  "match": {
+   "en": [
+    "in review"
+   ],
+   "es": [
+    "en revisión"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.knowledge_area"
+  ]
+ },
+ {
+  "id": "knowledge-registry",
+  "term": "Knowledge registry",
+  "term_es": "Registro de Conocimiento",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A single list of the studies, analyses, program tools and index profiles that the observatory publishes for FPR. For each item it records its kind, its topics, whether it is in review (and by whom, when that is set), the month it was last updated and the datasets it uses. The Knowledge page and every area page use this same list.",
+  "plain_es": "Una sola lista de los estudios, análisis, herramientas para los programas y perfiles de índices que el observatorio publica para FPR. De cada elemento indica el tipo, los temas, si está en revisión (y quién lo revisa, cuando se indica), el mes de la última actualización y los conjuntos de datos que usa. La página de Conocimiento y las páginas de todas las áreas usan esta misma lista.",
+  "source": {
+   "name": "PR Data Observatory, Knowledge: About this page (One list for the whole observatory)",
+   "name_es": "Observatorio de Datos de PR, Conocimiento: Sobre esta página (Una sola lista para todo el observatorio)",
+   "url": "https://observatory.foundationpr.org/knowledge.html#about-registry",
+   "checked": "2026-12-23"
+  },
+  "match": {
+   "en": [
+    "Knowledge registry"
+   ],
+   "es": [
+    "registro de Conocimiento"
+   ]
+  },
+  "case_sensitive": false,
+  "highlight": false,
+  "priority": 2,
+  "see_also": [
+   "layers.knowledge_area"
+  ]
  }
 ]
