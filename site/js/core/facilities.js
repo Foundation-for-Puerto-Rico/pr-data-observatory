@@ -796,7 +796,7 @@
       + `<div class="src">${esc(T(LAYERS.dams.source, { date: ozDay(d.vintage) }))} · <span translate="no">${esc(p.nid)}</span></div></div>`;
   }
   // ── Tide gauges (tide_gauges.py), antenna towers (antenna_towers.py), wind turbines (wind_turbines.py) ──
-  // Beach water (beach_water.py): the date of the last sample comes first, and the pop-up says it is not a notice. A count that is missing is left out, never shown as 0
+  // Beach water (beach_water.py): the date of the last sample comes first, and the pop-up says it is not a notice, and gives the count of each year since 2020. A count that is missing is left out, never shown as 0
   // DRNA's notices (beach_notices.py, docs/beach-notices.md), newest first. The pop-up says whether the newest notice names this point, and how old that notice is.
   // A point the notice does not name is never called safe: the notice does not say which beaches were sampled. A row the build marked as different from the sampling
   // point (no wqp) is not attached to a point. After BEACH_OLD days the notice is called old, because DRNA posts about one a week
@@ -819,10 +819,12 @@
   function beachPopup(p, d) {
     const n = d.notes || {}, v = n.action_value || 70;
     const nt = beachNotice(p, d.notices, d.today);
+    const yrs = (p.by_year || []).filter(y => y && y.results != null && y.above != null);   // each year since 2020 with a sample at this point; a year with none is not listed, and is not 0
     return `<div class="pop"><h4>${ic('beachwater')}${esc(p.name || T('No name recorded'))}</h4><div class="meta">${esc(T('Beach water sampling point'))} · ${esc(p.municipio)}</div>`
       + `<div><b>${esc(T('Last sample: {d}', { d: ozDay(p.last) }))}</b>${p.last_value != null ? ' · ' + esc(T('{n} colonies per 100 mL', { n: num(p.last_value) })) : ''}</div>`
       + (p.results != null && p.above != null ? `<div>${esc(T('{a} of {n} samples from {f} to {l} were above {v} colonies per 100 mL', { a: num(p.above), n: num(p.results), f: ozDay(p.first), l: ozDay(p.last), v: num(v) }))}</div>` : '')
       + (p.highest != null ? `<div class="meta">${esc(T('Highest result: {n} colonies per 100 mL', { n: num(p.highest) }))}</div>` : '')
+      + (yrs.length ? `<div class="meta">${esc(T('Samples above {v}, by year', { v: num(v) }))}: ${yrs.map(y => esc(T('{y}: {a} of {n}', { y: y.year, a: num(y.above), n: num(y.results) }))).join(' · ')}. ${esc(T('A year with fewer samples was sampled less. Fewer results above the value in that year do not show that the water was cleaner.'))}</div>` : '')
       + (nt ? nt.html : `<div class="meta">${esc(T('A record of past samples, not a notice about the water today.'))} <a href="${BEACH_NOTICES}" target="_blank" rel="noopener">${esc(T('Current notices (DRNA)'))}</a></div>`)
       + `<div class="src">${esc(T(LAYERS.beachwater.source, { date: ozDay(d.vintage) }))} · <span translate="no">${esc(p.wqp)}</span></div></div>`;
   }

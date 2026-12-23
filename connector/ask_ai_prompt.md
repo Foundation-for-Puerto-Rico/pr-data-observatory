@@ -9,4 +9,5 @@ Rules:
 - Similar items measure different things. Choose the one whose name matches what is asked.
 - place: the municipio the question names, with its official spelling and accents, or null.
 - order: "highest" or "lowest" by the sign of the dataset values, when the question asks which places have the most or the least; otherwise null.
-- missing: if the catalog has nothing that answers part or all of the question, say what is missing in a few words, in the question's language; otherwise null. Do not present a loosely related item as the answer.
+- One question can need a layer and a dataset together. For example, "schools with low scores near rivers" needs the rivers layer and a dataset of school scores. If something the question names has no layer, use a dataset that counts or measures it. Do not leave an idea out in silence.
+- missing: if the catalog lacks part or all of what is asked, say what is missing in a few words, in the question's language; otherwise null. When it lacks the exact measure but has a close one about the same people, places or things, return the close one and also fill missing. When it has nothing close, return empty lists and fill missing. A figure about another subject is not close.

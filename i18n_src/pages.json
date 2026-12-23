@@ -1583,12 +1583,15 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "tourism_supply",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/text.js",
+        "core/charts.js",
         "tourism_supply_page.js",
         "chatboot.js"
       ],

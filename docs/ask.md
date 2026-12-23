@@ -1,6 +1,6 @@
 # "Ask the observatory"
 
-The chat answers in the browser, with no language model and nothing sent anywhere: rules (`site/js/chat.js`) and an understanding layer with a lexicon, a scorer and a planner (`site/js/ask.js`, 2026-10-20). This file has three parts: how Ask understands a question (2026-10-20, branch `ask-intent`), Ask on the pages without a map (2026-10-26), and the generated lexicon of plan item 14 (below, unchanged).
+The chat computes its answers in the browser. A language model may choose the layers and datasets ([ask-ai.md](ask-ai.md)); everything else, and every answer when that step is off or fails, comes from rules (`site/js/chat.js`) and an understanding layer with a lexicon, a scorer and a planner (`site/js/ask.js`, 2026-10-20). This file has three parts: how Ask understands a question (2026-10-20, branch `ask-intent`), Ask on the pages without a map (2026-10-26), and the generated lexicon of plan item 14 (below, unchanged).
 
 ## How Ask understands a question (2026-10-20)
 

@@ -2,7 +2,7 @@
 
 "Ask the observatory" reads questions with rules ([ask.md](ask.md)). This document specifies an optional step in which a language model reads the question and chooses the map layers and datasets. The observatory still computes every figure.
 
-**Status (2026-12-22): built, off.** Nothing is sent to a model until someone with access adds the settings on the server and a pull request turns the step on in the page. See [Turn it on](#turn-it-on).
+**Status (2026-12-22): on in the page for everyone, through Anthropic's API.** The function calls the model only while its settings are present on the server. See [Turn it on](#turn-it-on) and [Turn it off](#turn-it-off).
 
 ## Why
 
@@ -58,11 +58,26 @@ These patterns reduce the risk. They can't catch every personal detail, such as 
 |---|---|---|
 | 400 | `question` | No question, or more than 400 characters |
 | 415 | `type` | Not JSON. This also stops other websites from using the function from a browser. |
-| 429 | `pace` or `cap` | More than 10 questions in a minute from one address, or the day's limit reached |
-| 502 | `model` | The model or the counter failed, or took more than 8 seconds |
+| 429 | `pace`, `visitor` or `cap` | One of the [limits](#limits-and-spending) was reached |
+| 502 | `model` | The model or the counter failed, or took more than 8 seconds. The page waits 15 seconds, because the function takes several more to start after a time without use. |
 | 503 | `off` | The step is off |
 
 The code is in `connector/ask_ai.py`. The instructions for the model are in `connector/ask_ai_prompt.md`. The list of layers and datasets is written at publish time from the site's own registry (`connector/ask_catalog.js`), so a new dataset is included when it's published.
+
+## Limits and spending
+
+| Limit | Value | Where |
+|---|---|---|
+| Length of a question | 400 characters | The page and the function |
+| Questions from one visitor | 10 a minute and 40 a day | The function, in memory |
+| Questions for the whole site | 120 a day | The function, in a table |
+| Spending | US$50 a month | A Claude Console workspace that only this key uses |
+
+At the highest estimated price, 120 questions a day cost about US$24 in a month of 31 days. The limit in the Console is a second stop, in case that estimate is wrong.
+
+When a limit is reached, the visitor gets the answer of the rules, with no error message.
+
+The limits of one visitor are approximate. Each copy of the function counts on its own, the count restarts when the function restarts, and people who share an internet connection share the limit. The limit for the whole site doesn't depend on them.
 
 ## Settings
 
@@ -71,13 +86,15 @@ Set these in the Static Web App's environment variables. Never write them in the
 | Setting | Required | Purpose |
 |---|---|---|
 | `ASK_AI_ENABLED` | Yes | `1` turns the function on. Any other value turns it off. |
-| `ANTHROPIC_FOUNDRY_RESOURCE` | Yes | The name of the Microsoft Foundry resource |
-| `ANTHROPIC_FOUNDRY_API_KEY` | Yes | The key of that resource |
+| `ANTHROPIC_API_KEY` | One of the two | A key of the Claude API. If it's present, the function uses it and not Foundry. Questions are processed in the United States. |
+| `ANTHROPIC_FOUNDRY_RESOURCE` and `ANTHROPIC_FOUNDRY_API_KEY` | One of the two | The name and the key of the Microsoft Foundry resource |
 | `ASK_AI_COUNTER_URL` | Yes | A shared access signature (SAS) URL for one table in Azure Table Storage, with permission to read, add and update entities only |
 | `ASK_AI_DEPLOYMENT` | No | The deployment's name. Default: `claude-haiku-5-5` |
 | `ASK_AI_DAILY_CAP` | No | Questions a day for the whole site. Default: 120 |
 
-## The model in Microsoft Foundry
+## The model in Microsoft Foundry (not in use)
+
+The function can use Foundry instead of Anthropic's API. Before a change of provider, repeat the evaluation and change the privacy texts.
 
 - **Model:** Claude Haiku 5.5 (`claude-haiku-5-5`), version 2, which runs on Azure.
 - **Deployment type:** Data Zone Standard (US), which processes the questions in the United States. It costs 10% more than Global Standard.
@@ -101,59 +118,71 @@ The limit is counted on the server. When it's reached, or when the count can't b
 
 ## Privacy
 
-**The site currently promises that what a visitor writes in the chat stays in the browser.** Turning this step on for everyone breaks that promise unless the text changes in the same pull request. Three places say it: `site/about.html` (Privacy), the description of the chat in `i18n_src/es/map.json` with its page text, and `i18n_src/dictionary_plain.json`.
+The visitor sees a notice under the box before writing, with the button **Answer without AI** and a link to the Privacy section of the About page. These texts say what happens to a question, and must change in the same pull request as the code:
 
-Proposed text for the About page. It needs FPR's approval:
+- `site/js/chat.js` (`footAi`): the notice under the box, in English and Spanish.
+- `site/about.html` and `i18n_src/es/map.json`: the Privacy section.
+- `dictionary_src/entries/views_layers.json` and `i18n_src/dictionary_plain.json`: the entries on the chat.
 
-> When you ask the chat a question, the question is sent to an artificial intelligence model (Claude, by Anthropic, on Microsoft Azure) that chooses which data to show. The observatory computes the figures. We don't save your question. Don't write personal information. To keep your questions in your browser, select "Answer without AI" under the box.
+What they state, and where it comes from:
 
-> Cuando usted hace una pregunta en el chat, la pregunta se envía a un modelo de inteligencia artificial (Claude, de Anthropic, en Microsoft Azure) que escoge los datos que se muestran. El observatorio calcula las cifras. No guardamos su pregunta. No escriba información personal. Para que sus preguntas se queden en su navegador, seleccione «Contestar sin IA» debajo del cuadro.
-
-The function doesn't log or save questions. When something fails, it logs the kind of error only. It keeps visitors' addresses in memory for one minute to apply the limit. The counter table holds a date and a number.
-
-Before launch, confirm in writing how long the provider keeps questions for this subscription, and add it to the text.
+- **Anthropic deletes a question within 30 days**, with exceptions: a legal requirement, or a question that its systems mark as against its usage policy, which it can keep for up to 2 years. Source: [How long do you store my organization's data](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), read 2026-12-22.
+- **It isn't used to train models.** This is Anthropic's default for its commercial products.
+- **The observatory doesn't save it.** The function doesn't log or save questions. When something fails, it logs the kind of error only. The counter table holds a date and a number.
+- **Addresses are counted in memory only.** The function turns each address into a code with a key that changes when it starts, and forgets the codes the next day.
 
 ## Evaluation
 
-50 questions (35 in Spanish, 15 in English), each with the layers or datasets that a correct answer must include:
+80 questions with the layers or datasets that a correct answer must include, in `connector/eval/questions.json`: the 50 of the first test and 30 written on 2026-12-23. `connector/eval/run.py` asks them with the function's own code and the published list, and scores the answers.
 
-| | Right | Time |
-|---|---|---|
-| Rules alone | 30 of 50 | Immediate |
-| Claude Haiku 5.5, its choices | 48 of 50 | 1.9 s (median) |
-| Claude Haiku 5.5, what the page then shows | 48 of 50 | Not measured |
+The rules alone answered 30 of the first 50. That set was chosen in part from questions the rules fail, so it doesn't measure ordinary use.
 
-The last row passes the model's recorded answers through this code. The two misses are "more older people living alone and less public transportation" (shows transportation only) and "where sea level rises and there are hotels" (shows lodging listings, which the answer key didn't list).
+Two versions of the instructions for the model were compared on 2026-12-23, each run twice:
+
+| | First 50 | New 30 | Both, of 160 |
+|---|---|---|---|
+| Earlier instructions | 49 and 48 | 26 and 27 | 150 |
+| Instructions in use | 49 and 47 | 29 and 29 | 154 |
+
+The median time was 1.9 seconds, and the slowest answer took 5.1.
+
+The instructions in use tell the model to offer the closest data, and say what is missing, when the exact data don't exist. They also tell it to use a dataset when something in the question has no layer. They were written after two failures on the published site, and those two questions are in the new set. In the other 28, the earlier instructions got 52 of 56 and the ones in use got 56 of 56.
+
+What still fails at times:
+
+- "Where do more older people live alone?" and "hospitales en zonas inundables" failed in one of two runs.
+- "Quiero ver los mayores que viven lejos de un hospital" lost one of its two ideas in one of two runs. It didn't fail with the earlier instructions.
+- "Zonas donde sube el mar y hay hoteles" always fails, because the answer key doesn't accept lodging listings, which are a reasonable answer. The key wasn't changed after the results.
 
 Limits of this test:
 
-- An AI assistant wrote 49 of the 50 questions and every expected answer. Five were chosen because the rules fail them. Real questions from the team could give another result.
-- The test called the model through Anthropic's API. **Nothing has been tested with a live model through Foundry yet.** The browser check of this code also used recorded answers.
-- The list tested has the same 830 ids as the published one, but 141 lines had other names. Repeat the test with the published list before turning the step on. It costs about $0.32.
+- An AI assistant wrote 79 of the 80 questions and every expected answer. Real questions could give another result.
+- The model doesn't always give the same answer. With two runs, a difference of one or two questions can be chance.
+- A question about something the observatory doesn't have passes if the answer says that data are missing, whatever else it shows.
+- The test measures the model's choices, not what the page then draws.
 
 A correct choice of layers doesn't mean that the map answers the whole question. For example, the map shows communities over landslide susceptibility, but it doesn't compute which communities are inside a zone.
 
 ## Turn it on
 
-1. **Approvals.** FPR's AI approval, the monthly budget, and the privacy text.
-2. **Azure.** Create the Foundry resource, the deployment and the counter table. Add the settings above. The public page doesn't change.
-3. **Repeat the evaluation** against the deployment.
-4. **Pilot.** The team opens the site with `?ai=1` in the address (for example, `/index.html?ai=1`). Only those pages use the model. The parameter isn't a password: anyone who knows it can use the step, within the daily limit.
-5. **Review the pilot.** Compare the answers with what the team expected, and add the misses to the evaluation.
-6. **Everyone.** In one pull request, set `CH_AI.all` to `true` in `site/js/chat.js` and change the three privacy texts.
+You need an administrator of the Claude Console organization and the Contributor role on the site's resource group. Never write the key or the table's URL in the repository, an issue, or a chat.
+
+1. **Claude Console.** Create a workspace for this use only, set its monthly spend limit (US$50 now), and create an API key in it.
+2. **Azure Storage.** Create the table `askcounter` in the site's storage account, and a shared access signature for that table only, with permission to read, add and update, HTTPS only, and an expiry date. When it expires, the rules answer every question.
+3. **Static Web App > Environment variables.** Add `ANTHROPIC_API_KEY`, `ASK_AI_COUNTER_URL` and `ASK_AI_ENABLED` with the value `1`.
+4. **Publish** the page with `CH_AI.all` set to `true` and the privacy texts. Without the settings, the page works and the rules answer.
+5. **Check it.** Ask "comunidades WCRP con riesgo de deslizamientos" on the map. The answer must say that an AI model chose the data. Then run the [evaluation](#evaluation).
 
 ## Turn it off
 
-Set `ASK_AI_ENABLED` to `0`. The function answers `503` and the rules answer every question. No publication is needed.
+Set `ASK_AI_ENABLED` to `0`. The function answers `503` and the rules answer every question. No publication is needed. The page still sends the question to the site's function, which discards it. To stop that too, set `CH_AI.all` to `false` in `site/js/chat.js` and restore the earlier privacy texts.
 
 ## Tests
 
 - `python connector/test_ask_ai.py`: the settings, the limits, the ids, and that a question is never logged. `connector/bundle_data.sh` runs it.
-- `node --test tests/ask_ai.test.js`: that nothing is sent as published, what is never sent, and that any failure leaves the answer of the rules.
+- `node --test tests/ask_ai.test.js`: that nothing is sent when the visitor turns the step off, what is never sent, and that any failure leaves the answer of the rules.
 
 ## Open decisions
 
-- Who approves the use of AI, the budget, and the privacy text.
-- The quota.
-- How long the provider keeps questions.
 - Whether to use a managed identity instead of a key. The site's managed functions don't support one. It needs a separate Function App, which would also have to serve `/api/mcp`.
+- Whether to move to Microsoft Foundry.

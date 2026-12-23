@@ -78,3 +78,7 @@ html[data-theme=dark] {
   .ch-tip { border-color: CanvasText; }
 }
 @media print { .ch-foot, .ch-tip { display: none; } }
+/* a chart whose rows the page lets you select (spec.go): the bars and names say so */
+.ch-go { cursor: pointer; }
+.ch-bar.ch-go:hover { fill-opacity: .8; }
+.ch-name.ch-go:hover { text-decoration: underline; }
