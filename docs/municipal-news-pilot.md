@@ -36,7 +36,7 @@ On the afternoon of 2026-12-23 the news project changed its rules and ran its wh
 - **Overviews:** the new selections made most saved overviews stale. 72 were written again by the same prompt and the file holds 149, one for each municipio and window with stories. In San Juan's two widest windows the word limit left some stories uncited (17 of 35 and five of 16); they are still listed under the overview.
 - **Investment ledger:** 192 records (one new: a year-end total from the Department of Economic Development and Commerce, DDEC, left out as a total like the others). 162 announcements are shown, as before.
 - **Source status on this copy:** all 54 sources answered. The Google News search answered only in part (a "too many requests" reply for Aguas Buenas). Twelve outlet searches found nothing in the window; the collector marks those as quiet, not failed, and the panel does not count them as partial.
-- **Links were not checked again** for the stories added in this copy.
+- **Links checked on 2026-12-23 (evening):** 31 of the 301 shown stories carry the outlet's own link. The 25 not checked before all answered, and each page's title matched the headline. The other 270 are Google News links, which do not show the publisher's page to a plain request; they were not checked. No article text was read or kept.
 
 ## What is in the public repository, and what is not (added 2026-12-23)
 
