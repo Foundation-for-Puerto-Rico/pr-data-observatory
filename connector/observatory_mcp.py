@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["mcp>=2.3,<3"]
+# dependencies = ["mcp>=2.3,<3", "pillow>=11"]
 # ///
 """MCP server for the PR Data Observatory.
 
@@ -19,7 +19,9 @@ Environment:
     OBSERVATORY_DATA  a local site/data folder to read instead of the site (tests, offline)
 """
 
+import base64
 import json
+import logging
 import os
 import sys
 import unicodedata
@@ -29,7 +31,9 @@ from functools import lru_cache
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
-from mcp.types import ToolAnnotations
+from mcp.types import CallToolResult, ImageContent, TextContent, ToolAnnotations
+
+import show_map as drawing
 
 SITE = os.environ.get("OBSERVATORY_URL", "https://observatory.foundationpr.org").rstrip("/")
 DATA = os.environ.get("OBSERVATORY_DATA")
@@ -44,7 +48,8 @@ mcp = MCPServer(
         "infrastructure, public money and more). Start with search_datasets, then get_values, "
         "get_trend or municipality_profile. Before you report a number, read describe_dataset "
         "for its definition and cautions. State the year, the unit and the source of every "
-        "figure, and say patterns, not causes. Give a map_link so readers can see the data. "
+        "figure, and say patterns, not causes. When the person asks for a map, or when the answer "
+        "compares places, call show_map; otherwise give a map_link so readers can see the data. "
         "Reply in the user's language (Spanish when mixed)."
     ),
 )
@@ -283,8 +288,8 @@ def search_datasets(query: str, domain: str | None = None, limit: int = 25) -> l
         limit: maximum results.
 
     Results with has_values=true can be read with get_values, get_trend and
-    municipality_profile. The others are map layers, points or barrio-level data:
-    describe_dataset explains them and map_link shows them.
+    municipality_profile, and show_map and map_link can put them on a map. The others
+    are map layers, points or barrio-level data: describe_dataset explains them.
     """
     words = fold(query).split()
     s, alias = series(), aliases()
@@ -425,6 +430,66 @@ def map_link(datasets: list[str] | None = None, municipio: str | None = None, ye
         year: optional year; latest when left out.
     """
     return link([(lambda k, e: e[0].get("map_key", k))(*resolve(d)) for d in (datasets or [])[:2]], municipio, year)
+
+
+VIEW = "ui://observatorio-pr/show_map.html"  # the interactive view, for the Claude apps that show MCP Apps
+
+
+@lru_cache(maxsize=None)
+def map_data():
+    """What the map shades, written by map_data.js at each publish. It isn't on the site, only beside a bundled copy of the data."""
+    try:
+        with open(os.path.join(DATA or "", "map_data.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        raise ToolError("This copy of the connector has no map data. Run connector/bundle_data.sh and set OBSERVATORY_DATA to connector/data, "
+                        "or use the hosted connector. map_link still works.") from None
+
+
+@mcp.resource(VIEW, name="show_map view", mime_type="text/html;profile=mcp-app", meta={"ui": {"prefersBorder": True}})
+def show_map_view() -> str:
+    """The page that draws the result of show_map."""
+    return drawing.page(map_data())
+
+
+@mcp.tool(annotations=READ_ONLY, meta={"ui": {"resourceUri": VIEW}, "ui/resourceUri": VIEW})
+def show_map(dataset: str, municipio: str | None = None, year: int | None = None, lang: str = "es") -> CallToolResult:
+    """Shows a map of one dataset for the 78 municipios, shaded as the observatory's own map shades it, with its legend, period and source.
+
+    Args:
+        dataset: catalog id or series key with has_values=true.
+        municipio: optional municipio to outline.
+        year: optional year (survey windows go by their last year); latest when left out.
+        lang: "es" or "en", the language of the conversation.
+
+    A count is shaded by its fair denominator, such as per 1,000 residents: the title says which. Each row gives
+    that value and, when it differs, the published figure. The person sees an interactive map in the Claude apps
+    that show one. Where none appears, such as Claude Code, the map is the PNG in the result: give the person the
+    path of the saved file. Municipios marked less_reliable are hatched; say so when you name one.
+    """
+    if lang not in drawing.WORDS:
+        raise ToolError("lang is 'es' or 'en'.")
+    key, (v, geo, file) = resolve(dataset)
+    data = map_data()
+    layer = data["layers"].get(key) or data["layers"].get(v.get("map_key"))
+    if not layer:
+        raise ToolError(f"'{dataset}' has no map by municipio. Use get_values.")
+    years = list(layer["years"])
+    y = years[-1] if year is None or not layer["dated"] else str(year)  # a snapshot has one date, whatever year is asked
+    if y not in layer["years"]:
+        raise ToolError(f"No {year} for {key}. Years: {', '.join(years)}.")
+    focus = None
+    if municipio and fold(municipio) != "puerto rico":
+        focus = data["ids"].index(geo["ids"][muni_index(geo, municipio)])
+    url = f"{SITE}/#" + "&".join([*([urllib.parse.quote(data["names"][focus])] if focus is not None else []),
+                                  f"e={layer['link']}", *([f"ey={y}"] if layer["dated"] else [])])
+    d = drawing.describe(data, layer, y, sources_of(v, file), url, focus, lang)
+    content = [TextContent(type="text", text=d["summary"])]
+    try:
+        content.append(ImageContent(type="image", mime_type="image/png", data=base64.b64encode(drawing.png(data, d)).decode()))
+    except Exception:  # the figures and the interactive map don't need the image
+        logging.exception("show_map: no image")
+    return CallToolResult(content=content, structured_content=d)
 
 
 if __name__ == "__main__":
