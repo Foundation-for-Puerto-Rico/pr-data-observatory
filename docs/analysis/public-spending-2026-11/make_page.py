@@ -669,8 +669,8 @@ def build():
 <script src="js/core/knowledge.js?v=47"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=20"></script>
-<script src="js/public_spending.js?v=32"></script>
-<script src="js/chatboot.js?v=127"></script>
+<script src="js/public_spending.js?v=33"></script>
+<script src="js/chatboot.js?v=128"></script>
 </body>
 </html>
 """
