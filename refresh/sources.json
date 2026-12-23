@@ -3796,6 +3796,14 @@
   {
    "id": "yauco_hmp_2020",
    "why": "An approved plan (2020) that does not change. Its 5-year update is a new source and a new extraction: tools/plans/ and docs/plans.md."
+  },
+  {
+   "id": "usgs_3dep_1m",
+   "why": "One lidar collection (flown 2023-2025). A newer one would be a new project with a new name: set PROJECT in lowspots.py and rebuild by hand (docs/low-spots.md)."
+  },
+  {
+   "id": "usgs_pr_sinkholes",
+   "why": "A finished inventory made from lidar of 2018."
   }
  ]
 }
