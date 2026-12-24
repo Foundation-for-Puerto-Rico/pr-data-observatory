@@ -20,7 +20,7 @@
     green: ['#E4EFB8', '#C2D85E', '#A6BF33', '#79901E', '#47560F'],
     gold: ['#FFE9A8', '#FFD96E', '#FFC83C', '#FFA600', '#B56D00'],
     red: ['#FFD0C9', '#FFAB9F', '#FF8270', '#E03220', '#8C180D'],
-    gray: ['#E6E6E6', '#CCCCCC', '#B3B3B3', '#8C8E8E', '#2A2E2E'],
+    gray: ['#CCCCCC', '#A6A6A6', '#808282', '#575B5B', '#2A2E2E'],   // lightest class 7.5 from "no value" (docs/palettes.md, finding 1)
     // Gradients a person can choose in the Colors menu (2026-11-25; docs/palettes.md). Each runs light to dark, so more is always darker. They are not FPR brand colors.
     teal: ['#D1EEEA', '#96D0D1', '#5BA7B8', '#3B7E9A', '#2A5674'],
     purple: ['#F3E0F7', '#D4B5E8', '#B28FD6', '#8B6BBE', '#5B3F94'],
