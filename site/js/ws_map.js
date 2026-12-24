@@ -271,14 +271,14 @@
 
   /** The layers of places on the map, once js/points.js is in: it loads, with its Spanish, the first time such a layer is on. */
   let ptP = null;
-  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/core/area.js?v=1').then(() => addJs('js/points.js?v=4'))]).catch(e => { ptP = null; throw e; })); }
+  function pointLib() { return ptP || (ptP = Promise.all([I18N.load('points'), addJs('js/core/area.js?v=2').then(() => addJs('js/points.js?v=5')).then(() => addJs('js/areas.js?v=1'))]).catch(e => { ptP = null; throw e; })); }
   function pointLayers() {
     if (window.PointsView) return PointsView.list();
     if (typeof Facilities !== 'undefined' && Facilities.doc && !ptP) pointLib().then(onChange, () => {});   // no connection: the Insights stay as they were, and the next change tries again
     return [];
   }
   /** A layer that is on and whose file, or js/points.js, is still on its way (app.js FAC_KEYS: the layers js/facilities.js draws). */
-  const pointsComing = () => typeof FAC_KEYS !== 'undefined' && FAC_KEYS.some(k => { const e = el(LAYER_KEYS[k]); return e && e.checked && (typeof Facilities === 'undefined' || !Facilities.doc(k) || !window.PointsView); });
+  const pointsComing = () => typeof FAC_KEYS !== 'undefined' && FAC_KEYS.some(k => { const e = el(LAYER_KEYS[k]); return e && e.checked && (typeof Facilities === 'undefined' || !Facilities.doc(k) || !window.AreasView); });
   const forOptions = (key, ps) => [...state().layers.map(l => [l.key, T(meta(l.key).label)]), ...ps.map(p => [p.key, p.label])].map(([k, l]) => `<option value="${html(k)}"${k === key ? ' selected' : ''}>${html(l)}</option>`).join('');
   const fold = (id) => { W.closed.has(id) ? W.closed.delete(id) : W.closed.add(id); store.set('twin.ws.closed', [...W.closed]); widgets(); };
   /** The workbench from the "On the map" panel: the list of places when there are some, else the table of the datasets. Again: it closes. */
@@ -304,9 +304,9 @@
   function widgets() {
     const body = el('wsRightBody'), bar = el('wsFilter'); if (!body) return;
     scopeChanged();   // the address, the veil and the table follow the filters as they are now
-    const a = engine(), ps = pointLayers(), L = a ? focusLayer() : null, pt = ps.find(p => p.key === W.key) || (L ? null : ps[0]);
-    if (pt) {   // a layer of places: its points are counted (js/points.js). W.key keeps only what the person chose, so a dataset added later shows first
-      PointsView.insights({ k: pt.k, W, bar, body, card, regionOf, codeOf: (n) => { const f = S.muniFc.features.find(g => g.properties.municipality === n); return f ? String(f.properties.GEOID).slice(0, 5) : ''; }, munis: typeof S !== 'undefined' && S.muniFc ? S.muniFc.features.map(f => f.properties.municipality) : [], options: forOptions(pt.key, ps), again: widgets, fold });
+    const a = engine(), ps = pointLayers().concat(window.AreasView ? AreasView.list() : []), L = a ? focusLayer() : null, pt = ps.find(p => p.key === W.key) || (L ? null : ps[0]);
+    if (pt) {   // a layer of places, or of tracts or hexagons: its points or areas are counted (js/points.js, js/areas.js). W.key keeps only what the person chose, so a dataset added later shows first
+      (pt.area ? AreasView : PointsView).insights({ k: pt.k, areaNote, W, bar, body, card, regionOf, codeOf: (n) => { const f = S.muniFc.features.find(g => g.properties.municipality === n); return f ? String(f.properties.GEOID).slice(0, 5) : ''; }, munis: typeof S !== 'undefined' && S.muniFc ? S.muniFc.features.map(f => f.properties.municipality) : [], options: forOptions(pt.key, ps), again: widgets, fold });
       return;
     }
     if (!L) {

@@ -44,5 +44,5 @@
     for (const [c, ns] of houses) if (ns.some(mine)) { ids.add(c); if (!ns.every(mine)) split.add(c); }
     return { id: region.id, ids, split, has(f) { if (!seen.has(f)) { const n = ids.has(codeOf(f)) ? houseOf(f, houses, shapes) : null; seen.set(f, n != null && mine(n)); } return seen.get(f); } };
   }
-  return { make };
+  return { make, inside };
 });
