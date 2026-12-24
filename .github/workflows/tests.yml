@@ -22,6 +22,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify changed CRPs on Vivienda's approved-plan list
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- plans_src plans.py crp_publication.py tools/plans site/data/plan_items.json site/js/crp.js; then
+            python3 crp_publication.py --live
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
