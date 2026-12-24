@@ -104,10 +104,18 @@ ALLOWED = {
     'job_impact_multipliers_txt': ['sort_order', 'multiplier_type',
                                    'scenario', 'multiplier_txt',
                                    'total_jobs_txt'],
+    # the report's table "Census Data Used": the 2022 Economic Census figures
+    # of each industry (two column names are left from the earlier method:
+    # hourly_mean_txt holds the labor share, annual_mean_txt sales per worker)
+    'job_bls_wages_txt': ['sort_order', 'occupation_group', 'occ_code',
+                          'hourly_mean_txt', 'annual_mean_txt',
+                          'employment_txt', 'bls_year_txt', 'use'],
     'gdp_gni_summary_txt': ['line_order', 'line_item', 'value_prev',
-                            'value_last', 'prev_txt', 'last_txt'],
+                            'value_last', 'prev_txt', 'last_txt',
+                            'change_txt'],
     'gdp_gni_table': ['sort_order', 'lodging_type', 'direct_spend_txt',
-                      'gdp_range_txt', 'gni_range_txt', 'old_gdp_txt'],
+                      'gdp_range_txt', 'gni_range_txt', 'old_gdp_txt',
+                      'retention_txt', 'retention_basis'],
     # daily spending by category: the year columns are named daily_<year>,
     # so the whole (11-row) table is read and only those columns are kept
     'spend_output_composition': None,
@@ -426,11 +434,15 @@ def build(read, include_held=False):
              'x': num(r['multiplier_txt']), 'jobs': num(r['total_jobs_txt'])}
             for r in sorted(read('job_impact_multipliers_txt'),
                             key=lambda r: r['sort_order'])],
+        'census': [census_row(r) for r in sorted(
+            read('job_bls_wages_txt'), key=lambda r: r['sort_order'])],
     }
     out['spend'] = spend_by_category(read('spend_output_composition'))
     if 'gdp_gni' not in held:
-        g = {}
-        for r in read('gdp_gni_summary_txt'):
+        g, lines = {}, []
+        for r in sorted(read('gdp_gni_summary_txt'),
+                        key=lambda r: r['line_order']):
+            lines.append(gdp_line(r))
             k = GDP_KEYS.get(r['line_item'])
             if k:
                 g[k] = [r['value_prev'], r['value_last']]
@@ -440,16 +452,45 @@ def build(read, include_held=False):
                 g['gni_share'] = [rng(r['prev_txt']), rng(r['last_txt'])]
         out['gdp_gni'] = {
             'summary': g,
+            'lines': lines,
             'by_type': [
                 {'name': r['lodging_type'],
                  'spend': num(r['direct_spend_txt']),
                  'gdp': num(r['gdp_range_txt']),
                  'gni': rng(r['gni_range_txt']),
-                 'output': num(r['old_gdp_txt'])}
+                 'output': num(r['old_gdp_txt']),
+                 'retention': rng(r.get('retention_txt')),
+                 'basis': r.get('retention_basis') or ''}
                 for r in sorted(read('gdp_gni_table'),
                                 key=lambda r: r['sort_order'])],
         }
     return out
+
+
+def census_row(r):
+    """One industry of the report's table "Census Data Used". Its last column
+    reads "$1,206M of spend, 18,907 jobs": the model's spending and jobs."""
+    use = re.match(r'\s*(\$[\d,.]+[MB]?) of spend, ([\d,]+) jobs', r.get('use') or '')
+    return {'name': r['occupation_group'], 'code': str(r['occ_code']),
+            'labor_share': num(r['hourly_mean_txt']),
+            'sales_per_worker': num(r['annual_mean_txt']),
+            'employees': num(r['employment_txt']),
+            'year': int(num(r['bls_year_txt'])),
+            'spend': num(use.group(1)) if use else None,
+            'jobs': num(use.group(2)) if use else None}
+
+
+def gdp_line(r):
+    """One line of the report's table "Summary and Puerto Rico GDP and GNI":
+    its words, the two years (a value, or [low, high] for a range; shares as
+    fractions) and the model's note."""
+    def val(txt):
+        v = rng(txt)
+        return None if v is None else v[0] if v[0] == v[1] else v
+    return {'item': r['line_item'], 'prev': val(r.get('prev_txt')),
+            'last': val(r.get('last_txt')),
+            'share': '%' in str(r.get('last_txt') or ''),
+            'note': r.get('change_txt') or ''}
 
 
 def spend_by_category(rows):

@@ -163,7 +163,7 @@ test('the page: its containers, and GDP and GNI shown from the data', () => {
   for (const id of ['regions', 'vrStat', 'vrMapTitle', 'vrMap', 'vrLegend', 'vrRank', 'vrTitle', 'vrMunis', 'vrTiles', 'vrSplit', 'vrBasis', 'vrMatrix', 'vrAll', 'east'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<script src="js\/visitor_regions\.js\?v=\d+"><\/script>/);
-  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veMultTable', 'veGdpTiles', 'veGdp', 'veSpend', 'veSpendRead', 'veCite', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
+  for (const id of ['veYear', 'veTiles', 'veNow', 'veGv', 'veGs', 'veTrend', 'veTrendRead', 'veTrendTable', 'veSplit', 'veSplitV', 'veDaily', 'veMatrix', 'veRegTiles', 'veRegSplit', 'veRegShare', 'veRegMatrix', 'veJobTiles', 'veJobs', 'veMult', 'veCensus', 'veGdpTiles', 'veGdp', 'veGdpSum', 'veSpend', 'veSpendRead', 'veCite', 'vaAirport', 'vaTiles', 'vaChart', 'vaOrigins', 'vlTiles', 'vlTop', 'vlMuni', 'vlQ', 'vlWhich', 'vlList'])
     assert.match(html, new RegExp(`id="${id}"`), id);
   assert.match(html, /<section class="block" id="gdp" hidden>/, 'GDP and GNI: the script shows the section when the data file carries it');
   assert.match(html, /<a href="#gdp" hidden>/);

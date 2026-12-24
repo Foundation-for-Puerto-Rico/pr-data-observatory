@@ -14,8 +14,16 @@ The page has the tabs of the model's report "VE Output", without its two notes t
 | Visitors & Spend Trend | 1 · Visitors and spending over time | `visitor_arrivals_spend_trend`, `growth_option_visitors`, `growth_option_spend` |
 | (no report page yet) | 4 · By tourism region | `ve_regions_yoy` (notebook `16_ve_regions`) → `visitor_regions.json` |
 | VE Annual by Region | 4 · By tourism region, "The East study" | `ve_region_yoy` |
-| Job Impact | 5 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
+| Job Impact | 5 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt`, `job_bls_wages_txt` |
 | GDP and GNI | 8 · Contribution to GDP and GNI | `gdp_gni_summary_txt`, `gdp_gni_table` |
+
+**Same format as the report (Francis, 2026-12-24).** The cards, tables and words follow "VE Output" as published in Fabric: cards with a colored bar on
+the left in the report's colors (`card()` in `js/visitor_economy.js`), the "Visitor Spend Model" table with the report's ten rows and five columns under a dark
+blue band (green for the East), and the Job Impact and GDP and GNI tables with the report's titles and columns (`fbTable()`; styles `.fb-*` in
+`css/visitor_economy.css`). The trend chart already copies the report, two axes included, and must not be split or restyled. Left out on purpose: the
+restricted report pages (VE Annual All Regions, Job Impact East) and the report's own mistakes (the trend subtitle says 2004, a note names a "Growth
+Scenarios" page that does not exist, and the Job Impact notes page gives 71,565 jobs where its card gives 71,514; the page uses the card's figure, which the
+result table holds). The page's own additions (regional estimate, daily spending, air passengers, places to stay) stay as they were.
 
 Francis added three things on 2026-12-02, and asked that nothing else of the model be shown:
 

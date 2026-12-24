@@ -151,6 +151,46 @@ JS = [
     ("Name", "Nombre"), ("List", "Lista"), ("Rooms", "Habitaciones"), ("Not stated", "No se indica"), ("Endorsed", "Endosada"), ("Non-endorsed", "No endosada"),
     ("Hotel", "Hotel"), ("Parador", "Parador"), ("Guest House", "Casa de huéspedes"), ("Bed and Breakfast", "Alojamiento y desayuno"), ("Condo-Hotel", "Condohotel"), ("Hostel", "Hostal"), ("Resort", "Complejo turístico"),
     ("Villa Turística", "Villa turística"), ("Alternative Lodging", "Alojamiento alternativo"), ("Posada", "Posada"), ("Timeshare", "Tiempo compartido"),
+    # the report "VE Output" in Fabric: card labels, table titles, columns and rows (the report's words)
+    ("Avg Daily Visitor Spend", "Gasto diario promedio del visitante"), ("Total Visitor Spend", "Gasto total de los visitantes"), ("Total Lodging Demand", "Demanda total de alojamiento"), ("not available", "no disponible"),
+    ("Visitor Spend Model", "Modelo de gasto de los visitantes"), ("Visitor Spend Model, Puerto Rico, {y}", "Modelo de gasto de los visitantes, Puerto Rico, {y}"), ("Visitor Spend Model, East region, {y}", "Modelo de gasto de los visitantes, región Este, {y}"),
+    ("East share of island spend", "Parte del Este en el gasto de la isla"),
+    ("Lodging Nights Sold / Demand", "Noches de alojamiento vendidas / demanda"), ("Number of Unique Non-Resident Visitors", "Número de visitantes no residentes únicos"), ("Total Unique Visitor Nights", "Total de noches de visitantes únicos"),
+    ("ADR (Average Daily Rate)", "ADR (tarifa diaria promedio)"), ("Add-on Fees & Room Taxes (% of ADR)", "Cargos adicionales e impuestos de habitación (% de la ADR)"), ("ADR Adjusted for Fees & Taxes", "ADR ajustada por cargos e impuestos"),
+    ("Visitor Spend - Lodging Daily", "Gasto del visitante - alojamiento diario"), ("Visitor Spend - Non-Lodging Daily", "Gasto del visitante - diario fuera del alojamiento"), ("Total Avg Visitor Spend Daily", "Gasto diario promedio total del visitante"), ("Visitor Spend Total", "Gasto total de los visitantes en el año"),
+    ("Hotels and other PRTC Endorsed Properties", "Hoteles y otras propiedades endosadas por la CTPR"), ("Non-Endorsed Lodging Properties", "Hospederías no endosadas"), ("Short Term Rentals", "Alquileres a corto plazo"),
+    ("Visiting Friends and Relatives (VFR)", "Visitas a familiares y amigos (VFR)"), ("Day Visitors", "Visitantes de un día"), ("Cruise Ship Stopover Tourism", "Turismo de escala de cruceros"),
+    ("Total Job Impact {y}", "Impacto total en empleos {y}"), ("Jobs from Direct Visitor Spend", "Empleos por el gasto directo de los visitantes"), ("Jobs from Local Spending", "Empleos por el gasto local"), ("VE Jobs per $1B of Spend", "Empleos de la economía del visitante por cada $1,000 millones de gasto"),
+    ("Jobs by Spend Category", "Empleos por categoría de gasto"), ("Jobs by spend category, {y}", "Empleos por categoría de gasto, {y}"), ("Spend category", "Categoría de gasto"), ("Main Industries (Census)", "Industrias principales (Censo)"),
+    ("Labor Share of Spend (measured)", "Parte laboral del gasto (medida)"), ("Sales per Worker", "Ventas por trabajador"), ("Spend {y}", "Gasto {y}"), ("Jobs {y}", "Empleos {y}"), ("Share of jobs {y}", "Parte de los empleos {y}"), ("Visitor economy total", "Total de la economía del visitante"),
+    ("Indirect and Induced Jobs {y}", "Empleos indirectos e inducidos {y}"), ("Type", "Tipo"), ("Case", "Caso"), ("Total Jobs", "Total de empleos"), ("Type I", "Tipo I"), ("Type SAM", "Tipo SAM"),
+    ("Census Data Used (Puerto Rico, 2022 Economic Census)", "Datos del Censo usados (Puerto Rico, Censo Económico de 2022)"), ("Industry", "Industria"), ("Labor share of sales", "Parte laboral de las ventas"), ("Sales per worker", "Ventas por trabajador"),
+    ("Employees in Puerto Rico", "Empleados en Puerto Rico"), ("Model spend and jobs", "Gasto y empleos del modelo"), ("{s} of spend, {j} jobs", "{s} de gasto, {j} empleos"),
+    ("Restaurants", "Restaurantes"), ("Hotels and other traveler accommodation", "Hoteles y otros alojamientos para viajeros"), ("Bars and nightclubs", "Barras y clubes nocturnos"), ("Vacation rentals, guesthouses and inns", "Alquileres vacacionales, casas de huéspedes y hospederías"),
+    ("Clothing and jewelry stores", "Tiendas de ropa y joyerías"), ("Grocery and convenience stores", "Supermercados y tiendas de conveniencia"), ("Passenger car rental", "Alquiler de automóviles"), ("Sightseeing transport (boats, tours)", "Transporte turístico (botes, excursiones)"),
+    ("Tour operators", "Operadores de excursiones"), ("Casino hotels", "Hoteles con casino"), ("Other amusement and recreation", "Otras diversiones y recreación"), ("Gift, book and hobby stores", "Tiendas de regalos, libros y pasatiempos"),
+    ("Shuttle and charter transport", "Transporte de enlace y fletado"), ("Transit and ground passenger transport", "Transporte colectivo y terrestre de pasajeros"), ("Personal care services (spa, salon)", "Servicios de cuidado personal (spa, salón)"),
+    ("Performing arts and spectator sports", "Artes escénicas y deportes de espectáculo"), ("Golf courses", "Campos de golf"), ("Pharmacies and personal care stores", "Farmacias y tiendas de cuidado personal"),
+    ("Convention and trade show organizers", "Organizadores de convenciones y ferias comerciales"), ("Other professional services", "Otros servicios profesionales"), ("Child care services", "Servicios de cuidado de niños"), ("Rental and leasing services", "Servicios de alquiler y arrendamiento"),
+    ("Other support services", "Otros servicios de apoyo"), ("Health care", "Atención de salud"), ("Gasoline stations", "Gasolineras"), ("Other schools and instruction", "Otras escuelas e instrucción"), ("Museums and historical sites", "Museos y lugares históricos"),
+    ("Real estate", "Bienes raíces"), ("Laundry services", "Servicios de lavandería"), ("Transportation, all types", "Transporte, todos los tipos"), ("Other personal services (incl. parking)", "Otros servicios personales (incluye estacionamiento)"),
+    ("Gambling (non-hotel)", "Juegos de azar (fuera de hoteles)"), ("Information services", "Servicios de información"), ("Other services", "Otros servicios"),
+    ("Total Economic Impact", "Impacto económico total"), ("Contribution to GDP (Less Imports)", "Aportación al PIB (menos importaciones)"), ("Contribution to GNI (Business Ownership Leakage)", "Aportación al PNB (fuga por dueños de negocios)"),
+    ("Share of PR GDP", "Parte del PIB de PR"), ("Share of PR GNI", "Parte del PNB de PR"), ("Contribution by lodging type, {y} (estimate)", "Aportación por tipo de alojamiento, {y} (estimado)"), ("Lodging type", "Tipo de alojamiento"),
+    ("Direct Spend {y}", "Gasto directo {y}"), ("GDP Contribution {y}", "Aportación al PIB {y}"), ("Retention Range (GNI / GDP)", "Rango de retención (PNB / PIB)"), ("GNI Contribution {y} (low - high)", "Aportación al PNB {y} (bajo - alto)"),
+    ("Total Economic Impact ({x}x output, not GDP)", "Impacto económico total ({x}x la producción, no es PIB)"), ("Basis for Retention Range", "Base del rango de retención"), ("Total visitor economy", "Total de la economía del visitante"),
+    ("low: only pay, benefits, tips and taxes stay (Census 2022, Planning Board 2017); high: all value added stays", "bajo: solo se quedan la paga, los beneficios, las propinas y los impuestos (Censo 2022, Junta de Planificación 2017); alto: se queda todo el valor añadido"),
+    ("same low-end ratio as visitor spending (no item data for resident spend); direct value added only", "la misma razón del extremo bajo que el gasto de los visitantes (no hay datos por partida del gasto de los residentes); solo valor añadido directo"),
+    ("total GNI over total GDP, low and high", "PNB total entre PIB total, bajo y alto"),
+    ("Summary and Puerto Rico GDP and GNI", "Resumen y PIB y PNB de Puerto Rico"), ("Measure", "Medida"), ("Note", "Nota"),
+    ("Total economic impact", "Impacto económico total"), ("Share of Puerto Rico GDP", "Parte del PIB de Puerto Rico"), ("Share of Puerto Rico GNI", "Parte del PNB de Puerto Rico"),
+    ("Reference: GNI at Puerto Rico's economy-wide GNI to GDP ratio", "Referencia: PNB a la razón entre PNB y PIB de toda la economía de Puerto Rico"),
+    ("Puerto Rico GDP, 2025 (latest published, FRED)", "PIB de Puerto Rico, 2025 (último publicado, FRED)"), ("Puerto Rico GNI, 2025 (latest published, FRED)", "PNB de Puerto Rico, 2025 (último publicado, FRED)"),
+    ("Ceiling: official value added of tourism-related industries, FY2024", "Techo: valor añadido oficial de las industrias relacionadas con el turismo, año fiscal 2024"),
+    ("visitor spend x 1.67 output multiplier, plus resident spend: sales supported, not GDP", "gasto de los visitantes x multiplicador de producción de 1.67, más el gasto de los residentes: ventas sostenidas, no es PIB"),
+    ("visitors: direct and supply chain (74.1%); residents: direct only (35.9%)", "visitantes: directo y cadena de suministro (74.1 %); residentes: solo directo (35.9 %)"),
+    ("GDP x 67.7%; likely low for tourism (the ratio reflects manufacturing profits that leave)", "PIB x 67.7 %; probablemente bajo para el turismo (la razón refleja ganancias de la manufactura que salen)"),
+    ("all users, not only visitors", "todos los usuarios, no solo los visitantes"),
 ]
 for en, es in JS:
     t(en, es)
@@ -161,7 +201,7 @@ def build():
     y0, y1 = D["annual"]["years"][0], D["annual"]["years"][-1]
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)   # noqa: E731
-    I18N_V = 77   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 78   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "show_chart", "groups", "open_in_new", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "menu_book", "table_view", "luggage", "hotel", "pin_drop", "work", "account_balance", "payments", "flight_land", "location_city"})
     title = t("Knowledge Area · Visitor economy", "Área de conocimiento · Economía del visitante")
 
@@ -182,7 +222,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/visitor_economy.css?v=14">
+<link rel="stylesheet" href="css/visitor_economy.css?v=15">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -220,7 +260,9 @@ def build():
     <p class="pm-small" id="veRead" data-t="skip"></p>
     <div class="pm-controls" id="veYear" data-t="skip"></div>
     <h2 class="ve-h3" id="veTilesTitle" data-t="skip"></h2>
-    <div class="ve-tiles" id="veTiles" data-t="skip"></div>
+    <div class="ve-tiles fb-cards" id="veTiles" data-t="skip"></div>
+    <div id="veMatrix" data-t="skip"></div>
+    <p class="pm-small">{t("A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.", "Una raya significa que el modelo no tiene cifra ahí: los pasajeros de crucero y los visitantes de un día no tienen noches de alojamiento ni tarifa, y una tarifa no tiene total.")}</p>
     <p class="pm-p" id="veNow" data-t="skip" aria-live="polite"></p>
     <div class="note caution"><b>{t("These are estimates.", "Estas cifras son estimados.")}</b> {t("No one counts every visitor or every dollar. The model starts from measured figures, such as hotel nights sold, rental nights booked and room rates, and adds assumptions, such as how many people share a room and what a visitor spends in a day. The latest year is a projection until its twelve months are in.", "Nadie cuenta a cada visitante ni cada dólar. El modelo parte de cifras medidas, como las noches de hotel vendidas, las noches de alquiler reservadas y las tarifas de habitación, y añade supuestos, como cuántas personas comparten una habitación y cuánto gasta un visitante en un día. El año más reciente es una proyección hasta que estén sus doce meses.")}</div>
     <div class="note ve-cite" id="veCite" data-t="skip"></div>
@@ -250,9 +292,6 @@ def build():
       <div class="card ve-card"><h3>{t("Where non-resident visitors stay", "Dónde se alojan los visitantes no residentes")}</h3><p class="pm-small">{t("Each group's part of the visitors who stay at least one night.", "La parte de cada grupo entre los visitantes que se quedan al menos una noche.")}</p><div id="veSplitV" data-t="skip"></div></div>
     </div>
     <div class="card ve-card" style="margin-top:12px"><h3>{t("What one visitor spends in a day", "Lo que gasta un visitante en un día")}</h3><p class="pm-small">{t("Dollars per visitor per day: the lodging, shared among the people in the room, and everything else, such as food, transport, tours and shopping.", "Dólares por visitante por día: el alojamiento, repartido entre las personas de la habitación, y todo lo demás, como comida, transporte, excursiones y compras.")}</p><div id="veDaily" data-t="skip"></div></div>
-    <h3 class="ve-h3" style="margin-top:16px">{t("All the figures of the model", "Todas las cifras del modelo")}</h3>
-    <div class="card pm-tablebox" id="veMatrix" data-t="skip"></div>
-    <p class="pm-small">{t("A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.", "Una raya significa que el modelo no tiene cifra ahí: los pasajeros de crucero y los visitantes de un día no tienen noches de alojamiento ni tarifa, y una tarifa no tiene total.")}</p>
   </section>
 
   <section class="block" id="spend">
@@ -290,7 +329,8 @@ def build():
     <div class="vr-east" id="east"><h3 class="ve-h3 vr-part">{t("The East study: the official figures for the East", "El estudio del Este: las cifras oficiales del Este")}</h3>
       <p class="pm-p">{t("FPR's official figures for the East come from this separate study of its 15 municipios, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Las cifras oficiales de FPR para el Este salen de este estudio aparte de sus 15 municipios, que son los mismos de la región turística Porta del Mar. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
-      <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
+      <div class="ve-tiles fb-cards" id="veRegTiles" data-t="skip"></div>
+      <div id="veRegMatrix" data-t="skip"></div>
       <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
       <h3 class="ve-h3 vr-h" id="vrTwoTitle" data-t="skip"></h3>
       <div class="card pm-tablebox" id="vrTwo" data-t="skip"></div>
@@ -300,7 +340,6 @@ def build():
         <div class="card ve-card"><h3>{t("Who spends in the East", "Quiénes gastan en el Este")}</h3><p class="pm-small">{t("Each group's part of the visitor spending in the East.", "La parte de cada grupo en el gasto de los visitantes en el Este.")}</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>{t("The East's part of the island, by group", "La parte del Este en la isla, por grupo")}</h3><p class="pm-small">{t("Of what each group spends in Puerto Rico, the part spent in the East.", "De lo que cada grupo gasta en Puerto Rico, la parte que se gasta en el Este.")}</p><div id="veRegShare" data-t="skip"></div></div>
       </div>
-      <details class="hc-more"><summary>{t("See all the figures of the East", "Ver todas las cifras del Este")}</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
       <div class="note caution"><b>{t("How to read the East.", "Cómo leer el Este.")}</b> {t("Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group, except the hotel rates, which are the East's own, and the number of day visitors, which is a projection.", "Los visitantes de un día cuentan en los visitantes y en el gasto del Este, pero no en sus noches. Las noches con familiares o amigos y el número de visitantes de un día se mantienen como estimados, no como medidas. El año más reciente ajusta el año anterior del Este según el cambio de la isla en cada grupo, excepto las tarifas de hotel, que son las del Este, y el número de visitantes de un día, que es una proyección.")}</div>
       <p class="pm-small"><a href="profile.html?region=ersv">{t("Open the regional profile of the East: its 15 municipios", "Abrir el perfil regional del Este: sus 15 municipios")}</a></p>
     </div>
@@ -311,12 +350,10 @@ def build():
     <p class="pm-p">{t("Each thing visitors spend on is matched to an industry. The spending, divided by that industry's sales for each worker in Puerto Rico, gives the workers it supports. The count is of people on a payroll, full-time and part-time.", "Cada cosa en la que gastan los visitantes se asocia con una industria. El gasto, dividido entre las ventas por trabajador de esa industria en Puerto Rico, da los trabajadores que sostiene. Se cuentan las personas en nómina, a tiempo completo y a tiempo parcial.")}</p>
     <div class="note"><b>{t("For Puerto Rico only.", "Solo para Puerto Rico.")}</b> {t("The model calculates the jobs from the island's visitor spending. It has no jobs figure for the East or for any other region, and the East study's day visitors are not part of the calculation.", "El modelo calcula los empleos con el gasto de los visitantes de toda la isla. No tiene una cifra de empleos del Este ni de otra región, y los visitantes de un día del estudio del Este no son parte del cálculo.")}</div>
     <h3 class="ve-h3" id="veJobsTitle" data-t="skip"></h3>
-    <div class="ve-tiles" id="veJobTiles" data-t="skip"></div>
-    <div class="card pm-tablebox" id="veJobs" data-t="skip"></div>
-    <p class="ve-key"><span class="ve-ci"><i></i><span>{t("Share of the workers", "Parte de los trabajadores")}</span></span><span class="ve-cs"><i></i><span>{t("Share of the spending", "Parte del gasto")}</span></span></p>
-    <p class="pm-small">{t("Where the dark bar is longer than the light one, a dollar spent there supports more workers than the average dollar.", "Donde la barra oscura es más larga que la clara, un dólar gastado ahí sostiene más trabajadores que el dólar promedio.")}</p>
-    <div class="card pm-chart ve-range" style="margin-top:12px"><h3 class="ve-h3">{t("Counting more than the direct jobs", "Al contar más que los empleos directos")}</h3><p class="pm-small">{t("The businesses visitors use buy from suppliers, and workers spend their pay. Counting those adds workers. Each line goes from the low to the high estimate; the dot is the central one.", "Los negocios que usan los visitantes compran a suplidores, y los trabajadores gastan su paga. Contar eso añade trabajadores. Cada línea va del estimado bajo al alto; el punto es el central.")}</p><div id="veMult" data-t="skip"></div>
-    <details class="hc-more"><summary>{t("See the figures as a table", "Ver las cifras en una tabla")}</summary><div class="pm-tablebox" id="veMultTable" data-t="skip"></div></details></div>
+    <div class="ve-tiles fb-cards" id="veJobTiles" data-t="skip"></div>
+    <div id="veJobs" data-t="skip"></div>
+    <div class="fb-grid2"><div id="veMult" data-t="skip"></div><div id="veCensus" data-t="skip"></div></div>
+    <p class="ve-foot fb-foot">{t("How it is built: each spend item is matched to an industry. Jobs = model spend divided by that industry's sales per worker in Puerto Rico (U.S. Census Bureau, 2022 Economic Census of Island Areas). This counts workers on payroll, full-time and part-time. Labor share = payroll plus employer-paid benefits, divided by sales, measured by the Census; tips are counted as paid fully to workers and add no workers. Short-term rentals use the Census group for vacation rentals and inns, not the one for hotels (the table shows both labor shares). The Census covers businesses with employees only, so self-employed people and contractors are not counted and the result is a floor. Method changed November 18, 2026: before, the page used assumed labor shares from the Excel jobs model and BLS wages (96,641 jobs for 2026). Jobs from local spending are still held at the Excel 2024 value (26,920), which used the earlier assumed shares; it is under review. Total job impact = jobs from visitor spending + jobs from local spending. The multiplier table adds indirect and induced jobs.", "Cómo se calcula: cada partida de gasto se asocia con una industria. Empleos = gasto del modelo dividido entre las ventas por trabajador de esa industria en Puerto Rico (Negociado del Censo de EE. UU., Censo Económico de las Áreas Insulares de 2022). Se cuentan los trabajadores en nómina, a tiempo completo y a tiempo parcial. Parte laboral = nómina más beneficios pagados por el patrono, dividida entre las ventas, según la mide el Censo; las propinas se cuentan como pagadas por completo a los trabajadores y no añaden trabajadores. Los alquileres a corto plazo usan el grupo del Censo de alquileres vacacionales y hospederías, no el de hoteles (la tabla muestra la parte laboral de ambos). El Censo cubre solo negocios con empleados, así que las personas que trabajan por cuenta propia y los contratistas no se cuentan y el resultado es un mínimo. El método cambió el 18 de noviembre de 2026: antes, la página usaba partes laborales supuestas del modelo de empleos en Excel y salarios del BLS (96,641 empleos para 2026). Los empleos por el gasto local se mantienen en el valor de Excel de 2024 (26,920), que usó las partes supuestas anteriores; está en revisión. Impacto total en empleos = empleos por el gasto de los visitantes + empleos por el gasto local. La tabla de multiplicadores añade los empleos indirectos e inducidos.")}</p>
     <div class="note caution"><b>{t("How to read the jobs.", "Cómo leer los empleos.")}</b> {t("This is an estimate, not a count of workers. The Census covers businesses with employees, so self-employed people and contractors, such as many drivers, guides, musicians and rental hosts, are left out: the result is a floor. Jobs supported by residents' spending are an earlier estimate, from 2024, that is under review; the total of workers includes them.", "Esto es un estimado, no un conteo de trabajadores. El Censo cubre los negocios con empleados, así que las personas que trabajan por cuenta propia y los contratistas, como muchos choferes, guías, músicos y anfitriones de alquileres, quedan fuera: el resultado es un mínimo. Los empleos que sostiene el gasto de los residentes son un estimado anterior, de 2024, que está en revisión; el total de trabajadores los incluye.")}</div>
   </section>
 
@@ -347,8 +384,10 @@ def build():
   <section class="block" id="gdp" hidden>
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>{t("8 · Contribution to GDP and GNI", "8 · Aportación al PIB y al PNB")}</h2>
     <p class="pm-p">{t("Of what visitors and residents spend, the part that becomes income produced in Puerto Rico (GDP) and the part that stays with its residents (GNI). GNI is a range, because no source says who owns each business.", "De lo que gastan los visitantes y los residentes, la parte que se convierte en ingreso producido en Puerto Rico (PIB) y la parte que se queda con sus residentes (PNB). El PNB es un rango, porque ninguna fuente dice quién es dueño de cada negocio.")}</p>
-    <div class="ve-tiles" id="veGdpTiles" data-t="skip"></div>
-    <div class="card pm-tablebox" id="veGdp" data-t="skip"></div>
+    <div class="ve-tiles fb-cards" id="veGdpTiles" data-t="skip"></div>
+    <div id="veGdp" data-t="skip"></div>
+    <div id="veGdpSum" data-t="skip"></div>
+    <p class="ve-foot fb-foot">{t("GDP counts value added only. Visitor spending: spend x 74.1% (value added at the businesses visitors use and at their local suppliers; Planning Board input-output matrix 2017, 109 industries; imports add nothing). Resident spending: spend x 35.9% (direct only). GNI is the part of GDP that stays with Puerto Rico residents. Low = only workers and government keep income: pay, benefits and tips at the businesses visitors use (2022 Economic Census), pay at their local suppliers and net taxes on production (Planning Board 2017). High = all value added stays. Puerto Rico's economy-wide ratio of GNI to GDP (67.7%) falls inside the range and is shown in the summary for reference; it reflects manufacturing profits that leave the island, so it is likely low for tourism. Total economic impact is a separate sales measure (1.67x output multiplier). Ceiling check: official value added of accommodation, food, retail, transport and arts industries in FY2024 is $13.5B (all users). Method changed November 18, 2026: before, GDP was a range from 47.0% (direct only) to 74.1%, and the GNI low end counted wages only.", "El PIB cuenta solo el valor añadido. Gasto de los visitantes: gasto x 74.1 % (valor añadido en los negocios que usan los visitantes y en sus suplidores locales; matriz de insumo-producto de la Junta de Planificación de 2017, 109 industrias; las importaciones no añaden nada). Gasto de los residentes: gasto x 35.9 % (solo directo). El PNB es la parte del PIB que se queda con los residentes de Puerto Rico. Bajo = solo los trabajadores y el gobierno se quedan con ingreso: paga, beneficios y propinas en los negocios que usan los visitantes (Censo Económico de 2022), paga en sus suplidores locales e impuestos netos a la producción (Junta de Planificación, 2017). Alto = todo el valor añadido se queda. La razón entre el PNB y el PIB de toda la economía de Puerto Rico (67.7 %) cae dentro del rango y se muestra en el resumen como referencia; refleja ganancias de la manufactura que salen de la isla, así que probablemente es baja para el turismo. El impacto económico total es una medida aparte de ventas (multiplicador de producción de 1.67x). Comprobación de techo: el valor añadido oficial de las industrias de alojamiento, comida, comercio al detal, transporte y artes en el año fiscal 2024 es de $13,500 millones (todos los usuarios). El método cambió el 18 de noviembre de 2026: antes, el PIB era un rango de 47.0 % (solo directo) a 74.1 %, y el extremo bajo del PNB contaba solo salarios.")}</p>
   </section>
 
   <section class="block" id="method">
@@ -373,7 +412,7 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=10"></script>
+<script src="js/visitor_economy.js?v=11"></script>
 <script src="js/visitor_places.js?v=1"></script>
 <script src="js/visitor_regions.js?v=7"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
