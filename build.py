@@ -123,6 +123,7 @@ import drought
 import storm_recovery
 import essentials
 import cutoff
+import road_closures
 import jobs_reach
 import commute_roads
 import netmig_age
@@ -794,6 +795,7 @@ def main():
     else:
         print("commute_roads: no model in cache/commute_roads (python commute_roads.py makes it); the published files are kept")
     cutoff.build()   # residents cut off from every hospital when flooded roads or poor bridges close, from roads.bin, flood.geojson and bridges.geojson (docs/cutoff.md)
+    road_closures.build()   # what the Simulations page needs to close any road, and the bridges whose closure changes the most, from roads.bin, bridges.geojson and gazetteer.json (docs/simulations.md)
     degrees.build()   # degrees awarded by level and field, IPEDS (docs/degrees.md)
     school_conditions.build()   # school conditions from the Civil Rights Data Collection (docs/school_conditions.md)
     proficiency.build()   # META-PR results by municipio, EDFacts (docs/proficiency.md)

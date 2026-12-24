@@ -319,7 +319,7 @@ def build():
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
 <script src="js/women_labor.js?v=10"></script>
-<script src="js/chatboot.js?v=130"></script>
+<script src="js/chatboot.js?v=131"></script>
 </body>
 </html>
 """

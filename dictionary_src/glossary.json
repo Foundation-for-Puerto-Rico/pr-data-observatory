@@ -324,6 +324,15 @@
     "IPC-U"
    ]
   },
+  "not_match": {
+   "en": [
+    "Investigativo (CPI)",
+    "CPI 2022",
+    "CPI 2024",
+    "CPI sample",
+    "CPI identified"
+   ]
+  },
   "case_sensitive": true,
   "highlight": true,
   "priority": 2,
@@ -3903,8 +3912,8 @@
   "term": "Fiscal year",
   "term_es": "Año fiscal",
   "expansion": "",
-  "plain": "A 12-month budget year. The US federal fiscal year runs from October 1 to September 30 and is named for the year it ends: FY2025 is October 2024 to September 2025.",
-  "plain_es": "Año presupuestario de 12 meses. El año fiscal federal va del 1 de octubre al 30 de septiembre y lleva el nombre del año en que termina: FY2025 es de octubre de 2024 a septiembre de 2025.",
+  "plain": "A 12-month budget year, named for the year it ends. The US federal fiscal year runs from October 1 to September 30 (FY2025 is October 2024 to September 2025); Puerto Rico's runs from July 1 to June 30 (FY2025 is July 2024 to June 2025). Each page says which one it uses.",
+  "plain_es": "Año presupuestario de 12 meses, que lleva el nombre del año en que termina. El año fiscal federal va del 1 de octubre al 30 de septiembre (FY2025 es de octubre de 2024 a septiembre de 2025); el de Puerto Rico va del 1 de julio al 30 de junio (AF 2025 es de julio de 2024 a junio de 2025). Cada página indica cuál usa.",
   "source": {
    "name": "US GAO, A Glossary of Terms Used in the Federal Budget Process (GAO-05-734SP)",
    "url": "https://www.gao.gov/products/gao-05-734sp",
@@ -6014,7 +6023,9 @@
    ],
    "es": [
     "sector censal",
-    "sectores censales"
+    "sectores censales",
+    "sectores con residentes",
+    "sectores designados"
    ]
   },
   "case_sensitive": false,
@@ -8139,11 +8150,14 @@
   "match": {
    "en": [
     "Spearman",
-    "rank correlation"
+    "rank correlation",
+    "rank correlations"
    ],
    "es": [
     "Spearman",
-    "correlación de orden"
+    "correlación de orden",
+    "correlación de rangos",
+    "correlaciones de rangos"
    ]
   },
   "case_sensitive": false,
@@ -8682,7 +8696,8 @@
     "peak hours",
     "peak-hour",
     "morning peak",
-    "rush hour"
+    "rush hour",
+    "rush-hour"
    ],
    "es": [
     "hora pico",
@@ -9461,6 +9476,11 @@
     "transformados con logaritmos",
     "transformado con logaritmos",
     "escala logarítmica"
+   ]
+  },
+  "not_match": {
+   "es": [
+    "ambas en escala logarítmica"
    ]
   },
   "case_sensitive": false,
@@ -13047,6 +13067,14 @@
    "es": [
     "trasbordo",
     "trasbordos"
+   ]
+  },
+  "not_match": {
+   "en": [
+    "transfer stations"
+   ],
+   "es": [
+    "estaciones de trasbordo"
    ]
   },
   "case_sensitive": false,
@@ -16684,11 +16712,13 @@
   "match": {
    "en": [
     "weighted by residents",
-    "weighted average"
+    "weighted average",
+    "weighted by land area"
    ],
    "es": [
     "ponderado por residentes",
-    "promedio ponderado"
+    "promedio ponderado",
+    "ponderado por área de tierra"
    ]
   },
   "case_sensitive": false,

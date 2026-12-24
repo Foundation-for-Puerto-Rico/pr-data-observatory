@@ -14,7 +14,7 @@ The page has the tabs of the model's report "VE Output", without its two notes t
 | Visitors & Spend Trend | 1 · Visitors and spending over time | `visitor_arrivals_spend_trend`, `growth_option_visitors`, `growth_option_spend` |
 | (no report page yet) | 4 · By tourism region | `ve_regions_yoy` (notebook `16_ve_regions`) → `visitor_regions.json` |
 | VE Annual by Region | 4 · By tourism region, "The East study" | `ve_region_yoy` |
-| Job Impact | 4 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
+| Job Impact | 5 · The jobs that spending supports | `job_impact_summary_txt`, `job_impact_table`, `job_impact_multipliers_txt` |
 | GDP and GNI | 8 · Contribution to GDP and GNI | `gdp_gni_summary_txt`, `gdp_gni_table` |
 
 Francis added three things on 2026-12-02, and asked that nothing else of the model be shown:
@@ -48,6 +48,41 @@ in the data file) and the public address, `https://observatory.foundationpr.org/
 more: one for the region selected (`#vrCite`, the estimate by region) and one for the East study (`#veRegCite`), because the East has two sets of figures and a
 reader must know which one was used. Each has a button that copies it. They say "draft" while the Knowledge Area is in review:
 remove that word, there and in the Sources note, when the review ends.
+
+## The East has two sets of figures
+
+| | The East study | The estimate by region |
+|---|---|---|
+| Result table | `ve_region_yoy` (notebook `15_ve_region_east`) | `ve_regions_yoy`, region `reg-mar` (notebook `16_ve_regions`) |
+| Data file | `visitor_economy.json`, `region` | `visitor_regions.json`, `values.reg-mar` |
+| Status | **The official figures for the East** | An estimate, for comparing the seven regions |
+| Method | The East's own stay, non-resident share and hotel rates; the latest year scales the year before by the island's change | The island's figures divided among the regions with the island's averages, so the regions add up to Puerto Rico |
+| Day visitors | Counted | Not counted: no source for the seven regions |
+
+Never copy a figure from one set into the other, and never "correct" one to match the other. The page shows both side by side (`#vrTwo`, `twoSets()` in
+`js/visitor_regions.js`), and all of it is worked out from the two data files, so a monthly refresh needs no edit.
+
+**Why the page and the study once read 17.6% and 16.8%** (projection 2026, reviewed 2026-12-23 against the result tables of the model):
+
+1. The page opened section 4 on the East with the *estimate by region*. The study was below it, in a closed fold. Both figures were right for their own table.
+2. 17.6% came from an earlier run, with placeholder room counts for non-endorsed lodging. Since the real counts were loaded (2026-12-22) the estimate reads 17.1%.
+3. What is left is method. In total the study is only $23.2 million below the estimate, but group by group they are far apart: hotels +$47.4 million, non-endorsed
+   lodging +$94.0 million, day visitors +$138.4 million, short-term rentals −$291.9 million, family and friends −$11.0 million. The differences cancel out.
+
+**The share of the island.** The model gives no share for the East: the page divides the study's spending by the island's. The study counts $138.4 million of day
+visitors and the island's table has no line for them, so the page also gives the share without them (15.1% beside 16.8%).
+
+**Jobs are for Puerto Rico only.** The job tables read the island's spending (`lodging_model_yoy`). The model has no jobs for the East, with or without day
+visitors, so the page gives none. Multiplying a region's spending by the island's jobs per $1 billion is not a result of the model. It also looks as if it does not
+move when day visitors are added, because the two totals of the East are close.
+
+What only the model can settle: a jobs figure for the East; whether the island's spending already holds what day visitors spend in another region; a yearly source for
+the number of day visitors in the East, which is a projection today; and rental nights by municipio, the group where the two methods differ most.
+
+`check_east()` refuses a file in which the study's groups do not add to its totals, or in which the jobs rest on another run of the island's spending.
+`tests/visitor_east.test.js` keeps the two sets apart and labelled.
+
+The comparison takes the page's scripts from 55.7 to 57.7 KB compressed, so its limit in `dictionary_src/routes.json` went from 56 to 58 KB (2026-12-23).
 
 ## What is published, and what is not
 

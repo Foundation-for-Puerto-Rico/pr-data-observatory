@@ -715,6 +715,29 @@ def municipio_namer():
     return muni
 
 
+def check_east(out):
+    """Refuse an East study whose groups do not add to its totals, or job
+    figures that were worked out from another run of the island's spending."""
+    for y, v in out['region']['values'].items():
+        for m in ('visitor_spend_total', 'unique_visitors',
+                  'total_unique_visitor_nights'):
+            if m not in v:
+                continue
+            # the model leaves the days of day visitors out of its nights
+            out_of = ('TOTAL', 'DAY') if m.endswith('_nights') else ('TOTAL',)
+            parts = sum(n or 0 for c, n in v[m].items() if c not in out_of)
+            if abs(parts - v[m]['TOTAL']) > max(10, 2e-6 * v[m]['TOTAL']):
+                raise ValueError('East study %s: the groups of %s do not add '
+                                 'to the total: %s vs %s'
+                                 % (y, m, parts, v[m]['TOTAL']))
+    isl = out['annual']['values'][str(out['annual']['years'][-1])]
+    got = out['jobs']['summary'].get('spend', [None])[-1]
+    want = isl['visitor_spend_total']['TOTAL']
+    if got is not None and abs(got - want) > max(10, 2e-6 * want):
+        raise ValueError('the job figures rest on another run of the island '
+                         'model: spending of %s vs %s' % (got, want))
+
+
 def check(out):
     """Refuse a result that would put a broken page on the site."""
     a = out['annual']
@@ -728,6 +751,7 @@ def check(out):
         raise ValueError('trend series is too short')
     if not out['jobs']['categories'] or 'total' not in out['jobs']['summary']:
         raise ValueError('job tables are empty')
+    check_east(out)
     sp = out.get('spend')
     if sp:
         for k in range(len(sp['years'])):
