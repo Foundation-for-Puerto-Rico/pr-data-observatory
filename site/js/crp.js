@@ -249,6 +249,9 @@
       <summary>${t('Mapa de inversión y brechas de financiamiento','Investment and funding gap map')}</summary>
       <p>${t('Seleccione un punto para examinar un plan. Los puntos indican si hay estimados de costo. Sin evidencia de fondos comprometidos, la brecha real se desconoce.','Select a point to examine a plan. Markers show whether cost estimates are available. The actual gap is unknown without evidence of committed funds.')}</p>
       <div id="gapStats" role="status"></div>
+      <details><summary>${t('Costos y avance de las acciones','Action costs and progress')}</summary>
+      <p id="gapBreakdown" aria-live="polite"></p>
+      <p>${t('Los montos simples pueden incluir gastos operacionales. Verifique el alcance y la duración antes de presupuestar. La prioridad del plan no acredita ejecución ni fondos comprometidos.','Simple amounts may include operating costs. Check scope and duration before budgeting. Plan priority does not establish implementation or committed funding.')}</p></details>
       <div id="gapLoad"></div>
       <div id="gapView" hidden>
         <div class="crp-tools">
@@ -372,6 +375,17 @@
       scope=selection;
       current=actions;
       const eligible=current.filter(numbered);
+      const labels=[t('Rango','Range'),t('Monto único','Single amount'),t('Recurrente o mixto','Recurring or mixed'),
+        t('Por unidad o mixto','Per unit or mixed'),t('Revisar texto','Review text'),t('Sin dato','No data')];
+      const counts=labels.map(()=>0);
+      for(const r of current){
+        const raw=(r.cost_as_stated||'').trim();
+        const bucket=!raw?5:numbered(r)?(r.cost_usd_high==null?1:0):
+          /\b(anual(?:es|mente)?|mensual(?:es|mente)?|recurrente|al mes|al año|por año|por mes|semanal)\b/i.test(raw)?2:
+          r.cost_kind==='unit_cost'||/\b(por|cada|unidad)\b/i.test(raw)?3:4;
+        counts[bucket]++;
+      }
+      find('gapBreakdown').textContent=labels.map((label,i)=>label+' ('+counts[i]+')').join(' · ');
       find('gapStats').innerHTML=[
         [current.length,t('Acciones','Actions')],
         [current.filter(r=>r.status==='prioritized').length,t('Priorizadas','Prioritized')],

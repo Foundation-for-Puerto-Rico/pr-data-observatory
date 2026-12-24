@@ -93,7 +93,7 @@ $('#crpTitle').textContent = I18N.lang === 'es' ? 'Perfiles comunitarios, accion
 async function loadCrp() {
   if (!crpBox.open) return;
   crpBox.removeEventListener('toggle', loadCrp);
-  try { await script('js/crp.js?v=5'); }
+  try { await script('js/crp.js?v=6'); }
   catch {
     $('#crpBody').textContent = T('The data could not be loaded. Check your connection and reload the page.');
     crpBox.addEventListener('toggle', loadCrp);

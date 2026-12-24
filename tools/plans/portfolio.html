@@ -1,0 +1,32 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WCRP · Seguimiento de inversión</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f4;color:#14394a;font:16px/1.5 system-ui;margin:0}main{width:min(1140px,93%);margin:30px auto}header{background:#123947;color:white;padding:4%;border-radius:16px}h1{font-size:clamp(26px,4vw,46px);margin:8px 0;line-height:1.12}header small{letter-spacing:.12em;color:#9ee2ca}p{max-width:80ch;margin:8px 0}nav,#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin:18px 0}select,input,button{width:100%;padding:10px;font:inherit;border:1px solid #92b4b0;border-radius:7px;color:inherit;background:white}button{background:#006958;color:white;cursor:pointer}label,summary{font-weight:600}summary{cursor:pointer}article,details{padding:18px;background:white;border-radius:10px;border:1px solid #d7e4e4;margin:8px 0;overflow-wrap:anywhere}article b{display:block;color:#006958;font-size:28px}a{color:#006958}small{color:#486270}progress{accent-color:#00795e;width:100%}h2{margin-bottom:4px}mark{background:#fff1d5;color:#784600;padding:3px}#list details{border-left:4px solid #25887b}footer{margin:30px 0}#more{max-width:260px}
+</style><main><header><small>WCRP &nbsp; / &nbsp; REVISIÓN INTERNA</small><h1>Inversión por comunidad</h1>
+<p>Examine los costos publicados y las posibles relaciones con obras de recuperación. Los compromisos, la ejecución y la brecha de cada acción siguen sin verificar.</p></header>
+<nav><label>Comunidad<select id="town"></select></label><label>Costo<select id="kind"></select></label><label>Seguimiento<select id="filter"><option value="">Todas las acciones</option><option value="pa">FEMA · Asistencia Pública</option><option value="hma">Mitigación · municipio y tema</option><option value="capital">Posible obra física</option><option value="priority">Priorizadas en el plan</option></select></label><label>Buscar<input type="search" id="query" placeholder="Puente, sector, código…"></label></nav>
+<div id="metrics" aria-live="polite"></div>
+<details><summary>Cómo interpretar los resultados</summary>
+<p>Se incluyen solo planes publicados e indexados del <a href="https://recuperacion.pr.gov/wcrp/">directorio de Vivienda</a>. Un monto único o rango reproduce una cifra simple en dólares que coincide con la extracción. No implica un costo de capital ni un pago único. Los posibles proyectos de obra se identifican por el verbo del título y requieren revisión. Costos por unidad, recurrentes o mixtos requieren cantidades y plazos. No se suman las acciones porque pueden compartir alcance.</p>
+<p>FEMA PA (__DATE__ UTC) se cotejó por título, ubicación y tema. En Yauco se incluyó una referencia municipal a edificios históricos. HMA (__HMA__ UTC) solo muestra solicitudes aprobadas o aceptadas con un municipio beneficiario único y un tema afín. CDBG-DR/MIT muestra años fiscales con subadjudicaciones netas positivas en el municipio según USAspending, 2019–2025. Ninguna referencia acredita fondos de la acción. La falta de referencias tampoco demuestra ausencia de inversión.</p>
+<p>Para confirmar, coteje el número de desastre y la hoja de proyecto con COR3. Documente la ubicación, alcance, fecha, acuerdo, monto atribuible y evidencia del avance por separado.</p></details>
+<h2>Acciones del plan</h2><div id="list"></div><button id="more">Mostrar 30 más</button>
+<footer><a href="https://recuperacion.pr.gov/portal-de-transparencia/">Vivienda</a> · <a href="https://recovery.pr.gov/en/what-is-transparency">COR3</a> · <a href="https://www.usaspending.gov/">USAspending</a> · <a href="https://www.fema.gov/api/open/v2/HmaSubapplications">OpenFEMA HMA</a></footer></main>
+<script>
+const rows=__ROWS__, el=id=>document.getElementById(id), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const [id,key] of [['town','comunidad'],['kind','tipo']]){
+ el(id).add(new Option('Todas las opciones',''));
+ for(const name of [...new Set(rows.map(r=>r[key]))].sort((a,b)=>a.localeCompare(b,'es')))el(id).add(new Option(name,name))
+}
+let limit=30;
+function render(){
+ const f=el('filter').value, q=norm(el('query').value.trim());
+ const a=rows.filter(r=>(!el('town').value||el('town').value===r.comunidad)&&(!el('kind').value||el('kind').value===r.tipo)&&(!f||(f==='capital'?r.capital==='Posible obra':f==='priority'?r.plan==='Priorizada':r[f]))&&norm([r.comunidad,r.municipio,r.accion,r.id,r.pa,r.hma].join(' ')).includes(q));
+ const n=a.filter(r=>r.minimo!=null).length;
+ el('metrics').innerHTML=[[a.length,'Acciones'],[n,'Montos o rangos simples'],[a.filter(r=>r.pa).length,'Acciones con referencia PA'],[a.filter(r=>r.hma).length,'Acciones con pista municipal HMA']].map(([v,k])=>'<article><b>'+v+'</b>'+k+'<progress aria-label="'+k+'" max="'+(a.length||1)+'" value="'+v+'"></progress></article>').join('');
+ el('list').innerHTML=a.slice(0,limit).map(r=>'<details><summary>'+esc(r.comunidad)+' · '+esc(r.accion)+'</summary><small>'+esc(r.municipio)+' · '+esc(r.id)+' · '+r.plan+'</small><p><b>'+r.tipo+'</b> · '+esc(r.costo||'Sin cifra indexada')+'</p>'+(r.pa?'<p><mark>Verificar con COR3</mark> '+esc(r.pa)+'</p>':'')+(r.hma?'<p>HMA municipal · '+esc(r.hma)+'</p>':'')+'<p>CDBG-DR/MIT municipal · '+esc(r.hud||'Sin años positivos registrados')+'</p><p>Compromiso y ejecución sin verificar · Brecha sin determinar</p><a target="_blank" rel="noopener" href="'+esc(r.fuente)+'">Plan publicado · p. '+r.pagina+' ↗</a></details>').join('')||'<p>Sin coincidencias. Cambie los filtros.</p>';
+ el('more').hidden=a.length<=limit
+}
+el('more').onclick=()=>{limit+=30;render()};
+document.querySelector('nav').oninput=()=>{limit=30;render()};render()
+</script></html>
