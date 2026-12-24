@@ -202,7 +202,7 @@ The code takes a new layer without changing the existing files' numbers:
 
 - **No page shows the series.** The brief said "build scripts; no UI". The layer engine (plan item 6) reads the files.
 - **Schools, hospitals and shelters** need data that is not harvested yet (section 9). Storm surge was added on 2026-11-17 (section 9).
-- **The storm surge map is not drawn.** The counts are in the files and on the Analysis tab; a map layer of the surge area itself is a later step.
+- **The storm surge map is not a layer of the main map.** The counts are in the files and on the Analysis tab; the Simulations page draws the surge area since 2026-12-23 (`surge_surface.py`, `docs/simulations.md`); a layer on the main map is a later step.
 - **No joint counts.** A cross-tabulation (for example residents in a flood area with no current stop within 400 m) would need a few extra stored counts, chosen with the people who will use them.
 - **No region or block-group level.** The plan names municipio, barrio and tract. The crosswalk has the tourism regions and 2,555 block groups; adding a level needs a branch in `unit_index`, a contract record and dictionary entries for the new file.
 - **No area-weighted version.** Section 5 shows how far apart the two methods are. An area-weighted count needs the block outlines (about 40 MB) and a land mask; it is a refinement if small-area flood or sea level rise figures will be quoted outside FPR.
