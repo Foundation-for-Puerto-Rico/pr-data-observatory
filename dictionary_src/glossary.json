@@ -17986,5 +17986,129 @@
   "see_also": [
    "layers.knowledge_area"
   ]
+ },
+ {
+  "id": "census-bureau",
+  "term": "Census Bureau",
+  "term_es": "Negociado del Censo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The US government agency that counts the population and publishes data about people, housing and the economy, Puerto Rico included. It runs the decennial census and the American Community Survey (in Puerto Rico, the Puerto Rico Community Survey), the source of many of the observatory's figures.",
+  "plain_es": "La agencia del Gobierno de EE. UU. que cuenta la población y publica datos sobre las personas, la vivienda y la economía, Puerto Rico incluido. Realiza el censo decenal y la Encuesta sobre la Comunidad Estadounidense (en Puerto Rico, la Encuesta sobre la Comunidad de Puerto Rico), fuente de muchas cifras del observatorio.",
+  "source": {
+   "name": "US Census Bureau, What We Do",
+   "url": "https://www.census.gov/about/what.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Census Bureau",
+    "US Census Bureau",
+    "U.S. Census Bureau"
+   ],
+   "es": [
+    "Negociado del Censo"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "acs-table-code",
+  "term": "ACS table code",
+  "term_es": "Código de tabla de la ACS",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The ID of a Census Bureau table, such as B19013 (median household income), that tells you exactly where a figure comes from. The first letter is the kind of table: B for a detailed table, C for a shorter version of a B table with some lines grouped, S for a subject table. Search the code on data.census.gov to see the table.",
+  "plain_es": "El identificador de una tabla del Negociado del Censo, como B19013 (mediana del ingreso del hogar), que indica exactamente de dónde sale una cifra. La primera letra es el tipo de tabla: B para una tabla detallada, C para una versión más corta de una tabla B con algunas líneas agrupadas y S para una tabla temática. Busque el código en data.census.gov para ver la tabla.",
+  "source": {
+   "name": "US Census Bureau, ACS Table IDs Explained",
+   "url": "https://www.census.gov/programs-surveys/acs/data/data-tables/table-ids-explained.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ],
+   "es": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "luma",
+  "term": "LUMA",
+  "term_es": "LUMA",
+  "expansion": "LUMA Energy",
+  "expansion_es": "LUMA Energy",
+  "plain": "The private company that has operated Puerto Rico's electric transmission and distribution system (the lines, substations and customer service) since June 1, 2021, under a contract signed in 2020. The public utility PREPA still owns the system, and the Energy Bureau regulates LUMA's rates and performance.",
+  "plain_es": "La empresa privada que opera el sistema de transmisión y distribución eléctrica de Puerto Rico (las líneas, las subestaciones y el servicio al cliente) desde el 1 de junio de 2021, bajo un contrato firmado en 2020. La Autoridad de Energía Eléctrica (AEE) sigue siendo la dueña del sistema, y el Negociado de Energía regula las tarifas y el desempeño de LUMA.",
+  "source": {
+   "name": "LUMA Energy",
+   "url": "https://lumapr.com/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "LUMA",
+    "LUMA Energy"
+   ],
+   "es": [
+    "LUMA",
+    "LUMA Energy"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "energy-bureau",
+  "term": "Energy Bureau",
+  "term_es": "Negociado de Energía",
+  "expansion": "Puerto Rico Energy Bureau",
+  "expansion_es": "Negociado de Energía de Puerto Rico",
+  "plain": "Puerto Rico's independent energy regulator, created by Act 57 of 2014. It sets electricity rates and the factors added to the bill, checks how the grid operator performs and enforces the island's energy policy. Its decisions are published as cases with numbers such as NEPR-AP-2023-0003.",
+  "plain_es": "El regulador independiente de la energía en Puerto Rico, creado por la Ley 57 de 2014. Fija las tarifas de electricidad y los cargos que se suman a la factura, fiscaliza el desempeño del operador de la red y hace cumplir la política pública energética. Sus decisiones se publican como casos con números como NEPR-AP-2023-0003.",
+  "source": {
+   "name": "Negociado de Energía de Puerto Rico",
+   "url": "https://energia.pr.gov/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Energy Bureau",
+    "Puerto Rico Energy Bureau"
+   ],
+   "es": [
+    "Negociado de Energía",
+    "Negociado de Energía de Puerto Rico"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
  }
 ]
