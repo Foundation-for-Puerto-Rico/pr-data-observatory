@@ -38,6 +38,17 @@ The pooled pairs (`POOL` in `site/js/profile_region.js`) were checked on 2026-10
 
 `site/js/profile_region.js`, with `profile.js`. Every dataset of the area profile, with three values: the region, the rest of Puerto Rico (the other municipios, built the same way; `weights` says which part of each municipio is in the region and which in the rest) and Puerto Rico, plus the region's trend. From 2026-12-09 to 2026-12-23 the rest of a region wrongly included the region's own municipios, so it equaled Puerto Rico; districts were right. A test now checks that a region and its rest add up to the island. Ranks and similar municipios are not shown for a region. The page's selector lists the regions first, then the municipios. "Download CSV" saves every row with its method.
 
+## Two regions or districts side by side: `profile.html?region=<id>&vs=<id>` (2026-12-24)
+
+The profile of a region or a district has a **Compare with** menu: every other region and legislative district. The page then shows, for every dataset, the two places, their difference (the first minus the second), Puerto Rico and one trend line for each place. The map shades both places, and the municipios in both. `vs=` keeps the second place in the address, with `region=`, `district=` or `ids=` for the first and `y=` for the year. "Compare municipalities" links here.
+
+- **Code:** `site/js/profile_compare.js`, loaded with `core/mapby.js` and its Spanish (module `regioncompare`) the first time a second place is chosen, so the profile's first load does not carry it.
+- **The values** are those of each place's own profile (`ProfRegion.agg`, same marks), always for one year in both places. A row stays when only one place has a value; the other shows "—".
+- **What is compared:** a bigger place has more of everything, so a count or a total also shows, under it, the measure a shaded map starts with (`Core.normalize.defaultNorm`: per 1,000 residents, per resident, per km², a share), made by `Core.mapby.value`. The difference and the trend use that measure. A rate or a median is compared as it is, and a difference between percentages is in percentage points (pp).
+- **Margin of error of a difference:** the root of the two summed squared margins, only when both values have one, the measure is the value as published, and the places share no municipio. Otherwise there is none, and the note says so.
+- **Places that overlap:** the note names the municipios in both. Their figures count in both, except for two districts of the same chamber, which split a municipio's residents between them. The Eastern Region and Porta del Mar have the same 15 municipios, so the menu shows that pair but does not let it be chosen.
+- **Checks:** `tests/profile_compare.test.js`.
+
 ## The region filter of the Layers tab (2026-11-24, HANDOFF decision 113)
 
 The project lead asked to filter by region from the Layers tab, in the Reference group. The 2D map and the 3D view both have a **Region** menu there (under the base map in 2D, first in Reference in 3D): "All of Puerto Rico", then the FPR planning regions and the tourism regions of `regions.json`, each with its number of municipios. No region is defined anywhere else.
