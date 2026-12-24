@@ -28,6 +28,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+sys.path.insert(0, str(common.ROOT))
+import crp_publication
 
 HEAD = re.compile(r"(?i)^\s*acci[oó]n(?: de resiliencia)?\s*(?:#\s*)?(\d+(?:\.\s?\d+){0,2})\.?\s*(?:[:.\-–]\s*(.*)|$)")
 STOP = re.compile(r"(?i)^\s*(descripci|beneficio|tareas|fuentes? de|posibles? (?:colaborador|fuente)|indicador|meta\b|objetivo\b|acci[oó]n\b|tiempo|costo|"
@@ -137,8 +139,11 @@ def tags(text, table, default):
 def extract(plan_id, listing=False):
     reg = common.register()
     plan = reg[plan_id]
+    crp_publication.require_plan(plan, crp_publication.approved(crp_publication.live()))
     cfg = plan["extract"]
-    path, _ = common.pdf_path(plan)
+    path, digest = common.pdf_path(plan)
+    if digest != plan["sha256"]:
+        raise ValueError(f"{plan_id}: changed PDF requires review before extraction")
     pages = pages_raw(path)
     found = headings(pages)
     cur_file = common.ROOT / "plans_src/curation" / f"{plan_id}.json"

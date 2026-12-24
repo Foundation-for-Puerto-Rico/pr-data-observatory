@@ -19,6 +19,7 @@ It publishes items that a person has not reviewed yet with "reviewed": false, an
 every page that shows them must say so (docs/plans.md, "Review").
 """
 import argparse
+import crp_publication
 import datetime
 import json
 import re
@@ -183,6 +184,10 @@ def domains():
 
 def check(reg, items):
     errs = []
+    try:
+        crp_publication.check_register(reg)
+    except (ValueError, KeyError, OSError) as exc:
+        return [f"PRDOH publication check failed: {exc}"]
     units, doms = geography(), domains()
     wcrp = {f["properties"]["comunidad"] for f in json.loads((ROOT / "site/data/wcrp.geojson").read_text("utf8"))["features"]}
     kinds = reg["kinds"]
@@ -279,6 +284,7 @@ def check(reg, items):
 
 
 def publish(reg, items):
+    crp_publication.check_register(reg)
     units = geography()
     wcrp = wcrp_communities()
     # Profiles need their barrio matches even when no published action mentions them.
