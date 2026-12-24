@@ -116,7 +116,18 @@ def export(doc,entries,source):
             projects[k].update(obligacion_federal_proyecto_usd=amount,acciones_referenciadas=0,
                                atribucion_al_crp="Sin confirmar")
         projects[k]["acciones_referenciadas"] += 1
-    for name,rows in [("pilot",summary),("leads",results),("projects",list(projects.values()))]:
+    names = {p["id"]:p["community"] for p in entries.values() if p["mode"] == "indexed"}
+    actions = []
+    for r in doc["items"]:
+        if r["plan"] not in names:
+            continue
+        ids = [str(x["id_fema"]) for x in results if x["accion"] == r["id"]]
+        actions.append(dict(comunidad=names[r["plan"]], accion=r["id"], resumen=r["title_es"],
+                            pagina=r["page"], fuente_crp=r["source"],
+                            costo_segun_plan=r["cost_as_stated"], fuentes_mencionadas=r["funding_as_stated"],
+                            proyectos_por_verificar=" | ".join(ids), referencias=len(ids),
+                            brecha_usd="Sin determinar", evidencia="", responsable="", fecha_revision=""))
+    for name,rows in [("actions",actions),("pilot",summary),("leads",results),("projects",list(projects.values()))]:
         with (out/(name+".csv")).open("w",encoding="utf-8-sig",newline="") as file:
             writer=csv.writer(file)
             if rows:
