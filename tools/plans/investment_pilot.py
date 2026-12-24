@@ -1,4 +1,4 @@
-"""Screen the five pilot CRPs against OpenFEMA PA. Review leads only, no funding attribution."""
+"""Screen all indexed approved CRPs against OpenFEMA PA. Leads only, no funding attribution."""
 import csv
 import re
 import sys
@@ -14,10 +14,11 @@ import crp_publication as gate
 API = "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails"
 FIELDS = ("gmProjectId,disasterNumber,pwNumber,applicationTitle,county,countyCode,"
           "damageCategoryCode,federalShareObligated,projectProcessStep,lastObligationDate")
-PILOT = ["Punta Santiago", "Juan Asencio", "4ta Sección de Levittown",
-         "Centro Urbano de Yauco", "Villa Borinquen"]
 # A project title must mention a specific asset or subject. A keyword alone never proves funding.
 THEMES = [
+    ("Cancha", r"\bcanchas?\b", r"\bbasketball courts?\b"),
+    ("Faro", r"\bfaro\b", r"\blighthouse\b"),
+    ("Alcantarilla", r"\b(alcantarillas?|drenajes?|pluviales?)\b", r"\bculverts?\b"),
     ("Muelle", r"\bmuelle\b", r"\b(pier|muelle)\b"),
     ("Puente", r"\bpuentes?\b", r"\b(bridge|puente)\b"),
     ("Drenaje", r"\b(inundaciones|drenajes|pluvial)\b", r"\b(outfalls?|stormwater|drenajes?)\b"),
@@ -34,7 +35,8 @@ def screen(doc, entries, projects):
     eligible = {p["community"]:p for p in entries.values() if p["mode"] == "indexed"}
     dates = {p["id"]:p["date"] for p in doc["plans"]}
     results, summary = [], []
-    for community in PILOT:
+    normalized = [(q,normalize(q["applicationTitle"])) for q in projects]
+    for community in sorted(eligible):
         plan = eligible[community]
         actions = [r for r in doc["items"] if r["plan"] == plan["id"]]
         location = normalize(community)
@@ -42,8 +44,7 @@ def screen(doc, entries, projects):
             location = "levittown"
         place = re.compile(r"\b"+re.escape(location)+r"\b")
         relevant = set()
-        for project in projects:
-            title = normalize(project["applicationTitle"])
+        for project,title in normalized:
             same = (normalize(project["county"]) not in ("", "statewide") and
                     str(project["countyCode"]).zfill(3) == plan["municipio"][2:])
             named = bool(place.search(title))
@@ -54,9 +55,13 @@ def screen(doc, entries, projects):
             # Levittown alone cannot identify the 4th section. Similarly for Yauco municipality.
             exact = same and named and (location!="levittown" or bool(re.search(r"\b(4ta seccion|4th section)\b",title)))
             for topic, crp, fema in THEMES:
+                if not named and topic != "Edificios históricos":
+                    continue
                 if not re.search(fema,title):
                     continue
                 for r in actions:
+                    if topic == "Puente" and not re.search(crp,normalize(r["title_es"])):
+                        continue
                     if not re.search(crp,normalize(r["text"])):
                         continue
                     method = ("Municipio, comunidad y tema" if exact else
