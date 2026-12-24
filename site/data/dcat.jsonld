@@ -7820,6 +7820,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#relief",
+     "@type": "dcat:Dataset",
+     "identifier": "relief",
+     "title": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+     },
+     "description": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP). 7,094 records and 1 fields.",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP). 7,094 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-24",
+     "modified": "2026-12-24",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/relief.pmtiles",
+       "byteSize": 44364112,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#reservoir_history",
      "@type": "dcat:Dataset",
      "identifier": "reservoir_history",

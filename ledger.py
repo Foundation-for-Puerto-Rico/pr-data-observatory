@@ -719,6 +719,11 @@ def a_pmtiles(name, raw, t):
         raise ValueError("not a PMTiles v3 file")
     off, length = struct.unpack_from("<QQ", raw, 24)
     meta = json.loads(gzip.decompress(raw[off:off + length]) if raw[97] == 2 else raw[off:off + length])
+    if "vector_layers" not in meta:   # relief.pmtiles (relief.py): pictures, not measured values. Each closest-zoom picture is a record with one field, its image
+        t.records += int(meta["tiles_top"])
+        t.values += int(meta["tiles_top"])
+        t.fields.add(("pictures", "image"))
+        return
     t.records += int(meta["features_z14"])
     t.values += int(meta["features_z14"]) + int(meta["values_z14"])   # each outline is a value, and each height or base height
     t.fields |= {("buildings", "outline")} | {("buildings", f) for f in meta["vector_layers"][0]["fields"]}

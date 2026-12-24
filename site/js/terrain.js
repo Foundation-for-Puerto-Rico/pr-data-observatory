@@ -270,3 +270,40 @@ function lowAt(ll) {
     + `<br><small>${esc(p.k ? T('Water drains underground here, so no runoff figure is given.') : T('From the shape of the ground (USGS lidar, 2023-2025). A drain or a culvert may empty it.'))}</small></div>`];
 }
 window.lowOn = lowOn; window.lowOff = lowOff; window.lowAt = lowAt;
+
+// ── Shape of the ground (relief.py; docs/relief.md) ──────────────────────────
+// The bare ground of the USGS 1 m lidar model as shaded pictures, in one PMTiles file read by parts (a view asks for some 20 tiles of about 5 KB).
+map.createPane('relief'); map.getPane('relief').style.zIndex = 351; map.getPane('relief').style.pointerEvents = 'none';   // under the slope image (352)
+const PMTILES_JS = ['https://unpkg.com/pmtiles@4.4.0/dist/pmtiles.js', 'sha384-BeHkNSrtvWDQp4fyxaaZPhsmI60u2h9D1IsgW4/dX1CLeNhRsMRM2XaoA2cib2bE'];   // the 3D view's library
+const RELIEF_Z = [8, 15];
+let reliefLayer = null, reliefP = null, reliefThrough = false;
+const reliefLib = () => window.pmtiles ? Promise.resolve() : new Promise((ok, fail) => {
+  const s = document.createElement('script'); [s.src, s.integrity] = PMTILES_JS; s.crossOrigin = 'anonymous';
+  s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(s.src)); }; document.body.appendChild(s);
+});
+function reliefOpen() {
+  return reliefP || (reliefP = reliefLib().then(async () => {
+    const file = new pmtiles.PMTiles(new URL('data/relief.pmtiles', location.href).href);
+    await file.getHeader();   // a file that does not answer fails here, where the page can say so
+    reliefLayer = pmtiles.leafletRasterLayer(file, { pane: 'relief', minZoom: RELIEF_Z[0], maxNativeZoom: RELIEF_Z[1], maxZoom: 20, bounds: [[17.8, -68.0], [18.6, -65.2]], attribution: T('Shape of the ground: USGS 3DEP lidar') });
+    reliefLayer.on('tileunload', (e) => { if (e.tile.src) URL.revokeObjectURL(e.tile.src); });
+  }).catch(e => { reliefP = null; throw e; }));
+}
+/** Half see-through, the streets and names of the base map show under it: a see-through picture reads on light and dark base maps alike, a blend does not. */
+const reliefBlend = () => { reliefLayer.setOpacity(reliefThrough ? 0.5 : 1); };
+function reliefLegend() {
+  const row = (c, t) => `<div class="row"><span class="sw" style="background:${c}"></span>${esc(t)}</div>`;
+  $('#reliefLegend').innerHTML = `<div class="legend-title">${esc(T('Shape of the ground (lidar)'))}</div>`
+    + (map.getZoom() < RELIEF_Z[0] ? `<div class="note">${esc(T('Zoom in to see this layer.'))}</div>` : '')
+    + row('#F4F4F4', T('Light side of a slope')) + row('#BEBEBE', T('Flat ground')) + row('#4A4A4A', T('Shaded side of a slope'))
+    + `<label class="row"><input type="checkbox" id="reliefThrough"${reliefThrough ? ' checked' : ''}> ${esc(T('Show the base map through it'))}</label>`
+    + `<div class="note">${esc(T('Bare ground from USGS lidar flown 2023 to 2025: trees and buildings are removed. Zoom in to see sinkholes, terraces and old roads. Shades show shape, not height.'))}</div>`;
+  $('#reliefThrough').onchange = (e) => { reliefThrough = e.target.checked; reliefBlend(); };
+}
+async function reliefOn() {
+  await reliefOpen();
+  if (!$('#lyRelief').checked) return;
+  reliefLayer.addTo(map); reliefBlend(); reliefLegend(); map.on('zoomend', reliefLegend);
+}
+function reliefOff() { if (reliefLayer) map.removeLayer(reliefLayer); map.off('zoomend', reliefLegend); }
+window.reliefOn = reliefOn; window.reliefOff = reliefOff;

@@ -1,0 +1,51 @@
+[
+ {
+  "id": "land.relief_layer",
+  "name": "Shape of the ground (USGS lidar)",
+  "group": "Terrain: map layers",
+  "kind": "layer",
+  "domain": "environment.land",
+  "domains": [
+   "environment.land",
+   "hazards"
+  ],
+  "plain": "The bare ground of Puerto Rico, without trees or buildings, drawn with light and shade so its shape can be seen, from the USGS lidar flights of 2023 to 2025.",
+  "definition": "relief.pmtiles holds pictures of the shaded relief of Puerto Rico, Vieques, Culebra, Mona and the smaller islands that the lidar covers, made from the USGS 1-meter lidar elevation model of the bare ground. Each dot of the closest pictures is about 4.5 m of ground. The value of a dot is how much light its slope gets, not its height.",
+  "unit": "shade of gray (picture)",
+  "value_type": "geometry",
+  "geography": "Puerto Rico, Vieques, Culebra and Mona",
+  "coverage": {
+   "timeline": "snapshot",
+   "frequency": "Lidar flown from December 2023 to March 2025. Rebuilt by hand with relief.py when USGS publishes newer lidar."
+  },
+  "method": "relief.py takes the heights averaged to 4 m, puts them on the grid of the web map and computes the slope of each cell with Horn's method. The shade is the light that the slope gets from four directions 45 degrees high: half of it from the northwest, the rest from the west, north and southwest. Slopes under 30% are drawn stronger, up to 2.5 times, so that the plains are readable; at the island's zooms all heights are exaggerated.",
+  "sources": [
+   "usgs_3dep_1m"
+  ],
+  "source_detail": "USGS 3DEP 1-meter DEM, project PR_PuertoRicoUSVI_D24. Read 2026-12-24.",
+  "how_to_read": "Light areas face the light (northwest) and dark areas face away. Flat ground is middle gray. Round hollows in the north are sinkholes; thin parallel steps are farm terraces or mountain roads.",
+  "caveats": [
+   "It shows shape, not height: for heights use the Contour lines layer.",
+   "A program removed trees and buildings from the laser points. Under dense forest few pulses reach the ground, so the surface there is smoother than the real one.",
+   "Faint slopes are strengthened, so a ditch and a gully can look alike. Use the Slope layer to compare how steep places are.",
+   "It is not a survey: do not use it for the limits of a property."
+  ],
+  "see_also": [
+   "land.slope_layer",
+   "land.contours_layer",
+   "hazards.low_spots_layer"
+  ],
+  "where": {
+   "files": [
+    "relief.pmtiles:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Environment and climate, Shape of the ground (lidar)",
+     "href": "index.html#l=relief"
+    }
+   ]
+  },
+  "added": "2026-12-24"
+ }
+]
