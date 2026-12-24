@@ -10079,6 +10079,100 @@
    "review": [],
    "tier": "small",
    "note": "15 series for the 78 municipios and Puerto Rico (the key list ends with 72), 1 July of each year 2010-2025: people and share of residents under 5, 5-17, 18-24, 25-44, 45-64, 65 and over and 85 and over, and the median age (Puerto Rico's computed from five-year groups). 2010-2019 from Vintage 2020, 2020-2025 from Vintage 2025. Built by pep_age.py (roadmap DX-4, wanted row pop-estimates)."
+  },
+  {
+   "id": "surge_surface_png",
+   "file": "surge_surface.png",
+   "title": {
+    "en": "Storm surge image: depth of water by hurricane category, blocks of about 60 m (NOAA NHC, SLOSH)",
+    "es": "Imagen de la marejada ciclónica: profundidad del agua según la categoría del huracán, bloques de unos 60 m (NOAA NHC, SLOSH)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2018,
+    "last": 2018
+   },
+   "sources": [
+    "nhc_slosh"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The five maps of NOAA's National Hurricane Center (category 1 to 5, high tide, near worst case) in one indexed PNG on a longitude/latitude grid. A pixel's color is a code, not a color to look at: the depth class (0 dry, 1 up to 3 ft, 2 up to 6, 3 up to 9, 4 deeper) in category 1 + 8 x category 2 in red, 3 + 8 x 4 in green, 5 in blue. A block is wet when at least half of its 10 m cells are. Drawn by the Simulations page. Built by surge_surface.py; docs/simulations.md."
+  },
+  {
+   "id": "surge_surface",
+   "file": "surge_surface.json",
+   "title": {
+    "en": "Storm surge image: its corners, depth classes and flooded area by hurricane category",
+    "es": "Imagen de la marejada ciclónica: sus esquinas, sus clases de profundidad y el área inundada según la categoría del huracán"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2018,
+    "last": 2018
+   },
+   "sources": [
+    "nhc_slosh"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "The corners, size and code of surge_surface.png; the land that may flood in each category, in km2, in all and by depth class, measured on NOAA's own cells; and the municipios with residents in a surge area, with the box of their outline. Built by surge_surface.py; docs/simulations.md."
+  },
+  {
+   "id": "road_closures",
+   "file": "road_closures.json",
+   "title": {
+    "en": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate)",
+    "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado)"
+   },
+   "geography": {
+    "level": "block",
+    "key": null,
+    "boundary_year": 2020,
+    "ids_not_published": true
+   },
+   "domains": [
+    "infrastructure.mobility",
+    "hazards",
+    "health"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2020,
+    "last": 2025
+   },
+   "sources": [
+    "osm",
+    "fhwa_nbi",
+    "fema_nfhl",
+    "census_tiger"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Also the roads that cutoff.py closes in FEMA's 1% annual chance flood area, each by its first and last closed point, and what closing them all at once gives. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
   }
  ]
 }

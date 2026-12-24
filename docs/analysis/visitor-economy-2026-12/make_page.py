@@ -88,6 +88,14 @@ JS = [
     ("Day visitors from other regions", "Visitantes de un día desde otras regiones"),
     ("Not estimated: no source says how many visitors spend the day in one region and sleep in another", "Sin estimar: ninguna fuente dice cuántos visitantes pasan el día en una región y duermen en otra"),
     ("The model by lodging type, {r}, {y}", "El modelo por tipo de alojamiento, {r}, {y}"), ("The seven tourism regions and Puerto Rico, {y}", "Las siete regiones turísticas y Puerto Rico, {y}"), ("Region", "Región"),
+    # the East's two sets of figures
+    ("Official figures", "Cifras oficiales"), ("Estimate for comparing regions", "Estimado para comparar regiones"),
+    ("{v} without day visitors", "{v} sin los visitantes de un día"), ("{a} stay overnight and {b} come for the day", "{a} pasan la noche y {b} vienen por el día"),
+    ("For the East, use the East study.", "Para el Este, use el estudio del Este."),
+    ("It has the official figures for {y}: {spend} of visitor spending, {share} of the island's. The figures below are the estimate for comparing regions.", "Tiene las cifras oficiales de {y}: {spend} en gasto de los visitantes, el {share} del de la isla. Las cifras de abajo son el estimado para comparar regiones."),
+    ("See the two sets side by side", "Ver los dos grupos de cifras lado a lado"), ("The two sets of figures of the East, {y}", "Los dos grupos de cifras del Este, {y}"),
+    ("East study (official)", "Estudio del Este (oficial)"), ("Estimate by region", "Estimado por región"), ("Difference", "Diferencia"), ("not counted", "no se cuentan"),
+    ("Visitor spending by group", "Gasto de los visitantes por grupo"), ("In all", "En total"), ("The same share, without day visitors", "La misma parte, sin los visitantes de un día"), ("{v} points", "{v} puntos"),
     # 5 jobs
     ("Jobs supported, {y}", "Empleos sostenidos, {y}"), ("Workers supported, in all", "Trabajadores sostenidos, en total"), ("By visitor spending", "Por el gasto de los visitantes"),
     ("By residents' spending", "Por el gasto de los residentes"), ("earlier estimate (2024), under review", "estimado anterior (2024), en revisión"),
@@ -174,7 +182,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/urban_heat.css?v={ver("css/urban_heat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/visitor_economy.css?v=13">
+<link rel="stylesheet" href="css/visitor_economy.css?v=14">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v={max(int(ver("js/i18n.js")), I18N_V)}" data-page="visitoreconomy"></script>
@@ -199,7 +207,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="visitoreconomy"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#stay">{t("Where they stay", "Dónde se alojan")}</a><a href="#spend">{t("A day's spending", "El gasto de un día")}</a><a href="#regions">{t("By region", "Por región")}</a><a href="#jobs">{t("Jobs", "Empleos")}</a><a href="#air">{t("By air", "Por aire")}</a><a href="#lodging">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#gdp" hidden>{t("GDP and GNI", "PIB y PNB")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#stay">{t("Where they stay", "Dónde se alojan")}</a><a href="#spend">{t("A day's spending", "El gasto de un día")}</a><a href="#regions">{t("By region", "Por región")}</a><a href="#east">{t("East study", "Estudio del Este")}</a><a href="#jobs">{t("Jobs", "Empleos")}</a><a href="#air">{t("By air", "Por aire")}</a><a href="#lodging">{t("Places to stay", "Lugares para hospedarse")}</a><a href="#gdp" hidden>{t("GDP and GNI", "PIB y PNB")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -259,6 +267,8 @@ def build():
   <section class="block" id="regions">
     <h2><span class="ms-icon" aria-hidden="true">pin_drop</span>{t("4 · By tourism region", "4 · Por región turística")}</h2>
     <p class="pm-p">{t("Puerto Rico's figures, split among the seven tourism regions of the Puerto Rico Tourism Company. For each group of visitors, a region gets a part of the island's figure: its part of the endorsed rooms for hotel guests, its part of the non-endorsed rooms for guests of small inns and, until better data exist, a proxy for short-term rentals and for stays with family or friends. Select a region on the map or in the list to see its profile.", "Las cifras de Puerto Rico, repartidas entre las siete regiones turísticas de la Compañía de Turismo de Puerto Rico. Para cada grupo de visitantes, una región recibe una parte de la cifra de la isla: su parte de las habitaciones endosadas para los huéspedes de hotel, su parte de las habitaciones no endosadas para los huéspedes de hospederías pequeñas y, hasta que haya mejores datos, un indicador sustituto para los alquileres a corto plazo y para las estadías con familiares o amigos. Seleccione una región en el mapa o en la lista para ver su perfil.")}</p>
+    <p class="pm-p">{t("This section has two parts. The first compares the seven regions with one method, and its figures are estimates. The second is the East study, which has the official figures for the East.", "Esta sección tiene dos partes. La primera compara las siete regiones con un mismo método, y sus cifras son estimados. La segunda es el estudio del Este, que tiene las cifras oficiales del Este.")}</p>
+    <h3 class="ve-h3 vr-part">{t("The seven regions compared: estimates", "Comparación de las siete regiones: estimados")}</h3>
     <div class="pm-controls" id="vrStat" data-t="skip"></div>
     <div class="vr-top">
       <div class="card ve-card vr-map"><h3 id="vrMapTitle" data-t="skip"></h3><div id="vrMap" data-t="skip"></div><p class="vr-legend" id="vrLegend" data-t="skip"></p></div>
@@ -266,6 +276,7 @@ def build():
     </div>
     <h3 class="ve-h3 vr-h" id="vrTitle" data-t="skip" aria-live="polite"></h3>
     <p class="pm-small" id="vrMunis" data-t="skip"></p>
+    <div class="note vr-official" id="vrOfficial" data-t="skip" hidden></div>
     <div class="ve-tiles vr-tiles" id="vrTiles" data-t="skip"></div>
     <div class="note ve-cite" id="vrCite" data-t="skip"></div>
     <div class="card ve-card"><h3>{t("Who spends in the region", "Quiénes gastan en la región")}</h3><p class="pm-small">{t("Each group's part of the visitor spending in the region.", "La parte de cada grupo en el gasto de los visitantes en la región.")}</p><div id="vrSplit" data-t="skip"></div></div>
@@ -276,25 +287,29 @@ def build():
     <details class="hc-more"><summary>{t("See the seven regions side by side", "Ver las siete regiones una al lado de la otra")}</summary><div class="card pm-tablebox" id="vrAll" data-t="skip"></div></details>
     <div class="note caution"><b>{t("How to read the regions.", "Cómo leer las regiones.")}</b> {t("This is a first estimate. Every region uses the island's averages: the nights of a stay, the people in a room, the part of the guests who do not live in Puerto Rico and the spending per day of each group. So the average stay and the spending per day differ between regions only because each region has a different mix of groups. The seven regions add up to the figures of Puerto Rico.", "Este es un primer estimado. Todas las regiones usan los promedios de la isla: las noches de una estadía, las personas por habitación, la parte de los huéspedes que no viven en Puerto Rico y el gasto por día de cada grupo. Por eso la estadía promedio y el gasto por día cambian entre regiones solo porque cada región tiene una mezcla distinta de grupos. Las siete regiones suman las cifras de Puerto Rico.")}</div>
     <div class="note"><b>{t("What the regional figures still lack.", "Lo que todavía les falta a las cifras regionales.")}</b> {t("Room counts for 19 of the 109 non-endorsed places. Rental nights by municipio. Where visitors who stay with family or friends sleep. Visitors who spend the day in one region and sleep in another. The length of stay, the room rates and the part of non-resident guests of each region. Cruise passengers by port. When one of these arrives, it fills a gap or replaces a proxy or an island average, and the figures of every region change.", "El conteo de habitaciones de 19 de las 109 hospederías no endosadas. Las noches de alquiler por municipio. Dónde duermen los visitantes que se quedan con familiares o amigos. Los visitantes que pasan el día en una región y duermen en otra. La duración de la estadía, las tarifas de habitación y la parte de huéspedes no residentes de cada región. Los pasajeros de crucero por puerto. Cuando llegue uno de estos datos, llenará un vacío o reemplazará un indicador sustituto o un promedio de la isla, y cambiarán las cifras de todas las regiones.")}</div>
-    <details class="hc-more vr-east" id="east"><summary>{t("The East study: the East with its own inputs", "El estudio del Este: el Este con sus propios insumos")}</summary>
+    <div class="vr-east" id="east"><h3 class="ve-h3 vr-part">{t("The East study: the official figures for the East", "El estudio del Este: las cifras oficiales del Este")}</h3>
       <p class="pm-p">{t("FPR's official figures for the East come from this separate study of its 15 municipios, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.", "Las cifras oficiales de FPR para el Este salen de este estudio aparte de sus 15 municipios, que son los mismos de la región turística Porta del Mar. Tiene sus propios insumos: la parte del Este en las habitaciones y en los alquileres a corto plazo, estadías de hotel más cortas, y visitantes que llegan por el día y duermen en otra parte de la isla.")}</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
       <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
       <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
+      <h3 class="ve-h3 vr-h" id="vrTwoTitle" data-t="skip"></h3>
+      <div class="card pm-tablebox" id="vrTwo" data-t="skip"></div>
+      <div class="note"><b>{t("Why the two sets differ.", "Por qué los dos grupos de cifras son distintos.")}</b> {t("They use different methods, so neither is an error in the other. The study gives the East its own length of stay, its own part of non-resident guests and its own hotel rates, and it counts day visitors. The estimate divides the island's figures among the seven regions with the island's averages, so that the regions add up to Puerto Rico, and it has no day visitors. The totals can be close even when the groups are far apart, because differences in opposite directions cancel out.", "Usan métodos distintos, así que una cifra no es un error de la otra. El estudio le da al Este su propia duración de estadía, su propia parte de huéspedes no residentes y sus propias tarifas de hotel, y cuenta a los visitantes de un día. El estimado reparte las cifras de la isla entre las siete regiones con los promedios de la isla, para que las regiones sumen a Puerto Rico, y no tiene visitantes de un día. Los totales pueden ser parecidos aunque los grupos sean muy distintos, porque las diferencias en direcciones opuestas se cancelan.")}</div>
+      <div class="note"><b>{t("The East's share of the island.", "La parte del Este en la isla.")}</b> {t("The figures for Puerto Rico have no separate count of visitors who sleep in one region and spend the day in another. The study's share includes what they spend in the East, so the share without them is shown as well.", "Las cifras de Puerto Rico no cuentan aparte a los visitantes que duermen en una región y pasan el día en otra. La parte del estudio incluye lo que gastan en el Este, y por eso se muestra también la parte sin ellos.")}</div>
       <div class="ve-grid2">
         <div class="card ve-card"><h3>{t("Who spends in the East", "Quiénes gastan en el Este")}</h3><p class="pm-small">{t("Each group's part of the visitor spending in the East.", "La parte de cada grupo en el gasto de los visitantes en el Este.")}</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>{t("The East's part of the island, by group", "La parte del Este en la isla, por grupo")}</h3><p class="pm-small">{t("Of what each group spends in Puerto Rico, the part spent in the East.", "De lo que cada grupo gasta en Puerto Rico, la parte que se gasta en el Este.")}</p><div id="veRegShare" data-t="skip"></div></div>
       </div>
       <details class="hc-more"><summary>{t("See all the figures of the East", "Ver todas las cifras del Este")}</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
-      <div class="note caution"><b>{t("How to read the East.", "Cómo leer el Este.")}</b> {t("Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group.", "Los visitantes de un día cuentan en los visitantes y en el gasto del Este, pero no en sus noches. Las noches con familiares o amigos y el número de visitantes de un día se mantienen como estimados, no como medidas. El año más reciente ajusta el año anterior del Este según el cambio de la isla en cada grupo.")}</div>
+      <div class="note caution"><b>{t("How to read the East.", "Cómo leer el Este.")}</b> {t("Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group, except the hotel rates, which are the East's own, and the number of day visitors, which is a projection.", "Los visitantes de un día cuentan en los visitantes y en el gasto del Este, pero no en sus noches. Las noches con familiares o amigos y el número de visitantes de un día se mantienen como estimados, no como medidas. El año más reciente ajusta el año anterior del Este según el cambio de la isla en cada grupo, excepto las tarifas de hotel, que son las del Este, y el número de visitantes de un día, que es una proyección.")}</div>
       <p class="pm-small"><a href="profile.html?region=ersv">{t("Open the regional profile of the East: its 15 municipios", "Abrir el perfil regional del Este: sus 15 municipios")}</a></p>
-      <div class="note"><b>{t("Why the East has two sets of figures.", "Por qué el Este tiene dos grupos de cifras.")}</b> {t("The study has the official figures for the East. It gives the East its own length of stay and its own part of non-resident guests, and it counts day visitors. The estimate by region is for comparing regions: it uses the island's averages for every region, so that the regions add up to Puerto Rico, and has no day visitors. Visitor spending is close in the two. The number of visitors is not.", "El estudio tiene las cifras oficiales del Este. Le da al Este su propia duración de estadía y su propia parte de huéspedes no residentes, y cuenta a los visitantes de un día. El estimado por región sirve para comparar regiones: usa los promedios de la isla para todas las regiones, para que las regiones sumen a Puerto Rico, y no tiene visitantes de un día. El gasto de los visitantes es parecido en los dos. El número de visitantes no lo es.")}</div>
-    </details>
+    </div>
   </section>
 
   <section class="block" id="jobs">
     <h2><span class="ms-icon" aria-hidden="true">work</span>{t("5 · The jobs that spending supports", "5 · Los empleos que ese gasto sostiene")}</h2>
     <p class="pm-p">{t("Each thing visitors spend on is matched to an industry. The spending, divided by that industry's sales for each worker in Puerto Rico, gives the workers it supports. The count is of people on a payroll, full-time and part-time.", "Cada cosa en la que gastan los visitantes se asocia con una industria. El gasto, dividido entre las ventas por trabajador de esa industria en Puerto Rico, da los trabajadores que sostiene. Se cuentan las personas en nómina, a tiempo completo y a tiempo parcial.")}</p>
+    <div class="note"><b>{t("For Puerto Rico only.", "Solo para Puerto Rico.")}</b> {t("The model calculates the jobs from the island's visitor spending. It has no jobs figure for the East or for any other region, and the East study's day visitors are not part of the calculation.", "El modelo calcula los empleos con el gasto de los visitantes de toda la isla. No tiene una cifra de empleos del Este ni de otra región, y los visitantes de un día del estudio del Este no son parte del cálculo.")}</div>
     <h3 class="ve-h3" id="veJobsTitle" data-t="skip"></h3>
     <div class="ve-tiles" id="veJobTiles" data-t="skip"></div>
     <div class="card pm-tablebox" id="veJobs" data-t="skip"></div>
@@ -358,9 +373,9 @@ def build():
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=9"></script>
+<script src="js/visitor_economy.js?v=10"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=6"></script>
+<script src="js/visitor_regions.js?v=7"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

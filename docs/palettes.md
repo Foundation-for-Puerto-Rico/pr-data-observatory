@@ -10,7 +10,7 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 | `RAMPS.green` | `#E4EFB8 #C2D85E #A6BF33 #79901E #47560F` | the third shaded layer by default; any layer from the Colors menu | green 100, 300, 400, 600, 800 |
 | `RAMPS.gold` | `#FFE9A8 #FFD96E #FFC83C #FFA600 #B56D00` | the Colors menu | yellow 100, 200, 300, 500, 700 |
 | `RAMPS.red` | `#FFD0C9 #FFAB9F #FF8270 #E03220 #8C180D` | the Colors menu | red 100, 200, 300, 600, 800 |
-| `RAMPS.gray` | `#E6E6E6 #CCCCCC #B3B3B3 #8C8E8E #2A2E2E` | the Colors menu | the Pantone Cool Gray scale and the charcoal of the design system |
+| `RAMPS.gray` | `#CCCCCC #A6A6A6 #808282 #575B5B #2A2E2E` | the Colors menu | even steps of gray down to the charcoal of the design system; since December 2026 it starts darker so its lightest class is not taken for "no value" (finding 1) |
 | `RAMPS.teal` | `#D1EEEA #96D0D1 #5BA7B8 #3B7E9A #2A5674` | the Colors menu (since 25 Nov 2026) | not a brand color; a light-to-dark gradient in the manner of CARTO's sequential schemes |
 | `RAMPS.purple` | `#F3E0F7 #D4B5E8 #B28FD6 #8B6BBE #5B3F94` | the Colors menu | as above |
 | `RAMPS.sunset` | `#F3E79B #FAC484 #EB7F86 #B95E9A #5C53A5` | **the default since 19 Dec 2026** (`DEFAULT_RAMP`): the first shaded layer on the map and the Compare maps, and the fallback for a link with an unknown ramp; the next layers take blue, green, gold, red and gray in turn. Since 21 Dec 2026 also every sequential layer of `core/facilities.js` (tract, hexagon, ZIP and municipio layers such as home loans, businesses, CRECE, FEMA homes, public money, subbarrios, broadband gaps, and the school point measures); kinds, USGS shaking colors and the diverging school change keep their own | as above: yellow to purple, chosen as the default because it is the easiest to read (Francis) |
@@ -51,7 +51,7 @@ python docs/analysis/palettes-2026-10/colour_vision.py        # prints the table
 | ramp red | 9.9 | 8.0 | 8.2 | 9.9 | classes 2 and 3 |
 | ramp greenred | 16.7 | 8.7 | 8.3 | 11.8 | classes 4 and 5 |
 | ramp redgreen | 16.6 | 5.8 | 10.7 | 5.1 | classes 3 and 4 |
-| ramp gray | **1.5** | **1.5** | **1.5** | **1.5** | lightest class against the no-value gray |
+| ramp gray | 7.5 | 7.5 | 7.5 | 7.5 | lightest class against the no-value gray |
 | diverging | 20.0 | 16.2 | 19.5 | 24.2 | classes 3 and 4 |
 | diverging purple-orange | 23.0 | 21.7 | 15.8 | 17.1 | classes 4 and 5 |
 | bivariate grid | 10.9 | **3.5** | 7.7 | 11.5 | cells `[0][1]` and `[0][2]` |
@@ -62,7 +62,7 @@ Bold: under 5. The full list of pairs is in `colour_vision.json`.
 
 ## Findings, and what each would take to fix
 
-1. **The gray ramp's lightest class cannot be told from "no value" (1.5, for everyone).** `#E6E6E6` against `#EDEDED`. A municipality in the lowest gray class looks like one with no data. This is a plain-vision problem and the strongest finding. Options: start the gray ramp darker (for example `#D4D4D4`), or draw "no value" differently (white with a pattern, or a mid-gray outline) for every ramp. The other ramps keep at least 4.4 from the no-value gray.
+1. **The gray ramp (fixed in December 2026).** Its lightest class `#E6E6E6` was 1.5 from the no-value gray `#EDEDED`, so a municipality in the lowest class looked like one with no data. The ramp now starts at `#CCCCCC` (7.5 from no value) and runs in even steps to the charcoal (`#A6A6A6 #808282 #575B5B #2A2E2E`, neighbors 10.2 to 15.4 apart, where they used to run from 6.0 to 34.8). Grays measure the same for every kind of color vision. The other ramps keep at least 4.4 from the no-value gray.
 2. **Bivariate grid under protanopia (3.5 to 4.6 in three pairs).** The steps along the first layer's axis run together in the left and middle columns when red is missing, so the cell color no longer says "low" or "medium" for that layer. The legend names the limits of each axis, writes each color's group in words with its count of municipalities, and a color can be chosen to light its municipalities on the map (decision 123), but the colors alone are weak. Option: a bivariate scheme designed for color-vision deficiency (blue and orange rather than teal and purple), tested with the same script.
 3. **Symbols: red and the olive green look alike under protanopia (3.4).** `#B82415` and `#47560F`. Only if two layers of symbols use exactly those two colors, which the default order (red, blue, gold, green) avoids until a fourth symbol layer. Option: swap the fourth default, or show the layer name beside the symbol.
 4. **Lines (fixed in December 2026).** The old list had green `#79901E` and amber `#B56D00` at 2.9 apart under deuteranopia. The new list was picked from the site's ramps by testing every set of eight colors with at least 3:1 contrast on white: its closest pair is now 6.1 (red and dark red under protanopia), and every color is at least 10 from the Puerto Rico blue `#205D7B` and the comparison gray `#6B7177` that share a chart with them. No set of eight with that contrast keeps every pair at 10, so the chart module still dashes series four to eight and names each line. The dark theme's lighter steps (`css/charts.css`) keep their closest pair at 6.8 (the old ones: 3.2); the purple is the closest to the dark theme's Puerto Rico blue (5.1, under tritanopia).
