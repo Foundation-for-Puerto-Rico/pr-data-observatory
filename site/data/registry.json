@@ -1,7 +1,7 @@
 {
  "built": "2026-12-24",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 198816410,
+ "total_bytes": 198816497,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 291,
-  "bytes": 198816410,
+  "bytes": 198816497,
   "records": 12046636,
   "fields": 3684,
   "values": 17167949,
@@ -630,7 +630,7 @@
   {
    "date": "2026-12-24",
    "files": 291,
-   "bytes": 198816410,
+   "bytes": 198816497,
    "records": 12046636,
    "fields": 3684,
    "values": 17167949,
@@ -1954,7 +1954,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38929,
-   "gzip_bytes": 11577,
+   "gzip_bytes": 11580,
    "loaded_by": [
     {
      "route": "map",
@@ -1989,7 +1989,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-24",
-   "versions": 582,
+   "versions": 584,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3091,8 +3091,8 @@
   {
    "file": "data_standards.json",
    "title": "Data standards: the twelve standards and how many files meet each",
-   "bytes": 22109,
-   "gzip_bytes": 6843,
+   "bytes": 22196,
+   "gzip_bytes": 6861,
    "loaded_by": [
     {
      "route": "governance",
@@ -3117,8 +3117,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-23",
-   "versions": 49,
+   "last_updated": "2026-12-24",
+   "versions": 50,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -4913,7 +4913,7 @@
    "file": "facility_exposure_series.json",
    "title": "Public facilities, public school students and main roads inside FEMA's 1% flood area, NOAA's 3 ft sea level rise area and the USGS high landslide susceptibility classes, by municipio (overlaid from the observatory's layers)",
    "bytes": 24676,
-   "gzip_bytes": 4776,
+   "gzip_bytes": 4774,
    "loaded_by": [
     {
      "route": "compare",
@@ -4935,15 +4935,15 @@
     2026,
     2026
    ],
-   "built": "2026-12-16",
+   "built": "2026-12-24",
    "kind": "data",
    "records": 79,
    "fields": 17,
    "values": 1333,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 7,
+   "last_updated": "2026-12-24",
+   "versions": 8,
    "documented_by": 17,
    "review": {
     "status": "unstated",
@@ -4967,7 +4967,7 @@
    "file": "facility_hazards.json",
    "title": "Hazard flags of the facility points (for their pop-ups)",
    "bytes": 3256,
-   "gzip_bytes": 1344,
+   "gzip_bytes": 1345,
    "loaded_by": [],
    "title_es": "Marcas de riesgo de los puntos de instalaciones (para sus ventanas emergentes)",
    "domains": [
@@ -4978,15 +4978,15 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-16",
+   "built": "2026-12-24",
    "kind": "data",
    "records": 102,
    "fields": 3,
    "values": 306,
    "vertices": null,
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-17",
-   "versions": 2,
+   "last_updated": "2026-12-24",
+   "versions": 3,
    "documented_by": 1,
    "review": {
     "status": "unstated",
