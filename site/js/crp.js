@@ -8,12 +8,20 @@
   const key = c => c.geoid + ':' + c.comunidad;
   // Scanned originals on PRDOH's WCRP page. No inferred actions enter the catalog.
   const scans = new Map([
-    ['72113:Bélgica','Belgica'],
-    ['72113:Centro Urbano de Ponce','Ponce'],
-    ['72125:Centro Urbano de San Germán','SanGerman']
-  ]);
-  const scannedPlan = c=>scans.has(key(c)) ?
-    'https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_'+scans.get(key(c))+'_v1.pdf' : '';
+  [
+    "72113:Bélgica",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Belgica_v1.pdf"
+  ],
+  [
+    "72113:Centro Urbano de Ponce",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Ponce_v1.pdf"
+  ],
+  [
+    "72125:Centro Urbano de San Germán",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_SanGerman_v1.pdf"
+  ]
+]);
+  const scannedPlan = c=>scans.get(key(c)) || "";
   // Page guide to the three scanned PDFs only. Labels are editorial summaries.
   // Keep these out of plan_items, action counts, cost scenarios and exports.
   const scanPages = {
@@ -81,7 +89,7 @@
     ]
   };
   function readingGuide(c) {
-    const pages=scanPages[scans.get(key(c))];
+    const pages=scanPages[scannedPlan(c).split('_').at(-2)];
     const label=t('Guía de lectura del PDF','PDF reading guide');
     find('crpProfile').insertAdjacentHTML('beforeend',`<h4>${label} · ${pages.length}</h4>
       <p><a target="_blank" rel="noopener" href="${scannedPlan(c)}">${t('Plan escaneado de Vivienda','Scanned PRDOH plan')} (PDF) ↗</a></p>

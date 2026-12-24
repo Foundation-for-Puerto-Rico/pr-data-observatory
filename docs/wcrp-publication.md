@@ -1,0 +1,13 @@
+# WCRP publication and investment review
+
+Only CRPs explicitly listed as approved by Vivienda on https://recuperacion.pr.gov/wcrp/ qualify. A filename, a map status, an internal implementation sheet or a plan posted elsewhere cannot establish approval. Community geography and ACS data can exist without a CRP.
+
+Run `python crp_publication.py --live` before admitting a new plan or using the action register for a new investment analysis. The live check reads the approved section only. It rejects missing entries and network failures and lists additions without importing them. The manifest at `plans_src/prdoh_public.json` binds each PDF to a community, municipio GEOID, SHA-256 and either indexed or guide status. Check the actual PDF, page references, data rights and community identity before proposing a manifest change. File content hashes are checked on extraction and verification. The directory audit checks links, not the bytes behind those links.
+
+Local builds use the reviewed manifest without internet. The required PR checks and deployment check consult the live directory for CRP changes. A scheduled job also checks daily after the workflow reaches main. A failed scheduled check reports an issue in Actions, without unpublishing a prior release. Investigate network failures separately from removed documents. If a PDF is removed, withhold it from new analysis and remove its register entry, citations and guides until a newly approved version is verified.
+
+## OpenFEMA pilot
+
+Run `python tools/plans/investment_pilot.py` with network access. It rechecks publication, then reads Puerto Rico Public Assistance worksheets. It writes pilot.csv, leads.csv and projects.csv in cache/investment. Project amounts appear once per disaster and worksheet number. No amount is assigned to an action. The project table contains all federal obligations on those worksheets, not disbursements.
+
+This first screen looks for bridges, piers, drainage and historic buildings in the five pilot plans. A matching community name, municipality and topic only qualify a record for scope review. Statewide projects naming the community and imprecise sector matches stay in a separate location review category. Historic buildings in Yauco require the specific address. A planning activity, survey or advocacy committee and a construction project may concern the same asset without having the same scope. Check geography, chronology, project scope and documentary evidence with the implementing entity before linking funding. An empty result is inconclusive. Never add COR3 or other representations of the same award to OpenFEMA amounts.
