@@ -50,6 +50,28 @@ class Filters(unittest.TestCase):
         self.assertEqual(sea, 1)
 
 
+class Months(unittest.TestCase):
+    def test_counts_by_month_and_municipio(self):
+        B = FakeBarrios()
+        B.mids, B.names = ["72001", "72003"], ["A", "B"]
+        row = lambda lon, day, **k: {"longitude": lon, "latitude": "0.5", "acq_date": day, "type": "0", "confidence": "n", **k}   # noqa: E731
+        rs = [row("0.5", "2024-03-01"), row("0.6", "2024-03-09"), row("1.5", "2024-03-02"), row("1.5", "2024-11-02"), row("0.5", "2024-03-01", confidence="l"), row("2.5", "2024-03-01")]
+        with mock.patch.object(fires, "complete_years", return_value={2024: rs}):
+            d = fires.months(B=B)
+        self.assertEqual(d["rows"], [[2024, 3, 0, 2], [2024, 3, 1, 1], [2024, 11, 1, 1]])
+
+    def test_the_months_add_up_to_the_published_years(self):
+        m = json.loads((DATA / "fires_monthly.json").read_text(encoding="utf-8"))
+        s = json.loads((DATA / "fires_series.json").read_text(encoding="utf-8"))
+        self.assertEqual((m["years"], m["geo"]["ids"]), (s["years"], s["geo"]["ids"][:-1]))
+        years = next(v for v in s["vars"] if v["key"] == "fire_n")["years"]
+        got = {y: [0] * 78 for y in years}
+        for y, mo, i, n in m["rows"]:
+            self.assertTrue(1 <= mo <= 12 and n > 0)
+            got[str(y)][i] += n
+        self.assertEqual(got, {y: v[:-1] for y, v in years.items()})
+
+
 class Last12(unittest.TestCase):
     def test_without_key_or_cache_it_is_skipped(self):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(fires, "CACHE", Path(d)), mock.patch.dict(os.environ, {fires.KEY_VAR: ""}):

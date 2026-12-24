@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. Built 2026-12-23.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month. Built 2026-12-23 and 24.
 
 ## Rules for every simulation
 
@@ -74,6 +74,21 @@ Four cases are few, and the model was too optimistic in one: a road on the map m
 **Still missing (rule 2):** the review of a specialist in roads or emergency management. Until then the page stays in review and says so.
 
 **Rebuild.** `python road_closures.py` after any new `roads.bin`, `flood.geojson`, `bridges.geojson` or `gazetteer.json`. The file holds the hash of its `roads.bin`; a test fails when they differ.
+
+## 3. Satellite fire detections, month by month
+
+**Real records, not a simulation**, and the page says so. A fire spread model was tested in December 2026 on seven mapped fires and was not accurate enough to publish: it overlapped the real burned areas by 35%, and a plain circle by 33%.
+
+| File | What it does |
+|---|---|
+| `fires.py` | Writes `site/data/fires_monthly.json` with `fires_series.json`; `--months` writes it alone, without a key. The detections of the complete years (2019 to 2025) by month and municipio. |
+| `site/js/fires_page.js` | The map, the month control, the year menu, the chart and the table. The address keeps the month and the year (`#fm=<1-12>&fy=<year>`). |
+
+The data and the municipio outlines load when the section comes near. The map colors whole municipios and never draws a point, because a 375 m pixel can hold a house (`docs/fires.md`). The color classes are the same for all the years together and for one year, so a single year looks lighter.
+
+**The check.** The twelve months add up to the yearly count of `fires_series.json` in each of the 78 municipios and seven years (`tests/test_fires.py`).
+
+**Refresh.** The refresh unit `fires` rebuilds both files. A new year enters when NASA publishes its complete file.
 
 ## Adding a simulation
 

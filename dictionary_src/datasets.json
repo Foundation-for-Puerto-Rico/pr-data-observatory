@@ -10173,6 +10173,39 @@
    "published": "2026-12",
    "review": [],
    "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Also the roads that cutoff.py closes in FEMA's 1% annual chance flood area, each by its first and last closed point, and what closing them all at once gives. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
+  },
+  {
+   "id": "fires_monthly",
+   "file": "fires_monthly.json",
+   "title": {
+    "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+    "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2019,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "nasa_firms",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "For the third section of the Simulations page. The detections of fire_n (fires_series.json) by month: one row for each year, month and municipio with any, [year, month, position in geo.ids, detections]; a row not listed is zero. Complete years only. No point is published. Built by fires.py (python fires.py --months needs no key); docs/fires.md, docs/simulations.md."
   }
  ]
 }

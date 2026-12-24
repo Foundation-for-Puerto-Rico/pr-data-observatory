@@ -3766,6 +3766,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fires_monthly",
+     "@type": "dcat:Dataset",
+     "identifier": "fires_monthly",
+     "title": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+     },
+     "description": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20). 581 records and 4 fields.",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20). 581 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-24",
+     "modified": "2026-12-24",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nasa_firms",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/fires_monthly.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10027,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fires_series",
      "@type": "dcat:Dataset",
      "identifier": "fires_series",
