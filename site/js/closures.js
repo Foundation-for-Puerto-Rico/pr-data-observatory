@@ -48,7 +48,7 @@
 
     // the flood case: each flooded road, closed at the first and at the last flooded point
     const wet = new Map(), F = D.flood;
-    for (let i = 0, e = 0; i < F.from.length; i++) { e += F.edge_step[i]; wet.set(e, [F.from[i] / 10000, F.to[i] / 10000]); }
+    for (let i = 0, e = 0; i < F.from.length; i++) { e += F.edge_step[i]; wet.set(e, [F.from[i] / 5000, F.to[i] / 5000]); }
 
     /** Seconds from a point of road e to its two ends, Infinity for an end behind a closed point. */
     function ends(e, a, shut) {

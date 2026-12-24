@@ -59,7 +59,7 @@ class Model(unittest.TestCase):
     def test_flood_block(self):
         flood = {1: [40.0, 60.0], 4: [0.0, 5000.0]}   # road 1 closed in its middle and the detour closed whole: blocks 1, 2 and 3 are cut off, none on a closed stretch
         d = C.flood_block(self.net, flood)
-        self.assertEqual((d["edge_step"], d["from"], d["to"]), ([1, 3], [4000, 0], [6000, 10000]))
+        self.assertEqual((d["edge_step"], d["from"], d["to"]), ([1, 3], [2000, 0], [3000, 5000]))
         self.assertEqual((d["result"]["cut"], d["result"]["own_street"]), (90, 0))
         self.assertEqual(C.flood_block(self.net, {5: [0.0, 100.0]})["result"]["own_street"], 40)
 

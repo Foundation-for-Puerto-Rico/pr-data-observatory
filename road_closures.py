@@ -213,8 +213,8 @@ def flooded(R, flood_fc, bridges_fc):
 
 
 def flood_block(N, flood):
-    """The flood case as published: the closed roads (steps between their numbers, and the shares, in ten-thousandths, of its two closed points) and its result."""
-    at = lambda e, m: round(10000 * m / N.len[e]) if N.len[e] else 0   # noqa: E731  finer than a block's share, so that the two seldom tie
+    """The flood case as published: the closed roads (steps between their numbers, and the shares, in steps of 1/5000, of its two closed points) and its result."""
+    at = lambda e, m: round(5000 * m / N.len[e]) if N.len[e] else 0   # noqa: E731  finer than a block's share, so that the two seldom tie; at most 5000, because the data standards read 9999 as "missing"
     r, edges = N.effect(flood), sorted(flood)
     own = sum(p for k, p in r["who"].items() if not N.ends(N.blocks[k][1], flood))
     return {"edge_step": [b - a for a, b in zip([0] + edges, edges)], "from": [at(e, flood[e][0]) for e in edges], "to": [at(e, flood[e][1]) for e in edges],
