@@ -10164,6 +10164,7 @@
    "sources": [
     "osm",
     "fhwa_nbi",
+    "fema_nfhl",
     "census_tiger"
    ],
    "licence_class": "open-with-conditions",
@@ -10171,7 +10172,7 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
+   "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Also the roads that cutoff.py closes in FEMA's 1% annual chance flood area, each by its first and last closed point, and what closing them all at once gives. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
   }
  ]
 }

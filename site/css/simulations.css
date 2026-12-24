@@ -33,3 +33,4 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 .rx-events { display:grid; gap:8px; padding-left:22px; margin:0 0 12px; } .rx-events li { padding:4px 8px; border-radius:6px; }
 .rx-events .rx-on { background:color-mix(in srgb, #FFA600 18%, transparent); }
 #rxTable caption, #rxCut caption, #rxLate caption { text-align:left; padding:8px 10px; }
+#rxFlood[aria-pressed="true"] { background:#205D7B; border-color:#205D7B; color:#fff; }

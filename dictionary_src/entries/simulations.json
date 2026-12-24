@@ -85,7 +85,7 @@
   "group": "Road closures (estimate)",
   "kind": "layer",
   "plain": "What the Simulations page needs to close any road or bridge and count the residents left with no open road to a hospital, or with a drive to one at least 5 minutes longer.",
-  "definition": "For each 2020 Census block with residents, its nearest road joined to the network and its fastest drive to any hospital in OpenStreetMap, with every road open and with the chosen ones closed at one point. A block with no open road to a hospital is cut off; one whose drive grows 5 minutes or more is delayed. The file also lists the ten bridges whose closure, alone, cuts off the most residents and the ten that delay the most.",
+  "definition": "For each 2020 Census block with residents, its nearest road joined to the network and its fastest drive to any hospital in OpenStreetMap, with every road open and with the chosen ones closed at one point. A block with no open road to a hospital is cut off; one whose drive grows 5 minutes or more is delayed. The file also lists the ten bridges whose closure, alone, cuts off the most residents and the ten that delay the most. The flood button closes every road in FEMA's 1% annual chance flood area at once, by the rules of the published estimate of residents cut off by floods.",
   "unit": "residents, and minutes of driving",
   "value_type": "level",
   "geography": "2020 Census blocks on the main island; results by barrio",
@@ -99,16 +99,18 @@
   "sources": [
    "osm",
    "fhwa_nbi",
+   "fema_nfhl",
    "census_tiger"
   ],
-  "source_detail": "OpenStreetMap roads and hospitals; National Bridge Inventory 2025; 2020 Census blocks",
+  "source_detail": "OpenStreetMap roads and hospitals; National Bridge Inventory 2025; FEMA National Flood Hazard Layer; 2020 Census blocks",
   "how_to_read": "Read it as who depends on a road, not as how likely the road is to close. Compare places by the size of the change, not by the exact minute.",
   "caveats": [
    "An estimate by the observatory, not yet reviewed by a specialist. It matched the news in three of four real bridge closures and was too optimistic in the fourth (Antigua, Arroyo).",
    "It leaves out traffic, the state of the roads, landslides and one-way rules.",
    "It does not check that a hospital is open or has an emergency room.",
    "OpenStreetMap may lack a road, or show one that is not passable.",
-   "Vieques and Culebra are left out: no road joins them to a hospital."
+   "Vieques and Culebra are left out: no road joins them to a hospital.",
+   "The flood case is a worst case: the 1% flood everywhere at once. Expressways and sound bridges stay open."
   ],
   "see_also": [
    "cutoff.cut_flood_pct"

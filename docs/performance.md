@@ -447,3 +447,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Crops by agricultural region (2026-12-22).** The new Knowledge Area item in `js/core/knowledge.js` takes the Explore page's scripts to 40.1 KB and the Substance use page's to 48.1 KB, so their budgets go from 40 to 41 KB and from 48 to 49 KB.
 
 **Road closures simulation (2026-12-23).** The new file `road_closures.json` and its weights take the catalog the map reads first to 38,929 bytes, 17 over its 38 KB budget, which is now 40 KB. The simulation loads nothing until a visitor opens it.
+
+**Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.

@@ -7959,8 +7959,8 @@
       "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado)"
      },
      "description": {
-      "en": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate). 36,487 records and 18 fields.",
-      "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado). 36,487 registros y 18 campos."
+      "en": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate). 59,965 records and 25 fields.",
+      "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado). 59,965 registros y 25 campos."
      },
      "keyword": {
       "en": [
@@ -7976,7 +7976,7 @@
      },
      "issued": "2026-12-23",
      "modified": "2026-12-23",
-     "version": "1",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7984,6 +7984,7 @@
      "wasDerivedFrom": [
       "https://observatory.foundationpr.org/dictionary.html#src-osm",
       "https://observatory.foundationpr.org/dictionary.html#src-fhwa_nbi",
+      "https://observatory.foundationpr.org/dictionary.html#src-fema_nfhl",
       "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
      ],
      "distribution": [
@@ -7991,7 +7992,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/road_closures.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 513018,
+       "byteSize": 771794,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]

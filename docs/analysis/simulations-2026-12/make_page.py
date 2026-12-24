@@ -54,6 +54,10 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("The {n} most affected barrios of {all}", "Los {n} barrios más afectados de {all}"), ("Affected barrios", "Barrios afectados"), ("Barrio", "Barrio"), ("No open road", "Sin carretera abierta"),
     ("{n} minutes more", "{n} minutos más"), ("Longest added drive", "Mayor aumento en el viaje"), ("no open road to a hospital", "sin una carretera abierta a un hospital"),
     ("at least 15 minutes more", "al menos 15 minutos más"), ("5 to 15 minutes more", "de 5 a 15 minutos más"), ("closed road", "carretera cerrada"), ("hospital", "hospital"),
+    ("{n} stretches of road in the flood area", "{n} tramos de carretera en el área inundable"), ("Open the flooded roads again", "Volver a abrir las carreteras inundables"),
+    ("road in the flood area, closed", "carretera en el área inundable, cerrada"),
+    ("{own} of the residents with no open road live on a street that floods. The other {dry} live on a dry street, but every road from it to a hospital floods somewhere.",
+     "{own} de los residentes sin una carretera abierta viven en una calle que se inunda. Los otros {dry} viven en una calle seca, pero toda ruta a un hospital se inunda en algún punto."),
     ("Bridge", "Puente"), ("Most affected barrio", "Barrio más afectado"),
     ("Bridges that are the only way out for the most residents", "Puentes que son la única salida para más residentes"),
     ("Bridges whose closure lengthens the drive of the most residents by {n} minutes or more", "Puentes cuyo cierre alarga {n} minutos o más el viaje de más residentes"),
@@ -172,7 +176,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">block</span>{t("2 · Close a road or a bridge", "2 · Cierre una carretera o un puente")}</h2>
     <p class="su-label">{t("An estimate, not live traffic", "Un estimado, no es el tránsito en vivo")}</p>
     <p class="pm-p">{t("Close any road in Puerto Rico and see who is left with no open road to a hospital, or with a longer drive to one.", "Cierre cualquier carretera de Puerto Rico y vea quiénes se quedan sin una carretera abierta a un hospital, o con un viaje más largo para llegar a uno.")}</p>
-    <button type="button" class="pm-btn" id="rxOpen">{t("Open the road map (loads 3.6 MB)", "Abrir el mapa de carreteras (carga 3.6 MB)")}</button>
+    <button type="button" class="pm-btn" id="rxOpen">{t("Open the road map (loads 3.8 MB)", "Abrir el mapa de carreteras (carga 3.8 MB)")}</button>
     <p class="pm-small" id="rxStatus" role="status" data-t="skip" hidden></p>
     <div id="rxBody" hidden>
       <div id="rxPlayer" data-t="skip"></div>
@@ -180,15 +184,18 @@ def build():
         <div>
           <div id="rxMap" role="region" aria-label="{t("Map to close roads", "Mapa para cerrar carreteras")}"></div>
           <p class="su-legend" id="rxLegend" data-t="skip"></p>
+          <button type="button" class="pm-btn" id="rxFlood" aria-pressed="false">{t("Close all roads that can flood", "Cerrar todas las carreteras inundables")}</button>
           <button type="button" class="pm-btn" id="rxClear">{t("Open every road again", "Volver a abrir todas las carreteras")}</button>
         </div>
         <div>
           <h3>{t("Closed now", "Cerradas ahora")}</h3>
           <ul class="rx-closed" id="rxClosed" data-t="skip"></ul>
           <div class="su-figs" id="rxFigures" data-t="skip" aria-live="polite"></div>
+          <p class="pm-small" id="rxFloodNote" data-t="skip" hidden></p>
         </div>
       </div>
       <div class="note"><b>{t("How to use the map.", "Cómo usar el mapa.")}</b> {t("Zoom in and select a road to close it at that point. You can close up to 10. Each dot is a census block whose residents are affected, not a house.", "Acerque el mapa y seleccione una carretera para cerrarla en ese punto. Puede cerrar hasta 10. Cada punto es un bloque censal con residentes afectados, no una casa.")}</div>
+      <div class="note"><b>{t("The flood button.", "El botón de inundación.")}</b> {t("It closes, all at once, every road in the area that FEMA maps as having a 1% chance of flooding each year. Expressways and bridges in good or fair condition stay open. It is a worst case: in a real storm only some rivers rise, and the water stays for a few hours.", "Cierra a la vez todas las carreteras del área que, según FEMA, tiene un 1% de probabilidad de inundarse cada año. Las autopistas y los puentes en condición buena o aceptable siguen abiertos. Es el peor caso: en una tormenta real solo crecen algunos ríos y el agua se queda unas horas.")}</div>
       <div class="card pm-tablebox" id="rxTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Affected barrios", "Barrios afectados")}"></div>
       <h3>{t("Bridges that matter most", "Los puentes que más importan")}</h3>
       <p class="pm-p">{t(f"Each bridge was closed alone, one at a time. The list says who depends on a bridge, not how likely it is to fail. {tested} of the {total} bridges of the federal inventory were tested. For {unclear} the inventory does not make clear which road the bridge carries.", f"Cada puente se cerró solo, uno a la vez. La lista dice quién depende de un puente, no qué probabilidad tiene de fallar. Se probaron {tested} de los {total} puentes del inventario federal. En {unclear}, el inventario no deja claro a qué carretera pertenece el puente.")}</p>
@@ -221,8 +228,9 @@ def build():
     <div class="note"><b>{t("Residents and homes counted.", "Residentes y viviendas contados.")}</b> {t("US Census Bureau, 2020 Census blocks.", "Negociado del Censo de los Estados Unidos, bloques del Censo 2020.")}</div>
     <div class="note"><b>{t("Roads and hospitals.", "Carreteras y hospitales.")}</b> {t("OpenStreetMap contributors, Open Database License (ODbL) 1.0.", "Colaboradores de OpenStreetMap, licencia Open Database License (ODbL) 1.0.")}</div>
     <div class="note"><b>{t("Bridges.", "Puentes.")}</b> {t("Federal Highway Administration, National Bridge Inventory, 2025. US Government work.", "Administración Federal de Carreteras, Inventario Nacional de Puentes, 2025. Obra del Gobierno de los Estados Unidos.")}</div>
+    <div class="note"><b>{t("Flood area.", "Área inundable.")}</b> {t("FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.", "FEMA, National Flood Hazard Layer, área con 1% de probabilidad anual de inundación. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) and data/roads.bin (roads.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) y data/roads.bin (roads.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
@@ -234,8 +242,8 @@ def build():
 <script src="js/sim_player.js?v=1"></script>
 <script src="js/simulations_page.js?v=2"></script>
 <script src="js/roads.js?v={roads_v}"></script>
-<script src="js/closures.js?v=1"></script>
-<script src="js/closures_page.js?v=1"></script>
+<script src="js/closures.js?v=2"></script>
+<script src="js/closures_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

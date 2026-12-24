@@ -131,7 +131,7 @@
   function focus(id) { const m = M.municipios.find(x => x.geoid === id); if (m) { const [w, s, e, n] = m.box; map.fitBounds([[s, w], [n, e]], { animate: false }); } }
   // the address holds both simulations: each one changes only its own part (js/closures_page.js keeps x)
   function write() {
-    const x = new URLSearchParams(root.location.hash.slice(1)).get('x'), h = `c=${S.c}` + (S.m ? `&m=${S.m}` : '') + (x ? `&x=${x}` : '');
+    const q = new URLSearchParams(root.location.hash.slice(1)), x = q.get('x'), h = `c=${S.c}` + (S.m ? `&m=${S.m}` : '') + (x ? `&x=${x}` : '') + (q.get('f') === '1' ? '&f=1' : '');
     if (root.location.hash.slice(1) !== h) root.history.replaceState(null, '', '#' + h);
   }
 

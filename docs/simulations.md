@@ -41,9 +41,20 @@ The residents and homes are those of `exposure_municipio.json`. The block drawin
 |---|---|
 | `road_closures.py` | Writes `site/data/road_closures.json`: where each 2020 Census block and each hospital joins the road graph, and the result of closing each bridge of the National Bridge Inventory alone. `--check` rebuilds and compares. About half a minute. |
 | `site/js/closures.js` | The same model in the browser. One closure takes about 60 ms. |
-| `site/js/closures_page.js` | The map, the lists and the address (`#x=<lng>,<lat>;…`). |
+| `site/js/closures_page.js` | The map, the lists, the flood button and the address (`#x=<lng>,<lat>;…&f=1`). |
 
 **How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 73 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
+
+**The flood button.** It closes at once the 23,477 stretches of road that `cutoff.py` closes in FEMA's 1% annual chance flood area, by the same rules: expressways and the spans of sound bridges stay open. The file holds the first and the last closed point of each one, because no one can pass either.
+
+| Result | This model | Published (`cutoff_series.json`) |
+|---|---|---|
+| Residents with no open road to a hospital | 531,988 (16.2%) | 532,031 (16.2%) |
+| of them, on a street that floods | 257,286 | 255,628 |
+| of them, on a dry street | 274,702 | 276,403 |
+| Residents with a drive 5 minutes or more longer | 597,792 | not measured |
+
+The two agree because they use the same roads and the same rules. On the same census table, `cutoff.py` gives exactly the figures of this model: the small differences come from block points that the Census has moved since November. This shows that the program is right, not that the model matches a real flood. It is a worst case, with the 1% flood everywhere at once.
 
 **Nothing loads until the visitor opens it.** The road graph is 3.4 MB compressed, so it is under "on first use" in the page's budget.
 
@@ -62,7 +73,7 @@ Four cases are few, and the model was too optimistic in one: a road on the map m
 
 **Still missing (rule 2):** the review of a specialist in roads or emergency management. Until then the page stays in review and says so.
 
-**Rebuild.** `python road_closures.py` after any new `roads.bin`, `bridges.geojson` or `gazetteer.json`. The file holds the hash of its `roads.bin`; a test fails when they differ.
+**Rebuild.** `python road_closures.py` after any new `roads.bin`, `flood.geojson`, `bridges.geojson` or `gazetteer.json`. The file holds the hash of its `roads.bin`; a test fails when they differ.
 
 ## Adding a simulation
 

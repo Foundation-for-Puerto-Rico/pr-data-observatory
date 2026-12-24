@@ -56,6 +56,14 @@ class Model(unittest.TestCase):
                     self.assertAlmostEqual(part.get(k, self.net.base[k]), self.net.drive(s, secs.__getitem__, closed), msg=f"{closed} {k}")
 
 
+    def test_flood_block(self):
+        flood = {1: [40.0, 60.0], 4: [0.0, 5000.0]}   # road 1 closed in its middle and the detour closed whole: blocks 1, 2 and 3 are cut off, none on a closed stretch
+        d = C.flood_block(self.net, flood)
+        self.assertEqual((d["edge_step"], d["from"], d["to"]), ([1, 3], [4000, 0], [6000, 10000]))
+        self.assertEqual((d["result"]["cut"], d["result"]["own_street"]), (90, 0))
+        self.assertEqual(C.flood_block(self.net, {5: [0.0, 100.0]})["result"]["own_street"], 40)
+
+
 class Names(unittest.TestCase):
     def test_road(self):
         self.assertEqual(C.road_name("Off PR 156 KM 56.4"), {"road": "PR-156", "km": 56.4, "off": True})
@@ -75,6 +83,10 @@ class Published(unittest.TestCase):
         n = {len(v) for v in d["people"].values()}
         self.assertEqual(len(n), 1)
         self.assertEqual(sum(d["people"]["residents"]), d["residents"])
+        self.assertEqual(len({len(d["flood"][k]) for k in ("edge_step", "from", "to")}), 1)
+        old = json.loads((DATA / "cutoff_series.json").read_text(encoding="utf-8"))["notes"]
+        self.assertEqual(d["residents"], old["residents_measured"])
+        self.assertAlmostEqual(d["flood"]["result"]["cut"], old["island"]["flood"]["residents"], delta=0.001 * old["island"]["flood"]["residents"], msg="the flood case is cutoff.py's: rebuild both")
         t = d["notes"]
         self.assertEqual(t["tested"] + t["ambiguous"] + t["no_road"], t["bridges"])
 

@@ -8,7 +8,7 @@ const SITE = path.join(__dirname, '..', 'site');
 const { Roads } = require(path.join(SITE, 'js', 'roads.js'));
 require(path.join(SITE, 'js', 'closures.js'));
 require(path.join(SITE, 'js', 'closures_page.js'));
-const { readClosed, writeClosed, color, bridgeName } = globalThis.ClosuresPage;
+const { readClosed, readFlood, writeClosed, color, bridgeName } = globalThis.ClosuresPage;
 const D = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'road_closures.json'), 'utf8'));
 const bin = fs.readFileSync(path.join(SITE, 'data', 'roads.bin'));
 const net = globalThis.Closures.create(new Roads(bin.buffer.slice(bin.byteOffset, bin.byteOffset + bin.length)), D);
@@ -51,6 +51,17 @@ test('both roadways of a divided road close together', () => {
   assert.strictEqual(net.at(b.at[0], b.at[1], 60).edges.length, 2);
 });
 
+test('the flood case gives the result of road_closures.py, and draws every closed road', () => {
+  const r = net.run([], true), f = D.flood.result;
+  for (const [a, b] of [[r.cut, f.cut], [r.own, f.own_street], [r.late, f.late]]) assert.ok(near(a, b, b * 0.005), `${a} in the browser, ${b} in the file`);   // positions are kept to a thousandth of each road
+  assert.ok(near(r.most, f.most_min, 0.5));
+  const lines = net.floodLines();
+  assert.strictEqual(lines.length, D.flood.from.length);
+  assert.ok(lines.every(l => l.length >= 2 && l.every(([lat, lng]) => lat > 17.5 && lat < 18.7 && lng > -68 && lng < -65)));
+  const c = D.bridges.find(b => b.id === D.listed.cut[0]), both = net.run([net.at(c.at[0], c.at[1], 60)], true);
+  assert.ok(both.cut >= r.cut);
+});
+
 test('a point far from any road closes nothing', () => assert.strictEqual(net.at(-66.5, 18.9, 100), null));
 
 test('the address keeps the closed roads beside the other simulation, and ignores anything else', () => {
@@ -59,6 +70,9 @@ test('the address keeps the closed roads beside the other simulation, and ignore
   assert.deepStrictEqual(readClosed('#' + h), [[-66.7, 18.3], [-66.1, 18.25]]);
   assert.deepStrictEqual(readClosed('#x=1,2;<b>;-66.1'), []);
   assert.strictEqual(writeClosed('#' + h, []), 'c=3&m=72061');
+  assert.strictEqual(writeClosed('#' + h, [], true), 'c=3&m=72061&f=1');
+  assert.ok(readFlood('#c=3&f=1') && !readFlood('#c=3&f=2'));
+  assert.strictEqual(writeClosed('#c=3&f=1', []), 'c=3');
 });
 
 test('colors follow the added minutes, and a bridge is named in both languages', () => {

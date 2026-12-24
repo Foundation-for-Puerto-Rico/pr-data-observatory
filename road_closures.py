@@ -19,6 +19,12 @@ The list: every highway bridge of the National Bridge Inventory (bridges.geojson
 carries (another road passes within AMBIGUOUS_M of it and does not meet it: an overpass). Bridges that give the same result (the two sides of an expressway, a
 bridge and its temporary one, two bridges in a row) are listed once. It says what depends on each bridge, not how likely it is to close.
 
+The flood case: every road stretch that cutoff.py closes in FEMA's 1% annual chance flood area, at once (expressways and the spans of sound bridges stay open).
+Of each flooded road only the first and the last closed point count, because no one can pass either: `flood` holds those two. cutoff.py asks only whether a road is
+open; here the drives that remain are timed too. On the same inputs the residents cut off are the same as cutoff.py's; the published
+cutoff_series.json can differ by a few dozen, because the Census moves some block points between downloads (a test allows 0.1%). That shows that the two programs
+agree. It is not a check against a real flood.
+
 EVENTS are bridges that a storm did close, with what the news said then: the check of the model (docs/simulations.md).
 """
 import argparse
@@ -195,6 +201,26 @@ def ambiguous(R, s, closed):
     return any(i not in closed and not ends & {int(R.eu[i]), int(R.ev[i])} and R._project(lon, lat, i)["dist"] <= AMBIGUOUS_M for i in around(R, lon, lat))
 
 
+def flooded(R, flood_fc, bridges_fc):
+    """{edge: [first, last]}: meters along each road that cutoff.py's flood case closes, from the start of its first closed stretch to the end of its last."""
+    import exposure
+    from shapely import STRtree, points
+    smp = cutoff.samples(R)
+    sfha, _ = exposure.flood_polygons(flood_fc)
+    inside = exposure.points_in_polygons(sfha, smp[0], smp[1], STRtree(points(smp[0], smp[1])))
+    shut = cutoff.flood_closures(R, smp, inside, cutoff.bridge_sets(R, bridges_fc)[0])
+    return {e: [max(0.0, min(at) - cutoff.HALF_STEP), min(R.cum[e][-1], max(at) + cutoff.HALF_STEP)] for e, at in sorted(shut.items())}
+
+
+def flood_block(N, flood):
+    """The flood case as published: the closed roads (steps between their numbers, and the shares, in ten-thousandths, of its two closed points) and its result."""
+    at = lambda e, m: round(10000 * m / N.len[e]) if N.len[e] else 0   # noqa: E731  finer than a block's share, so that the two seldom tie
+    r, edges = N.effect(flood), sorted(flood)
+    own = sum(p for k, p in r["who"].items() if not N.ends(N.blocks[k][1], flood))
+    return {"edge_step": [b - a for a, b in zip([0] + edges, edges)], "from": [at(e, flood[e][0]) for e in edges], "to": [at(e, flood[e][1]) for e in edges],
+            "result": {"cut": r["cut"], "own_street": own, "late": r["late"], "most_min": round(r["most"], 1)}}
+
+
 def road_name(raw):
     """{road, km, off} from the inventory's free text: "Off PR 156 KM 56.4" is a road beside PR-156 at km 56.4."""
     m = re.search(r"\bPR[ -]?(\d+)R?\b", raw)
@@ -215,7 +241,7 @@ def build(check=False):
         log("road_closures: the census block table is not in the cache (network.py writes it); nothing built")
         return 1 if check else 0
     import conditions
-    R, blocks, block_barrio, muni_ids, muni_names, barrio_ids, _, _, bridges, _ = cutoff.inputs()
+    R, blocks, block_barrio, muni_ids, muni_names, barrio_ids, _, flood_fc, bridges, _ = cutoff.inputs()
     g = json.loads((DATA / "gazetteer.json").read_text(encoding="utf-8"))
     kind = g["kinds"].index("hospital")
     hosp = [(x[0], x[2], x[1]) for x in g["items"] if x[3] == kind and conditions.named_hospital(x[0])]
@@ -264,8 +290,8 @@ def build(check=False):
     raw = (DATA / "roads.bin").read_bytes()
     out = {
         "as_of": date.today().isoformat()[:7],
-        "what": "Where residents (2020 Census blocks) and hospitals join the road graph (roads.bin), to close any road in the browser; and the bridges whose closure, alone, changes the most (estimate)",
-        "source_ids": ["osm", "fhwa_nbi", "census_tiger"],
+        "what": "Where residents (2020 Census blocks) and hospitals join the road graph (roads.bin), to close any road in the browser; and the bridges whose closure, alone, changes the most; and the roads in FEMA's 1% annual chance flood area, closed at once (estimate)",
+        "source_ids": ["osm", "fhwa_nbi", "fema_nfhl", "census_tiger"],
         "roads": {"edges": R.n_edges, "sha256": hashlib.sha256(raw).hexdigest()[:16]},
         "late_min": LATE_MIN,
         "residents": sum(pop), "residents_left_out": sum(b[1] for b in blocks) - sum(pop),
@@ -275,7 +301,7 @@ def build(check=False):
         "municipios": dict(zip(muni_ids, muni_names)),
         "people": {"edge_step": [b - a for a, b in zip([0] + edges, edges)], "along": [pct(snaps[k]) for k in keep], "residents": pop, "barrio": [at[block_barrio[k]] for k in keep]},
         "bridges": sorted((r for r in rows if r["id"] in shown), key=lambda r: r["id"]),
-        "listed": listed, "events": list(EVENTS), "notes": dict(notes),
+        "listed": listed, "events": list(EVENTS), "flood": flood_block(N, flooded(R, flood_fc, bridges)), "notes": dict(notes),
     }
     if check:
         old = header.bare(json.loads(OUT.read_text(encoding="utf-8")))
@@ -286,6 +312,7 @@ def build(check=False):
     OUT.write_text(json.dumps({"built": date.today().isoformat(), **out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
     log(f"wrote {OUT.name} ({OUT.stat().st_size / 1024:.0f} KB): {len(keep):,} blocks, {len(hs)} hospitals, {dict(notes)}")
     log(f"  drive to a hospital: {out['base_min']}")
+    log(f"  flood: {len(out['flood']['from']):,} roads closed, {out['flood']['result']}")
     for k in ("cut", "late"):
         for i in listed[k]:
             r = next(r for r in rows if r["id"] == i)

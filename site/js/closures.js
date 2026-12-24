@@ -2,10 +2,12 @@
 
      const net = Closures.create(new Roads(buffer of data/roads.bin), data/road_closures.json);
      const c = net.at(lng, lat, 60);           // the closure at the road nearest to a point: { lng, lat, edges: [[edge, share along it 0-1], ...] } or null
-     const r = net.run([c]);                   // { cut, late, most, blocks: [{ i, more }], barrios: [{ name, municipio, cut, late, most }] }
+     const r = net.run([c]);                   // { cut, own, late, most, blocks: [{ i, more }], barrios: [{ name, municipio, cut, late, most }] }
+     const f = net.run([c], true);             // the same with every road of the flood case closed too
 
    The model is the one of road_closures.py, which says how it works: roads read in both directions at the planning speed of their class, each 2020 Census block at
-   its nearest road, and its fastest drive to any hospital before and after. `more` is the drive's added minutes, Infinity with no open road. */
+   its nearest road, and its fastest drive to any hospital before and after. `more` is the drive's added minutes, Infinity with no open road. `own` counts the residents
+   cut off because their own stretch of road is closed. */
 (function (root) {
   'use strict';
   const TWIN_M = 45, SAME_WAY = -0.3;
@@ -43,6 +45,10 @@
     for (let e = 0; e < nE; e++) { let k = fill[eu[e]]++; to[k] = ev[e]; by[k] = e; k = fill[ev[e]]++; to[k] = eu[e]; by[k] = e; }
     const edge = new Int32Array(n), along = new Float64Array(n);
     for (let i = 0, e = 0; i < n; i++) { e += P.edge_step[i]; edge[i] = e; along[i] = P.along[i] / 1000; }
+
+    // the flood case: each flooded road, closed at the first and at the last flooded point
+    const wet = new Map(), F = D.flood;
+    for (let i = 0, e = 0; i < F.from.length; i++) { e += F.edge_step[i]; wet.set(e, [F.from[i] / 10000, F.to[i] / 10000]); }
 
     /** Seconds from a point of road e to its two ends, Infinity for an end behind a closed point. */
     function ends(e, a, shut) {
@@ -87,21 +93,33 @@
       return { lng: s.lng, lat: s.lat, edges: t ? [share(s), share(t)] : [share(s)] };
     }
 
-    function run(list) {
-      const shut = new Map();
+    function run(list, flood) {
+      const shut = new Map(flood ? wet : []);
       for (const c of list) for (const [e, a] of c.edges) shut.set(e, [...(shut.get(e) || []), a]);
-      const now = list.length ? drives(shut) : base, out = { cut: 0, late: 0, most: 0, blocks: [] }, places = new Map();
+      const now = shut.size ? drives(shut) : base, out = { cut: 0, own: 0, late: 0, most: 0, blocks: [] }, places = new Map();
       for (let i = 0; i < n; i++) {
         if (!(now[i] > base[i] + 1e-6)) continue;
         const more = (now[i] - base[i]) / 60, cut = more === Infinity, p = P.residents[i];
         if (!cut && more > out.most) out.most = more;
         if (!cut && more < D.late_min) continue;
-        out[cut ? 'cut' : 'late'] += p; out.blocks.push({ i, more });
+        out[cut ? 'cut' : 'late'] += p; if (cut && !ends(edge[i], along[i], shut).some(isFinite)) out.own += p;
+        out.blocks.push({ i, more });
         const b = P.barrio[i], q = places.get(b) || { name: D.barrios[b][0], municipio: D.municipios[D.barrios[b][1]], cut: 0, late: 0, most: 0 };
         q[cut ? 'cut' : 'late'] += p; if (!cut) q.most = Math.max(q.most, more); places.set(b, q);
       }
       out.barrios = [...places.values()].sort((a, b) => b.cut - a.cut || b.late - a.late || a.name.localeCompare(b.name, 'es'));
       return out;
+    }
+    /** The flooded part of every road of the flood case, to draw it: [[[lat, lng], ...], ...]. */
+    function floodLines() {
+      const flip = ([x, y]) => [y, x];
+      return [...wet].map(([e, [a, b]]) => {
+        const p = R.poly(e), at = [0], mid = [];
+        for (let k = 0; k + 3 < p.length; k += 2) at.push(at[at.length - 1] + Math.hypot((p[k + 2] - p[k]) * KX(p[k + 1]), (p[k + 3] - p[k + 1]) * KY));
+        const total = at[at.length - 1];
+        at.forEach((m, k) => { if (m > a * total && m < b * total) mid.push([p[2 * k + 1], p[2 * k]]); });
+        return [flip(on(e, a)), ...mid, flip(on(e, b))];
+      });
     }
     /** The point of road e at a share (0-1) of its length: [lng, lat]. */
     function on(e, share) {
@@ -114,7 +132,7 @@
     }
     const point = (i) => on(edge[i], along[i]);   // where block i joins its road
     const hospitals = D.hospitals.map(([name, e, a]) => [name, ...on(e, a / 1000)]);
-    return { at, run, point, hospitals, base, residents: P.residents };
+    return { at, run, point, floodLines, hospitals, base, residents: P.residents };
   }
   root.Closures = { create };
 })(typeof window !== 'undefined' ? window : globalThis);

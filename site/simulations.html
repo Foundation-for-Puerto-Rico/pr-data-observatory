@@ -87,7 +87,7 @@
     <h2><span class="ms-icon" aria-hidden="true">block</span>2 · Close a road or a bridge</h2>
     <p class="su-label">An estimate, not live traffic</p>
     <p class="pm-p">Close any road in Puerto Rico and see who is left with no open road to a hospital, or with a longer drive to one.</p>
-    <button type="button" class="pm-btn" id="rxOpen">Open the road map (loads 3.6 MB)</button>
+    <button type="button" class="pm-btn" id="rxOpen">Open the road map (loads 3.8 MB)</button>
     <p class="pm-small" id="rxStatus" role="status" data-t="skip" hidden></p>
     <div id="rxBody" hidden>
       <div id="rxPlayer" data-t="skip"></div>
@@ -95,15 +95,18 @@
         <div>
           <div id="rxMap" role="region" aria-label="Map to close roads"></div>
           <p class="su-legend" id="rxLegend" data-t="skip"></p>
+          <button type="button" class="pm-btn" id="rxFlood" aria-pressed="false">Close all roads that can flood</button>
           <button type="button" class="pm-btn" id="rxClear">Open every road again</button>
         </div>
         <div>
           <h3>Closed now</h3>
           <ul class="rx-closed" id="rxClosed" data-t="skip"></ul>
           <div class="su-figs" id="rxFigures" data-t="skip" aria-live="polite"></div>
+          <p class="pm-small" id="rxFloodNote" data-t="skip" hidden></p>
         </div>
       </div>
       <div class="note"><b>How to use the map.</b> Zoom in and select a road to close it at that point. You can close up to 10. Each dot is a census block whose residents are affected, not a house.</div>
+      <div class="note"><b>The flood button.</b> It closes, all at once, every road in the area that FEMA maps as having a 1% chance of flooding each year. Expressways and bridges in good or fair condition stay open. It is a worst case: in a real storm only some rivers rise, and the water stays for a few hours.</div>
       <div class="card pm-tablebox" id="rxTable" data-t="skip" tabindex="0" role="region" aria-label="Affected barrios"></div>
       <h3>Bridges that matter most</h3>
       <p class="pm-p">Each bridge was closed alone, one at a time. The list says who depends on a bridge, not how likely it is to fail. 1,890 of the 2,426 bridges of the federal inventory were tested. For 536 the inventory does not make clear which road the bridge carries.</p>
@@ -136,8 +139,9 @@
     <div class="note"><b>Residents and homes counted.</b> US Census Bureau, 2020 Census blocks.</div>
     <div class="note"><b>Roads and hospitals.</b> OpenStreetMap contributors, Open Database License (ODbL) 1.0.</div>
     <div class="note"><b>Bridges.</b> Federal Highway Administration, National Bridge Inventory, 2025. US Government work.</div>
+    <div class="note"><b>Flood area.</b> FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.</div>
     <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) and data/roads.bin (roads.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=56"></script>
@@ -149,8 +153,8 @@
 <script src="js/sim_player.js?v=1"></script>
 <script src="js/simulations_page.js?v=2"></script>
 <script src="js/roads.js?v=2"></script>
-<script src="js/closures.js?v=1"></script>
-<script src="js/closures_page.js?v=1"></script>
+<script src="js/closures.js?v=2"></script>
+<script src="js/closures_page.js?v=2"></script>
 <script src="js/chatboot.js?v=130"></script>
 </body>
 </html>
