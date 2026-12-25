@@ -7,6 +7,7 @@ const Facilities = (() => {
   if (!map.getPane('facLines')) { map.createPane('facLines'); map.getPane('facLines').style.zIndex = 394; }   // line layers with line.under (the transmission lines), under the facility points
   const sw = (k) => $('#' + F.LAYERS[k].id);
   F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
+  F.rampsRead(location.hash);   // the colors picked for these layers (fc=), before they are drawn
 
   async function show(k) {
     const L0 = F.LAYERS[k];
@@ -28,12 +29,17 @@ const Facilities = (() => {
       }
       F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Home tab'))) + F.legendHtml(k, d);   // an area or sized layer's legend under its note
     }
-    const on = sw(k).checked; if (on) st.layers[k].addTo(map);
+    const on = sw(k).checked; if (on) { st.layers[k].addTo(map); if (L0.area) raise(); }
     F.noteEl(k, document).hidden = !on;
     if (k === 'commute') cmRender();
     if (k === 'districts') distShow(F.DIST.pick, false);
     Core.activelayers.changed();   // the file is in: the Insights and the workbench can count its places (js/points.js)
     if (on && F.GAUGE[k] && !F.GAUGE[k].first) F.live(k, st.docs[k]).then(() => { F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]); });   // the latest USGS readings, each time the layer is switched on (at most every 10 minutes); the legend stays
+  }
+  /** The file that arrives last is drawn on top: when a link switches several layers on, tracts could cover the hexagons that leave gaps, or the points. Put those back above, in that order. */
+  function raise() {
+    const up = (k) => { const l = st.layers[k]; if (l && map.hasLayer(l)) l.bringToFront(); };
+    ['businesses', 'birds'].forEach(up); Object.keys(st.layers).filter(k => !F.LAYERS[k].area).forEach(up);
   }
   function hide(k) { if (st.layers[k]) map.removeLayer(st.layers[k]); const el = document.getElementById(`facNote-${k}`); if (el) el.hidden = true; if (k === 'commute') cmRender(); if (k === 'districts') distShow(F.DIST.pick, false); }
 
@@ -115,11 +121,24 @@ const Facilities = (() => {
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): restyle the drawn layer and its legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
     (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
+    restyle(k); Core.activelayers.changed();   // the Insights follow the measure
+  });
+  /** The drawn layer and its legend, after another measure or other colors. */
+  function restyle(k) {
     if (F.sizedSpec(k)) { if (st.layers[k]) st.layers[k].eachLayer(l => { const z = F.sizedStyle(k, l.feature.properties); l.setStyle({ fillColor: z.color }); }); }   // points: the color of each circle
     else if (st.layers[k] && F.LAYERS[k].area.events) { st.layers[k].clearLayers(); st.layers[k].addData(st.docs[k]); }   // another earthquake: its bands, through the filter
     else if (st.layers[k]) st.layers[k].setStyle(st.layers[k].options.style);
     if (st.docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, st.docs[k], T('Home tab'))) + F.legendHtml(k, st.docs[k]);
+  }
+  // The colors of a layer (the legend's "Colors" list, core/facilities.js rampOf; fc= in the address)
+  document.addEventListener('change', (e) => {
+    const k = e.target && e.target.dataset && e.target.dataset.facRamp; if (!k || !F.LAYERS[k]) return;
+    F.rampOf(k, e.target.value); restyle(k);
+    history.replaceState(null, '', F.rampsWrite(location.hash) || location.pathname + location.search);
+    if (typeof writeHash === 'function') writeHash();   // the link to the 3D view, the Insights
+    const s = document.querySelector(`[data-fac-ramp="${k}"]`); if (s) s.focus();   // the list is drawn anew
   });
+  window.addEventListener('hashchange', () => { const ks = F.rampsRead(location.hash).filter(k => st.docs[k]); ks.forEach(restyle); if (ks.length) Core.activelayers.changed(); });   // a pasted address
   // The Earthquakes layer's minimum magnitude (the legend's picker, core/facilities.js quakeMin): redraw through the filter, the note and legend follow; the address keeps it (qm=)
   function quakeMin(v) {
     const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
@@ -131,9 +150,9 @@ const Facilities = (() => {
   }
   document.addEventListener('change', (e) => { const t = e.target; if (!t || !t.matches || !t.matches('[data-quake-min]')) return; const el = quakeMin(+t.value), p = el && el.querySelector('[data-quake-min]'); if (p) p.focus(); });   // focus stays on the picker, drawn anew
   F.addHelp(HELP);   // the help buttons of these layers (app.js loads this script on the first click)
-  // For js/points.js: a layer's file once it is loaded, the words of its note, and one of its points opened on the map
+  // For js/points.js: a layer's file once it is loaded, the words of its note, and one of its points or areas opened on the map
   const doc = (k) => st.docs[k] || null, note = (k) => (st.docs[k] ? F.noteText(k, st.docs[k], T('Home tab')) : '');
-  function open(k, f) { const l = st.layers[k] && st.layers[k].getLayers().find(x => x.feature === f); if (!l) return false; map.setView(l.getLatLng(), Math.max(map.getZoom(), 14), { animate: false }); l.openPopup(); return true; }
+  function open(k, f) { const l = st.layers[k] && st.layers[k].getLayers().find(x => x.feature === f); if (!l) return false; if (l.getBounds) { map.fitBounds(l.getBounds(), { maxZoom: 14, animate: false }); l.openPopup(); return true; } map.setView(l.getLatLng(), Math.max(map.getZoom(), 14), { animate: false }); l.openPopup(); return true; }
   return { show, hide, quakeMin, doc, note, open, LAYERS: F.LAYERS, TYPES: F.TYPES, commute: { pick: cmPick, side: (v) => { CM.side = v; cmRender(true); }, state: () => ({ id: CM.id, side: CM.side }),
     tool: () => { const ec = document.getElementById('ecCommute'); if (ec) ec.innerHTML = cmOn() ? cmTool() : ''; } } };   // the Analysis tab draws its copy of the picker when its panel is built
 })();

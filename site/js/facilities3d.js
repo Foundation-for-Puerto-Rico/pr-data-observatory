@@ -10,6 +10,7 @@ const Facilities3D = (() => {
   const sw = (k) => $('#' + F.LAYERS[k].id);
   let hz = null;   // facility_hazards.json, loaded with the first tested layer
   F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
+  F.rampsRead(location.hash);   // the colors picked for these layers (fc=), before they are drawn
   // The Earthquakes layer's minimum magnitude (the legend's picker, as on the 2D map): a MapLibre filter, the note and legend follow; the address keeps it (qm=)
   function quakeMin(v) {
     const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
@@ -24,10 +25,22 @@ const Facilities3D = (() => {
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): new fill colors and legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
     (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
+    restyle(k);
+  });
+  /** The drawn layer and its legend, after another measure or other colors. */
+  function restyle(k) {
     if (F.sizedSpec(k)) { if (docs[k] && map.getSource('fac-' + k)) { docs[k].features.forEach(f => { f.properties._c = F.sizedStyle(k, f.properties).color; }); map.getSource('fac-' + k).setData(docs[k]); } }   // points: the color of each circle
     else if (map.getLayer('fac-' + k)) { map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k)); if (F.LAYERS[k].area.events) map.setFilter('fac-' + k, F.areaFilter(k, docs[k])); }   // the shaking: another earthquake
     if (docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, docs[k], T('Columns by municipality → Any dataset'))) + F.legendHtml(k, docs[k]);
+  }
+  document.addEventListener('change', (e) => {   // the colors of a layer (the legend's "Colors" list, as on the 2D map; fc= in the address)
+    const k = e.target && e.target.dataset && e.target.dataset.facRamp; if (!k || !F.LAYERS[k]) return;
+    F.rampOf(k, e.target.value); restyle(k);
+    history.replaceState(null, '', F.rampsWrite(location.hash) || location.pathname + location.search);
+    if (typeof writeState === 'function') writeState();
+    const s = document.querySelector(`[data-fac-ramp="${k}"]`); if (s) s.focus();   // the list is drawn anew
   });
+  window.addEventListener('hashchange', () => F.rampsRead(location.hash).filter(k => docs[k]).forEach(restyle));   // a pasted address
   async function show(k) {
     const L0 = F.LAYERS[k], id = 'fac-' + k;
     const d = docs[k] || (docs[k] = await Data.json('data/' + L0.file));
