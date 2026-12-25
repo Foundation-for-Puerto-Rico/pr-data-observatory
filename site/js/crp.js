@@ -90,6 +90,162 @@
     }
   }
 
+  // Map the evidence in each plan. Municipal obligations never enter the action calculator.
+  function investment(choose) {
+    const pane=find('gapPanel'), points=new Map(W.comm.features.map(f=>[key(f.properties),f.geometry.coordinates]));
+    const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
+    // Only simple total amounts/ranges that agree with the source transcription.
+    function numbered(r) {
+      if (r.cost_kind!=='estimate' || !Number.isFinite(r.cost_usd) || r.cost_usd<=0) return false;
+      const parts=(r.cost_as_stated||'').trim().split(/\s*(?:[-–—]|\ba\b)\s*/i);
+      const expected=r.cost_usd_high==null?[r.cost_usd]:[r.cost_usd,r.cost_usd_high];
+      return parts.length===expected.length && expected.every((n,i)=>n>=expected[0] &&
+        /^\$\s*(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(parts[i]) &&
+        Number(parts[i].replace(/[$,\s]/g,''))===n);
+    }
+    const project=([x,y])=>[(x+67.36)*419,(18.6-y)*441];
+    const path=g=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).flatMap(poly=>poly.map(ring=>
+      'M'+ring.map(pt=>project(pt).map(n=>n.toFixed(2)).join(',')).join('L')+'Z')).join('');
+    const palette=['#eaf1ed','#c8deda','#93baba','#507c94','#304267'];
+    let current=[],scope=[],busy=false,ready=false,fema;
+    pane.innerHTML=`
+      <summary>${t('Mapa de inversión y brechas de financiamiento','Investment and funding gap map')}</summary>
+      <p>${t('Seleccione un punto para examinar un plan. Los puntos indican si hay estimados de costo. Sin evidencia de fondos comprometidos, la brecha real se desconoce.','Select a point to examine a plan. Markers show whether cost estimates are available. The actual gap is unknown without evidence of committed funds.')}</p>
+      <div id="gapStats" role="status"></div>
+      <div id="gapLoad"></div>
+      <div id="gapView" hidden>
+        <div class="crp-tools">
+          <label><input type="checkbox" id="gapRisk"> ${t('Vulnerabilidad por barrio · 2020–2024','Barrio vulnerability · 2020–2024')}</label>
+          <button id="gapBack">${t('Ver todas las comunidades','Show all communities')}</button>
+        </div>
+        <div id="gapScale" hidden>${t('Menor','Lower')} ${palette.map(x=>`<i style="background:${x}"></i>`).join('')} ${t('Mayor · gris sin datos','Higher · gray unavailable')}</div>
+        <div class="gapViewport"><svg viewBox="0 0 950 352" id="gapSvg" role="group" aria-label="${t('Comunidades de Puerto Rico','Puerto Rico communities')}">
+          <g id="gapBase"></g><g id="gapBarrios"></g><g id="gapPoints"></g>
+        </svg></div>
+        <div id="gapLegend"><span>● ${t('Con estimado para simular','Can model an estimate')}</span><span>◆ ${t('Sin estimado apto','No eligible estimate')}</span><span>○ ${t('Sin plan indexado','No indexed plan')}</span></div>
+        <p>${t('Solo se admiten montos o rangos simples que coinciden con la transcripción. Se excluyen costos unitarios, textos ambiguos y rangos inconsistentes. Verifique el PDF.','Only simple totals or ranges matching the transcription qualify. Unit costs, ambiguous text and inconsistent ranges are excluded. Check the PDF.')}</p>
+        <p id="gapHint">${t('Ubicaciones aproximadas. Use el selector de comunidad para puntos superpuestos.','Approximate locations. Use the community selector for overlapping points.')}</p>
+        <div id="gapContext"></div>
+      </div>
+      <div id="gapCalc"></div>`;
+    async function load() {
+      if (!pane.open || ready || busy) return;
+      busy=true;
+      find('gapLoad').textContent=t('Cargando mapa…','Loading map…');
+      try {
+        const [base,pa]=await Promise.all([fetchJson('data/municipios.geojson'),fetchJson('data/spending_fema_pa.json').catch(()=>null)]);
+        fema=pa;
+        find('gapBase').innerHTML=base.features.map(f=>`<path d="${path(f.geometry)}"/>`).join('');
+        ready=true;
+        find('gapLoad').textContent='';
+        find('gapView').hidden=false;
+        draw();
+      } catch {
+        find('gapLoad').innerHTML=`<button>${t('Reintentar mapa','Retry map')}</button>`;
+        find('gapLoad').querySelector('button').onclick=load;
+      } finally {busy=false;}
+    }
+    pane.ontoggle=load;
+    find('gapBack').onclick=()=>choose('');
+    find('gapRisk').onchange=async e=>{
+      const cb=e.target, layer=find('gapBarrios');
+      if(cb.checked && !layer.childElementCount) {
+        cb.disabled=true;
+        try {
+          const areas=await geo();
+          layer.innerHTML=areas.features.map(f=>{
+            const rank=rankAt('rebuild','overall',W.at.get(f.properties.geoid));
+            return `<path fill="${palette[rank-1]||'#bdbdbd'}" d="${path(f.geometry)}"><title>${esc(f.properties.barrio)} · ${rank||'—'}</title></path>`;
+          }).join('');
+          find('gapLoad').textContent='';
+        } catch {
+          cb.checked=false;
+          find('gapLoad').textContent=t('No se pudo cargar la capa. Vuelva a seleccionarla.','Layer unavailable. Select again to retry.');
+        } finally {cb.disabled=false;}
+      }
+      layer.style.display=cb.checked?'':'none';
+      find('gapScale').hidden=!cb.checked;
+    };
+    function draw() {
+      const group=find('gapPoints');
+      group.replaceChildren();
+      const isFiltered=!!(find('crpD').value || find('crpS').value || find('crpQ').value.trim());
+      const single=scope.length===1;
+      for (const {c,ids} of scope) {
+        const actions=current.filter(r=>ids.includes(r.plan));
+        if (!actions.length && (ids.length || isFiltered)) continue;
+        const [x,y]=project(points.get(key(c)));
+        const estimates=actions.filter(numbered).length;
+        const marker=document.createElementNS('http://www.w3.org/2000/svg','g');
+        const label=c.comunidad+' · '+c.municipio+' · '+(ids.length?
+          actions.length+t(' acciones, ',' actions, ')+estimates+t(' con estimado',' with estimates'):t('Sin plan indexado','No indexed plan'));
+        marker.setAttribute('transform',`translate(${x} ${y})`);
+        marker.setAttribute('tabindex','0');
+        marker.setAttribute('role','button');
+        marker.setAttribute('aria-label',label);
+        marker.innerHTML=`<title>${esc(label)}</title>${single?'<circle r="14" fill="none" stroke="#172d49" stroke-width="2"/>':''}`+
+          (estimates?'<circle r="7" fill="#007567" stroke="white"/>':ids.length?'<path d="M0 -8L8 0L0 8L-8 0Z" fill="#aa4800" stroke="white"/>':'<circle r="5" fill="white" stroke="#546373" stroke-width="2"/>');
+        marker.onmouseenter=marker.onfocus=()=>{find('gapHint').textContent=label;};
+        marker.onclick=()=>choose(key(c));
+        marker.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();marker.onclick();}};
+        group.appendChild(marker);
+      }
+      const c=scope[0]?.c;
+      find('gapHint').textContent=single?c.comunidad+' · '+c.municipio:t('Puntos aproximados. Use el selector de comunidad si se superponen.','Approximate points. Use the community selector for overlapping markers.');
+      const index=c&&fema?fema.geo.ids.indexOf(c.geoid):-1;
+      const values=fema?.by_muni.usd[index];
+      find('gapContext').textContent=single && values && values.every(Number.isFinite)?
+        'OpenFEMA · '+c.municipio+' · '+fema.read+' · '+money(values.reduce((a,b)=>a+b,0))+
+        t(' en obligaciones federales de Asistencia Pública en el municipio. No se asignan a estas acciones.',' in municipal Public Assistance federal obligations. These amounts are not attributed to CRP actions.'):'';
+    }
+    function scenario(eligible) {
+      const calc=find('gapCalc');
+      calc.replaceChildren();
+      if (!eligible.length) {
+        if(scope.length===1 && current.length) calc.textContent=t('No hay estimados aptos para simular en esta selección. Consulte las páginas de los planes abajo.','No eligible estimates for this selection. See the cited plan pages below.');
+        return;
+      }
+      calc.innerHTML=`<h4>${t('Simular una brecha por acción','Model an action funding gap')}</h4>
+        <label>${t('Acción con estimado','Action with estimate')}<select id="gapAction">${eligible.map((r,i)=>`<option value="${i}">${esc(r['title_'+lang])}</option>`).join('')}</select></label>
+        <p id="gapCost"></p>
+        <label>${t('Fondos hipotéticos (USD)','Hypothetical funding (USD)')}<input id="gapFunds" type="number" min="0" step="0.01"></label>
+        <output id="gapResult" aria-live="polite"></output>
+        <p>${t('Simulación local. Se resta el monto indicado de cada extremo del estimado, con mínimo de cero. Se excluyen costos unitarios. Los filtros reinician la simulación.','Local scenario. Subtract the entered funds from each end of the estimate, floored at zero. Unit costs are excluded. Filters reset the scenario.')}</p>`;
+      const funds=find('gapFunds'), action=find('gapAction');
+      function update() {
+        const r=eligible[Number(action.value)];
+        const n=funds.valueAsNumber;
+        const difference=v=>Math.max(0,Math.round(v*100)-Math.round(n*100))/100;
+        const lo=difference(r.cost_usd),hi=difference(r.cost_usd_high??r.cost_usd);
+        find('gapResult').textContent=!funds.validity.valid?t('Revise el monto.','Check amount.'):!Number.isFinite(n)?
+          t('Brecha desconocida. Ingrese un monto para simular.','Gap unknown. Enter an amount to model it.'):
+          t('Brecha simulada · ','Modeled gap · ')+money(lo)+(hi===lo?'':' – '+money(hi));
+      }
+      action.onchange=()=>{
+        const r=eligible[Number(action.value)];
+        find('gapCost').innerHTML=`${esc(r.cost_as_stated)} · <a href="${esc(r.source)}" target="_blank" rel="noopener">PDF · p. ${r.page} ↗</a>`;
+        funds.value='';
+        update();
+      };
+      funds.oninput=update;
+      action.onchange();
+    }
+    if(new URLSearchParams(location.search).get('investment')==='1') pane.open=true;
+    return (selection,actions)=>{
+      scope=selection;
+      current=actions;
+      const eligible=current.filter(numbered);
+      find('gapStats').innerHTML=[
+        [current.length,t('Acciones','Actions')],
+        [current.filter(r=>r.status==='prioritized').length,t('Priorizadas','Prioritized')],
+        [eligible.length,t('Aptas para simular','Eligible for modeling')],
+        [current.filter(r=>r.funding_secured==='not_stated').length,t('Fondos sin verificar','Funding unverified')]
+      ].map(([n,label])=>`<div><b>${n}</b>${label}</div>`).join('');
+      if(ready) draw();
+      scenario(scope.length===1?eligible:[]);
+    };
+  }
+
   function render(doc,geo) {
     const outlines = new Map(geo.features.map(f => [key(f.properties),f.properties]));
     const communities = W.comm.features.map(f => f.properties);
@@ -122,6 +278,7 @@
       </div>
       <div class="crp-tools"><label>${t('Buscar en acciones','Search actions')} <input id="crpQ" type="search"></label>
       <button id="crpReset">${t('Limpiar filtros','Clear filters')}</button></div>
+      <details id="gapPanel"></details>
       <div id="crpProfile"></div>
       <div class="crp-tools"><strong id="crpCount" role="status"></strong>
       <button id="crpExport">${t('Seguimiento filtrado','Filtered tracker')} CSV</button>
@@ -130,6 +287,10 @@
       <div id="crpList"></div><button id="crpMore">${t('Ver más','Show more')}</button>`;
     const m=find('crpM'), csel=find('crpC'), d=find('crpD'), s=find('crpS'), q=find('crpQ');
     let filtered, limit;
+    const updateGap=investment(id=>{
+      if (!id) { m.value=''; options(); }
+      else { csel.value=id; refresh(); }
+    });
     function options() {
       csel.innerHTML = allF + opts(communities.filter(c=>!m.value || c.municipio===m.value).map(key), x=>x.split(':').slice(1).join(':'));
       refresh();
@@ -143,6 +304,7 @@
         norm([r.title_es,r.title_en,r.text,r.category,r.lead,r.code,r.printed_code].join(' ')).includes(term));
       const count = selected.filter(p=>p.g).length;
       const matches = new Set(filtered.map(r=>r.plan)).size;
+      updateGap(selected,filtered);
       const identity=selected.length===1?key(selected[0].c):'all:'+m.value;
       if (lastProfile!==identity) {
         lastProfile=identity;
@@ -165,7 +327,7 @@
         const allRows=rows.filter(r=>ids.has(r.plan));
         const match=doc.by_wcrp_community.find(b=>b.municipio===c.geoid && b.comunidad===c.comunidad);
         find('crpProfile').insertAdjacentHTML('beforeend',`
-          <p><a href="?lang=${lang}&amp;community=${encodeURIComponent(key(c))}#crp">${t('Enlace al perfil','Profile permalink')}</a></p>
+          <p><a href="?lang=${lang}&amp;community=${encodeURIComponent(key(c))}#crp">${t('Enlace al perfil','Profile permalink')}</a> · <a href="?lang=${lang}&amp;investment=1&amp;community=${encodeURIComponent(key(c))}#crp">${t('Mapa de inversión','Investment map')}</a></p>
           ${allRows.length?`<p><b>${t('Plan completo','Full plan')}</b> · ${allRows.length} ${t('acciones','actions')} · ${allRows.filter(r=>r.status==='prioritized').length} ${t('priorizadas','prioritized')} · ${allRows.filter(r=>r.cost_as_stated).length} ${t('con información de costo','with cost information')}</p>
           <p>${t('Financiamiento sin confirmar','Funding unverified')} · ${allRows.filter(r=>r.funding_secured==='not_stated').length} / ${allRows.length}. ${t('No se puede calcular la brecha sin validar costos y fondos.','A funding gap requires verified costs and commitments.')}</p>`:''}
           <div id="crpIndicators"></div>`);
