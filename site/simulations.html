@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/charts.css?v=7">
-<link rel="stylesheet" href="css/simulations.css?v=2">
+<link rel="stylesheet" href="css/simulations.css?v=3">
 <link rel="stylesheet" href="css/ws.css?v=9">
 <script src="js/i18n.js?v=101" data-page="simulations"></script>
 </head>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -123,6 +123,30 @@
     </ol>
   </section>
 
+  <section class="block" id="fires">
+    <h2><span class="ms-icon" aria-hidden="true">calendar_month</span>3 · Satellite fire detections, month by month</h2>
+    <p class="su-label">Real records, not a simulation</p>
+    <p class="pm-p">Vegetation fires have a season in Puerto Rico. Select Play to see it go from January to December.</p>
+    <p class="pm-p fi-year"><label for="fiYear">Years</label> <select id="fiYear" data-t="skip"></select></p>
+    <div id="fiPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="fiMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="fiLegend" data-t="skip"></p>
+        <p class="pm-small" id="fiStatus" role="status" data-t="skip" hidden></p>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="fiNow" data-t="skip"></p>
+        <div class="su-figs" id="fiFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>How to read it.</b> A detection is a square of about 375 m where a satellite saw heat as it passed, not a fire. A large fire counts several times. A small one, or one under clouds, may not appear. The map colors the whole municipio, not the place that burned.</div>
+    <div class="card pm-chart" id="fiChart" data-t="skip"></div>
+    <p class="pm-p" id="fiRead" data-t="skip"></p>
+    <div class="card pm-tablebox" id="fiTable" data-t="skip" tabindex="0" role="region" aria-label="Municipios with fire detections"></div>
+    <p class="pm-small">Why there is no fire spread simulation: we tested a model on seven real fires in the region, and it was not accurate enough to publish.</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>Whose model it is.</b> The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.</div>
@@ -130,6 +154,7 @@
     <div class="note"><b>Residents and homes.</b> They come from the 2020 Census. Each census block counts whole, by one point inside it, so the figures for a small area are approximate.</div>
     <div class="note"><b>What it leaves out.</b> Rain and river floods, waves breaking on the shore as they happen in a real storm, erosion, a higher sea in the future, and new construction. A hurricane's category measures only its wind: its size, speed and path also change the surge. Water can go beyond the area shown.</div>
     <div class="note"><b>Road closures.</b> This model is the Observatory's own estimate, and no specialist has reviewed it yet. It places each 2020 census block on its nearest road and finds its fastest drive to any of 73 hospitals in OpenStreetMap, before and after the closure, at a planning speed for each type of road. It leaves out traffic, road conditions, landslides and one-way rules. It does not check that a hospital is open or has an emergency room. OpenStreetMap may lack a road or show one that is not passable. Vieques and Culebra are left out, because no road joins them to a hospital.</div>
+    <div class="note"><b>Fire detections.</b> We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.</div>
     <div class="note"><b>Not for one house.</b> A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.</div>
   </section>
 
@@ -140,8 +165,9 @@
     <div class="note"><b>Roads and hospitals.</b> OpenStreetMap contributors, Open Database License (ODbL) 1.0.</div>
     <div class="note"><b>Bridges.</b> Federal Highway Administration, National Bridge Inventory, 2025. US Government work.</div>
     <div class="note"><b>Flood area.</b> FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.</div>
-    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) and data/roads.bin (roads.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA.</div>
+    <div class="note"><b>Fires.</b> NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.</div>
+    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) and data/fires_monthly.json (fires.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=56"></script>
@@ -151,10 +177,11 @@
 <script src="js/core/text.js?v=2"></script>
 <script src="js/core/charts.js?v=6"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=2"></script>
+<script src="js/simulations_page.js?v=3"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
+<script src="js/fires_page.js?v=1"></script>
 <script src="js/chatboot.js?v=131"></script>
 </body>
 </html>

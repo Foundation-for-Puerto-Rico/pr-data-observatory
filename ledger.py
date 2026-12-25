@@ -670,6 +670,8 @@ def a_road_closures(name, doc, t):
 
 
 SPECIAL["road_closures.json"] = a_road_closures
+# fires_monthly.json (fires.py): one record for each year, month and municipio with detections
+SPECIAL["fires_monthly.json"] = lambda n, d, t: rows([dict(zip(d["columns"], r)) for r in d["rows"]], t, "months")
 # beach_notices.json (beach_notices.py): one record for each beach a notice names
 SPECIAL["beach_notices.json"] = lambda n, d, t: rows([{"notice": x["id"], "posted": x["posted"], **b} for x in d["notices"] for b in x["beaches"]], t, "beaches")
 # beach_notices_history.json: the same, for every notice on DRNA's list; a notice that names no beach (finding all_suitable) is one record with no station
