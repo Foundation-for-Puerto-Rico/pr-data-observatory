@@ -84,7 +84,7 @@ def main():
     ap.add_argument("--prompt", type=pathlib.Path)
     ap.add_argument("--save", type=pathlib.Path)
     ap.add_argument("--score", type=pathlib.Path)
-    ap.add_argument("--only", help="one set of questions: first, second, third, fourth or fifth")
+    ap.add_argument("--only", help="one set of questions: first, second, third, fourth, fifth or sixth")
     a = ap.parse_args()
     keys = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
     keys = [k for k in keys if a.only in (None, k["set"])]

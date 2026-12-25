@@ -5,8 +5,10 @@ const fs = require('fs'), path = require('path'), R = require('../tests/ask_runt
 const bundle = (f) => R.spanish(fs.readFileSync(path.join(R.ROOT, 'site', 'i18n', f), 'utf8'));
 const T = R.makeT('es', Object.assign({}, ...fs.readdirSync(path.join(R.ROOT, 'site', 'i18n')).filter(f => /^es\.map(\.\w+)?\.js$/.test(f)).map(bundle)));   // the names of some datasets are in the map's other modules
 // What a layer shows when its name does not say it. The model reads it; the page shows the layer's own name.
+const WCRP = JSON.parse(fs.readFileSync(path.join(R.ROOT, 'site', 'data', 'wcrp.geojson'), 'utf8')).features.map(f => `${f.properties.comunidad} (${f.properties.municipio})`).sort().join('; ');
 const HINT = {
   lySoil: ['type, quality for farming, slope, limits to build, signs of flooding', 'tipo, calidad para cultivar, pendiente, límites para construir, señales de inundación'],
+  lyWcrp: ['named in the next column', WCRP],   // the names once: they are the same in both languages
   lyLanduse: ['urban, rural, and land protected for agriculture, water or landscape', 'suelo urbano, rústico y protegido por su valor agrícola, hídrico o de paisaje'],
 };
 const layers = require('../site/js/core/layers').rows().filter(r => r.views.includes('2d')).map(r => [r.id, ...[r.en, r.es].map((name, i) => HINT[r.id] ? `${name}: ${HINT[r.id][i]}` : name)]);
