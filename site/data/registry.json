@@ -1,7 +1,7 @@
 {
  "built": "2026-12-25",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 198815568,
+ "total_bytes": 198823087,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 291,
-  "bytes": 198815568,
+  "bytes": 198823087,
   "records": 12046632,
   "fields": 3684,
   "values": 17167933,
@@ -630,7 +630,7 @@
   {
    "date": "2026-12-24",
    "files": 291,
-   "bytes": 198815568,
+   "bytes": 198823087,
    "records": 12046632,
    "fields": 3684,
    "values": 17167933,
@@ -1988,8 +1988,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-23",
-   "versions": 581,
+   "last_updated": "2026-12-24",
+   "versions": 582,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -12357,8 +12357,8 @@
   {
    "file": "visitor_economy.json",
    "title": "Visitor economy of Puerto Rico: visitors, nights, spending and jobs supported by lodging type, 2024 to 2026, with the yearly trend from 2014 (FPR VEP model)",
-   "bytes": 11367,
-   "gzip_bytes": 3620,
+   "bytes": 18886,
+   "gzip_bytes": 5335,
    "loaded_by": [
     {
      "route": "visitoreconomy",
@@ -12380,8 +12380,8 @@
    "values": 1168,
    "vertices": null,
    "first_published": "2026-12-02",
-   "last_updated": "2026-12-23",
-   "versions": 4,
+   "last_updated": "2026-12-24",
+   "versions": 5,
    "documented_by": 1,
    "review": {
     "status": "none",
