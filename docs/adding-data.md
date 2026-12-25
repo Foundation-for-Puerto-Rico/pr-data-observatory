@@ -15,7 +15,7 @@ Rules that apply to every addition (from the project brief; the policy they belo
 - **Public spending** records follow one schema (`spending.py`, `docs/spending.md`): never add up two fiscal-year bases, two stages, or two sources that report the same dollars.
 - Every new dataset or field gets a dictionary entry with domain tags. Report page weight and load time for the change (say when a figure is only an estimate).
 
-Looking for data to add? `docs/roadmap.md`, area 1, lists the pending datasets and layers.
+Looking for data to add? `docs/roadmap.md`, area 1, lists the pending datasets and layers. For raw maps to start an analysis from (lidar heights, land cover, satellite, rain, soils), see `docs/base-data.md`.
 
 ## 1. Does the new data fit an existing domain?
 

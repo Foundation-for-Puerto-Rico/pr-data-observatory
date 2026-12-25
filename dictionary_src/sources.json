@@ -7923,9 +7923,9 @@
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
   "credit": "Source: USGS 3D Elevation Program, 1-meter DEM, project PR_PuertoRicoUSVI_D24, courtesy of the U.S. Geological Survey",
-  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. The site never calls USGS. No image of heights is published.",
-  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots are rebuilt by hand if USGS publishes a newer one.",
-  "used_for": "The layer Low spots where rain can pool of the 2D map (low_spots.geojson).",
+  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. relief.py reads the same tiles in cells of 4 m for the shaded pictures. The site never calls USGS. The pictures hold shades, not heights; anyone can read the heights with base_data.py (docs/base-data.md).",
+  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots and the shaded pictures are rebuilt by hand if USGS publishes a newer one.",
+  "used_for": "Two layers of the 2D map: Low spots where rain can pool (low_spots.geojson) and Shape of the ground (relief.pmtiles).",
   "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
   "verified": {
    "date": "2026-12-23",

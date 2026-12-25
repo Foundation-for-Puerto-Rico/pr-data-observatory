@@ -1,0 +1,778 @@
+{
+ "about": "The sources of the base data library: raw maps that base_data.py reads where their publisher keeps them. docs/base-data.md says what each field is.",
+ "sources": [
+  {
+   "id": "ground",
+   "name": "USGS 3DEP 1 m lidar elevation (PR_PuertoRicoUSVI_D24)",
+   "what": {
+    "en": "Height of the bare ground, without trees or buildings.",
+    "es": "Altura del terreno, sin árboles ni edificios."
+   },
+   "unit": "m",
+   "native": "1 m",
+   "native_m": 1,
+   "dates": "flown Dec 2023 to Mar 2025",
+   "licence": "US Government work, public domain",
+   "credit": "USGS 3D Elevation Program",
+   "url_page": "https://www.usgs.gov/3d-elevation-program",
+   "reader": "usgs_1m",
+   "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/PR_PuertoRicoUSVI_D24/TIFF/USGS_1M_{z}_x{x}y{y}_PR_PuertoRicoUSVI_D24.tif",
+   "resample": "smooth",
+   "uses": {
+    "en": "Slope, drainage, low spots, landslides, line of sight, flood depth, road grades.",
+    "es": "Pendiente, drenaje, hondonadas, deslizamientos, línea de visión, profundidad de inundación, inclinación de carreteras."
+   },
+   "cautions": {
+    "en": "It does not show storm drains or culverts. Water surfaces are flattened. Heights are in PRVD02.",
+    "es": "No muestra desagües ni alcantarillas. Las superficies de agua están aplanadas. Las alturas están en PRVD02."
+   },
+   "expect": [
+    {
+     "place": "Cerro de Punta",
+     "at": [
+      -66.592,
+      18.1725
+     ],
+     "low": 1150,
+     "high": 1340
+    },
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 0,
+     "high": 20
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "height_after",
+   "name": "Height above ground, 2018 lidar (after Hurricane María)",
+   "what": {
+    "en": "Height above the bare ground of the highest laser return: trees, buildings and other structures.",
+    "es": "Altura sobre el terreno del punto más alto que tocó el láser: árboles, edificios y otras estructuras."
+   },
+   "unit": "m",
+   "native": "2 m",
+   "native_m": 2,
+   "dates": "flown 2018 (project year)",
+   "licence": "US Government work, public domain",
+   "credit": "USGS 3D Elevation Program, processed by Microsoft Planetary Computer",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-hag",
+   "reader": "newest",
+   "collection": "3dep-lidar-hag",
+   "asset": "data",
+   "only": "PRVI_._2018",
+   "resample": "smooth",
+   "uses": {
+    "en": "Height of trees and buildings, canopy that María removed (with height_before), shade, shelter from wind.",
+    "es": "Altura de árboles y edificios, dosel que María derribó (con height_before), sombra, protección del viento."
+   },
+   "cautions": {
+    "en": "Includes power lines, birds and noise: look at medians, not single cells. Gaps where a flight had none. The 2023-2025 flight has no such file yet: compute it from its points (base_data.py points).",
+    "es": "Incluye líneas eléctricas, aves y ruido: use medianas, no celdas sueltas. Tiene huecos. El vuelo de 2023-2025 aún no tiene este archivo: calcúlelo con sus puntos (base_data.py points)."
+   },
+   "expect": [
+    {
+     "place": "Maricao forest",
+     "at": [
+      -66.98,
+      18.15
+     ],
+     "low": 2,
+     "high": 30
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "height_before",
+   "name": "Height above ground, 2015-2017 lidar (before Hurricane María)",
+   "what": {
+    "en": "Height above the bare ground of the highest laser return: trees, buildings and other structures.",
+    "es": "Altura sobre el terreno del punto más alto que tocó el láser: árboles, edificios y otras estructuras."
+   },
+   "unit": "m",
+   "native": "2 m",
+   "native_m": 2,
+   "dates": "flown 2015 to early 2017 (project years)",
+   "licence": "US Government work, public domain",
+   "credit": "USGS 3D Elevation Program, processed by Microsoft Planetary Computer",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-hag",
+   "reader": "newest",
+   "collection": "3dep-lidar-hag",
+   "asset": "data",
+   "only": "PuertoRico_201[56]_",
+   "resample": "smooth",
+   "uses": {
+    "en": "The starting point for change in trees and buildings since María.",
+    "es": "El punto de partida para medir el cambio en árboles y edificios desde María."
+   },
+   "cautions": {
+    "en": "Same cautions as height_after. The two flights differ in point density, so small changes are not real changes.",
+    "es": "Las mismas cautelas que height_after. Los dos vuelos tienen densidades distintas, así que los cambios pequeños no son reales."
+   },
+   "expect": [
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 4,
+     "high": 35
+    },
+    {
+     "place": "Maricao forest",
+     "at": [
+      -66.98,
+      18.15
+     ],
+     "low": 2,
+     "high": 35
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "seabed",
+   "name": "NOAA CUDEM land and seabed elevation",
+   "what": {
+    "en": "Height of the land and depth of the sea floor near the coast, as one surface.",
+    "es": "Altura del terreno y profundidad del fondo marino cerca de la costa, en una sola superficie."
+   },
+   "unit": "m",
+   "native": "about 3 m",
+   "native_m": 3.4,
+   "dates": "2022 version, made from several surveys",
+   "licence": "US Government work, public domain",
+   "credit": "NOAA National Centers for Environmental Information (CUDEM)",
+   "url_page": "https://www.fisheries.noaa.gov/inport/item/64316",
+   "reader": "files",
+   "urls": [
+    "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/dem/NCEI_ninth_Topobathy_PuertoRico_9525/NCEI_ninth_Topobathy_PuertoRico_EPSG-4269.vrt"
+   ],
+   "resample": "smooth",
+   "uses": {
+    "en": "Storm surge, coastal erosion, reefs and beaches, sea level rise.",
+    "es": "Marejada ciclónica, erosión costera, arrecifes y playas, aumento del nivel del mar."
+   },
+   "cautions": {
+    "en": "Negative is below the sea. Surveys of different years are joined; María changed some beaches after them. Not for navigation.",
+    "es": "Los valores negativos están bajo el mar. Une estudios de distintos años; María cambió algunas playas después. No sirve para navegar."
+   },
+   "expect": [
+    {
+     "place": "San Juan Bay",
+     "at": [
+      -66.125,
+      18.452
+     ],
+     "low": -16,
+     "high": -1
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "photo",
+   "name": "NAIP aerial photo, 4 bands (USDA)",
+   "what": {
+    "en": "Photograph from a plane: red, green, blue and near infrared.",
+    "es": "Fotografía desde un avión: rojo, verde, azul e infrarrojo cercano."
+   },
+   "unit": "brightness, 0 to 255",
+   "native": "0.3 to 0.6 m",
+   "native_m": 0.3,
+   "dates": "2021 to 2022",
+   "licence": "US Government work, public domain",
+   "credit": "USDA Farm Production and Conservation, NAIP",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/naip",
+   "reader": "newest",
+   "collection": "naip",
+   "asset": "image",
+   "bands": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "empty": 0,
+   "resample": "mean",
+   "uses": {
+    "en": "Counting roofs, tarps, solar panels or parking; training image models; checking any other layer by eye.",
+    "es": "Contar techos, toldos, placas solares o estacionamientos; entrenar modelos de imágenes; verificar a simple vista cualquier otra capa."
+   },
+   "cautions": {
+    "en": "Homes and yards can be seen: do not publish findings about one home. Colors differ from one flight to the next. No photos of Culebra.",
+    "es": "Se ven casas y patios: no publique hallazgos sobre una casa. Los colores cambian entre vuelos. No hay fotos de Culebra."
+   },
+   "expect": [
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 30,
+     "high": 220
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "green",
+   "name": "Sentinel-2 greenness (NDVI), last 12 months",
+   "what": {
+    "en": "How green the ground is, from -1 to 1: the median of the clearest images of the last year.",
+    "es": "Qué tan verde está el terreno, de -1 a 1: la mediana de las imágenes más despejadas del último año."
+   },
+   "unit": "NDVI",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "last 12 months",
+   "licence": "Copernicus Sentinel data: free, full and open; credit required",
+   "credit": "Contains modified Copernicus Sentinel data",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/sentinel-2-l2a",
+   "reader": "greenness",
+   "collection": "sentinel-2-l2a",
+   "images": 12,
+   "resample": "mean",
+   "uses": {
+    "en": "Vegetation health, drought, recovery after a storm, green space near homes.",
+    "es": "Salud de la vegetación, sequía, recuperación tras una tormenta, áreas verdes cerca de los hogares."
+   },
+   "cautions": {
+    "en": "Clouds are masked by a program that misses some. The figure moves with the season.",
+    "es": "Un programa elimina las nubes y se le escapan algunas. El valor cambia con la época del año."
+   },
+   "expect": [
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 0.6,
+     "high": 0.95
+    },
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 0,
+     "high": 0.45
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "surface_heat",
+   "name": "Landsat surface temperature, last two summers",
+   "what": {
+    "en": "Temperature of the surface (roofs, pavement, leaves) near 10:30 in the morning: the median of clear passes.",
+    "es": "Temperatura de la superficie (techos, pavimento, hojas) cerca de las 10:30 de la mañana: la mediana de los pases despejados."
+   },
+   "unit": "°C",
+   "native": "30 m (sensor 100 m)",
+   "native_m": 30,
+   "dates": "June to September, last two summers",
+   "licence": "US Government work, public domain",
+   "credit": "USGS/NASA Landsat",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2",
+   "reader": "heat",
+   "collection": "landsat-c2-l2",
+   "resample": "mean",
+   "uses": {
+    "en": "Hot spots of a town, shade and trees against heat.",
+    "es": "Puntos calientes de un pueblo, sombra y árboles frente al calor."
+   },
+   "cautions": {
+    "en": "It is not air temperature. The published figures by barrio are in heat_barrio.json, with a stricter method.",
+    "es": "No es la temperatura del aire. Las cifras publicadas por barrio están en heat_barrio.json, con un método más estricto."
+   },
+   "expect": [
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 32,
+     "high": 48
+    },
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 14,
+     "high": 30
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "radar",
+   "name": "Sentinel-1 radar echo (VV), last 90 days",
+   "what": {
+    "en": "Strength of the radar echo. Radar sees through clouds and at night; calm water looks dark.",
+    "es": "Fuerza del eco de radar. El radar ve a través de las nubes y de noche; el agua en calma se ve oscura."
+   },
+   "unit": "dB",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "last 90 days",
+   "licence": "Copernicus Sentinel data: free, full and open; credit required",
+   "credit": "Contains modified Copernicus Sentinel data, processed by Catalyst for Microsoft Planetary Computer",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc",
+   "reader": "radar",
+   "collection": "sentinel-1-rtc",
+   "images": 12,
+   "resample": "mean",
+   "uses": {
+    "en": "Flooded ground after a storm (compare one image with this median), wet fields.",
+    "es": "Terreno inundado tras una tormenta (compare una imagen con esta mediana), campos mojados."
+   },
+   "cautions": {
+    "en": "Steep mountains leave shadows and gaps. Flooded streets between buildings do not look dark.",
+    "es": "Las montañas empinadas dejan sombras y huecos. Las calles inundadas entre edificios no se ven oscuras."
+   },
+   "expect": [
+    {
+     "place": "Lago Dos Bocas",
+     "at": [
+      -66.668,
+      18.333
+     ],
+     "low": -30,
+     "high": -9
+    },
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": -9,
+     "high": 6
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "landcover",
+   "name": "Land cover 2023, 9 classes (Impact Observatory and Esri)",
+   "what": {
+    "en": "What covers the ground, from a year of satellite images.",
+    "es": "Lo que cubre el terreno, según un año de imágenes de satélite."
+   },
+   "unit": "class",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "2023 (files for 2017 to 2023)",
+   "licence": "CC BY 4.0",
+   "credit": "Impact Observatory, Microsoft and Esri",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/io-lulc-annual-v02",
+   "reader": "newest",
+   "collection": "io-lulc-annual-v02",
+   "asset": "data",
+   "when": "2023-01-01/2023-12-31",
+   "classes": {
+    "1": "water",
+    "2": "trees",
+    "4": "flooded vegetation",
+    "5": "crops",
+    "7": "built area",
+    "8": "bare ground",
+    "9": "snow or ice",
+    "10": "clouds",
+    "11": "rangeland"
+   },
+   "resample": "class",
+   "uses": {
+    "en": "Urban growth, forest and farm land, runoff.",
+    "es": "Crecimiento urbano, bosque y terreno agrícola, escorrentía."
+   },
+   "cautions": {
+    "en": "A model made it: about 75% of cells are right. Published by barrio in landcover_barrio.json, 2017 to 2024.",
+    "es": "La hizo un modelo: cerca del 75 % de las celdas son correctas. Publicada por barrio en landcover_barrio.json, 2017 a 2024."
+   },
+   "expect": [
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 2,
+     "high": 2
+    },
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 7,
+     "high": 7
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "landcover_esa",
+   "name": "Land cover 2021, 11 classes (ESA WorldCover)",
+   "what": {
+    "en": "A second, independent map of what covers the ground.",
+    "es": "Un segundo mapa, independiente, de lo que cubre el terreno."
+   },
+   "unit": "class",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "2021",
+   "licence": "CC BY 4.0",
+   "credit": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/esa-worldcover",
+   "reader": "newest",
+   "collection": "esa-worldcover",
+   "asset": "map",
+   "when": "2021-01-01/2021-12-31",
+   "classes": {
+    "10": "trees",
+    "20": "shrubs",
+    "30": "grass",
+    "40": "crops",
+    "50": "built area",
+    "60": "bare or sparse vegetation",
+    "70": "snow or ice",
+    "80": "water",
+    "90": "herbaceous wetland",
+    "95": "mangroves",
+    "100": "moss or lichen"
+   },
+   "resample": "class",
+   "uses": {
+    "en": "Checking the other land cover map; mangroves, which it has as a class.",
+    "es": "Verificar el otro mapa de cobertura; manglares, que aquí son una clase."
+   },
+   "cautions": {
+    "en": "It counts yards as grass or trees, so its built area is much smaller than the other map's.",
+    "es": "Cuenta los patios como pasto o árboles, así que su área construida es mucho menor que la del otro mapa."
+   },
+   "expect": [
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 10,
+     "high": 10
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "rain",
+   "name": "CHIRPS v3 rain, newest 12 months",
+   "what": {
+    "en": "Rain that fell in the newest twelve months.",
+    "es": "Lluvia que cayó en los doce meses más recientes."
+   },
+   "unit": "mm",
+   "native": "about 5 km",
+   "native_m": 5500,
+   "dates": "newest 12 months (monthly files since 1981)",
+   "licence": "Creative Commons Zero (public domain)",
+   "credit": "Climate Hazards Center, UC Santa Barbara (CHIRPS v3)",
+   "url_page": "https://www.chc.ucsb.edu/data/chirps3",
+   "reader": "months",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/monthly/global/cogs/chirps-v3.0.{y}.{m:02d}.cog",
+   "low": 0,
+   "resample": "smooth",
+   "uses": {
+    "en": "Wet and dry years beside drought, reservoirs and crops.",
+    "es": "Años lluviosos y secos junto a la sequía, los embalses y los cultivos."
+   },
+   "cautions": {
+    "en": "Cells of 5 km: a small barrio gets the figure of its surroundings. An estimate from satellites and gauges.",
+    "es": "Celdas de 5 km: un barrio pequeño recibe el valor de sus alrededores. Es un estimado de satélites y pluviómetros."
+   },
+   "expect": [
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 1800,
+     "high": 6500
+    },
+    {
+     "place": "Lajas Valley",
+     "at": [
+      -67.07,
+      18.0
+     ],
+     "low": 400,
+     "high": 2200
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "rain100",
+   "name": "NOAA Atlas 14 rain of a 100-year storm, 24 hours",
+   "what": {
+    "en": "Rain in 24 hours that has a 1% chance of being equaled or passed in any year.",
+    "es": "Lluvia en 24 horas que tiene un 1 % de probabilidad de igualarse o superarse en un año cualquiera."
+   },
+   "unit": "mm",
+   "native": "about 90 m",
+   "native_m": 90,
+   "dates": "2006 study, files of 2008",
+   "licence": "US Government work, public domain",
+   "credit": "NOAA Atlas 14, Volume 3",
+   "url_page": "https://hdsc.nws.noaa.gov/pfds/pfds_pr.html",
+   "reader": "files",
+   "urls": [
+    "https://hdsc.nws.noaa.gov/pub/hdsc/data/pr/pr100yr24ha.zip!pr100yr24ha.asc"
+   ],
+   "scale": 0.0254,
+   "resample": "smooth",
+   "uses": {
+    "en": "Design storms: which low spots, culverts or streams a strong rain fills.",
+    "es": "Tormentas de diseño: qué hondonadas, alcantarillas o quebradas llena una lluvia fuerte."
+   },
+   "cautions": {
+    "en": "Rain records end before María (2017). NOAA keeps files for other storms, from 5 minutes to 60 days and 1 to 1,000 years.",
+    "es": "Los registros de lluvia terminan antes de María (2017). NOAA tiene archivos de otras tormentas, de 5 minutos a 60 días y de 1 a 1,000 años."
+   },
+   "expect": [
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 200,
+     "high": 480
+    },
+    {
+     "place": "Cerro de Punta",
+     "at": [
+      -66.592,
+      18.1725
+     ],
+     "low": 300,
+     "high": 800
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "soil_water",
+   "name": "Water the top 30 cm of soil can hold (USDA gNATSGO)",
+   "what": {
+    "en": "Water, in mm, that the top 30 cm of soil can store for plants.",
+    "es": "Agua, en mm, que los primeros 30 cm del suelo pueden guardar para las plantas."
+   },
+   "unit": "mm",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "2020 snapshot of the soil survey",
+   "licence": "US Government work, public domain",
+   "credit": "USDA NRCS, gNATSGO",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/gnatsgo-rasters",
+   "reader": "newest",
+   "collection": "gnatsgo-rasters",
+   "asset": "aws0_30",
+   "resample": "mean",
+   "uses": {
+    "en": "Farming, drought, runoff.",
+    "es": "Agricultura, sequía, escorrentía."
+   },
+   "cautions": {
+    "en": "City soils often have no value. soils.geojson has newer figures by soil unit.",
+    "es": "Los suelos urbanos muchas veces no tienen valor. soils.geojson tiene cifras más nuevas por unidad de suelo."
+   },
+   "expect": [
+    {
+     "place": "Lajas Valley",
+     "at": [
+      -67.07,
+      18.0
+     ],
+     "low": 20,
+     "high": 75
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "soil_carbon",
+   "name": "Carbon in the top 30 cm of soil (USDA gNATSGO)",
+   "what": {
+    "en": "Organic carbon stored in the top 30 cm of soil.",
+    "es": "Carbono orgánico guardado en los primeros 30 cm del suelo."
+   },
+   "unit": "g/m²",
+   "native": "10 m",
+   "native_m": 10,
+   "dates": "2020 snapshot of the soil survey",
+   "licence": "US Government work, public domain",
+   "credit": "USDA NRCS, gNATSGO",
+   "url_page": "https://planetarycomputer.microsoft.com/dataset/gnatsgo-rasters",
+   "reader": "newest",
+   "collection": "gnatsgo-rasters",
+   "asset": "soc0_30",
+   "resample": "mean",
+   "uses": {
+    "en": "Carbon in farm and forest land.",
+    "es": "Carbono en terreno agrícola y bosque."
+   },
+   "cautions": {
+    "en": "Same cautions as soil_water.",
+    "es": "Las mismas cautelas que soil_water."
+   },
+   "expect": [
+    {
+     "place": "Lajas Valley",
+     "at": [
+      -67.07,
+      18.0
+     ],
+     "low": 1500,
+     "high": 15000
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "tree_loss",
+   "name": "Year tree cover was lost, 2001 to 2025 (Hansen)",
+   "what": {
+    "en": "The year, after 2000, in which the cell lost its tree cover (17 is 2017); 0 is no loss.",
+    "es": "El año, después del 2000, en que la celda perdió su cobertura arbórea (17 es 2017); 0 es sin pérdida."
+   },
+   "unit": "class",
+   "native": "about 28 m",
+   "native_m": 28,
+   "dates": "2001 to 2025",
+   "licence": "CC BY 4.0",
+   "credit": "Hansen/UMD/Google/USGS/NASA",
+   "url_page": "https://glad.earthengine.app/view/global-forest-change",
+   "reader": "files",
+   "urls": [
+    "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_lossyear_20N_070W.tif"
+   ],
+   "nodata": 255,
+   "classes": {
+    "0": "no loss",
+    "1": "lost in 2001",
+    "2": "lost in 2002",
+    "3": "lost in 2003",
+    "4": "lost in 2004",
+    "5": "lost in 2005",
+    "6": "lost in 2006",
+    "7": "lost in 2007",
+    "8": "lost in 2008",
+    "9": "lost in 2009",
+    "10": "lost in 2010",
+    "11": "lost in 2011",
+    "12": "lost in 2012",
+    "13": "lost in 2013",
+    "14": "lost in 2014",
+    "15": "lost in 2015",
+    "16": "lost in 2016",
+    "17": "lost in 2017",
+    "18": "lost in 2018",
+    "19": "lost in 2019",
+    "20": "lost in 2020",
+    "21": "lost in 2021",
+    "22": "lost in 2022",
+    "23": "lost in 2023",
+    "24": "lost in 2024",
+    "25": "lost in 2025"
+   },
+   "resample": "class",
+   "uses": {
+    "en": "Where María, fires or clearing took trees.",
+    "es": "Dónde María, los fuegos o el desmonte quitaron árboles."
+   },
+   "cautions": {
+    "en": "Loss is not deforestation: trees may have grown back. Published by barrio already.",
+    "es": "La pérdida no es deforestación: los árboles pueden haber vuelto a crecer. Ya está publicada por barrio."
+   },
+   "expect": [
+    {
+     "place": "Santurce, San Juan",
+     "at": [
+      -66.065,
+      18.447
+     ],
+     "low": 0,
+     "high": 25
+    }
+   ],
+   "checked_on": "2026-12-24"
+  },
+  {
+   "id": "open_water",
+   "name": "How often water was seen, 1984 to 2021 (JRC)",
+   "what": {
+    "en": "Share of the satellite images, 1984 to 2021, in which the cell was open water.",
+    "es": "Por ciento de las imágenes de satélite, 1984 a 2021, en que la celda era agua."
+   },
+   "unit": "%",
+   "native": "about 28 m",
+   "native_m": 28,
+   "dates": "1984 to 2021",
+   "licence": "Free of charge, without restriction; credit required",
+   "credit": "EC JRC/Google (Global Surface Water)",
+   "url_page": "https://global-surface-water.appspot.com/download",
+   "reader": "files",
+   "urls": [
+    "https://storage.googleapis.com/global-surface-water/downloads2021/occurrence/occurrence_70W_20Nv1_4_2021.tif"
+   ],
+   "nodata": 255,
+   "resample": "mean",
+   "uses": {
+    "en": "Reservoirs, lagoons and land that floods for long.",
+    "es": "Embalses, lagunas y terreno que se inunda por mucho tiempo."
+   },
+   "cautions": {
+    "en": "Misses short floods and water under trees or narrower than about 30 m.",
+    "es": "No capta inundaciones cortas ni agua bajo árboles o de menos de unos 30 m de ancho."
+   },
+   "expect": [
+    {
+     "place": "Lago Dos Bocas",
+     "at": [
+      -66.668,
+      18.333
+     ],
+     "low": 30,
+     "high": 100
+    },
+    {
+     "place": "El Yunque forest",
+     "at": [
+      -65.79,
+      18.3
+     ],
+     "low": 0,
+     "high": 1
+    }
+   ],
+   "checked_on": "2026-12-24"
+  }
+ ]
+}

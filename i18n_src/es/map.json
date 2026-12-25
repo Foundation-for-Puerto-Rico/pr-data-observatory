@@ -145,7 +145,7 @@
  "<b>GitHub Pages</b>, which hosts the observatory itself: every page and its data.": "<b>GitHub Pages</b>, que aloja el observatorio: cada página y sus datos.",
  "<b>Google Fonts</b> (<span translate=\"no\">fonts.googleapis.com</span>, <span translate=\"no\">fonts.gstatic.com</span>): the fonts, on every page.": "<b>Google Fonts</b> (<span translate=\"no\">fonts.googleapis.com</span>, <span translate=\"no\">fonts.gstatic.com</span>): los tipos de letra, en todas las páginas.",
  "<b>cdnjs</b> (<span translate=\"no\">cdnjs.cloudflare.com</span>): code libraries (Leaflet, MapLibre, Chart.js) on the map, 3D and Housing pages and the barrio vulnerability page.": "<b>cdnjs</b> (<span translate=\"no\">cdnjs.cloudflare.com</span>): bibliotecas de código (Leaflet, MapLibre, Chart.js) en las páginas del mapa, 3D y Vivienda, y en la de vulnerabilidad por barrio.",
- "<b>unpkg</b> (<span translate=\"no\">unpkg.com</span>): the deck.gl and PMTiles libraries of the 3D view.": "<b>unpkg</b> (<span translate=\"no\">unpkg.com</span>): las bibliotecas deck.gl y PMTiles de la vista 3D.",
+ "<b>unpkg</b> (<span translate=\"no\">unpkg.com</span>): the deck.gl and PMTiles libraries of the 3D view; PMTiles also draws the layer Shape of the ground (lidar) of the map.": "<b>unpkg</b> (<span translate=\"no\">unpkg.com</span>): las bibliotecas deck.gl y PMTiles de la vista 3D; PMTiles también dibuja la capa Forma del terreno (lidar) del mapa.",
  "<b>OpenFreeMap</b> (<span translate=\"no\">tiles.openfreemap.org</span>, served through Cloudflare): the base map's style, vector tiles, icons and label fonts, on the map, 3D and barrio vulnerability pages.": "<b>OpenFreeMap</b> (<span translate=\"no\">tiles.openfreemap.org</span>, servido a través de Cloudflare): el estilo, los mosaicos vectoriales, los íconos y los tipos de letra de las etiquetas del mapa base, en las páginas del mapa, 3D y de vulnerabilidad por barrio.",
  "<b>Amazon Web Services</b> (<span translate=\"no\">s3.amazonaws.com</span>): the terrain elevation tiles of the 3D view.": "<b>Amazon Web Services</b> (<span translate=\"no\">s3.amazonaws.com</span>): los mosaicos de elevación del terreno de la vista 3D.",
  "<b>NOAA</b> (<span translate=\"no\">coast.noaa.gov</span>): the sea level rise tiles, on the map and 3D pages, only while that layer is on.": "<b>NOAA</b> (<span translate=\"no\">coast.noaa.gov</span>): los mosaicos de aumento del nivel del mar, en las páginas del mapa y 3D, solo mientras esa capa está encendida.",
@@ -978,5 +978,6 @@
  "Municipal bus stops without a timetable": "Paradas municipales sin horario",
  "Beach water sampling points (past samples)": "Puntos de muestreo del agua de las playas (muestras pasadas)",
  "Low spots where rain can pool": "Hondonadas donde puede acumularse la lluvia",
- "USGS 3DEP lidar": "Lidar del USGS 3DEP"
+ "USGS 3DEP lidar": "Lidar del USGS 3DEP",
+ "Shape of the ground (lidar)": "Forma del terreno (lidar)"
 }
