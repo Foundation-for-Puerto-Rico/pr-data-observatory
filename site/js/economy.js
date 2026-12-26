@@ -165,7 +165,7 @@ function ecLevelDraw(L) {   // a shaded layer by barrio: js/econ_level.js and it
 // Settings > Area of any shaded layer: the municipios (the default), its barrios, or a larger area for the whole map: the tourism regions, the senatorial or the
 // representative districts. The one or two shaded datasets are then drawn on those areas, one value each (core/mapby.js, js/econ_mapby.js, loaded on first use
 // with profile_region.js, whose rules make the values). The link keeps it as mb=tourism, senate or house.
-const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=10', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
+const MAPBY_RE = /^(tourism|senate|house)$/, MB_JS = ['js/profile_region.js?v=11', 'js/core/mapby.js?v=1', 'js/econ_mapby.js?v=2'];
 function ecArea(L, val) {   // Settings > Area: the municipios, the barrios of this layer, or a larger area for the whole map
   EC.biv = null;   // a chosen color names other places once the areas change
   if (MAPBY_RE.test(val)) { EC.mapBy = val; EC.layers.forEach(l => { l.level = ''; }); }
@@ -381,7 +381,7 @@ function ecRelation() {
 }
 function ecSideLib() {
   if (EC.sbOk) return Promise.resolve();
-  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=8'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
+  return EC.sbP || (EC.sbP = allIn([I18N.load('sidebyside'), ecScripts(['js/core/minimap.js?v=2', 'js/sidebyside.js?v=9'])]).then(() => { EC.sbOk = true; }, e => { EC.sbP = null; throw e; }));
 }
 function ecSideOpen() {
   if (ecVisible().length < 2) { toast(T('Side by side needs two datasets on the map.'), 4000); return Promise.resolve(false); }

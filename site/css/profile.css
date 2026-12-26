@@ -39,6 +39,18 @@ html:has(.prof-page) { scroll-padding-top: calc(var(--topbar-height) + 68px); }
 .stack table.pf-tbl tr.pf-g > :last-child { visibility: hidden; }   /* the line needs no name: under it "Trend" would read as part of the column below */
 .stack .pf-spark { width: 100%; max-width: 110px; }
 @media print { .pf-find { display: none; } table.pf-tbl tr.pf-g, table.pf-tbl tr.pf-g > * { position: static !important; } }
+/* Two regions or districts side by side (js/profile_compare.js) */
+.pf-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 100%; }
+.pf-pick[hidden] { display: none; }
+.pf-two #pMap, .pf-two #pTourism { display: none; }
+.pf-place + .pf-place { margin-top: 14px; }
+.pf-place h2 i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 6px; }
+.pf-place p, .pf-place details { margin: 0 0 4px; font-size: 13px; }
+.pf-place summary { cursor: pointer; }
+table.pf-vs wbr { display: none; }
+.stack table.pf-vs wbr { display: inline; }
+table.pf-vs .pf-dif { font-weight: 600; }
+table.pf-vs .pf-spark { height: 32px; }
 .pf-miss { color: var(--color-text-muted); font-style: italic; }
 .pf-spark { width: 110px; height: 26px; display: block; }
 .prof .dict-nav a small { color: var(--color-text-muted); float: right; }

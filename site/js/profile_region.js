@@ -132,5 +132,5 @@ const ProfRegion = (() => {
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { agg, weights, POOL, CHANGE, LAND };
-  return { agg, rowOf, render, csv, POOL };
+  return { agg, rowOf, render, csv, POOL, MARK, HOW };
 })();
