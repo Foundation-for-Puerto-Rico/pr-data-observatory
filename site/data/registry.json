@@ -1,7 +1,7 @@
 {
- "built": "2026-12-25",
+ "built": "2026-12-26",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 198815568,
+ "total_bytes": 198815580,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 291,
-  "bytes": 198815568,
+  "bytes": 198815580,
   "records": 12046632,
   "fields": 3684,
   "values": 17167933,
@@ -21,7 +21,7 @@
   "counted_files": 246,
   "documenting_items": 1130,
   "first_published": "2026-10-01",
-  "last_updated": "2026-12-25"
+  "last_updated": "2026-12-26"
  },
  "history": [
   {
@@ -631,6 +631,15 @@
    "date": "2026-12-24",
    "files": 291,
    "bytes": 198815568,
+   "records": 12046632,
+   "fields": 3684,
+   "values": 17167933,
+   "items": 1583
+  },
+  {
+   "date": "2026-12-26",
+   "files": 291,
+   "bytes": 198815580,
    "records": 12046632,
    "fields": 3684,
    "values": 17167933,
@@ -7597,7 +7606,7 @@
    "file": "meta.json",
    "title": "Build information and source list",
    "bytes": 14294,
-   "gzip_bytes": 4810,
+   "gzip_bytes": 4811,
    "loaded_by": [
     {
      "route": "map",
@@ -8353,7 +8362,7 @@
    "file": "operators.json",
    "title": "Transit operators and the state of their data",
    "bytes": 98557,
-   "gzip_bytes": 18702,
+   "gzip_bytes": 18703,
    "loaded_by": [
     {
      "route": "map",
@@ -8368,7 +8377,7 @@
    "tier": "small",
    "geography": "none",
    "time": "snapshot",
-   "built": "2026-12-25",
+   "built": "2026-12-26",
    "kind": "data",
    "records": 484,
    "fields": 38,
@@ -11643,7 +11652,7 @@
    "file": "transit_reach.json",
    "title": "Transit by barrio: stops with a current timetable, other service, or none",
    "bytes": 74760,
-   "gzip_bytes": 25791,
+   "gzip_bytes": 25793,
    "loaded_by": [
     {
      "route": "treach",
@@ -11658,15 +11667,15 @@
    "tier": "small",
    "geography": "barrio",
    "time": "snapshot",
-   "built": "2026-12-25",
+   "built": "2026-12-26",
    "kind": "data",
    "records": 979,
    "fields": 28,
    "values": 14451,
    "vertices": null,
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-25",
-   "versions": 32,
+   "last_updated": "2026-12-26",
+   "versions": 33,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -11685,8 +11694,8 @@
   {
    "file": "transit_routes.geojson",
    "title": "Transit routes, all operators",
-   "bytes": 708664,
-   "gzip_bytes": 145750,
+   "bytes": 708676,
+   "gzip_bytes": 145748,
    "loaded_by": [
     {
      "route": "3d",
@@ -11707,8 +11716,8 @@
    "values": 2308,
    "vertices": 30764,
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-24",
-   "versions": 24,
+   "last_updated": "2026-12-26",
+   "versions": 25,
    "documented_by": 14,
    "review": {
     "status": "unstated",
