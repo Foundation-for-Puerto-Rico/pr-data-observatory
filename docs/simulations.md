@@ -43,7 +43,7 @@ The residents and homes are those of `exposure_municipio.json`. The block drawin
 | `site/js/closures.js` | The same model in the browser. One closure takes about 60 ms. |
 | `site/js/closures_page.js` | The map, the lists, the flood button and the address (`#x=<lng>,<lat>;…&f=1`). |
 
-**How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 73 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
+**How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 71 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
 
 **The flood button.** It closes at once the 23,477 stretches of road that `cutoff.py` closes in FEMA's 1% annual chance flood area, by the same rules: expressways and the spans of sound bridges stay open. The file holds the first and the last closed point of each one, because no one can pass either.
 
@@ -52,13 +52,15 @@ The residents and homes are those of `exposure_municipio.json`. The block drawin
 | Residents with no open road to a hospital | 531,988 (16.2%) | 532,031 (16.2%) |
 | of them, on a street that floods | 257,286 | 255,628 |
 | of them, on a dry street | 274,702 | 276,403 |
-| Residents with a drive 5 minutes or more longer | 597,792 | not measured |
+| Residents with a drive 5 minutes or more longer | 601,706 | not measured |
 
 The two agree because they use the same roads and the same rules. On the same census table, `cutoff.py` gives exactly the figures of this model: the small differences come from block points that the Census has moved since November. This shows that the program is right, not that the model matches a real flood. It is a worst case, with the 1% flood everywhere at once.
 
 **Nothing loads until the visitor opens it.** The road graph is 3.4 MB compressed, so it is under "on first use" in the page's budget.
 
-**The bridges.** Of 2,426 bridges, 1,890 were closed one at a time. The other 536 have no road within 60 m, or another road passes within 15 m without meeting theirs (an overpass), so the inventory's point does not say which road they carry. 85 bridges cut someone off and 374 delay someone by 5 minutes or more. Those with the same result as another are listed once. The lists say who depends on a bridge, not how likely it is to close.
+**The hospitals.** They are the places of OpenStreetMap whose name says hospital or medical center. On 2026-12-28 two were taken out that do not serve residents: a veterinary hospital and a prison's medical center (`conditions.NOT_FOR_RESIDENTS`). No one more is cut off without them; the residents with a longer drive in the flood case went from 597,792 to 601,706. The list still has places that look psychiatric or for rehabilitation: which ones should count is a question for the specialist.
+
+**The bridges.** Of 2,426 bridges, 1,890 were closed one at a time. The other 536 have no road within 60 m, or another road passes within 15 m without meeting theirs (an overpass), so the inventory's point does not say which road they carry. 85 bridges cut someone off and 373 delay someone by 5 minutes or more. Those with the same result as another are listed once. The lists say who depends on a bridge, not how likely it is to close.
 
 **The check: four bridges that hurricanes closed.** The news gives the place, not the bridge's number. We matched each one in the inventory by its road, river and position, and three of the four also have a temporary bridge there (numbers that begin with E).
 
