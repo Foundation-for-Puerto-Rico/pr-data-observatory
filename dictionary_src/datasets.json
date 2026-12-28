@@ -1141,7 +1141,7 @@
    "file": "transit_routes.geojson",
    "title": {
     "en": "Transit routes, all operators",
-    "es": "Rutas de transporte público, todos los operadores"
+    "es": "Rutas de transporte colectivo, todos los operadores"
    },
    "domains": [
     "infrastructure.mobility"
@@ -1200,7 +1200,7 @@
    "file": "route_compare.json",
    "title": {
     "en": "Route analysis: bus routes compared on service, route, peak-hour intersections, connections and residents",
-    "es": "Análisis de ruta: rutas de autobús comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
+    "es": "Análisis de ruta: rutas de guagua comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
    },
    "domains": [
     "infrastructure.mobility",
@@ -1274,7 +1274,7 @@
      "note": "Two questions for Compliance before the 'In review' marker is taken off: (1) the GII 2020 is CC BY-NC-ND 3.0 IGO and FPR's printed ranks place Puerto Rico among its values (a derived result that WIPO can confirm); (2) three 2021 values come from proprietary sources (IHS Markit country risk, Clarivate Web of Science, Brand Finance) and are shown as FPR published them in 2021, with attribution and not updated. The GII 2026 comparison uses WIPO's CC BY 4.0 database and publishes only counts and percentiles, not third-party values.",
      "summary": {
       "en": "GII 2020 ranks (CC BY-NC-ND) and three proprietary 2021 values",
-      "es": "posiciones del GII 2020 (CC BY-NC-ND) y tres valores propietarios de 2021"
+      "es": "posiciones del GII 2020 (CC BY-NC-ND) y tres valores de fuentes privadas de 2021"
      }
     }
    ]
@@ -2042,7 +2042,7 @@
    "file": "data_facts.json",
    "title": {
     "en": "Facts from the source: every figure compared with its publisher",
-    "es": "Datos de la fuente: cada cifra comparada con su publicador"
+    "es": "Datos de la fuente: cada cifra comparada con la de quien la publica"
    },
    "domains": [
     "system.docs"
@@ -4841,7 +4841,7 @@
    "file": "conditions_series.json",
    "title": {
     "en": "Local conditions by municipio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS), street intersections and drive time to a general hospital",
-    "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en auto a un hospital general"
+    "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en carro a un hospital general"
    },
    "domains": [
     "environment",
@@ -4893,7 +4893,7 @@
    "file": "conditions_barrio.json",
    "title": {
     "en": "Local conditions by barrio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS, estimated), street intersections and drive time to a general hospital, 901 barrios",
-    "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en auto a un hospital general, 901 barrios"
+    "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en carro a un hospital general, 901 barrios"
    },
    "domains": [
     "environment",
@@ -5610,7 +5610,7 @@
    "file": "climb_series.json",
    "title": {
     "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP)",
-    "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP)"
+    "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo permitido para una rampa (USGS 3DEP)"
    },
    "geography": {
     "level": "municipio",
@@ -6221,7 +6221,7 @@
    "file": "broadband_series.json",
    "title": {
     "en": "Fixed broadband by municipio, June 2023-2026: locations, the shares served, underserved and unserved (NTIA BEAD tiers), and fiber (FCC Broadband Data Collection)",
-    "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones servidas, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
+    "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones con servicio, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
    },
    "geography": {
     "level": "municipio",
@@ -7313,7 +7313,7 @@
    "file": "slope_series.json",
    "title": {
     "en": "Slope of the land by municipio: land steeper than 15% and than 30%, and the mean slope (USGS 3DEP 10 m)",
-    "es": "Pendiente del terreno por municipio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
+    "es": "Pendiente del terreno por municipio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
    },
    "geography": {
     "level": "municipio",
@@ -7344,7 +7344,7 @@
    "file": "slope_barrio.json",
    "title": {
     "en": "Slope of the land by barrio: land steeper than 15% and than 30%, and the mean slope, 901 barrios (USGS 3DEP 10 m)",
-    "es": "Pendiente del terreno por barrio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
+    "es": "Pendiente del terreno por barrio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
    },
    "geography": {
     "level": "barrio",
@@ -7577,7 +7577,7 @@
    "file": "landcover_surface_change.json",
    "title": {
     "en": "Land cover change image: its corners, size, periods and pairs of classes",
-    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases"
+    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus períodos y sus pares de clases"
    },
    "geography": {
     "level": "none",
@@ -7697,7 +7697,7 @@
    "file": "treeloss_surface.json",
    "title": {
     "en": "Tree cover loss image: its corners, size, years and periods",
-    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus períodos"
    },
    "geography": {
     "level": "none",
@@ -7777,7 +7777,7 @@
    "file": "health_conditions.json",
    "title": {
     "en": "Health conditions of adults in Puerto Rico: the share with each of 15 chronic conditions and risk factors, 2011 to 2025, with the median US state (CDC BRFSS)",
-    "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con el estado mediano de EE. UU. (CDC BRFSS)"
+    "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con la mediana de los estados de EE. UU. (CDC BRFSS)"
    },
    "domains": [
     "health"
@@ -9286,7 +9286,7 @@
    "file": "electricity_bill.json",
    "title": {
     "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
-    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada período desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
    },
    "geography": {
     "level": "island",
