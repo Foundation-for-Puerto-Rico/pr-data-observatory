@@ -132,13 +132,13 @@ The automatic refresh is the unit `visitor_economy` of `refresh/sources.json`. T
 the data changed, it opens a pull request that waits for a person (`review: "human"`), because a new month changes the headline figures. To run it at any
 time: **Actions**, **Rebuild a data source**, **Run workflow**, unit `visitor_economy`.
 
-What it needs, and where each part stands (2026-12-23):
+What it needs, and where each part stands (2026-12-28; all done):
 
 1. **An identity for the refresh.** Done: an app registration (service principal) in FPR's Microsoft Entra tenant, with no other permissions. Its secret
    is kept in FPR's Azure Key Vault and expires on 2027-12-02; renew it before then and update the GitHub secret.
 2. **Fabric tenant settings** (a Fabric administrator). Done, confirmed on 2026-12-07: "Service principals can call Fabric public APIs" (Developer settings) and
    "Semantic Model Execute Queries REST API" (Integration settings, once called "Dataset Execute Queries REST API") are on for the whole organization.
-3. **Access to the results only.** To confirm: the identity must be a member of the security group, because the group holds the permissions. Share two semantic models with that group (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS". Do not
+3. **Access to the results only.** Done. The identity must stay a member of the security group, because the group holds the permissions. To set it up again: share two semantic models with that group (Read and Build): "VEP Final Output Model" and "Passenger Data - BTS". Do not
    add it to the workspace (the script asks for each model by its own address, `datasets/<id>/executeQueries`, which needs no workspace role), and do not share "Hotel Pricing Model": it holds the hotel rate tables. The room inventory the page shows (`gold_prtc_hotels`)
    is exposed in "VEP Final Output Model" for this reason. If a query fails because the models are Direct Lake, bind them to a fixed-identity connection
    so the identity needs no access to the lakehouse (this changes the live models: the workspace owner decides).
@@ -152,14 +152,15 @@ What it needs, and where each part stands (2026-12-23):
    inventory (`prtc_room_inventory`) follows it.
 6. **The capacity.** The Fabric capacity must be running when the refresh runs.
 
-The runs of December 9, 10 and 11, 2026 signed in, but every query answered 404. Two likely causes: the group had no members on December 7, and the script used
-the address `groups/<workspace>/datasets/<id>`, which also asks for access to the workspace (changed on 2026-12-23). A rebuild started by hand shows if both are solved.
+The runs of December 9, 10 and 11, 2026 signed in, but every query answered 404. The script then stopped using
+the address `groups/<workspace>/datasets/<id>`, which also asks for access to the workspace, but a test on December 23 still answered 404 (`PowerBIEntityNotFound`): the
+identity could not see the models. A test on December 28 read every table, and the data were the same as the published files.
 
 When Fabric cannot be read (no secrets yet, the tenant settings off, the capacity paused), the script keeps the published files and exits 0, so the page
 never goes blank. On GitHub Actions it says why as a warning on the run and in its summary, and the rebuild ends with "Nothing to publish". A 401, 403 or
 404 from Fabric adds a hint about steps 2 and 3, and the message carries Fabric's own error code.
 
-The first run after step 3: start the rebuild by hand and read its summary. If it publishes, review the pull request against the model's "VE Output"
+After a change to any of these steps, start the rebuild by hand and read its summary. If it publishes, review the pull request against the model's "VE Output"
 report.
 
 ## Reading the figures
