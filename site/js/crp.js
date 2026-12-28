@@ -386,6 +386,9 @@
         counts[bucket]++;
       }
       find('gapBreakdown').textContent=labels.map((label,i)=>label+' ('+counts[i]+')').join(' · ');
+      const documented=eligible.filter(r=>r.lead && r.timeframe);
+      find('gapBreakdown').textContent+=' · '+t('Responsable, plazo y costo simple en el índice','Lead, timeframe and simple cost in the index')+
+        ' ('+documented.length+'/'+current.length+'). '+t('Un dato ausente puede estar en el PDF.','Missing fields may appear in the PDF.');
       find('gapStats').innerHTML=[
         [current.length,t('Acciones','Actions')],
         [current.filter(r=>r.status==='prioritized').length,t('Priorizadas','Prioritized')],

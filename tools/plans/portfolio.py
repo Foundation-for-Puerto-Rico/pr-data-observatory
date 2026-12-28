@@ -137,7 +137,12 @@ def build():
             compromiso='Sin verificar',ejecucion='Sin verificar',brecha='Sin determinar',
             fuente=a['source'],pagina=a['page']))
     OUT.mkdir(exist_ok=True)
+    from tools.plans.readiness import annotate
+    annotate(rows,doc,read(ROOT/'site/data/wcrp_rvi_barrio.json'))
     table('Acciones.csv',rows)
+    flagged=[r for r in rows if r['revision']]
+    if flagged:
+        table('Revision-costos.csv',flagged)
     ids={i for row in rows for i in row['hma'].split(' | ') if i}
     if ids:
         table('Mitigacion.csv',[{k:x[k] for k in ('subapplicationIdentifier','benefitingCounties',
