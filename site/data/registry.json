@@ -1,7 +1,7 @@
 {
  "built": "2026-12-28",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 243799712,
+ "total_bytes": 243799629,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,10 +12,10 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 293,
-  "bytes": 243799712,
-  "records": 12055739,
+  "bytes": 243799629,
+  "records": 12055737,
   "fields": 3689,
-  "values": 17227298,
+  "values": 17227292,
   "items": 1585,
   "vertices": 5369736,
   "counted_files": 248,
@@ -648,10 +648,10 @@
   {
    "date": "2026-12-28",
    "files": 293,
-   "bytes": 243799712,
-   "records": 12055739,
+   "bytes": 243799629,
+   "records": 12055737,
    "fields": 3689,
-   "values": 17227298,
+   "values": 17227292,
    "items": 1585
   }
  ],
@@ -1972,7 +1972,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 39024,
-   "gzip_bytes": 11609,
+   "gzip_bytes": 11611,
    "loaded_by": [
     {
      "route": "map",
@@ -2007,7 +2007,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-28",
-   "versions": 606,
+   "versions": 608,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -9853,8 +9853,8 @@
   {
    "file": "road_closures.json",
    "title": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate)",
-   "bytes": 763701,
-   "gzip_bytes": 260612,
+   "bytes": 763618,
+   "gzip_bytes": 260580,
    "loaded_by": [],
    "title_es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado)",
    "domains": [
@@ -9866,15 +9866,15 @@
    "tier": "small",
    "geography": "block",
    "time": "static",
-   "built": "2026-12-24",
+   "built": "2026-12-28",
    "kind": "data",
-   "records": 59965,
+   "records": 59963,
    "fields": 25,
-   "values": 216456,
+   "values": 216450,
    "vertices": 24,
    "first_published": "2026-12-23",
-   "last_updated": "2026-12-23",
-   "versions": 1,
+   "last_updated": "2026-12-28",
+   "versions": 2,
    "documented_by": 1,
    "review": {
     "status": "none",
