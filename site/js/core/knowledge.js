@@ -20,7 +20,7 @@
     { id: 'landslides', label: { en: 'Hurricane María landslides', es: 'Deslizamientos del huracán María' }, icon: 'landslide', page: 'landslides-maria.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'hazards' },
     { id: 'act60', label: { en: 'Act 60', es: 'Ley 60' }, icon: 'account_balance', page: 'act60.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy' },
     { id: 'inflation', label: { en: 'Inflation', es: 'Inflación' }, icon: 'price_change', page: 'inflation.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'economy' },
-    { id: 'visitoreconomy', label: { en: 'Visitor economy', es: 'Economía del visitante' }, icon: 'luggage', page: 'visitor-economy.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'economy.visitor-economy' },
+    { id: 'visitoreconomy', label: { en: 'Visitor economy', es: 'Economía del visitante' }, icon: 'luggage', page: 'visitor-economy.html', status: 'published', ai: true, updated: '2026-12', domain: 'economy.visitor-economy' },
     { id: 'healthconditions', label: { en: 'Health conditions', es: 'Condiciones de salud' }, icon: 'monitor_heart', page: 'health-conditions.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'health' },
     { id: 'substanceuse', label: { en: 'Substance use', es: 'Uso de sustancias' }, icon: 'medication', page: 'substance-use.html', status: 'published', review: true, ai: true, updated: '2026-12', domain: 'health' },
     { id: 'reservoirs', label: { en: 'Reservoirs', es: 'Embalses' }, icon: 'water', page: 'reservoirs.html', status: 'published', review: true, ai: true, updated: '2026-11', domain: 'infrastructure' },
@@ -78,7 +78,7 @@
   }
 
   // Load the menu and footer after first paint.
-  const ITEMS_V = 40, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
+  const ITEMS_V = 41, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';

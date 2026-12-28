@@ -170,6 +170,7 @@ test('the page: its containers, and GDP and GNI shown from the data', () => {
   assert.deepStrictEqual(D.held, [], 'the model team cleared GDP and GNI on 2026-12-02');
   assert.ok(D.gdp_gni.summary.gdp[1] > 1e9 && D.gdp_gni.summary.gni[1][0] <= D.gdp_gni.summary.gni[1][1]);
   for (const r of D.gdp_gni.by_type) assert.ok(r.gdp <= r.spend && r.gni[1] <= r.gdp + 1, r.name);
-  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.doesNotMatch(html, /<meta name="robots"/, 'the review ended: search engines can list the page');
+  assert.doesNotMatch(html, /\(draft\)/, 'the review ended: the citation does not say draft');
   assert.doesNotMatch(html, /Xotelo|RapidAPI/i, 'the page names no collection service');
 });

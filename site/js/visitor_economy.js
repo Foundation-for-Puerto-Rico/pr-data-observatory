@@ -141,8 +141,8 @@
   function renderCite() {
     const y = S.year;
     $('#veRead').textContent = T('The model is updated every month. The figures for Puerto Rico on this page were read from it on {date}.', { date: citeDate(D.read) });
-    cite($('#veCite'), T('How to cite these figures.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.annual, y), date: citeDate(D.read) }), '');
-    cite($('#veRegCite'), T('How to cite the East study.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what} (draft), model results of {date}. PR Data Observatory.', { what: citeWhat(D.region, y), date: citeDate(D.read) }), '#east',
+    cite($('#veCite'), T('How to cite these figures.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, {what}, model results of {date}. PR Data Observatory.', { what: citeWhat(D.annual, y), date: citeDate(D.read) }), '');
+    cite($('#veRegCite'), T('How to cite the East study.'), T('Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what}, model results of {date}. PR Data Observatory.', { what: citeWhat(D.region, y), date: citeDate(D.read) }), '#east',
       T('It covers the figures of the East study only, not the estimate by region.'));
   }
 

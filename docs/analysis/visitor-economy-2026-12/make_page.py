@@ -43,16 +43,16 @@ JS = [
     ("The model is updated every month. The figures for Puerto Rico on this page were read from it on {date}.", "El modelo se actualiza cada mes. Las cifras de Puerto Rico en esta página se leyeron del modelo el {date}."),
     # how to cite the figures of the year chosen: the island, one region, the East study
     ("How to cite this region.", "Cómo citar esta región."), ("How to cite the East study.", "Cómo citar el estudio del Este."),
-    ("Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what} (draft), model results of {date}. PR Data Observatory.",
-     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estimado por región turística, {r}, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
-    ("Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what} (draft), model results of {date}. PR Data Observatory.",
-     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estudio del Este, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
+    ("Foundation for Puerto Rico, Visitor Economy Performance model, estimate by tourism region, {r}, {what}, model results of {date}. PR Data Observatory.",
+     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estimado por región turística, {r}, {what}, resultados del modelo al {date}. Observatorio de Datos de PR."),
+    ("Foundation for Puerto Rico, Visitor Economy Performance model, East study, {what}, model results of {date}. PR Data Observatory.",
+     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, estudio del Este, {what}, resultados del modelo al {date}. Observatorio de Datos de PR."),
     ("It covers the estimate by region only. The official figures for the East are those of the East study below, which has its own citation.", "Cubre solo el estimado por región. Las cifras oficiales del Este son las del estudio del Este, más abajo, que tiene su propia cita."),
     ("It covers the figures of the East study only, not the estimate by region.", "Cubre solo las cifras del estudio del Este, no el estimado por región."),
     ("Copy the citation", "Copiar la cita"), ("Citation copied.", "Cita copiada."), ("This browser did not allow the copy: select the text instead.", "Este navegador no permitió copiar: seleccione el texto."),
     ("How to cite these figures.", "Cómo citar estas cifras."), ("{y} projection", "proyección de {y}"), ("{y} estimate", "estimado de {y}"),
-    ("Foundation for Puerto Rico, Visitor Economy Performance model, {what} (draft), model results of {date}. PR Data Observatory.",
-     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, {what} (borrador), resultados del modelo al {date}. Observatorio de Datos de PR."),
+    ("Foundation for Puerto Rico, Visitor Economy Performance model, {what}, model results of {date}. PR Data Observatory.",
+     "Foundation for Puerto Rico, modelo de Desempeño de la Economía del Visitante, {what}, resultados del modelo al {date}. Observatorio de Datos de PR."),
     # 1 the trend: the words of the model's report (page "Visitors & Spend Trend"), reviewed word for word. Change them only when the report changes.
     ("Visitor spend growth a year, {a} to {b}", "Crecimiento anual del gasto de los visitantes, {a} a {b}"), ("Overnight visitor growth a year, {a} to {b}", "Crecimiento anual de los visitantes que pernoctan, {a} a {b}"),
     ("Overnight Visitor Arrivals (Millions)", "Llegadas de visitantes que pernoctan (millones)"), ("Non-Resident Visitor Spend ($Billions)", "Gasto de los visitantes no residentes (miles de millones de $)"),
@@ -213,7 +213,6 @@ def build():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{t("How many visitors come to Puerto Rico, where they stay, what they spend and the jobs that spending supports, by year, from Foundation for Puerto Rico's Visitor Economy Performance model.", "Cuántos visitantes llegan a Puerto Rico, dónde se alojan, cuánto gastan y los empleos que ese gasto sostiene, por año, según el modelo de Desempeño de la Economía del Visitante de Foundation for Puerto Rico.")}">
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="img/fpr-mark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -407,15 +406,15 @@ def build():
     <div class="note"><b>{t("Puerto Rico Tourism Company.", "Compañía de Turismo de Puerto Rico.")}</b> {t("Room inventory of endorsed lodging (tourism.pr.gov), for section 7. The Tourism Company states no license for it; the names, municipios and room counts are shown with credit to it.", "Inventario de habitaciones de hospederías endosadas (tourism.pr.gov), para la sección 7. La Compañía de Turismo no indica una licencia; los nombres, municipios y conteos de habitaciones se muestran dándole crédito.")}</div>
     <div class="note"><b>{t("US Census Bureau.", "Negociado del Censo de EE. UU.")}</b> {t("American Community Survey, 5-year estimates for 2020 to 2024: seasonal housing units and residents by municipio. The model uses them in section 4 as proxies to split short-term rentals and stays with family or friends among the regions. US Government work, public domain.", "Encuesta sobre la Comunidad de Puerto Rico, estimados de 5 años para 2020 a 2024: unidades de vivienda de uso estacional y residentes por municipio. El modelo los usa en la sección 4 como indicadores sustitutos para repartir entre las regiones los alquileres a corto plazo y las estadías con familiares o amigos. Obra del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data files are data/visitor_economy.json, data/visitor_regions.json, data/visitor_air.json and data/visitor_lodging.json. How they are read from the model, and what is left out, is in docs/visitor-economy.md of the project repository.", "Los archivos de datos son data/visitor_economy.json, data/visitor_regions.json, data/visitor_air.json y data/visitor_lodging.json. Cómo se leen del modelo, y qué se deja fuera, está en docs/visitor-economy.md del repositorio del proyecto.")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12 (draft), https://observatory.foundationpr.org/visitor-economy.html. Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.", "Foundation for Puerto Rico, Área de conocimiento: La economía del visitante en Puerto Rico, Observatorio de Datos de PR, Corte de datos 2026-12 (borrador), https://observatory.foundationpr.org/visitor-economy.html. Datos: modelo de Desempeño de la Economía del Visitante de FPR; Oficina de Estadísticas de Transporte de EE. UU.; Compañía de Turismo de Puerto Rico.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Puerto Rico's visitor economy, PR Data Observatory, Snapshot 2026-12, https://observatory.foundationpr.org/visitor-economy.html. Data: FPR Visitor Economy Performance model; US Bureau of Transportation Statistics; Puerto Rico Tourism Company.", "Foundation for Puerto Rico, Área de conocimiento: La economía del visitante en Puerto Rico, Observatorio de Datos de PR, Corte de datos 2026-12, https://observatory.foundationpr.org/visitor-economy.html. Datos: modelo de Desempeño de la Economía del Visitante de FPR; Oficina de Estadísticas de Transporte de EE. UU.; Compañía de Turismo de Puerto Rico.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
-<script src="js/visitor_economy.js?v=12"></script>
+<script src="js/visitor_economy.js?v=13"></script>
 <script src="js/visitor_places.js?v=1"></script>
-<script src="js/visitor_regions.js?v=7"></script>
+<script src="js/visitor_regions.js?v=8"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
