@@ -129,9 +129,9 @@
     $('#suMap').scrollIntoView({ block: 'nearest' });
   });
   function focus(id) { const m = M.municipios.find(x => x.geoid === id); if (m) { const [w, s, e, n] = m.box; map.fitBounds([[s, w], [n, e]], { animate: false }); } }
-  // the address holds every section of the page: each one changes only its own part (js/closures_page.js x and f, js/fires_page.js fm and fy)
+  // the address holds every section of the page: each one changes only its own part (js/closures_page.js x and f, js/fires_page.js fm and fy, js/tsunami_page.js tc, td and tm)
   function write() {
-    const rest = root.location.hash.slice(1).split('&').filter(p => /^(x|f|fm|fy)=/.test(p)), h = [`c=${S.c}`, ...(S.m ? [`m=${S.m}`] : []), ...rest].join('&');
+    const rest = root.location.hash.slice(1).split('&').filter(p => /^(x|f|fm|fy|tc|td|tm)=/.test(p)), h = [`c=${S.c}`, ...(S.m ? [`m=${S.m}`] : []), ...rest].join('&');
     if (root.location.hash.slice(1) !== h) root.history.replaceState(null, '', '#' + h);
   }
 

@@ -10300,6 +10300,93 @@
    "published": "2026-12",
    "review": [],
    "note": "For the third section of the Simulations page. The detections of fire_n (fires_series.json) by month: one row for each year, month and municipio with any, [year, month, position in geo.ids, detections]; a row not listed is zero. Complete years only. No point is published. Built by fires.py (python fires.py --months needs no key); docs/fires.md, docs/simulations.md."
+  },
+  {
+   "id": "tsunami_walk",
+   "file": "tsunami_walk.json",
+   "title": {
+    "en": "Walking out of a tsunami zone: residents without enough time by municipio, and streets by minute (USGS)",
+    "es": "Salir a pie de una zona de tsunami: residentes sin tiempo suficiente por municipio, y calles por minuto (USGS)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "usgs_tsunami_walk"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "One simulated tsunami for each coast (north: PR_FEMA03, magnitude 8.2; south: PR_MuTr15, magnitude 7.5), the ones with the most residents in their zone of the 16 that the USGS mapped. For each: the residents in the zone and those whose walk takes longer than the wave when they leave right away, after 5 minutes and after 10, added from the USGS's counts by census place up to municipios; the share of the zone's streets from which a person is out by each minute; and the corners, size and code of its picture. Not evacuation zones. Built by tsunami_walk.py; docs/simulations.md."
+  },
+  {
+   "id": "tsunami_walk_north_png",
+   "file": "tsunami_walk_north.png",
+   "title": {
+    "en": "Walking out of a tsunami zone: minutes from each street, north coast (USGS)",
+    "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa norte (USGS)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "usgs_tsunami_walk"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Indexed PNG on a longitude/latitude grid of 0.00025 degrees (about 27 m). A pixel's color is a code, not a color to look at: its red is the minutes of a slow walk (1.2 m/s) out of the zone plus 1, the median of the streets in the cell; transparent where the zone has no street. Drawn by the Simulations page. Built by tsunami_walk.py; docs/simulations.md."
+  },
+  {
+   "id": "tsunami_walk_south_png",
+   "file": "tsunami_walk_south.png",
+   "title": {
+    "en": "Walking out of a tsunami zone: minutes from each street, south coast (USGS)",
+    "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa sur (USGS)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2025,
+    "last": 2025
+   },
+   "sources": [
+    "usgs_tsunami_walk"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Indexed PNG on a longitude/latitude grid of 0.00025 degrees (about 27 m). A pixel's color is a code, not a color to look at: its red is the minutes of a slow walk (1.2 m/s) out of the zone plus 1, the median of the streets in the cell; transparent where the zone has no street. Drawn by the Simulations page. Built by tsunami_walk.py; docs/simulations.md."
   }
  ]
 }
