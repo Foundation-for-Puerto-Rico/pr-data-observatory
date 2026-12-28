@@ -1,4 +1,4 @@
-"""Every published route line is simplified to about 3 m (network.simplify_line), so transit_routes.geojson stays inside its 1 MB budget (2026-11-18)."""
+"""Every published route line is simplified to about 6 m (network.simplify_line; 3 m until 2026-12-28), so transit_routes.geojson stays inside its 1 MB budget (2026-11-18)."""
 import json
 import sys
 import unittest

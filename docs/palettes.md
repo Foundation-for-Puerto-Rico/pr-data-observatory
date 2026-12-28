@@ -25,6 +25,8 @@ Plan item 6 (2026-10-06). Every color that a data layer uses is defined once, in
 | `LINES` | `#2A2E2E #3C8A39 #8B6BBE #B82415 #089099 #79901E #8C180D #E66101` | chart series colors, in order (`--ch-1` … `--ch-8` in `css/charts.css`; Puerto Rico and a comparison have their own colors) | charcoal, then green, purple, red, teal, olive, dark red and orange, chosen in December 2026 so every pair stays apart under the three color-vision deficiencies (finding 4) |
 | `NOVAL` | `#EDEDED` | a municipality with no value | a neutral gray |
 
+**Picking the colors of a facility layer (24 Dec 2026).** Every layer of `core/facilities.js` shaded in the default ramp has a "Colors" list in its legend with the same choices as the Colors menu, on the 2D map and in the 3D view. Sunset stays the default. A measure drawn in reverse (the year homes were built) stays in reverse. Kinds, the diverging school change and USGS's shaking colors have no list, because their colors carry a meaning of their own. The pick is in the address (`fc=`, `docs/view-state.md`).
+
 The brand rules for documents (no red on gray, white text on blue, and so on) are about print and slides; for a map the question is whether classes and series can be told apart, which is what the test below measures.
 
 ## The test
