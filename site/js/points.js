@@ -5,7 +5,7 @@
 
      list()         the point layers that are on and loaded: [{ key: 'pt:schools', k, label }]
      insights(x)    the Insights of one of them, with the region and "only what the map shows" filters of js/ws_map.js
-     bench(box)     the workbench's Places tab: a table with one row per place, to sort, search, download, and open on the map
+     bench(box)     the workbench's Places tab: a table with one row per place (or per tract or hexagon, js/areas.js), to sort, search, download, and open on the map
      redo()         draws the open Places tab again: the area picked in the Region menu, or its switch, changed
 
    With "Count only this area" on (app.js MapArea), both count only the places inside the area of the Region menu (core/area.js).
@@ -115,11 +115,11 @@
     } else out.push(`<p class="ws-none">${esc(T('The ranking of municipios needs every place. Turn off "Only what the map shows" to see it.'))}</p>`);
     const regs = ar ? [] : tally(seenF, f => x.regionOf(f.properties.municipio));
     if (regs.length) { const mx = regs[0][1]; out.push(card('region', T('By tourism region'), `<div class="ws-bars">${regs.map(([r, n]) => `<button type="button" class="ws-bar${R.size && !R.has(r) ? ' off' : ''}${R.has(r) ? ' on' : ''}" data-region="${esc(r)}" aria-pressed="${R.has(r)}"><span class="bl"><b>${esc(r)}</b><em>${esc(fmt(n))}</em></span><span class="tr"><i style="width:${Math.max(2, n / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`, T('Click a region to filter.'))); }
-    if (B.from !== k) { B.from = B.k = k; B.col = 0; B.dir = 1; B.find = ''; if (B.box) B.sig = ''; }   // the layer chosen here is the one the Places tab shows next (sync)
+    follow(k);
     body.innerHTML = `<div class="ws-about"><b>${esc(T(L.label))}</b><button type="button" class="linklike" data-help="fac_${esc(k)}">${icon('info')}${esc(T('What it means, source and cautions'))}</button><button type="button" class="linklike" id="ptTable">${icon('table_view')}${esc(T('See the list of places'))}</button></div>` + out.join('');
     const $1 = (id) => document.getElementById(id), again = x.again;
     wireBar(x);
-    $1('ptTable').onclick = () => { if (B.k !== k) { B.k = k; B.col = 0; B.dir = 1; B.find = ''; } openBench('places'); };
+    $1('ptTable').onclick = () => show(k);
     body.querySelectorAll('[data-region]').forEach(e => { e.onclick = () => { const r = e.dataset.region; W.regions.has(r) ? W.regions.delete(r) : W.regions.add(r); again(); }; });
     body.querySelectorAll('[data-wfold]').forEach(e => { e.onclick = () => x.fold(e.dataset.wfold); });
     body.querySelectorAll('[data-ptplace]').forEach(e => { e.onclick = () => { if (typeof selectMuni === 'function') selectMuni(e.dataset.ptplace); }; });
@@ -136,9 +136,15 @@
 
   // ── The workbench's Places tab ──────────────────────────────────────────────
   const B = { k: null, from: null, col: 0, dir: 1, find: '', box: null, sig: '' };
+  // The tab also lists the areas of a layer by census tract, hexagon, ZIP code or subbarrio: js/areas.js makes their table, which starts at the measure the map shows, the highest first.
+  const areas = () => (window.AreasView ? AreasView.list() : []), listed = () => list().concat(areas()), isNum = (how) => how === 'n' || typeof how === 'function';
+  const start = (k) => { const c = areas().some(l => l.k === k) ? AreasView.shown(k) : 0; B.k = k; B.col = c; B.dir = c ? -1 : 1; B.find = ''; };
+  /** The layer chosen in the Insights is the one the tab shows next (sync). */
+  const follow = (k) => { if (B.from !== k) { B.from = k; start(k); if (B.box) B.sig = ''; } };
+  const show = (k) => { if (B.k !== k) start(k); openBench('places'); };
   const openBench = (tab) => ECON.api.ready().then(ok => { if (ok !== false) window.ECON.api.benchOpen(tab); });
   const plain = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const write = (v, how) => (v == null || v === '' ? '' : how === 'n' ? fmt(v, Number.isInteger(+v) ? 0 : 1) : how === 'sy' ? schoolYear(v) : String(v));
+  const write = (v, how) => (v == null || v === '' ? '' : typeof how === 'function' ? how(v) : how === 'n' ? fmt(v, Number.isInteger(+v) ? 0 : 1) : how === 'sy' ? schoolYear(v) : String(v));
   /** The table of a layer: the headings, and a row per place with its values as numbers or text. */
   function table(k, L, d) {
     const more = COLS[k] || [], head = [T('Name'), T('Municipality'), T('Kind'), ...more.map(c => T(c[1]))], how = [null, null, null, ...more.map(c => c[2])];
@@ -149,29 +155,29 @@
     const c = st.col; return out.sort((a, b) => { const x = a.v[c], y = b.v[c]; if (x == null || y == null) return (x == null) - (y == null); return st.dir * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'es')); });
   }
   function bench(box) {
-    B.box = box; const ls = list(); B.sig = ls.map(l => l.k).join();
-    if (!ls.length) { box.innerHTML = `<div class="empty">${esc(T('Turn on a layer of places, such as Public schools, to see its list. The other views use datasets by municipio.'))}</div>`; return; }
-    if (!ls.some(l => l.k === B.k)) { B.k = ls[0].k; B.col = 0; B.dir = 1; B.find = ''; }
-    const k = B.k, L = Facilities.LAYERS[k], t = table(k, L, Facilities.doc(k)); if (B.col >= t.head.length) B.col = 0;
-    const sc = scope(redo), ar = sc && sc.area, all = t.rows.length;
+    B.box = box; const ls = listed(); B.sig = ls.map(l => l.k).join();
+    if (!ls.length) { box.innerHTML = `<div class="empty">${esc(T('Turn on a layer of places, tracts or hexagons, such as Public schools, to see its list. The other views use datasets by municipio.'))}</div>`; return; }
+    if (!ls.some(l => l.k === B.k)) start(ls[0].k);
+    const k = B.k, L = Facilities.LAYERS[k], A = areas().some(l => l.k === k), t = A ? AreasView.table(k) : table(k, L, Facilities.doc(k)); if (B.col >= t.head.length) B.col = 0;
+    const sc = A ? null : scope(redo), ar = sc && sc.area, all = t.rows.length;
     if (ar) t.rows = t.rows.filter(r => ar.has(r.f)); else if (sc) t.rows = [];
     const rows = pick(t.rows, B), shown = rows.slice(0, ROWS);
-    box.innerHTML = `<div class="eb-tools"><label>${esc(T('Places'))} <select id="ptFor">${ls.map(l => `<option value="${esc(l.k)}"${l.k === k ? ' selected' : ''}>${esc(l.label)}</option>`).join('')}</select></label><label>${esc(T('Find'))} <input type="search" id="ptFind" value="${esc(B.find)}" placeholder="${esc(T('Name, municipality or kind'))}"></label>${areaSwitch('ptArea')}<span class="ec-count" role="status">${esc(sc && sc.wait ? sc.wait : ar && rows.length <= ROWS ? T('{n} of {m} places', { n: fmt(rows.length), m: fmt(all) }) : rows.length > ROWS ? T('The first {n} of {m} places. Search, or download them all.', { n: fmt(ROWS), m: fmt(rows.length) }) : Tn(rows.length, '{n} place', '{n} places'))}</span><button type="button" class="btn small" id="ptCsv"${sc && sc.wait ? ' disabled' : ''}>${icon('download')}${esc(T('Download CSV'))}</button></div>
-      <div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(T('Table of the places on the map, scrollable'))}"><table class="ec-tbl wide"><thead><tr>${t.head.map((h, c) => `<th scope="col"${t.how[c] === 'n' ? ' class="num"' : ''} aria-sort="${B.col === c ? (B.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="sortb" data-c="${c}">${esc(h)}${B.col === c ? (B.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
-      <tbody>${shown.map((r, i) => `<tr>${r.v.map((v, c) => (c ? `<td${t.how[c] === 'n' ? ' class="num"' : ''}>${esc(write(v, t.how[c])) || '—'}</td>` : `<th scope="row"><button type="button" class="linklike" data-pt="${i}">${esc(v)}</button></th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+    box.innerHTML = `<div class="eb-tools"><label>${esc(A ? T('Layer') : T('Places'))} <select id="ptFor">${ls.map(l => `<option value="${esc(l.k)}"${l.k === k ? ' selected' : ''}>${esc(l.label)}</option>`).join('')}</select></label><label>${esc(T('Find'))} <input type="search" id="ptFind" value="${esc(B.find)}" placeholder="${esc(A ? T('Name or municipality') : T('Name, municipality or kind'))}"></label>${A ? '' : areaSwitch('ptArea')}<span class="ec-count" role="status">${esc(A ? (rows.length > ROWS ? T('The first {n} of {areas}. Search, or download them all.', { n: fmt(ROWS), areas: AreasView.count(k, rows.length) }) : AreasView.count(k, rows.length)) : sc && sc.wait ? sc.wait : ar && rows.length <= ROWS ? T('{n} of {m} places', { n: fmt(rows.length), m: fmt(all) }) : rows.length > ROWS ? T('The first {n} of {m} places. Search, or download them all.', { n: fmt(ROWS), m: fmt(rows.length) }) : Tn(rows.length, '{n} place', '{n} places'))}</span><button type="button" class="btn small" id="ptCsv"${sc && sc.wait ? ' disabled' : ''}>${icon('download')}${esc(T('Download CSV'))}</button></div>
+      <div class="eb-scroll" tabindex="0" role="region" aria-label="${esc(A ? T('Table of the areas on the map, scrollable') : T('Table of the places on the map, scrollable'))}"><table class="ec-tbl wide"><thead><tr>${t.head.map((h, c) => `<th scope="col"${isNum(t.how[c]) ? ' class="num"' : ''} aria-sort="${B.col === c ? (B.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="sortb" data-c="${c}">${esc(h)}${B.col === c ? (B.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`).join('')}</tr></thead>
+      <tbody>${shown.map((r, i) => `<tr>${r.v.map((v, c) => (c ? `<td${isNum(t.how[c]) ? ' class="num"' : ''}>${esc(write(v, t.how[c])) || (r.say && r.say[c] ? '' : '—')}${r.say && r.say[c] ? ` <i>(${esc(r.say[c])})</i>` : ''}</td>` : `<th scope="row"><button type="button" class="linklike" data-pt="${i}">${esc(v)}</button></th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
     const q = (s) => box.querySelector(s);
-    q('#ptFor').onchange = (e) => { B.k = e.target.value; B.col = 0; B.dir = 1; B.find = ''; bench(box); };
+    q('#ptFor').onchange = (e) => { start(e.target.value); bench(box); };
     if (q('#ptArea')) q('#ptArea').onchange = (e) => { MapArea.set(e.target.checked); redo(); const i = q('#ptArea'); if (i) i.focus(); };
     q('#ptFind').oninput = (e) => { B.find = e.target.value; const at = e.target.selectionStart; bench(box); const i = q('#ptFind'); i.focus(); try { i.setSelectionRange(at, at); } catch { /* not a text field */ } };
     q('thead').onclick = (e) => { const b = e.target.closest('.sortb'); if (!b) return; const c = +b.dataset.c; B.dir = B.col === c ? -B.dir : t.how[c] ? -1 : 1; B.col = c; bench(box); const n = q(`.sortb[data-c="${c}"]`); if (n) n.focus(); };
     q('tbody').onclick = (e) => { const b = e.target.closest('[data-pt]'); if (b) Facilities.open(k, shown[+b.dataset.pt].f); };
-    q('#ptCsv').onclick = () => saveFile({ name: `pr_places_${k}${ar ? '_' + sc.r.id : ''}.csv`, note: ar ? areaText(sc) : undefined, rows: [['GEOID', ...t.head, T('Latitude'), T('Longitude')], ...rows.map(r => [r.f.properties.geoid, ...r.v.map((v, c) => (t.how[c] === 'sy' ? schoolYear(v) : v)), r.f.geometry.coordinates[1], r.f.geometry.coordinates[0]])], from: [L.file] });
+    q('#ptCsv').onclick = () => (A ? saveFile({ name: `pr_areas_${k}.csv`, note: T('Each row is one area. Its latitude and longitude are those of its center.'), rows: [t.csv.head, ...rows.map(r => t.csv.row(r))], from: [L.file] }) : saveFile({ name: `pr_places_${k}${ar ? '_' + sc.r.id : ''}.csv`, note: ar ? areaText(sc) : undefined, rows: [['GEOID', ...t.head, T('Latitude'), T('Longitude')], ...rows.map(r => [r.f.properties.geoid, ...r.v.map((v, c) => (t.how[c] === 'sy' ? schoolYear(v) : v)), r.f.geometry.coordinates[1], r.f.geometry.coordinates[0]])], from: [L.file] }));
   }
   /** What the download says of its area. */
   const areaText = (sc) => T('Only the places in this area: {name}.', { name: sc.title }) + (sc.r.district ? ' ' + T('A place in a municipio divided between districts is in the district whose outline holds it, or in the nearest one of its municipio.') : '');
   const redo = () => { if (B.box && B.box.isConnected && B.box.querySelector('#ptFor')) bench(B.box); };
   /** A layer went on or off: the open Places tab follows. */
-  function sync() { if (B.box && B.box.isConnected && B.box.querySelector('#ptFor, .empty') && list().map(l => l.k).join() !== B.sig) bench(B.box); }
+  function sync() { if (B.box && B.box.isConnected && B.box.querySelector('#ptFor, .empty') && listed().map(l => l.k).join() !== B.sig) bench(B.box); }
 
-  window.PointsView = { list, insights, bars, wireBar, bench, sync, redo, _test: { isPoints, kinds, years, byMuni, noPoint, added, table, pick, COLS, YEARS, schoolYear } };
+  window.PointsView = { list, insights, bars, wireBar, follow, show, bench, sync, redo, _test: { isPoints, kinds, years, byMuni, noPoint, added, table, pick, COLS, YEARS, schoolYear } };
 })();
