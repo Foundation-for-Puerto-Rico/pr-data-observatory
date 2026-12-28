@@ -40,7 +40,7 @@
   // Every sequential layer here is shaded in the map's default ramp (sunset, Core.palettes.DEFAULT_RAMP; Francis, 2026-12-21), light to dark as the value rises;
   // SEQ_REV for a measure where the low value is the dark one (the year homes were built: older is darker). Kinds (Opportunity Zones, districts, habitat),
   // USGS's shaking colors and the diverging school change keep their own.
-  const { ramp, DEFAULT_RAMP, RAMP_MENU } = dep('palettes'), SEQ = ramp(DEFAULT_RAMP), SEQ_REV = SEQ.slice().reverse();   // an English text translated where it is shown, with T() (the language tool reads it like T())
+  const { ramp, DEFAULT_RAMP, RAMP_ORDER, RAMP_MENU } = dep('palettes'), SEQ = ramp(DEFAULT_RAMP), SEQ_REV = SEQ.slice().reverse();   // an English text translated where it is shown, with T() (the language tool reads it like T())
   const FPR_SOURCE = TK('FPR, Eastern Region baseline field survey ({date})');
   const LAYERS = {
     // decision 136, H1: the housing inventory, as a switch of its own in the Housing group. The same file and the same classes as the hexagon grid's "Housing units" measure (hexgrid.py).
@@ -665,16 +665,30 @@
   const measureOf = (o) => (o && o.measures ? o.measures[o.pick || 0] : o);
   /** Whether the layer, as shaded now, takes another ramp. */
   const canTint = (k) => !!steps(LAYERS[k].area ? measureOf(LAYERS[k].area) : (LAYERS[k].sized || {}).measures ? measureOf(LAYERS[k].sized) : null);
-  /** The layer's ramp; with name, sets it first (an unknown name, or the default, is the default). The last one set comes first in the address. */
-  function rampOf(k, name) { if (name !== undefined) { TINT.delete(k); if (RAMP_MENU.includes(name) && name !== DEFAULT_RAMP) TINT.set(k, name); } return TINT.get(k) || DEFAULT_RAMP; }
-  /** An address with these picks in it (fc=layer:ramp,…), within the 200 characters a view keeps of a key it does not know. */
-  function rampsWrite(hash) { let t = ''; for (const [k, r] of [...TINT].reverse()) { const n = (t ? t + ',' : '') + k + ':' + r; if (n.length <= 200) t = n; } return dep('viewstate').write('2d', hash, { fc: t || null }); }
-  /** Takes the picks of an address; returns the layers whose colors changed. */
-  function rampsRead(hash) {
-    const was = new Map(TINT), raw = dep('viewstate').parse(hash).raw.fc; TINT.clear();
-    let t = raw || ''; try { t = decodeURIComponent(t); } catch (e) { /* as it came */ }
-    for (const [k, r] of t.split(',').reverse().map(x => x.split(':'))) if (Object.prototype.hasOwnProperty.call(LAYERS, k)) rampOf(k, r);
-    return [...new Set([...was.keys(), ...TINT.keys()])].filter(k => was.get(k) !== TINT.get(k));
+  /** The layer's ramp; with name, sets it first (an unknown name takes the pick away: the default). The last one set comes first in the address. */
+  function rampOf(k, name) { if (name !== undefined) { TINT.delete(k); if (RAMP_MENU.includes(name)) TINT.set(k, name); } return TINT.get(k) || DEFAULT_RAMP; }
+  /** Two area layers on together never start in the same colors: the layer k, just switched on with no colors picked, takes the first ramp the others do not use (blue after sunset).
+   *  others: [{ k, drawn }], the area layers that are on. When a link switches several on at once, the earlier one in LAYERS keeps the default, whichever file arrives first. Returns whether k changed. */
+  function vary(k, others) {
+    if (TINT.has(k) || !LAYERS[k].area || !canTint(k)) return false;
+    const keys = Object.keys(LAYERS), at = keys.indexOf(k), on = others.filter(o => o.k !== k && LAYERS[o.k].area && canTint(o.k) && (o.drawn || keys.indexOf(o.k) < at)), used = on.map(o => rampOf(o.k));
+    if (!used.includes(DEFAULT_RAMP)) return false;
+    const r = RAMP_ORDER.find(x => !used.includes(x)); if (!r) return false;
+    rampOf(k, r); return true;
+  }
+  /** An address with the picks of these layers in it: the colors (fc=layer:ramp,…) and the measure that shades them when not the first (fm=layer:measure,…), each within the
+   *  200 characters a view keeps of a key it does not know. A person who picks the default ramp has it written too, so it is not varied when the link opens. */
+  const pack = (xs) => { let t = ''; for (const [k, v] of xs) { const n = (t ? t + ',' : '') + k + ':' + v; if (n.length <= 200) t = n; } return t || null; };
+  const shades = (k) => { const L = LAYERS[k], o = L.area && L.area.measures ? L.area : L.sized && L.sized.measures ? L.sized : null; return o; };   // what holds the layer's measures, or null (the earthquake shown is not one)
+  const propOf = (k) => { const o = shades(k); return o && o.pick ? o.measures[o.pick].prop : ''; };
+  function picksWrite(hash) { return dep('viewstate').write('2d', hash, { fc: pack([...TINT].reverse()), fm: pack(Object.keys(LAYERS).map(k => [k, propOf(k)]).filter(x => x[1])) }); }
+  /** Takes the picks of an address; returns the layers whose colors or measure changed. */
+  function picksRead(hash) {
+    const now = () => new Map(Object.keys(LAYERS).map(k => [k, rampOf(k) + ':' + propOf(k)])), was = now(), raw = dep('viewstate').parse(hash).raw;
+    const read = (key) => { let t = raw[key] || ''; try { t = decodeURIComponent(t); } catch (e) { /* as it came */ } return t.split(',').map(x => x.split(':')).filter(x => Object.prototype.hasOwnProperty.call(LAYERS, x[0])); };
+    TINT.clear(); read('fc').reverse().forEach(([k, r]) => rampOf(k, r));
+    const m = new Map(read('fm')); Object.keys(LAYERS).forEach(k => { const o = shades(k); if (o) o.pick = Math.max(0, o.measures.findIndex(x => x.prop === m.get(k))); });
+    const then = now(); return [...then.keys()].filter(k => was.get(k) !== then.get(k));
   }
   const rampPicker = (k) => (canTint(k) ? `<label style="display:block;margin-top:4px">${esc(T('Colors'))} <select data-fac-ramp="${k}">${RAMP_MENU.map(r => `<option value="${r}"${r === rampOf(k) ? ' selected' : ''}>${esc(T(RAMP_NAMES[r]))}</option>`).join('')}</select></label>` : '');
   function areaSpec(k) { return tint(k, measureOf(LAYERS[k].area)); }
@@ -1349,5 +1363,5 @@
   // the help buttons of these layers: the page loads this file on the first click of one (translated when shown, after the Spanish has arrived)
   function addHelp(HELP) { for (const [k, [t, b]] of Object.entries(HELP_TEXT)) Object.defineProperty(HELP, k, { get: () => [T(t), T(b)], enumerable: true, configurable: true }); }
 
-  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, pointFilter, quakeMin, quakeKeep, quakeCounts, legendHtml, sizedSpec, sizedClass, tip, lineStyle, sizedStyle, canTint, rampOf, rampsRead, rampsWrite, tractName, DIST, distParts, distCard, distPicker };
+  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, pointFilter, quakeMin, quakeKeep, quakeCounts, legendHtml, sizedSpec, sizedClass, tip, lineStyle, sizedStyle, canTint, rampOf, vary, picksRead, picksWrite, tractName, DIST, distParts, distCard, distPicker };
 });
