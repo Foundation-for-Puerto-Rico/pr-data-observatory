@@ -7,7 +7,10 @@ const Facilities = (() => {
   if (!map.getPane('facLines')) { map.createPane('facLines'); map.getPane('facLines').style.zIndex = 394; }   // line layers with line.under (the transmission lines), under the facility points
   const sw = (k) => $('#' + F.LAYERS[k].id);
   F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
-  F.rampsRead(location.hash);   // the colors picked for these layers (fc=), before they are drawn
+  F.picksRead(location.hash);   // the colors and the measures picked for these layers (fc=, fm=), before they are drawn
+  /** The colors and measures picked, in the address (fc=, fm=). */
+  const savePicks = () => history.replaceState(null, '', F.picksWrite(location.hash) || location.pathname + location.search);
+  const areasOn = () => F.KEYS.filter(q => F.LAYERS[q].area && sw(q) && sw(q).checked).map(q => ({ k: q, drawn: !!st.layers[q] && map.hasLayer(st.layers[q]) }));
 
   async function show(k) {
     const L0 = F.LAYERS[k];
@@ -29,7 +32,7 @@ const Facilities = (() => {
       }
       F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Home tab'))) + F.legendHtml(k, d);   // an area or sized layer's legend under its note
     }
-    const on = sw(k).checked; if (on) { st.layers[k].addTo(map); if (L0.area) raise(); }
+    const on = sw(k).checked; if (on) { if (F.vary(k, areasOn())) { restyle(k); savePicks(); } st.layers[k].addTo(map); if (L0.area) raise(); }
     F.noteEl(k, document).hidden = !on;
     if (k === 'commute') cmRender();
     if (k === 'districts') distShow(F.DIST.pick, false);
@@ -121,7 +124,7 @@ const Facilities = (() => {
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): restyle the drawn layer and its legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
     (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
-    restyle(k); Core.activelayers.changed();   // the Insights follow the measure
+    restyle(k); savePicks(); if (typeof writeHash === 'function') writeHash();   // the link and the Insights follow the measure
   });
   /** The drawn layer and its legend, after another measure or other colors. */
   function restyle(k) {
@@ -134,11 +137,11 @@ const Facilities = (() => {
   document.addEventListener('change', (e) => {
     const k = e.target && e.target.dataset && e.target.dataset.facRamp; if (!k || !F.LAYERS[k]) return;
     F.rampOf(k, e.target.value); restyle(k);
-    history.replaceState(null, '', F.rampsWrite(location.hash) || location.pathname + location.search);
+    savePicks();
     if (typeof writeHash === 'function') writeHash();   // the link to the 3D view, the Insights
     const s = document.querySelector(`[data-fac-ramp="${k}"]`); if (s) s.focus();   // the list is drawn anew
   });
-  window.addEventListener('hashchange', () => { const ks = F.rampsRead(location.hash).filter(k => st.docs[k]); ks.forEach(restyle); if (ks.length) Core.activelayers.changed(); });   // a pasted address
+  window.addEventListener('hashchange', () => { const ks = F.picksRead(location.hash).filter(k => st.docs[k]); ks.forEach(restyle); areasOn().filter(o => o.drawn).forEach(({ k }, i, all) => { if (F.vary(k, all.slice(0, i))) { restyle(k); savePicks(); ks.push(k); } }); if (ks.length) Core.activelayers.changed(); });   // a pasted address
   // The Earthquakes layer's minimum magnitude (the legend's picker, core/facilities.js quakeMin): redraw through the filter, the note and legend follow; the address keeps it (qm=)
   function quakeMin(v) {
     const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
