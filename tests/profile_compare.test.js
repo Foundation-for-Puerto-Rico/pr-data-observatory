@@ -1,0 +1,86 @@
+// Tests for two regions or districts side by side (site/js/profile_compare.js; docs/regions.md). Every expected value is written here from the published series.
+// Run: node --test tests/profile_compare.test.js   (python -m unittest tests.test_core_js runs it too)
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+globalThis.fmt = (n, d = 0) => Number(n).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const ROOT = path.join(__dirname, '..'), read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8'), data = (f) => JSON.parse(read('site/data/' + f));
+const core = (n) => require(path.join(ROOT, 'site', 'js', 'core', n + '.js'));
+globalThis.Core = Object.fromEntries(['text', 'normalize', 'engine', 'adapters', 'datasets', 'mapby'].map(n => [n, core(n)]));
+globalThis.T = (s, p = {}) => s.replace(/\{(\w+)\}/g, (m, k) => (p[k] != null ? p[k] : m));
+const AGG = require(path.join(ROOT, 'site', 'js', 'profile_region.js')).agg, C = require(path.join(ROOT, 'site', 'js', 'profile_compare.js'));
+
+const X = Core.engine.create(), muni = data('municipalities.json'), docs = {};
+for (const f of Core.datasets.FILES) docs[f.name] = data(f.file);
+Core.datasets.apply(X, docs, muni, +data('meta.json').generated_at.slice(0, 4));
+const REG = data('geo/regions.json').regions, DIS = data('geo/districts.json').districts, reg = (id) => REG.find(r => r.id === id) || DIS.find(d => d.id === id);
+const field = (i, f) => { const m = muni[X.geo.names[i]]; return m && m[f] != null ? m[f] : null; };
+const popOf = (y) => ({ pop: X.calc({ key: 'population', norm: 'value' }, X.resolve('population', y).y), field });
+function pair(a, b, year = null) {
+  const A = C.place(X, reg(a)), B = C.place(X, reg(b)), shared = C.shared(A, B), o = { agg: AGG, popOf, field, year, shared };
+  return { A, B, shared, row: (k) => C.row(X, X.V[k], A, B, o) };
+}
+const near = (a, b, what) => assert.ok(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)), `${what}: ${a} is not ${b}`);
+const sum = (p, a) => p.M.reduce((t, i, k) => t + a[i] * p.w[k], 0);
+
+test('a count: each place shows its own sum, and the difference is between the two rates, never between the counts', () => {
+  const p = pair('ersv', 'reg-capital'), r = p.row('laus_unemployed'), n = X.V.laus_unemployed.years[r.y], pop = X.pop(r.y);
+  assert.strictEqual(r.L.norm, 'per1000');
+  [p.A, p.B].forEach((q, k) => { near(r.r[k].value, sum(q, n), 'sum'); near(r.c[k], 1000 * sum(q, n) / sum(q, pop), 'per 1,000'); });
+  near(r.d, r.c[0] - r.c[1], 'difference'); assert.strictEqual(r.m, null);
+  assert.strictEqual(r.prv, n[X.geo.pr]);
+});
+
+test('every dataset: each side is the value of that place\'s own profile, in the same year, and the difference follows from the two', () => {
+  let rows = 0, one = 0;
+  for (const [a, b] of [['ersv', 'reg-sol-sur'], ['sd-1', 'reg-capital'], ['rd-5', 'rd-6']]) {
+    const p = pair(a, b);
+    for (const v of X.list()) {
+      const r = p.row(v.key); if (!r) continue;
+      rows++;
+      [p.A, p.B].forEach((q, k) => assert.deepStrictEqual(r.r[k], AGG(X, v, q.M, r.y, popOf(r.y), q.wt), `${v.key} ${a} ${b}`));
+      if (!r.r[0] || !r.r[1]) { one++; assert.strictEqual(r.d, null, v.key); }
+      if (r.d != null) near(r.d, r.c[0] - r.c[1], v.key);
+      if (r.trend) for (const [k, s] of r.trend.entries()) { const last = s.find(t => t[0] === r.y); if (last && r.c[k] != null) near(last[1], r.c[k], `${v.key}: the trend ends at the figure compared`); }
+    }
+  }
+  assert.ok(rows > 1500 && one > 0, `${rows} rows, ${one} with one place`);
+});
+
+test('the margin of a difference: both margins in quadrature, for a published share; none when the places overlap or a value is an estimate', () => {
+  const r = pair('ersv', 'reg-capital').row('lfpr_women');
+  assert.strictEqual(r.r[0].how, 'pool'); assert.ok(r.m > 0); near(r.m, Math.hypot(r.r[0].moe, r.r[1].moe), 'margin');
+  assert.strictEqual(pair('ersv', 'reg-capital').row('median_hh_income').m, null);
+  const over = REG.find(x => x.id !== 'ersv' && x.id !== 'reg-mar'), own = { ...over, id: 'own', ids: over.ids.slice(0, 3) };
+  const A = C.place(X, over), B = C.place(X, own), shared = C.shared(A, B);
+  assert.strictEqual(shared.ids.length, 3); assert.strictEqual(shared.twice, true);
+  const q = C.row(X, X.V.lfpr_women, A, B, { agg: AGG, popOf, field, year: null, shared }); assert.ok(q.r[0].moe > 0 && q.r[1].moe > 0); assert.strictEqual(q.m, null);
+});
+
+test('two districts of one chamber split a municipio and share nobody; a district and a region that overlap count it twice', () => {
+  const p = pair('rd-5', 'rd-6').shared; assert.ok(p.ids.length > 0); assert.strictEqual(p.twice, false);
+  assert.strictEqual(pair('rd-5', 'reg-capital').shared.twice, true);
+  assert.strictEqual(pair('sd-1', 'rd-5').shared.twice, true);
+});
+
+test('the page\'s year is kept: a dataset without it is left out, never shown with another year', () => {
+  const p = pair('ersv', 'reg-capital', 2020);
+  for (const v of X.list()) { const r = p.row(v.key); assert.ok(!r || r.off || r.y === 2020, v.key); }
+  assert.ok(X.list().some(v => { const r = p.row(v.key); return r && r.off; }));
+});
+
+test('a difference has its sign, percentage points between percentages, and no sign when it rounds to zero', () => {
+  const pct = { key: 'poverty_pct', norm: 'value' }, usd = { key: 'median_hh_income', norm: 'value' };
+  assert.strictEqual(C.diffText(X, pct, 2.44), '+2.4 pp'); assert.strictEqual(C.diffText(X, pct, -2.44), '−2.4 pp'); assert.strictEqual(C.diffText(X, pct, -0.01), '0.0 pp');
+  assert.strictEqual(C.diffText(X, usd, -4899.4), '−$4,899');
+});
+
+test('the comparison is loaded on first use, with its Spanish, and stays in the address', () => {
+  const html = read('site/profile.html'), js = read('site/js/profile.js');
+  assert.ok(!html.includes('profile_compare.js') && html.includes('id="pVs"'));
+  assert.match(js, /I18N\.load\('regioncompare'\)[\s\S]{0,120}core\/mapby\.js\?v=\d+[\s\S]{0,40}profile_compare\.js\?v=\d+/);
+  assert.match(js, /searchParams\.set\('vs', P\.vs\.id\)/);
+  const mv = (f) => read(f).match(/core\/mapby\.js\?v=(\d+)/)[1]; assert.strictEqual(mv('site/js/profile.js'), mv('site/js/economy.js'), 'one version of core/mapby.js');
+});
