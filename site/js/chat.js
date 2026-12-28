@@ -32,7 +32,7 @@ const TX = {
     working: 'Working…', loading: 'Loading the data…',
     sawYear: (y) => `Year set to ${y}.`,
     showing: 'On the map now', highest: 'Highest', lowest: 'Lowest', island: 'Puerto Rico', rank: 'Rank',
-    noMatch: "I could not match that to a dataset in the observatory.", noted: 'I added your request to the data wishlist so the team can see what people ask for.', closest: 'Closest datasets I have:',
+    noMatch: "I could not match that to a dataset in the observatory.", noted: 'This wishlist stays in your browser until you share it.', closest: 'Closest datasets I have:',
     wantedHit: 'On the list of datasets we could add:', askMissing: 'See everything that is missing',
     tryAsk: 'You could ask:',
     early: (k, y) => `${k} starts in ${y}; I used ${y}.`,
@@ -62,7 +62,7 @@ const TX = {
     working: 'Trabajando…', loading: 'Cargando los datos…',
     sawYear: (y) => `Año cambiado a ${y}.`,
     showing: 'En el mapa ahora', highest: 'Más alto', lowest: 'Más bajo', island: 'Puerto Rico', rank: 'Posición',
-    noMatch: 'No pude relacionar eso con un conjunto de datos del observatorio.', noted: 'Agregué su petición a la lista de datos deseados para que el equipo vea lo que la gente pregunta.', closest: 'Los conjuntos de datos más cercanos:',
+    noMatch: 'No pude relacionar eso con un conjunto de datos del observatorio.', noted: 'Esta lista de solicitudes se guarda en su navegador hasta que decida compartirla.', closest: 'Los conjuntos de datos más cercanos:',
     wantedHit: 'En la lista de datos que podríamos agregar:', askMissing: 'Ver todo lo que falta',
     tryAsk: 'Podría preguntar:',
     early: (k, y) => `${k} empieza en ${y}; usé ${y}.`,
@@ -746,7 +746,7 @@ function chPearson(a, b) {
   const res = idx.map(i => ({ i, e: b[i] - (icpt + slope * a[i]) })), sd = Math.sqrt(res.reduce((s, x) => s + x.e * x.e, 0) / Math.max(1, n - 2));
   return { r, n, slope, icpt, outliers: res.map(x => ({ i: x.i, z: sd ? x.e / sd : 0 })).sort((p, q) => Math.abs(q.z) - Math.abs(p.z)) };
 }
-const chNormFor = (key, mode = 'fill') => chApi().defaultNorm(key, mode);
+const chNormFor = (key, mode = 'fill') => ['mangrove_km2', 'wetland_km2'].includes(key) ? 'value' : chApi().defaultNorm(key, mode);
 function chViewNorm(key, mode = 'fill') {   // the default view, unless it is one number in every municipio ("Resident population per 1,000 residents" is 1,000 everywhere): then as published
   const nm = chNormFor(key, mode); if (nm === 'value') return nm;
   const r = chVec(key, { norm: nm }), x = r ? r.values.slice(0, -1).filter(y => y != null && isFinite(y)) : [];
@@ -1296,6 +1296,36 @@ function chRefine(st, { A, ix }) {
     if (st.barrio) st.barrio = null;
   }
   if (st.barrio && (st.barrio.rows.length > 1 || ['show', 'value', 'unknown', 'muni', 'layers'].includes(st.intent) || (st.intent === 'catalog' && !st.keys.length)) && !['compare', 'areas', 'trend'].includes(st.intent)) st.intent = 'barrio';
+  if (st.ctx.includes('lyReservoirs') && st.keys.length === 1 && st.keys[0] === 'lc_water_pct' &&
+      !/\b(cover|coverage|cobertura|porcentaje|percent|area)\b/.test(n)) {
+    st.keys = []; st.alts = []; st.intent = 'layers';
+  }
+  // Route spatial heat questions to the native 60 m image and numeric ones to the area summaries.
+  const thermal = u.concepts.some(c => c.id === 'heat' || c.id === 'nightHeat');
+  if (thermal && /\b(temperatura del aire|air temperature|heat wave\w*|ola de calor|ahora|hoy|today|right now|current temperature|temperatura actual)\b/.test(n)) {
+    st.intent = 'airWeather'; st.keys = []; st.alts = []; st.ctx = [];
+    return st;
+  }
+  if (thermal && !st.missing.length && ['show','value','rank','layers','compare','trend','unknown','muni'].includes(st.intent) &&
+      st.keys.every(k => /^(heat_|night_|veg_)/.test(k))) {
+    const night = /\b(noche\w*|nocturn\w*|night\w*|overnight|ecostress)\b/.test(n);
+    const both = night && /\b(day\w*|morning\w*|dia|diurn\w*|manana\w*|landsat)\b/.test(n);
+
+    if (both && ok('heat_lst_med') && ok('night_lst_med') && !st.years.length) {
+      st.keys = ['heat_lst_med', 'night_lst_med']; st.intent = 'show'; st.alts = [];
+    } else if (!both) {
+      const key = night ? 'night_lst_med' : 'heat_lst_med';
+      if (night && ok(key)) st.keys = [...new Set(st.keys.map(k => k.replace(/^heat_/, 'night_')).filter(ok))];
+      if (!st.keys.length && ok(key)) st.keys = [key];
+      if (st.keys.length === 1 && st.keys[0] === key && !st.years.length &&
+          /\b(mapa|map|show|muestra\w*)\b/.test(n) &&
+          !/\b(municip\w*|barrios?|most|mas|highest|mayor|median\w*|promedio|average)\b/.test(n)) {
+        st.ctx = [...new Set([...st.ctx, 'lySurfHeat'])];
+        st.surfaceTime = night ? 'night' : 'day';
+        st.keys = []; st.alts = []; st.intent = 'layers';
+      }
+    }
+  }
   return st;
 }
 // ── Barrios named on their own (round 4): the crosswalk's 901 barrios, read when a question has words after "en", "in", "barrio" that are no municipio ──
@@ -1399,6 +1429,13 @@ function chDecorate(out, st) {
     if (approx && !prox.length && !miss.length) { chAddWish(st.q); notes.push(esc(chTx(st.lang).noted)); }
   }
   if (shown && k1 && st.intent !== 'sources') notes.push(esc(chAbout(k1, st.lang, prox.length + approx > 0, out.html.includes(chMoeNote(st.lang)), st.level, st.intent === 'trend' ? st.period : st.disaster ? [st.disaster.ys[0].y, st.disaster.ys[st.disaster.ys.length - 1].y] : null)));
+  const metrics = [...st.keys, ...(st.shown || [])];
+  if (metrics.some(k => /^(heat_|night_)/.test(k)) || (st.ctx || []).some(id => ['lySurfHeat'].includes(id)))
+    notes.push(es ? 'Temperatura de la superficie terrestre en °C, no del aire. Junio a septiembre de 2024–2026, combinados. Landsat mide por la mañana y ECOSTRESS de noche. Cada mapa tiene su propia escala.' :
+      'Land surface temperature in °C, not air temperature. June–September 2024–2026 combined. Landsat observes mornings and ECOSTRESS nights. Each map has its own scale.');
+  if (metrics.some(k => /^veg_/.test(k)))
+    notes.push(es ? 'Sentinel-2 · junio a septiembre de 2024–2026, combinados. El NDVI mide verdor y no distingue bosques de cultivos. Contiene datos modificados de Copernicus Sentinel 2024–2026.' :
+      'Sentinel-2 · June–September 2024–2026 combined. NDVI measures greenness and cannot distinguish forests from crops. Contains modified Copernicus Sentinel data 2024–2026.');
   const seen = new Set();   // a sentence once: not one the answer already says, not twice among the notes
   const fresh = notes.filter(x => { const t = x.replace(/<[^>]+>/g, ''); if (seen.has(t) || out.html.includes(x)) return false; seen.add(t); return true; });
   if (fresh.length) out.html += fresh.map(x => `<p class="ch-note">${x}</p>`).join('');
@@ -1591,6 +1628,11 @@ Object.assign(Handlers, {
     CH.ctx = { keys, year: null, muni: null };
     return { html, actions: list.map(x => ({ ...chRegionProfile(x, st.lang), primary: true })), follow: keys.length ? [] : es ? [`Pobreza en ${name(r)}`, `Empleos en ${name(r)}`] : [`Poverty in ${name(r)}`, `Jobs in ${name(r)}`] };
   },
+  async airWeather(st) {
+    return { html: chP(st.lang === 'es' ? 'Aquí hay temperatura histórica de la superficie terrestre. No puedo medir la temperatura del aire ni las condiciones actuales con estos datos.' :
+      'These observations measure historical land surface temperature. They cannot provide air temperature or current conditions.'),
+      actions: [], follow: st.lang === 'es' ? ['Mapa de calor diurno', 'Mapa de calor nocturno'] : ['Morning heat map', 'Night heat map'] };
+  },
   async layers(st) {   // "muestra las rutas", "zonas inundables en Toa Baja", "edificios en 3D": the layers on, the place in view, where each layer comes from
     const api = chApi(), es = st.lang === 'es', A = typeof Ask !== 'undefined' ? Ask : null, ids = [...new Set(st.ctx || [])];
     if (chMapless()) {   // no map here: the layers asked for, their sources, and the button that opens the map with the question (chHandOver)
@@ -1600,6 +1642,10 @@ Object.assign(Handlers, {
       if (all.some(id => A && A.SCHEDULE.has(id))) h += `<p class="ch-note">${esc(es ? 'El transporte se muestra según sus horarios programados (GTFS), no con posiciones en vivo: no hay datos públicos en tiempo real.' : 'Transit is shown from its scheduled timetables (GTFS), not live positions: there are no public real-time data.')}</p>`;
       CH.ctx = { keys: [], year: null, muni: st.places[0] || null };
       return { html: h, actions: [], follow: [...new Set(all.flatMap(id => (A && A.LAYER_DATA[id]) || []))].filter(k => api.meta(k)).slice(0, 3).map(k => T(api.meta(k).label)) };
+    }
+    if (st.surfaceTime && typeof surfTime !== 'undefined' && typeof surfPaint === 'function') {
+      surfTime = st.surfaceTime;
+      if (document.getElementById('lySurfHeat')?.checked) surfPaint();
     }
     const done = chLayersOn(ids), scene = done.filter(id => A && A.SETTINGS_3D.has(id));
     const place = st.zoom || st.places[0]; if (place) chGoTo(place);
@@ -1646,12 +1692,25 @@ Object.assign(Handlers, {
     chAddWish(st.q);
     const said = [...new Set(miss.map(c => c.missing[es ? 'es' : 'en']))];   // one sentence per thing missing, never twice
     let html = chP(esc(said.join('; ').replace(/^./, c => c.toUpperCase()) + '.'));
+    const habitat = miss.some(c => c.id === 'biodiversity');
+    const forest = miss.some(c => c.id === 'forestCover');
+    if (habitat) {
+      const name = st.places[0] || 'Puerto Rico', i = api.placeIndex(name);
+      const wet = api.meta('wetland_km2') && chVec('wetland_km2');
+      const mang = api.meta('mangrove_km2') && chVec('mangrove_km2');
+      if (wet && mang && wet.year === mang.year && [wet, mang].every(r => Number.isFinite(r.values[i]))) {
+        const label = es ? ['Humedales', 'Manglares'] : ['Wetlands', 'Mangroves'];
+        html = chP(B(esc(name) + ' (' + wet.year + ')') + ' &middot; ' +
+          [wet, mang].map((r, j) => label[j] + ' ' + r.values[i].toFixed(2) + ' km\u00b2').join(' &middot; ')) + html;
+      }
+    }
+    if (forest && st.years.length) html = chP(B(st.years.join(' / '))) + html;
     const on = chLayersOn(rel), place = st.zoom || st.places[0];   // the nearest layers, on; the place asked about, in view
     if (on.length) html += chP(`${B(es ? 'Encendí lo más cercano' : 'I switched on the nearest layers')}: ${on.map(id => esc(chLayerName(id, st.lang))).join(', ')}.`);
-    if (near.length) html += chP(`${B(es ? 'Lo más cercano en datos' : 'The nearest data')}: ${near.slice(0, 3).map(k => esc(chLabel(k))).join('; ')} ${esc(es ? '(no miden lo que pidió).' : '(they do not measure what you asked).')}`);
+    if (near.length && !habitat && !forest) html += chP(`${B(es ? 'Lo más cercano en datos' : 'The nearest data')}: ${near.slice(0, 3).map(k => esc(chLabel(k))).join('; ')} ${esc(es ? '(no miden lo que pidió).' : '(they do not measure what you asked).')}`);
     if (place && chGoTo(place)) { html += chP(esc(es ? `Acerqué el mapa a ${typeof place === 'string' ? place : place.name.replace(/\b\w/g, c => c.toUpperCase()) + ' (' + place.muni + ')'}.` : `I moved the map to ${typeof place === 'string' ? place : place.name.replace(/\b\w/g, c => c.toUpperCase()) + ' (' + place.muni + ')'}.`)); }
     html += `<p class="ch-note">${esc(chTx(st.lang).noted)}</p>`;
-    return { html, actions: [{ label: chTx(st.lang).askMissing, run: () => chAsk(es ? '¿Qué datos faltan?' : 'What data is missing?') }], follow: [...near.slice(0, 2).map(k => T(api.meta(k).label)), ...chTx(st.lang).chips.slice(0, 2)].slice(0, 4) };
+    return { html, actions: [{ label: chTx(st.lang).askMissing, run: () => chAsk(es ? '¿Qué datos faltan?' : 'What data is missing?') }], follow: near.length ? near.slice(0, 3).map(k => T(api.meta(k).label)) : chTx(st.lang).chips.slice(0, 2) };
   },
   async barrio(st) {   // a barrio named on its own: its value and the map by barrio, the barrio in view; a name that several municipios' barrios share: one chip per municipio
     const api = chApi(), es = st.lang === 'es', b = st.barrio, k = st.keys[0], t = chTx(st.lang);
