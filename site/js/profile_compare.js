@@ -49,6 +49,26 @@ const ProfCompare = (() => {
     return `<svg class="pf-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>${t.map((s, k) => (s.length ? `<polyline fill="none" stroke="${COLOR[k]}" stroke-width="1.6"${k ? ' stroke-dasharray="4 2"' : ''} points="${s.map(p => `${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(' ')}"/><circle cx="${px(s[s.length - 1][0]).toFixed(1)}" cy="${py(s[s.length - 1][1]).toFixed(1)}" r="2.4" fill="${COLOR[k]}"/>` : '')).join('')}</svg>`;
   }
 
+  /** The cells of a row, as HTML: about (its period and measure), val (the two places), dif, pr. The table and the brief (profile_brief.js) write a figure the same way. */
+  function cells(X, r) {
+    const how = ProfRegion.HOW(), num = (x) => esc(X.fmt(r.L0, x)).replace(/,/g, ',<wbr>');   // a long total breaks after a comma on a phone, never inside a group of digits
+    const under = (x) => (r.same || x == null ? '' : `<small>${esc(X.fmt(r.L, x))}</small>`);   // the same figure, as a shaded map compares it
+    const val = r.r.map((x, k) => (x ? `<span class="rg-mark" title="${esc(how[x.how])}">${ProfRegion.MARK[x.how]}</span> ${num(x.value)}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(r.L0, x.moe))}</small>` : ''}${under(r.c[k])}` : '—'));
+    return { about: esc(r.chip) + (r.same ? '' : ' · ' + esc(T('compared as: {measure}', { measure: X.normLabel(r.L) }))), val,
+      dif: r.d == null ? '—' : `${esc(diffText(X, r.L, r.d))}${r.m != null ? ` <small class="moe">± ${esc(diffText(X, r.L, r.m).replace('+', ''))}</small>` : ''}`, pr: r.prv == null ? '—' : num(r.prv) + under(r.prc) };
+  }
+  /** The Brief button, beside the CSV, and the brief itself (js/profile_brief.js), loaded the first time it is asked for: the button, or brief=1 in the address. */
+  let lib = null, drawn = null;
+  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
+  function briefNow(open) {
+    if (!drawn.ctx.P.complete) return open ? drawn.ctx.P.rest.then(() => briefNow(true), () => {}) : null;
+    return brief().then(() => { ProfBrief.sync(drawn); if (open) ProfBrief.open(); }, () => { $('#pNote').textContent = T('The brief did not load. Check your connection and try again.'); });
+  }
+  function briefButton() {
+    if (!$('#pBrief')) { $('#pCsv').insertAdjacentHTML('afterend', ` <button type="button" class="btn" id="pBrief" title="${esc(T('Key figures of the two places on a page to print, save as a PDF or send'))}">${esc(T('Brief'))}</button>`); $('#pBrief').onclick = () => briefNow(true); }
+    if (new URLSearchParams(location.search).get('brief') === '1') briefNow(false);
+  }
+
   const listOf = (names, lang) => new Intl.ListFormat(lang === 'es' ? 'es' : 'en').format(names);
   const linkOf = (reg, yq) => 'profile.html?' + (reg.kind === 'custom' ? 'ids=' + reg.ids.join(',') : (reg.w ? 'district=' : 'region=') + encodeURIComponent(reg.id)) + yq;
 
@@ -62,10 +82,11 @@ const ProfCompare = (() => {
     const fills = X.geo.names.slice(0, prIdx).map((_, i) => (A.has(i) && B.has(i) ? BOTH : A.has(i) ? COLOR[0] : B.has(i) ? COLOR[1] : '#E6E6E6')), key = (c, t) => `<span><i style="background:${c}"></i>${esc(t)}</span>`;
     $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { id: 'vs', label: T('Map of Puerto Rico with the municipios of {a} and of {b} marked', { a, b }), strong: new Set([...A.M, ...B.M]), hatch: new Set(both.ids), titles: X.geo.names.slice(0, prIdx) })
       + `<div class="mm-legend">${key(COLOR[0], a)}${key(COLOR[1], b)}${both.ids.length ? key(BOTH, both.twice ? T('In both places') : T('Split between the two')) : ''}${key('#E6E6E6', T('Rest of Puerto Rico'))}</div>`;
-    $('#pPeers').innerHTML = [A, B].map((p, k) => `<section class="pf-place"><h2><i style="background:${COLOR[k]}"></i>${esc(names[k])}</h2><p>${esc(p.reg.w
+    const places = [A, B].map((p, k) => ({ color: COLOR[k], reg: p.reg, list: listOf(p.M.map(i => X.geo.names[i]).sort((x, y) => x.localeCompare(y, 'es')), lang), size: p.reg.w
       ? T('{n} municipios, whole or in part · {pop} residents (Census 2020)', { n: p.M.length, pop: fmt(p.reg.pop) })
-      : T('{n} municipios · {pop} residents (Census 2020) · {area} km² of land', { n: p.M.length, pop: fmt(total(p, 'population_2020')), area: fmt(total(p, 'land_km2')) }))}</p>
-      <details><summary>${esc(T('Its municipios'))}</summary><p>${esc(listOf(p.M.map(i => X.geo.names[i]).sort((x, y) => x.localeCompare(y, 'es')), lang))}</p></details><p><a href="${esc(linkOf(p.reg, yq))}">${esc(T('Open its own profile'))}</a></p></section>`).join('');
+      : T('{n} municipios · {pop} residents (Census 2020) · {area} km² of land', { n: p.M.length, pop: fmt(total(p, 'population_2020')), area: fmt(total(p, 'land_km2')) }) }));
+    $('#pPeers').innerHTML = places.map((p, k) => `<section class="pf-place"><h2><i style="background:${p.color}"></i>${esc(names[k])}</h2><p>${esc(p.size)}</p>
+      <details><summary>${esc(T('Its municipios'))}</summary><p>${esc(p.list)}</p></details><p><a href="${esc(linkOf(p.reg, yq))}">${esc(T('Open its own profile'))}</a></p></section>`).join('');
 
     const pops = {}, field = (i, f) => { const x = muni(i)[f]; return x == null ? null : x; };
     const popOf = (y) => pops[y] || (pops[y] = { pop: X.V.population ? X.calc({ key: 'population', norm: 'value' }, X.resolve('population', y).y) : null, field });
@@ -73,12 +94,8 @@ const ProfCompare = (() => {
     P.rows = rows; P.off = made.length - rows.length; ctx.yearMenu();
     const byDom = new Map(); rows.forEach(r => { r.dom = P.parent.get(P.domainOf.get(X.dictId(r.v.key))) || 'other'; if (!byDom.has(r.dom)) byDom.set(r.dom, []); byDom.get(r.dom).push(r); });
     const all = [...P.domains.map(d => d.id).filter(id => byDom.has(id)), ...[...byDom.keys()].filter(k => !P.domains.some(d => d.id === k))], order = P.complete ? all : all.slice(0, 1);
-    const how = ProfRegion.HOW(), cols = [[a, 1], [b, 1], [T('Difference'), 1], [T('Puerto Rico'), 1], [T('Trend')]];
-    const num = (r, x) => esc(X.fmt(r.L0, x)).replace(/,/g, ',<wbr>');   // a long total breaks after a comma on a phone, never inside a group of digits
-    const under = (r, x) => (r.same || x == null ? '' : `<small>${esc(X.fmt(r.L, x))}</small>`);   // the same figure, as a shaded map compares it
-    const val = (r, k) => { const x = r.r[k]; return x ? `<span class="rg-mark" title="${esc(how[x.how])}">${ProfRegion.MARK[x.how]}</span> ${num(r, x.value)}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(r.L0, x.moe))}</small>` : ''}${under(r, r.c[k])}` : '—'; };
-    const dif = (r) => (r.d == null ? '—' : `${esc(diffText(X, r.L, r.d))}${r.m != null ? ` <small class="moe">± ${esc(diffText(X, r.L, r.m).replace('+', ''))}</small>` : ''}`);
-    const cell = (r) => `<tr><th scope="row">${esc(T(r.v.label))}<small>${esc(r.chip)}${r.same ? '' : ' · ' + esc(T('compared as: {measure}', { measure: X.normLabel(r.L) }))}</small></th><td class="num">${val(r, 0)}</td><td class="num">${val(r, 1)}</td><td class="num pf-dif">${dif(r)}</td><td class="num">${r.prv == null ? '—' : num(r, r.prv) + under(r, r.prc)}</td><td>${lines(X, r.L, r.trend, names)}</td></tr>`;
+    const cols = [[a, 1], [b, 1], [T('Difference'), 1], [T('Puerto Rico'), 1], [T('Trend')]];
+    const cell = (r) => { const c = cells(X, r); return `<tr><th scope="row">${esc(T(r.v.label))}<small>${c.about}</small></th><td class="num">${c.val[0]}</td><td class="num">${c.val[1]}</td><td class="num pf-dif">${c.dif}</td><td class="num">${c.pr}</td><td>${lines(X, r.L, r.trend, names)}</td></tr>`; };
     $('#pSections').innerHTML = order.map(id => {
       const rs = byDom.get(id), groups = new Map(); rs.forEach(r => { const g = r.v.group; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(r); });
       return `<section class="d-block pf-sec" id="dom-${esc(id)}" aria-labelledby="h-${esc(id)}"><h2 id="h-${esc(id)}">${esc(dname(id))} <small>${esc(Tn(rs.length, '{n} dataset', '{n} datasets'))}</small></h2>
@@ -94,6 +111,7 @@ const ProfCompare = (() => {
       T('A difference is shown with a margin of error (±) when both figures have one: if the margin is larger than the difference, the two places may not differ. The other differences have no margin and small ones should be read with care. A larger number is not always better.'),
       P.complete && left ? Tn(left, '{n} dataset has no value for either place and is left out.', '{n} datasets have no value for either place and are left out.') : '',
       P.complete && P.failed.length ? T('Some data did not load, so some datasets are missing. Reload the page to try again.') : ''].filter(Boolean).join(' ');
+    drawn = { names, made, ctx, both, shareNames, places }; briefButton();
   }
 
   function csv(regA, regB, ctx) {
@@ -105,5 +123,5 @@ const ProfCompare = (() => {
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { place, shared, row, diffText };
-  return { place, shared, row, render, csv };
+  return { place, shared, row, cells, render, csv };
 })();
