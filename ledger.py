@@ -657,6 +657,19 @@ SPECIAL["plan_items.json"] = lambda n, d, t: (rows(d["items"], t, "items"), rows
 SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a, b in zip(d["runs"][::2], d["runs"][1::2])], t, "runs")
 # econ_census_industries.json (econ_census_industries.py): one record for each subsector with a published row, by place and year
 SPECIAL["econ_census_industries.json"] = lambda n, d, t: rows([{"geoid": g, "year": y, **dict(zip(d["columns"][:5], r[:5])), "high_noise": ",".join(r[5]) if r[5] else None} for g, ys in d["rows"].items() for y, rs in ys.items() for r in rs], t, "rows")
+
+def a_road_closures(name, doc, t):
+    """road_closures.json: each block placed on a road (its road, the share along it, its residents, its barrio), each hospital, each bridge and each road of the flood case is a record."""
+    P = doc["people"]
+    rows([dict(zip(P, r)) for r in zip(*P.values())], t, "people")
+    rows([dict(zip(("name", "road", "along"), h)) for h in doc["hospitals"]], t, "hospitals")
+    rows([{**{k: v for k, v in b.items() if k not in ("at", "over")}, "over": " ".join(b["over"]) if b["over"] else None, "lng": b["at"][0], "lat": b["at"][1]} for b in doc["bridges"]], t, "bridges")
+    F = {k: v for k, v in doc["flood"].items() if k != "result"}
+    rows([dict(zip(F, r)) for r in zip(*F.values())], t, "flood")
+    rows([doc["flood"]["result"]], t, "flood_result")
+
+
+SPECIAL["road_closures.json"] = a_road_closures
 # beach_notices.json (beach_notices.py): one record for each beach a notice names
 SPECIAL["beach_notices.json"] = lambda n, d, t: rows([{"notice": x["id"], "posted": x["posted"], **b} for x in d["notices"] for b in x["beaches"]], t, "beaches")
 # beach_notices_history.json: the same, for every notice on DRNA's list; a notice that names no beach (finding all_suitable) is one record with no station
@@ -715,9 +728,9 @@ def family(name):
     """The adapter family of a published file, or None when no adapter knows it (a test makes sure every published data file has one)."""
     if name in FAMILY:
         return FAMILY[name]
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
         return "image"
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".json"):
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface"))) and name.endswith(".json"):
         return "meta"
     if name.endswith(".geojson"):
         return "geojson"

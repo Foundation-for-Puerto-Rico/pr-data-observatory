@@ -284,7 +284,7 @@ def compute(refresh=False, offline=False):
             "regions": regs, "crops": crops, "values": values, "flags": flags,
             "notes": {"rule": "A regional figure is the region's. It is not divided among the municipios of the region and is not the figure of any of them.",
                       "withheld_cells": withheld, "totals_not_checked": unchecked,
-                      "totals": "An item marked total is the total of its census table. It can cover more than the items listed with it, and it is not added up from them.",
+                      "totals": "An item marked total is the total of its census table. It is not added up from the items listed with it, which can add up to less or more than the total.",
                       "census_years": "The census of 2022 and the census of 2018. Each counts the calendar year. 2018 followed Hurricane María (September 2017)."}}
 
 

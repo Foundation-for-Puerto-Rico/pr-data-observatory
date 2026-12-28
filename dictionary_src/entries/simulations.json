@@ -1,0 +1,131 @@
+[
+ {
+  "id": "hazards.surge_surface",
+  "name": "Storm surge by hurricane category (Simulations page)",
+  "ask": {
+   "en": [
+    "storm surge map",
+    "storm surge simulation",
+    "hurricane surge simulation"
+   ],
+   "es": [
+    "mapa de marejada ciclónica",
+    "simulación de marejada",
+    "simulación de huracán"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards"
+  ],
+  "group": "Storm surge (NOAA)",
+  "kind": "layer",
+  "plain": "A picture of the land that a hurricane's storm surge may flood, and how deep the water may be, for hurricanes of category 1 to 5. The Simulations page plays it one category at a time.",
+  "definition": "The deepest water above the ground that storm surge may bring to a place at high tide, over many simulated hurricanes of one category (NOAA's Maximum of the Maximum Envelopes of Water), in four classes: up to 3 ft, 3 to 6, 6 to 9 and more than 9 ft. surge_surface.png holds the class of each block of about 60 m in the five categories, packed in the color of one pixel; surge_surface.json has its corners and code, the area that may flood in each category (km2, measured on NOAA's 10 m cells, with each depth class) and the municipios with residents in a surge area.",
+  "unit": "ft of water above the ground, as class",
+  "value_type": "level",
+  "geography": "Puerto Rico, Vieques and Culebra, blocks of about 60 m",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2018,
+   "last": 2018,
+   "frequency": "NOAA published the Puerto Rico maps in November 2018 and has not replaced them."
+  },
+  "method": "surge_surface.py reads the five maps with raster.py and groups their cells in blocks of 6 by 6. A block is wet when at least half of its cells are, and takes the median depth of its wet cells. The model is NOAA's; the observatory only draws it smaller. The area drawn is within 6% of NOAA's own in category 1 and within 3% in the others.",
+  "sources": [
+   "nhc_slosh"
+  ],
+  "source_detail": "NOAA National Hurricane Center, SLOSH Maximum of MEOWs, high tide (PR_SLOSH_MOM_Inundation.zip, 30 November 2018)",
+  "how_to_read": "Read it as the reach that surge may have somewhere along the coast in a hurricane of that category, never as one storm: no single hurricane floods all of these places at once. Read areas, not lots.",
+  "caveats": [
+   "A simulation, not a forecast, and not a map for deciding whether to evacuate: follow the emergency management offices and the National Weather Service.",
+   "It leaves out rain and river floods, erosion, a higher sea in the future and new construction.",
+   "A hurricane's category measures its wind only; its size, speed and path also change the surge.",
+   "The five maps are not strictly nested: a few places are wet in a category and dry in a higher one."
+  ],
+  "see_also": [
+   "exposure.pop_surge",
+   "exposure.hu_surge"
+  ],
+  "added": "2026-12-23",
+  "where": {
+   "files": [
+    "surge_surface.png:*",
+    "surge_surface.json:*"
+   ],
+   "view": [
+    {
+     "label": "Simulations page",
+     "href": "simulations.html"
+    }
+   ]
+  }
+ },
+ {
+  "id": "hazards.road_closures",
+  "name": "Road closures: who is cut off (Simulations page, estimate)",
+  "ask": {
+   "en": [
+    "road closure simulation",
+    "close a road",
+    "bridge closure"
+   ],
+   "es": [
+    "simulación de cierre de carreteras",
+    "cerrar una carretera",
+    "cierre de un puente"
+   ]
+  },
+  "domain": "infrastructure.mobility",
+  "domains": [
+   "infrastructure.mobility",
+   "hazards",
+   "health"
+  ],
+  "group": "Road closures (estimate)",
+  "kind": "layer",
+  "plain": "What the Simulations page needs to close any road or bridge and count the residents left with no open road to a hospital, or with a drive to one at least 5 minutes longer.",
+  "definition": "For each 2020 Census block with residents, its nearest road joined to the network and its fastest drive to any hospital in OpenStreetMap, with every road open and with the chosen ones closed at one point. A block with no open road to a hospital is cut off; one whose drive grows 5 minutes or more is delayed. The file also lists the ten bridges whose closure, alone, cuts off the most residents and the ten that delay the most. The flood button closes every road in FEMA's 1% annual chance flood area at once, by the rules of the published estimate of residents cut off by floods.",
+  "unit": "residents, and minutes of driving",
+  "value_type": "level",
+  "geography": "2020 Census blocks on the main island; results by barrio",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2020,
+   "last": 2025,
+   "frequency": "Rebuilt when the road graph or the bridge inventory is updated."
+  },
+  "method": "road_closures.py places blocks and hospitals on roads.bin and closes each bridge of the National Bridge Inventory, one at a time. The page does the same in the browser for any road (js/closures.js). Drives use a planning speed for each road class, in both directions. On a divided road both roadways close.",
+  "sources": [
+   "osm",
+   "fhwa_nbi",
+   "fema_nfhl",
+   "census_tiger"
+  ],
+  "source_detail": "OpenStreetMap roads and hospitals; National Bridge Inventory 2025; FEMA National Flood Hazard Layer; 2020 Census blocks",
+  "how_to_read": "Read it as who depends on a road, not as how likely the road is to close. Compare places by the size of the change, not by the exact minute.",
+  "caveats": [
+   "An estimate by the observatory, not yet reviewed by a specialist. It matched the news in three of four real bridge closures and was too optimistic in the fourth (Antigua, Arroyo).",
+   "It leaves out traffic, the state of the roads, landslides and one-way rules.",
+   "It does not check that a hospital is open or has an emergency room.",
+   "OpenStreetMap may lack a road, or show one that is not passable.",
+   "Vieques and Culebra are left out: no road joins them to a hospital.",
+   "The flood case is a worst case: the 1% flood everywhere at once. Expressways and sound bridges stay open."
+  ],
+  "see_also": [
+   "cutoff.cut_flood_pct"
+  ],
+  "added": "2026-12-23",
+  "where": {
+   "files": [
+    "road_closures.json:*"
+   ],
+   "view": [
+    {
+     "label": "Simulations page",
+     "href": "simulations.html"
+    }
+   ]
+  }
+ }
+]

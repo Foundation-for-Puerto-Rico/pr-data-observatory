@@ -1,6 +1,6 @@
 /* PR Data Observatory: area profile page (profile.js). Loads after twin.css and dictionary.css, whose page layout it shares. */
 .prof-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 14px; font-size: 13px; }
-.prof-tools select { height: 34px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; padding: 0 8px; background: var(--color-surface); }
+.prof-tools select { max-width: 100%; height: 34px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; padding: 0 8px; background: var(--color-surface); }
 .prof-tools .btn { text-decoration: none; height: 34px; }
 .prof-top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .prof-map svg { width: 100%; height: auto; display: block; }
@@ -18,19 +18,27 @@ table.pf-tbl .num { text-align: right; font-variant-numeric: tabular-nums; }
 table.pf-tbl td small.moe { display: inline; }
 table.pf-tbl tr.pf-g > * { background: var(--color-bg); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--color-text-muted); vertical-align: bottom; white-space: normal; border-bottom-color: var(--color-border); }
 table.pf-tbl tr.pf-g th { font-size: 12px; color: var(--color-primary-dark); }
-/* The search box stays under the top bar and the row of the group being read stays under the search box. A table that scrolls sideways cannot do the second
-   (its row would stick to its own frame), so there (profile.js fits) the names come back with each group and do not stay. */
+/* The search box stays under the top bar and the row of the group being read stays under the search box (profile.js fits). */
 .pf-find { position: sticky; top: var(--topbar-height); z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 56px; box-sizing: border-box; padding: 8px 0; margin-bottom: 12px; background: var(--color-bg); font-size: 13px; }
 .pf-find input { flex: 0 1 320px; min-width: 0; height: 38px; box-sizing: border-box; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-size: 14px; padding: 0 10px; background: var(--color-surface); color: var(--color-text); }
 #pFound { color: var(--color-text-muted); }
 .prof-page .pf-sec[hidden], .prof-page .dict-nav a[hidden], .prof-tools .btn[hidden] { display: none; }
 html:has(.prof-page) { scroll-padding-top: calc(var(--topbar-height) + 68px); }
 @media (max-width: 600px) { .pf-find label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pf-find input { flex: 1 1 100%; } }
-@media (min-width: 861px) {
-  .pf-sec .tbl-wrap.fits, .fits table.pf-tbl { overflow: visible; }
-  .fits table.pf-tbl tr.pf-g > * { position: sticky; top: calc(var(--topbar-height) + 56px); z-index: 2; }
-}
-@media print { .pf-find { display: none; } table.pf-tbl tr.pf-g > * { position: static; } }
+.pf-sec .tbl-wrap.fits, .fits table.pf-tbl, .pf-sec .tbl-wrap.stack, .stack table.pf-tbl { overflow: visible; }
+.fits table.pf-tbl tr.pf-g > *, .stack table.pf-tbl tr.pf-g { position: sticky; top: calc(var(--topbar-height) + var(--pf-find, 56px)); z-index: 2; }
+/* A table wider than the page, stacked: the name and the trend on one line, the values under them */
+.stack table.pf-tbl, .stack table.pf-tbl tbody:not([hidden]) { display: block; }
+.stack table.pf-tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stack table.pf-tbl tbody tr:not([hidden]) { display: grid; grid-template-columns: repeat(var(--pf-cols, 3), minmax(0, 1fr)); gap: 2px 8px; padding: 8px; border-bottom: 1px solid var(--color-border-light); }
+.stack table.pf-tbl tbody tr > * { display: block; min-width: 0; max-width: none; padding: 0; border: 0; background: none; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.stack table.pf-tbl tbody tr > th { grid-column: 1 / -2; }
+.stack table.pf-tbl tbody tr > :last-child { grid-column: -2 / -1; grid-row: 1; }
+.stack table.pf-tbl tr.pf-g { background: var(--color-bg); border-bottom-color: var(--color-border); }
+.stack table.pf-tbl tr.pf-g > td { font-size: 10px; letter-spacing: 0; hyphens: auto; }
+.stack table.pf-tbl tr.pf-g > :last-child { visibility: hidden; }   /* the line needs no name: under it "Trend" would read as part of the column below */
+.stack .pf-spark { width: 100%; max-width: 110px; }
+@media print { .pf-find { display: none; } table.pf-tbl tr.pf-g, table.pf-tbl tr.pf-g > * { position: static !important; } }
 .pf-miss { color: var(--color-text-muted); font-style: italic; }
 .pf-spark { width: 110px; height: 26px; display: block; }
 .prof .dict-nav a small { color: var(--color-text-muted); float: right; }

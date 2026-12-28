@@ -192,6 +192,7 @@ Make it easy and consistent to build good interactive charts and maps in the Kno
 | VZ-6 | **Take areas out of review.** For each of the 26 areas with the marker, list who must review it (the `reviewer` field), collect the review, and drop the marker when it is done. | needs decision | `knowledge_src/items.json` (`review`, `reviewer`) |
 | VZ-7 | **Planned actions in the areas.** Once area 2 has items, show what is planned beside what has happened in the relevant areas (for example, WCRP and hazards). | open (after AP-5) | Area 2 |
 | VZ-8 | **Accessibility and phone checks for charts**: contrast, focus order, screen-reader text and narrow screens, measured on every area page. | open | `tests/browser/` |
+| VZ-9 | **Simulations**: one area page that plays simulated hazards step by step with one shared control (`site/js/sim_player.js`). Storm surge by hurricane category first (NOAA SLOSH), then road closures (own estimate, needs a specialist's review). | in progress (both built 2026-12-23; the flood button 2026-12-24) | `docs/simulations.md`, `surge_surface.py`, `road_closures.py` |
 
 ### Done when
 

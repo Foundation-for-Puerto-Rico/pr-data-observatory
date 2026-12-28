@@ -150,7 +150,8 @@ regions, 2022 and 2018. `crops` names the `group` and the `measures` of every it
 | 80, Nursery and Greenhouse Crops, Floriculture, and Sod | `nursery` | 13 | farms, cuerdas, sales in dollars (`sales`); no harvest |
 | 81, Grasses | `grasses` | 11: all grasses, eight kinds of dry hay, haylage or greenchop, other silage | farms, cuerdas, harvest in tons |
 
-- An item with `"total": true` is the total of its census table. It can cover more than the items listed with it. The build never adds items up
+- An item with `"total": true` is the total of its census table. The items listed with it can add up to less or more than the total
+  (grasses in 2018: the items add up to 34,391 cuerdas and the total is 33,634). The build never adds items up
   into a total and never works a total out.
 - The same rules hold: a regional figure stays the region's, `(D)` and `(NA)` are `null`, nothing is estimated, and the build stops when a table,
   an item or a column is not the one expected, or when the regions of a row with nothing withheld do not add up to the island.

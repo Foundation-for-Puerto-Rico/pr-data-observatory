@@ -104,13 +104,24 @@ function find() {
     const a = document.querySelector(`#profNav a[href="#${sec.id}"]`); if (a) { a.hidden = !k; a.querySelector('small').textContent = k; }
     sec.querySelector('h2 small').textContent = Tn(k, '{n} dataset', '{n} datasets');
   });
-  fits();
   $('#pFound').textContent = !words.length ? '' : !P.complete ? T('Loading the other fields…') : n ? T('{n} of {total} datasets', { n: fmt(n), total: fmt(total) }) : T('No dataset has those words. Try a shorter word.');
+  fits();
 }
-/** Marks the tables that fit the page's width: only those can keep a group's row in view (css/profile.css); a wider one scrolls sideways in its frame. */
+/** How the tables are laid out (css/profile.css). When all fit the page's width they stay tables (fits). When one is wider, all are stacked: the dataset's name and its trend on
+    one line and its values under them, in columns as wide as the page, so nothing scrolls sideways. In both, the row of the group being read stays under the search
+    box, whose height changes when its count goes to a second line. The roles keep a stacked table a table for screen readers. */
+const ROLES = { TABLE: 'table', THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row', TD: 'cell' };
 function fits() {
-  const all = [...document.querySelectorAll('#pSections .tbl-wrap')], ok = all.map(w => w.scrollWidth <= w.clientWidth + 1);
-  all.forEach((w, k) => w.classList.toggle('fits', ok[k]));
+  const all = [...document.querySelectorAll('#pSections .tbl-wrap')];
+  all.forEach(w => w.classList.remove('stack'));
+  const ok = all.every(w => w.scrollWidth <= w.clientWidth + 1);   // one layout for the whole page
+  all.forEach(w => {
+    w.classList.toggle('fits', ok); w.classList.toggle('stack', !ok);
+    if (ok || w.dataset.roles) return;
+    w.dataset.roles = '1'; w.style.setProperty('--pf-cols', w.querySelectorAll('thead th').length - 2);   // without the name and the trend
+    w.querySelectorAll('table, thead, tbody, tr, td, th').forEach(e => e.setAttribute('role', ROLES[e.tagName] || (e.closest('thead') ? 'columnheader' : 'rowheader')));
+  });
+  $('#pSections').style.setProperty('--pf-find', $('#pFindBar').offsetHeight + 'px');
 }
 /** Typing far down the list brings its start back under the box: the rows that match may all be above. */
 function findTyped() {
