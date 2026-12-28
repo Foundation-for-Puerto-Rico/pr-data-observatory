@@ -317,7 +317,7 @@ def build():
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
 <script src="js/inflation.js?v=7"></script>
-<script src="js/chatboot.js?v=134"></script>
+<script src="js/chatboot.js?v=135"></script>
 </body>
 </html>
 """

@@ -50,15 +50,15 @@
   },
   {
    "id": "height_after",
-   "name": "Height above ground, 2018 lidar (after Hurricane María)",
+   "name": "Height above ground, 2018-2019 lidar (after Hurricane María)",
    "what": {
-    "en": "Height above the bare ground of the highest laser return: trees, buildings and other structures.",
-    "es": "Altura sobre el terreno del punto más alto que tocó el láser: árboles, edificios y otras estructuras."
+    "en": "Height above the bare ground of what the laser met: trees, buildings and other structures.",
+    "es": "Altura sobre el terreno de lo que tocó el láser: árboles, edificios y otras estructuras."
    },
    "unit": "m",
    "native": "2 m",
    "native_m": 2,
-   "dates": "flown 2018 (project year)",
+   "dates": "flown April 2018 to April 2019",
    "licence": "US Government work, public domain",
    "credit": "USGS 3D Elevation Program, processed by Microsoft Planetary Computer",
    "url_page": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-hag",
@@ -90,15 +90,15 @@
   },
   {
    "id": "height_before",
-   "name": "Height above ground, 2015-2017 lidar (before Hurricane María)",
+   "name": "Height above ground, 2016-2017 lidar (before Hurricane María)",
    "what": {
-    "en": "Height above the bare ground of the highest laser return: trees, buildings and other structures.",
-    "es": "Altura sobre el terreno del punto más alto que tocó el láser: árboles, edificios y otras estructuras."
+    "en": "Height above the bare ground of what the laser met: trees, buildings and other structures.",
+    "es": "Altura sobre el terreno de lo que tocó el láser: árboles, edificios y otras estructuras."
    },
    "unit": "m",
    "native": "2 m",
    "native_m": 2,
-   "dates": "flown 2015 to early 2017 (project years)",
+   "dates": "flown January 2016 to March 2017",
    "licence": "US Government work, public domain",
    "credit": "USGS 3D Elevation Program, processed by Microsoft Planetary Computer",
    "url_page": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-hag",
@@ -112,8 +112,8 @@
     "es": "El punto de partida para medir el cambio en árboles y edificios desde María."
    },
    "cautions": {
-    "en": "Same cautions as height_after. The two flights differ in point density, so small changes are not real changes.",
-    "es": "Las mismas cautelas que height_after. Los dos vuelos tienen densidades distintas, así que los cambios pequeños no son reales."
+    "en": "Same cautions as height_after. Do not subtract the two height maps: against the raw laser points they overstate the loss by about twice. For the change use tree_height.py (docs/tree-height.md).",
+    "es": "Las mismas cautelas que height_after. No reste los dos mapas de altura: frente a los puntos láser originales exageran la pérdida cerca del doble. Para el cambio use tree_height.py (docs/tree-height.md)."
    },
    "expect": [
     {

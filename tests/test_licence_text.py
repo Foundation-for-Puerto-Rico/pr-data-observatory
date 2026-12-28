@@ -41,6 +41,7 @@ CONTRACT = {
     "sargassum_series.json": {"noaa_sir": "noaa_sir", "census_tiger": "census_tiger"},
     "night_heat_series.json": {"nasa_ecostress_lste": "nasa_ecostress_lste", "census_tiger": "census_tiger"},
     "climb_series.json": {"usgs_3dep_13": "usgs_3dep_13", "census_tiger": "census_tiger"},
+    "tree_height_series.json": {"usgs_3dep_lidar": "usgs_3dep_lidar", "usgs_3dep_1m": "usgs_3dep_1m", "overture_buildings": "overture_buildings", "census_tiger": "census_tiger"},
     "slope_series.json": {"usgs_3dep_13": "usgs_3dep_13", "census_tiger": "census_tiger"},
     "nightlights_series.json": {"nasa_black_marble": "nasa_black_marble", "census_tiger": "census_tiger"},
     "broadband_series.json": {"fcc_bdc": "fcc_bdc", "census_tiger": "census_tiger"},
