@@ -39,6 +39,11 @@ class CoreEngineTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-3000:])
         self.assertIn("fail 0", r.stdout)
 
+    def test_profile_brief_tests_pass_in_node(self):
+        r = subprocess.run(["node", "--test", str(HERE / "profile_brief.test.js")], capture_output=True, text=True, encoding="utf-8", timeout=120)
+        self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-3000:])
+        self.assertIn("fail 0", r.stdout)
+
     def test_mapby_tests_pass_in_node(self):
         r = subprocess.run(["node", "--test", str(HERE / "mapby.test.js")], capture_output=True, text=True, encoding="utf-8", timeout=120)
         self.assertEqual(r.returncode, 0, (r.stdout + r.stderr)[-3000:])

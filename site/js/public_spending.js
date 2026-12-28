@@ -18,7 +18,7 @@
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const usd = (v, d = 0) => v == null || !isFinite(v) ? '—' : (v < 0 ? '−$' : '$') + fmt(Math.abs(v), d);   // Puerto Rico writes the sign first in Spanish too ($29.23 mil millones)
   const big = (v) => Math.abs(v) >= 1e9 ? usd(v / 1e9, 2) + ' ' + T('billion') : Math.abs(v) >= 1e6 ? usd(v / 1e6, 1) + ' ' + T('million') : usd(v);
-  const pct = (v, d = 0) => fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 0) => fmt(v, d) + '%';
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const NS = 'http://www.w3.org/2000/svg';
 

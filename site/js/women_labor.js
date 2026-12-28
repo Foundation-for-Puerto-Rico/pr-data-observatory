@@ -51,7 +51,7 @@
   const doc = root.document, $ = (s) => doc.querySelector(s), NS = 'http://www.w3.org/2000/svg';
   const loc = () => (root.I18N && I18N.lang === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 1) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 1) => fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => fmt(v, d) + '%';
   const C = { f: '#338CB3', m: '#B56D00', area: '#205D7B', rest: '#8C8E8E', grid: '#e4e7ec', muted: '#5b6475', emp: '#205D7B', une: '#FFA600', nilf: '#D5D9DE' };
   const S = { win: null, sel: new Set(), shade: 'lfpr_f', preset: 'ersv' };
   let D, GEO;
