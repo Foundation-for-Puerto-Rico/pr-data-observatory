@@ -173,5 +173,5 @@
   /** A layer went on or off: the open Places tab follows. */
   function sync() { if (B.box && B.box.isConnected && B.box.querySelector('#ptFor, .empty') && list().map(l => l.k).join() !== B.sig) bench(B.box); }
 
-  window.PointsView = { list, insights, bench, sync, redo, _test: { isPoints, kinds, years, byMuni, noPoint, added, table, pick, COLS, YEARS, schoolYear } };
+  window.PointsView = { list, insights, bars, wireBar, bench, sync, redo, _test: { isPoints, kinds, years, byMuni, noPoint, added, table, pick, COLS, YEARS, schoolYear } };
 })();
