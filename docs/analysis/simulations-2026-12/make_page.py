@@ -54,8 +54,8 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("The {n} most affected barrios of {all}", "Los {n} barrios más afectados de {all}"), ("Affected barrios", "Barrios afectados"), ("Barrio", "Barrio"), ("No open road", "Sin carretera abierta"),
     ("{n} minutes more", "{n} minutos más"), ("Longest added drive", "Mayor aumento en el viaje"), ("no open road to a hospital", "sin una carretera abierta a un hospital"),
     ("at least 15 minutes more", "al menos 15 minutos más"), ("5 to 15 minutes more", "de 5 a 15 minutos más"), ("closed road", "carretera cerrada"), ("hospital", "hospital"),
-    ("{n} stretches of road in the flood area", "{n} tramos de carretera en el área inundable"), ("Open the flooded roads again", "Volver a abrir las carreteras inundables"),
-    ("road in the flood area, closed", "carretera en el área inundable, cerrada"),
+    ("{n} stretches of road in the flood area", "{n} tramos de carretera en la zona inundable"), ("Open the flooded roads again", "Volver a abrir las carreteras inundables"),
+    ("road in the flood area, closed", "carretera en la zona inundable, cerrada"),
     ("{own} of the residents with no open road live on a street that floods. The other {dry} live on a dry street, but every road from it to a hospital floods somewhere.",
      "{own} de los residentes sin una carretera abierta viven en una calle que se inunda. Los otros {dry} viven en una calle seca, pero toda ruta a un hospital se inunda en algún punto."),
     # site/js/fires_page.js

@@ -51,7 +51,7 @@ def build():
     y_new, y_old = max(D["years"]), min(D["years"])
     only_new = [c for c in crops if y_old not in c["years"]]   # a crop the older census did not publish (rambután): the lede names it
     only_en = f" {' and '.join(c['name'] for c in only_new)} {'is' if len(only_new) == 1 else 'are'} only in the census of {y_new}." if only_new else ""
-    only_es = f" {' y '.join(CROPS_ES[c['key']] for c in only_new)} solo {'está' if len(only_new) == 1 else 'están'} en el censo de {y_new}." if only_new else ""
+    only_es = f" {'El ' + CROPS_ES[only_new[0]['key']].lower() if len(only_new) == 1 else ' y '.join(CROPS_ES[c['key']] for c in only_new)} solo {'está' if len(only_new) == 1 else 'están'} en el censo de {y_new}." if only_new else ""
     counts = {"D": 0, "NA": 0, "Z": 0}
     for c in F.values():
         for m in c.values():
@@ -74,7 +74,7 @@ def build():
         if flag == "D":
             if v is not None:
                 raise SystemExit(f"make_page: {key} {measure} {year} {ids[i]} is withheld and has a value")
-            return f'<td class="num cr-none">{t("withheld", "retenida")}</td>'
+            return f'<td class="num cr-none">{t("withheld", "no divulgada")}</td>'
         if flag == "NA":
             if v is not None:
                 raise SystemExit(f"make_page: {key} {measure} {year} {ids[i]} is not available and has a value")
@@ -184,13 +184,13 @@ def build():
   <section class="block" id="crops">
     <h2><span class="ms-icon" aria-hidden="true">table_view</span>{t(f"2 · The {len(crops)} crops", f"2 · Los {len(crops)} cultivos")}</h2>
     <p class="pm-p">{t(f"Select a crop to open its table. Each table has a row for Puerto Rico and a row for each region, with the census of {y_old} beside the census of {y_new}. A cuerda is 0.9712 acre.", f"Seleccione un cultivo para abrir su tabla. Cada tabla tiene una fila para Puerto Rico y una fila para cada región, con el censo de {y_old} junto al censo de {y_new}. Una cuerda equivale a 0.9712 acres.")}</p>
-    <div class="note"><b>{t("Words in place of a number.", "Palabras en lugar de un número.")}</b> {t("'Withheld' is a figure that USDA does not publish so that no single farm can be identified. 'Not available' is a figure the census does not have. Neither one is zero, and this page does not work them out from the totals. 'Under half a unit' is the census's own mark for a very small figure.", "«Retenida» es una cifra que el USDA no publica para que no se pueda identificar una finca. «No disponible» es una cifra que el censo no tiene. Ninguna de las dos es cero, y esta página no las calcula a partir de los totales. «Menos de media unidad» es la marca del propio censo para una cifra muy pequeña.")}</div>
+    <div class="note"><b>{t("Words in place of a number.", "Palabras en lugar de un número.")}</b> {t("'Withheld' is a figure that USDA does not publish so that no single farm can be identified. 'Not available' is a figure the census does not have. Neither one is zero, and this page does not work them out from the totals. 'Under half a unit' is the census's own mark for a very small figure.", "«No divulgada» es una cifra que el USDA no publica para que no se pueda identificar una finca. «No disponible» es una cifra que el censo no tiene. Ninguna de las dos es cero, y esta página no las calcula a partir de los totales. «Menos de media unidad» es la marca del propio censo para una cifra muy pequeña.")}</div>
     {tables}
   </section>
 
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>{t("Limits", "Límites")}</h2>
-    <div class="note"><b>{t("Withheld figures.", "Cifras retenidas.")}</b> {t(f"USDA withholds {n(counts['D'])} of the figures in these tables, and {n(counts['NA'])} are not available. When a figure is withheld, Puerto Rico's figure can be larger than the sum of the regions shown.", f"El USDA retiene {n(counts['D'])} de las cifras de estas tablas, y {n(counts['NA'])} no están disponibles. Cuando una cifra está retenida, la cifra de Puerto Rico puede ser mayor que la suma de las regiones que se muestran.")}</div>
+    <div class="note"><b>{t("Withheld figures.", "Cifras no divulgadas.")}</b> {t(f"USDA withholds {n(counts['D'])} of the figures in these tables, and {n(counts['NA'])} are not available. When a figure is withheld, Puerto Rico's figure can be larger than the sum of the regions shown.", f"El USDA no divulga {n(counts['D'])} de las cifras de estas tablas, y {n(counts['NA'])} no están disponibles. Cuando una cifra no se divulga, la cifra de Puerto Rico puede ser mayor que la suma de las regiones que se muestran.")}</div>
     <div class="note"><b>{t("Two censuses, not a trend.", "Dos censos, no una tendencia.")}</b> {t(f"Each census counts one calendar year. {y_old} was the first census after Hurricane María (September 2017), so a change from {y_old} to {y_new} may reflect the recovery of farms after the hurricane, among other causes.", f"Cada censo cuenta un año natural. {y_old} fue el primer censo después del huracán María (septiembre de 2017), así que un cambio de {y_old} a {y_new} podría reflejar la recuperación de las fincas tras el huracán, entre otras causas.")}</div>
     <div class="note"><b>{t("Units differ by crop.", "Las unidades varían por cultivo.")}</b> {t("The harvest is in the unit of each census table: hundredweight, tons, thousands of fruit or hundreds of fruit. The harvests of two crops cannot be added or compared unless they share a unit.", "La cosecha está en la unidad de cada tabla del censo: quintales, toneladas, miles de frutas o cientos de frutas. Las cosechas de dos cultivos no se pueden sumar ni comparar a menos que tengan la misma unidad.")}</div>
     <div class="note"><b>{t("Crops not on this page.", "Cultivos que no están en esta página.")}</b> {t("The census tables that hold several crops each (fruits and coconuts together, vegetables, nursery crops and grasses) are not read.", "No se leen las tablas del censo que reúnen varios cultivos (frutas y cocos juntos, hortalizas, cultivos de vivero y pastos).")}</div>
