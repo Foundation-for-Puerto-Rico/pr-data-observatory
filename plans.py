@@ -19,6 +19,7 @@ It publishes items that a person has not reviewed yet with "reviewed": false, an
 every page that shows them must say so (docs/plans.md, "Review").
 """
 import argparse
+import crp_publication
 import datetime
 import json
 import re
@@ -183,6 +184,10 @@ def domains():
 
 def check(reg, items):
     errs = []
+    try:
+        crp_publication.check_register(reg)
+    except (ValueError, KeyError, OSError) as exc:
+        return [f"PRDOH publication check failed: {exc}"]
     units, doms = geography(), domains()
     wcrp = {f["properties"]["comunidad"] for f in json.loads((ROOT / "site/data/wcrp.geojson").read_text("utf8"))["features"]}
     kinds = reg["kinds"]
@@ -279,9 +284,13 @@ def check(reg, items):
 
 
 def publish(reg, items):
+    crp_publication.check_register(reg)
     units = geography()
     wcrp = wcrp_communities()
-    by_community = {}
+    # Profiles need their barrio matches even when no published action mentions them.
+    by_community = {name: {"comunidad": name, "municipio": c["municipio"], "barrios": c["barrios"],
+                           "plans": [], "items": {"plan": 0, "name": 0, "barrio": 0}}
+                    for name, c in wcrp.items()}
     plans, rows, by_muni = [], [], {}
     for p in reg["plans"]:
         its = items[p["id"]]
@@ -343,8 +352,7 @@ def publish(reg, items):
                 row["lon"], row["lat"] = round(lon, 5), round(lat, 5)
             rows.append(row)
             for name, basis in zip(row["wcrp"], row["wcrp_basis"]):
-                c = by_community.setdefault(name, {"comunidad": name, "municipio": wcrp[name]["municipio"], "barrios": wcrp[name]["barrios"],
-                                                   "plans": [], "items": {"plan": 0, "name": 0, "barrio": 0}})
+                c = by_community[name]
                 c["items"][basis] += 1
                 if basis == "plan" and p["id"] not in c["plans"]:
                     c["plans"].append(p["id"])

@@ -40,7 +40,7 @@
   // Every sequential layer here is shaded in the map's default ramp (sunset, Core.palettes.DEFAULT_RAMP; Francis, 2026-12-21), light to dark as the value rises;
   // SEQ_REV for a measure where the low value is the dark one (the year homes were built: older is darker). Kinds (Opportunity Zones, districts, habitat),
   // USGS's shaking colors and the diverging school change keep their own.
-  const { ramp, DEFAULT_RAMP } = dep('palettes'), SEQ = ramp(DEFAULT_RAMP), SEQ_REV = SEQ.slice().reverse();   // an English text translated where it is shown, with T() (the language tool reads it like T())
+  const { ramp, DEFAULT_RAMP, RAMP_MENU } = dep('palettes'), SEQ = ramp(DEFAULT_RAMP), SEQ_REV = SEQ.slice().reverse();   // an English text translated where it is shown, with T() (the language tool reads it like T())
   const FPR_SOURCE = TK('FPR, Eastern Region baseline field survey ({date})');
   const LAYERS = {
     // decision 136, H1: the housing inventory, as a switch of its own in the Housing group. The same file and the same classes as the hexagon grid's "Housing units" measure (hexgrid.py).
@@ -657,7 +657,27 @@
   const areaFilter = (k, d) => { const e = areaEvent(k, d); return e == null ? null : ['==', ['get', 'e'], e]; };   // MapLibre's
   const oldQuake = (e) => !!e.a && e.t < '1950';   // the Atlas rebuilt these from historical reports; its newer maps use recordings
   const quakeLabel = (e) => T(oldQuake(e) ? TK('Magnitude {m}, {date} (rebuilt from history)') : TK('Magnitude {m}, {date}'), { m: num(e.m, 1), date: e.t });
-  function areaSpec(k) { const a = LAYERS[k].area; return a && a.measures ? a.measures[a.pick || 0] : a; }
+  // ── The colors a person picks for a layer shaded in the default ramp (the "Colors" list of its legend; fc= in the address, js/facilities.js and js/facilities3d.js).
+  // One pick per layer, whatever measure shades it. Kinds, the diverging school change and USGS's shaking colors carry meaning of their own and have no list. ──
+  const TINT = new Map(), RAMP_NAMES = { sunset: TK('Sunset: yellow to purple'), blue: TK('Blue'), green: TK('Green'), gold: TK('Gold'), red: TK('Red'), gray: TK('Gray'), teal: TK('Teal'), purple: TK('Purple'), pinkteal: TK('Pink to turquoise'), yelblue: TK('Yellow to blue'), greenred: TK('Green to red: low in green, high in red'), redgreen: TK('Red to green: low in red, high in green') };
+  const steps = (a) => { const ix = ((a && a.colors && !a.cat && Array.isArray(a.colors)) ? a.colors : []).map(c => SEQ.indexOf(c)); return ix.length && !ix.includes(-1) ? ix : null; };   // where each color stands in the default ramp, or null
+  function tint(k, a) { const r = TINT.get(k), ix = r && steps(a); return ix ? { ...a, colors: ix.map(i => ramp(r)[i]) } : a; }
+  const measureOf = (o) => (o && o.measures ? o.measures[o.pick || 0] : o);
+  /** Whether the layer, as shaded now, takes another ramp. */
+  const canTint = (k) => !!steps(LAYERS[k].area ? measureOf(LAYERS[k].area) : (LAYERS[k].sized || {}).measures ? measureOf(LAYERS[k].sized) : null);
+  /** The layer's ramp; with name, sets it first (an unknown name, or the default, is the default). The last one set comes first in the address. */
+  function rampOf(k, name) { if (name !== undefined) { TINT.delete(k); if (RAMP_MENU.includes(name) && name !== DEFAULT_RAMP) TINT.set(k, name); } return TINT.get(k) || DEFAULT_RAMP; }
+  /** An address with these picks in it (fc=layer:ramp,…), within the 200 characters a view keeps of a key it does not know. */
+  function rampsWrite(hash) { let t = ''; for (const [k, r] of [...TINT].reverse()) { const n = (t ? t + ',' : '') + k + ':' + r; if (n.length <= 200) t = n; } return dep('viewstate').write('2d', hash, { fc: t || null }); }
+  /** Takes the picks of an address; returns the layers whose colors changed. */
+  function rampsRead(hash) {
+    const was = new Map(TINT), raw = dep('viewstate').parse(hash).raw.fc; TINT.clear();
+    let t = raw || ''; try { t = decodeURIComponent(t); } catch (e) { /* as it came */ }
+    for (const [k, r] of t.split(',').reverse().map(x => x.split(':'))) if (Object.prototype.hasOwnProperty.call(LAYERS, k)) rampOf(k, r);
+    return [...new Set([...was.keys(), ...TINT.keys()])].filter(k => was.get(k) !== TINT.get(k));
+  }
+  const rampPicker = (k) => (canTint(k) ? `<label style="display:block;margin-top:4px">${esc(T('Colors'))} <select data-fac-ramp="${k}">${RAMP_MENU.map(r => `<option value="${r}"${r === rampOf(k) ? ' selected' : ''}>${esc(T(RAMP_NAMES[r]))}</option>`).join('')}</select></label>` : '');
+  function areaSpec(k) { return tint(k, measureOf(LAYERS[k].area)); }
   function areaClass(k, v) { const a = areaSpec(k); if (!a || v == null || !isFinite(+v)) return -1; let i = 0; while (i < a.breaks.length && +v >= a.breaks[i]) i++; return i; }
   // the look of a line layer: one color and width, or by class and by a number (line: { prop, colors, labels, width: { prop, max, lo, hi }, dash, weight, opacity });
   // widths: a width for each class (the transmission lines, by voltage); dashProp: the features with that property true are dashed (a cable); under: drawn under that layer
@@ -674,13 +694,13 @@
     const ev = LAYERS[k].area.events && d && d.events, cur = ev ? areaEvent(k, d) : null;
     const ms = LAYERS[k].area.measures, pick = ev ? `<label style="display:block;margin-top:4px">${esc(T('Earthquake shown'))} <select data-fac-measure="${k}">${d.events.map((e, i) => `<option value="${i}"${e.id === cur ? ' selected' : ''}>${esc(quakeLabel(e))}</option>`).join('')}</select></label>` : ms ? `<label style="display:block;margin-top:4px">${esc(T('Shade by'))} <select data-fac-measure="${k}">${ms.map((m, i) => `<option value="${i}"${i === (LAYERS[k].area.pick || 0) ? ' selected' : ''}>${esc(T(m.title))}</option>`).join('')}</select></label>` : '';
     const b = a.breaks, lab = a.labels ? a.labels.map(x => T(x)) : [T('below {a}%', { a: num(b[0]) }), ...b.slice(1).map((x, i) => T('{a}–{b}%', { a: num(b[i]), b: num(x) })), T('{a}% or more', { a: num(b[b.length - 1]) })];
-    return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>` + (k === 'districts' && d ? distPicker(d) : '');   // inline styles: the pages share twin.css; the districts' picker under their legend
+    return pick + `<div class="fac-legend" role="img" aria-label="${esc(a.title ? T(a.title) : T('Share of locations below 100/20 Mbps'))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${a.colors.map((c, i) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #0002;background:${c}"></i>${esc(lab[i])}</span>`).join('')}</div>` + rampPicker(k) + (k === 'districts' && d ? distPicker(d) : '');   // inline styles: the pages share twin.css; the districts' picker under their legend
   }
   function measureLegend(k, d) {   // the points colored by a measure: its picker, its classes, and the points with no value when the file has some
     const s = LAYERS[k].sized, m = sizedSpec(k), none = !d || (d.features || []).some(f => f.properties[m.prop] == null);
     const sw = (c, t) => `<span style="white-space:nowrap"><i style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:4px;vertical-align:-1px;border:1px solid #424242;background:${c}"></i>${esc(T(t))}</span>`;
     return `<label style="display:block;margin-top:4px">${esc(T('Color by'))} <select data-fac-measure="${k}">${s.measures.map((x, i) => `<option value="${i}"${i === (s.pick || 0) ? ' selected' : ''}>${esc(T(x.title))}</option>`).join('')}</select></label>`
-      + `<div class="fac-legend" role="img" aria-label="${esc(T(m.title))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${m.colors.map((c, i) => sw(c, m.labels[i])).join('')}${none ? sw(NO_VALUE, m.none) : ''}</div>`;
+      + `<div class="fac-legend" role="img" aria-label="${esc(T(m.title))}" style="display:flex;flex-wrap:wrap;gap:2px 10px;margin-top:4px">${m.colors.map((c, i) => sw(c, m.labels[i])).join('')}${none ? sw(NO_VALUE, m.none) : ''}</div>` + rampPicker(k);
   }
   function sizedLegend(k, d) {   // the categories the file holds, in the layer's order; circles for a few sizes; the dashed circle of a planned plant
     const q = k === 'quakes', s = LAYERS[k].sized, have = new Set(((d || {}).features || []).filter(f => !q || quakeKeep(f.properties)).map(f => f.properties[s.cat] || s.dflt)), cats = s.cats.filter(c => !d || have.has(c));   // the earthquakes: the periods of those drawn
@@ -878,7 +898,7 @@
   const plantMw = (p) => p.mw || p.bat_mw || Object.values(p.plan || {}).reduce((a, b) => a + b, 0);   // a battery-only plant by its batteries, a planned one by what is planned
   // a sized layer's circle: the radius from the number (a plant's MW as plantMw counts it) or one radius (r), the color from the category; planned: drawn hollow (s.hollow)
   /** The measure the points are colored by (sized.measures[sized.pick]: the public schools), and the class of a value in it: -1 when the point has none. */
-  const sizedSpec = (k) => { const s = LAYERS[k].sized; return s && s.measures ? s.measures[s.pick || 0] : null; };
+  const sizedSpec = (k) => { const s = LAYERS[k].sized; return s && s.measures ? tint(k, measureOf(s)) : null; };
   const sizedClass = (m, v) => v == null || !isFinite(+v) ? -1 : m.breaks.filter(b => +v >= b).length;
   const NO_VALUE = '#9e9e9e';
   function sizedStyle(k, p) { const s = LAYERS[k].sized, h = s.hollow, m = sizedSpec(k); if (m) return { r: s.r, color: m.colors[sizedClass(m, p[m.prop])] || NO_VALUE, planned: false }; return { r: s.rOf ? s.rOf(p) : s.r || Math.max(s.min, s.k * Math.sqrt(k === 'plants' ? plantMw(p) : Math.max(0, +p[s.prop] || 0))), color: s.colors[p[s.cat]] || s.colors[s.dflt] || '#9e9e9e', planned: !!h && (p[h.prop] === h.value || (h.also || []).includes(p[h.prop])) }; }
@@ -1322,10 +1342,12 @@
   function noteEl(k, doc) {
     const id = `facNote-${k}`; let el = doc.getElementById(id);
     if (!el) { const row = doc.getElementById(LAYERS[k].id).closest('.layer'); row.insertAdjacentHTML('afterend', `<div class="note fac-note" id="${id}"></div>`); el = doc.getElementById(id); }
+    const s = LAYERS[k].area && canTint(k) && doc.getElementById(LAYERS[k].id).closest('.layer').querySelector('.sw'), c = s && areaSpec(k).colors;
+    if (c) s.style.background = `linear-gradient(90deg,${c[0]},${c[c.length >> 1]},${c[c.length - 1]})`;   // the switch's swatch shows the colors on the map
     return el;
   }
   // the help buttons of these layers: the page loads this file on the first click of one (translated when shown, after the Spanish has arrived)
   function addHelp(HELP) { for (const [k, [t, b]] of Object.entries(HELP_TEXT)) Object.defineProperty(HELP, k, { get: () => [T(t), T(b)], enumerable: true, configurable: true }); }
 
-  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, pointFilter, quakeMin, quakeKeep, quakeCounts, legendHtml, sizedSpec, sizedClass, tip, lineStyle, sizedStyle, DIST, distParts, distCard, distPicker };
+  return { LAYERS, TYPES, WORDS, HELP_TEXT, KEYS: Object.keys(LAYERS), popup, noteText, HZ_FILE, attachHazards, hzKey, noteEl, addHelp, live, usual, weekOf, GAUGE, floodRefs, nwsStages, rainWeek, areaClass, areaSpec, areaKeep, areaFilter, pointFilter, quakeMin, quakeKeep, quakeCounts, legendHtml, sizedSpec, sizedClass, tip, lineStyle, sizedStyle, canTint, rampOf, rampsRead, rampsWrite, tractName, DIST, distParts, distCard, distPicker };
 });

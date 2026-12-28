@@ -3766,6 +3766,49 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fires_monthly",
+     "@type": "dcat:Dataset",
+     "identifier": "fires_monthly",
+     "title": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+     },
+     "description": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20). 581 records and 4 fields.",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20). 581 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nasa_firms",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/fires_monthly.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10027,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fires_series",
      "@type": "dcat:Dataset",
      "identifier": "fires_series",
@@ -7007,8 +7050,8 @@
       ]
      },
      "issued": "2026-12-19",
-     "modified": "2026-12-22",
-     "version": "3",
+     "modified": "2026-12-28",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7082,7 +7125,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 3838536,
+       "byteSize": 3842118,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7815,6 +7858,46 @@
        "downloadURL": "https://observatory.foundationpr.org/data/reach15.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 66994,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#relief",
+     "@type": "dcat:Dataset",
+     "identifier": "relief",
+     "title": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+     },
+     "description": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP). 7,094 records and 1 fields.",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP). 7,094 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/relief.pmtiles",
+       "byteSize": 44364112,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
