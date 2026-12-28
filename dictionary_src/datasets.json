@@ -8260,6 +8260,34 @@
    "note": "36,617 closed depressions 0.3 m deep or more and 1,000 m2 or larger, largest first: d (greatest depth, m), a (area, m2), v (volume, m3), k (1: a sinkhole in USGS's checked inventory of the northwest karst) and mm (runoff that fills it, mm; absent for sinkholes and where the land that drains to it goes beyond what was studied). 16.9 MB, 3.6 MB compressed; loaded only when the layer is switched on. Built by hand with lowspots.py (lidar-rs); docs/low-spots.md."
   },
   {
+   "id": "relief",
+   "file": "relief.pmtiles",
+   "title": {
+    "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+    "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land",
+    "hazards"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_1m"
+   ],
+   "tier": "large",
+   "note": "Pictures of the bare ground, shaded, in one PMTiles file: 256-pixel WebP tiles, zooms 8 to 15 (about 4.5 m of ground for each dot at 15), transparent over the sea. Shades, not heights. The browser reads only the tiles in view (a map view asks for some 20 tiles of about 5 KB). 193 lidar tiles of 10 km, Mona included. Built by hand with relief.py; docs/relief.md."
+  },
+  {
    "id": "watersheds",
    "file": "watersheds.geojson",
    "title": {
@@ -10173,6 +10201,39 @@
    "published": "2026-12",
    "review": [],
    "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Also the roads that cutoff.py closes in FEMA's 1% annual chance flood area, each by its first and last closed point, and what closing them all at once gives. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
+  },
+  {
+   "id": "fires_monthly",
+   "file": "fires_monthly.json",
+   "title": {
+    "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+    "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2019,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "nasa_firms",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "For the third section of the Simulations page. The detections of fire_n (fires_series.json) by month: one row for each year, month and municipio with any, [year, month, position in geo.ids, detections]; a row not listed is zero. Complete years only. No point is published. Built by fires.py (python fires.py --months needs no key); docs/fires.md, docs/simulations.md."
   }
  ]
 }
