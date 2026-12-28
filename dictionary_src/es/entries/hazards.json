@@ -65,7 +65,7 @@
  },
  "hazards.storm_selection": {
   "name": "Cómo se seleccionan las tormentas cerca de Puerto Rico",
-  "how_to_read": "Los 250 km se miden desde la costa, así que toda tormenta de la lista pasó a 250 km o menos de donde vive gente. La mayoría nunca tocó tierra: 31 de las 207 cruzaron tierra en la reconstrucción de datos de 2026-12.",
+  "how_to_read": "Los 250 km se miden desde la costa, así que toda tormenta de la lista pasó a 250 km o menos de donde vive gente. La mayoría nunca tocó tierra: 31 de las 207 cruzaron tierra en el corte de datos 2026-12.",
   "_en": {
    "name": "6588ec2a",
    "how_to_read": "1253065c"
@@ -97,7 +97,7 @@
  },
  "hazards.storm_max_wind": {
   "name": "Viento máximo de toda la tormenta (max_wind)",
-  "how_to_read": "Compárelo con wind_near_pr. Si los dos difieren, la tormenta fue más fuerte en otro lugar. En la reconstrucción de datos de 2026-12, Dorian (2019) llegó a 160 nudos lejos de la isla, pero tenía 70 nudos en su paso más cercano, a 15 km de tierra.",
+  "how_to_read": "Compárelo con wind_near_pr. Si los dos difieren, la tormenta fue más fuerte en otro lugar. En el corte de datos 2026-12, Dorian (2019) llegó a 160 nudos lejos de la isla, pero tenía 70 nudos en su paso más cercano, a 15 km de tierra.",
   "_en": {
    "name": "80574ff5",
    "how_to_read": "b5c6f020"
@@ -145,7 +145,7 @@
  },
  "hazards.storm_layer": {
   "name": "Trayectorias de huracanes (capa del mapa, vista 3D)",
-  "how_to_read": "Las líneas más gruesas indican una tormenta más fuerte cuando pasó más cerca de la isla. El color sigue la categoría: gris 0, azul 1, verde 2, anaranjado 3, rojo 4, rojo oscuro 5. Una línea puede extenderse mucho más allá de Puerto Rico, porque se dibuja toda la trayectoria. Al encender la capa, muestra solo las tormentas de categoría 3 o más (32 de las 207 en la reconstrucción de datos de 2026-12). Escoja Todas (incl. tormentas tropicales) para ver todas las tormentas del archivo.",
+  "how_to_read": "Las líneas más gruesas indican una tormenta más fuerte cuando pasó más cerca de la isla. El color sigue la categoría: gris 0, azul 1, verde 2, anaranjado 3, rojo 4, rojo oscuro 5. Una línea puede extenderse mucho más allá de Puerto Rico, porque se dibuja toda la trayectoria. Al encender la capa, muestra solo las tormentas de categoría 3 o más (32 de las 207 en el corte de datos 2026-12). Escoja Todas (incl. tormentas tropicales) para ver todas las tormentas del archivo.",
   "_en": {
    "name": "09531fa1",
    "how_to_read": "58fdd97b"
@@ -233,7 +233,7 @@
  },
  "land.protected_layer": {
   "name": "Áreas protegidas (capa del mapa)",
-  "how_to_read": "Los contornos que se superponen se apilan, así que una mancha más oscura puede ser varios registros. Revise la designación y el estatus GAP antes de interpretar una mancha como una reserva natural.",
+  "how_to_read": "Los contornos que se superponen se apilan, así que una mancha más oscura puede corresponder a varios registros. Revise la designación y el estatus GAP antes de interpretar una mancha como una reserva natural.",
   "_en": {
    "name": "68bbd098",
    "how_to_read": "0305239a"
@@ -249,7 +249,7 @@
  },
  "hazards.landslide_layer": {
   "name": "Capa de susceptibilidad a deslizamientos (USGS)",
-  "how_to_read": "Mientras más roja el área, más probable es un deslizamiento allí con lluvia intensa; la clase azul violeta es el 1 % más susceptible de la isla. Muestra dónde un deslizamiento es más probable, no cuándo ni si ocurrirá. Enciéndala junto con la pendiente de la capa de Suelos para comparar.",
+  "how_to_read": "Mientras más roja el área, más probable es un deslizamiento allí con lluvia intensa; la clase azul violeta es el 1% más susceptible de la isla. Muestra dónde un deslizamiento es más probable, no cuándo ni si ocurrirá. Enciéndala junto con la pendiente de la capa de Suelos para comparar.",
   "_en": {
    "name": "ac47a1fc",
    "how_to_read": "34e5fdd5"

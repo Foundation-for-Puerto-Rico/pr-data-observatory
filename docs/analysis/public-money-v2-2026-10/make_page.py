@@ -139,7 +139,7 @@ def build():
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=89" data-page="publicmoney"></script>
+<script src="js/i18n.js?v=90" data-page="publicmoney"></script>
 </head>
 <body class="research">
 <a class="skip" href="#compare">{t("Skip to the content", "Ir al contenido")}</a>
@@ -182,7 +182,7 @@ def build():
       <div class="card pm-place" id="pmPlace" aria-live="polite"></div>
     </div>
     <p class="pm-small">{t("Each municipio falls in a third (tercile) of the 78 by money per resident and in a third by need, so the map has nine colors. Dark red: more need and less money than most; blue: more money and less need; dark brown: high in both. The color compares municipios with each other, not with a standard of what is enough.", "Cada municipio cae en un tercio (tercil) de los 78 por dinero por residente y en un tercio por necesidad, así que el mapa tiene nueve colores. Rojo oscuro: más necesidad y menos dinero que la mayoría; azul: más dinero y menos necesidad; marrón oscuro: alto en ambos. El color compara los municipios entre sí, no con una norma de lo que es suficiente.")}</p>
-    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t(f"Money obligated or approved is not money spent. Most FEMA Public Assistance cannot be placed in a municipio: {share['pa']:.0f}% of it is on this map, the rest is recorded as statewide (power, water and Commonwealth agencies). Expected annual loss is a model estimate, not a record of losses. A municipio can rank high on money because of one large project.", f"El dinero obligado o aprobado no es dinero gastado. La mayor parte de la Asistencia Pública de FEMA no se puede ubicar en un municipio: el {share['pa']:.0f} % está en este mapa; el resto se registra como estatal (energía, agua y agencias del Gobierno de Puerto Rico). La pérdida anual esperada es un estimado de un modelo, no un registro de pérdidas. Un municipio puede quedar alto en dinero por un solo proyecto grande.")}</div>
+    <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t(f"Money obligated or approved is not money spent. Most FEMA Public Assistance cannot be placed in a municipio: {share['pa']:.0f}% of it is on this map, the rest is recorded as statewide (power, water and Commonwealth agencies). Expected annual loss is a model estimate, not a record of losses. A municipio can rank high on money because of one large project.", f"El dinero obligado o aprobado no es dinero gastado. La mayor parte de la Asistencia Pública de FEMA no se puede ubicar en un municipio: el {share['pa']:.0f}% está en este mapa; el resto se registra como estatal (energía, agua y agencias del Gobierno de Puerto Rico). La pérdida anual esperada es un estimado de un modelo, no un registro de pérdidas. Un municipio puede quedar alto en dinero por un solo proyecto grande.")}</div>
   </section>
 
   <section class="block" id="scatter">
@@ -201,7 +201,7 @@ def build():
 
   <section class="block" id="mitigation">
     <h2><span class="ms-icon" aria-hidden="true">table_view</span>{t("3 · Hazard Mitigation: approved, obligated and awaiting a decision", "3 · Mitigación de Riesgos: aprobado, obligado y en espera de decisión")}</h2>
-    <p class="pm-p">{t(f"Hazard Mitigation pays for projects and plans that reduce future disaster losses. For fiscal years {y0} to {y1}, FEMA approved a federal share of ${bn(H['approved'])} billion for Puerto Rico and has obligated ${bn(H['obligated'])} billion of it ({obl:.0f}%); FEMA obligates money in steps as projects meet their milestones. Another ${bn(H['pending'])} billion has been requested and awaits a FEMA decision. Of the {N['hma_subapplications']:,} Hazard Mitigation subapplications FEMA lists for Puerto Rico in all years and statuses, it reports a payment for {N['hma_payment_reported']}, too few to show money paid. Select a column heading to sort.", f"La Mitigación de Riesgos paga proyectos y planes que reducen las pérdidas de desastres futuros. Para los años fiscales {y0} a {y1}, FEMA aprobó una parte federal de {bn(H['approved'])} mil millones de dólares para Puerto Rico y ha obligado {bn(H['obligated'])} mil millones ({obl:.0f} %); FEMA obliga el dinero por etapas, según los proyectos cumplen sus hitos. Otros {bn(H['pending'])} mil millones se han solicitado y esperan una decisión de FEMA. De las {N['hma_subapplications']:,} subsolicitudes de Mitigación de Riesgos que FEMA lista para Puerto Rico en todos los años y estados, informa un pago para {N['hma_payment_reported']}, muy pocas para mostrar el dinero pagado. Seleccione el título de una columna para ordenar.")}</p>
+    <p class="pm-p">{t(f"Hazard Mitigation pays for projects and plans that reduce future disaster losses. For fiscal years {y0} to {y1}, FEMA approved a federal share of ${bn(H['approved'])} billion for Puerto Rico and has obligated ${bn(H['obligated'])} billion of it ({obl:.0f}%); FEMA obligates money in steps as projects meet their milestones. Another ${bn(H['pending'])} billion has been requested and awaits a FEMA decision. Of the {N['hma_subapplications']:,} Hazard Mitigation subapplications FEMA lists for Puerto Rico in all years and statuses, it reports a payment for {N['hma_payment_reported']}, too few to show money paid. Select a column heading to sort.", f"La Mitigación de Riesgos paga proyectos y planes que reducen las pérdidas de desastres futuros. Para los años fiscales {y0} a {y1}, FEMA aprobó una parte federal de {bn(H['approved'])} mil millones de dólares para Puerto Rico y ha obligado {bn(H['obligated'])} mil millones ({obl:.0f}%); FEMA obliga el dinero por etapas, según los proyectos cumplen sus hitos. Otros {bn(H['pending'])} mil millones se han solicitado y esperan una decisión de FEMA. De las {N['hma_subapplications']:,} subsolicitudes de Mitigación de Riesgos que FEMA lista para Puerto Rico de todos los años y con cualquier estatus, informa un pago para {N['hma_payment_reported']}, muy pocas para mostrar el dinero pagado. Seleccione el título de una columna para ordenar.")}</p>
     <div class="card pm-tablebox" id="pmHma"></div>
   </section>
 
@@ -226,16 +226,16 @@ def build():
     <div class="note"><b>{t("FEMA National Risk Index.", "Índice Nacional de Riesgo de FEMA.")}</b> {t("County table, expected annual loss, as published on the map's Environment tab. US Government work.", "Tabla por condado, pérdida anual esperada, tal como se publica en la pestaña Ambiente del mapa. Obra del Gobierno de EE. UU.")}</div>
     <div class="note"><b>{t("Census Bureau Community Resilience Estimates.", "Estimaciones de Resiliencia Comunitaria del Negociado del Censo.")}</b> {t("Municipio table, as published on the map's Environment tab. US Government work.", "Tabla por municipio, tal como se publica en la pestaña Ambiente del mapa. Obra del Gobierno de EE. UU.")}</div>
     <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data file is data/public_money_need.json (public_money_need.py), built only from the observatory's published data files; the method is in docs/analysis/public-money-v2-2026-10/ of the project repository.", "El archivo de datos es data/public_money_need.json (public_money_need.py), construido solo con los archivos de datos publicados del observatorio; el método está en docs/analysis/public-money-v2-2026-10/ del repositorio del proyecto.")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Disaster funding and need, PR Data Observatory, Snapshot 2026-11 (draft). Data: FEMA (OpenFEMA, National Risk Index), USAspending.gov and U.S. Census Bureau (Community Resilience Estimates, 2020 Census).", "Foundation for Puerto Rico, Área de conocimiento: Fondos por desastres y necesidad, Observatorio de Datos de PR, Snapshot 2026-11 (borrador). Datos: FEMA (OpenFEMA, Índice Nacional de Riesgo), USAspending.gov y Negociado del Censo de EE. UU. (Estimaciones de Resiliencia Comunitaria, Censo 2020).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Disaster funding and need, PR Data Observatory, Snapshot 2026-11 (draft). Data: FEMA (OpenFEMA, National Risk Index), USAspending.gov and U.S. Census Bureau (Community Resilience Estimates, 2020 Census).", "Foundation for Puerto Rico, Área de conocimiento: Fondos por desastres y necesidad, Observatorio de Datos de PR, Corte de datos 2026-11 (borrador). Datos: FEMA (OpenFEMA, Índice Nacional de Riesgo), USAspending.gov y Negociado del Censo de EE. UU. (Estimaciones de Resiliencia Comunitaria, Censo 2020).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=47"></script>
+<script src="js/core/knowledge.js?v=57"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
-<script src="js/public_money.js?v=6"></script>
-<script src="js/chatboot.js?v=133"></script>
+<script src="js/public_money.js?v=7"></script>
+<script src="js/chatboot.js?v=135"></script>
 </body>
 </html>
 """

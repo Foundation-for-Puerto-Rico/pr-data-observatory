@@ -35,7 +35,7 @@ JS = [
     ("route {route}", "ruta {route}"),
     ("{route}: {n} times ({am} from 6 to 9 a.m., {pm} from 4 to 7 p.m.)", "{route}: {n} veces ({am} de 6 a 9 a.m. y {pm} de 4 a 7 p.m.)"),
     ("times its buses go through an intersection with heavy traffic, 6–9 a.m. and 4–7 p.m.",
-     "veces que los autobuses pasan por una intersección con mucho tránsito, 6–9 a.m. y 4–7 p.m."),
+     "veces que las guaguas pasan por una intersección con mucho tránsito, 6–9 a.m. y 4–7 p.m."),
     ("{route}: {n} high-volume intersections on its path; {t} trips a day", "{route}: {n} intersecciones con mucho tránsito en su camino; {t} viajes al día"),
     ("intersections with heavy traffic on a single trip, start to end", "intersecciones con mucho tránsito en un solo viaje, de principio a fin"),
     ("The routes whose trip crosses most high-volume intersections", "Las rutas cuyo viaje cruza más intersecciones con mucho tránsito"),
@@ -58,7 +58,7 @@ JS = [
     ("Has a stop within 300 m of a Tren Urbano station", "Tiene una parada a 300 m o menos de una estación del Tren Urbano"),
     ("Other systems with a stop within 250 m of its stops", "Otros sistemas con una parada a 250 m o menos de las suyas"),
     ("Residents (2020 Census) within 400 m of a stop, each person counted once",
-     "Residentes (Censo 2020) a 400 m de alguna parada, cada persona contada una vez"),
+     "Residentes (Censo 2020) a 400 m o menos de alguna parada, cada persona contada una vez"),
     ("Pedestrian bridges within 30 m of its path", "Puentes peatonales a 30 m o menos de su camino"),
     ("All ({n})", "Todos ({n})"), ("Metro area ({n})", "Área metro ({n})"), ("East ({n})", "Este ({n})"),
     ("Expired timetable", "Horario vencido"), ("Yes", "Sí"), ("No", "No"), ("Estimated", "Estimado"),
@@ -75,7 +75,7 @@ JS = [
     ("{n} trips a day, from {first} to {last}", "{n} viajes al día, de {first} a {last}"),
     ("At the morning peak, one every {m} min", "En la hora pico de la mañana, uno cada {m} min"),
     ("{km} km", "{km} km"), ("no data", "sin dato"),
-    ("{v} km/h scheduled", "{v} km/h programados"), ("speed not calculated", "rapidez sin calcular"),
+    ("{v} km/h scheduled", "{v} km/h programados"), ("speed not calculated", "velocidad sin calcular"),
     ("{n} high-volume intersections ({p} per 10 km). Its trips cross them {am} times 6 to 9 a.m. and {pm} times 4 to 7 p.m.",
      "{n} intersecciones con mucho tránsito ({p} por cada 10 km). Sus viajes las cruzan {am} veces de 6 a 9 a.m. y {pm} veces de 4 a 7 p.m."),
     ("(estimated)", "(estimado)"),
@@ -85,7 +85,7 @@ JS = [
     ("1 · Service", "1 · Servicio"), ("2 · Route", "2 · Recorrido"), ("3 · Peak-hour intersections", "3 · Intersecciones en hora pico"),
     ("4 · Connections", "4 · Conexiones"), ("5 · Nearby residents", "5 · Residentes cercanos"),
     ("Supplementary · Pedestrian bridges", "Suplementario · Puentes peatonales"),
-    ("{n} within 400 m of one of its {s} stops", "{n} a 400 m de alguna de sus {s} paradas"),
+    ("{n} within 400 m of one of its {s} stops", "{n} a 400 m o menos de alguna de sus {s} paradas"),
     ("{n} within 30 m of its path", "{n} a 30 m o menos de su camino"), ("none on its path", "ninguno en su camino"),
     ("Timetable expired on {date}: it may not be the current service.", "Horario vencido el {date}: puede no ser el servicio actual."),
 ]
@@ -228,13 +228,13 @@ def main():
 <link rel="stylesheet" href="css/route_analysis.css?v=7">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=2">
-<script src="js/i18n.js?v=72" data-page="routes"></script>
+<script src="js/i18n.js?v=73" data-page="routes"></script>
 </head>
 <body class="research">
 <a class="skip" href="#about">Skip to the content</a>
 <header class="topbar">
   <a class="logo" href="index.html" title="PR Data Observatory home"><img src="img/fpr-logo.png" alt="Foundation for Puerto Rico. PR Data Observatory home"></a>
-  <div class="brand"><b>{t("Knowledge Area · Transit congestion", "Área de conocimiento · Congestión en las rutas")}</b><span>{t("Bus routes of the metro area and the east, one by one", "Rutas de autobús del área metro y del este, una por una")}</span></div>
+  <div class="brand"><b>{t("Knowledge Area · Transit congestion", "Área de conocimiento · Congestión en las rutas")}</b><span>{t("Bus routes of the metro area and the east, one by one", "Rutas de guagua del área metro y del este, una por una")}</span></div>
   <div class="spacer"></div>
   <nav class="views" aria-label="Views">
     <a class="btn" href="index.html" title="Map: every layer and tool, in 2D or 3D"><span class="ms-icon" aria-hidden="true">map</span><span class="lbl">Map</span></a>
@@ -263,11 +263,11 @@ def main():
         "This exploratory, comparative analysis examines, one by one, the bus routes that run in the San Juan metropolitan area and in the municipios of eastern Puerto Rico. "
         "Using the official weekday timetables (GTFS), each route is analyzed on five dimensions: the level of service, the route, the intersections with heavy traffic on its path at peak hours, "
         "the integration with other services and the population near its stops. The analysis focuses on crossings at high-volume intersections; the other four dimensions help compare the routes.",
-        "Este análisis exploratorio y comparativo examina, una por una, las rutas de autobús que operan en el área metropolitana de San Juan y en los municipios del este de Puerto Rico. "
+        "Este análisis exploratorio y comparativo examina, una por una, las rutas de guagua que operan en el área metropolitana de San Juan y en los municipios del este de Puerto Rico. "
         "A partir de los horarios oficiales de un día de semana (GTFS), cada ruta se analiza en cinco dimensiones: el nivel de servicio, el recorrido, las intersecciones con mucho tránsito en su camino en horas pico, "
         "la integración con otros servicios y la población cercana a sus paradas. El análisis se centra en los cruces por intersecciones de alto volumen vehicular; las otras cuatro dimensiones ayudan a comparar las rutas.")}</p>
     <div class="kpi-row">
-      <div class="kpi"><b>{len(M)}</b><span>{t("bus routes in the metropolitan area: the ATI and 5 municipal systems", "rutas de autobús en el área metropolitana: ATI y 5 sistemas municipales")}</span></div>
+      <div class="kpi"><b>{len(M)}</b><span>{t("bus routes in the metropolitan area: the ATI and 5 municipal systems", "rutas de guagua en el área metropolitana: ATI y 5 sistemas municipales")}</span></div>
       <div class="kpi"><b>{n_trips:,}</b><span>{t("scheduled trips on a weekday on those routes", "viajes programados en un día de semana en esas rutas")}</span></div>
       <div class="kpi"><b>{t(f"{n_busy} of {len(M)}", f"{n_busy} de {len(M)}")}</b><span>{t("routes go through intersections with heavy traffic at peak hours", "rutas pasan por intersecciones con mucho tránsito en hora pico")}</span></div>
       <div class="kpi"><b>{t(f"{n_tren} of {len(M)}", f"{n_tren} de {len(M)}")}</b><span>{t("routes have a stop within 300 m of a Tren Urbano station", "rutas tienen una parada a 300 m o menos de una estación del Tren Urbano")}</span></div>
@@ -290,13 +290,13 @@ def main():
         "A bus can lose time there, but this analysis does not measure it: using each route's weekday timetable, the two charts count those intersections on its path. "
         "The Tren Urbano is left out: it does not share the street.",
         "Aquí, una intersección con mucho tránsito es una por donde pasan un estimado de 2,000 vehículos por hora o más, en una de las horas más cargadas del año (nota 1). "
-        "Un autobús puede perder tiempo allí, pero este análisis no lo mide: con el horario de un día de semana de cada ruta, las dos gráficas cuentan esas intersecciones en su camino. "
+        "Una guagua puede perder tiempo allí, pero este análisis no lo mide: con el horario de un día de semana de cada ruta, las dos gráficas cuentan esas intersecciones en su camino. "
         "El Tren Urbano no se incluye porque no comparte la calle.")}</p>
-    <div class="card ra-chart"><div class="card-head"><h3>{t("How many times do the buses of each route go through those intersections at peak hours?", "¿Cuántas veces pasan los autobuses de cada ruta por esas intersecciones en horas pico?")}</h3></div>
+    <div class="card ra-chart"><div class="card-head"><h3>{t("How many times do the buses of each route go through those intersections at peak hours?", "¿Cuántas veces pasan las guaguas de cada ruta por esas intersecciones en horas pico?")}</h3></div>
     <p class="ra-p rc-foot">{t(
         "<b>How to read it:</b> each bar is a route. The number at the end of the bar is the total times the buses of that route go through an intersection with heavy traffic, from 6 to 9 a.m. and from 4 to 7 p.m. "
         "For example, a route with 10 trips in those hours, each going through 5 of those intersections, adds up to 50.",
-        "<b>Cómo leer:</b> cada barra es una ruta. El número al final de la barra es el total de veces que los autobuses de esa ruta pasan por una intersección con mucho tránsito, de 6 a 9 a.m. y de 4 a 7 p.m. "
+        "<b>Cómo leer:</b> cada barra es una ruta. El número al final de la barra es el total de veces que las guaguas de esa ruta pasan por una intersección con mucho tránsito, de 6 a 9 a.m. y de 4 a 7 p.m. "
         "Por ejemplo, una ruta con 10 viajes en esas horas, y cada viaje por 5 de esas intersecciones, suma 50.")}</p><div id="rcChart"></div></div>
     <p class="ra-p rc-foot">{t(
         f"<b>Morning and afternoon.</b> In the afternoon, routes {big_en} add up to more than in the morning; in the other {12 - len(big)} routes the difference is under 15%.",
@@ -304,7 +304,7 @@ def main():
     <div class="note">{t(
         f"<b>What it shows:</b> the buses of ATI routes 7 (Estación Cupey to Terminal Carolina) and 2 go through those intersections {both(r7):,} and {both(top[1]):,} times, "
         f"well above the third route ({both(top[2]):,}).",
-        f"<b>Lo que muestra:</b> los autobuses de las rutas 7 (Estación Cupey a Terminal Carolina) y 2 de la ATI pasan {both(r7):,} y {both(top[1]):,} veces por esas intersecciones, "
+        f"<b>Lo que muestra:</b> las guaguas de las rutas 7 (Estación Cupey a Terminal Carolina) y 2 de la ATI pasan {both(r7):,} y {both(top[1]):,} veces por esas intersecciones, "
         f"muy por encima de la tercera ruta ({both(top[2]):,}).")}</div>
     <p class="ra-p">{t(
         "The first chart adds up all the trips, so a route with more trips comes out higher. The second counts a single trip only, from start to end.",
@@ -365,7 +365,7 @@ def main():
         "<i>Crossings 6–9 a.m.:</i> how many times its trips cross them in that period. <i>Residents within 400 m:</i> people (2020 Census) within 400 m of a stop, each counted once per route.",
         "<b>Definiciones.</b> <i>Viajes:</i> viajes en un día de semana, las dos direcciones. <i>Frecuencia:</i> cada cuántos minutos pasa de 6 a 9 a.m., en la dirección con más viajes. "
         "<i>Intersecciones con mucho tránsito:</i> las de la sección 1 que hay en su camino. "
-        "<i>Cruces 6–9 a.m.:</i> cuántas veces las cruzan sus viajes en ese horario. <i>Residentes a 400 m:</i> personas (Censo 2020) a 400 m de alguna parada, cada una contada una vez por ruta.")}</div>
+        "<i>Cruces 6–9 a.m.:</i> cuántas veces las cruzan sus viajes en ese horario. <i>Residentes a 400 m:</i> personas (Censo 2020) a 400 m o menos de alguna parada, cada una contada una vez por ruta.")}</div>
     <div class="ra-notes">
       <p id="note2">{t(
         "<b>2.</b> <b>Regions.</b> The metropolitan area includes the ATI (AMA) and the municipal systems with at least one stop within 250 m of an ATI stop: San Juan, Bayamón, Guaynabo, Caguas and Canóvanas. "
@@ -386,7 +386,7 @@ def main():
         "<i>Crossings p.m.</i> (4 to 7 p.m.); <i>Train</i> (a stop within 300 m of a station); <i>Systems</i> (other systems with stops within 250 m); "
         "and pedestrian <i>Bridges</i> within 30 m of its path.",
         "<b>4.</b> <b>Las demás columnas</b> (con el botón y en la ficha de cada ruta): <i>Km</i> y <i>Km/h</i> programados; intersecciones con mucho tránsito <i>Por 10 km</i>; "
-        "<i>Cruces p.m.</i> (4 a 7 p.m.); <i>Tren</i> (una parada a 300 m o menos de una estación); <i>Sistemas</i> (otros sistemas con paradas a 250 m); "
+        "<i>Cruces p.m.</i> (4 a 7 p.m.); <i>Tren</i> (una parada a 300 m o menos de una estación); <i>Sistemas</i> (otros sistemas con paradas a 250 m o menos); "
         "y <i>Puentes</i> peatonales a 30 m o menos de su camino.")}</p>
       <p id="note5">{t(
         "<b>5.</b> <b>Limitations.</b> ATI route 20 (Estación Bayamón to Terminal Campanilla) is an express service with two stops, so few residents live near it. "
@@ -423,14 +423,14 @@ def main():
         "<b>Metodología.</b> Los resultados y cómo se calcularon están en docs/analysis/route-analysis-2026-10/ del repositorio del proyecto.")}</div>
     <div class="note">{t(
         "<b>How to cite this page.</b> Foundation for Puerto Rico, <i>Knowledge Area: Public transit route profile: crossings at high-volume intersections</i>, PR Data Observatory, Snapshot 2026-10 (draft).",
-        "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, <i>Área de conocimiento: Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular</i>, Observatorio de Datos de PR, Corte 2026-10 (borrador).")}</div>
+        "<b>Cómo citar esta página.</b> Foundation for Puerto Rico, <i>Área de conocimiento: Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular</i>, Observatorio de Datos de PR, Corte de datos 2026-10 (borrador).")}</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=47"></script>
+<script src="js/core/knowledge.js?v=57"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=22"></script>
 <script src="js/route_analysis.js?v=8"></script>
-<script src="js/chatboot.js?v=133"></script>
+<script src="js/chatboot.js?v=135"></script>
 </body>
 </html>
 """

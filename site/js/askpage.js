@@ -8,7 +8,7 @@
    "this" or "here" read as that entry's dataset or the profile's municipio. Nothing typed leaves the browser. */
 const AskPage = (() => {
   const PG = (document.querySelector('script[data-page]') || { dataset: {} }).dataset.page || '';
-  const ENGINE_JS = ['core/text.js?v=2', 'core/palettes.js?v=7', 'core/classify.js?v=2', 'core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=9', 'core/reliability.js?v=9', 'core/engine.js?v=24', 'core/hexbin.js?v=1', 'core/adapters.js?v=19', 'core/datasets.js?v=43'];   // the versions index.html loads, so the browser can reuse them
+  const ENGINE_JS = ['core/text.js?v=2', 'core/palettes.js?v=8', 'core/classify.js?v=2', 'core/stats.js?v=4', 'core/time.js?v=2', 'core/format.js?v=2', 'core/normalize.js?v=9', 'core/reliability.js?v=9', 'core/engine.js?v=24', 'core/hexbin.js?v=1', 'core/adapters.js?v=19', 'core/datasets.js?v=43'];   // the versions index.html loads, so the browser can reuse them
   const G = { E: null, loading: null, failed: [] }, cur = { layers: [], select: null, year: null };
   // what chat.js needs from a map page and a page without a map lacks: one download per file (plan.js Data), the page's message (activelayers.js toast), the catalog (S.catalog)
   if (typeof Data === 'undefined') window.Data = (() => { const cache = {}; return { json(p) { if (!cache[p]) cache[p] = fetchJson(p).catch(e => { delete cache[p]; throw e; }); return cache[p]; } }; })();
@@ -136,7 +136,7 @@ const AskPage = (() => {
   const CHIPS = {
     dictionary: { es: ['¿Qué es esto?', '¿Qué es el margen de error?', '¿Dónde es más alto el desempleo?', '¿Qué datos faltan?'], en: ['What is this?', 'What is the margin of error?', 'Where is unemployment highest?', 'What data is missing?'] },
     datamgmt: { es: ['¿De qué trata esta página?', '¿Qué datos faltan?', '¿Qué es el margen de error?', '¿Dónde es más alta la pobreza?'], en: ['What is this page about?', 'What data is missing?', 'What is the margin of error?', 'Where is poverty highest?'] },
-    housing: { es: ['¿De qué trata esta página?', '¿Dónde es más alta la renta mediana?', 'Vivienda vacante en San Juan', '¿Qué datos faltan?'], en: ['What is this page about?', 'Where is median rent highest?', 'Vacant housing in San Juan', 'What data is missing?'] },
+    housing: { es: ['¿De qué trata esta página?', '¿Dónde es más alto el alquiler mediano?', 'Viviendas desocupadas en San Juan', '¿Qué datos faltan?'], en: ['What is this page about?', 'Where is median rent highest?', 'Vacant housing in San Juan', 'What data is missing?'] },
     wcrp: { es: ['¿De qué trata esta página?', '¿Dónde es más alta la pobreza?', 'zonas inundables en Loíza', '¿Qué es el margen de error?'], en: ['What is this page about?', 'Where is poverty highest?', 'flood zones in Loíza', 'What is the margin of error?'] },
     routes: { es: ['¿De qué trata esta página?', 'muestra las rutas de guagua', 'Número de paradas de transporte colectivo en San Juan', 'transporte colectivo al trabajo'], en: ['What is this page about?', 'show the bus routes', 'how many bus stops in San Juan', 'take the bus to work'] },
     gii: { es: ['¿De qué trata esta página?', '¿Dónde es más alto el desempleo?', '¿Empleos y salarios se mueven juntos?', '¿Qué datos faltan?'], en: ['What is this page about?', 'Where is unemployment highest?', 'Do jobs and pay move together?', 'What data is missing?'] },

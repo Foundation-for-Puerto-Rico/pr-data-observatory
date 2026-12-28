@@ -51,7 +51,7 @@ JS = [
     ("{n} months without a value", "{n} meses sin valor"),
     ("LUMA's districts: hours without power and interruptions per customer in the last 12 months", "Distritos de LUMA: horas sin luz e interrupciones por cliente en los últimos 12 meses"),
     ("In the last 12 months the most hours without power were in {a} ({ha} h) and {b} ({hb} h), the fewest in {z} ({hz} h). The three districts of the east: {east}.",
-     "En los últimos 12 meses, las más horas sin luz fueron en {a} ({ha} h) y {b} ({hb} h), y las menos en {z} ({hz} h). Los tres distritos del este: {east}."),
+     "En los últimos 12 meses, los distritos con más horas sin luz fueron {a} ({ha} h) y {b} ({hb} h), y el de menos, {z} ({hz} h). Los tres distritos del este: {east}."),
     ("{name} {v} h", "{name} {v} h"),
     ("{name}: {metric} each month, the last {n} months, with the whole grid as a line", "{name}: {metric} cada mes, los últimos {n} meses, con toda la red como línea"),
     (", each month", ", cada mes"), ("Month", "Mes"), ("No value reported", "Sin valor informado"), ("{fy} so far", "{fy} hasta ahora"),
@@ -59,14 +59,14 @@ JS = [
     ("Started in distribution (the lines along the streets)", "Empezó en la distribución (las líneas en las calles)"),
     ("Started in transmission or a substation", "Empezó en la transmisión o en una subestación"), ("({n} months)", "({n} meses)"),
     ("Distribution: {v} h", "Distribución: {v} h"), ("Transmission and substations: {v} h", "Transmisión y subestaciones: {v} h"),
-    ("In the last 12 months, {p}% of the time without power started in distribution.", "En los últimos 12 meses, el {p} % del tiempo sin luz empezó en la distribución."),
+    ("In the last 12 months, {p}% of the time without power started in distribution.", "En los últimos 12 meses, el {p}% del tiempo sin luz empezó en la distribución."),
     ("Hours without power per customer in 2025, three ways of counting", "Horas sin luz por cliente en 2025, tres maneras de contar"),
     ("LUMA's monthly reports: transmission and distribution only", "Informes mensuales de LUMA: solo transmisión y distribución"),
     ("EIA: every outage except major event days", "EIA: todas las interrupciones menos los días de eventos mayores"),
     ("EIA: every outage, including major event days and lack of generation", "EIA: todas las interrupciones, incluidos los días de eventos mayores y la falta de generación"),
     ("{h} h, {n} interruptions", "{h} h, {n} interrupciones"),
     ("In 2025, LUMA's monthly reports add up to {a} hours without power per customer. The utility's report to the US Energy Information Administration (EIA) for the same year counts {c} hours when every outage is included, about {x} times as many.",
-     "En 2025, los informes mensuales de LUMA suman {a} horas sin luz por cliente. El informe de la empresa a la Administración de Información de Energía de EE. UU. (EIA) para el mismo año cuenta {c} horas cuando se incluyen todas las interrupciones, unas {x} veces más."),
+     "En 2025, los informes mensuales de LUMA suman {a} horas sin luz por cliente. El informe de la empresa a la Administración de Información de Energía de EE. UU. (EIA) para el mismo año cuenta {c} horas cuando se incluyen todas las interrupciones, unas {x} veces esa cifra."),
 ]
 for en, es in JS:
     t(en, es)
@@ -160,7 +160,7 @@ def build():
 
   <section class="block" id="where">
     <h2><span class="ms-icon" aria-hidden="true">power_off</span>{t("3 · Where the outages start", "3 · Dónde empiezan las interrupciones")}</h2>
-    <p class="pm-p">{t("Each bar is a fiscal year's hours without power per customer, split by where the outage started: in distribution, the lines that run along the streets to homes and businesses, or in transmission and substations, the high-voltage network that carries power across the island.", "Cada barra son las horas sin luz por cliente de un año fiscal, según dónde empezó la interrupción: en la distribución, las líneas que van por las calles hasta los hogares y negocios, o en la transmisión y las subestaciones, la red de alto voltaje que lleva la electricidad por la isla.")}</p>
+    <p class="pm-p">{t("Each bar is a fiscal year's hours without power per customer, split by where the outage started: in distribution, the lines that run along the streets to homes and businesses, or in transmission and substations, the high-voltage network that carries power across the island.", "Cada barra muestra las horas sin luz por cliente de un año fiscal, según dónde empezó la interrupción: en la distribución, las líneas que van por las calles hasta los hogares y negocios, o en la transmisión y las subestaciones, la red de alto voltaje que lleva la electricidad por la isla.")}</p>
     <div class="card pm-chart" id="prWhere" data-t="skip"></div>
     <p class="pm-small" id="prWhereRead" data-t="skip"></p>
   </section>
@@ -186,7 +186,7 @@ def build():
     <div class="note"><b>{t("LUMA Energy, filed with the Puerto Rico Energy Bureau.", "LUMA Energy, presentado al Negociado de Energía de Puerto Rico.")}</b> {t("Case NEPR-MI-2019-0007, where LUMA files its performance metrics every month: its master workbook (Resumen Métricas Máster), sheet T&D, the newest one on the docket. Public regulatory filings; the Bureau states no terms of use.", "Caso NEPR-MI-2019-0007, donde LUMA presenta cada mes sus métricas de desempeño: su libro maestro (Resumen Métricas Máster), hoja T&D, el más reciente del caso. Documentos públicos de un caso regulatorio; el Negociado no indica términos de uso.")} <a href="https://energia.pr.gov/en/dockets/?docket=nepr-mi-2019-0007" target="_blank" rel="noopener">{t("The docket", "El caso")}</a></div>
     <div class="note"><b>{t("US Energy Information Administration (EIA).", "Administración de Información de Energía de EE. UU. (EIA).")}</b> {t("Form EIA-861, 2025, reliability of Puerto Rico's utility (section 4). US Government data, public domain.", "Formulario EIA-861, 2025, confiabilidad de la empresa eléctrica de Puerto Rico (sección 4). Datos del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("Data and method.", "Datos y método.")}</b> {t("The data file is data/energy.json (energy_series.py), the same file as the Energy page, rebuilt when LUMA files a new month. The method is in the script's header in the project repository.", "El archivo de datos es data/energy.json (energy_series.py), el mismo de la página de Energía, que se prepara de nuevo cuando LUMA presenta un mes nuevo. El método está en el encabezado del script en el repositorio del proyecto.")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Electric service reliability, PR Data Observatory, Snapshot 2026-12 (draft). Data: LUMA Energy, monthly performance metrics filed with the Puerto Rico Energy Bureau, case NEPR-MI-2019-0007; US Energy Information Administration, Form EIA-861.", "Foundation for Puerto Rico, Área de conocimiento: Confiabilidad eléctrica, Observatorio de Datos de PR, Edición 2026-12 (borrador). Datos: LUMA Energy, métricas de desempeño mensuales presentadas al Negociado de Energía de Puerto Rico, caso NEPR-MI-2019-0007; Administración de Información de Energía de EE. UU., Formulario EIA-861.")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Electric service reliability, PR Data Observatory, Snapshot 2026-12 (draft). Data: LUMA Energy, monthly performance metrics filed with the Puerto Rico Energy Bureau, case NEPR-MI-2019-0007; US Energy Information Administration, Form EIA-861.", "Foundation for Puerto Rico, Área de conocimiento: Confiabilidad eléctrica, Observatorio de Datos de PR, Corte de datos 2026-12 (borrador). Datos: LUMA Energy, métricas de desempeño mensuales presentadas al Negociado de Energía de Puerto Rico, caso NEPR-MI-2019-0007; Administración de Información de Energía de EE. UU., Formulario EIA-861.")}</div>
   </section>
 </main>
 <div class="pr-tip" id="prTip" hidden data-t="skip"></div>
@@ -200,10 +200,16 @@ def build():
 </body>
 </html>
 """
-    for m in re.finditer(r"<b>([^<]*)</b> ([^<]*)</(?:div|p)>", page):
+    # A note is translated as one unit, by its innerHTML: its lead, its text and the link that may end it.
+    for m in re.finditer(r"<b>([^<]*)</b> ([^<]*?)(?: (<a [^>]*>)([^<]*)</a>)?</(?:div|p)>", page):
         lead, body = " ".join(html.unescape(m.group(1)).split()), " ".join(html.unescape(m.group(2)).split())
-        key = " ".join(f"<b>{m.group(1)}</b> {m.group(2)}".split())
-        ES[key] = f"<b>{html.escape(ES[lead], quote=False)}</b> {html.escape(ES[body], quote=False)}"
+        key, val = " ".join(f"<b>{m.group(1)}</b> {m.group(2)}".split()), f"<b>{html.escape(ES[lead], quote=False)}</b> {html.escape(ES[body], quote=False)}"
+        if m.group(3):
+            link = " ".join(html.unescape(m.group(4)).split())
+            key += f" {m.group(3)}{m.group(4)}</a>"
+            val += f" {m.group(3)}{html.escape(ES[link], quote=False)}</a>"
+            ES.pop(link)
+        ES[key] = val
         ES.pop(lead, None)
         ES.pop(body, None)
     (ROOT / "site" / "power-reliability.html").write_text(page, encoding="utf-8", newline="\n")
