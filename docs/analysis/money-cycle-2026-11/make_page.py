@@ -111,11 +111,11 @@ EXAMPLE = [
 
 # Pairs that are often read as the same thing: (what is not what, why).
 CONFUSED = [
-    (("Approved is not spent", "Aprobado no es gastado"),
+    (("Approved is not spent", "Aprobado no quiere decir gastado"),
      ("A budget gives permission to spend up to an amount. It does not say the money was used. The permission ends with the fiscal year: in the General Fund, money of an earlier year cannot be used unless the certified budget says so. Special funds are different: their income of earlier years can be used, under the rules of each fund.", "Un presupuesto da permiso para gastar hasta un monto. No dice que el dinero se usó. El permiso termina con el año fiscal: en el Fondo General, el dinero de un año anterior no se puede usar a menos que el presupuesto certificado lo disponga. Los fondos especiales son distintos: sus ingresos de años anteriores se pueden usar, según las reglas de cada fondo.")),
-    (("Obligated is not paid", "Obligado no es pagado"),
+    (("Obligated is not paid", "Obligado no quiere decir pagado"),
      ("A signed contract commits the money. The payment comes later, as the work is done and billed.", "Un contrato firmado compromete el dinero. El pago llega después, según se hace y se factura el trabajo.")),
-    (("Paid is not in service", "Pagado no es en servicio"),
+    (("Paid is not in service", "Pagado no quiere decir que ya esté en servicio"),
      ("The last bill can be paid before anyone uses what was built. The sources the observatory uses do not record the opening day.", "La última factura puede pagarse antes de que alguien use lo que se construyó. Las fuentes que usa el observatorio no registran el día en que abre.")),
     (("A balance is not money lost", "Un saldo no es dinero perdido"),
      ("A balance says an amount had not been paid out on the day the record was read. It does not say why, and it does not say the money is gone.", "Un saldo dice que un monto no se había desembolsado el día en que se leyó el registro. No dice por qué, y no dice que el dinero ya no está.")),
@@ -124,7 +124,7 @@ CONFUSED = [
     (("An audit finding is not a verdict", "Un hallazgo de auditoría no es un veredicto"),
      ("A finding says the auditor saw a rule or a control that was not followed. It can be a late report or a missing record. It does not judge intent.", "Un hallazgo dice que el auditor vio una regla o un control que no se siguió. Puede ser un informe tardío o un documento que falta. No juzga la intención.")),
     (("The same fiscal year is not the same months", "El mismo año fiscal no son los mismos meses"),
-     ("The Commonwealth's fiscal year and the federal one share a name and differ by three months.", "El año fiscal del Gobierno de Puerto Rico y el federal comparten nombre y difieren por tres meses.")),
+     ("The Commonwealth's fiscal year and the federal one share a name and differ by three months.", "El año fiscal del Gobierno de Puerto Rico y el federal comparten nombre y difieren en tres meses.")),
 ]
 
 # Questions to ask of a figure: (question, why it matters).
@@ -277,7 +277,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="moneycycle"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#stages">{t("The stages", "Las etapas")}</a><a href="#who">{t("Who does what", "Quién hace qué")}</a><a href="#federal">{t("The federal side", "El lado federal")}</a><a href="#calendars">{t("Two calendars", "Dos calendarios")}</a><a href="#pace">{t("Services and works", "Servicios y obras")}</a><a href="#example">{t("An example", "Un ejemplo")}</a><a href="#gap">{t("What data do not show", "Lo que los datos no muestran")}</a><a href="#confused">{t("Often confused", "Lo que se confunde")}</a><a href="#questions">{t("Five questions", "Cinco preguntas")}</a><a href="#pages">{t("See it in the data", "Véalo en los datos")}</a><a href="#check">{t("Test yourself", "Compruebe")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#stages">{t("The stages", "Las etapas")}</a><a href="#who">{t("Who does what", "Quién hace qué")}</a><a href="#federal">{t("The federal side", "El lado federal")}</a><a href="#calendars">{t("Two calendars", "Dos calendarios")}</a><a href="#pace">{t("Services and works", "Servicios y obras")}</a><a href="#example">{t("An example", "Un ejemplo")}</a><a href="#gap">{t("What data do not show", "Lo que los datos no muestran")}</a><a href="#confused">{t("Often confused", "Lo que se confunde")}</a><a href="#questions">{t("Five questions", "Cinco preguntas")}</a><a href="#pages">{t("See it in the data", "Véalo en los datos")}</a><a href="#check">{t("Test yourself", "Póngase a prueba")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -388,7 +388,7 @@ def build():
 
   <section class="block" id="pages">
     <h2><span class="ms-icon" aria-hidden="true">query_stats</span>{t("10 · See it in the data", "10 · Véalo en los datos")}</h2>
-    <p class="pm-p">{t("Each idea of this page has a chart or a table on another page. Open one and name its stage before you read its figure.", "Cada idea de esta página tiene un gráfico o una tabla en otra página. Abra uno y nombre su etapa antes de leer su cifra.")}</p>
+    <p class="pm-p">{t("Each idea of this page has a chart or a table on another page. Open one and name its stage before you read its figure.", "Cada idea de esta página tiene una gráfica o una tabla en otra página. Abra una y nombre su etapa antes de leer su cifra.")}</p>
     <div class="card pm-tablebox mc-all"><table class="pm-table mc-table">
       <caption>{t("Where to see each stage in the figures", "Dónde ver cada etapa en las cifras")}</caption>
       <thead><tr><th scope="col">{t("What to look for", "Qué buscar")}</th><th scope="col">{t("Stage", "Etapa")}</th><th scope="col">{t("Where", "Dónde")}</th></tr></thead>

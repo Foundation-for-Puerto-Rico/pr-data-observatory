@@ -137,7 +137,7 @@
   const measures = [
     ['poverty_pct',t('Población bajo el nivel de pobreza','People below poverty level')],
     ['acs_age65plus_pct',t('Población de 65 años o más','People aged 65+')],
-    ['vacancy_pct',t('Viviendas vacantes','Vacant housing units')],
+    ['vacancy_pct',t('Viviendas desocupadas','Vacant housing units')],
     ['unemployment_rate_pct',t('Tasa de desempleo','Unemployment rate')],
     ['acs_disability_pct',t('Población con discapacidad','People with disabilities')],
     ['acs_uninsured_pct',t('Población sin seguro médico','People without health insurance')],
@@ -157,7 +157,7 @@
     ['owner_occupied_pct',t('Viviendas ocupadas por sus dueños entre las ocupadas','Owner-occupied share of occupied homes')],
     ['overcrowded_pct',t('Viviendas con más de una persona por cuarto','Homes with over one person per room')],
     ['seasonal_pct',t('Viviendas de uso estacional u ocasional','Seasonal or occasional-use units')],
-    ['other_vacant_pct',t('Viviendas en la categoría de otras vacantes','Units classified as other vacant')],
+    ['other_vacant_pct',t('Viviendas en la categoría de otras desocupadas','Units classified as other vacant')],
     ['detached_house_pct',t('Casas unifamiliares independientes','Single-family detached houses')],
     ['apartments_5plus_pct',t('Viviendas en edificios de cinco unidades o más','Units in buildings of five or more')],
     ['mobile_home_pct',t('Casas móviles','Mobile homes')],
@@ -193,9 +193,9 @@
         <p>${!codes.length?t('Sin barrio vinculado. Se muestran el municipio y Puerto Rico.','No linked barrio. Showing municipal and Puerto Rico estimates.'):t('Los valores cubren el barrio completo. Se muestra por separado cada barrio que abarca más del 1% del polígono comunitario aproximado.','Values cover the entire barrio. Each barrio covering more than 1% of the approximate community outline is shown separately.')}</p>
         ${peers.size?'':`<p>${t('No se pudieron cargar las comparaciones.','Comparison data unavailable.')} <button id="crpRetry">${t('Reintentar','Retry')}</button></p>`}
         <label>${t('Buscar indicador','Find indicator')}<input id="crpMeasure" type="search"></label>
-        <div class="crp-scroll" tabindex="0"><table><caption>${t('Estimación ± margen de error disponible (puntos porcentuales)','Estimate ± available margin of error (percentage points)')}</caption>
+        <div class="crp-scroll" tabindex="0"><table><caption>${t('Estimado ± margen de error disponible (puntos porcentuales)','Estimate ± available margin of error (percentage points)')}</caption>
         <thead><tr><th scope="col">${t('Indicador','Indicator')}</th>${codes.length?`<th scope="col">Barrio<br>${first-4}–${first}</th><th scope="col">Barrio<br>${last-4}–${last}</th>`:''}<th scope="col">${esc(community.municipio)}<br>${last-4}–${last}</th><th scope="col">Puerto Rico<br>${last-4}–${last}</th>${codes.length?`<th scope="col">${t('Cambio del barrio','Barrio change')} (pp)</th>`:''}</tr></thead><tbody></tbody></table></div>
-        <p>${t('Fuente: Oficina del Censo de EE. UU., ACS de cinco años. Los períodos se solapan. Las diferencias son descriptivas. No establecen una línea base del plan ni miden el impacto del programa. — indica un dato ausente.','Source: U.S. Census Bureau, five-year ACS. The periods overlap. Differences are descriptive. They do not establish a plan baseline or measure program impact. — indicates missing data.')}</p>
+        <p>${t('Fuente: Negociado del Censo de EE. UU., ACS de cinco años. Los períodos se solapan. Las diferencias son descriptivas. No establecen una línea base del plan ni miden el impacto del programa. — indica un dato ausente.','Source: U.S. Census Bureau, five-year ACS. The periods overlap. Differences are descriptive. They do not establish a plan baseline or measure program impact. — indicates missing data.')}</p>
         <p>${t('Poco confiable: el margen de error es mayor que la mitad del estimado, o el estimado es exactamente 100% sin margen. Sin cambio claro: la diferencia no supera el margen de error, al 90% de confianza.','Unreliable: the margin of error is larger than half the estimate, or the estimate is exactly 100% with no margin. No clear change: the difference is within the margin of error, at 90% confidence.')}</p>`;
       const selector=panel.querySelector('select');
       function draw() {
@@ -431,7 +431,7 @@
         <label>${t('Según el plan','In the plan')}<select id="crpS">${all}${opts(unique(rows.map(r=>r.status)),x=>doc.vocab.statuses[x][lang])}</select></label>
       </div>
       <div class="crp-tools"><label>${t('Buscar en acciones','Search actions')} <input id="crpQ" type="search"></label>
-      <button id="crpReset">${t('Limpiar filtros','Clear filters')}</button></div>
+      <button id="crpReset">${t('Borrar filtros','Clear filters')}</button></div>
       <details id="gapPanel"></details>
       <div id="crpProfile"></div>
       <div class="crp-tools"><strong id="crpCount" role="status"></strong>

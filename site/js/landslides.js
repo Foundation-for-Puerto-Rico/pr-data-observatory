@@ -11,7 +11,7 @@
   const lang = () => (root.I18N && I18N.lang === 'es' ? 'es' : 'en');
   const loc = () => (lang() === 'es' ? 'es-PR' : 'en-US');
   const f = (v, d = 1) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const share = (v, d = 1) => `${f(v, d)}${lang() === 'es' ? ' %' : '%'}`;
+  const share = (v, d = 1) => `${f(v, d)}%`;
   const BLUE = '#205D7B', NONE = '#d0d4da', L2 = Math.log(2);
   const ORDER = () => ({ alfisols: T('Alfisols'), aridisols: T('Aridisols'), entisols: T('Entisols'), histosols: T('Histosols'), inceptisols: T('Inceptisols'),
     mollisols: T('Mollisols'), oxisols: T('Oxisols'), spodosols: T('Spodosols'), ultisols: T('Ultisols'), vertisols: T('Vertisols') });

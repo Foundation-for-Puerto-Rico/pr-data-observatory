@@ -15,7 +15,7 @@
   const lang = () => (root.I18N && I18N.lang === 'es' ? 'es' : 'en');
   const loc = () => (lang() === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const escH = (s) => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
   // what is listed today for a pair (transit_links.py), from the most service down; colors: green for a timetable, purple and orange as on the map layer
   const STATUS = {
