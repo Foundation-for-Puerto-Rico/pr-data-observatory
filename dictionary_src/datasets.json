@@ -8260,6 +8260,34 @@
    "note": "36,617 closed depressions 0.3 m deep or more and 1,000 m2 or larger, largest first: d (greatest depth, m), a (area, m2), v (volume, m3), k (1: a sinkhole in USGS's checked inventory of the northwest karst) and mm (runoff that fills it, mm; absent for sinkholes and where the land that drains to it goes beyond what was studied). 16.9 MB, 3.6 MB compressed; loaded only when the layer is switched on. Built by hand with lowspots.py (lidar-rs); docs/low-spots.md."
   },
   {
+   "id": "relief",
+   "file": "relief.pmtiles",
+   "title": {
+    "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+    "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land",
+    "hazards"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_1m"
+   ],
+   "tier": "large",
+   "note": "Pictures of the bare ground, shaded, in one PMTiles file: 256-pixel WebP tiles, zooms 8 to 15 (about 4.5 m of ground for each dot at 15), transparent over the sea. Shades, not heights. The browser reads only the tiles in view (a map view asks for some 20 tiles of about 5 KB). 193 lidar tiles of 10 km, Mona included. Built by hand with relief.py; docs/relief.md."
+  },
+  {
    "id": "watersheds",
    "file": "watersheds.geojson",
    "title": {

@@ -1964,14 +1964,14 @@
   }
  },
  "usgs_3dep_1m": {
-  "access": "lowspots.py lee los mosaicos de 10 por 10 km del proyecto de los archivos públicos de The National Map en AWS (sin cuenta), promediados a celdas de 2.5 m. El sitio nunca consulta al USGS. No se publica ninguna imagen de alturas.",
-  "cadence": "Una sola colección: lidar volado del 27 de diciembre de 2023 al 20 de marzo de 2025, con mosaicos publicados el 24 de junio de 2026. Las hondonadas se rehacen a mano si el USGS publica una más nueva.",
-  "used_for": "La capa Hondonadas donde puede acumularse la lluvia del mapa 2D (low_spots.geojson).",
+  "access": "lowspots.py lee los mosaicos de 10 por 10 km del proyecto de los archivos públicos de The National Map en AWS (sin cuenta), promediados a celdas de 2.5 m. relief.py lee los mismos mosaicos en celdas de 4 m para las imágenes sombreadas. El sitio nunca consulta al USGS. Las imágenes tienen sombras, no alturas; cualquiera puede leer las alturas con base_data.py (docs/base-data.md).",
+  "cadence": "Una sola colección: lidar volado del 27 de diciembre de 2023 al 20 de marzo de 2025, con mosaicos publicados el 24 de junio de 2026. Las hondonadas y las imágenes sombreadas se rehacen a mano si el USGS publica una más nueva.",
+  "used_for": "Dos capas del mapa 2D: Hondonadas donde puede acumularse la lluvia (low_spots.geojson) y Forma del terreno (relief.pmtiles).",
   "terms_note": "Los datos e información creados o producidos por el USGS son de dominio público; el USGS pide reconocimiento (\"cortesía del U.S. Geological Survey\").",
   "_en": {
-   "access": "b527a874",
-   "cadence": "3d0564f8",
-   "used_for": "232a66ac",
+   "access": "970fd914",
+   "cadence": "56d34f62",
+   "used_for": "218221fb",
    "terms_note": "d4145f5d"
   }
  },
