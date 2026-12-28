@@ -136,6 +136,8 @@ class PlanItems(unittest.TestCase):
             else:
                 self.assertNotIn("plan", r["wcrp_basis"], r["id"])
         by = {c["comunidad"]: c for c in self.doc["by_wcrp_community"]}
+        self.assertEqual(len(by), 76)
+        self.assertEqual(sum(bool(c["barrios"]) for c in by.values()), 60)
         for c in by.values():
             self.assertEqual(c["items"]["plan"], sum(1 for r in self.doc["items"] if c["comunidad"] in r["wcrp"] and r["wcrp_basis"][r["wcrp"].index(c["comunidad"])] == "plan"))
         rows = {r["id"]: r for r in self.doc["items"]}
