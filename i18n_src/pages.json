@@ -526,6 +526,15 @@
         "access"
       ],
       "modules": {
+        "regioncompare": {
+          "scopes": [
+            "regioncompare"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "profile_compare.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1936,6 +1945,7 @@
         "sim_player.js",
         "simulations_page.js",
         "closures_page.js",
+        "fires_page.js",
         "chatboot.js"
       ],
       "pick": [

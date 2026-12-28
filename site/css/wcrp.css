@@ -159,3 +159,29 @@ details.more-sm > summary::after { margin-left: 0; }
   #crp .crp-scroll :is(th,td) { font-size:12px; padding:8px 3px; white-space:normal; overflow-wrap:normal; }
   #crp .crp-scroll th:first-child { min-width:82px; hyphens:auto; }
 }
+#gapPanel { margin:16px 0; padding:14px; border-radius:12px; border:1px solid #79999a90; }
+#gapPanel summary { font-size:17px; }
+#gapStats { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+#gapStats div { background:#318e8e14; padding:10px; border-radius:8px; font-size:13px; }
+#gapStats b { display:block; font-size:25px; line-height:1.25; }
+#gapSvg { display:block; width:100%; background:#e6f3fa; border-radius:9px; }
+#gapBase { fill:#fefcf5; stroke:#98a7ab; stroke-width:.85; fill-rule:evenodd; }
+#gapBarrios { fill-rule:evenodd; stroke:white; stroke-width:.25; }
+#gapPoints g { cursor:pointer; }
+#gapPoints g:is(:hover,:focus) > :last-child { stroke:#17162f; stroke-width:4px; }
+#gapLegend { display:flex; flex-wrap:wrap; gap:5px 16px; font-size:14px; font-weight:bold; padding:8px; background:#f4f9fa; color:#445266; }
+#gapLegend span:first-child { color:#006655; }
+#gapLegend span:nth-child(2) { color:#9c4000; }
+#gapScale i { display:inline-block; width:22px; height:12px; }
+#gapScale { font-size:13px; margin-bottom:6px; }
+#crp #gapRisk { display:inline; width:auto; }
+#gapContext:not(:empty), #gapCalc:not(:empty) { border-left:3px solid #158989; padding:10px 14px; margin-top:12px; background:#318e8e0d; }
+#gapCalc h4 { margin:0 0 12px; }
+#gapResult { display:block; margin-top:10px; font-weight:650; }
+#crp #gapFunds { max-width:230px; }
+@media(max-width:620px) {
+  #gapStats { grid-template-columns:1fr 1fr; }
+  #gapPanel { padding:8px; }
+  #gapView .gapViewport { overflow-x:auto; }
+  #gapSvg { min-width:610px; }
+}

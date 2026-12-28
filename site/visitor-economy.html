@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/urban_heat.css?v=4">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
-<link rel="stylesheet" href="css/visitor_economy.css?v=14">
+<link rel="stylesheet" href="css/visitor_economy.css?v=15">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=8">
-<script src="js/i18n.js?v=77" data-page="visitoreconomy"></script>
+<script src="js/i18n.js?v=78" data-page="visitoreconomy"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -53,7 +53,9 @@
     <p class="pm-small" id="veRead" data-t="skip"></p>
     <div class="pm-controls" id="veYear" data-t="skip"></div>
     <h2 class="ve-h3" id="veTilesTitle" data-t="skip"></h2>
-    <div class="ve-tiles" id="veTiles" data-t="skip"></div>
+    <div class="ve-tiles fb-cards" id="veTiles" data-t="skip"></div>
+    <div id="veMatrix" data-t="skip"></div>
+    <p class="pm-small">A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.</p>
     <p class="pm-p" id="veNow" data-t="skip" aria-live="polite"></p>
     <div class="note caution"><b>These are estimates.</b> No one counts every visitor or every dollar. The model starts from measured figures, such as hotel nights sold, rental nights booked and room rates, and adds assumptions, such as how many people share a room and what a visitor spends in a day. The latest year is a projection until its twelve months are in.</div>
     <div class="note ve-cite" id="veCite" data-t="skip"></div>
@@ -83,9 +85,6 @@
       <div class="card ve-card"><h3>Where non-resident visitors stay</h3><p class="pm-small">Each group's part of the visitors who stay at least one night.</p><div id="veSplitV" data-t="skip"></div></div>
     </div>
     <div class="card ve-card" style="margin-top:12px"><h3>What one visitor spends in a day</h3><p class="pm-small">Dollars per visitor per day: the lodging, shared among the people in the room, and everything else, such as food, transport, tours and shopping.</p><div id="veDaily" data-t="skip"></div></div>
-    <h3 class="ve-h3" style="margin-top:16px">All the figures of the model</h3>
-    <div class="card pm-tablebox" id="veMatrix" data-t="skip"></div>
-    <p class="pm-small">A dash means the model has no figure there: cruise passengers and day visitors have no lodging nights or room rate, and a rate has no total.</p>
   </section>
 
   <section class="block" id="spend">
@@ -123,7 +122,8 @@
     <div class="vr-east" id="east"><h3 class="ve-h3 vr-part">The East study: the official figures for the East</h3>
       <p class="pm-p">FPR's official figures for the East come from this separate study of its 15 municipios, which are the same as the tourism region Porta del Mar. It has its own inputs: the East's share of rooms and of short-term rentals, shorter hotel stays, and visitors who come for the day and sleep elsewhere on the island.</p>
       <h3 class="ve-h3" id="veRegTitle" data-t="skip"></h3>
-      <div class="ve-tiles" id="veRegTiles" data-t="skip"></div>
+      <div class="ve-tiles fb-cards" id="veRegTiles" data-t="skip"></div>
+      <div id="veRegMatrix" data-t="skip"></div>
       <div class="note ve-cite" id="veRegCite" data-t="skip"></div>
       <h3 class="ve-h3 vr-h" id="vrTwoTitle" data-t="skip"></h3>
       <div class="card pm-tablebox" id="vrTwo" data-t="skip"></div>
@@ -133,7 +133,6 @@
         <div class="card ve-card"><h3>Who spends in the East</h3><p class="pm-small">Each group's part of the visitor spending in the East.</p><div id="veRegSplit" data-t="skip"></div></div>
         <div class="card ve-card"><h3>The East's part of the island, by group</h3><p class="pm-small">Of what each group spends in Puerto Rico, the part spent in the East.</p><div id="veRegShare" data-t="skip"></div></div>
       </div>
-      <details class="hc-more"><summary>See all the figures of the East</summary><div class="card pm-tablebox" id="veRegMatrix" data-t="skip"></div></details>
       <div class="note caution"><b>How to read the East.</b> Day visitors count in the East's visitors and spending but not in its nights. Nights with family or friends and the number of day visitors are held as estimates, not measured. The latest year scales the East's previous year by the island's change for each group, except the hotel rates, which are the East's own, and the number of day visitors, which is a projection.</div>
       <p class="pm-small"><a href="profile.html?region=ersv">Open the regional profile of the East: its 15 municipios</a></p>
     </div>
@@ -144,12 +143,10 @@
     <p class="pm-p">Each thing visitors spend on is matched to an industry. The spending, divided by that industry's sales for each worker in Puerto Rico, gives the workers it supports. The count is of people on a payroll, full-time and part-time.</p>
     <div class="note"><b>For Puerto Rico only.</b> The model calculates the jobs from the island's visitor spending. It has no jobs figure for the East or for any other region, and the East study's day visitors are not part of the calculation.</div>
     <h3 class="ve-h3" id="veJobsTitle" data-t="skip"></h3>
-    <div class="ve-tiles" id="veJobTiles" data-t="skip"></div>
-    <div class="card pm-tablebox" id="veJobs" data-t="skip"></div>
-    <p class="ve-key"><span class="ve-ci"><i></i><span>Share of the workers</span></span><span class="ve-cs"><i></i><span>Share of the spending</span></span></p>
-    <p class="pm-small">Where the dark bar is longer than the light one, a dollar spent there supports more workers than the average dollar.</p>
-    <div class="card pm-chart ve-range" style="margin-top:12px"><h3 class="ve-h3">Counting more than the direct jobs</h3><p class="pm-small">The businesses visitors use buy from suppliers, and workers spend their pay. Counting those adds workers. Each line goes from the low to the high estimate; the dot is the central one.</p><div id="veMult" data-t="skip"></div>
-    <details class="hc-more"><summary>See the figures as a table</summary><div class="pm-tablebox" id="veMultTable" data-t="skip"></div></details></div>
+    <div class="ve-tiles fb-cards" id="veJobTiles" data-t="skip"></div>
+    <div id="veJobs" data-t="skip"></div>
+    <div class="fb-grid2"><div id="veMult" data-t="skip"></div><div id="veCensus" data-t="skip"></div></div>
+    <p class="ve-foot fb-foot">How it is built: each spend item is matched to an industry. Jobs = model spend divided by that industry's sales per worker in Puerto Rico (U.S. Census Bureau, 2022 Economic Census of Island Areas). This counts workers on payroll, full-time and part-time. Labor share = payroll plus employer-paid benefits, divided by sales, measured by the Census; tips are counted as paid fully to workers and add no workers. Short-term rentals use the Census group for vacation rentals and inns, not the one for hotels (the table shows both labor shares). The Census covers businesses with employees only, so self-employed people and contractors are not counted and the result is a floor. Method changed November 18, 2026: before, the page used assumed labor shares from the Excel jobs model and BLS wages (96,641 jobs for 2026). Jobs from local spending are still held at the Excel 2024 value (26,920), which used the earlier assumed shares; it is under review. Total job impact = jobs from visitor spending + jobs from local spending. The multiplier table adds indirect and induced jobs.</p>
     <div class="note caution"><b>How to read the jobs.</b> This is an estimate, not a count of workers. The Census covers businesses with employees, so self-employed people and contractors, such as many drivers, guides, musicians and rental hosts, are left out: the result is a floor. Jobs supported by residents' spending are an earlier estimate, from 2024, that is under review; the total of workers includes them.</div>
   </section>
 
@@ -180,8 +177,10 @@
   <section class="block" id="gdp" hidden>
     <h2><span class="ms-icon" aria-hidden="true">account_balance</span>8 · Contribution to GDP and GNI</h2>
     <p class="pm-p">Of what visitors and residents spend, the part that becomes income produced in Puerto Rico (GDP) and the part that stays with its residents (GNI). GNI is a range, because no source says who owns each business.</p>
-    <div class="ve-tiles" id="veGdpTiles" data-t="skip"></div>
-    <div class="card pm-tablebox" id="veGdp" data-t="skip"></div>
+    <div class="ve-tiles fb-cards" id="veGdpTiles" data-t="skip"></div>
+    <div id="veGdp" data-t="skip"></div>
+    <div id="veGdpSum" data-t="skip"></div>
+    <p class="ve-foot fb-foot">GDP counts value added only. Visitor spending: spend x 74.1% (value added at the businesses visitors use and at their local suppliers; Planning Board input-output matrix 2017, 109 industries; imports add nothing). Resident spending: spend x 35.9% (direct only). GNI is the part of GDP that stays with Puerto Rico residents. Low = only workers and government keep income: pay, benefits and tips at the businesses visitors use (2022 Economic Census), pay at their local suppliers and net taxes on production (Planning Board 2017). High = all value added stays. Puerto Rico's economy-wide ratio of GNI to GDP (67.7%) falls inside the range and is shown in the summary for reference; it reflects manufacturing profits that leave the island, so it is likely low for tourism. Total economic impact is a separate sales measure (1.67x output multiplier). Ceiling check: official value added of accommodation, food, retail, transport and arts industries in FY2024 is $13.5B (all users). Method changed November 18, 2026: before, GDP was a range from 47.0% (direct only) to 74.1%, and the GNI low end counted wages only.</p>
   </section>
 
   <section class="block" id="method">
@@ -206,7 +205,7 @@
 <script src="js/core/knowledge.js?v=56"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
-<script src="js/visitor_economy.js?v=10"></script>
+<script src="js/visitor_economy.js?v=11"></script>
 <script src="js/visitor_places.js?v=1"></script>
 <script src="js/visitor_regions.js?v=7"></script>
 <script src="js/chatboot.js?v=131"></script>
