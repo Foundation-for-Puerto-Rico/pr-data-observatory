@@ -10156,6 +10156,105 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tree_height_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "tree_height_barrio",
+     "title": {
+      "en": "Tree height lost with Hurricane María, by barrio, 901 barrios (USGS lidar, 2016-2017 against 2018-2019)",
+      "es": "Altura que perdieron los árboles con el huracán María, por barrio, 901 barrios (lidar del USGS, 2016-2017 contra 2018-2019)"
+     },
+     "description": {
+      "en": "Tree height lost with Hurricane María, by barrio, 901 barrios (USGS lidar, 2016-2017 against 2018-2019). 799 records and 2 fields.",
+      "es": "Altura que perdieron los árboles con el huracán María, por barrio, 901 barrios (lidar del USGS, 2016-2017 contra 2018-2019). 799 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture_buildings",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tree_height_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 23289,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tree_height_series",
+     "@type": "dcat:Dataset",
+     "identifier": "tree_height_series",
+     "title": {
+      "en": "Tree height lost with Hurricane María, by municipio (USGS lidar, 2016-2017 against 2018-2019)",
+      "es": "Altura que perdieron los árboles con el huracán María, por municipio (lidar del USGS, 2016-2017 contra 2018-2019)"
+     },
+     "description": {
+      "en": "Tree height lost with Hurricane María, by municipio (USGS lidar, 2016-2017 against 2018-2019). 79 records and 2 fields.",
+      "es": "Altura que perdieron los árboles con el huracán María, por municipio (lidar del USGS, 2016-2017 contra 2018-2019). 79 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2018",
+      "endDate": "2018"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture_buildings",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tree_height_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 6245,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#treeloss_barrio",
      "@type": "dcat:Dataset",
      "identifier": "treeloss_barrio",
@@ -15054,6 +15153,22 @@
     "en": "USGS — 3D Elevation Program (3DEP), 1-meter digital elevation model from lidar (Puerto Rico, 2023-2025 flights)"
    },
    "publisherName": "US Geological Survey (USGS), National Geospatial Program",
+   "page": "https://www.usgs.gov/3d-elevation-program",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — 3D Elevation Program (3DEP), lidar of Puerto Rico before and after Hurricane María (2016-2017 and 2018-2019 flights)"
+   },
+   "publisherName": "US Geological Survey (USGS), National Geospatial Program; copy served by Microsoft's Planetary Computer",
    "page": "https://www.usgs.gov/3d-elevation-program",
    "rights": {
     "@type": "dcterms:RightsStatement",

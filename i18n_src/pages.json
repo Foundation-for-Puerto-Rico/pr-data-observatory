@@ -2668,6 +2668,33 @@
       }
     },
     {
+      "file": "tree_height_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "tree_height_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
       "file": "landcover_series.json",
       "paths": [
         "vars[].label",

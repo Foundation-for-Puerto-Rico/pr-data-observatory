@@ -23,8 +23,8 @@ python base_data.py points --place Culebra
 | Source | What it is | Its own cells | Dates |
 |---|---|---|---|
 | `ground` | height of the bare ground, lidar (USGS) | 1 m | 2023 to 2025 |
-| `height_after` | height of trees and buildings after María, lidar (USGS) | 2 m | 2018 |
-| `height_before` | the same before María | 2 m | 2015 to 2017 |
+| `height_after` | height of trees and buildings after María, lidar (USGS) | 2 m | 2018 to 2019 |
+| `height_before` | the same before María | 2 m | 2016 to 2017 |
 | `seabed` | land and sea floor near the coast (NOAA) | about 3 m | 2022 version |
 | `photo` | aerial photo with infrared (USDA NAIP); none of Culebra | 0.3 to 0.6 m | 2021 to 2022 |
 | `green` | greenness, Sentinel-2 | 10 m | last 12 months |
@@ -46,7 +46,7 @@ Already on the site, as shapes and tables to cross with these: barrios and munic
 
 - **Look at `covered_pct`.** Clouds, flight gaps and city soils leave holes. Two sources compare fairly only over the cells that both have.
 - **Smaller cells add no detail.** Rain has cells of 5 km: a barrio gets the figure of its surroundings.
-- **The two height maps are from different flights**, with different numbers of points. Large changes are real; small ones may not be.
+- **Do not subtract the two height maps.** The later flight fired about four times as many pulses, and against the raw laser points the difference of the two maps overstates the loss by about twice. `tree_height.py` compares the flights another way and corrects the result (`docs/tree-height.md`).
 - **Each source's `cautions`** (English and Spanish) are in `base_src/sources.json`.
 - **A figure from here is raw material.** To publish it, follow `docs/adding-data.md`: source, license, dictionary entry and checks. Findings about one home are never published.
 
