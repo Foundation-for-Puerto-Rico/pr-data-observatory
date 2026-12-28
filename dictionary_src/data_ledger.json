@@ -376,10 +376,10 @@
   },
   "catalog.json": {
    "first_published": "2026-10-06",
-   "last_updated": "2026-12-24",
-   "versions": 582,
+   "last_updated": "2026-12-28",
+   "versions": 583,
    "kind": "documentation",
-   "hash": "je86a5a42cdf12836",
+   "hash": "j68308fa926ca0924",
    "bytes": 38977,
    "records": null,
    "fields": null,
@@ -389,7 +389,7 @@
   },
   "catalog_domains.json": {
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 72,
    "kind": "documentation",
    "hash": "j0737100e97ff4298",
@@ -415,7 +415,7 @@
   },
   "catalog_index.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 169,
    "kind": "documentation",
    "hash": "j7728f46e5765c60d",
@@ -621,7 +621,7 @@
   },
   "credits.json": {
    "first_published": "2026-12-12",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 39,
    "kind": "documentation",
    "hash": "jd4d1bc0562d00b22",
@@ -769,7 +769,7 @@
   },
   "dictionary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 417,
    "kind": "documentation",
    "hash": "j1c46dfe5f5bb745e",
@@ -860,7 +860,7 @@
   },
   "dictionary_detail_environment.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 49,
    "kind": "documentation",
    "hash": "jadf61f59a6f49630",
@@ -873,7 +873,7 @@
   },
   "dictionary_detail_environment_es.json": {
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 24,
    "kind": "documentation",
    "hash": "j3c94f22613a75eb9",
@@ -1068,7 +1068,7 @@
   },
   "dictionary_list.json": {
    "first_published": "2026-10-18",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 317,
    "kind": "documentation",
    "hash": "j75f135fd5904a90e",
@@ -1081,7 +1081,7 @@
   },
   "dictionary_list_es.json": {
    "first_published": "2026-10-21",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 159,
    "kind": "documentation",
    "hash": "jec8d66e6b2c7b283",
@@ -1094,7 +1094,7 @@
   },
   "dictionary_summary.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 230,
    "kind": "documentation",
    "hash": "j93febe84ca26707c",
@@ -1107,7 +1107,7 @@
   },
   "dictionary_words.json": {
    "first_published": "2026-11-16",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 145,
    "kind": "documentation",
    "hash": "j61d90eff955470c7",
@@ -2590,8 +2590,8 @@
    "vertices": 919
   },
   "relief.pmtiles": {
-   "first_published": "2026-12-24",
-   "last_updated": "2026-12-24",
+   "first_published": "2026-12-28",
+   "last_updated": "2026-12-28",
    "versions": 1,
    "kind": "data",
    "hash": "b9f719dc9e9c52c26",
@@ -3192,10 +3192,10 @@
   },
   "transit_reach.json": {
    "first_published": "2026-11-24",
-   "last_updated": "2026-12-24",
-   "versions": 31,
+   "last_updated": "2026-12-26",
+   "versions": 33,
    "kind": "data",
-   "hash": "jbb51e706af7a31f5",
+   "hash": "j17777ac3ab41a8c9",
    "bytes": 74760,
    "records": 979,
    "fields": 28,
@@ -3204,11 +3204,11 @@
   },
   "transit_routes.geojson": {
    "first_published": "2026-10-01",
-   "last_updated": "2026-12-24",
-   "versions": 24,
+   "last_updated": "2026-12-26",
+   "versions": 25,
    "kind": "data",
-   "hash": "jbe4efa871cfbac97",
-   "bytes": 708664,
+   "hash": "j8d78c1e4226b00e8",
+   "bytes": 708676,
    "records": 169,
    "fields": 17,
    "values": 2308,
@@ -3444,7 +3444,7 @@
   },
   "wanted.json": {
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-24",
+   "last_updated": "2026-12-28",
    "versions": 110,
    "kind": "documentation",
    "hash": "jd7a2b1e7f8b6c058",
@@ -4159,8 +4159,26 @@
   },
   {
    "date": "2026-12-24",
+   "files": 291,
+   "bytes": 198815568,
+   "records": 12046632,
+   "fields": 3684,
+   "values": 17167933,
+   "items": 1583
+  },
+  {
+   "date": "2026-12-26",
+   "files": 291,
+   "bytes": 198815580,
+   "records": 12046632,
+   "fields": 3684,
+   "values": 17167933,
+   "items": 1583
+  },
+  {
+   "date": "2026-12-28",
    "files": 292,
-   "bytes": 243187911,
+   "bytes": 243187923,
    "records": 12053726,
    "fields": 3685,
    "values": 17175027,
