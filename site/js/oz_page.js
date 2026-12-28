@@ -15,7 +15,7 @@
   const lang = () => (root.I18N && I18N.lang === 'es' ? 'es' : 'en');
   const loc = () => (lang() === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const day = (iso) => !iso ? '—' : new Date(iso + 'T12:00:00Z').toLocaleDateString(loc(), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });   // 2027-12-31 as December 31, 2027 / 31 de diciembre de 2027
   const escH = (s) => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
   // the four statuses of a tract (opportunity_zones.py), from the top of the map down; 'none': a tract with no residents (no figures, not eligible)

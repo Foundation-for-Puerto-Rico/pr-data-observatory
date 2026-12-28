@@ -104,6 +104,7 @@ HAND_POINTS = {}
 NAME_MATCH = 0.6   # the share of name words a CMS hospital and an OpenStreetMap hospital of the same municipio must share (Jaccard; generic words left out)
 NEAR_HHS_KM = 1.0   # the second rule (near_hhs): an OpenStreetMap hospital this close to HHS's point whose name shares a word with CMS's (8 hospitals on 2026-10-17)
 HOSPITAL_NAME = re.compile(r"\bhospital\b|\bmedical cent(?:er|re)\b|\bcentro medico\b")   # what an OpenStreetMap name must say for the second rule
+NOT_FOR_RESIDENTS = re.compile(r"\bvet(?:erin|enar)|\bcorrec(?:c|t)ional\b")   # a veterinary hospital ("vetenary" in OpenStreetMap) and a prison's medical center do not serve residents
 NAME_STOP = {"hospital", "hosp", "de", "del", "la", "el", "los", "las", "y", "and", "inc", "corp", "llc", "the", "of", "center", "centre", "centro", "medical", "medico", "pr", "puerto",
              "rico", "dr", "san", "general", "community", "regional", "health", "system", "i", "ii"}
 GENERAL_HOSPITAL_TYPES = {"Acute Care Hospitals", "Critical Access Hospitals"}   # not the VA, Department of Defense, psychiatric or children's hospitals
@@ -327,9 +328,11 @@ def stem(w):
 
 
 def named_hospital(name):
-    """True when an OpenStreetMap name says hospital or medical center ("Hospital del Maestro", "Manatí Medical Center"), not a clinic, a plaza or a laboratory."""
+    """True when an OpenStreetMap name says hospital or medical center ("Hospital del Maestro", "Manatí Medical Center"), not a clinic, a plaza or a laboratory,
+    and not a hospital for animals or for a prison."""
     import unicodedata
-    return bool(HOSPITAL_NAME.search(unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()))
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode().lower()
+    return bool(HOSPITAL_NAME.search(plain)) and not NOT_FOR_RESIDENTS.search(plain)
 
 
 def km_apart(a, b):

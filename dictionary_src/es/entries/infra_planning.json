@@ -97,7 +97,7 @@
  },
  "data.build_bbox": {
   "name": "Recuadro del mapa (rectángulo envolvente)",
-  "how_to_read": "Los lugares y las paradas fuera del rectángulo no se solicitan. Un rectángulo también incluye mar abierto, así que es más grande que la tierra.",
+  "how_to_read": "Los lugares y las paradas fuera del rectángulo no se solicitan. Un rectángulo también incluye mar abierto, así que es más grande que el área de tierra.",
   "_en": {
    "name": "6383a53f",
    "how_to_read": "d8983ba9"
@@ -473,7 +473,7 @@
  },
  "data.catalog": {
   "name": "Catálogo (catalog.json)",
-  "how_to_read": "Lea una cifra principal como el número de toda la isla para el período que indica. El índice permite que una página encuentre datos sin cargar el diccionario completo (unos 2.4 MB). Los pesos le indican a quien visita cuánto cuesta un módulo antes de que cargue.",
+  "how_to_read": "Lea una cifra principal como el número de toda la isla para el período que indica. El índice permite que una página encuentre datos sin cargar el diccionario completo (unos 2.4 MB). Los tamaños de archivo le indican a quien visita cuánto cuesta un módulo antes de que cargue.",
   "_en": {
    "name": "5512f117",
    "how_to_read": "7000d8a4"
