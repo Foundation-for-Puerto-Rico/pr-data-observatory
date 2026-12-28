@@ -55,7 +55,7 @@ const TX = {
     foot: 'Las respuestas se calculan en su navegador con los datos del observatorio. Nada de lo que escribe se envía a ningún sitio.',
     footAi: 'Su pregunta se envía a Claude, un modelo de inteligencia artificial de Anthropic (una empresa de Estados Unidos), que escoge las capas y los datos que se muestran. El observatorio calcula las cifras. No escriba nombres, direcciones ni otra información personal.', aiMore: 'Privacidad',
     aiOff: 'Contestar sin IA', aiOn: 'Contestar con IA', aiNote: 'Un modelo de IA escogió los datos y las capas de esta respuesta; las cifras son del observatorio. Verifique que son lo que pidió.',
-    aiCross: 'Ask muestra juntas estas capas y datos, pero no calcula dónde coinciden. Compárelos en el mapa.',
+    aiCross: 'El chat muestra juntos estas capas y datos, pero no calcula dónde coinciden. Compárelos en el mapa.',
     aiMissing: 'El observatorio no tiene todo lo que pide esta pregunta; esto es lo más cercano que tiene.',
     precise: '¿Buscaba otra cosa? Escoja una para precisar:', unsure: 'No estoy seguro de qué busca. ¿Es una de estas?', unsureElse: 'Si no, dígalo con un detalle más: el tema, el lugar o de quién se trata.',
     chips: ['¿Dónde es más alto el desempleo?', 'Transporte y vivienda', '¿Cuáles son los patrones más interesantes?', '¿Empleos y salarios se mueven juntos?', 'Hábleme de Ponce', '¿Qué datos faltan?'],
@@ -73,7 +73,7 @@ const TX = {
     caveat: 'Es un patrón entre lugares, no prueba de que uno cause el otro. Los municipios grandes, las muestras pequeñas y la imprecisión de las encuestas pueden explicarlo.',
     outliers: (l) => `Mayores excepciones: ${l}.`,
     sources: 'Fuentes', defn: 'Qué mide', years: 'Años', open: 'Abrir los detalles de la fuente',
-    actWorkbench: 'Abrir la mesa de trabajo', actScatter: 'Ver el diagrama de dispersión', actSide: 'Verlos lado a lado', sideBy: 'sombreado, lado a lado', actTrend: 'Ver la tendencia', actInspect: 'Comparar con Puerto Rico', actShow: 'Mostrar en el mapa', actSources: 'Fuentes y definición', actCopy: 'Copiar la lista', actIssue: 'Abrir como issue de GitHub (revise el texto)', actWish: 'Agregar a la lista',
+    actWorkbench: 'Abrir la mesa de trabajo', actScatter: 'Ver el diagrama de dispersión', actSide: 'Verlos lado a lado', sideBy: 'sombreado, lado a lado', actTrend: 'Ver la tendencia', actInspect: 'Comparar con Puerto Rico', actShow: 'Mostrar en el mapa', actSources: 'Fuentes y definición', actCopy: 'Copiar la lista', actIssue: 'Abrir como reporte en GitHub (revise el texto)', actWish: 'Agregar a la lista',
     wishAdded: 'Agregado a la lista.', wishEmpty: 'La lista está vacía.',
     table: 'Tabla, desplazable', copied: 'Copiado.', copyFail: 'Aquí no funcionó la copia; seleccione la lista en el chat.', noWanted: 'No se pudo cargar la lista de datos deseados.', noInventory: 'No se pudo cargar el inventario de datos.',
     oops: (m) => `Algo salió mal (${m === 'data' ? 'datos' : m}). Reformule la pregunta o abra Explorar directamente.`,
@@ -1122,8 +1122,8 @@ function chAskModule() {
     const api = chApi(), es = I18N.lang === 'es', boot = typeof ChatBoot !== 'undefined' && ChatBoot.extra ? ChatBoot.extra() : null;   // chatboot.js starts ask.js and the layer registry beside chat.js
     // the Spanish summaries of the datasets (catalog_es.json, 33 KB) only on a Spanish page: an English page's index has no Spanish dataset names to match them with
     const files = Promise.all([...(es ? ['data/catalog_es.json'] : []), 'data/glossary_forms_en.json', 'data/glossary_forms_es.json'].map(f => Data.json(f).catch(() => null)));
-    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=38') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=48').catch(() => null) : null]));
-    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=38');
+    await (boot || Promise.all([typeof Ask === 'undefined' ? chScript('js/ask.js?v=40') : null, !(typeof Core !== 'undefined' && Core.layers) ? chScript('js/core/layers.js?v=49').catch(() => null) : null]));
+    if (typeof Ask === 'undefined') await chScript('js/ask.js?v=40');
     // the index needs the page's datasets and municipios, and the dictionary's ask words: built before them (the chat opens before the Economy tab has loaded), it held no
     // municipio and no dataset, so a misspelt municipio was never read and the datasets' own words never matched (docs/ask.md, round 4)
     const idx = typeof S !== 'undefined' && S.catalog ? withIndex(S.catalog).catch(() => null) : null;

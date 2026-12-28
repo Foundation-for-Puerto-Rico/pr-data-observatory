@@ -159,7 +159,8 @@
           ],
           "scripts": [
             "core/area.js",
-            "points.js"
+            "points.js",
+            "areas.js"
           ]
         },
         "catalog": {
@@ -531,7 +532,8 @@
           ],
           "scripts": [
             "core/mapby.js",
-            "profile_compare.js"
+            "profile_compare.js",
+            "profile_brief.js"
           ]
         },
         "glossary": {
@@ -1944,6 +1946,7 @@
         "sim_player.js",
         "simulations_page.js",
         "closures_page.js",
+        "fires_page.js",
         "chatboot.js"
       ],
       "pick": [

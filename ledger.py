@@ -670,6 +670,8 @@ def a_road_closures(name, doc, t):
 
 
 SPECIAL["road_closures.json"] = a_road_closures
+# fires_monthly.json (fires.py): one record for each year, month and municipio with detections
+SPECIAL["fires_monthly.json"] = lambda n, d, t: rows([dict(zip(d["columns"], r)) for r in d["rows"]], t, "months")
 # beach_notices.json (beach_notices.py): one record for each beach a notice names
 SPECIAL["beach_notices.json"] = lambda n, d, t: rows([{"notice": x["id"], "posted": x["posted"], **b} for x in d["notices"] for b in x["beaches"]], t, "beaches")
 # beach_notices_history.json: the same, for every notice on DRNA's list; a notice that names no beach (finding all_suitable) is one record with no station
@@ -719,6 +721,11 @@ def a_pmtiles(name, raw, t):
         raise ValueError("not a PMTiles v3 file")
     off, length = struct.unpack_from("<QQ", raw, 24)
     meta = json.loads(gzip.decompress(raw[off:off + length]) if raw[97] == 2 else raw[off:off + length])
+    if "vector_layers" not in meta:   # relief.pmtiles (relief.py): pictures, not measured values. Each closest-zoom picture is a record with one field, its image
+        t.records += int(meta["tiles_top"])
+        t.values += int(meta["tiles_top"])
+        t.fields.add(("pictures", "image"))
+        return
     t.records += int(meta["features_z14"])
     t.values += int(meta["features_z14"]) + int(meta["values_z14"])   # each outline is a value, and each height or base height
     t.fields |= {("buildings", "outline")} | {("buildings", f) for f in meta["vector_layers"][0]["fields"]}

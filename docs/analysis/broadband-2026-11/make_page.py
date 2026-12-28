@@ -54,14 +54,14 @@ JS = [
     ("{a} barrios in the darkest class, {none} with no locations. Hover over or tap a barrio for its figures.",
      "{a} barrios en la clase más oscura, {none} sin ubicaciones. Pase el cursor sobre un barrio o tóquelo para ver sus cifras."),
     ("Municipios as of June 30, {y}: select a heading to sort", "Municipios al 30 de junio de {y}: seleccione un encabezado para ordenar"),
-    ("Municipio", "Municipio"), ("Locations", "Ubicaciones"), ("Below 100/20 Mbps", "Por debajo de 100/20 Mbps"), ("Share below 100/20", "Parte por debajo de 100/20"),
+    ("Municipio", "Municipio"), ("Locations", "Ubicaciones"), ("Below 100/20 Mbps", "Por debajo de 100/20 Mbps"), ("Share below 100/20", "Proporción por debajo de 100/20"),
     ("Unserved", "Sin servicio"), ("Change below 100/20 since {y}", "Cambio por debajo de 100/20 desde {y}"), ("Puerto Rico", "Puerto Rico"),
     ("Rank the barrios by", "Ordenar los barrios por"), ("number of locations below 100/20 Mbps", "número de ubicaciones por debajo de 100/20 Mbps"),
-    ("share below 100/20 Mbps (barrios with at least {n} locations)", "parte por debajo de 100/20 Mbps (barrios con al menos {n} ubicaciones)"),
+    ("share below 100/20 Mbps (barrios with at least {n} locations)", "proporción por debajo de 100/20 Mbps (barrios con al menos {n} ubicaciones)"),
     ("The {k} barrios first in this order, of {n}, as of June 30, {y}", "Los {k} primeros barrios en este orden, de {n}, al 30 de junio de {y}"),
     ("Barrio", "Barrio"),
     ("Share of locations below 100/20 Mbps, as of June 30 of each year; municipios from the highest share in {y}",
-     "Parte de las ubicaciones por debajo de 100/20 Mbps, al 30 de junio de cada año; municipios de la parte más alta en {y} a la más baja"),
+     "Proporción de las ubicaciones por debajo de 100/20 Mbps, al 30 de junio de cada año; municipios de la proporción más alta en {y} a la más baja"),
     ("Change in points", "Cambio en puntos"), ("Trend", "Tendencia"),
 ]
 for en, es in JS:
@@ -133,7 +133,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="broadband"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#now">{t("Now", "Ahora")}</a><a href="#gaps">{t("Map", "Mapa")}</a><a href="#ranking">{t("Ranking", "Orden")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#now">{t("Now", "Ahora")}</a><a href="#gaps">{t("Map", "Mapa")}</a><a href="#ranking">{t("Ranking", "Posiciones")}</a><a href="#trend">{t("Over time", "En el tiempo")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -142,14 +142,14 @@ def build():
   <section class="hero" id="now">
     <div class="eyebrow">{t("Knowledge Area · Infrastructure", "Área de conocimiento · Infraestructura")}</div>
     <h1>{t("Where broadband is needed in Puerto Rico", "Dónde falta banda ancha en Puerto Rico")}</h1>
-    <p class="lede">{t(f"As of June 30, {y1}, {num(b1)} of Puerto Rico's {num(n1)} broadband serviceable locations ({sh_b}%) could not get home internet of 100/20 Mbps or more over a reliable technology, down from {num(b0)} in June {y0}. These are the places where new or better broadband infrastructure may be needed, and the ones the federal BEAD program can fund. The municipios with the most such locations are {top_txt_en}.", f"Al 30 de junio de {y1}, {num(b1)} de las {num(n1)} ubicaciones con servicio de banda ancha posible de Puerto Rico ({sh_b} %) no podían tener internet en casa de 100/20 Mbps o más por una tecnología confiable, frente a {num(b0)} en junio de {y0}. Son los lugares donde puede hacer falta infraestructura de banda ancha nueva o mejor, y los que el programa federal BEAD puede financiar. Los municipios con más de estas ubicaciones son {top_txt_en}.")}</p>
+    <p class="lede">{t(f"As of June 30, {y1}, {num(b1)} of Puerto Rico's {num(n1)} broadband serviceable locations ({sh_b}%) could not get home internet of 100/20 Mbps or more over a reliable technology, down from {num(b0)} in June {y0}. These are the places where new or better broadband infrastructure may be needed, and the ones the federal BEAD program can fund. The municipios with the most such locations are {top_txt_en}.", f"Al 30 de junio de {y1}, {num(b1)} de las {num(n1)} ubicaciones con servicio de banda ancha posible de Puerto Rico ({sh_b}%) no podían tener internet en casa de 100/20 Mbps o más por una tecnología confiable, frente a {num(b0)} en junio de {y0}. Son los lugares donde puede hacer falta infraestructura de banda ancha nueva o mejor, y los que el programa federal BEAD puede financiar. Los municipios con más de estas ubicaciones son {top_txt_en}.")}</p>
     <div id="bbNow" aria-live="polite"></div>
     <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("These figures are what internet providers report to the FCC they can install within ten business days: availability, not what households subscribe to or the speed they get. Providers' reports can be challenged and corrected, and the FCC's list of locations changes between releases.", "Estas cifras son lo que los proveedores de internet informan a la FCC que pueden instalar en diez días laborables: disponibilidad, no lo que los hogares contratan ni la velocidad que reciben. Los informes de los proveedores se pueden impugnar y corregir, y la lista de ubicaciones de la FCC cambia entre publicaciones.")}</div>
   </section>
 
   <section class="block" id="gaps">
     <h2><span class="ms-icon" aria-hidden="true">map</span>{t("1 · The map, barrio by barrio", "1 · El mapa, barrio por barrio")}</h2>
-    <p class="pm-p">{t(f"Each of the {nb} barrios is shaded by the share of its locations that cannot get 100/20 Mbps (underserved or unserved). Switch to the share unserved (below 25/3 Mbps) or to the share where fiber is available, and pick a year. Hatched barrios have no locations. In June {y1}, {half} barrios had half or more of their locations below 100/20 Mbps.", f"Cada uno de los {nb} barrios está coloreado según la parte de sus ubicaciones que no puede tener 100/20 Mbps (subatendidas o sin servicio). Cambie a la parte sin servicio (menos de 25/3 Mbps) o a la parte con fibra disponible, y escoja un año. Los barrios rayados no tienen ubicaciones. En junio de {y1}, {half} barrios tenían la mitad o más de sus ubicaciones por debajo de 100/20 Mbps.")}</p>
+    <p class="pm-p">{t(f"Each of the {nb} barrios is shaded by the share of its locations that cannot get 100/20 Mbps (underserved or unserved). Switch to the share unserved (below 25/3 Mbps) or to the share where fiber is available, and pick a year. Hatched barrios have no locations. In June {y1}, {half} barrios had half or more of their locations below 100/20 Mbps.", f"Cada uno de los {nb} barrios está coloreado según la proporción de sus ubicaciones que no puede tener 100/20 Mbps (subatendidas o sin servicio). Cambie a la proporción sin servicio (menos de 25/3 Mbps) o a la proporción con fibra disponible, y escoja un año. Los barrios rayados no tienen ubicaciones. En junio de {y1}, {half} barrios tenían la mitad o más de sus ubicaciones por debajo de 100/20 Mbps.")}</p>
     <div class="pm-controls" id="bbControls"></div>
     <div class="card pm-map bb-map" id="bbMap" data-t="skip"></div>
     <p class="pm-small" id="bbMapNote" data-t="skip"></p>
@@ -167,7 +167,7 @@ def build():
 
   <section class="block" id="trend">
     <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("3 · How it changed since 2023", "3 · Cómo ha cambiado desde 2023")}</h2>
-    <p class="pm-p">{t(f"The share of each municipio's locations below 100/20 Mbps in each June release from {y0} to {y1}. Fiber reached {f1}% of Puerto Rico's locations in June {y1}, from {f0}% in June {y0}. Part of a change from one year to the next comes from the FCC's list of locations, not from the networks.", f"La parte de las ubicaciones de cada municipio por debajo de 100/20 Mbps en cada publicación de junio de {y0} a {y1}. La fibra llegó al {f1} % de las ubicaciones de Puerto Rico en junio de {y1}, desde el {f0} % en junio de {y0}. Parte del cambio de un año a otro viene de la lista de ubicaciones de la FCC, no de las redes.")}</p>
+    <p class="pm-p">{t(f"The share of each municipio's locations below 100/20 Mbps in each June release from {y0} to {y1}. Fiber reached {f1}% of Puerto Rico's locations in June {y1}, from {f0}% in June {y0}. Part of a change from one year to the next comes from the FCC's list of locations, not from the networks.", f"La proporción de las ubicaciones de cada municipio por debajo de 100/20 Mbps en cada publicación de junio de {y0} a {y1}. La fibra llegó al {f1}% de las ubicaciones de Puerto Rico en junio de {y1}, desde el {f0}% en junio de {y0}. Parte del cambio de un año a otro viene de la lista de ubicaciones de la FCC, no de las redes.")}</p>
     <div class="card pm-tablebox bb-tablebox" id="bbTrend" data-t="skip"></div>
   </section>
 
@@ -185,7 +185,7 @@ def build():
     <div class="note"><b>{t("Federal Communications Commission (FCC).", "Comisión Federal de Comunicaciones (FCC).")}</b> {t(f"Broadband Data Collection, fixed broadband availability: Puerto Rico's state location files of each release as of June 30, {y0} to {y1}, read with FPR's FCC account. US Government work, public domain.", f"Broadband Data Collection, disponibilidad de banda ancha fija: los archivos de ubicaciones de Puerto Rico de cada publicación al 30 de junio, de {y0} a {y1}, leídos con la cuenta de FPR en la FCC. Obra del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("National Telecommunications and Information Administration (NTIA).", "Administración Nacional de Telecomunicaciones e Información (NTIA).")}</b> {t("The BEAD program's definitions of served, underserved and unserved.", "Las definiciones de servida, subatendida y sin servicio del programa BEAD.")}</div>
     <div class="note"><b>{t("US Census Bureau.", "Negociado del Censo de EE. UU.")}</b> {t("2020 census blocks and the barrio outlines (TIGER/Line). US Government work.", "Los bloques censales de 2020 y los contornos de los barrios (TIGER/Line). Obra del Gobierno de EE. UU.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/broadband_series.json and data/broadband_barrio.json (broadband.py), rebuilt when the FCC publishes a new June release; data/barrios.geojson for the map.", "data/broadband_series.json y data/broadband_barrio.json (broadband.py), que se preparan de nuevo cuando la FCC publica una nueva publicación de junio; data/barrios.geojson para el mapa.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/broadband_series.json and data/broadband_barrio.json (broadband.py), rebuilt when the FCC publishes a new June release; data/barrios.geojson for the map.", "data/broadband_series.json y data/broadband_barrio.json (broadband.py), que se preparan de nuevo cuando la FCC publica los datos nuevos de junio; data/barrios.geojson para el mapa.")}</div>
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Broadband gaps, PR Data Observatory, FCC data as of June 30, {y1} (draft). Data: FCC Broadband Data Collection; US Census Bureau.", f"Foundation for Puerto Rico, Área de conocimiento: Dónde falta banda ancha, Observatorio de Datos de PR, datos de la FCC al 30 de junio de {y1} (borrador). Datos: FCC, Broadband Data Collection; Negociado del Censo de EE. UU.")}</div>
   </section>
 </main>
@@ -193,7 +193,7 @@ def build():
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/core/units.js?v=1"></script>
-<script src="js/broadband_page.js?v=2"></script>
+<script src="js/broadband_page.js?v=3"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

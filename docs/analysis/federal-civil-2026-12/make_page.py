@@ -147,7 +147,7 @@ def build():
         return "\n      ".join(out)
 
     head = (f'<thead><tr><th scope="col"></th><th scope="col" class="num">{y1}</th><th scope="col" class="num">{t(f"{d0} to {y1}", f"{d0} a {y1}")}</th>'
-            f'<th scope="col" class="num">{t(f"Share, {d0} to {y1}", f"Parte, {d0} a {y1}")}</th><th scope="col" class="num">{t(f"{y0} to {y1}", f"{y0} a {y1}")}</th></tr></thead>')
+            f'<th scope="col" class="num">{t(f"Share, {d0} to {y1}", f"Proporción, {d0} a {y1}")}</th><th scope="col" class="num">{t(f"{y0} to {y1}", f"{y0} a {y1}")}</th></tr></thead>')
     year_rows = "".join(f'<tr><th scope="row">{y}</th><td class="num">{n(v)}</td><td class="num">{n(f)}</td><td class="num">{n(v - f)}</td></tr>' for y, v, f in zip(years, filed, fore))
     g3_en = ", ".join(f"{g[1][0].lower()} ({pct(last10(g[0]), T10)})" for g in top3[:2]) + f" and {top3[2][1][0].lower()} ({pct(last10(top3[2][0]), T10)})"
     g3_es = ", ".join(f"{g[1][1].lower()} ({pct(last10(g[0]), T10)})" for g in top3[:2]) + f" y {top3[2][1][1].lower()} ({pct(last10(top3[2][0]), T10)})"

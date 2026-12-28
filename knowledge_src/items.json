@@ -30,7 +30,7 @@
       "id": "routes", "label": { "en": "Transit congestion", "es": "Congestión en las rutas" }, "icon": "commute", "page": "route-analysis.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Public transit route profile: crossings at high-volume intersections", "es": "Perfil de rutas de transporte colectivo: cruces por intersecciones de alto volumen vehicular" },
       "kind": "analysis", "domains": ["infrastructure.mobility", "population"], "audience": "public", "updated": "2026-10", "cite": "#sources",
-      "summary": { "en": "The bus routes of the ATI and of the municipal systems of the San Juan metro area and eastern Puerto Rico, compared: service, peak-hour crossings, connections and nearby residents.", "es": "Las rutas de autobús de la ATI y de los sistemas municipales del área metropolitana de San Juan y del este de Puerto Rico, comparadas: servicio, cruces en hora pico, conexiones y residentes cercanos." },
+      "summary": { "en": "The bus routes of the ATI and of the municipal systems of the San Juan metro area and eastern Puerto Rico, compared: service, peak-hour crossings, connections and nearby residents.", "es": "Las rutas de guagua de la ATI y de los sistemas municipales del área metropolitana de San Juan y del este de Puerto Rico, comparadas: servicio, cruces en hora pico, conexiones y residentes cercanos." },
       "datasets": ["route_compare", "transit_routes", "operators"], "related": ["tlinks"], "reviewer": []
     },
     {
@@ -93,7 +93,7 @@
       "id": "landslides", "label": { "en": "Hurricane María landslides", "es": "Deslizamientos del huracán María" }, "icon": "landslide", "page": "landslides-maria.html", "status": "published", "review": true, "ai": true,
       "title": { "en": "Hurricane María landslides", "es": "Deslizamientos del huracán María" },
       "kind": "analysis", "domains": ["hazards", "environment"], "audience": "public", "updated": "2026-12", "cite": "#sources",
-      "summary": { "en": "How many landslides Hurricane María caused per km² in each barrio, beside the slope, the rain, the river flow and the soil, with a model of how each one goes with them.", "es": "Cuántos deslizamientos causó el huracán María por km² en cada barrio, junto a la pendiente, la lluvia, el caudal y el suelo, con un modelo de cómo cada uno va con ellos." },
+      "summary": { "en": "How many landslides Hurricane María caused per km² in each barrio, beside the slope, the rain, the river flow and the soil, with a model of how each one goes with them.", "es": "Cuántos deslizamientos causó el huracán María por km² en cada barrio, junto a la pendiente, la lluvia, el caudal y el suelo, con un modelo de cómo cada uno se relaciona con ellos." },
       "datasets": ["landslides_maria", "landslide_barrio", "soils", "rain_gauges"], "related": ["urbanheat"], "reviewer": []
     },
     {
@@ -210,7 +210,7 @@
     },
     {
       "id": "reach", "label": { "en": "15 minutes from here", "es": "A 15 minutos de aquí" }, "icon": "timer", "page": "reach-15.html", "status": "published", "review": true, "ai": true,
-      "title": { "en": "How far you can go in 15 minutes by mode of transport", "es": "Hasta dónde puedes llegar en 15 minutos según el medio de transporte" },
+      "title": { "en": "How far you can go in 15 minutes by mode of transport", "es": "Hasta dónde se puede llegar en 15 minutos según el medio de transporte" },
       "kind": "analysis", "domains": ["infrastructure"], "audience": "public", "updated": "2026-12", "cite": "#sources",
       "summary": { "en": "From any point of the San Juan metro area, the streets reached in 15 minutes on a weekday at 5:00 p.m. walking, by public transit (the current ATI and municipal timetables), by e-scooter, by bicycle and by car. The bicycle, e-scooter and rush-hour speeds are estimates borrowed from Vienna.", "es": "Desde cualquier punto del área metropolitana de San Juan, las calles que se alcanzan en 15 minutos un día laborable a las 5:00 p. m. a pie, en transporte colectivo (los horarios vigentes de la ATI y de los municipios), en e-scooter, en bicicleta y en carro. Las velocidades de bicicleta, e-scooter y hora pico son estimados tomados de Viena." },
       "datasets": ["reach15", "roads"], "related": ["treach", "tlinks"], "reviewer": ["leadership"]

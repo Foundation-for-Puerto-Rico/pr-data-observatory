@@ -3,6 +3,7 @@ and in the last 12 months. Step C of the GeoAI sources plan (docs/geoai-sources-
 
     python fires.py             # build site/data/fires_series.json from cache/fires/ (downloads missing yearly files; the last 12 months need FIRMS_MAP_KEY)
     python fires.py --refresh   # download the newest yearly file again and, with FIRMS_MAP_KEY, the last 12 months
+    python fires.py --months    # write only site/data/fires_monthly.json, the same detections of the complete years by month (yearly files, no key)
     python fires.py --check     # rebuild from the cache and exit 1 when the published file is not what the cache gives (no network, nothing written)
 
 The source. NASA FIRMS (Fire Information for Resource Management System), active fire detections from the VIIRS instrument (375 m) on NOAA-20, one satellite
@@ -23,7 +24,7 @@ How it is made (docs/fires.md):
   - Checks that stop the build: each complete year between 50 and 2,000 detections in Puerto Rico, and more than half of all detections in the dry south and
     southwest (the municipios of SOUTH), where grass fires are known to burn most.
 A detection is a hot pixel, not a fire: one fire seen on two passes counts twice, and a small fire under the satellite's threshold, or under clouds, is not seen.
-Points are not published; the file holds counts by municipio.
+Points are not published; the files hold counts by municipio.
 """
 
 import csv
@@ -38,12 +39,14 @@ from pathlib import Path
 
 import requests
 
+import header
 import housing_series as hs
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / "cache" / "fires"
 OUT = hs.OUT
 OUT_SERIES = OUT / "fires_series.json"
+OUT_MONTHS = OUT / "fires_monthly.json"
 log = hs.log
 
 KEY_VAR = "FIRMS_MAP_KEY"
@@ -277,22 +280,56 @@ def compute(refresh=False, offline=False, today=None):
     return {"as_of": as_of, "years": ys, "geo": {"ids": mids + ["72"], "names": names + ["Puerto Rico"]}, "vars": vs, "sources": SOURCES, "notes": notes}
 
 
+def months(refresh=False, offline=False, today=None, B=None):
+    """The detections of fire_n by month, for the Simulations page: a count for each complete year, month and municipio that has any."""
+    import numpy as np
+    if B is None:
+        import conditions
+        B = conditions.Barrios()
+    yrs = complete_years(today or date.today(), refresh, offline)
+    if not yrs:
+        raise SystemExit("fires: no yearly FIRMS file for Puerto Rico (cache/fires/ is empty and FIRMS did not answer)")
+    at = {m: i for i, m in enumerate(B.mids)}
+    out = []
+    for y, rs in sorted(yrs.items()):
+        k = [r for r in rs if keep_archive(r)]
+        where = place(B, np.array([float(r["longitude"]) for r in k]), np.array([float(r["latitude"]) for r in k]))   # the whole year at once, as compute() does
+        c = Counter((int(r["acq_date"][5:7]), at[B.ids[i][:5]]) for r, i in zip(k, where) if i >= 0)
+        out += [[y, mo, m, n] for (mo, m), n in sorted(c.items())]
+    return {"as_of": str(max(yrs)), "source_ids": ["nasa_firms", "census_tiger"],
+            "what": "Satellite fire detections (NASA FIRMS, VIIRS 375 m on NOAA-20) by year, month and municipio: the detections of fire_n in fires_series.json. Rows not listed are zero",
+            "years": sorted(yrs), "geo": {"ids": B.mids, "names": B.names}, "columns": ["year", "month", "municipio", "detections"], "rows": out}
+
+
+def write_months(d):
+    OUT_MONTHS.write_text(json.dumps({"built": date.today().isoformat(), **d}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    log(f"wrote {OUT_MONTHS.name}: {len(d['rows'])} rows, {sum(r[3] for r in d['rows'])} detections, {OUT_MONTHS.stat().st_size / 1024:.1f} KB")
+
+
 def build(refresh=False, check=False):
     from datetime import date as _d
     series = compute(refresh, offline=check)
+    by_month = months(offline=True)   # compute() has just read the yearly files
     if check:
         old = json.loads(OUT_SERIES.read_text(encoding="utf-8")) if OUT_SERIES.exists() else None
         if old is None or {**old, "built": None} != {**json.loads(json.dumps(series, ensure_ascii=False)), "built": None}:
             print(f"{OUT_SERIES.name} is not what the cache gives: run python fires.py")
             return 1
-        print(f"{OUT_SERIES.name} matches the cache")
+        if not OUT_MONTHS.exists() or header.bare(json.loads(OUT_MONTHS.read_text(encoding="utf-8")))["rows"] != by_month["rows"]:
+            print(f"{OUT_MONTHS.name} is not what the cache gives: run python fires.py --months")
+            return 1
+        print(f"{OUT_SERIES.name} and {OUT_MONTHS.name} match the cache")
         return 0
     OUT_SERIES.write_text(json.dumps({"built": _d.today().isoformat(), **series}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log(f"wrote {OUT_SERIES.name}: {len(series['vars'])} variables, {OUT_SERIES.stat().st_size / 1024:.1f} KB")
+    write_months(by_month)
     return 0
 
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if "--months" in sys.argv:
+        write_months(months())
+        raise SystemExit(0)
     raise SystemExit(build("--refresh" in sys.argv, "--check" in sys.argv))
