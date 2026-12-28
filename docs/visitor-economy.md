@@ -54,8 +54,7 @@ airlines report them the same way every month.
 **How to cite.** The line under the headline figures (`#veCite`) names the model, the year chosen and if it is a projection, the day the model was read (`read`
 in the data file) and the public address, `https://observatory.foundationpr.org/visitor-economy.html`. Section 4 has two
 more: one for the region selected (`#vrCite`, the estimate by region) and one for the East study (`#veRegCite`), because the East has two sets of figures and a
-reader must know which one was used. Each has a button that copies it. They say "draft" while the Knowledge Area is in review:
-remove that word, there and in the Sources note, when the review ends.
+reader must know which one was used. Each has a button that copies it. They do not say "draft": the review of the page ended.
 
 ## The East has two sets of figures
 
