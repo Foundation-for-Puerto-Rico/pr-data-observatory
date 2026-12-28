@@ -48,7 +48,7 @@ function vsMenu() {
 }
 function vsLoad() {
   const js = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.head.append(s); });
-  return P.vsP || (P.vsP = Promise.all([I18N.load('regioncompare'), js('js/core/mapby.js?v=1'), js('js/profile_compare.js?v=2')]).then(() => { P.vsOk = true; }, e => { P.vsP = null; throw e; }));
+  return P.vsP || (P.vsP = Promise.all([I18N.load('regioncompare'), js('js/core/mapby.js?v=1'), js('js/profile_compare.js?v=3')]).then(() => { P.vsOk = true; }, e => { P.vsP = null; throw e; }));
 }
 /** Compares the page's region or district with `reg` (null: with none) and keeps it in the address (vs=). */
 function compareWith(reg) {

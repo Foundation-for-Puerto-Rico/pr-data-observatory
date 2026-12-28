@@ -84,3 +84,20 @@ test('the comparison is loaded on first use, with its Spanish, and stays in the 
   assert.match(js, /searchParams\.set\('vs', P\.vs\.id\)/);
   const mv = (f) => read(f).match(/core\/mapby\.js\?v=(\d+)/)[1]; assert.strictEqual(mv('site/js/profile.js'), mv('site/js/economy.js'), 'one version of core/mapby.js');
 });
+
+test('where they differ most: the difference over the standard deviation of the 78 municipios, largest first, no noise, no subject twice', () => {
+  for (const [a, b] of [['ersv', 'reg-capital'], ['reg-sol-norte', 'reg-cordillera'], ['rd-5', 'rd-6']]) {
+    const p = pair(a, b), rows = X.list().map(v => p.row(v.key)).filter(Boolean); rows.forEach(r => { r.dom = String(r.v.group).split(' · ')[0]; });
+    const t = C.top(X, rows); assert.strictEqual(t.length, 10, a);
+    t.forEach(({ r, z }, k) => {
+      const xs = X.calc(r.L, r.y).slice(0, 78).filter(x => x != null), m = xs.reduce((s, x) => s + x, 0) / xs.length;
+      near(z, Math.abs(r.d) / Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / xs.length), r.v.key); assert.ok(xs.length >= 39, r.v.key);
+      if (k) assert.ok(z <= t[k - 1].z, 'largest first');
+      assert.ok(r.m == null || Math.abs(r.d) > r.m); if (r.v.type === 'count') assert.ok(Math.max(...r.r.map(x => x.value)) >= C.FEW, r.v.key);
+      assert.ok(!r.v.noIsland && !r.v.noShare, r.v.key);
+    });
+    const topics = t.map(x => String(x.r.v.group).split(' · ')[1] || x.r.v.group); assert.strictEqual(new Set(topics).size, topics.length);
+    for (const d of new Set(t.map(x => x.r.dom))) assert.ok(t.filter(x => x.r.dom === d).length <= 2, d);
+    assert.deepStrictEqual(C.top(X, rows.slice().reverse()).map(x => x.z), t.map(x => x.z), 'the order of the datasets does not matter');
+  }
+});
