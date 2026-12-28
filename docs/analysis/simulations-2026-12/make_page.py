@@ -58,11 +58,24 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("road in the flood area, closed", "carretera en el área inundable, cerrada"),
     ("{own} of the residents with no open road live on a street that floods. The other {dry} live on a dry street, but every road from it to a hospital floods somewhere.",
      "{own} de los residentes sin una carretera abierta viven en una calle que se inunda. Los otros {dry} viven en una calle seca, pero toda ruta a un hospital se inunda en algún punto."),
+    # site/js/fires_page.js
+    ("All years, {a} to {b}", "Todos los años, {a} a {b}"), ("Month", "Mes"), ("Detections in the month", "Detecciones en el mes"), ("no detections", "sin detecciones"),
+    ("{month} {year}", "{month} de {year}"), ("{month}, {a} to {b} together", "{month}, {a} a {b} en conjunto"), ("detections in Puerto Rico", "detecciones en Puerto Rico"),
+    ("of the detections of {year}", "de las detecciones de {year}"), ("of the detections of all the years", "de las detecciones de todos los años"),
+    ("of 78 municipios had at least one", "de 78 municipios tuvieron al menos una"),
+    ("Map of satellite fire detections by municipio: {period}", "Mapa de las detecciones de fuegos por satélite por municipio: {period}"),
+    ("No detections in this month.", "No hubo detecciones en este mes."),
+    ("The {n} municipios with the most detections: {period}", "Los {n} municipios con más detecciones: {period}"), ("Municipios with detections: {period}", "Municipios con detecciones: {period}"),
+    ("Detections", "Detecciones"),
+    ("Satellite fire detections in Puerto Rico by month, {year}", "Detecciones de fuegos por satélite en Puerto Rico por mes, {year}"),
+    ("Satellite fire detections in Puerto Rico by month, {a} to {b} together", "Detecciones de fuegos por satélite en Puerto Rico por mes, {a} a {b} en conjunto"),
+    ("January to April had {p}% of the detections ({a} of {b}).", "De enero a abril hubo el {p}% de las detecciones ({a} de {b})."),
     ("Bridge", "Puente"), ("Most affected barrio", "Barrio más afectado"),
     ("Bridges that are the only way out for the most residents", "Puentes que son la única salida para más residentes"),
     ("Bridges whose closure lengthens the drive of the most residents by {n} minutes or more", "Puentes cuyo cierre alarga {n} minutos o más el viaje de más residentes"),
 ]
 JS_PLURAL = [   # Tn(n, one, other): the Spanish entry is [one, other]
+    ("{place}: {n} detection", "{place}: {n} detections", "{place}: {n} detección", "{place}: {n} detecciones"),
     ("Category {c}: {n} municipio with residents in the surge area. Select it to see it on the map.",
      "Category {c}: {n} municipios with residents in the surge area. Select one to see it on the map.",
      "Categoría {c}: {n} municipio con residentes en el área de marejada. Selecciónelo para verlo en el mapa.",
@@ -105,7 +118,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
-<link rel="stylesheet" href="css/simulations.css?v=2">
+<link rel="stylesheet" href="css/simulations.css?v=3">
 <link rel="stylesheet" href="css/ws.css?v=9">
 <script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
 </head>
@@ -129,7 +142,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -212,6 +225,30 @@ def build():
     </ol>
   </section>
 
+  <section class="block" id="fires">
+    <h2><span class="ms-icon" aria-hidden="true">calendar_month</span>{t("3 · Satellite fire detections, month by month", "3 · Detecciones de fuegos por satélite, mes a mes")}</h2>
+    <p class="su-label">{t("Real records, not a simulation", "Registros reales, no es una simulación")}</p>
+    <p class="pm-p">{t("Vegetation fires have a season in Puerto Rico. Select Play to see it go from January to December.", "Los fuegos de vegetación tienen una temporada en Puerto Rico. Seleccione Reproducir para verla de enero a diciembre.")}</p>
+    <p class="pm-p fi-year"><label for="fiYear">{t("Years", "Años")}</label> <select id="fiYear" data-t="skip"></select></p>
+    <div id="fiPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="fiMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="fiLegend" data-t="skip"></p>
+        <p class="pm-small" id="fiStatus" role="status" data-t="skip" hidden></p>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="fiNow" data-t="skip"></p>
+        <div class="su-figs" id="fiFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>{t("How to read it.", "Cómo leerlo.")}</b> {t("A detection is a square of about 375 m where a satellite saw heat as it passed, not a fire. A large fire counts several times. A small one, or one under clouds, may not appear. The map colors the whole municipio, not the place that burned.", "Una detección es un cuadro de unos 375 m donde un satélite vio calor al pasar, no un fuego. Un fuego grande cuenta varias veces. Uno pequeño, o uno bajo nubes, puede no aparecer. El mapa colorea el municipio completo, no el lugar que se quemó.")}</div>
+    <div class="card pm-chart" id="fiChart" data-t="skip"></div>
+    <p class="pm-p" id="fiRead" data-t="skip"></p>
+    <div class="card pm-tablebox" id="fiTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Municipios with fire detections", "Municipios con detecciones de fuegos")}"></div>
+    <p class="pm-small">{t("Why there is no fire spread simulation: we tested a model on seven real fires in the region, and it was not accurate enough to publish.", "Por qué no hay una simulación de cómo se propaga un fuego: probamos un modelo con siete fuegos reales de la región y no fue lo bastante preciso para publicarlo.")}</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Whose model it is.", "De quién es el modelo.")}</b> {t("The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.", "El Centro Nacional de Huracanes corrió su modelo de marejada SLOSH con muchos huracanes simulados de cada categoría, con distintas direcciones, velocidades y puntos de entrada. Para cada lugar guardó el agua más alta. El Observatorio no corrió ni cambió el modelo.")}</div>
@@ -219,6 +256,7 @@ def build():
     <div class="note"><b>{t("Residents and homes.", "Residentes y viviendas.")}</b> {t("They come from the 2020 Census. Each census block counts whole, by one point inside it, so the figures for a small area are approximate.", "Vienen del Censo 2020. Cada bloque censal cuenta completo, según un punto en su interior, así que las cifras de un área pequeña son aproximadas.")}</div>
     <div class="note"><b>{t("What it leaves out.", "Lo que no incluye.")}</b> {t("Rain and river floods, waves breaking on the shore as they happen in a real storm, erosion, a higher sea in the future, and new construction. A hurricane's category measures only its wind: its size, speed and path also change the surge. Water can go beyond the area shown.", "La lluvia y las crecidas de los ríos, el golpe de las olas en la costa como ocurre en una tormenta real, la erosión, un mar más alto en el futuro y las construcciones nuevas. La categoría de un huracán mide solo su viento: su tamaño, velocidad y trayectoria también cambian la marejada. El agua puede pasar del área que se muestra.")}</div>
     <div class="note"><b>{t("Road closures.", "Cierre de carreteras.")}</b> {t(f"This model is the Observatory's own estimate, and no specialist has reviewed it yet. It places each 2020 census block on its nearest road and finds its fastest drive to any of {n_hosp} hospitals in OpenStreetMap, before and after the closure, at a planning speed for each type of road. It leaves out traffic, road conditions, landslides and one-way rules. It does not check that a hospital is open or has an emergency room. OpenStreetMap may lack a road or show one that is not passable. Vieques and Culebra are left out, because no road joins them to a hospital.", f"Este modelo es un estimado del propio Observatorio y ningún especialista lo ha revisado todavía. Ubica cada bloque censal de 2020 en su carretera más cercana y busca su viaje más rápido a cualquiera de {n_hosp} hospitales de OpenStreetMap, antes y después del cierre, con una velocidad de planificación para cada tipo de carretera. No incluye el tránsito, el estado de las carreteras, los derrumbes ni las vías de una sola dirección. No verifica que un hospital esté abierto ni que tenga sala de emergencias. A OpenStreetMap le puede faltar una carretera, o puede mostrar una que no es transitable. Vieques y Culebra no se incluyen, porque ninguna carretera las une a un hospital.")}</div>
+    <div class="note"><b>{t("Fire detections.", "Detecciones de fuegos.")}</b> {t("We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.", "Contamos las detecciones de un solo satélite, NOAA-20, que NASA marca como probables fuegos de vegetación con confianza nominal o alta, solo en años completos. Cada una va al municipio donde está su centro. No publicamos los puntos, porque una detección puede incluir una casa.")}</div>
     <div class="note"><b>{t("Not for one house.", "No es para una casa en particular.")}</b> {t("A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.", "Un bloque es más grande que un solar, y los mapas son de 2018. Sirven para comparar áreas, no para evaluar una propiedad.")}</div>
   </section>
 
@@ -229,8 +267,9 @@ def build():
     <div class="note"><b>{t("Roads and hospitals.", "Carreteras y hospitales.")}</b> {t("OpenStreetMap contributors, Open Database License (ODbL) 1.0.", "Colaboradores de OpenStreetMap, licencia Open Database License (ODbL) 1.0.")}</div>
     <div class="note"><b>{t("Bridges.", "Puentes.")}</b> {t("Federal Highway Administration, National Bridge Inventory, 2025. US Government work.", "Administración Federal de Carreteras, Inventario Nacional de Puentes, 2025. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Flood area.", "Área inundable.")}</b> {t("FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.", "FEMA, National Flood Hazard Layer, área con 1% de probabilidad anual de inundación. Obra del Gobierno de los Estados Unidos.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) and data/roads.bin (roads.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py) y data/roads.bin (roads.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA.")}</div>
+    <div class="note"><b>{t("Fires.", "Fuegos.")}</b> {t("NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.", "NASA FIRMS, detecciones de fuegos activos VIIRS de 375 m, NOAA-20, 2019 a 2025. Datos abiertos.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) and data/fires_monthly.json (fires.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) y data/fires_monthly.json (fires.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
@@ -240,10 +279,11 @@ def build():
 <script src="js/core/text.js?v={ver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={ver("js/core/charts.js")}"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=2"></script>
+<script src="js/simulations_page.js?v=3"></script>
 <script src="js/roads.js?v={roads_v}"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
+<script src="js/fires_page.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
@@ -256,7 +296,7 @@ def build():
         ES.pop(lead, None)
         ES.pop(body, None)
     (ROOT / "site" / "simulations.html").write_text(page, encoding="utf-8", newline="\n")
-    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
     es.update(ES)
     for one, other, es_one, es_other in JS_PLURAL:
         es[one] = [es_one, es_other]
