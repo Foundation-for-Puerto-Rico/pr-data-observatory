@@ -8,6 +8,7 @@
      5 the jobs the spending supports,
      8 the contribution to GDP and GNI, only when the data file carries it (the model team holds it back).
    Sections 6 (arriving by air) and 7 (places to stay) are js/visitor_places.js.
+   The cards and tables follow the model's report "VE Output" in Microsoft Fabric: its card colors, titles, columns and row order.
    Every figure is the model's: the page adds only shares and the projection the model defines. It shows no change from one year to the next:
    in 2026 the model began to use observed hotel prices and better ranges of spending, so a difference between two years is not only a rise or a fall. */
 (function (root) {
@@ -17,13 +18,12 @@
   const nf = (v, d = 0) => Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const CAT = { HOTEL_END: 'Hotels and endorsed lodging', HOTEL_NEND: 'Non-endorsed lodging', STR: 'Short-term rentals', VFR: 'With family or friends', CRUISE: 'Cruise passengers in transit', DAY: 'Day visitors', TOTAL: 'Total' };
   const COLOR = { HOTEL_END: 1, HOTEL_NEND: 2, STR: 3, VFR: 4, CRUISE: 5, DAY: 5 };   // a colour follows the lodging type, on every chart
-  const METRIC = [
-    ['Visitors and nights', [['unique_visitors', 'Visitors (non-residents)', 'n'], ['lodging_demand_nights', 'Lodging nights', 'n'], ['total_unique_visitor_nights', 'Visitor nights', 'n']]],
-    ['Prices and spending per day', [['adr', 'Average daily rate', '$2'], ['addon_fee_pct', 'Fees and room taxes, as a share of the rate', '%'], ['adr_adjusted', 'Rate with fees and taxes', '$2'],
-      ['lodging_daily_spend', 'Spending on lodging, per visitor per day', '$2'], ['non_lodging_daily_spend', 'Other spending, per visitor per day', '$2'], ['total_daily_spend', 'Total spending, per visitor per day', '$2']]],
-    ['Spending in the year', [['visitor_spend_total', 'Visitor spending', '$']]],
-  ];
-  const ADDS = { unique_visitors: 1, lodging_demand_nights: 1, total_unique_visitor_nights: 1, visitor_spend_total: 1 };   // rows whose cells add to the total: they get a bar
+  /* the report's table "Visitor Spend Model": its rows in its order, with its words and formats, and its column names */
+  const METRIC = [['Visitor Spend Model', [['lodging_demand_nights', 'Lodging Nights Sold / Demand', 'n'], ['unique_visitors', 'Number of Unique Non-Resident Visitors', 'n'],
+    ['total_unique_visitor_nights', 'Total Unique Visitor Nights', 'n'], ['adr', 'ADR (Average Daily Rate)', '$2'], ['addon_fee_pct', 'Add-on Fees & Room Taxes (% of ADR)', '%'],
+    ['adr_adjusted', 'ADR Adjusted for Fees & Taxes', '$2'], ['lodging_daily_spend', 'Visitor Spend - Lodging Daily', '$2'], ['non_lodging_daily_spend', 'Visitor Spend - Non-Lodging Daily', '$2'],
+    ['total_daily_spend', 'Total Avg Visitor Spend Daily', '$2'], ['visitor_spend_total', 'Visitor Spend Total', '$']]]];
+  const FAB_CAT = { HOTEL_END: 'Hotels and other PRTC Endorsed Properties', HOTEL_NEND: 'Non-Endorsed Lodging Properties', STR: 'Short Term Rentals', VFR: 'Visiting Friends and Relatives (VFR)', CRUISE: 'Cruise Ship Stopover Tourism', DAY: 'Day Visitors', TOTAL: 'Total' };
 
   /** 7816819723 -> "$7.82 B", 410543631 -> "$411 M", 5655095 (no sign) -> "5.66 M". In Spanish, money is in millions, spelled out ("$7,817 millones"): "B" would be read as "billones", a million millions. */
   function compact(v, money) {
@@ -84,7 +84,20 @@
   if (!doc || !$('#veTiles')) return;
 
   let D, S = { year: null, gv: 0.04, gs: 0.05 };
-  const fmtBy = (kind, v) => v == null ? '—' : kind === 'n' ? nf(v) : kind === '%' ? pct(v) : kind === '$2' ? '$' + nf(v, 2) : '$' + nf(v);
+  const fmtBy = (kind, v) => v == null ? '—' : kind === 'n' ? nf(v) : kind === '%' ? pct(v, 2) : kind === '$2' ? '$' + nf(v, 2) : '$' + nf(v);
+  const es = () => loc() === 'es-PR';
+  /** The report's money: "$1,951M" and "$17.3B"; in Spanish, millions spelled out ("$1,951 millones"), since "B" would be read as "billones". */
+  const mM = (v) => v == null ? '—' : '$' + nf(v / 1e6) + (es() ? ' millones' : 'M');
+  const mB = (v) => v == null ? '—' : es() ? mM(v) : '$' + nf(v / 1e9, 1) + 'B';
+  const two = (a, f) => a == null ? '—' : Array.isArray(a) ? f(a[0]) + ' - ' + f(a[1]) : f(a);
+  /** A card of the report: the value, its label under it, and the report's color as a bar on the left. */
+  const card = (label, value, color, sub) => `<div class="card fb-card" style="--fb:${color}"><span class="v">${value}</span><span class="k">${esc(label)}</span>${sub ? `<span class="d">${esc(sub)}</span>` : ''}</div>`;
+  /** A table of the report under its title band. head: the column names, the first one a row header; rows: arrays of cells, the first a row header. */
+  function fbTable(title, head, rows, caption, cls) {
+    const th = (h, i) => `<th scope="col"${i ? ' class="num"' : ''}>${esc(h)}</th>`;
+    return `<div class="fb-tbl${cls ? ' ' + cls : ''}"><div class="fb-band">${esc(title)}</div><div class="pm-tablebox"><table class="pm-table fb-t"><caption class="sr-only">${esc(caption || title)}</caption><thead><tr>${head.map(th).join('')}</tr></thead><tbody>${
+      rows.map(r => `<tr${r.tot ? ' class="tot"' : ''}><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td class="num">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }
   const kindOf = (cube, y) => cube.kind[y] === 'projected';
   const badge = (on) => on ? `<span class="ve-badge">${esc(T('projection'))}</span>` : '';
   /* for js/visitor_regions.js: the charts it shares with sections 2 and 4, and the year chosen (it also hears the event 've:year') */
@@ -136,25 +149,18 @@
   /* the citation of the East study links to it: go there again once the sections above it are drawn */
   function openEast() { if (root.location.hash === '#east') $('#east').scrollIntoView(); }
 
-  /* ---- headline tiles ---- */
-  function spark(series, mark) {
-    const W = 200, H = 34, vs = series.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
-    const x = (k) => 4 + (W - 8) * k / (series.length - 1), y = (v) => 4 + (H - 8) * (1 - (v - lo) / ((hi - lo) || 1));
-    const k = series.findIndex(p => p[0] === mark);
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline class="sp" points="${series.map((p, i) => x(i).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ')}"/>${k < 0 ? '' : `<circle class="sp-now" cx="${x(k).toFixed(1)}" cy="${y(series[k][1]).toFixed(1)}" r="3.5"/>`}</svg>`;
-  }
+  /* ---- headline: the cards of the report's page "VE Annual" ---- */
   function tile(label, value, extra) {
     return `<div class="card ve-tile"><span class="k">${esc(label)}</span><span class="v">${value}</span>${extra || ''}</div>`;
   }
   function renderTiles() {
-    const A = D.annual, y = S.year, v = A.values[y], tot = (o, m) => (o[m] || {}).TOTAL;
-    const all = D.trend.actual.concat([D.trend.base]), upTo = all.filter(r => r[0] <= +y);
+    const A = D.annual, y = S.year, v = A.values[y], tot = (o, m) => (o[m] || {}).TOTAL, nights = tot(v, 'lodging_demand_nights');
     $('#veTilesTitle').innerHTML = esc(T('Puerto Rico, {y}', { y })) + badge(kindOf(A, y));
     $('#veTiles').innerHTML =
-      tile(T('Visitor spending'), compact(tot(v, 'visitor_spend_total'), true), spark(upTo.map(r => [r[0], r[2]]), +y)) +
-      tile(T('Overnight visitors (non-residents)'), compact(tot(v, 'unique_visitors')), spark(upTo.map(r => [r[0], r[1]]), +y)) +
-      tile(T('Visitor nights'), compact(tot(v, 'total_unique_visitor_nights'))) +
-      tile(T('Spending per overnight visitor per day'), '$' + nf(daily(A, y)));
+      card(T('Avg Daily Visitor Spend'), '$' + nf(daily(A, y), 2), '#118DFF') +
+      card(T('Total Visitor Spend'), '$' + nf(tot(v, 'visitor_spend_total')), '#E66C37') +
+      card(T('Total Lodging Demand'), nights == null ? esc(T('not available')) : nf(nights), '#12239E');
+    $('#veMatrix').innerHTML = matrix(A, y, T('Visitor Spend Model, Puerto Rico, {y}', { y }));
     const s = shares(A, y, 'visitor_spend_total');
     $('#veNow').textContent = T('In {y}, {n} overnight visitors, with cruise passengers, spent {s} in Puerto Rico. The group that spent the most: {c}, with {a} of every 100 dollars.',
       { y, n: compact(tot(v, 'unique_visitors')), s: compact(tot(v, 'visitor_spend_total'), true), a: nf(s[0][2] * 100), c: T(CAT[s[0][0]]).toLowerCase() }) + (kindOf(A, y) ? ' ' + T('The year is a projection: part of it is measured and the rest is estimated.') : '');
@@ -213,21 +219,11 @@
     return `<div class="ve-rows">${rows.map(([c, l, o, t]) => `<span class="n">${esc(T(CAT[c]))}</span><span class="t" data-tip="${esc(`<b>${T(CAT[c])}</b><span>${T('Lodging')}<i>$${nf(l)}</i></span><span>${T('Everything else')}<i>$${nf(o)}</i></span>`)}">${l ? `<i class="ve-c${COLOR[c]}" style="width:${(l / top * 100).toFixed(1)}%"></i>` : ''}<i class="ve-c${COLOR[c]} lt" style="width:${(o / top * 100).toFixed(1)}%"></i></span><span class="x">$${nf(t)}</span>`).join('')}</div>
       <p class="ve-key"><span class="ve-ci"><i></i>${esc(T('Lodging'))}</span><span class="ve-ci"><i class="lt"></i>${esc(T('Everything else'))}</span></p>`;
   }
-  function matrix(cube, year, caption) {
+  /** The report's table "Visitor Spend Model" for one cube and year: its rows, in its order, by lodging type. green: the East's band color. */
+  function matrix(cube, year, caption, green) {
     const cats = cube.categories, v = cube.values[year] || {};
-    const head = `<tr><th scope="col">${esc(T('Figure'))}</th>${cats.map(c => `<th scope="col" class="num${c === 'TOTAL' ? ' tot' : ' ve-c' + COLOR[c]}">${c === 'TOTAL' ? '' : '<i></i>'}${esc(T(CAT[c]))}</th>`).join('')}</tr>`;
-    const body = METRIC.map(([g, ms]) => {
-      const rows = ms.filter(([m]) => v[m]).map(([m, label, kind]) => {
-        const r = v[m], top = Math.max(...cats.filter(c => c !== 'TOTAL' && r[c] != null).map(c => r[c]));
-        return `<tr><th scope="row">${esc(T(label))}</th>${cats.map(c => {
-          const x = r[c];
-          if (x == null) return `<td class="num na${c === 'TOTAL' ? ' tot' : ''}">—</td>`;
-          return `<td class="num${c === 'TOTAL' ? ' tot' : ' ve-c' + COLOR[c]}">${fmtBy(kind, x)}${ADDS[m] && c !== 'TOTAL' ? `<span class="cb" aria-hidden="true"><i style="width:${(x / top * 100).toFixed(1)}%"></i></span>` : ''}</td>`;
-        }).join('')}</tr>`;
-      }).join('');
-      return rows ? `<tr class="grp"><th scope="rowgroup" colspan="${cats.length + 1}">${esc(T(g))}</th></tr>` + rows : '';
-    }).join('');
-    return `<table class="pm-table ve-matrix"><caption class="sr-only">${esc(caption)}</caption><thead>${head}</thead><tbody>${body}</tbody></table>`;
+    return fbTable(T('Visitor Spend Model'), [' '].concat(cats.map(c => T(FAB_CAT[c]))),
+      METRIC[0][1].filter(([m]) => v[m]).map(([m, label, kind]) => [esc(T(label))].concat(cats.map(c => fmtBy(kind, v[m][c])))), caption, 'fb-pivot' + (green ? ' fb-east' : ''));
   }
   function renderStay() {
     const A = D.annual, y = S.year;
@@ -235,7 +231,6 @@
     $('#veSplit').innerHTML = split(A, y, 'visitor_spend_total', true);
     $('#veSplitV').innerHTML = split(A, y, 'unique_visitors', false, NO_NIGHTS);
     $('#veDaily').innerHTML = dailyRows(A, y);
-    $('#veMatrix').innerHTML = matrix(A, y, T('The model by lodging type, Puerto Rico, {y}', { y }));
   }
 
   /* ---- 3 what one visitor spends on in a day ---- */
@@ -255,41 +250,36 @@
   /* ---- 4 the East region ---- */
   function renderRegion() {
     const Rg = D.region, A = D.annual, y = S.year, v = Rg.values[y] || {}, tot = (o, m) => (o[m] || {}).TOTAL;
-    const island = (A.values[y].visitor_spend_total || {}).TOTAL, share = tot(v, 'visitor_spend_total') / island, day = (m) => (v[m] || {}).DAY || 0, sub = (x) => `<span class="d">${esc(x)}</span>`;
+    const island = (A.values[y].visitor_spend_total || {}).TOTAL, share = tot(v, 'visitor_spend_total') / island, day = (m) => (v[m] || {}).DAY || 0;
     $('#veRegTitle').innerHTML = esc(T('East region, {y}', { y })) + ` <span class="vr-chip m">${esc(T('Official figures'))}</span>` + badge(kindOf(Rg, y));
-    $('#veRegTiles').innerHTML =
-      tile(T('Visitor spending in the East'), compact(tot(v, 'visitor_spend_total'), true)) +
-      tile(T('Share of the island\'s visitor spending'), pct(share), sub(T('{v} without day visitors', { v: pct((tot(v, 'visitor_spend_total') - day('visitor_spend_total')) / island) }))) +
-      tile(T('Visitors, with day visitors'), compact(tot(v, 'unique_visitors')), sub(T('{a} stay overnight and {b} come for the day', { a: compact(tot(v, 'unique_visitors') - day('unique_visitors')), b: compact(day('unique_visitors')) }))) +
-      tile(T('Lodging nights'), compact(tot(v, 'lodging_demand_nights')));
+    $('#veRegTiles').innerHTML =   /* the cards of the report's page "VE Annual East Region" */
+      card(T('Avg Daily Visitor Spend'), '$' + nf(tot(v, 'total_daily_spend'), 2), '#E044A7') +
+      card(T('Total Visitor Spend'), '$' + nf(tot(v, 'visitor_spend_total')), '#E66C37') +
+      card(T('Total Lodging Demand'), nf(tot(v, 'lodging_demand_nights')), '#12239E') +
+      card(T('East share of island spend'), pct(share), '#118DFF', T('{v} without day visitors', { v: pct((tot(v, 'visitor_spend_total') - day('visitor_spend_total')) / island) }));
     $('#veRegSplit').innerHTML = split(Rg, y, 'visitor_spend_total', true);
     const es = v.visitor_spend_total || {}, is = A.values[y].visitor_spend_total, rows = Rg.categories.filter(c => c !== 'TOTAL' && es[c] != null && is[c] != null).map(c => [c, es[c] / is[c]]).sort((a, b) => b[1] - a[1]), top = Math.max(...rows.map(r => r[1]));
     $('#veRegShare').innerHTML = `<div class="ve-rows">${rows.map(([c, s]) => `<span class="n">${esc(T(CAT[c]))}</span><span class="t" data-tip="${esc(`<b>${T(CAT[c])}</b><span>${T('East')}<i>${compact(es[c], true)}</i></span><span>${T('Puerto Rico')}<i>${compact(is[c], true)}</i></span>`)}"><i class="ve-c${COLOR[c]}" style="width:${(s / top * 100).toFixed(1)}%"></i></span><span class="x">${pct(s)}</span>`).join('')}</div>`;
-    $('#veRegMatrix').innerHTML = matrix(Rg, y, T('The model by lodging type, East region, {y}', { y }));
+    $('#veRegMatrix').innerHTML = matrix(Rg, y, T('Visitor Spend Model, East region, {y}', { y }), true);
   }
 
-  /* ---- 5 jobs ---- */
+  /* ---- 5 jobs: the report's page "Job Impact" ---- */
   function renderJobs() {
     const J = D.jobs, s = J.summary, yr = D.annual.years[D.annual.years.length - 1], k = 1;
     $('#veJobsTitle').innerHTML = esc(T('Jobs supported, {y}', { y: yr })) + badge(true);
     $('#veJobTiles').innerHTML =
-      tile(T('Workers supported, in all'), nf(s.total[k])) + tile(T('By visitor spending'), nf(s.visitor[k])) +
-      `<div class="card ve-tile"><span class="k">${esc(T('By residents\' spending'))}</span><span class="v">${nf(s.local[k])}</span><span class="d">${esc(T('earlier estimate (2024), under review'))}</span></div>` +
-      tile(T('Workers for each $1 billion visitors spend'), nf(s.per_billion[k]));
-    const cats = J.categories.slice().sort((a, b) => b.jobs[k] - a.jobs[k]), tj = cats.reduce((a, c) => a + c.jobs[k], 0), ts = cats.reduce((a, c) => a + c.spend[k], 0), top = Math.max(...cats.map(c => Math.max(c.jobs[k] / tj, c.spend[k] / ts)));
-    const hb = (sh, cls, tip) => `<span class="hb" data-tip="${esc(tip)}"><span><i class="${cls}" style="width:${(sh / top * 100).toFixed(1)}%"></i></span><b>${pct(sh, 0)}</b></span>`;
-    $('#veJobs').innerHTML = `<table class="pm-table ve-jobs"><caption class="sr-only">${esc(T('Workers supported by visitor spending, by what visitors spend on, {y}', { y: yr }))}</caption>
-      <thead><tr><th scope="col">${esc(T('What visitors spend on'))}</th><th scope="col" class="num">${esc(T('Workers'))}</th><th scope="col">${esc(T('Share of the workers'))}</th><th scope="col" class="num">${esc(T('Spending'))}</th><th scope="col">${esc(T('Share of the spending'))}</th><th scope="col" class="num">${esc(T('Of each dollar, paid to workers'))}</th><th scope="col" class="num">${esc(T('Sales for each worker'))}</th></tr></thead><tbody>${
-      cats.map(c => `<tr><th scope="row">${esc(T(c.name))}<small>${esc(T(c.industries))}</small></th><td class="num"><b>${nf(c.jobs[k])}</b></td><td class="barc">${hb(c.jobs[k] / tj, 've-ci', `<b>${T(c.name)}</b><span>${T('Workers')}<i>${nf(c.jobs[k])}</i></span>`)}</td>
-        <td class="num">${compact(c.spend[k], true)}</td><td class="barc">${hb(c.spend[k] / ts, 've-cs', `<b>${T(c.name)}</b><span>${T('Spending')}<i>${compact(c.spend[k], true)}</i></span>`)}</td><td class="num">${pct(c.labor_share)}</td><td class="num">$${nf(c.sales_per_worker)}</td></tr>`).join('')}</tbody></table>`;
-    const types = [...new Set(J.multipliers.map(m => m.type))], W = 720, L = 290, R = 50, rowH = 46, H = 34 + rowH * types.length + 26, ax = niceTop(Math.max(...J.multipliers.map(m => m.jobs))), x = (v) => L + (W - L - R) * v / ax.top;
-    const lab = { 'Type I': 'With the suppliers of those businesses', 'Type SAM': 'With suppliers and what workers spend' };
-    let tk = ''; for (let t = 0; t <= ax.top + 1; t += ax.step) tk += `<line class="grid" stroke="var(--ws-n-line2)" x1="${x(t)}" x2="${x(t)}" y1="24" y2="${H - 24}"/><text class="tick" x="${x(t)}" y="${H - 8}" text-anchor="middle">${t ? compact(t) : '0'}</text>`;
-    $('#veMult').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T('Workers supported when the suppliers and the spending of workers are counted: low, central and high estimates'))}">${tk}
-      <line class="ref" x1="${x(s.total[k])}" x2="${x(s.total[k])}" y1="14" y2="${H - 24}"/><text class="tick" x="${x(s.total[k])}" y="11" text-anchor="middle">${esc(T('Direct: {n}', { n: nf(s.total[k]) }))}</text>
-      ${types.map((t, i) => { const m = J.multipliers.filter(q => q.type === t), g = (c) => m.find(q => q.case === c) || m[0], lo = g('Low'), mid = g('Central'), hi = g('High'), yy = 34 + rowH * i + rowH / 2;
-        return `<text class="lab" x="${L - 12}" y="${yy + 4}" text-anchor="end">${esc(T(lab[t] || t))}</text><line class="rl" x1="${x(lo.jobs)}" x2="${x(hi.jobs)}" y1="${yy}" y2="${yy}"/><circle class="rd" cx="${x(mid.jobs)}" cy="${yy}" r="7" tabindex="0" data-tip="${esc(`<b>${T(lab[t] || t)}</b><span>${T('Low')}<i>${nf(lo.jobs)}</i></span><span>${T('Central')}<i>${nf(mid.jobs)}</i></span><span>${T('High')}<i>${nf(hi.jobs)}</i></span>`)}"/><text class="val" x="${x(mid.jobs)}" y="${yy - 12}" text-anchor="middle">${nf(mid.jobs)}</text>`; }).join('')}</svg>`;
-    $('#veMultTable').innerHTML = `<table class="pm-table"><caption class="sr-only">${esc(T('Workers supported with suppliers and workers\' spending counted'))}</caption><thead><tr><th scope="col">${esc(T('What is counted'))}</th><th scope="col">${esc(T('Estimate'))}</th><th scope="col" class="num">${esc(T('Multiplier'))}</th><th scope="col" class="num">${esc(T('Workers'))}</th></tr></thead><tbody>${J.multipliers.map(m => `<tr><th scope="row">${esc(T(lab[m.type] || m.type))}</th><td>${esc(T(m.case))}</td><td class="num">${nf(m.x, 2)}</td><td class="num">${nf(m.jobs)}</td></tr>`).join('')}</tbody></table>`;
+      card(T('Total Job Impact {y}', { y: yr }), nf(s.total[k]), '#E66C37') + card(T('Jobs from Direct Visitor Spend'), nf(s.visitor[k]), '#118DFF') +
+      card(T('Jobs from Local Spending'), nf(s.local[k]), '#12239E', T('earlier estimate (2024), under review')) + card(T('VE Jobs per $1B of Spend'), nf(s.per_billion[k]), '#D9B300');
+    $('#veJobs').innerHTML = fbTable(T('Jobs by Spend Category'),
+      [T('Spend category'), T('Main Industries (Census)'), T('Labor Share of Spend (measured)'), T('Sales per Worker'), T('Spend {y}', { y: yr }), T('Jobs {y}', { y: yr }), T('Share of jobs {y}', { y: yr })],
+      J.categories.map(c => [esc(T(c.name)), `<span class="fb-txt">${esc(T(c.industries))}</span>`, pct(c.labor_share), '$' + nf(c.sales_per_worker), mM(c.spend[k]), nf(c.jobs[k]), pct(c.jobs[k] / s.visitor[k])])
+        .concat([Object.assign([esc(T('Visitor economy total')), '', '', '', mM(s.spend[k]), nf(s.visitor[k]), pct(1)], { tot: 1 })]),
+      T('Jobs by spend category, {y}', { y: yr }));
+    $('#veMult').innerHTML = fbTable(T('Indirect and Induced Jobs {y}', { y: yr }), [T('Type'), T('Case'), T('Multiplier'), T('Total Jobs')],
+      J.multipliers.map(m => [esc(T(m.type)), esc(T(m.case)), nf(m.x, 2) + 'x', nf(m.jobs)]));
+    $('#veCensus').innerHTML = J.census ? fbTable(T('Census Data Used (Puerto Rico, 2022 Economic Census)'),
+      [T('Industry'), T('Labor share of sales'), T('Sales per worker'), T('Employees in Puerto Rico'), T('Year'), T('Model spend and jobs')],
+      J.census.map(c => [esc(T(c.name)), pct(c.labor_share), '$' + nf(c.sales_per_worker), nf(c.employees), c.year, c.spend == null ? '—' : esc(T('{s} of spend, {j} jobs', { s: mM(c.spend), j: nf(c.jobs) }))])) : '';
   }
 
   /* ---- 8 GDP and GNI: drawn only when the data file has the section ---- */
@@ -298,14 +288,17 @@
     if (!sec) return;
     sec.hidden = !G; if (link) link.hidden = !G;
     if (!G) return;
-    const s = G.summary, k = 1, rg = (a) => compact(a[0], true) + ' – ' + compact(a[1], true);
-    $('#veGdpTiles').innerHTML =
-      `<div class="card ve-tile"><span class="k">${esc(T('Contribution to GDP'))}</span><span class="v">${compact(s.gdp[k], true)}</span><span class="d">${esc(T('{v} of Puerto Rico\'s GDP', { v: pct(s.gdp_share[k]) }))}</span></div>` +
-      `<div class="card ve-tile"><span class="k">${esc(T('Contribution to GNI (range)'))}</span><span class="v">${rg(s.gni[k])}</span><span class="d">${esc(T('{a} to {b} of Puerto Rico\'s GNI', { a: pct(s.gni_share[k][0]), b: pct(s.gni_share[k][1]) }))}</span></div>` +
-      `<div class="card ve-tile"><span class="k">${esc(T('Sales supported (not GDP)'))}</span><span class="v">${compact(s.output[k], true)}</span><span class="d">&nbsp;</span></div>`;
-    const rows = G.by_type.filter(r => !/^Total/.test(r.name)), top = Math.max(...rows.map(r => r.spend));
-    $('#veGdp').innerHTML = `<table class="pm-table ve-jobs"><caption class="sr-only">${esc(T('Spending, contribution to GDP and to GNI by lodging type'))}</caption><thead><tr><th scope="col">${esc(T('Spending by'))}</th><th scope="col" class="num">${esc(T('Spending'))}</th><th scope="col">${esc(T('Of it, GDP'))}</th><th scope="col" class="num">${esc(T('Contribution to GDP'))}</th><th scope="col" class="num">${esc(T('Contribution to GNI (range)'))}</th></tr></thead><tbody>${
-      rows.map(r => `<tr><th scope="row">${esc(T(r.name))}</th><td class="num">${compact(r.spend, true)}</td><td class="barc"><span class="hb"><span style="width:${(r.spend / top * 100).toFixed(1)}%;flex:none"><i class="ve-ci" style="width:${(r.gdp / r.spend * 100).toFixed(1)}%"></i></span><b>${pct(r.gdp / r.spend, 0)}</b></span></td><td class="num">${compact(r.gdp, true)}</td><td class="num">${rg(r.gni)}</td></tr>`).join('')}</tbody></table>`;
+    const s = G.summary, k = 1, yr = D.annual.years[D.annual.years.length - 1], pc = (v) => pct(v, 1);
+    $('#veGdpTiles').innerHTML =   /* the cards of the report's page "GDP and GNI" */
+      card(T('Total Economic Impact'), mB(s.output[k]), '#084680') + card(T('Contribution to GDP (Less Imports)'), mB(s.gdp[k]), '#E66C37') +
+      card(T('Contribution to GNI (Business Ownership Leakage)'), two(s.gni[k], mB), '#118DFF') + card(T('Share of PR GDP'), pc(s.gdp_share[k]), '#D9B300') +
+      card(T('Share of PR GNI'), two(s.gni_share[k], pc), '#D64550');
+    const x = G.by_type[0].output / G.by_type[0].spend;
+    $('#veGdp').innerHTML = fbTable(T('Contribution by lodging type, {y} (estimate)', { y: yr }),
+      [T('Lodging type'), T('Direct Spend {y}', { y: yr }), T('GDP Contribution {y}', { y: yr }), T('Retention Range (GNI / GDP)'), T('GNI Contribution {y} (low - high)', { y: yr }), T('Total Economic Impact ({x}x output, not GDP)', { x: nf(x, 2) }), T('Basis for Retention Range')],
+      G.by_type.map(r => Object.assign([esc(T(r.name)), mM(r.spend), mM(r.gdp), two(r.retention, pc), two(r.gni, mM), mM(r.output), `<span class="fb-txt">${esc(T(r.basis || ''))}</span>`], { tot: /^Total/.test(r.name) })));
+    $('#veGdpSum').innerHTML = G.lines ? fbTable(T('Summary and Puerto Rico GDP and GNI'), [T('Measure'), String(yr - 1), String(yr), T('Note')],
+      G.lines.map(l => [esc(T(l.item)), two(l.prev, l.share ? pc : mB), two(l.last, l.share ? pc : mB), `<span class="fb-txt">${esc(T(l.note))}</span>`])) : '';
   }
 
   /* ---- one tooltip for every mark: pointer, touch and keyboard ---- */

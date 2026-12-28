@@ -55,6 +55,9 @@ def fake(table):
                  "spend_prev_txt": "$7,574M", "spend_last_txt": "$7,817M", "jobs_prev_txt": "72,677", "jobs_last_txt": "71,565"}]
     if table == "job_impact_multipliers_txt":
         return [{"sort_order": 1, "multiplier_type": "Type I", "scenario": "Central", "multiplier_txt": "1.40x", "total_jobs_txt": "137,878"}]
+    if table == "job_bls_wages_txt":
+        return [{"sort_order": 0, "occupation_group": "Restaurants", "occ_code": 7225, "hourly_mean_txt": "25.8%", "annual_mean_txt": "$63,785", "employment_txt": "67,333",
+                 "bls_year_txt": 2022, "use": "$1,206M of spend, 18,907 jobs"}]
     if table == "gdp_gni_summary_txt":
         return [{"line_order": 2, "line_item": "Contribution to GDP", "value_prev": 7.0e9, "value_last": 7.3e9, "prev_txt": "$7.1B", "last_txt": "$7.3B"},
                 {"line_order": 3, "line_item": "Contribution to GNI (range)", "value_prev": 3.9e9, "value_last": 4.3e9, "prev_txt": "$3.9B - $7.1B", "last_txt": "$4.3B - $7.3B"}]
