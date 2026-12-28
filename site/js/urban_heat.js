@@ -10,7 +10,7 @@
   const lang = () => (root.I18N && I18N.lang === 'es' ? 'es' : 'en');
   const loc = () => (lang() === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 1) => v == null ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => v == null ? '—' : fmt(v, d) + '%';
 
   // [key, label, unit kind, decimals, the words of a higher value, of a lower value (the corners of the scatter)]
   const LAND = [['day', 'Surface temperature, summer mornings (°C)', 'c', 1, 'Hotter surface', 'Cooler surface'], ['night', 'Surface temperature, summer nights (°C)', 'c', 1, 'Hotter surface', 'Cooler surface'],
