@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-28",
- "series": 768,
+ "series": 770,
  "places": 79,
  "rules": [
   {
@@ -1754,9 +1754,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 50,
+    "series": 52,
     "facts": 6,
-    "no_figure": 44,
+    "no_figure": 46,
     "done": "2026-12-08"
    },
    {
@@ -2329,6 +2329,30 @@
     "why": {
      "en": "USGS publishes the elevation of each pixel of about 10 m (3DEP), not slopes by municipio. The slope of each pixel and the shares of land steeper than 15% and 30% are worked out by the observatory. No publisher states the result.",
      "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP), no pendientes por municipio. La pendiente de cada píxel y las proporciones de terreno con más de 15% y 30% de pendiente las calcula el observatorio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Tree height lost with Hurricane María, USGS lidar (2 series)",
+     "es": "Altura que perdieron los árboles con el huracán María, lidar del USGS (2 series)"
+    },
+    "series": [
+     "th_lost_pct",
+     "th_lost_m"
+    ],
+    "labels": [
+     {
+      "en": "Tree height lost with Hurricane María (%)",
+      "es": "Altura que perdieron los árboles con el huracán María (%)"
+     },
+     {
+      "en": "Tree height lost with Hurricane María (m)",
+      "es": "Altura que perdieron los árboles con el huracán María (m)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the laser points of each flight, not the height of the trees by municipio or its change. The height before and after the hurricane is worked out by the observatory from two flights, and corrected with places measured from the raw points. No publisher states the result.",
+     "es": "El USGS publica los puntos láser de cada vuelo, no la altura de los árboles por municipio ni su cambio. La altura antes y después del huracán la calcula el observatorio con dos vuelos, y la corrige con lugares medidos en los puntos originales. Ninguna fuente publica el resultado."
     }
    },
    {

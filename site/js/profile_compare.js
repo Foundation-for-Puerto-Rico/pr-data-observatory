@@ -57,6 +57,34 @@ const ProfCompare = (() => {
     return { about: esc(r.chip) + (r.same ? '' : ' · ' + esc(T('compared as: {measure}', { measure: X.normLabel(r.L) }))), val,
       dif: r.d == null ? '—' : `${esc(diffText(X, r.L, r.d))}${r.m != null ? ` <small class="moe">± ${esc(diffText(X, r.L, r.m).replace('+', ''))}</small>` : ''}`, pr: r.prv == null ? '—' : num(r.prv) + under(r.prc) };
   }
+  /** Where the two places differ most: up to `n` rows, the largest difference first. Datasets have different units, so a difference is measured in spreads: divided by the
+      standard deviation of the 78 municipios' own values of the same measure and year. Left out: a difference no larger than its margin of error; a count under
+      FEW in both places (a rate of few cases jumps); a score or a series near zero, where a difference says little (noIsland, noShare); the busiest road of each
+      municipio (MAX), whose average is not a figure of the place; a dataset with fewer
+      than half the municipios. One row for each topic (the residents and the housing units of one hazard are one) and two for each field, so one subject cannot
+      fill the list. Each: { r, z }. */
+  const FEW = 20, MAX = /_max_/;
+  function top(X, rows, n = 10) {
+    const all = rows.map(r => {
+      if (r.d == null || MAX.test(r.v.key) || r.v.noIsland || r.v.noShare || (r.m != null && Math.abs(r.d) <= r.m) || (r.v.type === 'count' && Math.max(...r.r.map(x => x.value)) < FEW)) return null;
+      const xs = (X.calc(r.L, r.y) || []).slice(0, X.geo.pr).filter(x => x != null && isFinite(x)); if (xs.length < X.geo.pr / 2) return null;
+      const m = xs.reduce((t, x) => t + x, 0) / xs.length, sd = Math.sqrt(xs.reduce((t, x) => t + (x - m) ** 2, 0) / xs.length);
+      return sd > 0 ? { r, z: Math.abs(r.d) / sd } : null;
+    }).filter(x => x && x.z > 0).sort((p, q) => q.z - p.z);
+    const seen = new Set(), field = new Map(), out = [];
+    for (const x of all) {
+      const topic = x.r.v.residents ? 'residents' : String(x.r.v.group).split(' · ')[1] || x.r.v.group, k = field.get(x.r.dom) || 0;
+      if (seen.has(topic) || k > 1) continue;
+      seen.add(topic); field.set(x.r.dom, k + 1); out.push(x); if (out.length === n) break;
+    }
+    return out;
+  }
+  function topHtml(X, rows, names, dname) {
+    const list = top(X, rows); if (!list.length) return '';
+    const cell = ({ r, z }) => { const c = cells(X, r); return `<tr><th scope="row">${esc(T(r.v.label))}<small>${esc(dname(r.dom))} · ${c.about}</small></th><td class="num">${c.val[0]}</td><td class="num">${c.val[1]}</td><td class="num pf-dif">${c.dif}<small>${esc(T('{n} × spread', { n: fmt(z, 1) }))}</small></td><td class="num">${c.pr}</td></tr>`; };
+    return `<h2 id="pTopH">${esc(T('Where they differ most'))}</h2><div class="pf-brief-scroll" tabindex="0" role="region" aria-labelledby="pTopH"><table class="pf-brief-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th>${[...names, T('Difference'), T('Puerto Rico')].map(c => `<th scope="col" class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${list.map(cell).join('')}</tbody></table></div>
+      <p class="note">${esc(T('The largest differences for their size: each is compared with how much the 78 municipios differ from one another in the same dataset (the spread, their standard deviation). At most two for each field and one for each topic. Differences within the margin of error and counts under {few} are left out. A large difference is not good or bad by itself, and it does not say why the places differ.', { few: FEW }))}</p>`;
+  }
   /** The Brief button, beside the CSV, and the brief itself (js/profile_brief.js), loaded the first time it is asked for: the button, or brief=1 in the address. */
   let lib = null, drawn = null;
   const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
@@ -102,6 +130,8 @@ const ProfCompare = (() => {
         <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(T('{field}: datasets for {name}, scrollable', { field: dname(id), name: listOf(names, lang) }))}"><table class="pt pf-tbl pf-vs">${ctx.head(cols)}
         ${[...groups].map(([g, gr]) => `<tbody>${ctx.groupRow(g, cols)}${gr.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
     }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
+    if (!$('#pTop')) $('#pFindBar').insertAdjacentHTML('beforebegin', '<section class="d-block pf-top" id="pTop" data-t="skip"></section>');
+    $('#pTop').innerHTML = P.complete ? topHtml(X, rows, names, dname) : ''; $('#pTop').hidden = !$('#pTop').innerHTML;   // with every dataset: the first field alone would give another list
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
     const left = X.list().length - made.length, shareNames = listOf(both.ids.map(i => X.geo.names[i]), lang);
     $('#pNote').textContent = [P.notice || '', ctx.yearNote(),
@@ -122,6 +152,6 @@ const ProfCompare = (() => {
     saveFile({ name: `pr_comparison_${regA.id}_${regB.id}${ctx.year == null ? '' : '_' + ctx.year}.csv`, rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { place, shared, row, diffText };
+  if (typeof module === 'object' && module.exports) module.exports = { place, shared, row, diffText, top, FEW };
   return { place, shared, row, cells, render, csv };
 })();
