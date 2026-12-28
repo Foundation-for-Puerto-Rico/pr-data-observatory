@@ -8,12 +8,20 @@
   const key = c => c.geoid + ':' + c.comunidad;
   // Scanned originals on PRDOH's WCRP page. No inferred actions enter the catalog.
   const scans = new Map([
-    ['72113:Bélgica','Belgica'],
-    ['72113:Centro Urbano de Ponce','Ponce'],
-    ['72125:Centro Urbano de San Germán','SanGerman']
-  ]);
-  const scannedPlan = c=>scans.has(key(c)) ?
-    'https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_'+scans.get(key(c))+'_v1.pdf' : '';
+  [
+    "72113:Bélgica",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Belgica_v1.pdf"
+  ],
+  [
+    "72113:Centro Urbano de Ponce",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_Ponce_v1.pdf"
+  ],
+  [
+    "72125:Centro Urbano de San Germán",
+    "https://recuperacion.pr.gov/wcrp/api/blob/assets/planes/2025-12-11-PLN_WCRP_CRP_Final%20Plan_SanGerman_v1.pdf"
+  ]
+]);
+  const scannedPlan = c=>scans.get(key(c)) || "";
   // Page guide to the three scanned PDFs only. Labels are editorial summaries.
   // Keep these out of plan_items, action counts, cost scenarios and exports.
   const scanPages = {
@@ -81,7 +89,7 @@
     ]
   };
   function readingGuide(c) {
-    const pages=scanPages[scans.get(key(c))];
+    const pages=scanPages[scannedPlan(c).split('_').at(-2)];
     const label=t('Guía de lectura del PDF','PDF reading guide');
     find('crpProfile').insertAdjacentHTML('beforeend',`<h4>${label} · ${pages.length}</h4>
       <p><a target="_blank" rel="noopener" href="${scannedPlan(c)}">${t('Plan escaneado de Vivienda','Scanned PRDOH plan')} (PDF) ↗</a></p>
@@ -241,6 +249,9 @@
       <summary>${t('Mapa de inversión y brechas de financiamiento','Investment and funding gap map')}</summary>
       <p>${t('Seleccione un punto para examinar un plan. Los puntos indican si hay estimados de costo. Sin evidencia de fondos comprometidos, la brecha real se desconoce.','Select a point to examine a plan. Markers show whether cost estimates are available. The actual gap is unknown without evidence of committed funds.')}</p>
       <div id="gapStats" role="status"></div>
+      <details><summary>${t('Costos y avance de las acciones','Action costs and progress')}</summary>
+      <p id="gapBreakdown" aria-live="polite"></p>
+      <p>${t('Los montos simples pueden incluir gastos operacionales. Verifique el alcance y la duración antes de presupuestar. La prioridad del plan no acredita ejecución ni fondos comprometidos.','Simple amounts may include operating costs. Check scope and duration before budgeting. Plan priority does not establish implementation or committed funding.')}</p></details>
       <div id="gapLoad"></div>
       <div id="gapView" hidden>
         <div class="crp-tools">
@@ -364,6 +375,17 @@
       scope=selection;
       current=actions;
       const eligible=current.filter(numbered);
+      const labels=[t('Rango','Range'),t('Monto único','Single amount'),t('Recurrente o mixto','Recurring or mixed'),
+        t('Por unidad o mixto','Per unit or mixed'),t('Revisar texto','Review text'),t('Sin dato','No data')];
+      const counts=labels.map(()=>0);
+      for(const r of current){
+        const raw=(r.cost_as_stated||'').trim();
+        const bucket=!raw?5:numbered(r)?(r.cost_usd_high==null?1:0):
+          /\b(anual(?:es|mente)?|mensual(?:es|mente)?|recurrente|al mes|al año|por año|por mes|semanal)\b/i.test(raw)?2:
+          r.cost_kind==='unit_cost'||/\b(por|cada|unidad)\b/i.test(raw)?3:4;
+        counts[bucket]++;
+      }
+      find('gapBreakdown').textContent=labels.map((label,i)=>label+' ('+counts[i]+')').join(' · ');
       find('gapStats').innerHTML=[
         [current.length,t('Acciones','Actions')],
         [current.filter(r=>r.status==='prioritized').length,t('Priorizadas','Prioritized')],
