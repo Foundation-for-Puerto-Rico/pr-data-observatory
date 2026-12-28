@@ -1,0 +1,14 @@
+name: Check Vivienda CRP publication
+on:
+  schedule:
+    - cron: '35 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  approved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 crp_publication.py --live

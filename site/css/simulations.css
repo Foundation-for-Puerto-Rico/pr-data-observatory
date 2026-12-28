@@ -34,3 +34,9 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 .rx-events .rx-on { background:color-mix(in srgb, #FFA600 18%, transparent); }
 #rxTable caption, #rxCut caption, #rxLate caption { text-align:left; padding:8px 10px; }
 #rxFlood[aria-pressed="true"] { background:#205D7B; border-color:#205D7B; color:#fff; }
+/* 3 · Satellite fire detections (js/fires_page.js) */
+#fiMap { position:relative; isolation:isolate; z-index:0; height:min(420px, 60vh); border-radius:8px; border:1px solid var(--color-border); background:#eef0f2; }
+@media (max-width: 560px) { #fiMap { height:300px; } }
+#fiYear { font:inherit; min-height:44px; padding:0 10px; border-radius:8px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; }
+.su-legend i.fi-none { border:1px solid #7C8A90; }
+#fiTable caption { text-align:left; padding:8px 10px; }

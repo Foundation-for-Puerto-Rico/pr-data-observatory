@@ -21,6 +21,15 @@ jobs:
       contents: read   # the deploy token is the only credential this job needs
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Check the CRP register before deployment
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git diff --quiet HEAD^1 HEAD -- plans_src plans.py crp_publication.py tools/plans site/data/plan_items.json site/js/crp.js; then
+            python3 crp_publication.py --live
+          else
+            python3 crp_publication.py
+          fi
       - name: Privacy check (no contact fields in the published data)
         run: |
           python3 - <<'PY'
