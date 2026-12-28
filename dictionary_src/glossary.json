@@ -17986,5 +17986,129 @@
   "see_also": [
    "layers.knowledge_area"
   ]
+ },
+ {
+  "id": "census-bureau",
+  "term": "Census Bureau",
+  "term_es": "Negociado del Censo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The US government agency that counts the population and publishes data about people, housing and the economy, including data for Puerto Rico. It conducts the census every ten years and the American Community Survey, called the Puerto Rico Community Survey in Puerto Rico.",
+  "plain_es": "La agencia del Gobierno de Estados Unidos que cuenta la población y publica datos sobre las personas, la vivienda y la economía, incluidos los de Puerto Rico. Realiza el censo cada diez años y la Encuesta sobre la Comunidad Estadounidense, que en Puerto Rico se conoce como la Encuesta sobre la Comunidad de Puerto Rico.",
+  "source": {
+   "name": "US Census Bureau, What We Do",
+   "url": "https://www.census.gov/about/what.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Census Bureau",
+    "US Census Bureau",
+    "U.S. Census Bureau"
+   ],
+   "es": [
+    "Negociado del Censo"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "acs-table-code",
+  "term": "ACS table code",
+  "term_es": "Código de tabla de la ACS",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A code that identifies a Census Bureau survey table. For example, B19013 shows median household income. B means a detailed table, C a shorter version with some rows grouped together, and S a table organized by topic. Search for the code on data.census.gov and choose the place and the time period.",
+  "plain_es": "Un código que identifica una tabla de una encuesta del Negociado del Censo. Por ejemplo, B19013 muestra la mediana del ingreso de los hogares. La B indica una tabla detallada, la C una versión más corta con algunas filas agrupadas y la S una tabla organizada por tema. Busque el código en data.census.gov y escoja el lugar y el período.",
+  "source": {
+   "name": "US Census Bureau, ACS Table IDs Explained",
+   "url": "https://www.census.gov/programs-surveys/acs/data/data-tables/table-ids-explained.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ],
+   "es": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "luma",
+  "term": "LUMA",
+  "term_es": "LUMA",
+  "expansion": "LUMA Energy",
+  "expansion_es": "LUMA Energy",
+  "plain": "The private company that began operating Puerto Rico's electricity transmission and distribution system (the lines, substations and customer service) on June 1, 2021, under an agreement signed in 2020. The public utility PREPA owns the system, and the Energy Bureau approves electricity rates and oversees LUMA's performance. On November 25, 2026, Puerto Rico's Supreme Court annulled the extension of LUMA's contract and ordered a transition to a new operator of up to 12 months; LUMA is challenging the decision.",
+  "plain_es": "La empresa privada que comenzó a operar el sistema de transmisión y distribución de electricidad de Puerto Rico (las líneas, las subestaciones y el servicio al cliente) el 1 de junio de 2021, mediante un contrato firmado en 2020. La Autoridad de Energía Eléctrica (AEE) es dueña del sistema, y el Negociado de Energía aprueba las tarifas eléctricas y fiscaliza el desempeño de LUMA. El 25 de noviembre de 2026, el Tribunal Supremo de Puerto Rico anuló la extensión del contrato de LUMA y ordenó una transición a un nuevo operador de hasta 12 meses; LUMA impugna la decisión.",
+  "source": {
+   "name": "Microjuris al Día, Supremo anula extensión del contrato de LUMA en decisión dividida (2026-12-06); LUMA Energy",
+   "url": "https://aldia.microjuris.com/2026/12/06/supremo-anula-extension-del-contrato-de-luma-en-decision-dividida/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "LUMA",
+    "LUMA Energy"
+   ],
+   "es": [
+    "LUMA",
+    "LUMA Energy"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "energy-bureau",
+  "term": "Energy Bureau",
+  "term_es": "Negociado de Energía",
+  "expansion": "Puerto Rico Energy Bureau",
+  "expansion_es": "Negociado de Energía de Puerto Rico",
+  "plain": "Puerto Rico's independent energy regulator, created by Act 57 of 2014. It approves electricity rates and bill adjustments, monitors the grid operator's performance and enforces Puerto Rico's energy policy. It publishes its decisions under case numbers such as NEPR-AP-2023-0003.",
+  "plain_es": "El organismo independiente que regula la energía en Puerto Rico, creado por la Ley 57-2014. Aprueba las tarifas eléctricas y los ajustes a la factura, fiscaliza el desempeño del operador de la red y hace cumplir la política pública energética de Puerto Rico. Publica sus decisiones bajo números de caso como NEPR-AP-2023-0003.",
+  "source": {
+   "name": "Negociado de Energía de Puerto Rico",
+   "url": "https://energia.pr.gov/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Energy Bureau",
+    "Puerto Rico Energy Bureau"
+   ],
+   "es": [
+    "Negociado de Energía",
+    "Negociado de Energía de Puerto Rico"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
  }
 ]

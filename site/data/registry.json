@@ -1,7 +1,7 @@
 {
  "built": "2026-12-28",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 199392055,
+ "total_bytes": 199407021,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 291,
-  "bytes": 199392055,
+  "bytes": 199407021,
   "records": 12048064,
   "fields": 3684,
   "values": 17217880,
@@ -648,7 +648,7 @@
   {
    "date": "2026-12-28",
    "files": 291,
-   "bytes": 199392055,
+   "bytes": 199407021,
    "records": 12048064,
    "fields": 3684,
    "values": 17217880,
@@ -1972,7 +1972,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 38931,
-   "gzip_bytes": 11576,
+   "gzip_bytes": 11574,
    "loaded_by": [
     {
      "route": "map",
@@ -2007,7 +2007,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-28",
-   "versions": 592,
+   "versions": 594,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3236,8 +3236,8 @@
   {
    "file": "dictionary.json",
    "title": "Data dictionary: entries, sources, glossary and descriptions",
-   "bytes": 7650842,
-   "gzip_bytes": 1558601,
+   "bytes": 7655806,
+   "gzip_bytes": 1560175,
    "loaded_by": [],
    "title_es": "Diccionario de datos: entradas, fuentes, glosario y descripciones",
    "domains": [
@@ -3256,7 +3256,7 @@
    "vertices": null,
    "first_published": "2026-10-05",
    "last_updated": "2026-12-28",
-   "versions": 419,
+   "versions": 420,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3904,8 +3904,8 @@
   {
    "file": "dictionary_list.json",
    "title": "Data dictionary page: the list, filters and search words, read first",
-   "bytes": 2630504,
-   "gzip_bytes": 563897,
+   "bytes": 2635468,
+   "gzip_bytes": 565452,
    "loaded_by": [
     {
      "route": "dictionary",
@@ -3929,7 +3929,7 @@
    "vertices": null,
    "first_published": "2026-10-18",
    "last_updated": "2026-12-28",
-   "versions": 318,
+   "versions": 319,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -3996,8 +3996,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-05",
-   "last_updated": "2026-12-23",
-   "versions": 229,
+   "last_updated": "2026-12-28",
+   "versions": 230,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5730,38 +5730,10 @@
   {
    "file": "glossary_defs_en.json",
    "title": "Glossary highlighter: the English definitions and sources, read the first time a reader points at a word",
-   "bytes": 253002,
-   "gzip_bytes": 86858,
+   "bytes": 255096,
+   "gzip_bytes": 87647,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las definiciones en inglés y sus fuentes, que se leen la primera vez que alguien señala una palabra",
-   "domains": [
-    "system.docs"
-   ],
-   "licence_class": "own",
-   "tier": "small",
-   "geography": "none",
-   "time": "snapshot",
-   "kind": "documentation",
-   "records": null,
-   "fields": null,
-   "values": null,
-   "vertices": null,
-   "first_published": "2026-10-19",
-   "last_updated": "2026-12-23",
-   "versions": 148,
-   "documented_by": 0,
-   "review": {
-    "status": "none",
-    "flags": []
-   }
-  },
-  {
-   "file": "glossary_defs_es.json",
-   "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
-   "bytes": 274285,
-   "gzip_bytes": 96407,
-   "loaded_by": [],
-   "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
    "domains": [
     "system.docs"
    ],
@@ -5784,10 +5756,38 @@
    }
   },
   {
+   "file": "glossary_defs_es.json",
+   "title": "Glossary highlighter: the Spanish definitions and sources, read the first time a reader points at a word",
+   "bytes": 276642,
+   "gzip_bytes": 97213,
+   "loaded_by": [],
+   "title_es": "Resaltador del glosario: las definiciones en español y sus fuentes, que se leen la primera vez que alguien señala una palabra",
+   "domains": [
+    "system.docs"
+   ],
+   "licence_class": "own",
+   "tier": "small",
+   "geography": "none",
+   "time": "snapshot",
+   "kind": "documentation",
+   "records": null,
+   "fields": null,
+   "values": null,
+   "vertices": null,
+   "first_published": "2026-10-19",
+   "last_updated": "2026-12-28",
+   "versions": 150,
+   "documented_by": 0,
+   "review": {
+    "status": "none",
+    "flags": []
+   }
+  },
+  {
    "file": "glossary_forms_en.json",
    "title": "Glossary highlighter: the English forms of the highlighted terms, read just after a page is ready",
-   "bytes": 33445,
-   "gzip_bytes": 10468,
+   "bytes": 33748,
+   "gzip_bytes": 10581,
    "loaded_by": [],
    "title_es": "Resaltador del glosario: las formas en inglés de los términos que se resaltan, que se leen justo después de que la página está lista",
    "domains": [
@@ -5803,8 +5803,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-23",
-   "versions": 125,
+   "last_updated": "2026-12-28",
+   "versions": 126,
    "documented_by": 0,
    "review": {
     "status": "none",
@@ -5814,8 +5814,8 @@
   {
    "file": "glossary_forms_es.json",
    "title": "Glossary highlighter: the Spanish forms of the highlighted terms, read just after a page is ready",
-   "bytes": 34589,
-   "gzip_bytes": 12060,
+   "bytes": 34873,
+   "gzip_bytes": 12166,
    "loaded_by": [
     {
      "route": "map",
@@ -6020,8 +6020,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-10-19",
-   "last_updated": "2026-12-23",
-   "versions": 125,
+   "last_updated": "2026-12-28",
+   "versions": 126,
    "documented_by": 0,
    "review": {
     "status": "none",
