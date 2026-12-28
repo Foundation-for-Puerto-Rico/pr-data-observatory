@@ -38,7 +38,7 @@
   const DIVERGING_PUOR = ['#5E3C99', '#B2ABD2', '#F7F7F7', '#FDB863', '#E66101'];   // ColorBrewer PuOr, below in purple, above in orange (decision 123: Home and work)
   const diverging = (ramp) => (ramp === 'purple' ? DIVERGING_PUOR : DIVERGING);
   const BIVARIATE = [['#e8e8e8', '#dbb889', '#cf8829'], ['#97b7ef', '#8f918d', '#866b2b'], ['#4685f7', '#426991', '#3e4e2c']];   // [B class][A class]
-  const SYMBOLS = ['#B82415', '#205D7B', '#B56D00', '#47560F', '#2A2E2E'];
+  const SYMBOLS = ['#B82415', '#205D7B', '#B56D00', '#8B6BBE', '#2A2E2E'];   // purple fourth: the old olive #47560F looked like the red under protanopia (docs/palettes.md, finding 3)
   const LINES = ['#2A2E2E', '#3C8A39', '#8B6BBE', '#B82415', '#089099', '#79901E', '#8C180D', '#E66101'];   // told apart under all three color-vision deficiencies (docs/palettes.md, finding 4)
   const NOVAL = '#EDEDED';
   const ramp = (name) => (Object.prototype.hasOwnProperty.call(RAMPS, name) ? RAMPS[name] : RAMPS[DEFAULT_RAMP]);   // own names only: a link's ramp "constructor" gets the default
