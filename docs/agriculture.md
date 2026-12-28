@@ -169,5 +169,7 @@ python ag_regions.py --show    # the island row of each crop
 
 - The dictionary entries are in English only (their names have Spanish through the labels). The Spanish of the labels and of the topic was written with
   Claude and needs a native speaker's review.
+  The names of the crops, plants and grasses in Tables 79 to 81 follow USDA's own Spanish questionnaire for Puerto Rico (2022 Census of
+  Agriculture), where it names them (checked 2026-12-28).
 - Thirteen datasets have 2022 only (see "Census years"). The 2007 volume would add 2002 to the twelve that have a series; it is not read.
 - The regional crop tables (land and production of coffee, plantains and the other crops by agricultural region) are not read.

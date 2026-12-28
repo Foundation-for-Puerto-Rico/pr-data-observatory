@@ -25,20 +25,20 @@ CROPS_ES = {"coffee": "Café", "pineapples": "Piñas", "plantains": "Plátanos",
             "other_root_crops": "Otras raíces o tubérculos", "coconuts": "Cocos", "grapefruit": "Toronjas", "oranges": "Chinas", "chironjas": "Chironjas",
             "avocados": "Aguacates", "breadfruit": "Panas", "mangoes": "Mangós", "soursops": "Guanábanas", "citrons": "Cidras", "papayas": "Papayas",
             "passion_fruit": "Parchas", "quenepas": "Quenepas", "lemons_limes": "Limones y limas", "starfruit": "Carambolas", "rambutan": "Rambután", "other_fruit": "Otras frutas",
-            # the tables that hold several items each (62, 79, 80, 81)
+            # the tables that hold several items each (62, 79, 80, 81); names as in the census's own Spanish questionnaire for Puerto Rico (2022)
             "fruits_coconuts_total": "Frutas y cocos, total", "vegetables_total": "Total de hortalizas", "tomatoes": "Tomates (incluye hidropónicos)",
             "peppers": "Pimientos (incluye hidropónicos)", "pumpkins": "Calabazas", "watermelons": "Melones de agua",
             "herbs_spices": "Hierbas, especias y plantas aromáticas (incluye hidropónicos)",
             "nursery_potted_flowering_plants": "Plantas florecedoras en tiesto (excepto orquídeas)", "nursery_orchid_plants": "Plantas de orquídeas",
             "nursery_cut_flowers": "Flores cortadas (excepto orquídeas)", "nursery_cut_orchid_flowers": "Flores de orquídeas cortadas",
-            "nursery_fruit_bearing_trees": "Árboles frutales", "nursery_ornamental_tree_seedlings": "Plántulas de árboles ornamentales",
-            "nursery_bedding_plants": "Plantas de jardín", "nursery_bulbs_and_roots": "Bulbos y raíces (excepto plantas florecedoras de bulbo)",
-            "nursery_foliage_plants": "Plantas de follaje", "nursery_lawn_grass": "Grama (césped)", "nursery_palm_trees": "Palmas", "nursery_poinsettias": "Pascuas",
+            "nursery_fruit_bearing_trees": "Plántulas de árboles frutales", "nursery_ornamental_tree_seedlings": "Plántulas de árboles y arbustos ornamentales",
+            "nursery_bedding_plants": "Plántulas (incluye las de hortalizas)", "nursery_bulbs_and_roots": "Bulbos y raíces (excepto bulbos de plantas florecedoras)",
+            "nursery_foliage_plants": "Plantas de follaje", "nursery_lawn_grass": "Grama para césped", "nursery_palm_trees": "Palmas", "nursery_poinsettias": "Pascuas",
             "nursery_other_horticulture": "Otra horticultura (excepto hidropónicos)",
-            "grasses_total": "Todas las yerbas cosechadas", "hay_paragrass": "Heno seco de yerba malojillo (Paragrass)", "hay_guinea": "Heno seco de yerba guinea",
+            "grasses_total": "Todas las yerbas cosechadas", "hay_paragrass": "Heno seco de yerba malojillo", "hay_guinea": "Heno seco de yerba guinea",
             "hay_merker": "Heno seco de yerba Merker", "hay_pangola": "Heno seco de yerba pangola", "hay_star": "Heno seco de yerba estrella",
             "hay_pajon": "Heno seco de yerba pajón", "hay_maralfalfa": "Heno seco de yerba maralfalfa", "hay_other": "Heno seco de otras yerbas",
-            "haylage_greenchop": "Henilaje o yerba picada fresca", "other_silage": "Otro ensilaje (incluye maíz y sorgo)"}
+            "haylage_greenchop": "Henilaje o pasto verde (chopeo)", "other_silage": "Otro ensilaje (incluye maíz y sorgo)"}
 GROUPS = [("crops", "One crop in each census table", "Un cultivo en cada tabla del censo"),
           ("fruits", "Fruits and coconuts together", "Frutas y cocos juntos"),
           ("vegetables", "Selected vegetables or melons", "Hortalizas o melones seleccionados"),
@@ -170,7 +170,7 @@ def build():
 <link rel="stylesheet" href="css/health_conditions.css?v={ver("css/health_conditions.css")}">
 <link rel="stylesheet" href="css/crops.css?v=2">
 <link rel="stylesheet" href="css/ws.css?v=8">
-<script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="cropsbyregion"></script>
+<script src="js/i18n.js?v=69" data-page="cropsbyregion"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">{t("Skip to the content", "Ir al contenido")}</a>
