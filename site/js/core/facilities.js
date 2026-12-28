@@ -154,7 +154,7 @@
       source: TK('FPR, routes traced in ArcGIS Pro for the Eastern Region baseline ({date})'), attribution: TK('Municipal routes mapped by FPR') },
     publicos: { id: 'lyPublicos', file: 'publicos.geojson', color: '#00695C', icon: 'directions_bus', label: TK('Público routes (2020 list)'), line: { weight: 2, opacity: .75 },
       source: TK('Instituto de Estadísticas de Puerto Rico and ACT, list of público routes published {date} (CC BY)'), attribution: TK('Público routes: Instituto de Estadísticas de Puerto Rico, ACT') },
-    // ntm_stops.py (wanted row ntm-stops): the stops of the municipal services with no timetable feed, from the National Transit Map (1,554 in 12 services on 2026-12-19)
+    // ntm_stops.py (wanted row ntm-stops): the stops of the municipal services with no timetable feed, from the National Transit Map (1,050 in 8 services on 2026-12-28)
     ntmstops: { id: 'lyNtmStops', file: 'ntm_stops.geojson', color: '#6a3d9a', icon: 'directions_bus', label: TK('Municipal bus stops without a timetable'),
       source: TK('BTS National Transit Map, stops downloaded {date} (public domain)'), attribution: TK('Municipal bus stops: BTS National Transit Map') },
     traffic: { id: 'lyTraffic', file: 'traffic_roads.geojson', color: '#cc4c02', icon: 'directions_car', label: TK('Traffic on the main roads'),

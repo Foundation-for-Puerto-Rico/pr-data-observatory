@@ -525,6 +525,15 @@
         "access"
       ],
       "modules": {
+        "regioncompare": {
+          "scopes": [
+            "regioncompare"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "profile_compare.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"

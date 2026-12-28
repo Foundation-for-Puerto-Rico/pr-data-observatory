@@ -73,6 +73,17 @@ def refresh_reach():
         print(f"  transit by barrio not refreshed: {type(e).__name__}: {e}")
 
 
+def refresh_ntm():
+    """ntm_stops.geojson (ntm_stops.py) keeps only the operators that operators.json lists with no feed. When a municipio starts or stops publishing a
+    feed, that list changes, so the layer is rebuilt from its cache (downloaded when missing). Added 2026-12-28, when five municipios published feeds and
+    the layer still drew their stops. A failure here never stops the transit refresh."""
+    try:
+        import ntm_stops
+        ntm_stops.build()
+    except Exception as e:
+        print(f"ntm_stops not refreshed: {e}")
+
+
 def refresh_reach15():
     """reach15.json (reach-15.html): the 5:00 to 5:15 p.m. weekday timetable of the current feeds, cut from trips.json, transport.json and operators.json.
     It follows the timetable end dates too, so it runs on every night; it writes only when the content changed. Like the files above it must never stop
@@ -203,6 +214,7 @@ def main():
     refresh_reach()                         # transit_reach.json: the class of each barrio, after the exposure files
     refresh_reach15()                       # reach15.json: the 5:00 to 5:15 p.m. weekday timetable of the 15-minute reach page, from the trips written above
     refresh_climb()                         # the climb on the walk to a current stop (climb.py), after the walkers above
+    refresh_ntm()                           # ntm_stops.geojson: the National Transit Map stops of the operators with no feed, which change when a feed appears or goes
     catalog.apply()                         # catalog.json: the headline figure of residents near a stop and the file weights, only when something changed
     supply.apply(OUT)                       # transit_supply.json: service by stop pattern, route and stop, hour by hour
     registry.apply()                        # the ledger (dictionary_src/data_ledger.json) and registry.json, last, so they describe every file written above
