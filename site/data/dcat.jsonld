@@ -1529,8 +1529,8 @@
       "es": "Subida en el camino a una parada de transporte por barrio, 901 barrios (USGS 3DEP)"
      },
      "description": {
-      "en": "Climb on the walk to a transit stop by barrio, 901 barrios (USGS 3DEP). 155 records and 3 fields.",
-      "es": "Subida en el camino a una parada de transporte por barrio, 901 barrios (USGS 3DEP). 155 registros y 3 campos."
+      "en": "Climb on the walk to a transit stop by barrio, 901 barrios (USGS 3DEP). 223 records and 3 fields.",
+      "es": "Subida en el camino a una parada de transporte por barrio, 901 barrios (USGS 3DEP). 223 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -1545,8 +1545,8 @@
       ]
      },
      "issued": "2026-11-04",
-     "modified": "2026-11-04",
-     "version": "1",
+     "modified": "2026-12-28",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -1560,7 +1560,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/climb_barrio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 25216,
+       "byteSize": 25109,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -1574,8 +1574,8 @@
       "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP)"
      },
      "description": {
-      "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP). 30 records and 3 fields.",
-      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP). 30 registros y 3 campos."
+      "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP). 40 records and 3 fields.",
+      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP). 40 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -1590,8 +1590,8 @@
       ]
      },
      "issued": "2026-11-04",
-     "modified": "2026-11-25",
-     "version": "2",
+     "modified": "2026-12-28",
+     "version": "3",
      "accrualPeriodicity": "http://purl.org/cld/freq/annual",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -1610,7 +1610,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/climb_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 19311,
+       "byteSize": 18334,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3308,7 +3308,7 @@
      },
      "issued": "2026-10-06",
      "modified": "2026-12-28",
-     "version": "8",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3364,7 +3364,7 @@
      },
      "issued": "2026-10-06",
      "modified": "2026-12-28",
-     "version": "8",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3385,7 +3385,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_municipio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 33076,
+       "byteSize": 33074,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3420,7 +3420,7 @@
      },
      "issued": "2026-10-06",
      "modified": "2026-12-28",
-     "version": "8",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3441,7 +3441,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 227605,
+       "byteSize": 227608,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6045,7 +6045,7 @@
      },
      "issued": "2026-10-01",
      "modified": "2026-12-28",
-     "version": "22",
+     "version": "23",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6074,7 +6074,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/municipalities.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 166795,
+       "byteSize": 166794,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6630,8 +6630,8 @@
       "es": "Paradas municipales sin horario (National Transit Map), puntos"
      },
      "description": {
-      "en": "Municipal bus stops without a timetable (National Transit Map), points. 1,554 records and 6 fields.",
-      "es": "Paradas municipales sin horario (National Transit Map), puntos. 1,554 registros y 6 campos."
+      "en": "Municipal bus stops without a timetable (National Transit Map), points. 1,050 records and 6 fields.",
+      "es": "Paradas municipales sin horario (National Transit Map), puntos. 1,050 registros y 6 campos."
      },
      "keyword": {
       "en": [
@@ -6642,8 +6642,8 @@
       ]
      },
      "issued": "2026-12-20",
-     "modified": "2026-12-20",
-     "version": "1",
+     "modified": "2026-12-28",
+     "version": "2",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -6656,7 +6656,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/ntm_stops.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 316439,
+       "byteSize": 216306,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6683,7 +6683,7 @@
      },
      "issued": "2026-10-02",
      "modified": "2026-12-28",
-     "version": "14",
+     "version": "15",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6700,7 +6700,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/operators.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 106319,
+       "byteSize": 106317,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7190,7 +7190,7 @@
      },
      "issued": "2026-10-02",
      "modified": "2026-12-28",
-     "version": "7",
+     "version": "8",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7206,7 +7206,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/population_blocks.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1134706,
+       "byteSize": 1134751,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9921,7 +9921,7 @@
      },
      "issued": "2026-11-24",
      "modified": "2026-12-28",
-     "version": "34",
+     "version": "36",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9939,7 +9939,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_reach.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 74950,
+       "byteSize": 74253,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -9966,7 +9966,7 @@
      },
      "issued": "2026-10-01",
      "modified": "2026-12-28",
-     "version": "26",
+     "version": "28",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9982,7 +9982,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_routes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 947369,
+       "byteSize": 809519,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10009,7 +10009,7 @@
      },
      "issued": "2026-10-09",
      "modified": "2026-12-28",
-     "version": "8",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10023,7 +10023,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_supply.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 999101,
+       "byteSize": 999098,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10270,7 +10270,7 @@
      },
      "issued": "2026-10-01",
      "modified": "2026-12-28",
-     "version": "12",
+     "version": "14",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10284,7 +10284,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/trips.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1793078,
+       "byteSize": 1740108,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10310,8 +10310,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-19",
-     "version": "7",
+     "modified": "2026-12-28",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10325,7 +10325,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/trips_sa.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 782438,
+       "byteSize": 762490,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10351,8 +10351,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-11-24",
-     "version": "5",
+     "modified": "2026-12-28",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10366,7 +10366,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/trips_su.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 91051,
+       "byteSize": 88790,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
