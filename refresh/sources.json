@@ -3802,6 +3802,10 @@
    "why": "One lidar collection (flown 2023-2025). A newer one would be a new project with a new name: set PROJECT in lowspots.py and rebuild the low spots and the shaded pictures by hand (docs/low-spots.md, docs/relief.md)."
   },
   {
+   "id": "usgs_3dep_lidar",
+   "why": "Two finished lidar collections, before (2016-2017) and after (2018-2019) Hurricane María. The figures are rebuilt by hand with python tree_height.py (docs/tree-height.md)."
+  },
+  {
    "id": "usgs_pr_sinkholes",
    "why": "A finished inventory made from lidar of 2018."
   }
