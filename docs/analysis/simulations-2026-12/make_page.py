@@ -119,7 +119,7 @@ def build():
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
 <link rel="stylesheet" href="css/simulations.css?v=3">
-<link rel="stylesheet" href="css/ws.css?v=9">
+<link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
 </head>
 <body class="research">
