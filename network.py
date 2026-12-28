@@ -114,11 +114,11 @@ PERSONAL_LINK = re.compile(r"-my\.sharepoint\.com/.*/personal/|onedrive\.live\.c
 
 
 
-SIMPLIFY_DEG = 0.00003   # about 3 m: every route line is simplified to this before it is published (transit_routes.geojson stays under its 1 MB budget)
+SIMPLIFY_DEG = 0.00006   # about 6 m: every route line is simplified to this before it is published (transit_routes.geojson stays under its 1 MB budget; 3 m until 2026-12-28, when five more municipal feeds took the file to 925 KB)
 
 
 def simplify_line(pts):
-    """A route line as published: Douglas-Peucker to about 3 m, coordinates to 5 decimals (about 1 m). Feed shapes, OpenStreetMap routes and lines
+    """A route line as published: Douglas-Peucker to about 6 m (3 m until 2026-12-28), coordinates to 5 decimals (about 1 m). Feed shapes, OpenStreetMap routes and lines
     snapped to the roads all go through it (until 2026-11-18 only the snapped ones did, and the file passed 1 MB)."""
     pts = [(float(x), float(y)) for x, y in pts]
     if len(pts) < 3:
