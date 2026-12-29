@@ -79,15 +79,16 @@ const ProfCompare = (() => {
     }
     return out;
   }
-  function topHtml(X, rows, names, dname) {
-    const list = top(X, rows); if (!list.length) return '';
+  /** That list as HTML, here and in the brief (its first rows); `id`: of its heading. */
+  function topHtml(X, list, names, dname, id = 'pTopH') {
+    if (!list.length) return '';
     const cell = ({ r, z }) => { const c = cells(X, r); return `<tr><th scope="row">${esc(T(r.v.label))}<small>${esc(dname(r.dom))} · ${c.about}</small></th><td class="num">${c.val[0]}</td><td class="num">${c.val[1]}</td><td class="num pf-dif">${c.dif}<small>${esc(T('{n} × spread', { n: fmt(z, 1) }))}</small></td><td class="num">${c.pr}</td></tr>`; };
-    return `<h2 id="pTopH">${esc(T('Where they differ most'))}</h2><div class="pf-brief-scroll" tabindex="0" role="region" aria-labelledby="pTopH"><table class="pf-brief-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th>${[...names, T('Difference'), T('Puerto Rico')].map(c => `<th scope="col" class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${list.map(cell).join('')}</tbody></table></div>
+    return `<h2 id="${id}">${esc(T('Where they differ most'))}</h2><div class="pf-brief-scroll" tabindex="0" role="region" aria-labelledby="${id}"><table class="pf-brief-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th>${[...names, T('Difference'), T('Puerto Rico')].map(c => `<th scope="col" class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${list.map(cell).join('')}</tbody></table></div>
       <p class="note">${esc(T('The largest differences for their size: each is compared with how much the 78 municipios differ from one another in the same dataset (the spread, their standard deviation). At most two for each field and one for each topic. Differences within the margin of error and counts under {few} are left out. A large difference is not good or bad by itself, and it does not say why the places differ.', { few: FEW }))}</p>`;
   }
   /** The Brief button, beside the CSV, and the brief itself (js/profile_brief.js), loaded the first time it is asked for: the button, or brief=1 in the address. */
   let lib = null, drawn = null;
-  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=1'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
+  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
   function briefNow(open) {
     if (!drawn.ctx.P.complete) return open ? drawn.ctx.P.rest.then(() => briefNow(true), () => {}) : null;
     return brief().then(() => { ProfBrief.sync(drawn); if (open) ProfBrief.open(); }, () => { $('#pNote').textContent = T('The brief did not load. Check your connection and try again.'); });
@@ -131,7 +132,7 @@ const ProfCompare = (() => {
         ${[...groups].map(([g, gr]) => `<tbody>${ctx.groupRow(g, cols)}${gr.map(cell).join('')}</tbody>`).join('')}</table></div></section>`;
     }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
     if (!$('#pTop')) $('#pFindBar').insertAdjacentHTML('beforebegin', '<section class="d-block pf-top" id="pTop" data-t="skip"></section>');
-    $('#pTop').innerHTML = P.complete ? topHtml(X, rows, names, dname) : ''; $('#pTop').hidden = !$('#pTop').innerHTML;   // with every dataset: the first field alone would give another list
+    $('#pTop').innerHTML = P.complete ? topHtml(X, top(X, rows), names, dname) : ''; $('#pTop').hidden = !$('#pTop').innerHTML;   // with every dataset: the first field alone would give another list
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
     const left = X.list().length - made.length, shareNames = listOf(both.ids.map(i => X.geo.names[i]), lang);
     $('#pNote').textContent = [P.notice || '', ctx.yearNote(),
@@ -153,5 +154,5 @@ const ProfCompare = (() => {
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { place, shared, row, diffText, top, FEW };
-  return { place, shared, row, cells, render, csv };
+  return { place, shared, row, cells, top, topHtml, render, csv };
 })();

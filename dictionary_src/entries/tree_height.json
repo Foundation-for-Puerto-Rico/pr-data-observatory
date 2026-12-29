@@ -22,7 +22,7 @@
   ],
   "group": "Environment · Trees before and after María (USGS lidar)",
   "kind": "variable",
-  "plain": "How much shorter the trees were after Hurricane María than before it, out of every 100 parts of their height.",
+  "plain": "How much shorter the trees were after Hurricane María than before it, out of every 100 parts of their height. By 2024 they had grown back a little over half of what they lost, on average for Puerto Rico.",
   "definition": "The fall in the height of the top of the trees between the lidar flights before Hurricane María (2016-2017) and after it (2018-2019), as a share of the height before, on average over the area's wooded land.",
   "unit": "percent",
   "value_type": "rate",
@@ -46,6 +46,7 @@
    "The flights after the hurricane were made from April 2018 to April 2019, 7 to 19 months after it, so regrowth is already in them and the loss right after the storm was larger.",
    "It is an estimate. For Puerto Rico the sample plots put the loss at 3.8 m, give or take 0.3 m. One plot differs from the corrected surface by about 1.1 m, so differences of a few points between two barrios are not meaningful.",
    "Any loss of height between the two flights counts: the hurricanes Irma and María, cutting, fire and landslides. The lidar does not say which.",
+   "It does not show the regrowth since. In 200 random places flown again from December 2023 to February 2025, the trees had grown back about 55% of the height they lost (50% to 60%), so they stood at 87% of their height before the hurricane (docs/tree-regrowth.md). There are too few places to say it by municipality or barrio.",
    "It measures height, not dead trees: a tree that lost its crown and lives counts, and so does one that fell.",
    "102 of 901 barrios have no value: 65 have fewer than 25 hectares of trees, 22 were not flown in both dates (Mona among them) and 15 have too much noise in the 2019 flight."
   ],
@@ -89,7 +90,7 @@
   ],
   "group": "Environment · Trees before and after María (USGS lidar)",
   "kind": "variable",
-  "plain": "How many meters shorter the trees were after Hurricane María than before it.",
+  "plain": "How many meters shorter the trees were after Hurricane María than before it. By 2024 they had grown back a little over half of what they lost, on average for Puerto Rico.",
   "definition": "The fall, in meters, in the height of the top of the trees between the lidar flights before Hurricane María (2016-2017) and after it (2018-2019), on average over the area's wooded land.",
   "unit": "m",
   "value_type": "level",
@@ -113,6 +114,7 @@
    "The flights after the hurricane were made from April 2018 to April 2019, 7 to 19 months after it, so regrowth is already in them and the loss right after the storm was larger.",
    "It is an estimate. For Puerto Rico the sample plots put the loss at 3.8 m, give or take 0.3 m. One plot differs from the corrected surface by about 1.1 m, so differences of a few points between two barrios are not meaningful.",
    "Any loss of height between the two flights counts: the hurricanes Irma and María, cutting, fire and landslides. The lidar does not say which.",
+   "It does not show the regrowth since. In 200 random places flown again from December 2023 to February 2025, the trees had grown back about 55% of the height they lost (50% to 60%), so they stood at 87% of their height before the hurricane (docs/tree-regrowth.md). There are too few places to say it by municipality or barrio.",
    "It measures height, not dead trees: a tree that lost its crown and lives counts, and so does one that fell.",
    "102 of 901 barrios have no value: 65 have fewer than 25 hectares of trees, 22 were not flown in both dates (Mona among them) and 15 have too much noise in the 2019 flight."
   ],

@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month. Built 2026-12-23 and 24.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month, and the fourth walks out of a tsunami zone. Built 2026-12-23, 24 and 28.
 
 ## Rules for every simulation
 
@@ -91,6 +91,31 @@ The data and the municipio outlines load when the section comes near. The map co
 **The check.** The twelve months add up to the yearly count of `fires_series.json` in each of the 78 municipios and seven years (`tests/test_fires.py`).
 
 **Refresh.** The refresh unit `fires` rebuilds both files. A new year enters when NASA publishes its complete file.
+
+## 4. Walk out of a tsunami zone
+
+**The model is the USGS's**, in two data releases of 2025 (both CC0): [walking-time maps for 16 simulated tsunamis](https://doi.org/10.5066/P13QYXUT) and [residents by census place](https://doi.org/10.5066/P13GXERU), with those whose walk takes longer than the wave if they leave right away, after 5 minutes or after 10.
+
+| File | What it does |
+|---|---|
+| `tsunami_walk.py` | Writes `site/data/tsunami_walk.json` and one picture for each coast. About 15 seconds. `--check` rebuilds and compares. |
+| `site/js/tsunami_page.js` | The map, the coast and wait menus, the minutes, the chart and the table. The address keeps them (`#tc=<n or s>&td=<0, 5 or 10>&tm=<minute>`). |
+| `docs/analysis/simulations-2026-12/tsunami_check.py` | Our own count of the residents in the zones, to compare with the USGS's. |
+
+**One tsunami for each coast**: of the 16, the one with the most residents in its zone. It is the most severe one on the maps, not the most likely.
+
+| Residents | North (PR_FEMA03, magnitude 8.2) | South (PR_MuTr15, magnitude 7.5) |
+|---|---|---|
+| In the zone | 51,854 | 2,488 |
+| Without enough time, leaving right away | 1,164 | 23 |
+| After waiting 5 minutes | 5,955 | 44 |
+| After waiting 10 minutes | 21,085 | 100 |
+
+**How we read the minutes.** The metadata says that 0 is less than one minute, but only 0.1% of the streets have a 0 and 30% have a 1. We read a value of n as up to n minutes.
+
+**The check.** With 2020 census blocks and street lengths we counted the residents of the zones again: 52,979 on the north coast (2% more than the USGS) and 2,902 on the south (17% more). In San Juan, 16,841 against 18,805. Where few people live in the zone the difference is large (Manatí: 570 against 40), because we spread a block's residents evenly along its streets and the USGS places them on buildings. The residents without enough time were not checked: that needs the wave's arrival times.
+
+**What the page does not show.** The minute at which the wave arrives, because the files do not have it. The rest of the coast: the USGS measured no walking time for the west, and the official zones (Red Sísmica) state no license. The page links to them and says that it does not replace them.
 
 ## Adding a simulation
 

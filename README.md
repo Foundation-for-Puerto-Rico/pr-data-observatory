@@ -286,6 +286,7 @@ lowspots.py           builds site/data/low_spots.geojson by hand: the hollows of
 watersheds.py         builds site/data/watersheds.geojson, streams.geojson and catchments.geojson: subwatersheds, streams and the catchments that What drains here walks upstream (USGS WBD, NHDPlus HR; docs/watersheds.md)
 slope.py              builds site/data/slope_series.json, slope_barrio.json and the Slope layer's image slope_surface.png: the slope of the land by barrio and municipio (USGS 3DEP 10 m, Horn's method; docs/slope.md)
 tree_height.py        builds site/data/tree_height_series.json and tree_height_barrio.json: the tree height lost with Hurricane María, from the lidar flown before and after it (docs/tree-height.md)
+tree_regrowth.py      measures how much of that height had come back by 2023-2025, in 200 random places of a third lidar flight (docs/tree-regrowth.md)
 climb.py              builds site/data/climb_series.json and climb_barrio.json: the climb on the walk to a stop with a current timetable, by barrio and municipio (USGS 3DEP; walknet.nearest_paths; docs/climb.md)
 landslide.py          builds site/data/landslide_series.json and landslide_barrio.json: land in each landslide susceptibility class, and land and residents in the high classes (USGS), by barrio and municipio (docs/landslide.md)
 conditions.py         builds site/data/conditions_series.json and conditions_barrio.json: EPA sites, impaired waters, non-attainment, severe housing problems, street intersections, drive time to a hospital, by barrio and municipio (docs/conditions.md)

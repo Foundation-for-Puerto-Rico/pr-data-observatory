@@ -81,7 +81,7 @@ A layer of places (schools, colleges, bridges, libraries…) has points and no v
 - **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
 - **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
 
-### Tracts and hexagons in the Insights
+### Tracts and hexagons in the Insights and the workbench
 
 A layer drawn by census tract, hexagon, ZIP code or subbarrio has one value per area and none per municipio. `site/js/areas.js` (loaded with `points.js`) reads the measure its legend shows ("Shade by") from the file the layer already loaded.
 
@@ -91,6 +91,7 @@ A layer drawn by census tract, hexagon, ZIP code or subbarrio has one value per 
 - **Less reliable estimates** (`<measure>_u` in the tract files) are marked in the ranking.
 - **Where an area is.** Its file's municipio (`m`, or `mun`), else the municipio its center falls in (hexagons, ZIP codes). A coastal hexagon whose center is in the water takes the municipio that holds the most of its corners; one with no corner on land has none and is left out of the regions only.
 - **Filters.** A region, or "Only what the map shows" (by the center of each area). "Count only this area" does not apply, and the panel says so.
+- **Workbench.** The Places tab also lists these layers, with one row per area and one column per measure of the legend's "Shade by". It starts sorted by the measure on the map, the highest first. "less reliable" and "fewer than 10 homes; not shown" stand beside the values they belong to. The CSV has every area found (the table draws 300 rows at a time) and adds the area's code (GEOID, ZIP code or hexagon id), the margins of error and cautions of the file, and the latitude and longitude of its center. `table(k)` in `areas.js` makes it, and `bench()` in `points.js` draws it.
 
 ### What is kept in the browser
 
