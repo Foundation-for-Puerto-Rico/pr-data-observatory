@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-28",
+   "modified": "2026-12-29",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -2581,8 +2581,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-12-22",
-     "version": "6",
+     "modified": "2026-12-29",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -3307,8 +3307,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3363,8 +3363,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3385,7 +3385,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_municipio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 33074,
+       "byteSize": 33076,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3419,8 +3419,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3441,7 +3441,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 227608,
+       "byteSize": 227605,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6087,8 +6087,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-28",
-     "version": "23",
+     "modified": "2026-12-29",
+     "version": "24",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6117,7 +6117,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/municipalities.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 166794,
+       "byteSize": 166795,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6685,8 +6685,8 @@
       ]
      },
      "issued": "2026-12-20",
-     "modified": "2026-12-28",
-     "version": "2",
+     "modified": "2026-12-29",
+     "version": "3",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -6725,8 +6725,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-28",
-     "version": "15",
+     "modified": "2026-12-29",
+     "version": "16",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6743,7 +6743,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/operators.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 106317,
+       "byteSize": 106319,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7232,8 +7232,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-28",
-     "version": "8",
+     "modified": "2026-12-29",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7249,7 +7249,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/population_blocks.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1134751,
+       "byteSize": 1134706,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10003,8 +10003,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-28",
-     "version": "36",
+     "modified": "2026-12-29",
+     "version": "37",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10048,8 +10048,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-28",
-     "version": "28",
+     "modified": "2026-12-29",
+     "version": "29",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10065,7 +10065,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_routes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 809519,
+       "byteSize": 803180,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
