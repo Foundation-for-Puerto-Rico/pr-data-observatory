@@ -135,9 +135,12 @@ The build stops when a table is not the one expected, when a region is missing, 
 Puerto Rico's figure (within rounding).
 
 **Where it is.** The page "Crops by agricultural region" of the Knowledge Area (`site/crops-by-region.html`, since 2026-12-21), the Data page and the data
-dictionary ("Crops by agricultural region"). The page is tables only: one for each crop, with a row for Puerto Rico and one for each region, and the
+dictionary ("Crops by agricultural region"). The page has a table for each crop, with a row for Puerto Rico and one for each region, and the
 list of each region's municipios. A withheld figure reads "withheld" and one that is not available reads "not available"; neither is ever a zero.
 `docs/analysis/crops-by-region-2026-12/make_page.py` writes the page and its Spanish from the file, and stops if a figure has no value and no flag.
+Since 2026-12-28 it also has charts (`site/js/crops_page.js`, on the shared chart module): the change in cuerdas of each crop from 2018 to 2022 in
+Puerto Rico, and, for each crop, the eight regions in both censuses by cuerdas, farms, or harvest or sales. They are bars, not lines, because two
+censuses are not a trend. A withheld figure has no bar and the line under the chart names it. The charts read `ag_regions.json` once the page is ready.
 There is no map view of the regions: the map shades municipios, and a regional figure must not be drawn on a municipio as if it were its own.
 
 **The tables that hold several items each (added 2026-12-23).** The file also holds 31 items from four tables, each for the island and the eight
