@@ -219,48 +219,73 @@ def tops(xyz, x, y, n=30, cell=2):
     return out
 
 
-def plot(job):
-    """One plot from the raw points of both flights: the mean of the highest first return in cells of 2 m, with as many pulses in one flight as in the other."""
+def flown(files, token, flight, x, y):
+    """The raw points of one flight over the plot whose corner is x, y: x, y, z, return number, class. None: a file did not answer or the flight has no points there."""
     import laspy
     import numpy as np
     from laspy.copc import Bounds, CopcReader
     from pyproj import Transformer
-    row, col, seed, files, token = job
-    x, y = X0 + col * CELL, Y1 - row * CELL - SIDE
     lon, lat = Transformer.from_crs(EPSG, 4326, always_xy=True).transform(x + SIDE / 2, y + SIDE / 2)
-    first = {}
-    for flight, name in FLIGHTS.items():
-        parts = []
-        for f in files:
-            b = f["bbox"]
-            if name not in f["id"] or not (b[0] <= lon <= b[-2 if len(b) == 4 else 3] and b[1] <= lat <= b[-1 if len(b) == 4 else 4]):
-                continue
-            for attempt in range(4):
-                try:
-                    with CopcReader.open(f["href"] + token) as r:
-                        crs = r.header.parse_crs()
-                        c = Transformer.from_crs(EPSG, crs, always_xy=True).transform(x + SIDE / 2, y + SIDE / 2)[:2]
-                        half = SIDE * .55
-                        p = r.query(Bounds(mins=np.array([c[0] - half, c[1] - half]), maxs=np.array([c[0] + half, c[1] + half])))
-                    break
-                except (OSError, laspy.errors.LaspyException):
-                    time.sleep(3 * (attempt + 1))
-            else:
-                return None
-            if not len(p):
-                continue
-            px, py = np.array(p.x), np.array(p.y)
-            if "20N" in str(crs):
-                px, py = Transformer.from_crs(26920, EPSG, always_xy=True).transform(px, py)
-            keep = (np.array(p.return_number) == 1) & ~np.isin(np.array(p.classification), (7, 9, 18)) & (px >= x) & (px < x + SIDE) & (py >= y) & (py < y + SIDE)
-            parts.append(np.c_[px, py, np.array(p.z)][keep])
-        if not parts or sum(map(len, parts)) < 1000:
+    parts = []
+    for f in files:
+        b = f["bbox"]
+        if FLIGHTS[flight] not in f["id"] or not (b[0] <= lon <= b[-2 if len(b) == 4 else 3] and b[1] <= lat <= b[-1 if len(b) == 4 else 4]):
+            continue
+        for attempt in range(4):
+            try:
+                with CopcReader.open(f["href"] + token) as r:
+                    crs = r.header.parse_crs()
+                    c = Transformer.from_crs(EPSG, crs, always_xy=True).transform(x + SIDE / 2, y + SIDE / 2)[:2]
+                    half = SIDE * .55
+                    p = r.query(Bounds(mins=np.array([c[0] - half, c[1] - half]), maxs=np.array([c[0] + half, c[1] + half])))
+                break
+            except (OSError, laspy.errors.LaspyException):
+                time.sleep(3 * (attempt + 1))
+        else:
             return None
-        first[flight] = np.vstack(parts)
+        if not len(p):
+            continue
+        px, py = np.array(p.x), np.array(p.y)
+        if "20N" in str(crs):
+            px, py = Transformer.from_crs(26920, EPSG, always_xy=True).transform(px, py)
+        keep = (px >= x) & (px < x + SIDE) & (py >= y) & (py < y + SIDE)
+        parts.append(np.c_[px, py, np.array(p.z), np.array(p.return_number), np.array(p.classification)][keep])
+    return np.vstack(parts) if parts else None
+
+
+def firsts(p):
+    """The first return of each pulse, without noise and water."""
+    import numpy as np
+    return p[(p[:, 3] == 1) & ~np.isin(p[:, 4], (7, 9, 18)), :3]
+
+
+def plot(job):
+    """One plot from the raw points of both flights: the mean of the highest first return in cells of 2 m, with as many pulses in one flight as in the other."""
+    import numpy as np
+    row, col, seed, files, token = job
+    x, y, first = X0 + col * CELL, Y1 - row * CELL - SIDE, {}
+    for flight in FLIGHTS:
+        p = flown(files, token, flight, x, y)
+        if p is None or len(firsts(p)) < 1000:
+            return None
+        first[flight] = firsts(p)
     n, rng = min(map(len, first.values())), np.random.default_rng(seed)
     a, b = (tops(first[k][rng.choice(len(first[k]), n, replace=False)], x, y) for k in ("after", "before"))
     return {"row": int(row), "col": int(col), "pulses_m2": {k: round(len(v) / SIDE ** 2, 1) for k, v in first.items()},
             "top_before": round(float(np.nanmean(b)), 2), "change": round(float(np.nanmean(a - b)), 2)}
+
+
+def finder():
+    """What gives the files of raw points over a plot, and the token to read them."""
+    from pyproj import Transformer
+    files, token = items("3dep-lidar-copc")
+    files = [{"id": f["id"], "bbox": f["bbox"], "href": f["assets"]["data"]["href"]} for f in files]
+    back = Transformer.from_crs(EPSG, 4326, always_xy=True)
+
+    def near(r, c):
+        lon, lat = back.transform(X0 + c * CELL + SIDE / 2, Y1 - r * CELL - SIDE / 2)
+        return [f for f in files if f["bbox"][0] <= lon <= f["bbox"][-2 if len(f["bbox"]) == 4 else 3] and f["bbox"][1] <= lat <= f["bbox"][-1 if len(f["bbox"]) == 4 else 4]]
+    return near, token
 
 
 def sample():
@@ -268,19 +293,12 @@ def sample():
     import conditions
     zone, was, now = zones(conditions.Barrios().ids), surface("before"), surface("after")
     rng, jobs = np.random.default_rng(SEED), []
-    files, token = items("3dep-lidar-copc")
-    files = [{"id": f["id"], "bbox": f["bbox"], "href": f["assets"]["data"]["href"]} for f in files]
     h = SIDE // CELL // 2
     while len(jobs) < PLOTS:
         r, c = int(rng.integers(0, NR - 10)), int(rng.integers(0, NC - 10))
         if zone[r + h, c + h] and np.isfinite(was[r + h, c + h]) and np.isfinite(now[r + h, c + h]):
             jobs.append((r, c, len(jobs)))
-    from pyproj import Transformer
-    back = Transformer.from_crs(EPSG, 4326, always_xy=True)
-
-    def near(r, c):
-        lon, lat = back.transform(X0 + c * CELL + SIDE / 2, Y1 - r * CELL - SIDE / 2)
-        return [f for f in files if f["bbox"][0] <= lon <= f["bbox"][-2 if len(f["bbox"]) == 4 else 3] and f["bbox"][1] <= lat <= f["bbox"][-1 if len(f["bbox"]) == 4 else 4]]
+    near, token = finder()
     with ProcessPoolExecutor(12) as pool:
         got = [p for p in pool.map(plot, [(r, c, s, near(r, c), token) for r, c, s in jobs]) if p]
     PLOTS_FILE.parent.mkdir(parents=True, exist_ok=True)

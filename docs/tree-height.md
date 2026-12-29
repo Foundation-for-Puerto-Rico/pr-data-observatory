@@ -36,7 +36,7 @@ The dates come from USGS's own list of lidar projects (WESM). María crossed on 
 - **Not only María.** Irma, cutting, fire and landslides between the flights count too.
 - **Not dead trees.** A tree that lost its crown and lives counts as height lost.
 - **Not a ranking of neighbors.** Differences of a few points between two barrios are within the error.
-- **Not recovery.** The 2023-2025 flight has points but no surface heights yet. Comparing it would show how much came back.
+- **Not recovery.** By 2024 the trees had grown back about 55% of the height they lost, measured in 200 of the sample places (`docs/tree-regrowth.md`). There is no map of it: the 2023-2025 flight has points but no surface heights yet.
 
 102 barrios have no value: 65 have fewer than 25 hectares of trees, 22 were not flown in both dates, and 15 have more than 10% of their cells left out as noise.
 
