@@ -81,6 +81,17 @@ A layer of places (schools, colleges, bridges, libraries…) has points and no v
 - **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
 - **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
 
+### Tracts and hexagons in the Insights
+
+A layer drawn by census tract, hexagon, ZIP code or subbarrio has one value per area and none per municipio. `site/js/areas.js` (loaded with `points.js`) reads the measure its legend shows ("Shade by") from the file the layer already loaded.
+
+- **Which layers.** Every layer of `core/facilities.js` with `area`, except the earthquake shaking, the legislative districts and the critical habitat. Opportunity Zones, Qualified Census Tracts and New Markets tracts are kinds: they show counts and no median.
+- **The figures** are the median of the areas with the range of the middle half, how many areas fall in each class of the legend (same colors), the five highest and five lowest, and the median by tourism region. Nothing is added up or weighted: each area counts the same, so the median is not Puerto Rico's own figure, and the panel says so.
+- **Ties.** When more than five areas share the highest or lowest value, the panel gives the value and the count, not five picked at random.
+- **Less reliable estimates** (`<measure>_u` in the tract files) are marked in the ranking.
+- **Where an area is.** Its file's municipio (`m`, or `mun`), else the municipio its center falls in (hexagons, ZIP codes). A coastal hexagon whose center is in the water takes the municipio that holds the most of its corners; one with no corner on land has none and is left out of the regions only.
+- **Filters.** A region, or "Only what the map shows" (by the center of each area). "Count only this area" does not apply, and the panel says so.
+
 ### What is kept in the browser
 
 | Key | What |

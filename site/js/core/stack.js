@@ -5,7 +5,7 @@
      Stack.mini(title, rows)                the same rows without the note (the legend on the map itself)
      Stack.bivCells(E, A, B, ea, eb)        two shaded layers together: each place's square of the 3 x 3 grid, [class of B, class of A], or null
      Stack.bivWords(E, A, B, r, c)          a square in words ("High in both"), for the legend and the hover card (core/popup.js)
-   Two datasets together (decision 133, step 2): each dataset has an axis bar in its own colors, the one read upward in pink and the one read to the right in teal, ending
+   Two datasets together (decision 133, step 2): each dataset has an axis bar in its own colors, the one read upward in blue and the one read to the right in orange, ending
    in an arrowhead, and its name in a chip edged with that color; the low / middle / high marks recede, and pointing at a name, a mark or a color lights the parts that go
    with it (css/economy.css). "Swap" (data-ecbivswap, economy.js) puts the other dataset upward.
    Groups within a region (decision 133, step 3a): "Groups within" (data-ecwithin, economy.js) offers All of Puerto Rico (the default) and each region of whole
