@@ -74,9 +74,10 @@ You need the Contributor role on the resource group.
 
 ## How publishing works
 
-`.github/workflows/pages.yml` runs on every push to `main` that touches `site/`, `connector/`, or the workflow itself. Its one job:
+`.github/workflows/pages.yml` runs on every push to `main` that touches `site/`, `connector/`, or the workflow itself. Its jobs:
 
 - **`azure`** runs the privacy checks on `places.json` and then uploads `site/` to the Static Web App with the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret. Nothing reaches the site when a check fails.
+- **`rehearsal`** builds the generated files again and compares them with the stored ones. It publishes nothing and never stops `azure` ([generated-files.md](generated-files.md)).
 
 ## Security headers
 
