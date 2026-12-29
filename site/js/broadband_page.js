@@ -14,7 +14,7 @@
   const lang = () => (root.I18N && I18N.lang === 'es' ? 'es' : 'en');
   const loc = () => (lang() === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => v == null || !isFinite(v) ? '—' : fmt(v, d) + '%';
   const pts = (v, d = 1) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt(Math.abs(v), d) + ' ' + T('points');
   const sgn = (v) => v == null || !isFinite(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt(Math.abs(v), 0);
   const escH = (s) => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'));
@@ -118,7 +118,7 @@
   }
   function legend(m) {
     const b = m.breaks, lab = [`< ${fmt(b[0])}`, ...b.slice(0, -1).map((x, i) => `${fmt(x)}–${fmt(b[i + 1])}`), `≥ ${fmt(b[b.length - 1])}`];
-    return `<div class="pm-legend bb-legend" aria-hidden="true">${m.ramp.map((c, i) => `<span class="pm-keyrow"><i style="background:${c}"></i>${escH(lab[i])}${lang() === 'es' ? ' %' : '%'}</span>`).join('')}<span class="pm-keyrow"><i class="bb-none"></i>${escH(T('No locations'))}</span></div>`;
+    return `<div class="pm-legend bb-legend" aria-hidden="true">${m.ramp.map((c, i) => `<span class="pm-keyrow"><i style="background:${c}"></i>${escH(lab[i])}%</span>`).join('')}<span class="pm-keyrow"><i class="bb-none"></i>${escH(T('No locations'))}</span></div>`;
   }
   function drawMap() {
     if (!GEO) return;

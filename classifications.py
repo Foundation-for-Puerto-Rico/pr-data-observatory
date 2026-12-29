@@ -25,7 +25,7 @@ GROUP = "Lists of classes"
 HOW = ("The revision says which edition of the codes a file uses. When two files use different editions of a list, the same code can stand for "
        "different things in each, so compare them only class by class through a table that moves one edition to the other.")
 HOW_ES = ("La revisión indica qué edición de los códigos usa un archivo. Cuando dos archivos usan ediciones distintas de una lista, el mismo código "
-          "puede significar cosas distintas en cada uno; compárelos solo clase por clase, mediante una tabla que lleve una edición a la otra.")
+          "puede significar cosas distintas en cada uno; compárelos solo clase por clase, mediante una tabla que convierta los códigos de una edición a la otra.")
 NO_REVISION = ("The source names no edition of these codes: the list is the one in the release each file was read from, and the file states the "
                "date of that release.")
 OWN = "The observatory groups the source's codes into its own list in the script that builds the file; that script is the list's revision."

@@ -1141,7 +1141,7 @@
    "file": "transit_routes.geojson",
    "title": {
     "en": "Transit routes, all operators",
-    "es": "Rutas de transporte público, todos los operadores"
+    "es": "Rutas de transporte colectivo, todos los operadores"
    },
    "domains": [
     "infrastructure.mobility"
@@ -1200,7 +1200,7 @@
    "file": "route_compare.json",
    "title": {
     "en": "Route analysis: bus routes compared on service, route, peak-hour intersections, connections and residents",
-    "es": "Análisis de ruta: rutas de autobús comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
+    "es": "Análisis de ruta: rutas de guagua comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
    },
    "domains": [
     "infrastructure.mobility",
@@ -1274,7 +1274,7 @@
      "note": "Two questions for Compliance before the 'In review' marker is taken off: (1) the GII 2020 is CC BY-NC-ND 3.0 IGO and FPR's printed ranks place Puerto Rico among its values (a derived result that WIPO can confirm); (2) three 2021 values come from proprietary sources (IHS Markit country risk, Clarivate Web of Science, Brand Finance) and are shown as FPR published them in 2021, with attribution and not updated. The GII 2026 comparison uses WIPO's CC BY 4.0 database and publishes only counts and percentiles, not third-party values.",
      "summary": {
       "en": "GII 2020 ranks (CC BY-NC-ND) and three proprietary 2021 values",
-      "es": "posiciones del GII 2020 (CC BY-NC-ND) y tres valores propietarios de 2021"
+      "es": "posiciones del GII 2020 (CC BY-NC-ND) y tres valores de fuentes privadas de 2021"
      }
     }
    ]
@@ -2042,7 +2042,7 @@
    "file": "data_facts.json",
    "title": {
     "en": "Facts from the source: every figure compared with its publisher",
-    "es": "Datos de la fuente: cada cifra comparada con su publicador"
+    "es": "Datos de la fuente: cada cifra comparada con la de quien la publica"
    },
    "domains": [
     "system.docs"
@@ -4841,7 +4841,7 @@
    "file": "conditions_series.json",
    "title": {
     "en": "Local conditions by municipio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS), street intersections and drive time to a general hospital",
-    "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en auto a un hospital general"
+    "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en carro a un hospital general"
    },
    "domains": [
     "environment",
@@ -4893,7 +4893,7 @@
    "file": "conditions_barrio.json",
    "title": {
     "en": "Local conditions by barrio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS, estimated), street intersections and drive time to a general hospital, 901 barrios",
-    "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en auto a un hospital general, 901 barrios"
+    "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en carro a un hospital general, 901 barrios"
    },
    "domains": [
     "environment",
@@ -5610,7 +5610,7 @@
    "file": "climb_series.json",
    "title": {
     "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP)",
-    "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP)"
+    "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo permitido para una rampa (USGS 3DEP)"
    },
    "geography": {
     "level": "municipio",
@@ -5950,7 +5950,7 @@
    "cadence": "snapshot",
    "tier": "small",
    "published": "2026-12",
-   "note": "1,554 stops of the 12 municipal bus and trolley services that publish no timetable feed (Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186 and eight more), from the National Transit Map (stops downloaded 2026-09-23): id, name, op, municipio, geoid, wc. Not counted in the access measures. Built by ntm_stops.py; docs/dx4-point-layers.md.",
+   "note": "1,050 stops of the 8 municipal bus and trolley services that publish no timetable feed (Carolina 449, Barceloneta 190, Camuy 136, Toa Baja 134 and four more; read 2026-12-28), from the National Transit Map (stops downloaded 2026-09-23): id, name, op, municipio, geoid, wc. Not counted in the access measures. Built by ntm_stops.py; docs/dx4-point-layers.md.",
    "review": []
   },
   {
@@ -6221,7 +6221,7 @@
    "file": "broadband_series.json",
    "title": {
     "en": "Fixed broadband by municipio, June 2023-2026: locations, the shares served, underserved and unserved (NTIA BEAD tiers), and fiber (FCC Broadband Data Collection)",
-    "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones servidas, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
+    "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones con servicio, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
    },
    "geography": {
     "level": "municipio",
@@ -7313,7 +7313,7 @@
    "file": "slope_series.json",
    "title": {
     "en": "Slope of the land by municipio: land steeper than 15% and than 30%, and the mean slope (USGS 3DEP 10 m)",
-    "es": "Pendiente del terreno por municipio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
+    "es": "Pendiente del terreno por municipio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
    },
    "geography": {
     "level": "municipio",
@@ -7344,7 +7344,7 @@
    "file": "slope_barrio.json",
    "title": {
     "en": "Slope of the land by barrio: land steeper than 15% and than 30%, and the mean slope, 901 barrios (USGS 3DEP 10 m)",
-    "es": "Pendiente del terreno por barrio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
+    "es": "Pendiente del terreno por barrio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
    },
    "geography": {
     "level": "barrio",
@@ -7577,7 +7577,7 @@
    "file": "landcover_surface_change.json",
    "title": {
     "en": "Land cover change image: its corners, size, periods and pairs of classes",
-    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases"
+    "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus períodos y sus pares de clases"
    },
    "geography": {
     "level": "none",
@@ -7598,6 +7598,72 @@
    ],
    "tier": "small",
    "note": "The corners (west, south, east, north), size and periods of landcover_surface_change.png, the classes with the hectares each gained (became_ha) and lost (was_ha), and the pairs of old and new class with their color. Built by landcover.py."
+  },
+  {
+   "id": "tree_height_series",
+   "file": "tree_height_series.json",
+   "title": {
+    "en": "Tree height lost with Hurricane María, by municipio (USGS lidar, 2016-2017 against 2018-2019)",
+    "es": "Altura que perdieron los árboles con el huracán María, por municipio (lidar del USGS, 2016-2017 contra 2018-2019)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_lidar",
+    "usgs_3dep_1m",
+    "overture_buildings",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "2 datasets for the 78 municipios and Puerto Rico (the key list ends with 72): how much lower the top of the trees was after Hurricane María than before it, in percent and in meters, on average over the area's wooded land. An estimate, corrected with sample plots measured from the raw laser points. Built by tree_height.py; docs/tree-height.md."
+  },
+  {
+   "id": "tree_height_barrio",
+   "file": "tree_height_barrio.json",
+   "title": {
+    "en": "Tree height lost with Hurricane María, by barrio, 901 barrios (USGS lidar, 2016-2017 against 2018-2019)",
+    "es": "Altura que perdieron los árboles con el huracán María, por barrio, 901 barrios (lidar del USGS, 2016-2017 contra 2018-2019)"
+   },
+   "geography": {
+    "level": "barrio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "environment.land",
+    "environment",
+    "hazards"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_lidar",
+    "usgs_3dep_1m",
+    "overture_buildings",
+    "census_tiger"
+   ],
+   "tier": "small",
+   "note": "The same 2 datasets as tree_height_series.json for the 901 barrios, under the same keys, in the order of geo.ids (the crosswalk's). A barrio with fewer than 25 hectares of trees, not flown in both dates, or with too much noise has no value (noValueWhy). Built by tree_height.py."
   },
   {
    "id": "treeloss_series",
@@ -7697,7 +7763,7 @@
    "file": "treeloss_surface.json",
    "title": {
     "en": "Tree cover loss image: its corners, size, years and periods",
-    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+    "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus períodos"
    },
    "geography": {
     "level": "none",
@@ -7777,7 +7843,7 @@
    "file": "health_conditions.json",
    "title": {
     "en": "Health conditions of adults in Puerto Rico: the share with each of 15 chronic conditions and risk factors, 2011 to 2025, with the median US state (CDC BRFSS)",
-    "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con el estado mediano de EE. UU. (CDC BRFSS)"
+    "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con la mediana de los estados de EE. UU. (CDC BRFSS)"
    },
    "domains": [
     "health"
@@ -8258,6 +8324,34 @@
    ],
    "tier": "large",
    "note": "36,617 closed depressions 0.3 m deep or more and 1,000 m2 or larger, largest first: d (greatest depth, m), a (area, m2), v (volume, m3), k (1: a sinkhole in USGS's checked inventory of the northwest karst) and mm (runoff that fills it, mm; absent for sinkholes and where the land that drains to it goes beyond what was studied). 16.9 MB, 3.6 MB compressed; loaded only when the layer is switched on. Built by hand with lowspots.py (lidar-rs); docs/low-spots.md."
+  },
+  {
+   "id": "relief",
+   "file": "relief.pmtiles",
+   "title": {
+    "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+    "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "environment.land",
+    "hazards"
+   ],
+   "time": {
+    "type": "snapshot"
+   },
+   "licence_class": "open",
+   "cadence": "snapshot",
+   "published": "2026-12",
+   "review": [],
+   "sources": [
+    "usgs_3dep_1m"
+   ],
+   "tier": "large",
+   "note": "Pictures of the bare ground, shaded, in one PMTiles file: 256-pixel WebP tiles, zooms 8 to 15 (about 4.5 m of ground for each dot at 15), transparent over the sea. Shades, not heights. The browser reads only the tiles in view (a map view asks for some 20 tiles of about 5 KB). 193 lidar tiles of 10 km, Mona included. Built by hand with relief.py; docs/relief.md."
   },
   {
    "id": "watersheds",
@@ -9258,7 +9352,7 @@
    "file": "electricity_bill.json",
    "title": {
     "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
-    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+    "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada período desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
    },
    "geography": {
     "level": "island",
@@ -9568,8 +9662,8 @@
    "id": "ag_regions",
    "file": "ag_regions.json",
    "title": {
-    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
-    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+    "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture)",
+    "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA)"
    },
    "domains": [
     "economy.agriculture"
@@ -9592,7 +9686,7 @@
    "tier": "small",
    "published": "2026-12",
    "review": [],
-   "note": "Tables 44 to 78 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
+   "note": "Tables 44 to 81 of the 2022 volume (ag_regions.py): for Puerto Rico and each of the eight agricultural regions, the farms that grow each of 34 crops, the cuerdas in the crop and the quantity harvested, in the census years 2022 and 2018 (rambutan: 2022 only). Since 2026-12-23 it also holds 31 items from the four tables that hold several each: the total of fruits and coconuts (Table 62: farms and cuerdas), six items of vegetables or melons (Table 79, harvest in pounds), 13 nursery and greenhouse items (Table 80: farms, cuerdas and sales in dollars) and 11 items of grasses (Table 81, harvest in tons). A total is its table's own figure and is not added up from the items. The census does not publish crops by municipio. A regional figure is never divided among the municipios of the region; the file lists each region's municipios only to say which region a municipio is in. A withheld figure, (D), and one not available, (NA), are null and named in 'flags'; a dash is the census's zero. The eight agricultural regions are USDA's own grouping of municipios, not one of the observatory's joinable geographies, so the record names no geography level."
   },
   {
    "id": "econ_census_series",
@@ -10173,6 +10267,39 @@
    "published": "2026-12",
    "review": [],
    "note": "For the second simulation of the Simulations page. Each 2020 Census block with residents as a place on its nearest road (the road's number in roads.bin and the share of its length), without its id; the hospitals of the place index placed the same way; and the bridges of the National Bridge Inventory whose closure, one at a time, leaves the most residents with no open road to a hospital or with a drive 5 or more minutes longer. Also the roads that cutoff.py closes in FEMA's 1% annual chance flood area, each by its first and last closed point, and what closing them all at once gives. Tied to one roads.bin by its hash: rebuild it after roads.py. An estimate, checked against four real closures. Built by road_closures.py; docs/simulations.md."
+  },
+  {
+   "id": "fires_monthly",
+   "file": "fires_monthly.json",
+   "title": {
+    "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+    "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "time": {
+    "type": "period",
+    "first": 2019,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "sources": [
+    "nasa_firms",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "For the third section of the Simulations page. The detections of fire_n (fires_series.json) by month: one row for each year, month and municipio with any, [year, month, position in geo.ids, detections]; a row not listed is zero. Complete years only. No point is published. Built by fires.py (python fires.py --months needs no key); docs/fires.md, docs/simulations.md."
   }
  ]
 }

@@ -12,7 +12,7 @@
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const usd = (v, d = 0) => v == null || !isFinite(v) ? '—' : (lang() === 'es' ? fmt(v, d) + ' $' : '$' + fmt(v, d));
   const big = (v) => v >= 1e9 ? usd(v / 1e9, 2) + ' ' + T('billion') : v >= 1e6 ? usd(v / 1e6, 1) + ' ' + T('million') : usd(v);
-  const pct = (v, d = 1) => fmt(v, d) + (lang() === 'es' ? ' %' : '%');
+  const pct = (v, d = 1) => fmt(v, d) + '%';
 
   // The money measures (per resident, summed over the years) and the need measures. 'all' adds the three FEMA programs; HUD's money is never added
   // to FEMA's (another time base: the year HUD obligated it).

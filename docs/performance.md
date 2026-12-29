@@ -449,3 +449,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Road closures simulation (2026-12-23).** The new file `road_closures.json` and its weights take the catalog the map reads first to 38,929 bytes, 17 over its 38 KB budget, which is now 40 KB. The simulation loads nothing until a visitor opens it.
 
 **Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
+
+**Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.

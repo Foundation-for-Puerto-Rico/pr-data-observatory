@@ -4,6 +4,8 @@ Step C of the GeoAI sources plan (`docs/geoai-sources-proposal-2026-11.md`, HAND
 
 `fires.py` writes `fires_series.json`: three datasets for the 78 municipios and Puerto Rico, in the Analysis tab's group "Environment · Fires (NASA FIRMS)". **No point is published.** A detection is a 375 m pixel, and in a populated area that pixel can hold a house, so the file holds only counts by municipio.
 
+`fires.py` also writes `fires_monthly.json`: the same detections of the complete years, by month and municipio, for the Simulations page (`docs/simulations.md`). `python fires.py --months` writes only that file and needs no key.
+
 ## The source
 
 NASA FIRMS (Fire Information for Resource Management System, part of LANCE) gives active fire detections from the VIIRS instrument at 375 m. The observatory uses one satellite, **NOAA-20**, for every year, so the years compare:

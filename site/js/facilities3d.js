@@ -10,6 +10,10 @@ const Facilities3D = (() => {
   const sw = (k) => $('#' + F.LAYERS[k].id);
   let hz = null;   // facility_hazards.json, loaded with the first tested layer
   F.quakeMin(Core.viewstate.parse(location.hash).qm || 2.5);   // the earthquakes' minimum magnitude of the address (qm=), before the layer is drawn
+  F.picksRead(location.hash);   // the colors and the measures picked for these layers (fc=, fm=), before they are drawn
+  /** The colors and measures picked, in the address (fc=, fm=). */
+  const savePicks = () => history.replaceState(null, '', F.picksWrite(location.hash) || location.pathname + location.search);
+  const areasOn = () => F.KEYS.filter(q => F.LAYERS[q].area && sw(q) && sw(q).checked).map(q => ({ k: q, drawn: !!map.getLayer('fac-' + q) && map.getLayoutProperty('fac-' + q, 'visibility') !== 'none' }));
   // The Earthquakes layer's minimum magnitude (the legend's picker, as on the 2D map): a MapLibre filter, the note and legend follow; the address keeps it (qm=)
   function quakeMin(v) {
     const was = F.quakeMin(); if (F.quakeMin(v) === was) return null;
@@ -24,10 +28,22 @@ const Facilities3D = (() => {
   document.addEventListener('change', (e) => {   // an area layer's measure picker (the hexagon grid): new fill colors and legend
     const k = e.target && e.target.dataset && e.target.dataset.facMeasure; if (!k || !F.LAYERS[k] || !(F.LAYERS[k].area || F.sizedSpec(k))) return;
     (F.LAYERS[k].area || F.LAYERS[k].sized).pick = +e.target.value;
+    restyle(k); savePicks(); if (typeof writeState === 'function') writeState();
+  });
+  /** The drawn layer and its legend, after another measure or other colors. */
+  function restyle(k) {
     if (F.sizedSpec(k)) { if (docs[k] && map.getSource('fac-' + k)) { docs[k].features.forEach(f => { f.properties._c = F.sizedStyle(k, f.properties).color; }); map.getSource('fac-' + k).setData(docs[k]); } }   // points: the color of each circle
     else if (map.getLayer('fac-' + k)) { map.setPaintProperty('fac-' + k, 'fill-color', stepOf(k)); if (F.LAYERS[k].area.events) map.setFilter('fac-' + k, F.areaFilter(k, docs[k])); }   // the shaking: another earthquake
     if (docs[k]) F.noteEl(k, document).innerHTML = esc(F.noteText(k, docs[k], T('Columns by municipality → Any dataset'))) + F.legendHtml(k, docs[k]);
+  }
+  document.addEventListener('change', (e) => {   // the colors of a layer (the legend's "Colors" list, as on the 2D map; fc= in the address)
+    const k = e.target && e.target.dataset && e.target.dataset.facRamp; if (!k || !F.LAYERS[k]) return;
+    F.rampOf(k, e.target.value); restyle(k);
+    savePicks();
+    if (typeof writeState === 'function') writeState();
+    const s = document.querySelector(`[data-fac-ramp="${k}"]`); if (s) s.focus();   // the list is drawn anew
   });
+  window.addEventListener('hashchange', () => { F.picksRead(location.hash).filter(k => docs[k]).forEach(restyle); areasOn().filter(o => o.drawn).forEach(({ k }, i, all) => { if (F.vary(k, all.slice(0, i))) { restyle(k); savePicks(); } }); });   // a pasted address
   async function show(k) {
     const L0 = F.LAYERS[k], id = 'fac-' + k;
     const d = docs[k] || (docs[k] = await Data.json('data/' + L0.file));
@@ -54,7 +70,7 @@ const Facilities3D = (() => {
       hoverCursor(id);
       F.noteEl(k, document).innerHTML = esc(F.noteText(k, d, T('Columns by municipality → Any dataset'))) + F.legendHtml(k, d);   // where this view shows the counts by municipio; an area layer's legend
     }
-    const on = sw(k).checked;
+    const on = sw(k).checked; if (on && F.vary(k, areasOn())) { restyle(k); savePicks(); }
     map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
     F.noteEl(k, document).hidden = !on;
     if (k === 'districts') distShow(F.DIST.pick, false);

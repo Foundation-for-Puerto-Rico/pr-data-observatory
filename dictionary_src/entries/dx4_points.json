@@ -256,8 +256,8 @@
     ],
     "group": "Connections between municipios",
     "plain": "A map layer of the bus and trolley stops of the municipal services that publish no timetable, as the National Transit Map lists them.",
-    "definition": "ntm_stops.geojson: one point per stop (1,554 in Snapshot 2026-12) with id (the stop's id in its feed), name, op (the municipio whose service it is), municipio and geoid (where the point lies), and wc (1 wheelchair boarding possible, 2 not possible; absent when the feed does not say). Its notes give the stops by operator and the National Transit Map's download date.",
-    "geography": "Puerto Rico (12 municipal services)",
+    "definition": "ntm_stops.geojson: one point per stop (1,050 on 2026-12-28) with id (the stop's id in its feed), name, op (the municipio whose service it is), municipio and geoid (where the point lies), and wc (1 wheelchair boarding possible, 2 not possible; absent when the feed does not say). Its notes give the stops by operator and the National Transit Map's download date.",
+    "geography": "Puerto Rico (8 municipal services)",
     "coverage": {
       "timeline": "snapshot",
       "first": 2026,
@@ -270,7 +270,7 @@
       "census_tiger"
     ],
     "source_detail": "NTAD National Transit Map Stops feature service, Puerto Rico's box, stops downloaded from the agencies on 2026-09-23, read 2026-12-19.",
-    "how_to_read": "1,554 stops of 12 municipal services that publish no timetable feed: Carolina 449, Yauco 195, Barceloneta 190, Mayagüez 186, Camuy 136, Toa Baja 134, Cataño 114, Gurabo 66, Cayey 31, Añasco 22, Hormigueros 22, Aguada 9. 539 stops say whether a wheelchair can board. Some stops are outside the municipio that runs the service (Mayagüez's service reaches Añasco; Cataño's reaches Bayamón and Toa Baja).",
+    "how_to_read": "1,050 stops of 8 municipal services that publish no timetable feed: Carolina 449, Barceloneta 190, Camuy 136, Toa Baja 134, Gurabo 66, Cayey 31, Añasco 22, Hormigueros 22. 221 stops say whether a wheelchair can board. Some stops are outside the municipio that runs the service (Carolina's reaches Canóvanas, Trujillo Alto and San Juan; Gurabo's reaches San Lorenzo). Aguada, Cataño, Mayagüez and Yauco left the layer on 2026-12-28, when they began to publish a feed: their stops are now drawn with the timetables.",
     "caveats": [
       "No timetable: a stop on this layer says where a bus or trolley can stop, not when, or whether the service still runs.",
       "These stops are not counted in the transit access measures, which use timetable feeds only.",

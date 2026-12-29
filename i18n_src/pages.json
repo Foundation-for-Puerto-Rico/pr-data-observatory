@@ -159,7 +159,8 @@
           ],
           "scripts": [
             "core/area.js",
-            "points.js"
+            "points.js",
+            "areas.js"
           ]
         },
         "catalog": {
@@ -525,6 +526,16 @@
         "access"
       ],
       "modules": {
+        "regioncompare": {
+          "scopes": [
+            "regioncompare"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "profile_compare.js",
+            "profile_brief.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1935,6 +1946,7 @@
         "sim_player.js",
         "simulations_page.js",
         "closures_page.js",
+        "fires_page.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2646,6 +2658,33 @@
     },
     {
       "file": "slope_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "tree_height_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "tree_height_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],
