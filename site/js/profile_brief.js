@@ -1,4 +1,4 @@
-/* PR Data Observatory: the brief of two regions or districts (profile.html?region=ersv&vs=reg-capital&brief=1; docs/regions.md). Loaded by profile_compare.js on first use: the
+/* PR Data Observatory: the brief of two regions or districts, or a municipio and one of them (profile.html?region=ersv&vs=reg-capital&brief=1; docs/regions.md). Loaded by profile_compare.js on first use: the
    Brief button, or an address with brief=1. A page of one or two sheets to print, save as a PDF or send: the two places on the map, a fixed list of key figures (KEYS), the MOST datasets where they differ most,
    what is missing, how to read them, and the source and license of each.
    It adds no figure: every number is a cell of the comparison (ProfCompare.cells), for the same year and with the same margins. The list is the same for every pair of
@@ -46,24 +46,24 @@ const ProfBrief = (() => {
   }
 
   function draw() {
-    const { names, made, ctx, both, shareNames } = last, { X, P } = ctx, [a, b] = names, { rows, gaps } = pick(X, made), most = ProfCompare.top(X, P.rows, MOST), used = [...new Set([...rows, ...most.map(t => t.r)])], other = I18N.lang === 'es' ? 'en' : 'es';
+    const { names, made, ctx, bothNote } = last, { X, P } = ctx, [a, b] = names, { rows, gaps } = pick(X, made), most = ProfCompare.top(X, P.rows, MOST), used = [...new Set([...rows, ...most.map(t => t.r)])], other = I18N.lang === 'es' ? 'en' : 'es';
     const day = new Date().toLocaleDateString(I18N.lang === 'es' ? 'es-PR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }), ic = (n) => `<span class="ms-icon" aria-hidden="true">${n}</span>`;
     const tr = (r) => { const c = ProfCompare.cells(X, r); return `<tr><th scope="row">${esc(T(r.v.label))}<small>${c.about}</small></th><td class="num">${c.val[0]}</td><td class="num">${c.val[1]}</td><td class="num">${c.dif}${unclear(r) ? `<small>${esc(T('within the margin of error'))}</small>` : ''}</td><td class="num">${c.pr}</td></tr>`; };
-    const why = (g) => (g.why === 'year' ? T('its source has no figure for {year}', { year: ctx.year }) : g.why === 'both' ? T('no value for one or more municipios of each place') : T('no value for one or more municipios of {name}', { name: names[g.who] }));
+    const why = (g) => (g.why === 'year' ? T('its source has no figure for {year}', { year: ctx.year }) : g.why === 'both' ? T(last.places[0].list ? 'no value for one or more municipios of each place' : 'no value for either place') : T(last.places[g.who].list ? 'no value for one or more municipios of {name}' : 'no value for {name}', { name: names[g.who] }));
     const marks = new Set(used.flatMap(r => r.r.filter(Boolean).map(x => ProfRegion.MARK[x.how])));
     const read = [
       ctx.year == null ? T('Each figure is of the latest period its source has, the same for the two places. The rows can be of different years.') : T('Every figure is of {year}.', { year: ctx.year }),
       T('For a count or a total, the smaller figure under it is the one to compare: it takes the size of the place into account. The difference is {a} minus {b} in that figure, before it is rounded.', { a, b }),
       T('Σ is a count or total, added up; ⊕ a share whose parts are published, pooled; ≈ an average of the municipios weighted by residents, or by land area for a share of land (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
       T('A difference has a margin of error (±) only when both figures have one. The others have none, and small ones should be read with care. A larger number is not always better.'),
-      both.ids.length ? (both.twice ? T('In both places: {names}. Their figures count in both, so the two places are more alike than they would be apart.', { names: shareNames }) : T('Split between the two districts: {names}. Each district takes its share of the residents.', { names: shareNames })) : '',
+      bothNote,
       P.failed.length ? T('Some data did not load, so some datasets are missing. Reload the page to try again.') : ''].filter(Boolean);
     const page = address(false), here = address(true).href;
     box().innerHTML = `<div class="pf-brief-actions"><button type="button" class="btn" data-do="close">${esc(T('Back to the comparison'))}</button> <button type="button" class="btn primary" data-do="print">${esc(T('Print or save as PDF'))}</button> <button type="button" class="btn" data-do="link">${esc(T('Copy link'))}</button>
         <a class="btn" href="${esc(address(true, other).href)}" lang="${other}" hreflang="${other}">${other === 'es' ? 'Ver en español' : 'See in English'}</a> <span role="status" id="pBriefSaid"></span></div>
       <header><p class="kicker">${esc(T('PR Data Observatory · Foundation for Puerto Rico'))}</p><h1 id="pBriefH" tabindex="-1">${esc(T('{a} and {b}', { a, b }))}</h1>
         <p class="note">${esc(ctx.year == null ? T('Key figures side by side, latest available') : T('Key figures side by side, {year}', { year: ctx.year }))} · ${esc(T('Prepared on {date}', { date: day }))} · ${esc($('#snapshotLabel').textContent)}</p></header>
-      <div class="prof-top"><div class="prof-map">${$('#pMapFig').innerHTML.replace(/mmh-vs/g, 'mmh-br')}</div><div>${last.places.map((p, k) => `<section class="pf-place"><h2><i style="background:${p.color}"></i>${esc(names[k])}</h2><p>${esc(p.size)}</p><p>${esc(p.list)}</p></section>`).join('')}</div></div>
+      <div class="prof-top"><div class="prof-map">${$('#pMapFig').innerHTML.replace(/mmh-vs/g, 'mmh-br')}</div><div>${last.places.map((p, k) => `<section class="pf-place"><h2><i style="background:${p.color}"></i>${esc(names[k])}</h2><p>${esc(p.size)}</p>${p.list ? `<p>${esc(p.list)}</p>` : ''}</section>`).join('')}</div></div>
       <h2>${esc(T('Key figures'))}</h2>
       ${rows.length ? `<div class="pf-brief-scroll" tabindex="0" role="region" aria-label="${esc(T('Key figures'))}"><table class="pf-brief-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th>${[a, b, T('Difference'), T('Puerto Rico')].map(c => `<th scope="col" class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>` : `<p>${esc(T('None of the key figures has a value here. Choose another period on the comparison.'))}</p>`}
       <p class="note">${esc(T('The key figures are the same for every pair of places. The comparison has {n} datasets:', { n: fmt(P.rows.length) }))} <a href="${esc(page.href)}">${esc(page.href)}</a></p>

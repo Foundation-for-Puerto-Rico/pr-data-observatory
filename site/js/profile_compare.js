@@ -1,18 +1,19 @@
-/* PR Data Observatory: two regions or legislative districts side by side (profile.html?region=ersv&vs=reg-mar; docs/regions.md). Loaded by profile.js the first time a
+/* PR Data Observatory: two regions or legislative districts, or a municipio and one of them, side by side (profile.html?region=ersv&vs=reg-mar, ?area=72003&vs=reg-sol-norte; docs/regions.md). Loaded by profile.js the first time a
    second place is chosen ("Compare with"), after core/mapby.js; it uses the engine and helpers of profile.js and the rules of profile_region.js.
    Every row has one year for both places: the year the profile would show (the dataset's latest, or the page's year). Each place shows
      its own value, made as its profile makes it (ProfRegion.agg, with the same mark: Σ ⊕ ≈ Σ* ⊕*) and, for a count or a dollar total,
      the same figure as a shaded map compares it (per 1,000 residents, per resident, per km², a share…: Core.normalize.defaultNorm, Core.mapby.value).
+   A municipio is not built from parts: it shows its published figure, with its margin and no mark, and the figure a shaded map shows for it.
    The difference is the first place minus the second, in the measure that can be compared: a bigger region has more of everything, so counts are never subtracted.
    It has a margin of error only when both values have one, are shares as published, and share no municipio. The trend has one line for each place, in that measure. */
 const ProfCompare = (() => {
   'use strict';
   const COLOR = ['var(--color-primary-dark)', '#E66101'], BOTH = '#F2C14E';
 
-  /** A place as indexes of the engine and the part of each municipio in it (1 for a region's; a district's share of its residents). */
+  /** A place as indexes of the engine and the part of each municipio in it (1 for a region's; a district's share of its residents). `one`: the index of a municipio that is the whole place. */
   function place(X, reg) {
     const at = reg.ids.map((g, k) => [X.geo.ids.indexOf(g), reg.w ? reg.w[k] : 1]).filter(([i]) => i >= 0 && i < X.geo.pr), part = new Map(at);
-    return { reg, M: at.map(([i]) => i), w: at.map(([, w]) => w), wt: (i) => (part.has(i) ? part.get(i) : 1), has: (i) => part.has(i) };
+    return { reg, one: reg.kind === 'muni' && at.length ? at[0][0] : null, M: at.map(([i]) => i), w: at.map(([, w]) => w), wt: (i) => (part.has(i) ? part.get(i) : 1), has: (i) => part.has(i) };
   }
   /** The municipios in both places, and whether their people count twice: two districts of one chamber split a municipio and share nobody. */
   function shared(a, b) {
@@ -24,8 +25,9 @@ const ProfCompare = (() => {
     const raw = X.values(v.key, o.year == null ? {} : { year: o.year }); if (!raw) return null;
     if (o.year != null && raw.year !== o.year) return { off: true, v };
     const y = raw.year, L0 = { key: v.key, norm: 'value' }, norm = Core.normalize.defaultNorm(v, 'fill'), L = { key: v.key, norm }, same = norm === 'value';
-    const own = (p, yy) => o.agg(X, v, p.M, yy, o.popOf(yy), p.wt);
-    const fair = (p, yy) => { const r = same ? own(p, yy) : Core.mapby.value(X, L, yy, p.M, p.w, { agg: o.agg, field: o.field }); if (!r) return null; const x = same ? r.value : r.v; return isFinite(x) ? x : null; };
+    const alone = (p, yy) => { const a = X.calc(L0, yy), e = X.moe(L0, yy); return a && a[p.one] != null && isFinite(a[p.one]) ? { value: a[p.one], moe: e && e[p.one] != null ? e[p.one] : null, how: 'one' } : null; };
+    const own = (p, yy) => (p.one != null ? alone(p, yy) : o.agg(X, v, p.M, yy, o.popOf(yy), p.wt));
+    const fair = (p, yy) => { if (p.one != null) { const a = X.calc(L, yy), x = a ? a[p.one] : null; return x != null && isFinite(x) ? x : null; } const r = same ? own(p, yy) : Core.mapby.value(X, L, yy, p.M, p.w, { agg: o.agg, field: o.field }); if (!r) return null; const x = same ? r.value : r.v; return isFinite(x) ? x : null; };
     const r = [A, B].map(p => own(p, y)); if (!r[0] && !r[1]) return null;
     const c = [A, B].map(p => fair(p, y)), d = c[0] == null || c[1] == null ? null : c[0] - c[1];
     const m = same && d != null && r[0].moe != null && r[1].moe != null && !o.shared.ids.length ? Math.hypot(r[0].moe, r[1].moe) : null;
@@ -49,24 +51,25 @@ const ProfCompare = (() => {
     return `<svg class="pf-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title>${t.map((s, k) => (s.length ? `<polyline fill="none" stroke="${COLOR[k]}" stroke-width="1.6"${k ? ' stroke-dasharray="4 2"' : ''} points="${s.map(p => `${px(p[0]).toFixed(1)},${py(p[1]).toFixed(1)}`).join(' ')}"/><circle cx="${px(s[s.length - 1][0]).toFixed(1)}" cy="${py(s[s.length - 1][1]).toFixed(1)}" r="2.4" fill="${COLOR[k]}"/>` : '')).join('')}</svg>`;
   }
 
+  const HOW = () => ({ ...ProfRegion.HOW(), one: T('The municipality\'s own figure') });
   /** The cells of a row, as HTML: about (its period and measure), val (the two places), dif, pr. The table and the brief (profile_brief.js) write a figure the same way. */
   function cells(X, r) {
-    const how = ProfRegion.HOW(), num = (x) => esc(X.fmt(r.L0, x)).replace(/,/g, ',<wbr>');   // a long total breaks after a comma on a phone, never inside a group of digits
+    const how = HOW(), num = (x) => esc(X.fmt(r.L0, x)).replace(/,/g, ',<wbr>');   // a long total breaks after a comma on a phone, never inside a group of digits
     const under = (x) => (r.same || x == null ? '' : `<small>${esc(X.fmt(r.L, x))}</small>`);   // the same figure, as a shaded map compares it
-    const val = r.r.map((x, k) => (x ? `<span class="rg-mark" title="${esc(how[x.how])}">${ProfRegion.MARK[x.how]}</span> ${num(x.value)}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(r.L0, x.moe))}</small>` : ''}${under(r.c[k])}` : '—'));
+    const val = r.r.map((x, k) => (x ? `${x.how === 'one' ? '' : `<span class="rg-mark" title="${esc(how[x.how])}">${ProfRegion.MARK[x.how]}</span> `}${num(x.value)}${x.moe != null ? ` <small class="moe">± ${esc(X.fmt(r.L0, x.moe))}</small>` : ''}${under(r.c[k])}` : '—'));
     return { about: esc(r.chip) + (r.same ? '' : ' · ' + esc(T('compared as: {measure}', { measure: X.normLabel(r.L) }))), val,
       dif: r.d == null ? '—' : `${esc(diffText(X, r.L, r.d))}${r.m != null ? ` <small class="moe">± ${esc(diffText(X, r.L, r.m).replace('+', ''))}</small>` : ''}`, pr: r.prv == null ? '—' : num(r.prv) + under(r.prc) };
   }
   /** Where the two places differ most: up to `n` rows, the largest difference first. Datasets have different units, so a difference is measured in spreads: divided by the
       standard deviation of the 78 municipios' own values of the same measure and year. Left out: a difference no larger than its margin of error; a count under
-      FEW in both places (a rate of few cases jumps); a score or a series near zero, where a difference says little (noIsland, noShare); the busiest road of each
+      FEW in both places, or in a municipio (a rate of few cases jumps); a score or a series near zero, where a difference says little (noIsland, noShare); the busiest road of each
       municipio (MAX), whose average is not a figure of the place; a dataset with fewer
       than half the municipios. One row for each topic (the residents and the housing units of one hazard are one) and two for each field, so one subject cannot
       fill the list. Each: { r, z }. */
   const FEW = 20, MAX = /_max_/;
   function top(X, rows, n = 10) {
     const all = rows.map(r => {
-      if (r.d == null || MAX.test(r.v.key) || r.v.noIsland || r.v.noShare || (r.m != null && Math.abs(r.d) <= r.m) || (r.v.type === 'count' && Math.max(...r.r.map(x => x.value)) < FEW)) return null;
+      if (r.d == null || MAX.test(r.v.key) || r.v.noIsland || r.v.noShare || (r.m != null && Math.abs(r.d) <= r.m) || (r.v.type === 'count' && Math[r.r[0].how === 'one' ? 'min' : 'max'](...r.r.map(x => x.value)) < FEW)) return null;
       const xs = (X.calc(r.L, r.y) || []).slice(0, X.geo.pr).filter(x => x != null && isFinite(x)); if (xs.length < X.geo.pr / 2) return null;
       const m = xs.reduce((t, x) => t + x, 0) / xs.length, sd = Math.sqrt(xs.reduce((t, x) => t + (x - m) ** 2, 0) / xs.length);
       return sd > 0 ? { r, z: Math.abs(r.d) / sd } : null;
@@ -88,7 +91,7 @@ const ProfCompare = (() => {
   }
   /** The Brief button, beside the CSV, and the brief itself (js/profile_brief.js), loaded the first time it is asked for: the button, or brief=1 in the address. */
   let lib = null, drawn = null;
-  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=2'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
+  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=3'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
   function briefNow(open) {
     if (!drawn.ctx.P.complete) return open ? drawn.ctx.P.rest.then(() => briefNow(true), () => {}) : null;
     return brief().then(() => { ProfBrief.sync(drawn); if (open) ProfBrief.open(); }, () => { $('#pNote').textContent = T('The brief did not load. Check your connection and try again.'); });
@@ -99,7 +102,7 @@ const ProfCompare = (() => {
   }
 
   const listOf = (names, lang) => new Intl.ListFormat(lang === 'es' ? 'es' : 'en').format(names);
-  const linkOf = (reg, yq) => 'profile.html?' + (reg.kind === 'custom' ? 'ids=' + reg.ids.join(',') : (reg.w ? 'district=' : 'region=') + encodeURIComponent(reg.id)) + yq;
+  const linkOf = (reg, yq) => 'profile.html?' + (reg.kind === 'muni' ? 'area=' + reg.id : reg.kind === 'custom' ? 'ids=' + reg.ids.join(',') : (reg.w ? 'district=' : 'region=') + encodeURIComponent(reg.id)) + yq;
 
   function render(regA, regB, ctx) {
     const { X, prIdx, P, dname, lang } = ctx, A = place(X, regA), B = place(X, regB), both = shared(A, B), nm = (r) => r.name[lang] || r.name.en, names = [nm(regA), nm(regB)], [a, b] = names;
@@ -108,14 +111,14 @@ const ProfCompare = (() => {
     $('#pTitle').textContent = T('{a} and {b}', { a, b });
     $('#pLede').textContent = T('Every dataset for the two places, side by side and for the same year. The difference is {a} minus {b}.', { a, b });
     P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, prIdx), 600);
-    const fills = X.geo.names.slice(0, prIdx).map((_, i) => (A.has(i) && B.has(i) ? BOTH : A.has(i) ? COLOR[0] : B.has(i) ? COLOR[1] : '#E6E6E6')), key = (c, t) => `<span><i style="background:${c}"></i>${esc(t)}</span>`;
-    $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { id: 'vs', label: T('Map of Puerto Rico with the municipios of {a} and of {b} marked', { a, b }), strong: new Set([...A.M, ...B.M]), hatch: new Set(both.ids), titles: X.geo.names.slice(0, prIdx) })
-      + `<div class="mm-legend">${key(COLOR[0], a)}${key(COLOR[1], b)}${both.ids.length ? key(BOTH, both.twice ? T('In both places') : T('Split between the two')) : ''}${key('#E6E6E6', T('Rest of Puerto Rico'))}</div>`;
-    const places = [A, B].map((p, k) => ({ color: COLOR[k], reg: p.reg, list: listOf(p.M.map(i => X.geo.names[i]).sort((x, y) => x.localeCompare(y, 'es')), lang), size: p.reg.w
+    const fills = X.geo.names.slice(0, prIdx).map((_, i) => (A.one === i ? COLOR[0] : A.has(i) && B.has(i) ? BOTH : A.has(i) ? COLOR[0] : B.has(i) ? COLOR[1] : '#E6E6E6')), key = (c, t) => `<span><i style="background:${c}"></i>${esc(t)}</span>`;
+    $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { id: 'vs', label: T('Map of Puerto Rico with the municipios of {a} and of {b} marked', { a, b }), strong: new Set([...A.M, ...B.M]), hatch: new Set(A.one == null ? both.ids : []), titles: X.geo.names.slice(0, prIdx) })
+      + `<div class="mm-legend">${key(COLOR[0], a)}${key(COLOR[1], b)}${both.ids.length && A.one == null ? key(BOTH, both.twice ? T('In both places') : T('Split between the two')) : ''}${key('#E6E6E6', T('Rest of Puerto Rico'))}</div>`;
+    const places = [A, B].map((p, k) => ({ color: COLOR[k], reg: p.reg, list: p.one != null ? '' : listOf(p.M.map(i => X.geo.names[i]).sort((x, y) => x.localeCompare(y, 'es')), lang), size: p.reg.w
       ? T('{n} municipios, whole or in part · {pop} residents (Census 2020)', { n: p.M.length, pop: fmt(p.reg.pop) })
-      : T('{n} municipios · {pop} residents (Census 2020) · {area} km² of land', { n: p.M.length, pop: fmt(total(p, 'population_2020')), area: fmt(total(p, 'land_km2')) }) }));
+      : T(p.one != null ? '{pop} residents (Census 2020) · {area} km² of land' : '{n} municipios · {pop} residents (Census 2020) · {area} km² of land', { n: p.M.length, pop: fmt(total(p, 'population_2020')), area: fmt(total(p, 'land_km2')) }) }));
     $('#pPeers').innerHTML = places.map((p, k) => `<section class="pf-place"><h2><i style="background:${p.color}"></i>${esc(names[k])}</h2><p>${esc(p.size)}</p>
-      <details><summary>${esc(T('Its municipios'))}</summary><p>${esc(p.list)}</p></details><p><a href="${esc(linkOf(p.reg, yq))}">${esc(T('Open its own profile'))}</a></p></section>`).join('');
+      ${p.list ? `<details><summary>${esc(T('Its municipios'))}</summary><p>${esc(p.list)}</p></details>` : ''}<p><a href="${esc(linkOf(p.reg, yq))}">${esc(T('Open its own profile'))}</a></p></section>`).join('');
 
     const pops = {}, field = (i, f) => { const x = muni(i)[f]; return x == null ? null : x; };
     const popOf = (y) => pops[y] || (pops[y] = { pop: X.V.population ? X.calc({ key: 'population', norm: 'value' }, X.resolve('population', y).y) : null, field });
@@ -135,18 +138,19 @@ const ProfCompare = (() => {
     $('#pTop').innerHTML = P.complete ? topHtml(X, top(X, rows), names, dname) : ''; $('#pTop').hidden = !$('#pTop').innerHTML;   // with every dataset: the first field alone would give another list
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
     const left = X.list().length - made.length, shareNames = listOf(both.ids.map(i => X.geo.names[i]), lang);
+    const bothNote = !both.ids.length ? '' : A.one != null ? T('{a} is also counted in {b}, so the two are more alike than {a} and the rest of {b} would be.', { a, b }) : both.twice ? T('In both places: {names}. Their figures count in both, so the two places are more alike than they would be apart.', { names: shareNames }) : T('Split between the two districts: {names}. Each district takes its share of the residents.', { names: shareNames });
     $('#pNote').textContent = [P.notice || '', ctx.yearNote(),
-      both.ids.length ? (both.twice ? T('In both places: {names}. Their figures count in both, so the two places are more alike than they would be apart.', { names: shareNames }) : T('Split between the two districts: {names}. Each district takes its share of the residents.', { names: shareNames })) : '',
+      bothNote,
       T('Σ is a count or total, added up; ⊕ a share whose parts are published, pooled; ≈ an average of the municipios weighted by residents, or by land area for a share of land (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
       T('For a count or a total, the smaller figure under it is the one to compare: it takes the size of the place into account. The difference and the trend use that figure, before it is rounded. In the trend, {a} is the solid line and {b} the dashed one.', { a, b }),
       T('A difference is shown with a margin of error (±) when both figures have one: if the margin is larger than the difference, the two places may not differ. The other differences have no margin and small ones should be read with care. A larger number is not always better.'),
       P.complete && left ? Tn(left, '{n} dataset has no value for either place and is left out.', '{n} datasets have no value for either place and are left out.') : '',
       P.complete && P.failed.length ? T('Some data did not load, so some datasets are missing. Reload the page to try again.') : ''].filter(Boolean).join(' ');
-    drawn = { names, made, ctx, both, shareNames, places }; briefButton();
+    drawn = { names, made, ctx, bothNote, places }; briefButton();
   }
 
   function csv(regA, regB, ctx) {
-    const { X, P, dname, lang } = ctx, [a, b] = [regA, regB].map(r => r.name[lang] || r.name.en), how = ProfRegion.HOW(), moe = (n) => T('{name}: margin of error', { name: n }), cmp = (n) => T('{name}: compared value', { name: n });
+    const { X, P, dname, lang } = ctx, [a, b] = [regA, regB].map(r => r.name[lang] || r.name.en), how = HOW(), moe = (n) => T('{name}: margin of error', { name: n }), cmp = (n) => T('{name}: compared value', { name: n });
     const head = [T('Field'), T('Group'), T('Dataset'), T('Year'), a, moe(a), T('{name}: method', { name: a }), b, moe(b), T('{name}: method', { name: b }), T('Puerto Rico'), T('Compared as'), cmp(a), cmp(b), T('Difference ({a} minus {b})', { a, b }), T('Margin of error of the difference'), cmp(T('Puerto Rico'))];
     const of = (x) => (x ? [x.value, x.moe, how[x.how]] : [null, null, null]);
     const rows = P.rows.map(r => [dname(r.dom), T(r.v.group), T(r.v.label), r.chip, ...of(r.r[0]), ...of(r.r[1]), r.prv, X.normLabel(r.L), r.c[0], r.c[1], r.d, r.m, r.prc]);
