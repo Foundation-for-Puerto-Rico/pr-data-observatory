@@ -77,7 +77,7 @@ class TheSite(unittest.TestCase):
 
     def test_no_stamp_is_put_together_from_variables(self):
         for p, text in self.s.text.items():
-            self.assertNotRegex(stamps.REF.sub("", text.decode("utf-8")), r"\?v=['\"`$]", f"{p.name}: write the whole name, 'js/x.js?v=1'")
+            self.assertNotRegex(stamps.REF.sub("", text.decode("utf-8")), r"\?v=['\"`$]|\.(js|css)\?v=", f"{p.name}: write the whole name, 'js/x.js?v=1'")
 
     def test_publishing_sets_them_after_the_page_weights_and_before_the_upload(self):
         t = (ROOT / ".github" / "workflows" / "pages.yml").read_text(encoding="utf-8")

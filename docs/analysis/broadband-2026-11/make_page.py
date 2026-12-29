@@ -90,7 +90,7 @@ def build():
     sh_b = round(b1 / n1 * 100, 1)
     heat = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 70   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "wifi", "cable", "location_on", "signal_cellular_alt_2_bar", "signal_cellular_off", "map", "table_view", "show_chart", "info", "menu_book", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>
