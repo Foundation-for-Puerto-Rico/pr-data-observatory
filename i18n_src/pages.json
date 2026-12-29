@@ -1908,12 +1908,15 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "cropsbyregion",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
+        "crops_page.js",
         "chatboot.js"
       ],
       "pick": [

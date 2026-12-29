@@ -69,6 +69,7 @@ QUAL = RAD + "_Quality"
 Q_GOOD, Q_FILL = 0, 255               # the quality layer: 0 good, 1 poor, 2 gap-filled, 255 no value
 FILL = -999.9                         # the radiance's fill value in collection 2 (32-bit float, scale 1), when the file does not say
 FILE_RE = re.compile(r"^VNP46A3\.A(\d{4})(\d{3})\.(h\d\dv\d\d)\.\d{3}\.\d+\.h5$")
+MADE_RE = re.compile(r"^VNP46A3\.A(\d{4})(\d{3})\.h\d\dv\d\d\.\d{3}\.(\d{4})(\d{3})\d{6}\.h5$")   # the month's first day and the day the file was made
 HDF5_MAGIC = b"\x89HDF\r\n\x1a\n"
 BUSY = {429, 500, 502, 503, 504}
 G = "Economy · Night-time lights (NASA Black Marble)"
@@ -264,8 +265,19 @@ def month_of(year, doy):
     return f"{d.year}-{d.month:02d}"
 
 
+def unfinished(name):
+    """True when NASA made the file before its month had ended (the name holds the first day of the month and the day the file was made, both as year and day of the
+    year). Such a file rests on part of the month's nights: the one of November 2026, made on November 13, had no value for most barrios and no pixel of good quality."""
+    m = MADE_RE.match(name)
+    if not m:
+        return False
+    y, doy, my, mdoy = map(int, m.groups())
+    first = date(y, 1, 1) + timedelta(days=doy - 1)
+    return date(my, 1, 1) + timedelta(days=mdoy - 1) < date(first.year + first.month // 12, first.month % 12 + 1, 1)
+
+
 def list_months(tiles, since=FIRST_YEAR):
-    """{(month 'YYYY-MM', tile): (file name, url, bytes)} of the files LAADS lists (no login needed)."""
+    """{(month 'YYYY-MM', tile): (file name, url, bytes)} of the files LAADS lists (no login needed), without the months that had not ended when NASA made the file."""
     out = {}
     years = sorted(int(x["name"]) for x in listing(ARCHIVE) if str(x.get("name", "")).isdigit() and int(x["name"]) >= since)
     for y in years:
@@ -274,7 +286,9 @@ def list_months(tiles, since=FIRST_YEAR):
                 continue
             for f in listing(f"{ARCHIVE}/{y}/{d['name']}"):
                 m = FILE_RE.match(f.get("name", ""))
-                if m and m.group(3) in tiles:
+                if m and m.group(3) in tiles and unfinished(f["name"]):
+                    log(f"  {f['name']} was made before its month ended: left out until NASA replaces it")
+                elif m and m.group(3) in tiles:
                     out[(month_of(int(m.group(1)), int(m.group(2))), m.group(3))] = (f["name"], f.get("downloadsLink") or f"{ARCHIVE}/{y}/{d['name']}/{f['name']}", f.get("size"))
     return out
 
@@ -379,9 +393,10 @@ def load_barrios():
 
 
 def summaries():
-    """{month: summary} of the months already in the cache."""
+    """{month: summary} of the months already in the cache, without those whose file was made before the month ended (an earlier run may have summarized one)."""
     d = CACHE / "summary"
-    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))} if d.exists() else {}
+    S = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(d.glob("*.json"))} if d.exists() else {}
+    return {m: s for m, s in S.items() if not any(unfinished(f) for f in s["files"])}
 
 
 def summarise(B, files, keep=False, tok=None):
