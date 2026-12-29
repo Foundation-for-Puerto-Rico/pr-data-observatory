@@ -46,3 +46,10 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 .ts-pick { display:flex; flex-wrap:wrap; gap:8px 20px; } .ts-pick span { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 .ts-pick select { font:inherit; min-height:44px; max-width:100%; padding:0 10px; border-radius:8px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; }
 #tsTable caption { text-align:left; padding:8px 10px; }
+/* 5 · Earthquake shaking (js/quake_page.js) */
+#eqMap { position:relative; isolation:isolate; z-index:0; height:min(480px, 65vh); border-radius:8px; border:1px solid var(--color-border); background:#eef0f2; }
+@media (max-width: 560px) { #eqMap { height:320px; } }
+.eq-start { display:grid; place-items:center; color:#1F1F1F; font-size:26px; line-height:1; text-shadow:0 0 2px #fff, 0 0 4px #fff, 0 0 6px #fff; }
+.su-legend i.eq-k { width:auto; height:auto; margin-right:3px; vertical-align:0; } .su-legend i.eq-k::before { content:'★'; font-style:normal; }
+#eqTable caption { text-align:left; padding:8px 10px; }
+#eqTable { max-height:440px; overflow:auto; }

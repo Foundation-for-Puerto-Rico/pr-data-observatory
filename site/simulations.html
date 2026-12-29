@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/charts.css?v=7">
-<link rel="stylesheet" href="css/simulations.css?v=4">
+<link rel="stylesheet" href="css/simulations.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v=102" data-page="simulations"></script>
 </head>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#tsunami">Tsunami</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#tsunami">Tsunami</a><a href="#quakes">Shaking</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -175,6 +175,32 @@
     <p class="pm-small">A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.</p>
   </section>
 
+  <section class="block" id="quakes">
+    <h2><span class="ms-icon" aria-hidden="true">show_chart</span>5 · Earthquake shaking, by magnitude</h2>
+    <p class="su-label">USGS estimates, not a forecast</p>
+    <p class="pm-p">Magnitude is the size of an earthquake. Intensity is how hard the ground shakes in each place, and it also depends on how near the earthquake is and how deep. The 1918 earthquake, of magnitude 7.1, would give very strong shaking or more to 1,095,000 of today's residents. The one of 1943 was larger, 7.7, but it broke farther from land: 5,071. That map is less certain, because it has no reports from the time.</p>
+    <div class="note caution"><b>No one can predict an earthquake.</b> If the ground shakes: drop, cover and hold on. Do not run outside. If you are near the coast, go to high ground on foot when the shaking stops.</div>
+    <p class="pm-small"><a href="https://redsismica.uprm.edu/spanish/" target="_blank" rel="noopener">Red Sísmica de Puerto Rico: recent earthquakes and guidance (in Spanish)</a></p>
+    <div id="eqPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="eqMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="eqLegend" data-t="skip"></p>
+        <p class="pm-small" id="eqStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="eqHome">See all of Puerto Rico</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="eqNow" data-t="skip"></p>
+        <div class="su-figs" id="eqFigures" data-t="skip"></div>
+        <p class="pm-small" id="eqBasis" data-t="skip"></p>
+      </div>
+    </div>
+    <div class="note"><b>What the zones mean.</b> In VI everyone feels it and damage is slight. In VII a well-built ordinary building may have slight to moderate damage, and a poorly built one, considerable damage. In VIII an ordinary building may have considerable damage and collapse in part. These are the USGS descriptions of the Modified Mercalli scale.</div>
+    <div class="card pm-chart" id="eqChart" data-t="skip"></div>
+    <p class="pm-p">In the scenario of magnitude 8.5, north of Puerto Rico, all residents have very strong shaking or more, and 2,182,626 of them, severe.</p>
+    <div class="card pm-tablebox" id="eqTable" data-t="skip" tabindex="0" role="region" aria-label="Residents by the intensity of the shaking, by municipio"></div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>Whose model it is.</b> The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.</div>
@@ -185,6 +211,8 @@
     <div class="note"><b>Fire detections.</b> We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.</div>
     <div class="note"><b>Tsunami.</b> The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.</div>
     <div class="note"><b>Our check of the tsunami figures.</b> We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.</div>
+    <div class="note"><b>Earthquake shaking.</b> The maps are the USGS's ShakeMaps. Four are of earthquakes that happened, and the fifth is the only scenario for Puerto Rico in the USGS catalog in December 2026. We placed each 2020 census block on the USGS grid of about 1.8 km and rounded its intensity to the nearest number. The count leaves out the condition of each building, landslides, soil that turns to liquid, tsunamis and aftershocks.</div>
+    <div class="note"><b>Our check of the earthquake figures.</b> After a strong earthquake the USGS publishes its own count of the people in each zone (PAGER). For the magnitude 6.4 earthquake of January 7, 2020, on the same map, we count 161,417 residents in VII and the USGS 164,604. In VI, 221,730 and 223,768. For the other four maps we found no count made on the same map.</div>
     <div class="note"><b>Not for one house.</b> A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.</div>
   </section>
 
@@ -197,7 +225,8 @@
     <div class="note"><b>Flood area.</b> FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.</div>
     <div class="note"><b>Fires.</b> NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.</div>
     <div class="note"><b>Tsunami walking times.</b> Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.</div>
-    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).</div>
+    <div class="note"><b>Earthquakes.</b> US Geological Survey, ShakeMap: ShakeMap Atlas for the earthquakes of 1918, 1943 and 2020, and the scenario Puerto Rico Trench M 8.5. US Government work.</div>
+    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json with its two pictures (tsunami_walk.py) and data/quake_shaking.json (quake_shaking.py).</div>
     <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.</div>
   </section>
 </main>
@@ -208,7 +237,7 @@
 <script src="js/core/text.js?v=2"></script>
 <script src="js/core/charts.js?v=6"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=4"></script>
+<script src="js/simulations_page.js?v=5"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>

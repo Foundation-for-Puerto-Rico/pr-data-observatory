@@ -253,5 +253,67 @@
     }
    ]
   }
+ },
+ {
+  "id": "hazards.quake_shaking",
+  "name": "Residents by earthquake shaking (Simulations page)",
+  "ask": {
+   "en": [
+    "earthquake simulation",
+    "residents by earthquake intensity",
+    "earthquake shaking by magnitude"
+   ],
+   "es": [
+    "simulación de terremoto",
+    "residentes por intensidad de terremoto",
+    "sacudida según la magnitud"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards"
+  ],
+  "group": "Earthquake shaking (USGS)",
+  "kind": "layer",
+  "plain": "How many residents would feel each level of shaking in five earthquakes, from magnitude 5.4 to 8.5: four that happened and one USGS scenario that has not.",
+  "definition": "Residents of the 2020 Census by the Modified Mercalli intensity that the USGS ShakeMap gives to their census block, rounded to the nearest whole number, in six classes from IV or less to IX or more. The earthquakes are those of May 2020 (magnitude 5.4), January 2020 (6.4), 1918 (7.1) and 1943 (7.7), and the USGS scenario Puerto Rico Trench M 8.5.",
+  "unit": "residents by intensity (Modified Mercalli)",
+  "value_type": "level",
+  "geography": "Puerto Rico, by municipio; zones from a grid of about 1.8 km",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "Five maps, chosen once. The USGS can revise a map."
+  },
+  "method": "quake_shaking.py reads the intensity of each ShakeMap (a grid of about 1.8 km, interpolated) at one point inside each 2020 census block, and the block counts whole. The zones come from the ShakeMap's contours, as in the map's shaking layer. For the magnitude 6.4 earthquake, on the same version of the map, our count gives 161,417 residents in VII and 221,730 in VI; the USGS's own count (PAGER) gives 164,604 and 223,768.",
+  "sources": [
+   "usgs_shakemap",
+   "census_tiger"
+  ],
+  "source_detail": "ShakeMap Atlas v4 (events pr2020123010, pr2020007007, iscgem913306, iscgem899944) and scenario caribe25puertorico_2_se; 2020 Census blocks",
+  "how_to_read": "Read it as who would feel what, not as damage. Magnitude is the size of the earthquake; intensity is the shaking in a place, and it also depends on distance and depth.",
+  "caveats": [
+   "Not a forecast: no one can predict an earthquake, and the scenario does not say when or whether it will happen.",
+   "Intensity is an estimate. The map of 1918 is rebuilt from 53 historical reports and a model, and the one of 1943 from a model alone.",
+   "The residents are those of 2020, also for the earthquakes of 1918 and 1943.",
+   "It leaves out the condition of each building, landslides, soil that turns to liquid, tsunamis and aftershocks."
+  ],
+  "see_also": [
+   "environment.nri_eal_earthquake",
+   "hazards.tsunami_walk"
+  ],
+  "added": "2026-12-29",
+  "where": {
+   "files": [
+    "quake_shaking.json:*"
+   ],
+   "view": [
+    {
+     "label": "Simulations page",
+     "href": "simulations.html"
+    }
+   ]
+  }
  }
 ]

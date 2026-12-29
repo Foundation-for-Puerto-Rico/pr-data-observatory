@@ -10387,6 +10387,37 @@
    "published": "2026-12",
    "review": [],
    "note": "Indexed PNG on a longitude/latitude grid of 0.00025 degrees (about 27 m). A pixel's color is a code, not a color to look at: its red is the minutes of a slow walk (1.2 m/s) out of the zone plus 1, the median of the streets in the cell; transparent where the zone has no street. Drawn by the Simulations page. Built by tsunami_walk.py; docs/simulations.md."
+  },
+  {
+   "id": "quake_shaking",
+   "file": "quake_shaking.json",
+   "title": {
+    "en": "Earthquake shaking by magnitude: residents in each zone by municipio, for four earthquakes and one scenario (USGS ShakeMap)",
+    "es": "Sacudida según la magnitud del terremoto: residentes en cada zona por municipio, para cuatro terremotos y un escenario (USGS ShakeMap)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "domains": [
+    "hazards"
+   ],
+   "time": {
+    "type": "static",
+    "first": 1918,
+    "last": 2020
+   },
+   "sources": [
+    "usgs_shakemap",
+    "census_tiger"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Five USGS ShakeMaps by magnitude: 5.4 (May 2020), 6.4 (January 2020), 7.1 (1918), 7.7 (1943) and the scenario Puerto Rico Trench M 8.5, which has not happened. For each: the zones of equal Modified Mercalli intensity from IV up, cut to the box of the page's map, and the 2020 residents by class (IV or less to IX or more), for Puerto Rico and by municipio. A census block counts whole at one point inside it. Not a forecast. Built by quake_shaking.py; docs/simulations.md."
   }
  ]
 }

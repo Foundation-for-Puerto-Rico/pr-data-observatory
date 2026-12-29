@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month, and the fourth walks out of a tsunami zone. Built 2026-12-23, 24 and 28.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month, the fourth walks out of a tsunami zone, and the fifth shows the shaking of five earthquakes. Built 2026-12-23, 24, 28 and 29.
 
 ## Rules for every simulation
 
@@ -116,6 +116,39 @@ The data and the municipio outlines load when the section comes near. The map co
 **The check.** With 2020 census blocks and street lengths we counted the residents of the zones again: 52,979 on the north coast (2% more than the USGS) and 2,902 on the south (17% more). In San Juan, 16,841 against 18,805. Where few people live in the zone the difference is large (Manatí: 570 against 40), because we spread a block's residents evenly along its streets and the USGS places them on buildings. The residents without enough time were not checked: that needs the wave's arrival times.
 
 **What the page does not show.** The minute at which the wave arrives, because the files do not have it. The rest of the coast: the USGS measured no walking time for the west, and the official zones (Red Sísmica) state no license. The page links to them and says that it does not replace them.
+
+## 5. Earthquake shaking, by magnitude
+
+**The maps are the USGS's ShakeMaps** (public domain). Each step is one earthquake, from the smallest magnitude to the largest. Four happened. The fifth is a scenario, the only one for Puerto Rico in the [USGS catalog of scenarios](https://earthquake.usgs.gov/scenarios/) in December 2026.
+
+| File | What it does |
+|---|---|
+| `quake_shaking.py` | Writes `site/data/quake_shaking.json`, with the zones and the residents in each one by municipio. Reads the maps with the functions of `shakemap.py`. `--check` rebuilds from the cache and compares. |
+| `site/js/quake_page.js` | The map, the steps, the figures, the chart and the table. `simulations_page.js` loads it when the section comes near. The address keeps the step (`#eq=<0 to 4>`). |
+| `docs/analysis/simulations-2026-12/quake_check.py` | Our count of the residents against the USGS's own. |
+
+| Earthquake | Residents at VII or more | at VIII or more | What the map rests on |
+|---|---|---|---|
+| Magnitude 5.4, May 2020 | 52,123 | 0 | 28 stations, 80 reports, model |
+| 6.4, January 2020 | 183,757 | 10,937 | 31 stations, 116 reports, model |
+| 7.1, 1918 | 1,095,000 | 332,235 | 53 historical reports, model |
+| 7.7, 1943 | 5,071 | 0 | model alone |
+| 8.5, scenario Puerto Rico Trench | 3,285,874 (all) | 2,182,626 | model alone |
+
+**Why 1943 shakes less than 1918.** The USGS places the fault of 1918 about 6 km from the coast, and the earthquake of 1943 at one point about 43 km from it. The map of 1943 has no reports to correct it, so it is the least certain, and the page says so.
+
+**How we count.** Each 2020 census block counts whole, with the intensity of the USGS's grid (about 1.8 km, interpolated) at one point inside it, rounded to the nearest number. The residents are those of 2020 for every earthquake.
+
+**The check.** After a strong earthquake the USGS publishes its own count of the people in each zone (PAGER), with another source of population. For the magnitude 6.4, on the same version of the map:
+
+| Intensity | IV | V | VI | VII | VIII |
+|---|---|---|---|---|---|
+| Ours | 1,124,934 | 1,774,547 | 221,730 | 161,417 | 554 |
+| PAGER | 1,134,369 | 1,758,478 | 223,768 | 164,604 | 1,691 |
+
+For two others of January 2020 (magnitudes 5.8 and 5.9) the two counts of zones V and VI differ by 1% to 8%. Small zones differ more. For the 5.4, PAGER used a version of the map that is no longer in the catalog. The other three maps have no PAGER count that we found. The page shows the newer ShakeMap Atlas version of the 6.4, so its figures are not the ones in this table.
+
+**What it leaves out.** The condition of each building, landslides, liquefaction, tsunamis and aftershocks. It counts people who would feel each level of shaking, not damage or injuries.
 
 ## Adding a simulation
 

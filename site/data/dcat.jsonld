@@ -7779,6 +7779,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#quake_shaking",
+     "@type": "dcat:Dataset",
+     "identifier": "quake_shaking",
+     "title": {
+      "en": "Earthquake shaking by magnitude: residents in each zone by municipio, for four earthquakes and one scenario (USGS ShakeMap)",
+      "es": "Sacudida según la magnitud del terremoto: residentes en cada zona por municipio, para cuatro terremotos y un escenario (USGS ShakeMap)"
+     },
+     "description": {
+      "en": "Earthquake shaking by magnitude: residents in each zone by municipio, for four earthquakes and one scenario (USGS ShakeMap). 390 records and 8 fields.",
+      "es": "Sacudida según la magnitud del terremoto: residentes en cada zona por municipio, para cuatro terremotos y un escenario (USGS ShakeMap). 390 registros y 8 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards"
+      ],
+      "es": [
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-29",
+     "modified": "2026-12-29",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_shakemap",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/quake_shaking.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 42347,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#rain_gauges",
      "@type": "dcat:Dataset",
      "identifier": "rain_gauges",
