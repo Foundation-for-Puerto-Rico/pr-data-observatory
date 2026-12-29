@@ -1,7 +1,7 @@
 {
  "built": "2026-12-29",
  "snapshot": "Snapshot 2026-10",
- "total_bytes": 243888696,
+ "total_bytes": 243893079,
  "limits": {
   "site_bytes": 1048576000,
   "file_bytes": 104857600,
@@ -12,7 +12,7 @@
  "growth_note": "Every harvested dataset stays and new ones are added, so the data folder only grows. Each dataset is its own lazily loaded file. When the total passes the planning line, move the large files to object storage as Parquet or PMTiles and query them in the browser (for example with DuckDB-WASM) while the small summaries stay on the page.",
  "totals": {
   "files": 295,
-  "bytes": 243888696,
+  "bytes": 243893079,
   "records": 12057779,
   "fields": 3693,
   "values": 17232967,
@@ -657,7 +657,7 @@
   {
    "date": "2026-12-29",
    "files": 295,
-   "bytes": 243888696,
+   "bytes": 243893079,
    "records": 12057779,
    "fields": 3693,
    "values": 17232967,
@@ -1986,7 +1986,7 @@
    "file": "catalog.json",
    "title": "Catalog: domains and headline figures, read first",
    "bytes": 39114,
-   "gzip_bytes": 11634,
+   "gzip_bytes": 11629,
    "loaded_by": [
     {
      "route": "map",
@@ -2021,7 +2021,7 @@
    "vertices": null,
    "first_published": "2026-10-06",
    "last_updated": "2026-12-29",
-   "versions": 620,
+   "versions": 622,
    "documented_by": 1,
    "review": {
     "status": "unstated",
@@ -3058,8 +3058,8 @@
   {
    "file": "data_checks.json",
    "title": "Data checks: consistency rules and the flags reviewed",
-   "bytes": 193994,
-   "gzip_bytes": 38508,
+   "bytes": 198377,
+   "gzip_bytes": 39654,
    "loaded_by": [
     {
      "route": "governance",
@@ -3084,8 +3084,8 @@
    "values": null,
    "vertices": null,
    "first_published": "2026-12-05",
-   "last_updated": "2026-12-28",
-   "versions": 36,
+   "last_updated": "2026-12-29",
+   "versions": 37,
    "documented_by": 0,
    "review": {
     "status": "none",
