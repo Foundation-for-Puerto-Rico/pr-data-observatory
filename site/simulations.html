@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/charts.css?v=7">
-<link rel="stylesheet" href="css/simulations.css?v=3">
+<link rel="stylesheet" href="css/simulations.css?v=4">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v=102" data-page="simulations"></script>
 </head>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#tsunami">Tsunami</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -147,6 +147,34 @@
     <p class="pm-small">Why there is no fire spread simulation: we tested a model on seven real fires in the region, and it was not accurate enough to publish.</p>
   </section>
 
+  <section class="block" id="tsunami">
+    <h2><span class="ms-icon" aria-hidden="true">timer</span>4 · Walk out of a tsunami zone</h2>
+    <p class="su-label">Simulation, not an evacuation map</p>
+    <p class="pm-p">After a strong earthquake near the coast, minutes count. In this USGS simulation for the north coast, 1,164 residents would not have enough time to walk to safety if everyone left right away. If they waited 10 minutes, 21,085.</p>
+    <div class="note caution"><b>If you feel a strong or long earthquake near the coast, do not wait for an alert.</b> Go to high ground on foot, right away. Follow the official evacuation maps, not this one.</div>
+    <p class="pm-small"><a href="https://redsismica.uprm.edu/spanish/tsunami/mapas_desalojo.php" target="_blank" rel="noopener">Official tsunami evacuation maps, Red Sísmica de Puerto Rico (in Spanish)</a></p>
+    <p class="pm-p ts-pick"><span><label for="tsCoast">Coast</label> <select id="tsCoast"><option value="north">North, magnitude 8.2 earthquake</option><option value="south">South, magnitude 7.5 earthquake</option></select></span>
+      <span><label for="tsWait">People start to walk</label> <select id="tsWait"><option value="0">Right away</option><option value="5">5 minutes later</option><option value="10">10 minutes later</option></select></span></p>
+    <div id="tsPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="tsMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="tsLegend" data-t="skip"></p>
+        <p class="pm-small" id="tsStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="tsHome">See the whole coast</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="tsNow" data-t="skip"></p>
+        <div class="su-figs" id="tsFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>How to read it.</b> Each street turns green when a person who was there has reached the edge of the zone that floods. The map does not show the wave, because the USGS files do not say at what minute it reaches each place. The residents without enough time are the USGS count of those whose walk takes longer than the wave.</div>
+    <div class="card pm-chart" id="tsChart" data-t="skip"></div>
+    <p class="pm-p" id="tsRead" data-t="skip"></p>
+    <div class="card pm-tablebox" id="tsTable" data-t="skip" tabindex="0" role="region" aria-label="Residents in the tsunami zone by municipio"></div>
+    <p class="pm-small">A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>Whose model it is.</b> The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.</div>
@@ -155,6 +183,8 @@
     <div class="note"><b>What it leaves out.</b> Rain and river floods, waves breaking on the shore as they happen in a real storm, erosion, a higher sea in the future, and new construction. A hurricane's category measures only its wind: its size, speed and path also change the surge. Water can go beyond the area shown.</div>
     <div class="note"><b>Road closures.</b> This model is the Observatory's own estimate, and no specialist has reviewed it yet. It places each 2020 census block on its nearest road and finds its fastest drive to any of 71 hospitals in OpenStreetMap, before and after the closure, at a planning speed for each type of road. It leaves out traffic, road conditions, landslides and one-way rules. It does not check that a hospital is open or has an emergency room. OpenStreetMap may lack a road or show one that is not passable. Vieques and Culebra are left out, because no road joins them to a hospital.</div>
     <div class="note"><b>Fire detections.</b> We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.</div>
+    <div class="note"><b>Tsunami.</b> The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.</div>
+    <div class="note"><b>Our check of the tsunami figures.</b> We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.</div>
     <div class="note"><b>Not for one house.</b> A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.</div>
   </section>
 
@@ -166,22 +196,24 @@
     <div class="note"><b>Bridges.</b> Federal Highway Administration, National Bridge Inventory, 2025. US Government work.</div>
     <div class="note"><b>Flood area.</b> FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.</div>
     <div class="note"><b>Fires.</b> NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.</div>
-    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) and data/fires_monthly.json (fires.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS.</div>
+    <div class="note"><b>Tsunami walking times.</b> Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.</div>
+    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=58"></script>
+<script src="js/core/knowledge.js?v=59"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script src="js/common.js?v=27"></script>
 <script src="js/core/text.js?v=2"></script>
 <script src="js/core/charts.js?v=6"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=3"></script>
+<script src="js/simulations_page.js?v=4"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
 <script src="js/fires_page.js?v=1"></script>
-<script src="js/chatboot.js?v=137"></script>
+<script src="js/tsunami_page.js?v=1"></script>
+<script src="js/chatboot.js?v=138"></script>
 </body>
 </html>

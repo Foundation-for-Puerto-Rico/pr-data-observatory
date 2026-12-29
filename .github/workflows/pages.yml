@@ -111,3 +111,24 @@ jobs:
           api_location: connector
           skip_app_build: true
           skip_api_build: true   # the packages are already in connector/.python_packages (step above)
+
+  # A rehearsal: builds the generated files (generate.py: the dictionary, the catalog, the inventory and the Spanish bundles) from their sources and
+  # compares them with the stored ones, which are what the job above publishes. It runs beside that job, so it never delays or stops publishing.
+  # docs/generated-files.md
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      - name: Build the generated files again and compare them with the stored ones
+        run: |
+          if python generate.py --rehearse > rehearsal.txt 2>&1; then result="The rebuilt files say the same as the stored ones."
+          else result="The rebuilt files differ from the stored ones, or the build failed."; echo "::warning::$result The site published the stored ones (docs/generated-files.md)."; fi
+          cat rehearsal.txt
+          { echo "### Generated files: rehearsal"; echo "$result"; echo '```'; tail -n 45 rehearsal.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

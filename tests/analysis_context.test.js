@@ -61,7 +61,7 @@ test('the profile page offers "Latest available" and keeps the year in its links
   const html = read('site/profile.html');
   assert.match(html, /<select id="pYear"/);
   assert.match(src, /<option value="">\$\{esc\(T\('Latest available'\)\)\}<\/option>/);
-  assert.match(src, /'#m=' \+ geoidOf\(i\) \+ yq\(\)/, 'the comparison opens in the same year');
+  assert.match(src, /'#m=' \+ geoidOf\(P\.area\) \+ yq\(\)/, 'the comparison opens in the same year');
   assert.match(src, /pr_profile_\$\{geoidOf\(i\)\}_[^`]*\$\{P\.y == null \? '' : '_' \+ P\.y\}\.csv/, 'the CSV is named with the year');
 });
 

@@ -7986,5 +7986,38 @@
    "status": "verified"
   },
   "authority": "authoritative"
+ },
+ "usgs_tsunami_walk": {
+  "id": "usgs_tsunami_walk",
+  "kind": "data",
+  "name": "USGS — Pedestrian evacuation time maps and resident counts for tsunami zones in Puerto Rico (Peters, Wood and Jones)",
+  "publisher": "US Geological Survey (USGS), Western Geographic Science Center",
+  "url": "https://doi.org/10.5066/P13QYXUT",
+  "more_links": [
+   {
+    "label": "Residents in the tsunami zones and those without enough time (Wood, Peters and Jones)",
+    "url": "https://doi.org/10.5066/P13GXERU"
+   },
+   {
+    "label": "The article on both (International Journal of Disaster Risk Reduction, 2025)",
+    "url": "https://doi.org/10.1016/j.ijdrr.2025.105511"
+   }
+  ],
+  "licence": "US Government work, public domain; the data releases state CC0 1.0",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: Peters, J., and Wood, N., 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, https://doi.org/10.5066/P13QYXUT; and Wood, N.J., Peters, J., and Jones, J.L., 2025, Estimates of population exposure and evacuation potential for earthquake-related tsunami hazard zones in the United States, https://doi.org/10.5066/P13GXERU (U.S. Geological Survey data releases)",
+  "access": "Two public ZIP files on ScienceBase, no account: the 16 walking-time maps (12.5 MB, shapefiles) and the tables of residents (0.1 MB). tsunami_walk.py downloads them once.",
+  "cadence": "Static: two data releases of 2025. A new version is used only when FPR runs the script again.",
+  "used_for": "The minutes to walk out of the tsunami zone on the Simulations page, and the residents without enough time by municipio (tsunami_walk.json, tsunami_walk_north.png and tsunami_walk_south.png).",
+  "terms_note": "No constraints. USGS asks for care with the model's sensitivity to abrupt changes of elevation, and for credit. The maps are not evacuation zones: the official ones for Puerto Rico are those of the Red Sísmica de Puerto Rico.",
+  "verified": {
+   "date": "2026-12-28",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
+  }
  }
 }

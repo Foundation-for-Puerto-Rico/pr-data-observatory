@@ -189,5 +189,69 @@
     }
    ]
   }
+ },
+ {
+  "id": "hazards.tsunami_walk",
+  "name": "Walking out of a tsunami zone (Simulations page)",
+  "ask": {
+   "en": [
+    "tsunami evacuation time",
+    "tsunami simulation",
+    "tsunami walking time"
+   ],
+   "es": [
+    "tiempo de desalojo por tsunami",
+    "simulación de tsunami",
+    "salir a pie de un tsunami"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards"
+  ],
+  "group": "Tsunami (USGS)",
+  "kind": "layer",
+  "plain": "How many minutes it takes to walk out of the zone that a tsunami may flood, street by street, and how many residents would not have enough time if they leave right away or wait 5 or 10 minutes.",
+  "definition": "Minutes of the shortest walk along paved streets to the edge of the zone that one simulated tsunami floods, at a slow pace of 1.2 m/s and with the effect of slopes (USGS Pedestrian Evacuation Analyst Tool). Residents without enough time are those whose walk, plus a wait of 0, 5 or 10 minutes after the earthquake, takes longer than the wave takes to arrive (USGS). One tsunami for the north coast (PR_FEMA03, magnitude 8.2) and one for the south (PR_MuTr15, magnitude 7.5).",
+  "unit": "minutes of walking, and residents",
+  "value_type": "level",
+  "geography": "Part of the north and south coasts of Puerto Rico; streets in cells of about 27 m, residents by municipio",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2025,
+   "last": 2025,
+   "frequency": "The USGS published it in 2025, once."
+  },
+  "method": "tsunami_walk.py keeps, for each coast, the tsunami with the most residents in its zone of the 16 that the USGS mapped. It draws the streets in cells of 0.00025 degrees with the median time in each, and adds the USGS counts by census place up to municipios. Our own count of the residents in the zones with 2020 census blocks gives 52,979 on the north coast, against 51,854 of the USGS, and 2,902 on the south coast, against 2,488.",
+  "sources": [
+   "usgs_tsunami_walk"
+  ],
+  "source_detail": "USGS data releases P13QYXUT (walking-time maps) and P13GXERU (residents), 2025",
+  "how_to_read": "Read it as what a wait costs: the same people, leaving 5 or 10 minutes later. Compare areas, not streets or houses.",
+  "caveats": [
+   "A simulation, not an evacuation map: the official maps are those of the Red Sísmica de Puerto Rico.",
+   "It covers only part of the coast and one tsunami for each side. A place outside it is not safe because of that.",
+   "It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.",
+   "The USGS files do not say at what minute the wave reaches each place.",
+   "The counts of municipios with few residents in the zone are approximate."
+  ],
+  "see_also": [
+   "environment.nri_eal_tsunami",
+   "hazards.surge_surface"
+  ],
+  "added": "2026-12-28",
+  "where": {
+   "files": [
+    "tsunami_walk.json:*",
+    "tsunami_walk_north.png:*",
+    "tsunami_walk_south.png:*"
+   ],
+   "view": [
+    {
+     "label": "Simulations page",
+     "href": "simulations.html"
+    }
+   ]
+  }
  }
 ]

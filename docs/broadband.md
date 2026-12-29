@@ -16,7 +16,7 @@ as challenges are settled.
 | `bb_served_pct` | Served, 100/20 Mbps or more (%) | Best low-latency service over a reliable technology is 100/20 Mbps or more |
 | `bb_underserved_pct` | Underserved, 25/3 to 100/20 (%) | Best such service is 25/3 or more but below 100/20 |
 | `bb_unserved_pct` | Unserved, below 25/3 (%) | No such service of 25/3 or more (satellite or unlicensed fixed wireless may still be there) |
-| `bb_below100_n` | Locations below 100/20 | Underserved plus unserved: the locations BEAD can fund |
+| `bb_below100_n` | Locations below 100/20 | Underserved plus unserved: below the speed at which BEAD counts a location as served. Not the same as eligible: Puerto Rico's BEAD final proposal (December 12, 2025) reported no eligible locations, because of the Uniendo a Puerto Rico Fund |
 | `bb_fiber_pct` | Fiber available (%) | Any provider reports fiber to the premises, at any speed |
 
 Reliable technologies (BEAD): copper (code 10), cable (40), fiber to the premises (50), licensed fixed wireless (71) and licensed-by-rule fixed wireless (72), with the

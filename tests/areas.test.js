@@ -1,4 +1,4 @@
-// The layers by tract, hexagon, ZIP code and subbarrio in the Insights (site/js/areas.js; docs/workspace.md, "Tracts and hexagons"), and the colors a person
+// The layers by tract, hexagon, ZIP code and subbarrio in the Insights and the workbench (site/js/areas.js; docs/workspace.md, "Tracts and hexagons"), and the colors a person
 // picks for a layer in its legend (site/js/core/facilities.js rampOf; docs/palettes.md, docs/view-state.md fc=).
 // Run: node --test tests/areas.test.js
 const test = require('node:test');
@@ -31,6 +31,19 @@ test('the classes of every area layer add up to its file, and every measure writ
     if (L.area.measures) L.area.pick = 0;
     assert.match(A.count(k, 2), /^2 (hexagons|ZIP codes|subbarrios|municipios|census tracts)$/);
   }
+});
+
+test('the table of the workbench: a row per area, every measure of the layer, and a CSV with codes that are not repeated', () => {
+  ctx.S = { muniFc: { features: MUNIS } }; reset();
+  for (const [k, L, d] of LAYERS) {
+    ctx.Facilities.doc = () => d; const t = ctx.window.AreasView.table(k), rows = t.rows.map(t.csv.row), ms = (L.area.measures || [1]).length;
+    assert.strictEqual(t.rows.length, d.features.length, k); assert.ok(t.rows.every(r => r.v.length === t.head.length) && rows.every(r => r.length === t.csv.head.length), k);
+    assert.ok(t.head.length >= ms + 1 && t.head.every(Boolean) && new Set(t.csv.head).size === t.csv.head.length, `${k}: ${t.csv.head}`);
+    assert.strictEqual(new Set(rows.map(r => r[0])).size, rows.length, `${k}: a code per area`); assert.ok(rows.every(r => r[0] && r.at(-2) > 17 && r.at(-2) < 19 && r.at(-1) > -69 && r.at(-1) < -65), `${k}: the center is in Puerto Rico`);
+    const M = A.measure(k), c = ctx.window.AreasView.shown(k); if (M.num) assert.strictEqual(t.head[c], M.title || L.label, k); else assert.ok(c === 0 && t.rows.every(r => r.v.at(-1)), k);
+  }
+  const at = (k, prop) => { ctx.Facilities.doc = () => LAYERS.find(x => x[0] === k)[2]; const t = ctx.window.AreasView.table(k); return t.rows.find(r => r.f.properties[prop]); };
+  assert.ok(at('tractincome', 'mi_u').say.includes('less reliable')); assert.ok(at('femahomes', 'ma_s').say.includes('fewer than 10 homes; not shown'));
 });
 
 test('the median and quartiles; ties at an end are counted, not listed', () => {

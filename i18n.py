@@ -25,6 +25,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -134,7 +135,7 @@ def element_html(src, el_id):
 def whole_in(key, text):
     """Whether key is the whole of a text, an attribute value or an element's content in text (shown_text of HTML): "adds" inside a longer sentence is not."""
     k = re.sub(r"\s+", " ", key).strip()
-    return bool(k) and re.search(r'[>"] ?' + re.escape(k) + r' ?[<"]', text) is not None
+    return bool(k) and k in text and re.search(r'[>"] ?' + re.escape(k) + r' ?[<"]', text) is not None
 
 
 def page_parts(pages, page):
@@ -236,8 +237,20 @@ def module_bundle(pages, scopes, page, mod):
 LOAD = re.compile(r"""I18N\.load\(\s*(['"])(\w+)\1""")   # I18N.load('module'): a module's loader fetching its bundle
 
 
+def stamp(path):
+    """What tells one version of a file from another: part of the key of the caches below, so a file that changes is read again."""
+    st = path.stat()
+    return st.st_mtime_ns, st.st_size
+
+
 def js_keys(path):
-    """Static keys a script asks for. Returns (keys, problems) where problems are T() calls whose key is a template with ${...}."""
+    """Static keys a script asks for. Returns (keys, problems) where problems are T() calls whose key is a template with ${...}.
+    Most scripts are on many pages, so each is read once (callers only read what this returns)."""
+    return _js_keys(path, stamp(path))
+
+
+@lru_cache(maxsize=None)
+def _js_keys(path, _stamp):
     src = path.read_text(encoding="utf-8")
     keys, bad = [], []
     for rx in (CALL_T, CALL_TN):
@@ -266,32 +279,39 @@ def data_labels(pages, optional=False, only_page=None):
         p = SITE / "data" / spec["file"]
         if not p.exists():
             continue
-        data = load_json(p)
-        for path in spec["paths"]:
-            cur = [data]
-            for part in path.split("."):
-                nxt = []
-                for c in cur:
-                    if part == "*":
-                        nxt += list(c.values()) if isinstance(c, dict) else []
-                    elif part == "[]":
-                        nxt += c if isinstance(c, list) else []
-                    elif part.endswith("[]"):
-                        c = c.get(part[:-2]) if isinstance(c, dict) else None
-                        nxt += c if isinstance(c, list) else []
-                    elif part.isdigit():   # a column of a row kept as a list ("index.rows[].1")
-                        nxt.append(c[int(part)] if isinstance(c, list) and len(c) > int(part) else None)
-                    elif isinstance(c, dict):
-                        nxt.append(c.get(part))
-                cur = nxt
-            seen = set()
-            for v in cur:
-                if isinstance(v, str) and spec.get("transform") == "humanize":   # the pages show humanize(value): underscores to spaces, first letter capital
-                    v = v.replace("_", " ")[:1].upper() + v.replace("_", " ")[1:]
-                if isinstance(v, str) and re.search(r"[A-Za-z]{2}", v) and v not in seen:
-                    seen.add(v)
-                    for pre in spec.get("prefixes") or [""]:   # a label the engine composes ("Residents: " + the family's label)
-                        out.append((spec["file"], path, pre + v, spec["pages"], mods))
+        for path, v in _labels_of(p, stamp(p), tuple(spec["paths"]), spec.get("transform"), tuple(spec.get("prefixes") or [""])):
+            out.append((spec["file"], path, v, spec["pages"], mods))
+    return out
+
+
+@lru_cache(maxsize=None)
+def _labels_of(p, _stamp, paths, transform, prefixes):
+    """The labels one spec reads from its data file, as (path, text). Every page asks for them, so each file is read once."""
+    out, data = [], load_json(p)
+    for path in paths:
+        cur = [data]
+        for part in path.split("."):
+            nxt = []
+            for c in cur:
+                if part == "*":
+                    nxt += list(c.values()) if isinstance(c, dict) else []
+                elif part == "[]":
+                    nxt += c if isinstance(c, list) else []
+                elif part.endswith("[]"):
+                    c = c.get(part[:-2]) if isinstance(c, dict) else None
+                    nxt += c if isinstance(c, list) else []
+                elif part.isdigit():   # a column of a row kept as a list ("index.rows[].1")
+                    nxt.append(c[int(part)] if isinstance(c, list) and len(c) > int(part) else None)
+                elif isinstance(c, dict):
+                    nxt.append(c.get(part))
+            cur = nxt
+        seen = set()
+        for v in cur:
+            if isinstance(v, str) and transform == "humanize":   # the pages show humanize(value): underscores to spaces, first letter capital
+                v = v.replace("_", " ")[:1].upper() + v.replace("_", " ")[1:]
+            if isinstance(v, str) and re.search(r"[A-Za-z]{2}", v) and v not in seen:
+                seen.add(v)
+                out += [(path, pre + v) for pre in prefixes]   # a prefix: a label the engine composes ("Residents: " + the family's label)
     return out
 
 
