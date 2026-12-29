@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-22",
+ "changed": "2026-12-28",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -13824,7 +13824,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths",
    "place": "Puerto Rico",
@@ -13853,7 +13853,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths",
    "place": "Ponce",
@@ -13882,7 +13882,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths_m",
    "place": "Puerto Rico",
@@ -13911,7 +13911,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, hombres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths_m",
    "place": "San Juan",
@@ -13940,7 +13940,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths_f",
    "place": "Puerto Rico",
@@ -13969,7 +13969,7 @@
    "topic": "health",
    "label": {
     "en": "Heart disease deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por enfermedades del corazón, mujeres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.hd_deaths_f",
    "place": "Mayagüez",
@@ -13998,7 +13998,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths",
    "place": "Puerto Rico",
@@ -14027,7 +14027,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths",
    "place": "Caguas",
@@ -14056,7 +14056,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths_m",
    "place": "Puerto Rico",
@@ -14085,7 +14085,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, men, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, hombres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths_m",
    "place": "Bayamón",
@@ -14114,7 +14114,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths_f",
    "place": "Puerto Rico",
@@ -14143,7 +14143,7 @@
    "topic": "health",
    "label": {
     "en": "Stroke deaths, women, per 100,000 aged 35 and over (age-adjusted, 3-year average)",
-    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustada por edad, promedio de 3 años)"
+    "es": "Muertes por derrame cerebral, mujeres, por cada 100,000 de 35 años o más (ajustadas por edad, promedio de 3 años)"
    },
    "doc": "heart_stroke.stroke_deaths_f",
    "place": "San Juan",
@@ -15484,7 +15484,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_all_rate",
    "place": "Puerto Rico",
@@ -15515,7 +15515,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, all causes, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, todas las causas, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_all_rate",
    "place": "Ponce",
@@ -15604,7 +15604,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_heart_rate",
    "place": "Puerto Rico",
@@ -15635,7 +15635,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_heart_rate",
    "place": "Carolina",
@@ -15724,7 +15724,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_cancer_rate",
    "place": "Puerto Rico",
@@ -15755,7 +15755,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, cancer, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, cáncer, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_cancer_rate",
    "place": "San Juan",
@@ -15844,7 +15844,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_diabetes_rate",
    "place": "Puerto Rico",
@@ -15875,7 +15875,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, diabetes, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, diabetes, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_diabetes_rate",
    "place": "Bayamón",
@@ -15964,7 +15964,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_alzheimer_rate",
    "place": "Puerto Rico",
@@ -15995,7 +15995,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, Alzheimer's disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedad de Alzheimer, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_alzheimer_rate",
    "place": "Arecibo",
@@ -16084,7 +16084,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_stroke_rate",
    "place": "Puerto Rico",
@@ -16115,7 +16115,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, stroke, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, derrame cerebral, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_stroke_rate",
    "place": "Caguas",
@@ -16204,7 +16204,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_lung_rate",
    "place": "Puerto Rico",
@@ -16235,7 +16235,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, chronic lower respiratory diseases, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades crónicas de las vías respiratorias inferiores, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_lung_rate",
    "place": "Ponce",
@@ -16324,7 +16324,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_kidney_rate",
    "place": "Puerto Rico",
@@ -16355,7 +16355,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, kidney disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, enfermedades de los riñones, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "deaths_cause.deaths_kidney_rate",
    "place": "Mayagüez",
@@ -16444,7 +16444,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "substance_deaths.deaths_overdose_rate",
    "place": "Puerto Rico",
@@ -16475,7 +16475,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, drug overdose, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, sobredosis de drogas, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "substance_deaths.deaths_overdose_rate",
    "place": "Bayamón",
@@ -16564,7 +16564,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "substance_deaths.deaths_alcohol_rate",
    "place": "Puerto Rico",
@@ -16595,7 +16595,7 @@
    "topic": "health",
    "label": {
     "en": "Deaths, alcohol-induced, 2017-2021 (per 100,000 a year, age-adjusted)",
-    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+    "es": "Muertes, inducidas por el alcohol, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
    },
    "doc": "substance_deaths.deaths_alcohol_rate",
    "place": "San Juan",
@@ -17338,7 +17338,7 @@
    "topic": "education",
    "label": {
     "en": "Adults 25+ with a graduate or professional degree, % of adults 25+",
-    "es": "Adultos de 25 años o más con grado graduado o profesional, % de los adultos de 25 o más"
+    "es": "Adultos de 25 años o más con título graduado o profesional, % de los adultos de 25 o más"
    },
    "doc": "population.acs_graduate_pct",
    "place": "Puerto Rico",
@@ -17369,7 +17369,7 @@
    "topic": "education",
    "label": {
     "en": "Adults 25+ with a graduate or professional degree, % of adults 25+",
-    "es": "Adultos de 25 años o más con grado graduado o profesional, % de los adultos de 25 o más"
+    "es": "Adultos de 25 años o más con título graduado o profesional, % de los adultos de 25 o más"
    },
    "doc": "population.acs_graduate_pct",
    "place": "Guaynabo",
@@ -19632,7 +19632,7 @@
    "topic": "hazards",
    "label": {
     "en": "Social vulnerability, overall (CDC/ATSDR SVI rank, 0 to 1)",
-    "es": "Vulnerabilidad social, general (rango del SVI de CDC/ATSDR, 0 a 1)"
+    "es": "Vulnerabilidad social, general (posición en el SVI de CDC/ATSDR, 0 a 1)"
    },
    "doc": "svi.svi_overall",
    "place": "San Juan",
@@ -19663,7 +19663,7 @@
    "topic": "hazards",
    "label": {
     "en": "Social vulnerability, overall (CDC/ATSDR SVI rank, 0 to 1)",
-    "es": "Vulnerabilidad social, general (rango del SVI de CDC/ATSDR, 0 a 1)"
+    "es": "Vulnerabilidad social, general (posición en el SVI de CDC/ATSDR, 0 a 1)"
    },
    "doc": "svi.svi_overall",
    "place": "Adjuntas",
@@ -21213,7 +21213,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Water systems with a health-based violation",
-    "es": "Sistemas de agua con una violación basada en la salud"
+    "es": "Sistemas de agua con una violación de normas de salud"
    },
    "doc": "infrastructure.water_health_vio",
    "place": "Puerto Rico",
@@ -21244,7 +21244,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Water systems with a health-based violation",
-    "es": "Sistemas de agua con una violación basada en la salud"
+    "es": "Sistemas de agua con una violación de normas de salud"
    },
    "doc": "infrastructure.water_health_vio",
    "place": "Caguas",
@@ -21275,7 +21275,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Water systems with a health-based violation",
-    "es": "Sistemas de agua con una violación basada en la salud"
+    "es": "Sistemas de agua con una violación de normas de salud"
    },
    "doc": "infrastructure.water_health_vio",
    "place": "San Lorenzo",
@@ -25715,7 +25715,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Broadband serviceable locations (FCC)",
-    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+    "es": "Ubicaciones que pueden recibir banda ancha (FCC)"
    },
    "doc": "broadband.bb_locations",
    "place": "Puerto Rico",
@@ -25746,7 +25746,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Broadband serviceable locations (FCC)",
-    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+    "es": "Ubicaciones que pueden recibir banda ancha (FCC)"
    },
    "doc": "broadband.bb_locations",
    "place": "Yabucoa",
@@ -25777,7 +25777,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Broadband serviceable locations (FCC)",
-    "es": "Ubicaciones con servicio de banda ancha posible (FCC)"
+    "es": "Ubicaciones que pueden recibir banda ancha (FCC)"
    },
    "doc": "broadband.bb_locations",
    "place": "Puerto Rico",
@@ -27885,7 +27885,7 @@
    "topic": "public-money",
    "label": {
     "en": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
-    "es": "Gobierno municipal: exceso o deficiencia del año fiscal (estados auditados)"
+    "es": "Gobierno municipal: superávit o déficit del año fiscal (estados auditados)"
    },
    "doc": "economy.muni_year_result",
    "place": "San Juan",
@@ -27916,7 +27916,7 @@
    "topic": "public-money",
    "label": {
     "en": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
-    "es": "Gobierno municipal: exceso o deficiencia del año fiscal (estados auditados)"
+    "es": "Gobierno municipal: superávit o déficit del año fiscal (estados auditados)"
    },
    "doc": "economy.muni_year_result",
    "place": "Aguada",

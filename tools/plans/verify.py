@@ -23,6 +23,8 @@ import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import common  # noqa: E402
+sys.path.insert(0, str(common.ROOT))
+import crp_publication
 
 
 def page_texts(pdf_file, pdf, n):
@@ -84,11 +86,19 @@ def main(ids):
     reg = common.register()
     today = datetime.date.today().isoformat()
     failed = []
+    entries = None
     for pid in ids or sorted(reg):
+        crp = pid.startswith("wcrp_") or reg[pid]["kind"] == "community_resilience"
+        if crp:
+            if entries is None:
+                entries = crp_publication.approved(crp_publication.live())
+            crp_publication.require_plan(reg[pid], entries)
         path = common.ITEMS / f"{pid}.json"
         doc = json.loads(path.read_text("utf8"))
         pdf_file, sha = common.pdf_path(reg[pid])
         if reg[pid].get("sha256") and reg[pid]["sha256"] != sha:
+            if crp:
+                raise ValueError(f"{pid}: PDF changed since approval check")
             print(f"{pid}: the PDF changed since the register recorded it ({sha[:12]}); check the version")
         with pdfplumber.open(pdf_file) as pdf:
             cache = {}

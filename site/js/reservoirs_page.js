@@ -240,7 +240,7 @@
     }
     Core.charts.bar($('#rvPR'), {
       title: T('% of AAA\'s reservoirs with data'), aria: T('Share of AAA\'s reservoirs below their usual level for the month, each month since {y}', { y: start }),
-      labels: months.map(d => `${d.y}-${String(d.m).padStart(2, '0')}`), domain: [0, 100], format: (v) => fmt(v, 0) + (lang() === 'es' ? ' %' : '%'), axis: (v) => fmt(v, 0) + '%', head: T('Month'), order: 'desc',
+      labels: months.map(d => `${d.y}-${String(d.m).padStart(2, '0')}`), domain: [0, 100], format: (v) => fmt(v, 0) + '%', axis: (v) => fmt(v, 0) + '%', head: T('Month'), order: 'desc',
       series: [{ name: T('Below their usual level for the month'), color: LOWEST, values: months.map(d => (d.n ? 100 * d.low / d.n : null)) }],
       tick: (l) => l.endsWith('-01') && Number(l.slice(0, 4)) % 5 === 0, short: (l) => l.slice(0, 4),
       tip: (k) => `${monthName(months[k].m)} ${months[k].y}: ${T('{low} of {n} reservoirs below their usual level for the month', { low: months[k].low, n: months[k].n })}`,

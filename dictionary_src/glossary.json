@@ -63,7 +63,7 @@
   "expansion": "Application Programming Interface",
   "expansion_es": "interfaz de programación de aplicaciones",
   "plain": "An application programming interface: a defined set of requests by which one program asks another system for data or services. The build uses the public APIs of the Bureau of Labor Statistics, USAspending, OpenFEMA and several map servers.",
-  "plain_es": "Interfaz que permite que un programa solicite datos o servicios a otro sistema mediante peticiones con un formato definido. La construcción del observatorio usa las API públicas del BLS, USAspending, OpenFEMA y varios servidores de mapas.",
+  "plain_es": "Interfaz que permite que un programa solicite datos o servicios a otro sistema mediante peticiones con un formato definido. La compilación del observatorio usa las API públicas del BLS, USAspending, OpenFEMA y varios servidores de mapas.",
   "source": {
    "name": "NIST Computer Security Resource Center, Glossary: application programming interface",
    "url": "https://csrc.nist.gov/glossary/term/application_programming_interface",
@@ -346,7 +346,7 @@
   "expansion": "comma-separated values",
   "expansion_es": "valores separados por comas",
   "plain": "Comma-separated values: a plain-text table with one record per line and fields separated by commas (IETF RFC 4180). It opens in Excel and other spreadsheet programs; the observatory's tables download as CSV in UTF-8 with a byte-order mark, so Excel keeps the accents.",
-  "plain_es": "Formato de texto plano para tablas: una fila por línea y los campos separados por comas (RFC 4180). Abre en Excel y otras hojas de cálculo; las tablas del observatorio se descargan en CSV con los acentos preservados.",
+  "plain_es": "Formato de texto plano para tablas: una fila por línea y los campos separados por comas (RFC 4180). Se abre en Excel y otras hojas de cálculo; las tablas del observatorio se descargan en CSV con los acentos preservados.",
   "source": {
    "name": "IETF RFC 4180, Common Format for CSV Files",
    "url": "https://www.rfc-editor.org/info/rfc4180/",
@@ -953,7 +953,7 @@
   "expansion": "margin of error",
   "expansion_es": "margen de error",
   "plain": "Margin of error: half the width of the confidence interval around a survey estimate, written with ±. The American Community Survey publishes it at the 90% confidence level: the interval estimate ± MOE contains the true value with 90% confidence.",
-  "plain_es": "Margen de error: la mitad del ancho del intervalo de confianza de un estimado de encuesta, escrito con ±. La ACS lo publica al nivel de confianza de 90%: el intervalo estimado ± MOE contiene el valor verdadero con 90% de confianza.",
+  "plain_es": "Margen de error: la mitad del ancho del intervalo de confianza de un estimado de encuesta, escrito con ±. La ACS lo publica al nivel de confianza de 90%: el intervalo del estimado ± MOE contiene el valor verdadero con 90% de confianza.",
   "source": {
    "name": "US Census Bureau, Understanding and Using American Community Survey Data (2020), chapter 7: Understanding error and determining statistical significance",
    "url": "https://www.census.gov/content/dam/Census/library/publications/2020/acs/acs_general_handbook_2020_ch07.pdf",
@@ -985,7 +985,7 @@
   "expansion": "North American Industry Classification System",
   "expansion_es": "Sistema de Clasificación Industrial de América del Norte",
   "plain": "A code system for kinds of business. Two-digit codes name broad sectors, for example 72 for accommodation and food services, and longer codes name narrower groups such as 721 for accommodation.",
-  "plain_es": "Sistema de clasificación de industrias de América del Norte. Los códigos de dos dígitos son sectores amplios (72: alojamiento y servicios de comida) y los más largos, grupos más estrechos (721: alojamiento).",
+  "plain_es": "Sistema de clasificación de industrias de América del Norte. Los códigos de dos dígitos son sectores amplios (72: alojamiento y servicios de comida) y los más largos, grupos más específicos (721: alojamiento).",
   "source": {
    "name": "US Census Bureau, North American Industry Classification System",
    "url": "https://www.census.gov/naics/",
@@ -1130,7 +1130,7 @@
   "term": "OSM",
   "expansion": "OpenStreetMap",
   "plain": "A free map of the world edited by volunteers, under the ODbL. The observatory uses it as the data of every base map (through OpenFreeMap), and for bus stops, taxi stands, EV charging points, públicos routes and the road network.",
-  "plain_es": "OpenStreetMap: mapa libre del mundo editado por voluntarios, con licencia ODbL. El observatorio lo usa como los datos de todos los mapas base (por medio de OpenFreeMap) y para paradas, paradas de taxis, carga de vehículos eléctricos, rutas de públicos y la red vial.",
+  "plain_es": "OpenStreetMap: mapa libre del mundo editado por voluntarios, con licencia ODbL. El observatorio lo usa como fuente de datos de todos los mapas base (por medio de OpenFreeMap) y para paradas, paradas de taxis, carga de vehículos eléctricos, rutas de públicos y la red vial.",
   "source": {
    "name": "OpenStreetMap Wiki, About OpenStreetMap",
    "url": "https://wiki.openstreetmap.org/wiki/About_OpenStreetMap",
@@ -1488,7 +1488,7 @@
   "expansion": "Suelo Rústico Especialmente Protegido (specially protected rural land)",
   "expansion_es": "Suelo Rústico Especialmente Protegido",
   "plain": "Rural land that the land use plan keeps out of urban development because of a special value or risk, such as ecology, farmland, water or scenery.",
-  "plain_es": "Suelo Rústico Especialmente Protegido: suelo rústico que el Plan de Uso de Terrenos excluye del desarrollo urbano por un valor o riesgo especial (ecológico, agrícola, hídrico o paisajista).",
+  "plain_es": "Suelo Rústico Especialmente Protegido: suelo rústico que el Plan de Uso de Terrenos excluye del desarrollo urbano por un valor o riesgo especial (ecológico, agrícola, hídrico o paisajístico).",
   "source": {
    "name": "Junta de Planificación, Plan de Uso de Terrenos",
    "url": "https://www.jp.pr.gov/planificacion-fisica?tab=terrenos",
@@ -1663,7 +1663,7 @@
   "expansion": "Coordinated Universal Time",
   "expansion_es": "Tiempo Universal Coordinado",
   "plain": "The world's time standard. Puerto Rico keeps Atlantic Standard Time all year, four hours behind UTC. The observatory gives build times in UTC.",
-  "plain_es": "Tiempo Universal Coordinado, la escala de tiempo de referencia mundial. Puerto Rico usa la hora estándar del Atlántico todo el año, 4 horas detrás de UTC; el observatorio da las horas de construcción en UTC.",
+  "plain_es": "Tiempo Universal Coordinado, la escala de tiempo de referencia mundial. Puerto Rico usa la hora estándar del Atlántico todo el año, con 4 horas menos que UTC; el observatorio da las horas de compilación en UTC.",
   "source": {
    "name": "NIST, How UTC(NIST) is related to Coordinated Universal Time (UTC)",
    "url": "https://www.nist.gov/pml/time-and-frequency-division/how-utcnist-related-coordinated-universal-time-utc-international",
@@ -1690,7 +1690,7 @@
   "term": "ISO 8601",
   "expansion": "",
   "plain": "The international standard for writing dates and times, for example 2026-10-02T02:31:31+00:00. The observatory writes its build time this way.",
-  "plain_es": "Norma internacional para escribir fechas y horas, por ejemplo 2026-10-02T02:31:31+00:00. El observatorio escribe así la hora de cada construcción.",
+  "plain_es": "Norma internacional para escribir fechas y horas, por ejemplo 2026-10-02T02:31:31+00:00. El observatorio escribe así la hora de cada compilación.",
   "source": {
    "name": "ISO, ISO 8601 date and time format",
    "url": "https://www.iso.org/iso-8601-date-and-time-format.html",
@@ -2438,7 +2438,7 @@
   "term": "Calificación",
   "expansion": "",
   "plain": "Spanish for zoning classification: the zoning districts that the Junta de Planificación sets. The observatory does not publish a zoning layer: the Junta's map service was not available when the 2026-10 snapshot was built.",
-  "plain_es": "Clasificación de zonificación: los distritos de calificación que establece la Junta de Planificación. El observatorio no publica una capa de calificación: el servicio de mapas de la Junta no estaba disponible al construir el corte 2026-10.",
+  "plain_es": "Clasificación de zonificación: los distritos de calificación que establece la Junta de Planificación. El observatorio no publica una capa de calificación: el servicio de mapas de la Junta no estaba disponible al compilar el corte 2026-10.",
   "source": {
    "name": "Junta de Planificación de Puerto Rico",
    "url": "https://www.jp.pr.gov/",
@@ -4868,7 +4868,7 @@
   "term_es": "Corte de datos",
   "expansion": "",
   "plain": "A complete, dated build of the observatory's data, named by a label such as 'Snapshot 2026-10'. Every figure belongs to one snapshot; cite the label with it.",
-  "plain_es": "Una construcción completa de los datos del observatorio en un momento dado, con una etiqueta como “Corte 2026-10”. Cite la etiqueta con cada cifra.",
+  "plain_es": "Una compilación completa de los datos del observatorio en un momento dado, con una etiqueta como “Corte 2026-10”. Cite la etiqueta con cada cifra.",
   "source": {
    "name": "PR Data Observatory, data dictionary: Snapshot labels and rebuilds",
    "url": "https://observatory.foundationpr.org/dictionary.html#methods.snapshot_labelling",
@@ -4899,7 +4899,7 @@
   "term_es": "Rectángulo envolvente",
   "expansion": "",
   "plain": "A rectangle given by its west, south, east and north limits. The build asks for places inside one box that covers all of Puerto Rico, including Vieques, Culebra and Mona.",
-  "plain_es": "Rectángulo definido por sus límites oeste, sur, este y norte. La construcción pide los lugares dentro de una caja que cubre todo Puerto Rico, incluidas Vieques, Culebra y Mona.",
+  "plain_es": "Rectángulo definido por sus límites oeste, sur, este y norte. La compilación pide los lugares dentro de una caja que cubre todo Puerto Rico, incluidas Vieques, Culebra y Mona.",
   "source": {
    "name": "IETF RFC 7946, The GeoJSON Format",
    "url": "https://www.rfc-editor.org/info/rfc7946/",
@@ -4927,7 +4927,7 @@
   "term_es": "Punto en polígono",
   "expansion": "",
   "plain": "A test of whether a point lies inside a shape. The build uses it to find the municipality, flood zone, protected area and land use class of each place.",
-  "plain_es": "Prueba geométrica de si un punto está dentro de un polígono. La construcción la usa para asignar a cada lugar su municipio, zona inundable, área protegida y clase de uso de terrenos.",
+  "plain_es": "Prueba geométrica de si un punto está dentro de un polígono. La compilación la usa para asignar a cada lugar su municipio, zona inundable, área protegida y clase de uso de terrenos.",
   "source": {
    "name": "PR Data Observatory, data dictionary: How points, stops and blocks are assigned to a municipality",
    "url": "https://observatory.foundationpr.org/dictionary.html#methods.municipality_assignment",
@@ -7323,7 +7323,7 @@
   "term_es": "Datos abiertos",
   "expansion": "",
   "plain": "Data that anyone can freely access, use, change and share for any purpose, subject at most to conditions that keep its origin credited and its openness (Open Definition 2.1).",
-  "plain_es": "Datos que cualquier persona puede acceder, usar, modificar y compartir libremente para cualquier fin, sujeto como máximo a condiciones que preserven el crédito a su origen y su apertura (Open Definition 2.1).",
+  "plain_es": "Datos a los que cualquier persona puede acceder y que puede usar, modificar y compartir libremente para cualquier fin, sujetos como máximo a condiciones que preserven el crédito a su origen y su apertura (Open Definition 2.1).",
   "source": {
    "name": "Open Knowledge Foundation, The Open Definition 2.1",
    "url": "https://opendefinition.org/od/2.1/en/",
@@ -7879,7 +7879,7 @@
   "expansion": "RPS",
   "expansion_es": "RPS",
   "plain": "A law that requires a utility to get a growing share of its electricity from renewable sources by set dates. Puerto Rico's, in Act 17-2019, set 40% by 2025, 60% by 2040 and 100% by 2050; Act 1-2025 removed the 2025 and 2040 targets and kept 100% by 2050.",
-  "plain_es": "Una ley que exige a una empresa eléctrica obtener una parte creciente de su electricidad de fuentes renovables en fechas fijas. La de Puerto Rico, en la Ley 17-2019, fijó un 40 % para 2025, un 60 % para 2040 y un 100 % para 2050; la Ley 1-2025 eliminó las metas de 2025 y 2040 y mantuvo el 100 % para 2050.",
+  "plain_es": "Una ley que exige a una empresa eléctrica obtener una parte creciente de su electricidad de fuentes renovables en fechas fijas. La de Puerto Rico, en la Ley 17-2019, fijó un 40% para 2025, un 60% para 2040 y un 100% para 2050; la Ley 1-2025 eliminó las metas de 2025 y 2040 y mantuvo el 100% para 2050.",
   "source": {
    "name": "US Energy Information Administration, Glossary",
    "url": "https://www.eia.gov/tools/glossary/",
@@ -7907,7 +7907,7 @@
   "expansion": "advanced metering infrastructure",
   "expansion_es": "infraestructura de medición avanzada",
   "plain": "An electric meter that records use at short intervals and sends the readings to the utility, so bills are read rather than estimated and outages are detected sooner. LUMA reports the share of customers with one in each municipio.",
-  "plain_es": "Un contador eléctrico que registra el consumo en intervalos cortos y envía las lecturas a la empresa eléctrica, así que las facturas se leen en lugar de estimarse y las interrupciones se detectan antes. LUMA informa la parte de los clientes que tiene uno en cada municipio.",
+  "plain_es": "Un contador eléctrico que registra el consumo en intervalos cortos y envía las lecturas a la empresa eléctrica, así que las facturas se basan en lecturas y no en estimados y las interrupciones se detectan antes. LUMA informa la parte de los clientes que tiene uno en cada municipio.",
   "source": {
    "name": "US Energy Information Administration, Glossary",
    "url": "https://www.eia.gov/tools/glossary/",
@@ -7965,7 +7965,7 @@
   "expansion": "coastal high hazard area",
   "expansion_es": "área costera de alto riesgo",
   "plain": "The part of FEMA's Special Flood Hazard Area along the coast where waves of 3 feet or more are expected in the 1% annual chance flood, besides the flooding itself (zones V and VE).",
-  "plain_es": "La parte del Área Especial de Riesgo de Inundación de FEMA en la costa donde se esperan olas de 3 pies o más en la inundación de 1 % de probabilidad anual, además de la inundación misma (zonas V y VE).",
+  "plain_es": "La parte del Área Especial de Riesgo de Inundación de FEMA en la costa donde se esperan olas de 3 pies o más en la inundación de 1% de probabilidad anual, además de la inundación misma (zonas V y VE).",
   "source": {
    "name": "FEMA, Flood Zones",
    "url": "https://www.fema.gov/about/glossary/flood-zones",
@@ -8624,7 +8624,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "HPMS data item 26 (K_FACTOR): the design-hour volume, the 30th-busiest hour of traffic in the year, as a percentage of the road's AADT. AADT x K / 100 is that design-hour volume in vehicles an hour, not a typical weekday peak. HPMS requires it only on Sample Panel sections and says statewide or system-wide values shall not be used.",
-  "plain_es": "Dato 26 de HPMS (K_FACTOR): el volumen de la hora de diseño, la trigésima hora de más tránsito del año, en por ciento del AADT de la carretera. AADT x K / 100 es ese volumen de la hora de diseño en vehículos por hora, no una hora pico típica de un día de semana. HPMS lo exige solo en los tramos de muestra (Sample Panel) e indica que no se usen valores estatales ni por sistema.",
+  "plain_es": "Dato 26 de HPMS (K_FACTOR): el volumen de la hora de diseño, la trigésima hora de más tránsito del año, como por ciento del AADT de la carretera. AADT x K / 100 es ese volumen de la hora de diseño en vehículos por hora, no una hora pico típica de un día de semana. HPMS lo exige solo en los tramos de muestra (Sample Panel) e indica que no se usen valores estatales ni por sistema.",
   "source": {
    "name": "FHWA, HPMS Field Manual, chapter 4, item 26: K_Factor",
    "url": "https://www.fhwa.dot.gov/policyinformation/hpms/fieldmanual/page05.cfm",
@@ -8818,7 +8818,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "A circular intersection where traffic moves one way around a central island and entering vehicles yield to those already in the circle. OpenStreetMap tags it junction=roundabout; the observatory adds round road rings it draws without the tag.",
-  "plain_es": "Una intersección circular en la que el tránsito gira en un solo sentido alrededor de una isleta central y los vehículos que entran ceden el paso a los que ya circulan. OpenStreetMap la marca junction=roundabout; el observatorio añade los anillos viales redondos que dibuja sin esa marca.",
+  "plain_es": "Una intersección circular en la que el tránsito gira en un solo sentido alrededor de una isleta central y los vehículos que entran ceden el paso a los que ya circulan. OpenStreetMap la marca con junction=roundabout; el observatorio añade los anillos viales redondos que dibuja sin esa marca.",
   "source": {
    "name": "OpenStreetMap Wiki: Tag junction=roundabout",
    "url": "https://wiki.openstreetmap.org/wiki/Tag:junction%3Droundabout",
@@ -8848,7 +8848,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "A bridge for people on foot over a road, river or rail line (in OpenStreetMap, a footway, path, steps or cycleway tagged bridge). The observatory joins the pieces of one bridge and counts it once.",
-  "plain_es": "Un puente para personas a pie sobre una carretera, un río o una vía de tren (en OpenStreetMap, una acera, sendero, escalera o ciclovía marcada bridge). El observatorio une las partes de un mismo puente y lo cuenta una vez.",
+  "plain_es": "Un puente para personas a pie sobre una carretera, un río o una vía de tren (en OpenStreetMap, una acera, sendero, escalera o ciclovía marcada como bridge). El observatorio une las partes de un mismo puente y lo cuenta una vez.",
   "source": {
    "name": "OpenStreetMap Wiki: Key bridge",
    "url": "https://wiki.openstreetmap.org/wiki/Key:bridge",
@@ -8880,7 +8880,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "A bus service that skips most or all stops on part of its path, so it runs faster between a few stations. ATI route 20 (Estación Bayamón to Terminal Campanilla) has two stops.",
-  "plain_es": "Un servicio de autobús que no se detiene en la mayoría o en ninguna de las paradas de parte de su camino, por lo que va más rápido entre pocas estaciones. La ruta 20 de la ATI (Estación Bayamón a Terminal Campanilla) tiene dos paradas.",
+  "plain_es": "Un servicio de autobús que se salta la mayoría de las paradas, o todas, en parte de su recorrido, por lo que va más rápido entre pocas estaciones. La ruta 20 de la ATI (Estación Bayamón a Terminal Campanilla) tiene dos paradas.",
   "source": {
    "name": "Transit Capacity and Quality of Service Manual, 3rd edition (TCRP Report 165)",
    "url": "https://www.nationalacademies.org/publications/24766",
@@ -9497,7 +9497,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "The difference between the 75th and the 25th percentile (Q3 − Q1): the spread of the middle half of the values, which extreme values do not affect. On the GII page, a change smaller than 5% of it is shown as no meaningful change (≈).",
-  "plain_es": "La diferencia entre el percentil 75 y el 25 (Q3 − Q1): la dispersión de la mitad central de los valores, que los valores extremos no afectan. En la página del GII, un cambio menor que el 5 % de este rango se muestra como sin cambio apreciable (≈).",
+  "plain_es": "La diferencia entre el percentil 75 y el 25 (Q3 − Q1): la dispersión de la mitad central de los valores, que los valores extremos no afectan. En la página del GII, un cambio menor que el 5% de este rango se muestra como sin cambio apreciable (≈).",
   "source": {
    "name": "NIST/SEMATECH e-Handbook of Statistical Methods, Measures of scale",
    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm",
@@ -10261,7 +10261,7 @@
   "term_es": "Estimaciones de Resiliencia Comunitaria",
   "expansion": "",
   "plain": "Census Bureau estimates of how many residents have risk factors that make it harder to cope with a disaster, among ten: low income, living alone, crowding, communication barriers, no employed person in the household, disability, no health insurance, being 65 or older, no vehicle and no broadband. Residents with three or more factors are counted as high risk.",
-  "plain_es": "Estimados del Negociado del Censo de cuántos residentes tienen factores de riesgo que hacen más difícil enfrentar un desastre, entre diez: ingreso bajo, vivir solo, hacinamiento, barreras de comunicación, ningún empleado en el hogar, discapacidad, no tener seguro médico, tener 65 años o más, no tener vehículo y no tener banda ancha. Los residentes con tres o más factores se cuentan como de alto riesgo.",
+  "plain_es": "Estimados del Negociado del Censo de cuántos residentes tienen factores de riesgo que hacen más difícil enfrentar un desastre. Se consideran diez factores: ingreso bajo, vivir solo, hacinamiento, barreras de comunicación, ningún empleado en el hogar, discapacidad, no tener seguro médico, tener 65 años o más, no tener vehículo y no tener banda ancha. Los residentes con tres o más factores se cuentan como de alto riesgo.",
   "source": {
    "name": "U.S. Census Bureau, Community Resilience Estimates",
    "url": "https://www.census.gov/programs-surveys/community-resilience-estimates.html",
@@ -10594,7 +10594,7 @@
   "expansion": "FAC",
   "expansion_es": "",
   "plain": "The federal government's public repository of single audits, run by the US General Services Administration (GSA) at fac.gov, which took it over from the Census Bureau. Each audit lists the federal money the entity spent, program by program.",
-  "plain_es": "El depósito público de auditorías únicas del gobierno federal, que opera la Administración de Servicios Generales de EE. UU. (GSA) en fac.gov, que lo recibió del Negociado del Censo. Cada auditoría detalla el dinero federal que la entidad gastó, programa por programa.",
+  "plain_es": "El depósito público de auditorías únicas del gobierno federal, que opera la Administración de Servicios Generales de EE. UU. (GSA) en fac.gov; la GSA lo recibió del Negociado del Censo. Cada auditoría detalla el dinero federal que la entidad gastó, programa por programa.",
   "hold_es": "compliance",
   "source": {
    "name": "Federal Audit Clearinghouse, Data",
@@ -11234,7 +11234,7 @@
   "expansion": "ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station",
   "expansion_es": "ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station (experimento de radiómetro térmico de ecosistemas en la Estación Espacial)",
   "plain": "A NASA thermal infrared instrument on the International Space Station since 2018. It measures land surface temperature at about 70 m. Because the station's orbit is not tied to the sun, it passes each place at a different hour each time, night included, unlike Landsat, which always passes mid-morning.",
-  "plain_es": "Un instrumento de infrarrojo térmico de NASA en la Estación Espacial Internacional desde 2018. Mide la temperatura de la superficie terrestre a unos 70 m. Como la órbita de la estación no está atada al sol, pasa por cada lugar a una hora distinta cada vez, también de noche, a diferencia de Landsat, que siempre pasa a media mañana.",
+  "plain_es": "Un instrumento de infrarrojo térmico de NASA en la Estación Espacial Internacional desde 2018. Mide la temperatura de la superficie terrestre a unos 70 m. Como la órbita de la estación no está sincronizada con el sol, pasa por cada lugar a una hora distinta cada vez, también de noche, a diferencia de Landsat, que siempre pasa a media mañana.",
   "source": {
    "name": "NASA JPL, ECOSTRESS",
    "url": "https://ecostress.jpl.nasa.gov/",
@@ -11292,7 +11292,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "How steeply a path rises or falls in the direction you walk, as the rise over the distance: 1 in 12 (8.33%) means 1 m up for every 12 m along. Under the 2010 ADA Standards a ramp may be no steeper than 1 in 12.",
-  "plain_es": "Cuán empinado sube o baja un camino en la dirección en que se camina, como la subida entre la distancia: 1 en 12 (8.33 %) quiere decir 1 m de subida por cada 12 m de recorrido. Según las Normas ADA de 2010, una rampa no puede ser más empinada que 1 en 12.",
+  "plain_es": "Cuán empinado sube o baja un camino en la dirección en que se camina, medido como la subida dividida entre la distancia: 1 en 12 (8.33%) quiere decir 1 m de subida por cada 12 m de recorrido. Según las Normas ADA de 2010, una rampa no puede ser más empinada que 1 en 12.",
   "source": {
    "name": "US Access Board, 2010 ADA Standards for Accessible Design, 405.2",
    "url": "https://www.access-board.gov/ada/",
@@ -11537,7 +11537,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "How steep the ground is: the rise over the horizontal run, times 100. A 10% slope climbs 10 m in 100 m; 100% is 45 degrees. Computed for each cell of an elevation model from the heights around it.",
-  "plain_es": "Cuán empinado es el terreno: la subida sobre la distancia horizontal, por 100. Una pendiente de 10 % sube 10 m en 100 m; 100 % son 45 grados. Se calcula para cada celda de un modelo de elevación a partir de las alturas a su alrededor.",
+  "plain_es": "Cuán empinado es el terreno: la subida dividida entre la distancia horizontal, multiplicada por 100. Una pendiente de 10% sube 10 m en 100 m; 100% son 45 grados. Se calcula para cada celda de un modelo de elevación a partir de las alturas a su alrededor.",
   "source": {
    "name": "QGIS User Guide, Raster terrain analysis: Slope",
    "url": "https://docs.qgis.org/3.40/en/docs/user_manual/processing_algs/qgis/rasterterrainanalysis.html#slope",
@@ -11794,7 +11794,7 @@
   "term_es": "Índice de precios al consumidor",
   "expansion": "",
   "plain": "An index of the prices a household pays for a fixed basket of goods and services, compared with a base period set to 100. Its change over time is the most used measure of inflation. Puerto Rico's official index is published by the Department of Labor and Human Resources (DTRH); the US index by the Bureau of Labor Statistics.",
-  "plain_es": "Un índice de los precios que paga un hogar por una canasta fija de bienes y servicios, comparados con un periodo base igual a 100. Su cambio en el tiempo es la medida de inflación más usada. El índice oficial de Puerto Rico lo publica el Departamento del Trabajo y Recursos Humanos (DTRH); el de EE. UU., el Negociado de Estadísticas Laborales.",
+  "plain_es": "Un índice de los precios que paga un hogar por una canasta fija de bienes y servicios, comparados con un período base igual a 100. Su cambio en el tiempo es la medida de inflación más usada. El índice oficial de Puerto Rico lo publica el Departamento del Trabajo y Recursos Humanos (DTRH); el de EE. UU., el Negociado de Estadísticas Laborales.",
   "source": {
    "name": "US Bureau of Labor Statistics, Handbook of Methods: Consumer Price Index, concepts",
    "url": "https://www.bls.gov/opub/hom/cpi/concepts.htm",
@@ -11823,7 +11823,7 @@
   "term_es": "Inflación de 12 meses",
   "expansion": "",
   "plain": "The percent change of a price index from the same month a year before: the usual way to state inflation. A 12-month rate of 3% means that prices are, on average, 3% higher than a year earlier, not that they rise 3% every month.",
-  "plain_es": "El cambio porcentual de un índice de precios desde el mismo mes del año anterior: la forma usual de expresar la inflación. Una tasa de 12 meses de 3 % significa que los precios están, en promedio, 3 % más altos que un año antes, no que suben 3 % cada mes.",
+  "plain_es": "El cambio porcentual de un índice de precios desde el mismo mes del año anterior: la forma usual de expresar la inflación. Una tasa de 12 meses de 3% significa que los precios están, en promedio, 3% más altos que un año antes, no que suben 3% cada mes.",
   "source": {
    "name": "US Bureau of Labor Statistics, Consumer Price Index: Frequently asked questions",
    "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
@@ -11912,7 +11912,7 @@
   "term_es": "Poder adquisitivo",
   "expansion": "",
   "plain": "What a dollar buys compared with what it bought in another month: the base-period price index divided by the current one. When prices rise 25%, a dollar buys 80 cents of what it bought before.",
-  "plain_es": "Lo que compra un dólar comparado con lo que compraba en otro mes: el índice de precios del periodo base dividido por el actual. Cuando los precios suben 25 %, un dólar compra 80 centavos de lo que compraba antes.",
+  "plain_es": "Lo que compra un dólar comparado con lo que compraba en otro mes: el índice de precios del período base dividido por el actual. Cuando los precios suben 25%, un dólar compra 80 centavos de lo que compraba antes.",
   "source": {
    "name": "Departamento del Trabajo y Recursos Humanos de Puerto Rico, Poder adquisitivo del dólar del consumidor",
    "name_es": "Departamento del Trabajo y Recursos Humanos de Puerto Rico, Poder adquisitivo del dólar del consumidor",
@@ -12049,7 +12049,7 @@
   "term_es": "Raíz del error cuadrático medio",
   "expansion": "",
   "plain": "The square root of the average squared error of a set of forecasts, in the units of the forecast. Large misses weigh more than small ones. For errors centered on zero and roughly normal, about 80% fall within 1.28 times it.",
-  "plain_es": "La raíz cuadrada del promedio de los errores al cuadrado de un conjunto de pronósticos, en las unidades del pronóstico. Los fallos grandes pesan más que los pequeños. Para errores centrados en cero y aproximadamente normales, cerca del 80 % cae dentro de 1.28 veces ese valor.",
+  "plain_es": "La raíz cuadrada del promedio de los errores al cuadrado de un conjunto de pronósticos, en las unidades del pronóstico. Los fallos grandes pesan más que los pequeños. Para errores centrados en cero y aproximadamente normales, cerca del 80% cae dentro de 1.28 veces ese valor.",
   "source": {
    "name": "Hyndman, R. J. and Athanasopoulos, G., Forecasting: Principles and Practice, 3rd edition (OTexts), section 5.8, Evaluating point forecast accuracy",
    "url": "https://otexts.com/fpp3/accuracy.html",
@@ -12132,7 +12132,7 @@
   "term_es": "Banda de predicción",
   "expansion": "",
   "plain": "A range around a forecast meant to hold the actual value a stated share of the time. On the Inflation page the 80% band is the central path plus or minus 1.28 times the method's root mean square error in the backtest, and the 95% band 1.96 times.",
-  "plain_es": "Un intervalo alrededor de un pronóstico que debería contener el valor real una proporción indicada de las veces. En la página de Inflación, la banda de 80 % es la trayectoria central más o menos 1.28 veces la raíz del error cuadrático medio del método en la prueba retrospectiva, y la de 95 %, 1.96 veces.",
+  "plain_es": "Un intervalo alrededor de un pronóstico que debería contener el valor real una proporción indicada de las veces. En la página de Inflación, la banda de 80% es la trayectoria central más o menos 1.28 veces la raíz del error cuadrático medio del método en la prueba retrospectiva, y la de 95%, 1.96 veces.",
   "source": {
    "name": "Hyndman, R. J. and Athanasopoulos, G., Forecasting: Principles and Practice, 3rd edition (OTexts), section 5.5, Distributional forecasts and prediction intervals",
    "url": "https://otexts.com/fpp3/prediction-intervals.html",
@@ -12618,7 +12618,7 @@
   "expansion": "Hexagonal hierarchical geospatial indexing system",
   "expansion_es": "Sistema jerárquico de índices geoespaciales hexagonales",
   "plain": "A grid that covers the Earth with hexagons of fixed sizes, each with its own id. At resolution 8 a hexagon covers about 0.74 km², about 460 m across. The FCC places every broadband serviceable location in one, so places can be compared on cells of the same size instead of on boundaries of different sizes.",
-  "plain_es": "Una cuadrícula que cubre la Tierra con hexágonos de tamaños fijos, cada uno con su propio identificador. En la resolución 8 un hexágono cubre unos 0.74 km², unos 460 m de lado a lado. La FCC ubica cada ubicación con servicio de banda ancha posible en uno, así que los lugares se pueden comparar en celdas del mismo tamaño en vez de en límites de tamaños distintos.",
+  "plain_es": "Una cuadrícula que cubre la Tierra con hexágonos de tamaños fijos, cada uno con su propio identificador. En la resolución 8 un hexágono cubre unos 0.74 km², unos 460 m de lado a lado. La FCC coloca cada ubicación con servicio de banda ancha posible en uno, así que los lugares se pueden comparar en celdas del mismo tamaño en vez de en límites de tamaños distintos.",
   "source": {
    "name": "H3 documentation: Tables of cell statistics across resolutions",
    "url": "https://h3geo.org/docs/core-library/restable/",
@@ -12711,7 +12711,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "Aerial or satellite photographs corrected so that each point sits where it would on a map: the tilt of the camera and the relief of the ground are taken out, so distances and areas can be measured on them. The USGS National Map's orthoimages range from 15 cm (6 inches) to 1 m per pixel; at the scale of the whole island its base map shows coarser satellite mosaics instead.",
-  "plain_es": "Fotografías aéreas o de satélite corregidas para que cada punto quede donde estaría en un mapa: se quitan la inclinación de la cámara y el relieve del terreno, de modo que se pueden medir distancias y áreas sobre ellas. Las ortoimágenes de The National Map del USGS van de 15 cm (6 pulgadas) a 1 m por píxel; a la escala de toda la isla, su mapa base muestra en cambio mosaicos de satélite más gruesos.",
+  "plain_es": "Fotografías aéreas o de satélite corregidas para que cada punto quede donde estaría en un mapa: se quitan la inclinación de la cámara y el relieve del terreno, de modo que se pueden medir distancias y áreas sobre ellas. Las ortoimágenes de The National Map del USGS van de 15 cm (6 pulgadas) a 1 m por píxel; a la escala de toda la isla, su mapa base muestra en cambio mosaicos de satélite de menor resolución.",
   "source": {
    "name": "USGS, The National Map: USGS Imagery Only base map service (service description)",
    "url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer",
@@ -12831,7 +12831,7 @@
   "expansion": "QOF",
   "expansion_es": "",
   "plain": "A corporation or partnership set up to invest in Opportunity Zones that holds at least 90% of its assets in property, stock or partnership interests there; investing a capital gain through one is what earns the zones' tax benefits (26 U.S.C. 1400Z-2(d)). A rural fund (QROF) holds them in zones made entirely of rural area.",
-  "plain_es": "Una corporación o sociedad creada para invertir en Zonas de Oportunidad que tiene al menos el 90 % de sus activos en propiedades, acciones o participaciones allí; invertir una ganancia de capital por medio de uno es lo que da los beneficios contributivos de las zonas (26 U.S.C. 1400Z-2(d)). Un fondo rural (QROF) los tiene en zonas formadas por completo por área rural.",
+  "plain_es": "Una corporación o sociedad creada para invertir en Zonas de Oportunidad que tiene al menos el 90% de sus activos en propiedades, acciones o participaciones allí; invertir una ganancia de capital por medio de uno es lo que da los beneficios contributivos de las zonas (26 U.S.C. 1400Z-2(d)). Un fondo rural (QROF) los tiene en zonas formadas por completo por área rural.",
   "source": {
    "name": "26 U.S.C. 1400Z-2, Special rules for capital gains invested in opportunity zones (Cornell LII)",
    "url": "https://www.law.cornell.edu/uscode/text/26/1400Z-2",
@@ -12865,7 +12865,7 @@
   "expansion": "LIC",
   "expansion_es": "",
   "plain": "For the 2027 Opportunity Zones, a census tract whose median family income is at most 70% of its area's, or whose poverty rate is 20% or more with a median family income at most 125% of its area's; the area is the metropolitan area the tract is in, or the state outside one. Treasury measured both with the 2020-2024 American Community Survey.",
-  "plain_es": "Para las Zonas de Oportunidad de 2027, un sector censal cuyo ingreso familiar mediano es a lo sumo el 70 % del de su área, o cuya tasa de pobreza es de 20 % o más con un ingreso familiar mediano de a lo sumo el 125 % del de su área; el área es el área metropolitana en que está el sector, o el estado fuera de ella. El Tesoro midió ambos con la Encuesta sobre la Comunidad de 2020-2024.",
+  "plain_es": "Para las Zonas de Oportunidad de 2027, un sector censal cuyo ingreso familiar mediano es a lo sumo el 70% del de su área, o cuya tasa de pobreza es de 20% o más con un ingreso familiar mediano de a lo sumo el 125% del de su área; el área es el área metropolitana en que está el sector, o el estado fuera de ella. El Tesoro midió ambos con la Encuesta sobre la Comunidad de 2020-2024.",
   "source": {
    "name": "US Treasury, Office of Tax Analysis: Eligibility criteria for 2027 Qualified Opportunity Zones (October 2026)",
    "url": "https://home.treasury.gov/system/files/131/OZ2-Eligibility-Criteria-Data-Transparency-10302026.pdf",
@@ -12899,7 +12899,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "An Opportunity Zone made entirely of rural area: outside every city or town of more than 50,000 inhabitants and the urbanized areas joined to it (in Puerto Rico, Treasury took census designated places of more than 50,000 as the cities). Investments there through a rural fund get a 30% basis increase after five years instead of 10%.",
-  "plain_es": "Una Zona de Oportunidad formada por completo por área rural: fuera de toda ciudad o pueblo de más de 50,000 habitantes y de las áreas urbanizadas unidas a ellos (en Puerto Rico, el Tesoro tomó como ciudades los lugares designados por el censo de más de 50,000). Las inversiones allí mediante un fondo rural reciben un aumento de base de 30 % a los cinco años en vez de 10 %.",
+  "plain_es": "Una Zona de Oportunidad formada por completo por área rural: fuera de toda ciudad o pueblo de más de 50,000 habitantes y de las áreas urbanizadas unidas a ellos (en Puerto Rico, el Tesoro tomó como ciudades los lugares designados por el censo de más de 50,000). Las inversiones allí mediante un fondo rural reciben un aumento de base de 30% a los cinco años en vez de 10%.",
   "source": {
    "name": "US Treasury, Office of Tax Analysis: Methodology for determining eligible tracts comprised entirely of a rural area (March 2026)",
    "url": "https://home.treasury.gov/system/files/131/OZ2-Rural-Area-Notice-Methodology-Data-Transparency-03232026.pdf",
@@ -14480,7 +14480,7 @@
   "term": "Proficient (test level)",
   "term_es": "Proficiente (nivel de la prueba)",
   "plain": "Scoring at or above the level a state sets as meeting the grade's standard. Each state and Puerto Rico sets its own test and its own line, so shares are not comparable across them.",
-  "plain_es": "Obtener el nivel que un estado fija como dominio del estándar del grado, o uno más alto. Cada estado y Puerto Rico fija su propia prueba y su propia línea, así que las proporciones no se comparan entre ellos.",
+  "plain_es": "Obtener el nivel que un estado fija como dominio del estándar del grado, o uno más alto. Cada estado y Puerto Rico fijan su propia prueba y su propia línea, así que las proporciones no se comparan entre ellos.",
   "source": {
    "name": "US Department of Education, EDFacts assessment data documentation",
    "url": "https://www.ed.gov/data/edfacts-initiative",
@@ -14911,7 +14911,7 @@
   "term": "Confidence interval",
   "term_es": "Intervalo de confianza",
   "plain": "A range of values around a survey figure that describes its uncertainty: the true figure is likely inside it. With a 95% interval, 95 of 100 surveys done the same way would give a range that holds the true figure.",
-  "plain_es": "Un rango de valores alrededor de una cifra de encuesta que describe su incertidumbre: la cifra real probablemente está dentro. Con un intervalo de 95 %, 95 de cada 100 encuestas hechas igual darían un rango que contiene la cifra real.",
+  "plain_es": "Un rango de valores alrededor de una cifra de encuesta que describe su incertidumbre: la cifra real probablemente está dentro. Con un intervalo de 95%, 95 de cada 100 encuestas hechas igual darían un rango que contiene la cifra real.",
   "source": {
    "name": "US Census Bureau, A Basic Explanation of Confidence Intervals",
    "url": "https://www.census.gov/programs-surveys/saipe/guidance/confidence-intervals.html",
@@ -14990,7 +14990,7 @@
   "term": "Spatial smoothing",
   "term_es": "Suavizado espacial",
   "plain": "A way to steady the rate of a place with few people or few events by borrowing information from the neighbouring places. The rate is more reliable and less its own: neighbours look more alike.",
-  "plain_es": "Una forma de estabilizar la tasa de un lugar con poca gente o pocos eventos tomando información de los lugares vecinos. La tasa es más confiable y menos propia: los vecinos se parecen más.",
+  "plain_es": "Una forma de estabilizar la tasa de un lugar con poca gente o pocos eventos tomando información de los lugares vecinos. La tasa es más confiable, pero menos particular del lugar: los vecinos se parecen más.",
   "source": {
    "name": "CDC, Atlas of Heart Disease and Stroke: Statistical Methods (spatial smoothing)",
    "url": "https://www.cdc.gov/heart-disease-stroke-atlas/statistical-methods/index.html",
@@ -15381,7 +15381,7 @@
   "term": "Forecast zone",
   "term_es": "Zona de pronóstico",
   "plain": "An area the National Weather Service forecasts for as one, made of parts of counties (in Puerto Rico, of municipios) with similar weather, such as the coast or the interior. Puerto Rico has about a dozen.",
-  "plain_es": "Un área para la que el Servicio Nacional de Meteorología pronostica como una sola, hecha de partes de condados (en Puerto Rico, de municipios) con un tiempo parecido, como la costa o el interior. Puerto Rico tiene alrededor de una docena.",
+  "plain_es": "Un área para la que el Servicio Nacional de Meteorología emite un solo pronóstico, hecha de partes de condados (en Puerto Rico, de municipios) con un tiempo parecido, como la costa o el interior. Puerto Rico tiene alrededor de una docena.",
   "source": {
    "name": "National Weather Service, NWS Public Forecast Zones",
    "url": "https://www.weather.gov/gis/PublicZones",
@@ -16020,7 +16020,7 @@
   "expansion": "Supplemental Security Income",
   "expansion_es": "Seguridad de Ingreso Suplementario",
   "plain": "A monthly federal payment, paid by the Social Security Administration from general federal revenues, to people with limited income and resources who are 65 or older, blind or disabled; children with a disability can qualify. It is paid in the 50 states, the District of Columbia and the Northern Mariana Islands, not in Puerto Rico. A person's other countable income lowers the payment.",
-  "plain_es": "Un pago federal mensual, que paga la Administración del Seguro Social con fondos generales del gobierno federal, a personas de ingresos y recursos limitados que tienen 65 años o más, son ciegas o tienen una discapacidad; los menores con una discapacidad pueden cualificar. Se paga en los 50 estados, el Distrito de Columbia y las Islas Marianas del Norte, no en Puerto Rico. Los demás ingresos que cuentan de una persona reducen el pago.",
+  "plain_es": "Un pago federal mensual, que paga la Administración del Seguro Social con fondos generales del gobierno federal, a personas de ingresos y recursos limitados que tienen 65 años o más, son ciegas o tienen una discapacidad; los menores con una discapacidad pueden cualificar. Se paga en los 50 estados, el Distrito de Columbia y las Islas Marianas del Norte, no en Puerto Rico. Los demás ingresos de la persona que se toman en cuenta reducen el pago.",
   "source": {
    "name": "Social Security Administration, Supplemental Security Income (SSI)",
    "url": "https://www.ssa.gov/ssi",
@@ -16347,7 +16347,7 @@
   "term": "Sensitive species",
   "term_es": "Especie sensible",
   "plain": "A species that could be harmed if the exact places where it is found were published, for example by collecting or disturbance. The observatory counts the species the Endangered Species Act lists in Puerto Rico only for Puerto Rico as a whole.",
-  "plain_es": "Una especie que podría sufrir daño si se publicaran los lugares exactos donde se encuentra, por ejemplo por colección o perturbación. El observatorio cuenta las especies que la Ley de Especies en Peligro protege en Puerto Rico solo para Puerto Rico en conjunto.",
+  "plain_es": "Una especie que podría sufrir daño si se publicaran los lugares exactos donde se encuentra, por ejemplo por recolección o perturbación. El observatorio cuenta las especies que la Ley de Especies en Peligro protege en Puerto Rico solo para Puerto Rico en conjunto.",
   "source": {
    "name": "Chapman, A. D. (2020), Current Best Practices for Generalizing Sensitive Species Occurrence Data, GBIF Secretariat",
    "url": "https://doi.org/10.15468/doc-5jp4-5g10",
@@ -16702,7 +16702,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "An average in which each value counts in proportion to a weight: each value times its weight, added up, then divided by the sum of the weights. A region's rate or median whose parts are not published is the average of its municipios weighted by their residents (by their land, for a share of land), so a large municipio counts more than a small one. It is an estimate: a median of medians, for example, is not the region's median.",
-  "plain_es": "Un promedio en el que cada valor cuenta en proporción a un peso: cada valor por su peso, sumados, y divididos entre la suma de los pesos. La tasa o la mediana de una región cuyas partes no se publican es el promedio de sus municipios ponderado por sus residentes (por su superficie, para una proporción de terreno), de modo que un municipio grande cuenta más que uno pequeño. Es una estimación: una mediana de medianas, por ejemplo, no es la mediana de la región.",
+  "plain_es": "Un promedio en el que cada valor cuenta en proporción a un peso: cada valor por su peso, sumados, y divididos entre la suma de los pesos. La tasa o la mediana de una región cuyas partes no se publican es el promedio de sus municipios ponderado por sus residentes (por su superficie, para una proporción de terreno), de modo que un municipio grande cuenta más que uno pequeño. Es un estimado: una mediana de medianas, por ejemplo, no es la mediana de la región.",
   "source": {
    "name": "PR Data Observatory, regional profile: how each value of a region is built",
    "name_es": "Observatorio de Datos de PR, perfil regional: cómo se construye cada valor de una región",
@@ -17286,7 +17286,7 @@
   "expansion": "",
   "expansion_es": "",
   "plain": "Adding the columns of one table to the rows of another by matching a field that both tables carry, called the key: each barrio's row gains the survey's columns for the same GEOID. A join is exact only when the key names a single row on each side, as a code does and a place name often does not.",
-  "plain_es": "Añadir las columnas de una tabla a las filas de otra al hacer coincidir un campo que las dos tablas tienen, llamado clave: la fila de cada barrio recibe las columnas de la encuesta para el mismo GEOID. Una unión es exacta solo cuando la clave nombra una sola fila en cada lado, como hace un código y como muchas veces no hace el nombre de un lugar.",
+  "plain_es": "Añadir las columnas de una tabla a las filas de otra al hacer coincidir un campo que las dos tablas tienen, llamado clave: la fila de cada barrio recibe las columnas de la encuesta para el mismo GEOID. Una unión es exacta solo cuando la clave nombra una sola fila en cada lado, como ocurre con un código y muchas veces no con el nombre de un lugar.",
   "source": {
    "name": "QGIS User Guide, The vector properties dialog: Joins Properties",
    "url": "https://docs.qgis.org/3.40/en/docs/user_manual/working_with_vector/vector_properties.html#joins-properties",
@@ -17653,7 +17653,7 @@
   "term_es": "Solicitud válida (FEMA)",
   "expansion": "",
   "plain": "A household's application for FEMA Individual Assistance that counts in FEMA's figures: the applicant is in a state and county declared for Individual Assistance and registered within the period FEMA set for the disaster.",
-  "plain_es": "La solicitud de un hogar a la Asistencia Individual de FEMA que cuenta en las cifras de FEMA: el solicitante está en un estado y condado declarados para Asistencia Individual y solicitó dentro del periodo que FEMA fijó para el desastre.",
+  "plain_es": "La solicitud de un hogar a la Asistencia Individual de FEMA que cuenta en las cifras de FEMA: el solicitante está en un estado y condado declarados para Asistencia Individual y solicitó dentro del período que FEMA fijó para el desastre.",
   "source": {
    "name": "FEMA, OpenFEMA Dataset: Housing Assistance Program Data - Owners - v2 (data dictionary, field validRegistrations)",
    "url": "https://www.fema.gov/openfema-data-page/housing-assistance-program-data-owners-v2",
@@ -17986,5 +17986,129 @@
   "see_also": [
    "layers.knowledge_area"
   ]
+ },
+ {
+  "id": "census-bureau",
+  "term": "Census Bureau",
+  "term_es": "Negociado del Censo",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "The US government agency that counts the population and publishes data about people, housing and the economy, including data for Puerto Rico. It conducts the census every ten years and the American Community Survey, called the Puerto Rico Community Survey in Puerto Rico.",
+  "plain_es": "La agencia del Gobierno de Estados Unidos que cuenta la población y publica datos sobre las personas, la vivienda y la economía, incluidos los de Puerto Rico. Realiza el censo cada diez años y la Encuesta sobre la Comunidad Estadounidense, que en Puerto Rico se conoce como la Encuesta sobre la Comunidad de Puerto Rico.",
+  "source": {
+   "name": "US Census Bureau, What We Do",
+   "url": "https://www.census.gov/about/what.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Census Bureau",
+    "US Census Bureau",
+    "U.S. Census Bureau"
+   ],
+   "es": [
+    "Negociado del Censo"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "acs-table-code",
+  "term": "ACS table code",
+  "term_es": "Código de tabla de la ACS",
+  "expansion": "",
+  "expansion_es": "",
+  "plain": "A code that identifies a Census Bureau survey table. For example, B19013 shows median household income. B means a detailed table, C a shorter version with some rows grouped together, and S a table organized by topic. Search for the code on data.census.gov and choose the place and the time period.",
+  "plain_es": "Un código que identifica una tabla de una encuesta del Negociado del Censo. Por ejemplo, B19013 muestra la mediana del ingreso de los hogares. La B indica una tabla detallada, la C una versión más corta con algunas filas agrupadas y la S una tabla organizada por tema. Busque el código en data.census.gov y escoja el lugar y el período.",
+  "source": {
+   "name": "US Census Bureau, ACS Table IDs Explained",
+   "url": "https://www.census.gov/programs-surveys/acs/data/data-tables/table-ids-explained.html",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ],
+   "es": [
+    "B01001",
+    "B01003",
+    "B19013",
+    "B23001",
+    "B23025",
+    "B25044",
+    "B25070",
+    "C18130"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 2,
+  "see_also": []
+ },
+ {
+  "id": "luma",
+  "term": "LUMA",
+  "term_es": "LUMA",
+  "expansion": "LUMA Energy",
+  "expansion_es": "LUMA Energy",
+  "plain": "The private company that began operating Puerto Rico's electricity transmission and distribution system (the lines, substations and customer service) on June 1, 2021, under an agreement signed in 2020. The public utility PREPA owns the system, and the Energy Bureau approves electricity rates and oversees LUMA's performance. On November 25, 2026, Puerto Rico's Supreme Court annulled the extension of LUMA's contract and ordered a transition to a new operator of up to 12 months; LUMA is challenging the decision.",
+  "plain_es": "La empresa privada que comenzó a operar el sistema de transmisión y distribución de electricidad de Puerto Rico (las líneas, las subestaciones y el servicio al cliente) el 1 de junio de 2021, mediante un contrato firmado en 2020. La Autoridad de Energía Eléctrica (AEE) es dueña del sistema, y el Negociado de Energía aprueba las tarifas eléctricas y fiscaliza el desempeño de LUMA. El 25 de noviembre de 2026, el Tribunal Supremo de Puerto Rico anuló la extensión del contrato de LUMA y ordenó una transición a un nuevo operador de hasta 12 meses; LUMA impugna la decisión.",
+  "source": {
+   "name": "Microjuris al Día, Supremo anula extensión del contrato de LUMA en decisión dividida (2026-12-06); LUMA Energy",
+   "url": "https://aldia.microjuris.com/2026/12/06/supremo-anula-extension-del-contrato-de-luma-en-decision-dividida/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "LUMA",
+    "LUMA Energy"
+   ],
+   "es": [
+    "LUMA",
+    "LUMA Energy"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
+ },
+ {
+  "id": "energy-bureau",
+  "term": "Energy Bureau",
+  "term_es": "Negociado de Energía",
+  "expansion": "Puerto Rico Energy Bureau",
+  "expansion_es": "Negociado de Energía de Puerto Rico",
+  "plain": "Puerto Rico's independent energy regulator, created by Act 57 of 2014. It approves electricity rates and bill adjustments, monitors the grid operator's performance and enforces Puerto Rico's energy policy. It publishes its decisions under case numbers such as NEPR-AP-2023-0003.",
+  "plain_es": "El organismo independiente que regula la energía en Puerto Rico, creado por la Ley 57-2014. Aprueba las tarifas eléctricas y los ajustes a la factura, fiscaliza el desempeño del operador de la red y hace cumplir la política pública energética de Puerto Rico. Publica sus decisiones bajo números de caso como NEPR-AP-2023-0003.",
+  "source": {
+   "name": "Negociado de Energía de Puerto Rico",
+   "url": "https://energia.pr.gov/",
+   "checked": "2026-12-24"
+  },
+  "match": {
+   "en": [
+    "Energy Bureau",
+    "Puerto Rico Energy Bureau"
+   ],
+   "es": [
+    "Negociado de Energía",
+    "Negociado de Energía de Puerto Rico"
+   ]
+  },
+  "case_sensitive": true,
+  "highlight": true,
+  "priority": 3,
+  "see_also": []
  }
 ]
