@@ -967,7 +967,12 @@
    "title": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture)",
    "bytes": 44921,
    "gzip_bytes": 10635,
-   "loaded_by": [],
+   "loaded_by": [
+    {
+     "route": "cropsbyregion",
+     "when": "later"
+    }
+   ],
    "title_es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA)",
    "domains": [
     "economy.agriculture"
