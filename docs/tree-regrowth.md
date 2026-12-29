@@ -24,7 +24,7 @@ USGS publishes this flight only as 10,143 plain LAZ files of about 200 MB, one f
 
 1. The places are the ones of `tree_height.py`: 60 x 60 m, chosen at random. The first 200 that are at least half wooded land were read, in the order chance drew them, and the first 20 with almost no trees, to check the heights. The number was set by the time the USGS server takes, not by the results.
 2. A LAZ file is cut in pieces of 50,000 points, and the first point of each piece is stored uncompressed. The program reads the list of pieces and those first points, and then only the pieces over the place: about 5 MB instead of 200.
-3. A place left with an empty square of 5 m is read again with a wider margin. None ended with one.
+3. A place left with an empty square of 5 m is read again with a wider margin. After that, 5 of the 220 still had from 2 to 7 empty squares of 144; only the cells that all three flights saw count.
 4. In each place the three flights are thinned to the same number of pulses. The top is the mean of the highest first return in cells of 2 m. The bare ground of the 2023-2025 lidar goes under all three.
 5. The ranges come from drawing the 200 places again 4,000 times.
 
