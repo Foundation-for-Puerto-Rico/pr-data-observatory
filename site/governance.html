@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <style>.gv-tbl th[scope=row] { width: 30%; min-width: 150px; text-transform: none; letter-spacing: 0; font-size: 13.5px; font-weight: 700; color: var(--ws-ink); vertical-align: top; } .gv-tbl td { font-size: 14px; line-height: 1.55; color: var(--ws-ink-2); vertical-align: top; } .gv-lic { border: 1px solid var(--ws-line); border-radius: 10px; padding: 10px 14px; margin: 8px 0; background: var(--ws-surface); } .gv-lic > summary { cursor: pointer; font-size: 14.5px; color: var(--ws-ink); } .gv-lic .gv-n { color: var(--ws-ink-2); font-size: 13px; margin-left: 4px; } .gv-lic .gv-open { font-size: 12px; font-weight: 700; border: 1px solid var(--ws-line-2); border-radius: 10px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; } .gv-lic p { font-size: 14px; line-height: 1.55; } .gv-credit { display: block; margin-top: 6px; font-size: 13px; overflow-wrap: anywhere; } @media (max-width: 640px) { .tbl-wrap table.gv-tbl { min-width: 0; } .gv-tbl th[scope=row] { width: 36%; min-width: 0; } }</style>
-<script src="js/i18n.js?v=7" data-page="governance"></script>
+<script src="js/i18n.js?v=8" data-page="governance"></script>
 </head>
 <body class="research ws-page">
 <a class="skip" href="#main">Skip to the content</a>
@@ -109,7 +109,7 @@
     <ul class="about-list">
       <li>Every change is proposed in the repository and must pass the checks before it reaches the site. Nobody changes the published site directly.</li>
       <li>Automatic updates follow the same path. An update that brings a new year of data, or that touches a source under review, waits for a person.</li>
-      <li>Today the nightly update of transit data is the only one published without a person reading it. It stops when a file cannot be read, is empty or loses more than a quarter of its records.</li>
+      <li>Some routine updates are published without a person reading them: the nightly update of transit data, and updates from routine sources, such as drought and energy, that bring no new year of data. They must pass the checks first. The transit update also stops when a file cannot be read, is empty or loses more than a quarter of its records.</li>
     </ul>
     <h3>Corrections</h3>
     <ul class="about-list">
@@ -217,6 +217,6 @@
 <script>I18N.apply();</script>
 <script src="js/common.js?v=27"></script>
 <script src="js/governance_page.js?v=6"></script>
-<script src="js/chatboot.js?v=138"></script>
+<script src="js/chatboot.js?v=139"></script>
 </body>
 </html>

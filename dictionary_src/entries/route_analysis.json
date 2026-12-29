@@ -32,8 +32,8 @@
   "caveats": [
    "Timetables, not observed service: delays and skipped trips are not seen.",
    "The flow that defines a high-volume intersection is an estimate of the design-hour volume (AADT x K factor: the 30th-busiest hour of the year), not a count and not a typical weekday peak; 48% of the junctions use the observatory's class-median K, which HPMS guidance does not endorse.",
-   "Four timetables had expired on 2026-10-19 (Caguas, Fajardo, Juncos, San Lorenzo) and Canóvanas's ends on 2026-10-31.",
-   "Cataño and Toa Baja publish no GTFS timetable, so their routes are missing."
+   "Fajardo's, Juncos's and San Lorenzo's timetables had expired on 2026-10-19 and Canóvanas's ended on 2026-10-31. Caguas's had expired too, and Caguas published a new one that runs to 2027-10-29.",
+   "Toa Baja publishes no GTFS timetable, and Cataño's took effect on 2026-11-02, after the data of this comparison, so their routes are missing."
   ],
   "see_also": [
    "transit.supply_file",
@@ -1127,7 +1127,7 @@
   "group": "Route analysis",
   "kind": "variable",
   "plain": "How many other transit systems have a stop within 250 m of one of the route's stops.",
-  "definition": "Number of distinct operators, other than the route's own, with a transit stop, bus stop, bus station or ferry terminal within 250 m in a straight line of one of the route's stops (transport.json).",
+  "definition": "Number of distinct operators, other than the route's own, with a stop of a published timetable (GTFS) within 250 m in a straight line of one of the route's stops (transport.json). Stops mapped only by volunteers in OpenStreetMap are not counted: they still name the bus authority that is now part of the ATI.",
   "unit": "systems",
   "value_type": "count",
   "geography": "Each bus route of the Route analysis (97 routes of 12 systems)",
@@ -1170,7 +1170,7 @@
   "group": "Route analysis",
   "kind": "variable",
   "plain": "The names of the other systems with a stop within 250 m of the route's stops.",
-  "definition": "The operator names, as transport.json gives them, of the systems counted in other_operators, separated by semicolons.",
+  "definition": "The short names of the systems counted in other_operators, separated by semicolons.",
   "unit": "names",
   "value_type": "text",
   "geography": "Each bus route of the Route analysis (97 routes of 12 systems)",
@@ -1389,7 +1389,7 @@
   "group": "Route analysis",
   "kind": "variable",
   "plain": "The last day the system's published timetable covers.",
-  "definition": "The end date of the operator's GTFS feed (its calendar's last service day), as transport.json gives it. Field of the operators table.",
+  "definition": "The end date of the operator's GTFS feed (its calendar's last service day), as operators.json gives it. Field of the operators table.",
   "unit": "date (YYYY-MM-DD)",
   "value_type": "date",
   "geography": "Each bus route of the Route analysis (97 routes of 12 systems)",
@@ -1399,7 +1399,7 @@
    "last": 2026,
    "frequency": "Rebuilt when the route analysis is rebuilt (docs/analysis/route-analysis-2026-10/); weekday timetables of 2026-10-19."
   },
-  "method": "route_compare.py: feed_end of the operator's stops in transport.json.",
+  "method": "make_page.py, and refresh_network.py on every transit refresh: the end of the operator's feed in operators.json.",
   "sources": [
    "ati_gtfs",
    "muni_gtfs"

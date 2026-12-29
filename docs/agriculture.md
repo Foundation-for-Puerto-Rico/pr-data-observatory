@@ -65,7 +65,8 @@ shows the two-dataset grid: farms that sold coffee and farms that sold plantains
 - **Land is in cuerdas**, the unit of the census in Puerto Rico. One cuerda is about 0.97 acre or 0.39 hectare.
 - **A withheld figure is not zero.** USDA prints `(D)` where a figure could identify a single farm. The file leaves that cell empty, the dataset says
   "Withheld by USDA" for the place, and the map draws it as a place with no value. Eight of the 25 datasets have withheld cells (2 to 10 municipios each),
-  all of them land or sales figures. A dash in the table is a true zero.
+  all of them land or sales figures. A dash in the table is a true zero, except in an average (average size, sales per farm,
+  average age of the operator): a municipio with no farms has no average, so the file leaves it empty and says "No farms".
 - **Puerto Rico's value is USDA's own figure**, not a sum of the municipios, so it includes what a municipio's figure withholds.
 - **A farm is counted in one municipio**: the one where the largest value of its products was raised, which is usually where most of its land is.
 - **"Farms that sold coffee" counts farms**, not land or pounds. A farm that sells several products is counted under each.
@@ -102,7 +103,7 @@ left empty and named, and the registrations (contract record, source, topic, Spa
 
 `site/data/ag_regions.json`, built by `ag_regions.py` from the same volume.
 
-The census publishes each crop for Puerto Rico and for **eight agricultural regions**, never for a municipio. The file keeps them that way: for the island
+The census publishes each crop for Puerto Rico and for **eight agricultural regions**, not for a municipio (Table 88 gives by municipio only the farms that sold some crops, such as coffee and plantains). The file keeps them that way: for the island
 and each region, the farms that grow each of **34 crops**, the cuerdas in the crop and the quantity harvested, for the census years **2022 and 2018**
 (Tables 44 to 78; rambutan has 2022 only).
 

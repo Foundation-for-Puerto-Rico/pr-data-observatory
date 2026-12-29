@@ -258,9 +258,9 @@ function renderScatter() {
 function renderPaperTables() {
   const p = S.paper, h = p.headline || {};
   $('#headlineKpis').innerHTML = [
-    [fmt(h.housing_units_2020 / 1e6, 1) + ' M', T('housing units'), T('Census 2020 · study p.14')],
-    [fmt(h.vacant_homes_2020), T('vacant homes'), T('Census 2020 · study p.14')],
-    [fmt(h.abandoned_estimate), T('dilapidated or abandoned units (estimate)'), T('study p.14')],
+    [fmt(h.housing_units_2020 / 1e6, 1) + ' M', T('housing units'), T('Census 2020 · study, p. 19')],
+    [fmt(h.vacant_homes_2020), T('vacant homes'), T('Census estimate cited in the study, p. 25; the 2020 census counted 257,625')],
+    [fmt(h.abandoned_estimate), T('dilapidated or abandoned units (estimate)'), T('study, p. 25')],
     [fmt(h.annual_new_housing_deficit), T('new homes needed per year (government estimate)'), T('study · regulation brief 2024')],
     [fmt(3285694), T('residents, 2020 census'), T('study Table 2')],
   ].map(([v, l, s]) => `<div class="kpi"><div class="v">${v}</div><div class="l">${esc(l)}</div><div class="s">${esc(s)}</div></div>`).join('');

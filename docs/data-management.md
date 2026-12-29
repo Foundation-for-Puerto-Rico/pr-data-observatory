@@ -41,8 +41,8 @@ them as terms (section 8).
 - **Kind**: `data` (counted); `documentation`, a file whose primary domain is `system.docs` (the dictionary files, the catalog files, `meta.json`,
   `wanted.json`); `index`, `system.tools` (`gazetteer.json`, a search lookup of names already in other files). Documentation and index files are listed and
   sized but not counted; the table shows their entries ("859 entries") instead.
-- **Size**: the bytes of the file with line ends counted as one byte (as GitHub Pages serves the repository's LF copy); 1 MB = 1,048,576 bytes. The limit of
-  a GitHub Pages site is taken as 1,000 MB (`registry.PAGES_SITE_LIMIT`), so 81.1 million bytes are 7.7% of it.
+- **Size**: the bytes of the file with line ends counted as one byte (as GitHub Pages serves the repository's LF copy); 1 MB = 1,048,576 bytes. `registry.PAGES_SITE_LIMIT`
+  (1,000 MB) is an old planning value from GitHub Pages; the site has been on Azure since 2026-11-11 (`docs/azure.md`), so no page shows a share of it.
 - **Totals**: records, fields and values add the data files; size adds every listed file. A value repeated in two files counts in each (the barrio values
   of `municipalities.json` and `barrios.geojson`, the trips of `trips.json` and `transit_supply.json`), so the totals measure what is published, not distinct
   facts. The table's totals row adds the files shown. `registry.json` itself is not listed: it describes the others and is written after them.
@@ -197,7 +197,7 @@ that gives it. No name and no location appears.
   `noindex, nofollow` while its "In review" marker is on (decision 51). `tests/test_ledger.py` (`Page`) fails if the page gets a robots tag again.
 - **Read-only**: the page is static. It has no editing control, and the CSV button builds a download of the table in the browser; nothing is sent back. Its
   hero says so in both languages ("Esta página se genera automáticamente a partir del repositorio del observatorio; solo el equipo de Foundation for Puerto
-  Rico puede modificar los datos, mediante cambios revisados."; scope `datamgmt`). What it shows changes only when `site/data` changes, and that reaches
+  Rico puede modificar los datos, mediante cambios que deben pasar las verificaciones."; scope `datamgmt`). What it shows changes only when `site/data` changes, and that reaches
   the site only through a pull request to the repository, which is public: Azure Static Web Apps publishes what reaches `main` (`pages.yml`, on push to `main`),
   and a ruleset on `main`, with no bypass, requires a pull request and the `checks` job of `tests.yml`, and blocks force pushes and deleting the branch.
   A second ruleset requires one approving review; the repository's administrators and the automation that refreshes the data are exempt from it

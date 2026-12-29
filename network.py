@@ -24,7 +24,7 @@ import time
 import unicodedata
 import zipfile
 from collections import Counter, defaultdict
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -217,6 +217,24 @@ def discover(cache: Path, refresh: bool, muni_names: dict):
 
 # ── GTFS parsing ─────────────────────────────────────────────────────────────
 
+WEEK = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
+
+
+def mostly_removed(service, day, removed):
+    """True when calendar_dates.txt removes a service on more than half of the dates of that weekday (day: "wednesday") in the service's own period.
+    service: its row of calendar.txt; removed: the dates taken off, as yyyymmdd."""
+    try:
+        d, end = (datetime.strptime(service[k], "%Y%m%d").date() for k in ("start_date", "end_date"))
+    except (KeyError, TypeError, ValueError):
+        return False
+    d += timedelta(days=(WEEK.index(day) - d.weekday()) % 7)
+    dates = []
+    while d <= end:
+        dates.append(d.strftime("%Y%m%d"))
+        d += timedelta(days=7)
+    return bool(dates) and 2 * sum(x in removed for x in dates) > len(dates)
+
+
 def parse_gtfs(raw: bytes, op_id: str, op_name: str, mode_default="bus"):
     z = zipfile.ZipFile(io.BytesIO(raw))
     names = {n.lower().split("/")[-1]: n for n in z.namelist()}
@@ -242,10 +260,19 @@ def parse_gtfs(raw: bytes, op_id: str, op_name: str, mode_default="bus"):
     # a "typical weekday" is Wednesday (or the first weekday the feed actually serves), so services split by day are not double counted
     ref = next((d for d in ("wednesday", "tuesday", "thursday", "monday", "friday") if any(c.get(d) == "1" for c in cal.values())), "wednesday")
 
+    # calendar_dates.txt can take a service off most of the days calendar.txt gives it: the ATI's "Holiday_Service_Route_1" is listed for weekdays and
+    # then removed on all but the holidays. Such a service does not run on a typical day of that kind.
+    removed = {}
+    for c in rd("calendar_dates.txt"):
+        if c.get("exception_type") == "2" and c.get("service_id") and c.get("date"):
+            removed.setdefault(c["service_id"], set()).add(c["date"])
+    taken_off = {(sid, d) for sid, c in cal.items() if sid in removed for d in {ref, "saturday", "sunday"} if mostly_removed(c, d, removed[sid])}
+
     def days(sid):
         c = cal.get(sid)
         if c is None:
             return {"wk"}   # trip names a service that is not defined: assume weekday
+        c = {k: v for k, v in c.items() if (sid, k) not in taken_off}
         out = set()
         if c.get(ref) == "1":
             out.add("wk")

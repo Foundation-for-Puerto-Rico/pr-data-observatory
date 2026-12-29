@@ -60,7 +60,7 @@ The observatory reads about 30 sources that publish on very different rhythms. T
 - **A rebuild merges itself only when every source its script reads is routine** (`"review": "auto"` in `refresh/sources.json`). A rebuild re-reads all the sources of its script, not only the one that changed, so a new year of one source could otherwise come along with a routine update of another.
 - **Any rebuild that moves a dataset's last year waits for a person**, whatever the sources say: a new year is a new vintage.
 - **A rebuild that changes a file listed under `"human_if_changed"` waits for a person**, whatever the sources say. The conditions unit lists the WCRP index files: its run ends with `python wcrp_rvi.py`, which rebuilds them from the new `conditions_barrio.json`, and WCRP content is always reviewed (`docs/wcrp.md`, "Refresh").
-- Today every unit a runner rebuilds reads at least one source that is reviewed, so **every automatic rebuild opens a `[review]` pull request**. Only the nightly transit refresh merges by itself. A unit becomes automatic when all of its sources are routine.
+- Units whose sources are all routine merge by themselves when the checks pass (on 2026-12-29: nonprofits, community, reservoirs, energy, inventories and drought), and so does the nightly transit refresh. Every other automatic rebuild opens a `[review]` pull request.
 - **Sources that are always reviewed.** These include:
   - a new annual vintage that moves headline figures (ACS, population estimates, QCEW jobs);
   - sources whose license is under review (HRSA, the Police reports);

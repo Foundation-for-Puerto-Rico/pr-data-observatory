@@ -138,7 +138,7 @@
       [T('Residents (2020 Census)'), fmt(t.pop)], [T('Housing units (2020 Census)'), fmt(t.hu)], [T('Land area'), T('{v} km²', { v: fmt(t.km2, 1) })],
       [T('Poverty rate (ACS 2020-2024)'), pct(t.pov)],
       [T('Median family income (ACS 2020-2024)'), t.mfi == null ? '—' : T('${v}', { v: fmt(t.mfi) })],
-      [T('As a percent of the area\'s median family income'), t.mfi_pct == null ? '—' : T('{v} of the median of {area} ({a})', { v: pct(t.mfi_pct), area: area.name === 'Puerto Rico' ? T('Puerto Rico outside a metropolitan or micropolitan area') : area.name, a: T('${v}', { v: fmt(area.mfi) }) })],
+      [T('As a percent of the area\'s median family income'), t.mfi_pct == null ? '—' : T('{v} of the median of {area} ({a})', { v: pct(t.mfi_pct), area: area.name === 'Puerto Rico' ? T('all of Puerto Rico, because the tract is outside a metropolitan area') : area.name, a: T('${v}', { v: fmt(area.mfi) }) })],
       [T('Rural under the law\'s definition'), t.rural ? T('Yes') : T('No')],
     ];
     box.innerHTML = `<h3 class="oz-h3">${escH(T('Census tract {t}', { t: t.tract }))} <small>${escH(t.id)}</small></h3><dl class="oz-dl">${rows.map(([k, v]) => `<dt>${escH(k)}</dt><dd>${escH(v)}</dd>`).join('')}</dl>`;

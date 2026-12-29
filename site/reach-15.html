@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/reach15.css?v=1">
 <link rel="stylesheet" href="css/ws.css?v=10">
-<script src="js/i18n.js?v=73" data-page="reach"></script>
+<script src="js/i18n.js?v=74" data-page="reach"></script>
 </head>
 <body class="research">
 <a class="skip" href="#now">Skip to the content</a>
@@ -72,9 +72,9 @@
   <section class="block" id="limits">
     <h2><span class="ms-icon" aria-hidden="true">warning</span>Limits</h2>
     <div class="note"><b>The metro area.</b> A starting point can be any place in San Juan, Bayamón, Carolina, Guaynabo, Cataño, Trujillo Alto, Toa Baja, Loíza, Canóvanas and Caguas: the 10 municipios where the ATI's buses or the Tren Urbano stop, without the island ferry terminals. It is the area the public timetable serves, narrower than the Census Bureau's San Juan-Bayamón-Caguas metropolitan area, most of which no timetabled route reaches. A trip can end outside it.</div>
-    <div class="note"><b>Public transit.</b> The planned timetables of ATI (AMA buses, Tren Urbano and the Cataño ferry: 130 trips in the window) and the municipal system of Guaynabo, for the trips that leave between 5:00 and 5:15 p.m. on a typical weekday. The timetables of San Juan and Bayamón are current but add no trip that leaves between 5:00 and 5:15 p.m. (a timetable that lists only a terminal, or service that ends before 5:00). The timetables of Canóvanas and Caguas have ended, so their buses are left out. Carolina, Cataño and Toa Baja report a bus system to the National Transit Database but publish no timetable. Públicos are not included: they publish no timetable. Delays are not counted.</div>
+    <div class="note"><b>Public transit.</b> The planned timetables of ATI (AMA buses, Tren Urbano and the Cataño ferry: 130 trips in the window) and the municipal system of Guaynabo, for the trips that leave between 5:00 and 5:15 p.m. on a typical weekday. The timetables of San Juan, Bayamón, Cataño and Caguas are current but add no trip that leaves between 5:00 and 5:15 p.m. (a timetable that gives times only at a few stops, or service that ends by 5:00). The timetable of Canóvanas has ended, so its buses are left out. Carolina and Toa Baja report a bus system to the National Transit Database but publish no timetable. Públicos are not included: they publish no timetable. Delays are not counted.</div>
     <div class="note"><b>The car.</b> Free-flow speeds by type of road, and at rush hour those speeds times the factor you choose. TomTom publishes no figures for San Juan, so the starting value, 0.55, is Vienna's ratio (16.5 ÷ 29.2 km/h). Parking, traffic lights and stops are not counted.</div>
-    <div class="note"><b>Walking and the streets.</b> The road network of OpenStreetMap has no sidewalks, paths or stairs, so walking is an estimate. Hills are not counted.</div>
+    <div class="note"><b>Walking and the streets.</b> The Observatory's road network, taken from OpenStreetMap, keeps only roads for vehicles. It leaves out sidewalks, paths and stairs, so walking is an estimate. Hills are not counted.</div>
   </section>
 
   <section class="block" id="method">
@@ -82,7 +82,7 @@
     <div class="note"><b>Speeds and rules.</b> Walking at 4.8 km/h in both directions of every street. A bicycle, an e-scooter and a car keep to one-way streets. Walking, a bicycle and an e-scooter do not use expressways. A car does not use busways.</div>
     <div class="note"><b>Public transit.</b> Door to door: walk to a stop, wait, ride, change (up to 250 m in a straight line between stops) and walk at the end. Every hop of every trip that leaves in the window is scanned in order of departure.</div>
     <div class="note"><b>The area.</b> Squares of 25 m within 50 m of a stretch of street reached, or less when less time is left to walk off the street. The figure is the street area within reach, not the land area.</div>
-    <div class="note"><b>The timetable follows the feeds.</b> Every night the Observatory reads the ATI and municipal timetables again; when they change, the window of this page is rebuilt from them (reach15.py), and a timetable that ends leaves the page that day. This text describes the timetables current on December 2, 2026.</div>
+    <div class="note"><b>The timetable follows the feeds.</b> Every night the Observatory reads the ATI and municipal timetables again; when they change, the window of this page is rebuilt from them (reach15.py), and a timetable that ends leaves the page that day. This text describes the timetables current on December 28, 2026.</div>
     <div class="note"><b>More detail.</b> The code is reach15.py, js/reach15.js and js/reach15_page.js in the project repository, and the data file has an entry in the data dictionary (search for '15-minute reach'). The idea comes from Milan Janosov's map of Vienna.</div>
   </section>
 
@@ -92,16 +92,16 @@
     <div class="note"><b>Streets.</b> OpenStreetMap contributors, ODbL (the road network of the Observatory, roads.bin).</div>
     <div class="note"><b>Speeds.</b> Bicycle, e-scooter and the rush-hour factor: the values of Milan Janosov's map of Vienna. The free-flow speeds by type of road are the Observatory's planning speeds (roads.py).</div>
     <div class="note"><b>Data files.</b> data/reach15.json (reach15.py) and data/roads.bin (roads.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: 15 minutes from here, PR Data Observatory, timetables as of December 2, 2026. Data: ATI; municipal transit systems; OpenStreetMap.</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: 15 minutes from here, PR Data Observatory, timetables as of December 28, 2026. Data: ATI; municipal transit systems; OpenStreetMap.</div>
   </section>
 </main>
-<script src="js/core/knowledge.js?v=59"></script>
+<script src="js/core/knowledge.js?v=60"></script>
 <script>Core.knowledge.render(); I18N.apply();</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous"></script>
 <script src="js/common.js?v=27"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/reach15.js?v=1"></script>
 <script src="js/reach15_page.js?v=2"></script>
-<script src="js/chatboot.js?v=138"></script>
+<script src="js/chatboot.js?v=139"></script>
 </body>
 </html>

@@ -31,7 +31,7 @@
     try {
       const m = await fetchJson('data/meta.json'), c = m.counts || {};
       el('aboutKpis').innerHTML = kpi(c.municipalities || 78, T('municipalities'));
-      const b = el('aboutBuilt'); if (b) b.innerHTML = Th('Current snapshot: <b>{label}</b>, built {date}.', { label: snapshotLabel(m.label), date: (m.generated_at || '').slice(0, 10) });
+      const b = el('aboutBuilt'); if (b) b.innerHTML = Th('Current snapshot: <b>{label}</b>.', { label: snapshotLabel(m.label) });
       document.querySelectorAll('.snap').forEach(e => { e.textContent = m.label ? snapshotLabel(m.label) : ''; });
     } catch (e) { /* the counts are an extra: the page reads without them */ }
     try {

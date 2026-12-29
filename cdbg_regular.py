@@ -7,8 +7,8 @@ cdbg_dr.py) went in Puerto Rico, by federal fiscal year (Disaster funding and ne
 
 Source, no key: USAspending.gov's API, as in cdbg_dr.py. HUD pays the yearly CDBG in Puerto Rico two ways, which together reach the 78 municipios:
   entitlement   assistance listing 14.218, HUD grant code MC: HUD pays the larger municipios directly (27 in fiscal years 2024 and 2025). The prime grant
-                is placed in the municipio that receives it. The grant list is read from USAspending's award search (spending_by_award) and cached; the
-                COVID grants of the same listing (code MW, CDBG-CV) are left out.
+                is placed in the municipio that receives it. The grant list is read from USAspending's transaction search (spending_by_transaction) and
+                cached; the COVID grants of the same listing (code MW, CDBG-CV) are left out.
   state         assistance listing 14.228, HUD grant code DC: the state program. HUD pays the Puerto Rico Department of Housing (until 2018, the Office
                 of the Commissioner for Municipal Affairs), which passes the money to the other municipios as subawards. The first-tier subawards
                 reported under the federal transparency law (FFATA) carry the municipio; the prime grant is placed in San Juan, where the agency is.
@@ -44,7 +44,7 @@ CACHE = ROOT / "cache" / "spending" / "usaspending"
 OUT = ROOT / "site" / "data" / "spending_cdbg.json"
 PICA = ROOT / "site" / "data" / "spending_pica.json"
 RECORDS = ROOT / "cache" / "spending" / "records" / "usaspending_cdbg.csv"
-AWARDS_API = "https://api.usaspending.gov/api/v2/search/spending_by_award/"
+TRANSACTIONS_API = "https://api.usaspending.gov/api/v2/search/spending_by_transaction/"
 FIRST_YEAR = cdbg_dr.FIRST_YEAR
 GRANTS = ["02", "03", "04", "05"]   # USAspending's grant award types
 
@@ -58,33 +58,36 @@ def state_awards(last):
     return [f"B-{y % 100:02d}-DC-72-0001" for y in range(2015, last + 2)]
 
 
-def entitlement_awards(refresh=False, check=False):
-    """The entitlement grants (code MC) to Puerto Rico recipients, read from USAspending's award search (every page) and cached."""
+def entitlement_awards(refresh=False, check=False, years=None):
+    """The entitlement grants (code MC) to Puerto Rico recipients, read from USAspending's transaction search (every fiscal year, every page) and
+    cached. The award search is not used: it leaves out five fiscal year 2019 grants that have obligations in every other USAspending view."""
     p = CACHE / "cdbg_entitlement_awards.json"
     if p.exists() and not refresh:
         return json.loads(p.read_text(encoding="utf-8"))
     if check:
         raise FileNotFoundError("no cache of the entitlement grants: run python cdbg_regular.py")
-    ids, page = set(), 1
-    while True:
-        body = {"filters": {"award_type_codes": GRANTS, "program_numbers": ["14.218"], "recipient_locations": [{"country": "USA", "state": "PR"}],
-                            "time_period": [{"start_date": "2007-10-01", "end_date": date.today().isoformat()}]},
-                "fields": ["Award ID"], "limit": 100, "page": page, "sort": "Award ID", "order": "asc"}
-        for attempt in range(4):
-            try:
-                r = requests.post(AWARDS_API, json=body, headers=federal_awards.UA, timeout=240)
-                if r.status_code == 200:
-                    break
-            except requests.RequestException:
-                r = None
-            time.sleep(5 * (attempt + 1))
-        else:
-            raise RuntimeError(f"USAspending award search, page {page}: {getattr(r, 'status_code', r)}")
-        d = r.json()
-        ids |= {x["Award ID"] for x in d.get("results", []) if "-MC-72-" in (x.get("Award ID") or "")}
-        if not d.get("page_metadata", {}).get("hasNext"):
-            break
-        page += 1
+    ids = set()
+    for fy in years or range(FIRST_YEAR, federal_awards.last_year(None) + 1):
+        page = 1
+        while True:
+            body = {"filters": {"award_type_codes": GRANTS, "program_numbers": ["14.218"], "recipient_locations": [{"country": "USA", "state": "PR"}],
+                                "time_period": [{"start_date": f"{fy - 1}-10-01", "end_date": f"{fy}-09-30"}]},
+                    "fields": ["Award ID", "Transaction Amount"], "limit": 100, "page": page, "sort": "Award ID", "order": "asc"}
+            for attempt in range(4):
+                try:
+                    r = requests.post(TRANSACTIONS_API, json=body, headers=federal_awards.UA, timeout=240)
+                    if r.status_code == 200:
+                        break
+                except requests.RequestException:
+                    r = None
+                time.sleep(5 * (attempt + 1))
+            else:
+                raise RuntimeError(f"USAspending transaction search, FY{fy}, page {page}: {getattr(r, 'status_code', r)}")
+            d = r.json()
+            ids |= {x["Award ID"] for x in d.get("results", []) if "-MC-72-" in (x.get("Award ID") or "")}
+            if not d.get("page_metadata", {}).get("hasNext"):
+                break
+            page += 1
     out = sorted(ids)
     CACHE.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(out), encoding="utf-8")
@@ -125,7 +128,7 @@ def fetch(fy, awards, refresh=False):
 
 def build(refresh=False, check=False, today=None):
     years = list(range(FIRST_YEAR, federal_awards.last_year(today) + 1))
-    awards = {"entitlement": entitlement_awards(refresh=refresh and not check, check=check), "state": state_awards(years[-1])}
+    awards = {"entitlement": entitlement_awards(refresh=refresh and not check, check=check, years=years), "state": state_awards(years[-1])}
     pica = json.loads(PICA.read_text(encoding="utf-8"))
     ids, names = pica["geo"]["ids"], pica["geo"]["names"]
     at = {g: i for i, g in enumerate(ids)}

@@ -30,7 +30,7 @@ import ledger
 
 DATA = Path(__file__).parent / "site" / "data"
 OUT = DATA / "registry.json"
-PAGES_SITE_LIMIT = 1000 * 1024 * 1024      # GitHub Pages: published site should stay under about 1 GB
+PAGES_SITE_LIMIT = 1000 * 1024 * 1024      # planning value from the GitHub Pages years; the site is on Azure since 2026-11-11 (docs/azure.md)
 PAGES_FILE_LIMIT = 100 * 1024 * 1024       # GitHub: files over 100 MB are refused
 WARN_AT = 0.6                              # start planning the move to object storage at 60% of the site limit
 
@@ -282,7 +282,7 @@ def apply(log=print, day=None):
     except (OSError, ValueError):
         old = None
     t = reg["totals"]
-    summary = (f"{t['files']} files, {reg['total_bytes'] / 1048576:.1f} MB ({reg['used_fraction'] * 100:.1f}% of the 1 GB Pages limit), {t['records']:,} records, "
+    summary = (f"{t['files']} files, {reg['total_bytes'] / 1048576:.1f} MB ({reg['used_fraction'] * 100:.1f}% of the 1 GB planning value), {t['records']:,} records, "
                f"{t['fields']:,} fields, {t['values']:,} values in {t['counted_files']} data files")
     if dcat.write(reg):
         log(f"{dcat.NAME}: {dcat.summary(dcat.build(reg))['datasets']} datasets")

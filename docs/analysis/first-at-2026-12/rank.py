@@ -10,7 +10,7 @@ The rules (docs/first-at.md):
   1. Each measure uses its latest year, and only if that year has a value for at least 70 of the 78 municipios. Counts are put per
      resident with the latest population estimate.
   2. Net migration and population growth give a first place only when the leader gained. Equal values share a place, and a place shared by more than MAX_TIE municipios is left out. A survey (ACS) measure counts a first place only when the leader's lead over the second is larger than the
-     two margins of error combined (sqrt(moe1^2 + moe2^2), 90% confidence); otherwise the measure gives no first place to anyone.
+     two margins of error combined (sqrt(moe1^2 + moe2^2), 90% confidence); otherwise, or in a tie (no lead), the measure gives no first place to anyone.
   3. A municipio's record is a measure where it is first. Each measure is given to one municipio only, chosen so that as many municipios as
      possible get a first place (a maximum matching); among equals, the measure where the lead is largest in relative terms.
   4. A municipio with no first place gets its best place among the measures no one else holds, said as it is ("2nd", "3rd").
@@ -326,7 +326,7 @@ def rank():
         year, vals, moe = s
         pl = places(vals, direction)
         firsts = [i for i, p in enumerate(pl) if p == 1]
-        if len(firsts) > MAX_TIE or (len(firsts) == 1 and not clear_lead(vals, moe, direction, firsts[0])):
+        if len(firsts) > MAX_TIE or (moe is not None and len(firsts) > 1) or (len(firsts) == 1 and not clear_lead(vals, moe, direction, firsts[0])):
             firsts = []
         if key.startswith(GAINS) and firsts and vals[firsts[0]] <= 0:   # the highest net migration or growth is no first place when it is a loss
             firsts = []

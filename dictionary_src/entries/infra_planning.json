@@ -1864,7 +1864,7 @@
     "group": "Data inventory and wish list",
     "kind": "variable",
     "value_type": "rate",
-    "plain": "The total size of the published data and its share of the hosting limit the build plans for. On 2026-10-06 the data use about 7% (about 71 million bytes) of a 1 GB site limit.",
+    "plain": "The total size of the published data files.",
     "definition": "total_bytes is the sum of the sizes of the listed files. limits holds the site limit (1,048,576,000 bytes), the single-file limit (104,857,600 bytes) and the planning fraction (0.6). used_fraction is total_bytes divided by the site limit, rounded to three decimals. needs_planning is true when the total is at least 60% of the site limit or any single file is at least 60% of the file limit.",
     "unit": "Bytes; share of the site limit (0 to 1)",
     "geography": "Whole observatory (not geographic)",
@@ -1882,7 +1882,7 @@
     "how_to_read": "0.062 means the data folder uses 6.2% of the site limit (file of 2026-10-04). The planning line is at 60%, about 629 million bytes. In the file of 2026-10-04 the total is about 65 million bytes, needs_planning is false, and the largest file, landuse.geojson (17,741,073 bytes), is 16.9% of the single-file limit.",
     "caveats": [
       "The sum covers site/data/ only. The pages, scripts, fonts and images add less than 1 MB.",
-      "The limits are the planning values set in registry.py for GitHub Pages ('about 1 GB' for a site and 100 MB for a file, as its comments say). They are not a statement of GitHub's current rules; check GitHub's documentation.",
+      "The limits are planning values set in registry.py when the site was on GitHub Pages (about 1 GB for a site and 100 MB for a file). The site moved to Azure Static Web Apps on 2026-11-11, which has other limits, so the pages no longer show a share of them.",
       "Sizes on the Data management page, the data dictionary page and in the Ask the observatory chat use 1 MB = 1,048,576 bytes, so 100,000,000 bytes shows as 95.4 MB. Entries that give a size in MB use 1 MB = 1 million bytes."
     ],
     "see_also": [

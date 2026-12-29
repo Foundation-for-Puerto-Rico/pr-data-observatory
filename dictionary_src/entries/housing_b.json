@@ -1827,8 +1827,8 @@
   "domains": ["housing"],
   "group": "State of Housing study (2023)",
   "kind": "table",
-  "plain": "The study gives four round numbers. In 2020, Puerto Rico had about 1.6 million housing units and 370,000 vacant homes. The 370,000 is not the 2020 census-day count in the observatory, which is 257,625. The study estimates 300,000 units are dilapidated or abandoned. It cites a government estimate of 20,000 new homes needed each year.",
-  "definition": "Four headline figures shown at the top of the Housing page and quoted in its text: housing units in 2020 (1,600,000), vacant homes in 2020 (370,000), an estimate of dilapidated or abandoned units (300,000) and the annual new-housing deficit (20,000, a government estimate). The same row on the page also shows the study's 2020 resident count of 3,285,694 (see Table 2). The Census Bureau's April 2020 count is 3,285,874, which is 180 higher (see 'Resident population').",
+  "plain": "The study gives four round numbers. In 2020, Puerto Rico had about 1.6 million housing units. The study also cites a Census estimate of 370,000 vacant homes and gives no year for it; the 2020 census counted 257,625. The study estimates 300,000 units are dilapidated or abandoned. It cites a government estimate of 20,000 new homes needed each year.",
+  "definition": "Four headline figures shown at the top of the Housing page and quoted in its text: housing units in 2020 (1,600,000), vacant homes (370,000, a Census estimate for which the study gives no year), an estimate of dilapidated or abandoned units (300,000) and the annual new-housing deficit (20,000, a government estimate). The same row on the page also shows the study's 2020 resident count of 3,285,694 (see Table 2). The Census Bureau's April 2020 count is 3,285,874, which is 180 higher (see 'Resident population').",
   "unit": "housing units (count)",
   "value_type": "count",
   "geography": "Puerto Rico as a whole",
@@ -1838,16 +1838,16 @@
    "last": 2024,
    "frequency": "Fixed as published; not updated."
   },
-  "method": "Stored in housing.json under headline as printed, rounded. The page labels the first two 'Census 2020, study p.14', the third 'study p.14' and the fourth 'study, regulation brief 2024'.",
+  "method": "Stored in housing.json under headline as printed, rounded. The page labels the first 'Census 2020 · study, p. 19', the second as a Census estimate cited in the study (p. 25) beside the 2020 census count, the third 'study, p. 25' and the fourth 'study · regulation brief 2024'.",
   "sources": [
    "fpr_housing_2023",
    "census_decennial",
    "acs5"
   ],
-  "source_detail": "Foundation for Puerto Rico (2023). The State of Housing in Puerto Rico: An Analysis of the Factors That Impact Housing and Rent Prices in Puerto Rico and Proposed Strategies to Increase Housing Affordability. Advancing Equitable Neighborhood Development grant, funded in part by NALCAB (National Association for Latino Community Asset Builders). p.14 and the 'regulation brief 2024' that the page cites for the 20,000 figure (the observatory does not hold the brief). Study PDF: https://foundationforpuertorico.org/wp-content/uploads/2023/05/state_of_housing.pdf",
+  "source_detail": "Foundation for Puerto Rico (2023). The State of Housing in Puerto Rico: An Analysis of the Factors That Impact Housing and Rent Prices in Puerto Rico and Proposed Strategies to Increase Housing Affordability. Advancing Equitable Neighborhood Development grant, funded in part by NALCAB (National Association for Latino Community Asset Builders). Pages 19 and 25, and the 'regulation brief 2024' that the page cites for the 20,000 figure (the observatory does not hold the brief). Study PDF: https://foundationforpuertorico.org/wp-content/uploads/2023/05/state_of_housing.pdf",
   "how_to_read": "Use them as orders of magnitude. For exact counts use the live series: census-day housing units and vacant units for 2010 and 2020, and American Community Survey (ACS) housing units and vacant units for every window.",
   "caveats": [
-   "The observatory's own 2020 census-day count is 1,598,159 housing units (rounds to 1.6 million) but 257,625 vacant units, so the study's 370,000 vacant homes does not match it. The 370,000 is close to the American Community Survey estimates of vacant units: 368,182 for the 2015-2019 window and 354,227 for 2016-2020. The page labels the figure 'Census 2020, study p.14'. Treat it as the study's figure, not as the 2020 census count.",
+   "The observatory's own 2020 census-day count is 1,598,159 housing units (rounds to 1.6 million) but 257,625 vacant units, so the study's 370,000 vacant homes does not match it. The 370,000 is close to the American Community Survey estimates of vacant units: 368,182 for the 2015-2019 window and 354,227 for 2016-2020. The page says so beside the figure. Treat it as the study's figure, not as the 2020 census count.",
    "The 300,000 abandoned or dilapidated units is an estimate, not a count. The nearest public proxy in the observatory is 'other vacant' units (219,965 in the 2016-2020 window).",
    "The 20,000 homes a year is a government estimate cited by the study. The observatory does not hold the source, and the page labels it \"study, regulation brief 2024\". Cite it as the study's figure."
   ],

@@ -155,6 +155,9 @@ def scatter_svg(R):
 
 def main():
     rc = json.loads((HERE / "route_compare.json").read_text(encoding="utf-8"))
+    # the end date of each timetable is that of the feed read last (operators.json), not of the day the routes were compared
+    rc["feed_end"].update({o["id"]: o["feed"]["end"] for o in json.loads((ROOT / "site" / "data" / "operators.json").read_text(encoding="utf-8"))["operators"]
+                           if o["id"] in rc["feed_end"] and (o.get("feed") or {}).get("end")})
     R = rc["routes"]
     M = [r for r in R if r["region"] == "metro"]
     E = [r for r in R if r["region"] == "este"]
@@ -187,7 +190,6 @@ def main():
     est = [r for r in M if r["busy_junctions"] and r["passes_estimated"]]
     n_est, n_est_bay, n_est_cag = len(est), sum(r["operator"] == "bayamon" for r in est), sum(r["operator"] == "caguas" for r in est)
     assert {r["operator"] for r in est} <= {"bayamon", "caguas", "ati"} and n_est - n_est_bay - n_est_cag == 1
-    assert all(r["timetable_expired"] for r in M if r["operator"] == "caguas")
     flow = list(csv.DictReader(open(HERE / "road_flow.csv", encoding="utf-8")))
     k_all, k_imp = len(flow), sum(r["k_imputed"] == "True" for r in flow)
     k_pct = round(100 * k_imp / k_all)
@@ -392,11 +394,11 @@ def main():
         "<b>5.</b> <b>Limitations.</b> ATI route 20 (Estación Bayamón to Terminal Campanilla) is an express service with two stops, so few residents live near it. "
         "Some routes of San Juan and Canóvanas have scheduled speeds under 8 km/h, possibly because their timetable includes long waits. "
         "The routes of Humacao and Patillas are under 4 km long, with scheduled speeds under 6 km/h. "
-        "Cataño and Toa Baja do not publish timetables in GTFS format, so they are not included.",
+        "Toa Baja does not publish a timetable in GTFS format, so it is not included. Cataño does publish one, in effect since November 2, 2026, after the data of this analysis (October 2026), so it is not included either.",
         "<b>5.</b> <b>Limitaciones.</b> La ruta 20 de la ATI (Estación Bayamón a Terminal Campanilla) es un servicio expreso con dos paradas, por lo que la población cercana es baja. "
         "Algunas rutas de San Juan y de Canóvanas tienen velocidades programadas menores de 8 km/h, posiblemente porque su horario incluye esperas prolongadas. "
         "Las rutas de Humacao y Patillas tienen recorridos de menos de 4 km y velocidades programadas menores de 6 km/h. "
-        "Cataño y Toa Baja no publican horarios en formato GTFS, por lo que no se incluyen.")}</p>
+        "Toa Baja no publica su horario en formato GTFS, por lo que no se incluye. Cataño sí publica uno, vigente desde el 2 de noviembre de 2026, posterior a los datos de este análisis (octubre de 2026), por lo que tampoco se incluye.")}</p>
     </div>
   </section>
 

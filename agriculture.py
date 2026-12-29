@@ -67,6 +67,8 @@ SOURCES = {"usda_agcensus_pr": {"name": "USDA NASS — 2022 Census of Agricultur
                                      "note": "The 2012 and 2007 figures of farms, land in farms, size of farm, cropland, pasture and sales for each municipio. The 2018 census was not published by municipio."}}
 
 WITHHELD = " USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero."
+PER_FARM = ("ag_operator_age", "ag_avg_size", "ag_sales_per_farm")   # averages over farms: a municipio with no farms has none (USDA prints a dash), which is not zero
+NO_FARMS = " A municipio with no farms has no value, which is not zero."
 FARM = "A farm, for this census, is a place from which $500 or more of agricultural products were produced and sold, or normally would have been sold, during 2022 (the definition of this census for Puerto Rico)."
 # key, label, unit, decimals, type, the row of Table 88 (section | parent | label | unit), definition, extra fields
 VARS = [
@@ -320,6 +322,11 @@ def norm(s):
     return "".join(c for c in unicodedata.normalize("NFD", s.lower()) if c.isalnum())
 
 
+def without_farms(key, year, col, farms):
+    """The column of an average with no value where the municipio has no farms that year; any other column as it is. farms: {year: column of ag_farms}."""
+    return [None if f == 0 else x for x, f in zip(col, farms[year])] if key in PER_FARM else col
+
+
 def compute(refresh=False, offline=False):
     names, ids = hs.municipalities()
     cols, rows = table(get(refresh, offline))
@@ -333,7 +340,8 @@ def compute(refresh=False, offline=False):
         order.append(at[norm(n)])
     order.append(0)   # Puerto Rico's own published figure, last
     old = old_series(names, refresh, offline)
-    vs, withheld = [], {}
+    vs, withheld, no_farms = [], {}, {}
+    farms_by_year = {**{str(y): c for y, c in old["ag_farms"].items()}, str(YEAR): [rows["FARMS AND LAND IN FARMS||Farms|number"][j] for j in order]}
     for key, label, unit, d, typ, rid, definition, extra in VARS:
         if rid not in rows:
             raise SystemExit(f"Table 88 has no row {rid!r} (python agriculture.py --rows lists them)")
@@ -341,22 +349,26 @@ def compute(refresh=False, offline=False):
         if col[-1] is None:
             raise SystemExit(f"{key}: Puerto Rico's own figure is withheld")
         years = {**{str(y): c for y, c in sorted(old.get(key, {}).items())}, str(YEAR): col}
-        n = sum(x is None for c in years.values() for x in c[:-1])
+        years = {y: without_farms(key, y, c, farms_by_year) for y, c in years.items()}
+        empty = sum(f == 0 for y in years for f in farms_by_year[y][:-1]) if key in PER_FARM else 0   # no farms, so no average
+        n = sum(x is None for c in years.values() for x in c[:-1]) - empty
         if n:
             withheld[key] = n
+        if empty:
+            no_farms[key] = empty
         if key in old:
             definition = definition.replace("in dollars of 2022", "in dollars of the census year (not adjusted for inflation)").replace(" in 2022", " in the census year").replace(" during 2022", " during the census year") \
                 + (" The 2012 and 2007 figures are worked out here, land in farms divided by farms; the 2022 figure is the one USDA publishes." if OLD[key] == "avg" else "") \
                 + " Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio."
         vs.append({"key": key, "group": G, "label": label, "unit": unit, "d": d, "type": typ, "sources": ["usda_agcensus_pr"] + (["usda_agcensus_pr_2012"] if key in old else []),
                    "ref": "USDA NASS, 2022 Census of Agriculture, Puerto Rico, Table 88" + ("; 2012 Census of Agriculture, Puerto Rico, Tables 22, 23, 30 and 36 (2012 and 2007)" if key in old else ""),
-                   "definition": definition + (WITHHELD if n else ""), "family": "agriculture", "counted": False, "classes": "jenks", "noPerHU": True,
-                   **({"noValue": "Withheld by USDA"} if n else {}), **({"noShare": True} if extra.get("noSum") else {}),
+                   "definition": definition + (WITHHELD if n else "") + (NO_FARMS if empty else ""), "family": "agriculture", "counted": False, "classes": "jenks", "noPerHU": True,
+                   **({"noValue": "Withheld by USDA, or no farms" if n and empty else "Withheld by USDA" if n else "No farms"} if n or empty else {}), **({"noShare": True} if extra.get("noSum") else {}),
                    **({} if key in old else {"static": True, "time": {"type": "snapshot", "asOf": str(YEAR)}}), "years": years})
     farms = rows["FARMS AND LAND IN FARMS||Farms|number"]
     notes = {"table": "Table 88. Municipio Summary Highlights: 2022", "earlier_years": {"years": sorted(OLD_YEARS), "variables": sorted(old), "from": "2012 Census of Agriculture, Puerto Rico, Tables 22, 23, 30 and 36",
                                                                                          "not_2018": "The 2018 census was published by agricultural region only, not by municipio."}, "rows_in_table": len(rows), "variables": len(vs), "municipios": len(ids), "farms": farms[0],
-             "farms_in_the_78_municipios": sum(farms[1:]), "withheld_cells": withheld,
+             "farms_in_the_78_municipios": sum(farms[1:]), "withheld_cells": withheld, "no_farms_cells": no_farms,
              "note": "Puerto Rico's value is the figure USDA publishes for Puerto Rico, not a sum of the municipios, so it also holds what a municipio's figure withholds. Land is in cuerdas (1 cuerda is about 0.97 acre). A farm and all its land are counted in one municipio: the one where the largest value of its products was raised, which is usually where most of its land is."}
     return {"as_of": str(YEAR), "years": sorted(OLD_YEARS) + [YEAR], "geo": {"ids": ids + ["72"], "names": names + ["Puerto Rico"]}, "vars": vs, "sources": SOURCES, "notes": notes}
 

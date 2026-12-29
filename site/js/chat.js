@@ -985,7 +985,7 @@ const Handlers = {
   async size(st) {
     const t = chTx(st.lang), r = CH.registry; if (!r) return { html: chP(esc(t.noInventory)), actions: [] };
     const mb = (b) => fmt(b / 1048576, 1), big = [...r.files].sort((a, b) => b.bytes - a.bytes).slice(0, 5);
-    let html = chP(st.lang === 'es' ? `${B('Tamaño de los datos')}: ${mb(r.total_bytes)} MB en ${fmt(r.files.length)} archivos, ${fmt(r.used_fraction * 100, 1)}% del límite de 1 GB de GitHub Pages.` : `${B('Size of the data')}: ${mb(r.total_bytes)} MB in ${fmt(r.files.length)} files, ${fmt(r.used_fraction * 100, 1)}% of the 1 GB GitHub Pages limit.`);
+    let html = chP(st.lang === 'es' ? `${B('Tamaño de los datos')}: ${mb(r.total_bytes)} MB en ${fmt(r.files.length)} archivos.` : `${B('Size of the data')}: ${mb(r.total_bytes)} MB in ${fmt(r.files.length)} files.`);
     html += `<ul class="ch-ul">${big.map(f => `<li>${esc(st.lang === 'es' && f.title_es ? f.title_es : f.title)} <small>· ${mb(f.bytes)} MB</small></li>`).join('')}</ul>` + `<p class="ch-note">${esc(T(r.growth_note))}</p>`;
     return { html, actions: [] };
   },

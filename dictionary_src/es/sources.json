@@ -432,27 +432,27 @@
   }
  },
  "noaa_slr_scenarios": {
-  "access": "No se descarga ningún archivo. FPR escribió valores aproximados en la vista 3D. Dan el nivel medio global del mar en metros por encima del nivel del año 2000 para cuatro escenarios (Intermedio-bajo, Intermedio, Intermedio-alto y Alto) en 2020, 2050, 2100 y 2150. Los valores entre esos años se interpolan en línea recta.",
+  "access": "No se descarga ningún archivo. FPR escribió los valores en la vista 3D. Dan el nivel medio global del mar en metros por encima del nivel del año 2000 para cuatro escenarios (Intermedio-bajo, Intermedio, Intermedio-alto y Alto) en 2020, 2050, 2100 y 2150. Los valores entre esos años se interpolan en línea recta.",
   "cadence": "NOAA publicó el informe en 2022, su primera actualización desde 2017. Las cifras del observatorio solo cambian cuando FPR las actualiza a mano.",
   "used_for": "El reloj Años de la vista 3D: un año y un escenario dan un aumento en pies, que selecciona la capa más cercana (de 1 a 10 pies) del Visor de Aumento del Nivel del Mar de NOAA.",
-  "terms_note": "Los valores son aproximaciones de las tablas de nivel medio global del mar del informe. Los valores de 2100 coinciden con el informe, pero algunos otros difieren: el valor Intermedio-bajo de 2050 (0.24 m) es la extrapolación del informe basada en observaciones, no el escenario (0.20 m); los valores Intermedio (0.30 m) y Alto (0.44 m) de 2050 están 0.02 m y 0.01 m por encima del informe (0.28 m y 0.43 m); los valores Intermedio-alto y Alto de 2020 (0.07 m) están 0.01 m por debajo del informe (0.08 m), y los valores Intermedio-alto y Alto de 2150 (2.9 m y 3.9 m) están 0.2 m por encima del informe (2.7 m y 3.7 m). Los valores son promedios globales, no valores para la costa de Puerto Rico. El resultado es indicativo, no un pronóstico. El informe define cinco escenarios (de Bajo a Alto) y el observatorio ofrece cuatro, sin el Bajo. El aviso del informe indica que no se autoriza usar su información para la publicidad o la promoción de productos comerciales de marca ni de sus pruebas. Se volvió a verificar el 2026-10-19 para la página Gestión de datos: el informe no indica ninguna licencia ni aviso de dominio público, y su aviso restringe un solo uso (la publicidad o la promoción de productos comerciales de marca), así que la clase sigue como no declarada.",
+  "terms_note": "Los valores son los de las tablas de nivel medio global del mar del informe (Tablas 2.1 y 2.3). Los valores son promedios globales, no valores para la costa de Puerto Rico. El resultado es indicativo, no un pronóstico. El informe define cinco escenarios (de Bajo a Alto) y el observatorio ofrece cuatro, sin el Bajo. El aviso del informe indica que no se autoriza usar su información para la publicidad o la promoción de productos comerciales de marca ni de sus pruebas. Se volvió a verificar el 2026-10-19 para la página Gestión de datos: el informe no indica ninguna licencia ni aviso de dominio público, y su aviso restringe un solo uso (la publicidad o la promoción de productos comerciales de marca), así que la clase sigue como no declarada.",
   "_en": {
-   "access": "6b6c61ae",
+   "access": "e6883137",
    "cadence": "84b52e67",
    "used_for": "04262a53",
-   "terms_note": "feef542f"
+   "terms_note": "f7f4b9fb"
   }
  },
  "github_pages": {
-  "access": "Un flujo de trabajo (GitHub Actions) publica la carpeta del sitio en GitHub Pages cada vez que cambian los archivos del sitio en la rama principal (main) y después de cada actualización nocturna que cambia datos. Un segundo flujo de trabajo se ejecuta cada noche a las 04:17, hora de Puerto Rico, y actualiza los datos de transporte colectivo. El botón de solicitud de datos del chat abre una página de GitHub para crear un reporte nuevo (\"issue\"), que la persona debe revisar y enviar.",
+  "access": "El código se guarda en GitHub. Un flujo de trabajo (GitHub Actions) envía la carpeta del sitio a Microsoft Azure, donde se aloja el sitio, cada vez que cambian los archivos del sitio en la rama principal (main) y después de cada actualización nocturna que cambia datos. Un segundo flujo de trabajo se ejecuta cada noche a las 04:17, hora de Puerto Rico, y actualiza los datos de transporte colectivo. El botón de solicitud de datos del chat abre una página de GitHub para crear un reporte nuevo (\"issue\"), que la persona debe revisar y enviar.",
   "cadence": "Se vuelve a publicar cuando cambian los archivos del sitio y después de cada actualización nocturna que cambia datos.",
-  "used_for": "Servir cada página y cada archivo de datos del observatorio, ejecutar la actualización nocturna del transporte colectivo y ofrecer el enlace opcional para crear un reporte (\"issue\") en GitHub desde el chat.",
-  "terms_note": "Es un servicio de alojamiento, no una licencia de datos. La página de límites de GitHub Pages indica que los sitios publicados no pueden ocupar más de 1 GB, con límites flexibles de 100 GB de ancho de banda al mes y 10 compilaciones por hora (el límite de compilaciones no aplica a los flujos de trabajo personalizados). Como cualquier servicio de alojamiento web, GitHub recibe la dirección IP de la persona cuando se carga una página; vea la declaración de privacidad de GitHub.",
+  "used_for": "Guardar el código, publicar el sitio, ejecutar la actualización nocturna del transporte colectivo y las actualizaciones automáticas de datos, y ofrecer el enlace opcional para crear un reporte (\"issue\") en GitHub desde el chat.",
+  "terms_note": "Es un servicio para código, no una licencia de datos. GitHub no sirve las páginas del observatorio: Microsoft Azure las aloja desde el 11 de noviembre de 2026. A quien abre un enlace de GitHub, como la solicitud de datos del chat, le aplica la declaración de privacidad de GitHub.",
   "_en": {
-   "access": "14505263",
+   "access": "e55ebedb",
    "cadence": "ab6c2f74",
-   "used_for": "1e597d63",
-   "terms_note": "57b3284f"
+   "used_for": "4ff4fc8a",
+   "terms_note": "49e93296"
   }
  },
  "live_transit_checks": {
@@ -470,12 +470,12 @@
  "fpr_twin": {
   "access": "Lo escriben los programas que construyen los datos del observatorio y se publica como meta.json, registry.json y wanted.json. FPR edita wanted.json a mano. No se descarga nada de terceros.",
   "cadence": "meta.json y registry.json se reescriben cada vez que FPR reconstruye los datos (un nuevo corte de datos). wanted.json solo cambia cuando FPR lo edita (última actualización: 3 de octubre de 2026).",
-  "used_for": "La etiqueta, las fechas y los conteos del corte de datos (meta.json); el tamaño de cada archivo publicado y su parte del límite de 1 GB de GitHub Pages (registry.json), y la lista de conjuntos de datos candidatos que el chat lee para responder qué falta (wanted.json: 30 candidatos en el corte de datos 2026-10).",
+  "used_for": "La etiqueta, las fechas y los conteos del corte de datos (meta.json); el tamaño de cada archivo publicado (registry.json), y la lista de conjuntos de datos candidatos que el chat lee para responder qué falta (wanted.json: 30 candidatos en el corte de datos 2026-10).",
   "terms_note": "wanted.json solo enumera conjuntos de datos candidatos. Sus licencias no se han confirmado, y la lista no es una fuente de datos del observatorio.",
   "_en": {
    "access": "ac83c698",
    "cadence": "a59e6603",
-   "used_for": "df65833e",
+   "used_for": "391842e0",
    "terms_note": "254a5a21"
   }
  },

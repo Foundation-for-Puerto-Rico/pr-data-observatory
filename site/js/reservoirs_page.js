@@ -255,7 +255,7 @@
   function loadUpstream() {
     if (loadUpstream.done) return;
     loadUpstream.done = true;
-    const add = () => { const s = doc.createElement('script'); s.src = 'js/reservoirs_upstream.js?v=1'; doc.body.appendChild(s); };
+    const add = () => { const s = doc.createElement('script'); s.src = 'js/reservoirs_upstream.js?v=2'; doc.body.appendChild(s); };
     I18N.load('upstream').then(add, add);
   }
   if (doc && $('#upstream')) {

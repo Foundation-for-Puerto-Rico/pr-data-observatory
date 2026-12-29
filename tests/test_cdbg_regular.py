@@ -37,6 +37,13 @@ class Published(unittest.TestCase):
         self.assertTrue(ent and all("-MC-72-" in a for a in ent), "entitlement grants only (no CDBG-CV, code MW)")
         self.assertTrue(all("-DC-72-" in a for a in st), "state program only (no disaster or COVID grants)")
 
+    def test_no_fiscal_year_2019_grant_is_missing(self):
+        """USAspending's award search leaves out five of the 27 grants of fiscal year 2019 (Arecibo, Cayey, Guaynabo, Mayagüez and San Germán); its transaction search has them."""
+        self.assertEqual(sum(a.startswith("B-19-MC-72-") for a in self.d["awards"]["entitlement"]), 27)
+        col = dict(zip(self.d["geo"]["names"], self.d["entitlement"][self.d["years"].index(2019)]))
+        for n in ("Arecibo", "Cayey", "Guaynabo", "Mayagüez", "San Germán"):
+            self.assertGreater(col[n], 500000, n)
+
     def test_municipios_add_up(self):
         d, n = self.d, len(self.d["geo"]["ids"])
         for yi, y in enumerate(d["years"]):

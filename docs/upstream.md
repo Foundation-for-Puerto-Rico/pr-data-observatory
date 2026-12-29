@@ -29,7 +29,7 @@ The code is `upstream.py`, the tests are `tests/test_upstream.py`, the file is `
 | Matrullas | 11.3 | 11.6 | 691 | 670 | 0 | 22.5 |
 | Guineo | 5.3 | 4.2 | 84 | 59 | 0 | 52.7 |
 
-Six reservoirs are off the stream, fed by canals or pumps, and USGS publishes no drainage area for them: Fajardo, Lago Adjuntas, Lago Dagüey, Lago Melania, Lago Regulador de Isabela, Río Blanco (Lago Blanco). The stream network cannot say what feeds them, so they have no figures.
+USGS publishes no drainage area for six reservoirs: Fajardo, Lago Adjuntas, Lago Dagüey, Lago Melania, Lago Regulador de Isabela, Río Blanco (Lago Blanco). Some are off the stream, fed by canals or pumps, and others, such as Adjuntas and Dagüey, are on one. Without a published area to check against, none of the six has figures.
 
 ## 2. Method
 
