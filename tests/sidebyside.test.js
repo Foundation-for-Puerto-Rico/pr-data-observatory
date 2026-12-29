@@ -119,10 +119,11 @@ function regionValue(L, y, idx) {
     case 'jobs_naics_72/per1000': return q(at('jobs_naics_72', y), E.pop(y), 1000);
     case 'laus_unemp_rate/value': return q(at('laus_unemployed', y), at('laus_labor_force', y), 100);   // the unemployed over the labor force
     case 'gov_job_share_pct/value': return q(at('qcew_gov_jobs', y), at('qcew_jobs', y), 100);
-    case 'poverty_pct/value': case 'ptax_real_rate/value':   // a rate with no published parts: the average weighted by residents, an estimate
-    case 'median_hh_income/value': case 'per_capita_income/value': case 'qcew_avg_pay/value': {   // and dollars, of one year when the map shows them so
-      const a = E.calc(L, y); if (ids.some(i => a[i] == null)) return null;
-      return { v: ids.reduce((t, i) => t + a[i] * pop[i], 0) / sum(pop), est: true };
+    case 'qcew_avg_pay/value': { const r = q(at('qcew_wages', y), at('qcew_jobs', y), 1); return r && { v: r.v * (L.real ? E.cpiFactor(y) : 1), est: false }; }   // the wages over the jobs, in dollars of one year when the map shows them so
+    case 'poverty_pct/value': case 'ptax_real_rate/value':   // a rate with no published parts: the average weighted by what it is about, an estimate
+    case 'median_hh_income/value': case 'per_capita_income/value': {
+      const a = E.calc(L, y), k = { 'ptax_real_rate': 'ptax_real_taxable_value', 'median_hh_income': 'households' }[L.key], b = k ? at(k, E.resolve(k, y).y) : pop; if (ids.some(i => a[i] == null)) return null;
+      return { v: ids.reduce((t, i) => t + a[i] * b[i], 0) / sum(b), est: true };
     }
   }
   return undefined;

@@ -57,7 +57,7 @@ const MapBy = (() => {
   function off() { if (st.layer && map.hasLayer(st.layer)) { map.removeLayer(st.layer); map.getPane('econfill').style.pointerEvents = 'none'; } st.fills = []; }
 
   // what an area's value is: Σ, ⊕, ≈ and the estimates of a split municipio (Σ*, ⊕*), in the words of the profiles
-  const HOW = () => ({ sum: T('the sum of its municipios (exact)'), pool: T('pooled: the sum of the parts over the sum of the base (exact)'), avg: T('the average of its municipios weighted by residents (estimate)'), 'avg-land': T('the average of its municipios weighted by land area (estimate)'), 'sum-split': T('the sum of its municipios, a split municipio counted by its share of residents in the district (estimate)'), 'pool-split': T('pooled, a split municipio counted by its share of residents in the district (estimate)') });
+  const HOW = () => ({ sum: T('the sum of its municipios (exact)'), pool: T('pooled: the sum of the parts over the sum of the base (exact)'), avg: T('the average of its municipios weighted by residents (estimate)'), 'avg-land': T('the average of its municipios weighted by land area (estimate)'), 'avg-base': T('the average of its municipios weighted by what the figure is about: households, renters, workers, students, buildings… (estimate)'), 'sum-split': T('the sum of its municipios, a split municipio counted by its share of residents in the district (estimate)'), 'pool-split': T('pooled, a split municipio counted by its share of residents in the district (estimate)') });
   function tip(i) {
     const u = st.units[i], U = st.U; if (!u || !U) return '';
     const rows = st.fills.map(L => { const r = U.byArea(L, st.uev[L.id].y), v = r.a[i], how = r.how[i]; return `${esc(E.title(L, st.uev[L.id].y))}: <b>${esc(v == null ? Core.text.blank(EC.V[L.key]) : E.fmt(L, v))}</b>${how ? ` <span title="${esc(HOW()[how])}">${esc(Core.mapby.MARK[how])}</span>` : ''}`; });
@@ -71,8 +71,8 @@ const MapBy = (() => {
     const U = st.U, K = KINDS[st.kind]; if (!U || !st.fills.length || !K) return '';
     const b = Core.stack.blocks(U, st.fills, st.uev, small, { biv: st.fills.length === 2 ? ecBivSel() : null })[0] || '';
     const hows = new Set(st.fills.flatMap(L => U.byArea(L, st.uev[L.id].y).how).filter(Boolean)), H = HOW();
-    const marks = ['sum', 'pool', 'avg', 'avg-land', 'sum-split', 'pool-split'].filter(h => hows.has(h)).map(h => `${Core.mapby.MARK[h]} ${H[h]}`);
-    const none = st.none.length ? ' ' + T('Not shown by area, because its view has no meaning for an area: {list}.', { list: st.none.map(L => E.title(L, EC.eval[L.id].y)).join(', ') }) : '';
+    const marks = ['sum', 'pool', 'avg', 'avg-land', 'avg-base', 'sum-split', 'pool-split'].filter(h => hows.has(h)).map(h => `${Core.mapby.MARK[h]} ${H[h]}`);
+    const none = st.none.length ? ' ' + T('Not shown by area, because its view has no meaning for an area, or because no sum or average of municipios gives its value: {list}.', { list: st.none.map(L => E.title(L, EC.eval[L.id].y)).join(', ') }) : '';
     let list = '';
     if (st.units.length <= 8) {   // with seven or eight areas, thirds and fifths say little: their values are listed in order
       const L = st.fills[0], a = U.byArea(L, st.uev[L.id].y).a, B = st.fills[1], bA = B ? U.byArea(B, st.uev[B.id].y).a : null;
@@ -88,7 +88,7 @@ const MapBy = (() => {
   /** While no shaded layer can be drawn by area (a percentile), the map stays by municipio and the legend says why, with the way back. */
   function notice() {
     const K = KINDS[EC.mapBy]; if (!K || st.fills.length || !st.none.length) return '';
-    return `<div class="el-block"><div class="mb-head">${esc(T('Shaded {by}', { by: T(K.by) }))} <button type="button" class="linklike" data-ecmapby="">${esc(T('Back to municipalities'))}</button></div><div class="el-note mb-note">${esc(T('Not shown by area, because its view has no meaning for an area: {list}.', { list: st.none.map(L => E.title(L, EC.eval[L.id].y)).join(', ') }))} ${esc(T('The map shows the municipios.'))}</div></div>`;
+    return `<div class="el-block"><div class="mb-head">${esc(T('Shaded {by}', { by: T(K.by) }))} <button type="button" class="linklike" data-ecmapby="">${esc(T('Back to municipalities'))}</button></div><div class="el-note mb-note">${esc(T('Not shown by area, because its view has no meaning for an area, or because no sum or average of municipios gives its value: {list}.', { list: st.none.map(L => E.title(L, EC.eval[L.id].y)).join(', ') }))} ${esc(T('The map shows the municipios.'))}</div></div>`;
   }
   return { draw, legend, notice, ensure, active: () => !!(st.layer && map.hasLayer(st.layer)), KINDS };
 })();

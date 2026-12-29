@@ -33,15 +33,15 @@ test('regions.json: the ERSV has its 15 municipios and the seven tourism regions
   for (const r of REG) assert.strictEqual(r.names.length, r.ids.length);
 });
 
-test('every pooled pair: count / base × 100 is the published rate in each municipio and for Puerto Rico (to its rounding)', () => {
-  for (const [k, [n, d]] of Object.entries(PR.POOL)) {
-    assert.ok(V[k] && V[n] && V[d], `${k}: the datasets of its pair exist`);
+test('every pooled pair of these files: count / base × 100 (or its own factor) is the published rate in each municipio and for Puerto Rico (to its rounding)', () => {
+  for (const [k, [n, d, by = 100]] of Object.entries(PR.POOL)) {
+    if (!V[k] || !V[n] || !V[d] || by !== 100 || k.startsWith('pep_') || k === 'age65_pct') continue;   // the pairs of the other files: region_averages.test.js, with the page's own engine
     const ys = Object.keys(V[k].years).filter(y => V[n].years[y] && V[d].years[y]);
     assert.ok(ys.length, `${k}: a year in common`);
     for (const y of ys) for (let i = 0; i < ids.length; i++) {
       const r = V[k].years[y][i], a = V[n].years[y][i], b = V[d].years[y][i];
       if (r == null || a == null || !b) continue;
-      assert.ok(Math.abs(100 * a / b - r) <= 0.06, `${k} ${y} ${ids[i]}: ${100 * a / b} vs ${r}`);
+      assert.ok(Math.abs(100 * a / b - r) <= Math.max(.06, .6 * 10 ** -(V[k].d ?? 1)), `${k} ${y} ${ids[i]}: ${100 * a / b} vs ${r}`);
     }
   }
 });

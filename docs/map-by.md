@@ -14,7 +14,8 @@ Each value is made from the area's municipios by `core/mapby.js` (`Core.mapby.va
 |---|---|---|
 | A count or a dollar total (shown as published, or as a share of the island) | the sum of its municipios | Σ |
 | A count per resident, per 1,000 residents or homes, per km², per job, or its change; a rate whose parts are published (unemployment, vacancy) | the sum of the parts over the sum of the base | ⊕ |
-| Any other rate, ratio, median or level | the average of its municipios weighted by residents (by land for a share of land) | ≈ (an estimate) |
+| Any other rate, ratio, median or level | the average of its municipios weighted by what the figure is about: residents, land for a share of land, households, renters, workers… (`docs/regions.md`) | ≈ (an estimate) |
+| A figure no sum or average of municipios can give (`NONE` in `profile_region.js`) | no value; the legend says so | |
 | The same with a municipio split between districts | the municipio counted by the share of its 2020 Census residents who live in the district (`data/geo/districts.json`) | Σ*, ⊕* (estimates) |
 
 - An area has no value when one of its municipios has none, so a sum is never short of a municipio.

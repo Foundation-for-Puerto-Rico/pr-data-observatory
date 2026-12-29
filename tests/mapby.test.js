@@ -45,7 +45,7 @@ test('the areas: 7 tourism regions, 8 senatorial and 40 representative districts
   assert.deepStrictEqual(h, Array.from({ length: 40 }, (_, i) => i + 1), 'the representative districts are outlined in legislative_districts.geojson');
 });
 
-// an area's value, written from the series: Σ w·x for a count; Σ w·x / Σ w·d for a count over a base or a pooled rate; Σ w·pop·x / Σ w·pop for any other rate
+// an area's value, written from the series: Σ w·x for a count; Σ w·x / Σ w·d for a count over a base or a pooled rate; Σ w·pop·x / Σ w·pop for a rate of residents, and with the households for the income of households
 function expected(L, y, u) {
   const at = (k, yy) => E.V[k].years[yy], { ids, w } = u, sw = (a) => ids.reduce((t, i, j) => (t == null || a[i] == null ? null : t + a[i] * w[j]), 0);
   const q = (n, d, k) => { const p = sw(n), r = sw(d); return p == null || !r ? null : k * p / r; };
@@ -56,13 +56,13 @@ function expected(L, y, u) {
     case 'qcew_jobs/per1000': return q(at('qcew_jobs', y), E.pop(y), 1000);
     case 'population/perkm2': return q(at('population', y), E.geo.area, 1);
     case 'laus_unemp_rate/value': return q(at('laus_unemployed', y), at('laus_labor_force', y), 100);
-    case 'poverty_pct/value': case 'median_hh_income/value': { const a = E.calc(L, y); if (ids.some(i => a[i] == null)) return null; return sw(a.map((x, i) => i < PR && x != null ? x * pop[i] : null)) / sw(pop); }
+    case 'poverty_pct/value': case 'median_hh_income/value': { const a = E.calc(L, y), b = L.key === 'poverty_pct' ? pop : at('households', E.resolve('households', y).y); if (ids.some(i => a[i] == null)) return null; return sw(a.map((x, i) => i < PR && x != null ? x * b[i] : null)) / sw(b); }
   }
   return undefined;
 }
 const CASES = [['jobs_naics_72', 'value'], ['jobs_naics_72', 'per1000'], ['qcew_jobs', 'value'], ['qcew_jobs', 'per1000'], ['population', 'value'], ['population', 'perkm2'], ['laus_unemp_rate', 'value'], ['poverty_pct', 'value'], ['median_hh_income', 'value']];
 
-test('each area\'s value is the weighted sum, the pooled rate or the average weighted by residents, and says how it was made', () => {
+test('each area\'s value is the weighted sum, the pooled rate or the weighted average, and says how it was made', () => {
   let n = 0, nulls = 0;
   for (const [key, norm] of CASES) {
     assert.ok(E.V[key], key + ' is published');
@@ -72,7 +72,7 @@ test('each area\'s value is the weighted sum, the pooled rate or the average wei
       if (want == null) { assert.strictEqual(got, null, `${key}/${norm} ${u.id}: a municipio without a value leaves the area without one`); nulls++; continue; }
       assert.ok(got && Math.abs(got.v - want) <= 1e-9 * Math.max(1, Math.abs(want)), `${key}/${norm} ${u.id}: ${got && got.v} = ${want}`);
       const split = u.w.some(x => x < 1), count = E.V[key].type === 'count';
-      const how = count && norm === 'value' ? (split ? 'sum-split' : 'sum') : key === 'poverty_pct' || key === 'median_hh_income' ? 'avg' : split ? 'pool-split' : 'pool';
+      const how = count && norm === 'value' ? (split ? 'sum-split' : 'sum') : key === 'poverty_pct' ? 'avg' : key === 'median_hh_income' ? 'avg-base' : split ? 'pool-split' : 'pool';
       assert.strictEqual(got.how, how, `${key}/${norm} ${u.id}: made as ${how}`);
       n++;
     }

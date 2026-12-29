@@ -62,14 +62,13 @@ const ProfCompare = (() => {
   }
   /** Where the two places differ most: up to `n` rows, the largest difference first. Datasets have different units, so a difference is measured in spreads: divided by the
       standard deviation of the 78 municipios' own values of the same measure and year. Left out: a difference no larger than its margin of error; a count under
-      FEW in both places, or in a municipio (a rate of few cases jumps); a score or a series near zero, where a difference says little (noIsland, noShare); the busiest road of each
-      municipio (MAX), whose average is not a figure of the place; a dataset with fewer
+      FEW in both places, or in a municipio (a rate of few cases jumps); a score or a series near zero, where a difference says little (noIsland, noShare); a dataset with fewer
       than half the municipios. One row for each topic (the residents and the housing units of one hazard are one) and two for each field, so one subject cannot
       fill the list. Each: { r, z }. */
-  const FEW = 20, MAX = /_max_/;
+  const FEW = 20;
   function top(X, rows, n = 10) {
     const all = rows.map(r => {
-      if (r.d == null || MAX.test(r.v.key) || r.v.noIsland || r.v.noShare || (r.m != null && Math.abs(r.d) <= r.m) || (r.v.type === 'count' && Math[r.r[0].how === 'one' ? 'min' : 'max'](...r.r.map(x => x.value)) < FEW)) return null;
+      if (r.d == null || r.v.noIsland || r.v.noShare || (r.m != null && Math.abs(r.d) <= r.m) || (r.v.type === 'count' && Math[r.r[0].how === 'one' ? 'min' : 'max'](...r.r.map(x => x.value)) < FEW)) return null;
       const xs = (X.calc(r.L, r.y) || []).slice(0, X.geo.pr).filter(x => x != null && isFinite(x)); if (xs.length < X.geo.pr / 2) return null;
       const m = xs.reduce((t, x) => t + x, 0) / xs.length, sd = Math.sqrt(xs.reduce((t, x) => t + (x - m) ** 2, 0) / xs.length);
       return sd > 0 ? { r, z: Math.abs(r.d) / sd } : null;
@@ -91,7 +90,7 @@ const ProfCompare = (() => {
   }
   /** The Brief button, beside the CSV, and the brief itself (js/profile_brief.js), loaded the first time it is asked for: the button, or brief=1 in the address. */
   let lib = null, drawn = null;
-  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=3'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
+  const brief = () => lib || (lib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/profile_brief.js?v=4'; s.onload = ok; s.onerror = () => { s.remove(); lib = null; no(new Error(s.src)); }; document.head.append(s); }));
   function briefNow(open) {
     if (!drawn.ctx.P.complete) return open ? drawn.ctx.P.rest.then(() => briefNow(true), () => {}) : null;
     return brief().then(() => { ProfBrief.sync(drawn); if (open) ProfBrief.open(); }, () => { $('#pNote').textContent = T('The brief did not load. Check your connection and try again.'); });
@@ -141,7 +140,7 @@ const ProfCompare = (() => {
     const bothNote = !both.ids.length ? '' : A.one != null ? T('{a} is also counted in {b}, so the two are more alike than {a} and the rest of {b} would be.', { a, b }) : both.twice ? T('In both places: {names}. Their figures count in both, so the two places are more alike than they would be apart.', { names: shareNames }) : T('Split between the two districts: {names}. Each district takes its share of the residents.', { names: shareNames });
     $('#pNote').textContent = [P.notice || '', ctx.yearNote(),
       bothNote,
-      T('Σ is a count or total, added up; ⊕ a share whose parts are published, pooled; ≈ an average of the municipios weighted by residents, or by land area for a share of land (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
+      T('Σ is a count or total, added up; ⊕ a rate whose parts are published, pooled; ≈ an average of the municipios weighted by residents, by land area for a share of land, or by what the figure is about, such as households or renters (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
       T('For a count or a total, the smaller figure under it is the one to compare: it takes the size of the place into account. The difference and the trend use that figure, before it is rounded. In the trend, {a} is the solid line and {b} the dashed one.', { a, b }),
       T('A difference is shown with a margin of error (±) when both figures have one: if the margin is larger than the difference, the two places may not differ. The other differences have no margin and small ones should be read with care. A larger number is not always better.'),
       P.complete && left ? Tn(left, '{n} dataset has no value for either place and is left out.', '{n} datasets have no value for either place and are left out.') : '',

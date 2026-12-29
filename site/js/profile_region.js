@@ -2,17 +2,19 @@
    A region is a list of whole municipios (data/geo/regions.json, regions.py). Each dataset of the page gets three values: the region, the rest of Puerto Rico
    (the other municipios) and Puerto Rico, and the region's trend. How a region's value is made depends on the dataset, and the row says which:
      Σ  a count or a dollar total: the sum of its municipios, exact; its 90% margin is the square root of the summed squared margins (ACS Handbook, ch. 8);
-     ⊕  a share whose parts are published (women's labor force participation): the sum of the parts over the sum of the base, with the margin of a proportion;
-     ≈  every other rate, ratio, median or level: the average of its municipios' values weighted by their residents, an estimate (a median of medians is not the
-        region's median), with no margin.
+     ⊕  a rate whose parts are published (women's labor force participation): the sum of the parts over the sum of the base, with the margin of a proportion;
+     ≈  every other rate, ratio, median or level: the average of its municipios' values, an estimate (a median of medians is not the region's median), with no
+        margin. Each municipio weighs what the figure is about: its land for a share of land, its households for household income, its renters for rent (BASE),
+        and its residents when the figure is about residents. The same average of the 78 must give the published figure of Puerto Rico (tests).
+     A figure that no sum or average of municipios can give (NONE) has no value for a region.
    A value is left out (—) when one of its municipios has none, so a region's sum is never short of a municipio.
    A legislative district (profile.html?district=rd-27; data/geo/districts.json, district_view.py; HANDOFF decision 127) is built the same way, with a weight for
    each municipio: 1 for a whole municipio, the share of its 2020 Census residents who live in the district for a split one. A sum or a pooled share with a split
    municipio is an estimate (Σ*, ⊕*), with no margin; the rest of Puerto Rico takes the other part of each split municipio. */
 const ProfRegion = (() => {
   'use strict';
-  // Rates whose numerator and base are datasets too, so a region's rate is pooled exactly. Each pair was checked on 2026-10-31: count / base × 100 equals the
-  // published rate in all 79 areas to its rounding (tests/profile_region.test.js keeps that true).
+  // Rates whose numerator and base are datasets too, so a region's rate is pooled exactly: count / base × 100 (or × the third value) equals the published rate
+  // in all 79 areas to its rounding (tests/profile_region.test.js and region_averages.test.js keep that true).
   const POOL = {
     lfpr_women: ['women_in_lf', 'women_16plus'], vacancy_pct: ['vacant_units', 'housing_units'], seasonal_pct: ['seasonal_units', 'housing_units'],
     other_vacant_pct: ['other_vacant_units', 'housing_units'], census_vacancy_pct: ['census_vacant_units', 'census_housing_units'],
@@ -20,11 +22,36 @@ const ProfRegion = (() => {
     acs_age_under3_pct: ['acs_age_under3', 'acs_population'], acs_age3to4_pct: ['acs_age3to4', 'acs_population'], acs_age5to17_pct: ['acs_age5to17', 'acs_population'],
     acs_age18to24_pct: ['acs_age18to24', 'acs_population'], acs_age25to44_pct: ['acs_age25to44', 'acs_population'], acs_age45to64_pct: ['acs_age45to64', 'acs_population'],
     acs_age65plus_pct: ['acs_age65plus', 'acs_population'], acs_under18_pct: ['acs_under18', 'acs_population'], acs_age18to44_pct: ['acs_age18to44', 'acs_population'],
+    qcew_avg_pay: ['qcew_wages', 'qcew_jobs', 1], jobs_per_employed_resident: ['qcew_jobs', 'workers_16plus', 1], ptax_real_collection_rate: ['ptax_real_collected', 'ptax_real_billed'],
+    bridges_poor_pct: ['bridges_poor', 'bridges'], ag_avg_size: ['ag_land', 'ag_farms', 1], ag_sales_per_farm: ['ag_sales', 'ag_farms', 1], bld_sfha_pct: ['bld_sfha_n', 'bld_n'],
+    residents_per_unit: ['population', 'census_housing_units', 1], turnout_pct: ['ballots_cast', 'voters_registered'], walk_steep_pct: ['walk_steep_res', 'exp_walk_cur_pop'], age65_pct: ['pep_age65plus', 'population'],
+    ...Object.fromEntries(['0to4', '5to17', '18to24', '25to44', '45to64', '65plus', '85plus'].map(a => [`pep_age${a}_pct`, ['pep_age' + a, 'population']])),
   };
-  const MARK = { sum: 'Σ', pool: '⊕', avg: '≈', 'avg-land': '≈', 'sum-split': 'Σ*', 'pool-split': '⊕*' };
+  const MARK = { sum: 'Σ', pool: '⊕', avg: '≈', 'avg-land': '≈', 'avg-base': '≈', 'sum-split': 'Σ*', 'pool-split': '⊕*' };
   const CHANGE = { pop_change_since_2010_pct: 2010, pop_change_since_2020_pct: 2020 };   // population change: the region's population over its population in the base year (checked: equal to the published rate in all 79 areas)
-  const LAND = /^(epa_naa_.+_pct|street_intersection_density|landslides_maria_km2|wetland_pct|ls_(land|cls)_.+_pct)$/;   // shares and densities of land: weighted by land area
-  const RES2020 = /^ls_res_.+_pct$/;   // shares of the 2020 census residents
+  // shares, densities and levels of land: weighted by land area
+  const LAND = /^(epa_(naa_.+|303d)_pct|street_intersection_density|landslides_maria_km2|wetland_pct|ls_(land|cls)_.+_pct|veg_(sparse_pct|dense_pct|ndvi_med)|ntl_(radiance|poor_pct)|bld_(roof_pct|per_km2)|(heat|night)_(hot_land_pct|lst_med)|lcc?_.+_pct|ch_land_pct|fire_per100km2|drought_(weeks|area_pct)|slope_.+)$/;
+  const RES2020 = /^(ls_res_.+_pct|cut_.+_pct|(heat|night)_res_hot_pct|veg_res_sparse_pct|traffic_vkt_pc)$/;   // shares of the 2020 census residents
+  // what else a figure is about: the dataset whose count weighs each municipio (renters and owners: the households that rent or own; trees: the land under trees)
+  const BASE = {};
+  for (const [b, keys] of Object.entries({
+    households: 'median_hh_income max_affordable_loan affordability_ratio no_vehicle_hh_pct hh_income_75k_plus_pct acs_living_alone_pct acs_pan_hh_pct acs_family_households_pct owner_occupied_pct internet_subscription_pct no_internet_pct avg_household_size gini en_bill250_pct chas_severe_pct',
+    renters: 'renter_cost_burden_pct renter_severe_burden_pct median_gross_rent median_renter_income rental_vacancy_pct gross_rent_change_pct',
+    owners: 'median_owner_income median_home_value homeowner_vacancy_pct owner_cost_burden_pct median_owner_costs_no_mortgage median_owner_costs_mortgage',
+    housing_units: 'apartments_5plus_pct detached_house_pct mobile_home_pct median_year_built',
+    workers_16plus: 'commute_transit_pct commute_walk_pct commute_drive_alone_pct commute_45plus_pct work_from_home_pct self_employed_pct gov_worker_pct nonprofit_worker_pct work_elsewhere_pct',
+    women_in_lf: 'unemp_women', ag_farms: 'ag_operator_age', sch_teachers: 'sch_ptr', sch_open: 'crdc_no_counselor_pct crdc_nurse_pct', acs_age5to17: 'acs_private_k12_pct',
+    sch_enroll: 'crdc_absent_pct crece_math_pct crece_english_pct crece_spanish_pct crece_science_pct prof_math_pct prof_read_pct fx_students_flood_pct fx_students_slr_pct',
+    bld_n: 'bld_ml_pct bld_area_med', bb_locations: 'bb_underserved_pct bb_unserved_pct bb_served_pct bb_fiber_pct', medicare_benes: 'medicare_disabled_pct medicare_ma_pct opioid_rx_rate',
+    traffic_main_km: 'fx_road_slr_pct fx_road_flood_pct fx_road_ls_pct traffic_poor_pct', traffic_vkt: 'crash_per_vkm traffic_truck_pct', hmda_loans: 'hmda_denial_pct', ptax_real_taxable_value: 'ptax_real_rate ptax_real_cae', ptax_personal_taxable_value: 'ptax_personal_rate',
+    trees: 'tcl_year_pct th_lost_pct th_lost_m',
+  })) for (const k of keys.split(' ')) BASE[k] = b;
+  // No sum or average of municipios gives the region's figure. First, counts that hold one thing in several municipios (a water system, a historic district, a day with
+  // sargassum risk on two coasts), so a sum counts it more than once. Then a highest value or tenth, a number of different things, a yes or no, a rank or a score, an index of how jobs are spread, and rates whose
+  // base is not published by municipio: the same average of the 78 is far from the published figure of Puerto Rico.
+  const NONE = new Set(('water_systems water_health_vio water_priority water_nonprasa nrhp_places sarg_days_high sarg_days_mh '
+    + 'traffic_max_aadt ch_species industry_hhi sarg_share_high sarg_coast_mh_now en_ami_pct crdc_students_counselor opioid_rx_long_acting_pct walk_climb_med heat_lst_p90 night_lst_p90 drought_severe_weeks fx_ls_pct fx_flood_pct fx_slr_pct deaths_overdose_rate '
+    + 'uber_listed hpsa_pc_score hpsa_dh_score hpsa_mh_score svi_overall svi_socioeconomic svi_household svi_housing_transport').split(' '));
   const snapOf = (key) => { const A = typeof Core !== 'undefined' && Core.adapters; return A && A.SNAPSHOT_FIELDS ? A.SNAPSHOT_FIELDS.find(f => f.key === key) : null; };
 
   /** The value of one dataset in year y for the municipios `ids` (indexes of the engine), and how it was made. W: { pop (residents of year y), field(i, name) (a value of
@@ -33,13 +60,15 @@ const ProfRegion = (() => {
       default); with a part below 1, a sum or a pooled share is an estimate and has no margin. */
   function agg(X, v, ids, y, W = {}, wt = () => 1) {
     const L0 = { key: v.key, norm: 'value' }, field = W.field || (() => null), sumOf = (f) => ids.reduce((t, i) => t + f(i) * wt(i), 0), split = ids.some(i => wt(i) < 1);
-    if (POOL[v.key] && X.V[POOL[v.key][0]] && X.V[POOL[v.key][1]]) {
-      const [nk, dk] = POOL[v.key], n = X.calc({ key: nk, norm: 'value' }, y), d = X.calc({ key: dk, norm: 'value' }, y), nm = X.moe({ key: nk, norm: 'value' }, y), dm = X.moe({ key: dk, norm: 'value' }, y);
+    if (NONE.has(v.key)) return null;
+    if (POOL[v.key]) {
+      const [nk, dk, by = 100] = POOL[v.key]; if (!X.V[nk] || !X.V[dk]) return null;   // its parts are still loading
+      const n = X.calc({ key: nk, norm: 'value' }, y), d = X.calc({ key: dk, norm: 'value' }, y), nm = X.moe({ key: nk, norm: 'value' }, y), dm = X.moe({ key: dk, norm: 'value' }, y);
       if (!n || !d || ids.some(i => n[i] == null || d[i] == null)) return null;
       const N = sumOf(i => n[i]), Dn = sumOf(i => d[i]); if (!Dn) return null;
       const Nm = nm ? Math.sqrt(sumOf(i => (nm[i] || 0) ** 2)) : null, Dm = dm ? Math.sqrt(sumOf(i => (dm[i] || 0) ** 2)) : null, p = N / Dn;
       let u = Nm != null && Dm != null ? Nm ** 2 - p * p * Dm ** 2 : null; if (u != null && u < 0) u = Nm ** 2 + p * p * Dm ** 2;
-      return { value: 100 * p, moe: u != null && !split ? 100 * Math.sqrt(u) / Dn : null, how: split ? 'pool-split' : 'pool' };
+      return { value: by * p, moe: u != null && !split ? by * Math.sqrt(u) / Dn : null, how: split ? 'pool-split' : 'pool' };
     }
     if (CHANGE[v.key] && X.V.population) {
       const now = X.calc({ key: 'population', norm: 'value' }, y), base = X.calc({ key: 'population', norm: 'value' }, CHANGE[v.key]);
@@ -59,11 +88,18 @@ const ProfRegion = (() => {
     }
     const byPlan = snap && snap.island && snap.island.mean === 'landuse_km2', byLand = byPlan || LAND.test(v.key);   // byPlan: the land the land use plan classifies, without water and roads
     const planned = (i) => { const a = field(i, 'landuse_km2'); return a ? Object.values(a).reduce((t, x) => t + (x || 0), 0) : null; };
-    const wf = byPlan ? planned : byLand ? (i) => X.geo.area[i] : (snap && snap.island && snap.island.mean) || RES2020.test(v.key) ? (i) => field(i, (snap && snap.island && snap.island.mean) || 'population_2020') : (i) => (W.pop || [])[i];
-    if (ids.some(i => !(wf(i) > 0))) return null;
-    const w = sumOf(wf);
-    return { value: sumOf(i => a[i] * wf(i)) / w, moe: null, how: byLand ? 'avg-land' : 'avg' };
+    const mean = snap && snap.island && snap.island.mean, base = !byLand && !mean && BASE[v.key];
+    const near = (k) => { const b = X.V[k]; return b ? X.calc({ key: k, norm: 'value' }, b.static && b.ys ? b.ys[b.ys.length - 1] : X.resolve ? X.resolve(k, y).y : y) : null; };   // the base in the year nearest to y
+    let wf;
+    if (base === 'trees') { const t = near('lc_trees_pct'); wf = (i) => t && t[i] != null ? X.geo.area[i] * t[i] : null; }
+    else if (base === 'renters' || base === 'owners') { const h = near('households'), o = near('owner_occupied_pct'); wf = (i) => h && o && h[i] != null && o[i] != null ? h[i] * (base === 'owners' ? o[i] : 100 - o[i]) : null; }
+    else if (base) { const b = near(base); wf = (i) => b ? b[i] : null; }
+    else wf = byPlan ? planned : byLand ? (i) => X.geo.area[i] : mean || RES2020.test(v.key) ? (i) => field(i, mean || 'population_2020') : (i) => (W.pop || [])[i];
+    if (ids.some(i => !(base ? wf(i) != null && wf(i) >= 0 : wf(i) > 0))) return null;   // a municipio can have none of the base (no farms), not an unknown one
+    const w = sumOf(wf); if (!w) return null;
+    return { value: sumOf(i => a[i] * wf(i)) / w, moe: null, how: byLand ? 'avg-land' : base ? 'avg-base' : 'avg' };
   }
+  agg.NONE = NONE;   // read by the map by region (core/mapby.js), which adds up the counts itself
 
   /** One row: the region, the rest of Puerto Rico and Puerto Rico in the dataset's latest year, and the region's trend. */
   function rowOf(X, v, M, rest, popOf, wIn, wOut, year) {
@@ -83,6 +119,7 @@ const ProfRegion = (() => {
   }
 
   const HOW = () => ({ sum: T('Sum of its municipios (exact)'), pool: T('Pooled: the sum of the parts over the sum of the base (exact)'), avg: T('Average of its municipios weighted by residents (estimate)'), 'avg-land': T('Average of its municipios weighted by land area (estimate)'),
+    'avg-base': T('Average of its municipios weighted by what the figure is about: households, renters, workers, students, buildings… (estimate)'),
     'sum-split': T('Sum of its municipios, a split municipio counted by its share of residents in the district (estimate)'), 'pool-split': T('Pooled, a split municipio counted by its share of residents in the district (estimate)') });
 
   function render(reg, ctx) {
@@ -120,8 +157,8 @@ const ProfRegion = (() => {
     }).join('') + (P.complete ? '' : `<p class="note pf-wait" role="status">${esc(T('Loading the other fields…'))}</p>`);
     $('#profNav').innerHTML = `<h2 class="side-h">${esc(T('On this page'))}</h2>` + order.map(id => `<a href="#dom-${esc(id)}">${esc(dname(id))} <small>${byDom.get(id).length}</small></a>`).join('');
     const left = X.list().length - made.length;
-    $('#pNote').textContent = [P.notice || '', ctx.yearNote ? ctx.yearNote() : '', dist ? T('Each value of the district is built from its municipios. A whole municipio counts in full. A municipio split between districts counts by the share of its 2020 Census residents who live in the district: Σ* a count or total and ⊕* a pooled share with a split municipio are estimates, with no margin of error, because the people and things counted are not spread like the residents. Σ, ⊕ and ≈ mean what they mean for a region. The rest of Puerto Rico takes the other part of each split municipio.') : T('Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a share whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, or by land area for a share of land (an estimate: the average of municipio medians is not the region\'s median). The rest of Puerto Rico is built the same way from the other municipios.'),
-      P.complete && left ? Tn(left, '{n} dataset has no value for one or more of these municipios and is left out.', '{n} datasets have no value for one or more of these municipios and are left out.') : ''].filter(Boolean).join(' ');
+    $('#pNote').textContent = [P.notice || '', ctx.yearNote ? ctx.yearNote() : '', dist ? T('Each value of the district is built from its municipios. A whole municipio counts in full. A municipio split between districts counts by the share of its 2020 Census residents who live in the district: Σ* a count or total and ⊕* a pooled share with a split municipio are estimates, with no margin of error, because the people and things counted are not spread like the residents. Σ, ⊕ and ≈ mean what they mean for a region. The rest of Puerto Rico takes the other part of each split municipio.') : T('Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a rate whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, by land area for a share of land, or by what the figure is about, such as households or renters (an estimate: the average of municipio medians is not the region\'s median). The rest of Puerto Rico is built the same way from the other municipios.'),
+      P.complete && left ? Tn(left, '{n} dataset is left out: it has no value for one or more of these municipios, or no sum or average of municipios gives it.', '{n} datasets are left out: they have no value for one or more of these municipios, or no sum or average of municipios gives them.') : ''].filter(Boolean).join(' ');
   }
 
   function csv(reg, ctx) {
@@ -132,6 +169,6 @@ const ProfRegion = (() => {
     saveFile({ name: (reg.w ? `pr_district_profile_${reg.id}` : `pr_region_profile_${reg.id}`) + (ctx.year == null ? '' : '_' + ctx.year) + '.csv', rows: [head, ...rows], from: X.from(P.rows.map(r => r.v.key)), blank: X.blanks(P.rows.map(r => r.v.key)) });
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { agg, weights, POOL, CHANGE, LAND };
+  if (typeof module === 'object' && module.exports) module.exports = { agg, weights, POOL, CHANGE, LAND, BASE, NONE };
   return { agg, rowOf, render, csv, POOL, MARK, HOW };
 })();

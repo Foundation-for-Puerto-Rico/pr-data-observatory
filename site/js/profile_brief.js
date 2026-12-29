@@ -54,7 +54,7 @@ const ProfBrief = (() => {
     const read = [
       ctx.year == null ? T('Each figure is of the latest period its source has, the same for the two places. The rows can be of different years.') : T('Every figure is of {year}.', { year: ctx.year }),
       T('For a count or a total, the smaller figure under it is the one to compare: it takes the size of the place into account. The difference is {a} minus {b} in that figure, before it is rounded.', { a, b }),
-      T('Σ is a count or total, added up; ⊕ a share whose parts are published, pooled; ≈ an average of the municipios weighted by residents, or by land area for a share of land (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
+      T('Σ is a count or total, added up; ⊕ a rate whose parts are published, pooled; ≈ an average of the municipios weighted by residents, by land area for a share of land, or by what the figure is about, such as households or renters (an estimate). An asterisk marks an estimate with a municipio split between districts.'),
       T('A difference has a margin of error (±) only when both figures have one. The others have none, and small ones should be read with care. A larger number is not always better.'),
       bothNote,
       P.failed.length ? T('Some data did not load, so some datasets are missing. Reload the page to try again.') : ''].filter(Boolean);
