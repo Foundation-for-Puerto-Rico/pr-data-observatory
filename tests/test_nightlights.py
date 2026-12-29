@@ -97,6 +97,34 @@ class Zonal(unittest.TestCase):
         self.assertEqual(z.sum(), 0)
 
 
+class Unfinished(unittest.TestCase):
+    """A month whose file NASA made before the month ended is left out, listed or already in the cache."""
+    OCT = "VNP46A3.A2026274.h11v07.002.2026315134148.h5"    # October 2026, made on November 11
+    NOV = "VNP46A3.A2026305.h11v07.002.2026317182622.h5"    # November 2026, made on November 13
+    NOV2 = "VNP46A3.A2026305.h11v07.002.2027015120000.h5"   # a later file of the same month (made up)
+
+    def test_the_dates_in_the_name(self):
+        self.assertFalse(nl.unfinished(self.OCT))
+        self.assertTrue(nl.unfinished(self.NOV))
+        self.assertFalse(nl.unfinished(self.NOV2))
+        self.assertTrue(nl.unfinished("VNP46A3.A2026335.h11v07.002.2026365235959.h5"))    # December, made on December 31
+        self.assertFalse(nl.unfinished("VNP46A3.A2026335.h11v07.002.2027001000000.h5"))   # December, made on January 1
+
+    def test_listing_leaves_it_out_until_it_is_replaced(self):
+        for nov, months in ((self.NOV, ["2026-10"]), (self.NOV2, ["2026-10", "2026-11"])):
+            pages = {"": ["2026"], "/2026": ["274", "305"], "/2026/274": [self.OCT], "/2026/305": [nov]}
+            with mock.patch.object(nl, "listing", lambda url: [{"name": n} for n in pages[url[len(nl.ARCHIVE):]]]), mock.patch.object(nl, "log"):
+                self.assertEqual(sorted(m for m, _ in nl.list_months(["h11v07"])), months)
+
+    def test_a_cached_summary_is_left_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "summary").mkdir()
+            for m, f in (("2026-10", self.OCT), ("2026-11", self.NOV)):
+                (Path(d) / "summary" / f"{m}.json").write_text(json.dumps({"month": m, "files": [f]}), encoding="utf-8")
+            with mock.patch.object(nl, "CACHE", Path(d)):
+                self.assertEqual(list(nl.summaries()), ["2026-10"])
+
+
 class FakeBarrios:
     """Two municipios of one and two barrios."""
     ids = ["7200100001", "7200300001", "7200300002"]
