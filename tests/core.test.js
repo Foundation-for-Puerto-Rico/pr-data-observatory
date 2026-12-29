@@ -764,13 +764,18 @@ test('snapshot: 22 fields of municipalities.json join the stack, the island work
     assert.strictEqual(a[0], first, `${k}: the first municipality`);
     assert.ok(a.slice(0, 78).every(x => x != null), `${k}: a value for every municipality`);
   }
+  const planned = (m) => Object.values(m.landuse_km2).reduce((a, b) => a + b, 0);
   const isl = (k) => X.values(k, { norm: 'value' }).values[78], tot = (f) => Object.values(muni).reduce((a, m) => a + m[f], 0);
   assert.strictEqual(isl('in_sfha'), tot('in_sfha'));
   assert.strictEqual(isl('transit_stops'), tot('transit_stops'));
   assert.ok(Math.abs(isl('sfha_pct') - tot('in_sfha') / tot('assets') * 100) < 1e-9, 'a share of places is the ratio of the sums');
   // Computed from the data, not a fixed number: the nightly transit refresh changes this share, and a constant here blocked every new timetable (2026-10-29).
   assert.ok(Math.abs(isl('pop_served_active_pct') - Object.values(muni).reduce((a, m) => a + m.population_2020 * (m.pop_served_active_pct || 0), 0) / tot('population_2020')) < 1e-9, 'a share of residents is weighted by residents');
-  assert.ok(Math.abs(isl('urban_pct') - Object.values(muni).reduce((a, m) => a + m.land_km2 * m.urban_pct, 0) / tot('land_km2')) < 1e-9, 'a share of land is weighted by land');
+  assert.ok(Math.abs(isl('urban_pct') - Object.values(muni).reduce((a, m) => a + planned(m) * m.urban_pct, 0) / Object.values(muni).reduce((a, m) => a + planned(m), 0)) < 1e-9, 'a share of the plan\'s land is weighted by the land the plan classifies');
+  const lu = readData('landuse_summary.json'), P = lu.puerto_rico, land = lu.classes.filter(c => c.in_share).reduce((a, c) => a + (P[c.key] || 0), 0), prot = lu.classes.filter(c => c.group === 'protected').reduce((a, c) => a + (P[c.key] || 0), 0);
+  assert.strictEqual(isl('protected_land_pct').toFixed(1), (prot / land * 100).toFixed(1), 'the island value is the plan\'s own (63.7%, not 63.2%)');
+  assert.strictEqual(isl('urban_pct').toFixed(1), (P.SU / land * 100).toFixed(1), 'the island value is the plan\'s own (14.2%, not 14.6%)');
+  assert.strictEqual(readData('catalog.json').domains.find(d => d.id === 'environment.land').headline.value.toFixed(1), isl('protected_land_pct').toFixed(1), 'the home card and the map give the same figure');
   assert.deepStrictEqual(X.normOptions('pop_served_pct').map(o => o[0]), ['value', 'index', 'diff', 'pctile']);
   assert.strictEqual(isl('gross_rent_change_pct'), null, 'no island value where the file has none'); assert.strictEqual(isl('uber_listed'), null);
   assert.ok(Math.abs(isl('acc_walk400_pct') - Object.values(muni).reduce((a, m) => a + m.assets * (m.acc_walk400_pct || 0), 0) / tot('assets')) < 1e-9, 'a share of places is weighted by places');
