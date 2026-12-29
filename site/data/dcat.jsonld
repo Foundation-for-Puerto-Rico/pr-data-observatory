@@ -129,7 +129,7 @@
    ],
    "conformsTo": "https://www.w3.org/TR/vocab-dcat-3/",
    "spatial": "https://observatory.foundationpr.org/data/dcat.jsonld#puerto-rico",
-   "modified": "2026-12-28",
+   "modified": "2026-12-29",
    "dataset": [
     {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#acs_barrio",
@@ -311,12 +311,12 @@
      "@type": "dcat:Dataset",
      "identifier": "ag_regions",
      "title": {
-      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture)",
-      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA)"
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture)",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA)"
      },
      "description": {
-      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, 2018 and 2022 (USDA Census of Agriculture). 209 records and 15 fields.",
-      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, 2018 y 2022 (Censo de Agricultura del USDA). 209 registros y 15 campos."
+      "en": "Crops by agricultural region: farms, cuerdas and harvest of 34 crops, with vegetables, nursery crops and grasses, 2018 and 2022 (USDA Census of Agriculture). 393 records and 15 fields.",
+      "es": "Cultivos por región agrícola: fincas, cuerdas y cosecha de 34 cultivos, con hortalizas, cultivos de vivero y yerbas, 2018 y 2022 (Censo de Agricultura del USDA). 393 registros y 15 campos."
      },
      "keyword": {
       "en": [
@@ -327,8 +327,8 @@
       ]
      },
      "issued": "2026-12-17",
-     "modified": "2026-12-17",
-     "version": "1",
+     "modified": "2026-12-28",
+     "version": "2",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -340,7 +340,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/ag_regions.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 22087,
+       "byteSize": 44921,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -1176,11 +1176,11 @@
      "identifier": "broadband_series",
      "title": {
       "en": "Fixed broadband by municipio, June 2023-2026: locations, the shares served, underserved and unserved (NTIA BEAD tiers), and fiber (FCC Broadband Data Collection)",
-      "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones servidas, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
+      "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones con servicio, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection)"
      },
      "description": {
       "en": "Fixed broadband by municipio, June 2023-2026: locations, the shares served, underserved and unserved (NTIA BEAD tiers), and fiber (FCC Broadband Data Collection). 316 records and 6 fields.",
-      "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones servidas, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection). 316 registros y 6 campos."
+      "es": "Banda ancha fija por municipio, junio de 2023 a 2026: ubicaciones, proporciones con servicio, subatendidas y sin servicio (niveles BEAD de la NTIA) y fibra (FCC, Broadband Data Collection). 316 registros y 6 campos."
      },
      "keyword": {
       "en": [
@@ -1571,11 +1571,11 @@
      "identifier": "climb_series",
      "title": {
       "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP)",
-      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP)"
+      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo permitido para una rampa (USGS 3DEP)"
      },
      "description": {
       "en": "Climb on the walk to a transit stop by municipio: round-trip climb and walks with a stretch steeper than a ramp may be (USGS 3DEP). 40 records and 3 fields.",
-      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo que puede ser una rampa (USGS 3DEP). 40 registros y 3 campos."
+      "es": "Subida en el camino a una parada de transporte por municipio: subida de ida y vuelta y caminos con un tramo más empinado de lo permitido para una rampa (USGS 3DEP). 40 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -1939,11 +1939,11 @@
      "identifier": "conditions_barrio",
      "title": {
       "en": "Local conditions by barrio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS, estimated), street intersections and drive time to a general hospital, 901 barrios",
-      "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en auto a un hospital general, 901 barrios"
+      "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en carro a un hospital general, 901 barrios"
      },
      "description": {
       "en": "Local conditions by barrio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS, estimated), street intersections and drive time to a general hospital, 901 barrios. 2,698 records and 14 fields.",
-      "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en auto a un hospital general, 901 barrios. 2,698 registros y 14 campos."
+      "es": "Condiciones locales por barrio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS, estimados), intersecciones de calles y tiempo en carro a un hospital general, 901 barrios. 2,698 registros y 14 campos."
      },
      "keyword": {
       "en": [
@@ -1994,11 +1994,11 @@
      "identifier": "conditions_series",
      "title": {
       "en": "Local conditions by municipio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS), street intersections and drive time to a general hospital",
-      "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en auto a un hospital general"
+      "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en carro a un hospital general"
      },
      "description": {
       "en": "Local conditions by municipio: EPA-regulated sites, impaired waters, non-attainment areas, severe housing problems (HUD CHAS), street intersections and drive time to a general hospital. 237 records and 14 fields.",
-      "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en auto a un hospital general. 237 registros y 14 campos."
+      "es": "Condiciones locales por municipio: instalaciones reguladas por la EPA, aguas deterioradas, zonas de incumplimiento, problemas graves de vivienda (HUD CHAS), intersecciones de calles y tiempo en carro a un hospital general. 237 registros y 14 campos."
      },
      "keyword": {
       "en": [
@@ -2581,8 +2581,8 @@
       ]
      },
      "issued": "2026-11-16",
-     "modified": "2026-12-22",
-     "version": "6",
+     "modified": "2026-12-29",
+     "version": "7",
      "accrualPeriodicity": "http://purl.org/cld/freq/weekly",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -2898,11 +2898,11 @@
      "identifier": "electricity_bill",
      "title": {
       "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil",
-      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada período desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo"
      },
      "description": {
       "en": "What Puerto Rico pays for electricity: the factors of the bill each period since May 2019, the base rates, average bills by sector since 2015 and the price of oil. 217 records and 29 fields.",
-      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada periodo desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 29 campos."
+      "es": "Lo que Puerto Rico paga por la luz: los factores de la factura en cada período desde mayo de 2019, las tarifas base, las facturas promedio por sector desde 2015 y el precio del petróleo. 217 registros y 29 campos."
      },
      "keyword": {
       "en": [
@@ -3307,8 +3307,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3363,8 +3363,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3385,7 +3385,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_municipio.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 33074,
+       "byteSize": 33076,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3419,8 +3419,8 @@
       ]
      },
      "issued": "2026-10-06",
-     "modified": "2026-12-28",
-     "version": "9",
+     "modified": "2026-12-29",
+     "version": "10",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -3441,7 +3441,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/exposure_tract.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 227608,
+       "byteSize": 227605,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -3761,6 +3761,49 @@
        "downloadURL": "https://observatory.foundationpr.org/data/fire_stations.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
        "byteSize": 19724,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#fires_monthly",
+     "@type": "dcat:Dataset",
+     "identifier": "fires_monthly",
+     "title": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20)",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20)"
+     },
+     "description": {
+      "en": "Vegetation fire detections from satellite by municipio and month, 2019 to 2025 (NASA FIRMS, NOAA-20). 581 records and 4 fields.",
+      "es": "Detecciones de fuegos de vegetación por satélite por municipio y mes, 2019 a 2025 (NASA FIRMS, NOAA-20). 581 registros y 4 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards",
+       "Environment and climate"
+      ],
+      "es": [
+       "Riesgos",
+       "Ambiente y clima"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/annual",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-nasa_firms",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/fires_monthly.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 10027,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -4381,11 +4424,11 @@
      "identifier": "health_conditions",
      "title": {
       "en": "Health conditions of adults in Puerto Rico: the share with each of 15 chronic conditions and risk factors, 2011 to 2025, with the median US state (CDC BRFSS)",
-      "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con el estado mediano de EE. UU. (CDC BRFSS)"
+      "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con la mediana de los estados de EE. UU. (CDC BRFSS)"
      },
      "description": {
       "en": "Health conditions of adults in Puerto Rico: the share with each of 15 chronic conditions and risk factors, 2011 to 2025, with the median US state (CDC BRFSS). 15 records and 16 fields.",
-      "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con el estado mediano de EE. UU. (CDC BRFSS). 15 registros y 16 campos."
+      "es": "Condiciones de salud de los adultos en Puerto Rico: la parte con cada una de 15 condiciones crónicas y factores de riesgo, de 2011 a 2025, con la mediana de los estados de EE. UU. (CDC BRFSS). 15 registros y 16 campos."
      },
      "keyword": {
       "en": [
@@ -5464,11 +5507,11 @@
      "identifier": "landcover_surface_change",
      "title": {
       "en": "Land cover change image: its corners, size, periods and pairs of classes",
-      "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases"
+      "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus períodos y sus pares de clases"
      },
      "description": {
       "en": "Land cover change image: its corners, size, periods and pairs of classes. 1 records and 15 fields.",
-      "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus periodos y sus pares de clases. 1 registros y 15 campos."
+      "es": "Imagen del cambio en la cobertura del suelo: sus esquinas, su tamaño, sus períodos y sus pares de clases. 1 registros y 15 campos."
      },
      "keyword": {
       "en": [
@@ -6044,8 +6087,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-28",
-     "version": "23",
+     "modified": "2026-12-29",
+     "version": "24",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6074,7 +6117,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/municipalities.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 166794,
+       "byteSize": 166795,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6407,8 +6450,8 @@
       "es": "Luz nocturna por mes, de 2012-01 a 2026-09, para los 78 municipios, Puerto Rico y los 901 barrios (NASA Black Marble VNP46A3)"
      },
      "description": {
-      "en": "Night-time light by month, 2012-01 to 2026-09, for the 78 municipios, Puerto Rico and the 901 barrios (NASA Black Marble VNP46A3). 173,460 records and 4 fields.",
-      "es": "Luz nocturna por mes, de 2012-01 a 2026-09, para los 78 municipios, Puerto Rico y los 901 barrios (NASA Black Marble VNP46A3). 173,460 registros y 4 campos."
+      "en": "Night-time light by month, 2012-01 to 2026-09, for the 78 municipios, Puerto Rico and the 901 barrios (NASA Black Marble VNP46A3). 174,440 records and 4 fields.",
+      "es": "Luz nocturna por mes, de 2012-01 a 2026-09, para los 78 municipios, Puerto Rico y los 901 barrios (NASA Black Marble VNP46A3). 174,440 registros y 4 campos."
      },
      "keyword": {
       "en": [
@@ -6421,8 +6464,8 @@
       ]
      },
      "issued": "2026-11-04",
-     "modified": "2026-11-04",
-     "version": "1",
+     "modified": "2026-12-29",
+     "version": "3",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6436,7 +6479,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/nightlights_monthly.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1767541,
+       "byteSize": 1777449,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6464,8 +6507,8 @@
       ]
      },
      "issued": "2026-11-04",
-     "modified": "2026-11-25",
-     "version": "2",
+     "modified": "2026-12-29",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -6484,7 +6527,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/nightlights_series.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 16570,
+       "byteSize": 16571,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -6642,8 +6685,8 @@
       ]
      },
      "issued": "2026-12-20",
-     "modified": "2026-12-28",
-     "version": "2",
+     "modified": "2026-12-29",
+     "version": "3",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
      "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
@@ -6682,8 +6725,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-28",
-     "version": "15",
+     "modified": "2026-12-29",
+     "version": "16",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -6700,7 +6743,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/operators.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 106317,
+       "byteSize": 106319,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7007,8 +7050,8 @@
       ]
      },
      "issued": "2026-12-19",
-     "modified": "2026-12-22",
-     "version": "3",
+     "modified": "2026-12-28",
+     "version": "4",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7082,7 +7125,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/plan_items.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 3838536,
+       "byteSize": 3842118,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7189,8 +7232,8 @@
       ]
      },
      "issued": "2026-10-02",
-     "modified": "2026-12-28",
-     "version": "8",
+     "modified": "2026-12-29",
+     "version": "9",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7206,7 +7249,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/population_blocks.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 1134751,
+       "byteSize": 1134706,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -7820,6 +7863,46 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#relief",
+     "@type": "dcat:Dataset",
+     "identifier": "relief",
+     "title": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP)",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP)"
+     },
+     "description": {
+      "en": "Shape of the bare ground: shaded pictures from the 1-meter lidar elevation model (USGS 3DEP). 7,094 records and 1 fields.",
+      "es": "Forma del terreno sin árboles ni edificios: imágenes sombreadas del modelo de elevación de lidar de 1 metro (USGS 3DEP). 7,094 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/relief.pmtiles",
+       "byteSize": 44364112,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#reservoir_history",
      "@type": "dcat:Dataset",
      "identifier": "reservoir_history",
@@ -7959,8 +8042,8 @@
       "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado)"
      },
      "description": {
-      "en": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate). 59,965 records and 25 fields.",
-      "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado). 59,965 registros y 25 campos."
+      "en": "Road closures: where residents and hospitals join the road network, and the bridges whose closure changes the most (estimate). 59,963 records and 25 fields.",
+      "es": "Cierre de carreteras: dónde se unen los residentes y los hospitales a la red vial, y los puentes cuyo cierre cambia más (estimado). 59,963 registros y 25 campos."
      },
      "keyword": {
       "en": [
@@ -7975,8 +8058,8 @@
       ]
      },
      "issued": "2026-12-23",
-     "modified": "2026-12-23",
-     "version": "1",
+     "modified": "2026-12-28",
+     "version": "2",
      "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -7992,7 +8075,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/road_closures.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 763701,
+       "byteSize": 763618,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -8041,11 +8124,11 @@
      "identifier": "route_compare",
      "title": {
       "en": "Route analysis: bus routes compared on service, route, peak-hour intersections, connections and residents",
-      "es": "Análisis de ruta: rutas de autobús comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
+      "es": "Análisis de ruta: rutas de guagua comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes"
      },
      "description": {
       "en": "Route analysis: bus routes compared on service, route, peak-hour intersections, connections and residents. 109 records and 33 fields.",
-      "es": "Análisis de ruta: rutas de autobús comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes. 109 registros y 33 campos."
+      "es": "Análisis de ruta: rutas de guagua comparadas por servicio, recorrido, intersecciones en hora pico, conexiones y residentes. 109 registros y 33 campos."
      },
      "keyword": {
       "en": [
@@ -8352,11 +8435,11 @@
      "identifier": "slope_barrio",
      "title": {
       "en": "Slope of the land by barrio: land steeper than 15% and than 30%, and the mean slope, 901 barrios (USGS 3DEP 10 m)",
-      "es": "Pendiente del terreno por barrio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
+      "es": "Pendiente del terreno por barrio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m)"
      },
      "description": {
       "en": "Slope of the land by barrio: land steeper than 15% and than 30%, and the mean slope, 901 barrios (USGS 3DEP 10 m). 901 records and 3 fields.",
-      "es": "Pendiente del terreno por barrio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m). 901 registros y 3 campos."
+      "es": "Pendiente del terreno por barrio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio, 901 barrios (USGS 3DEP 10 m). 901 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -8397,11 +8480,11 @@
      "identifier": "slope_series",
      "title": {
       "en": "Slope of the land by municipio: land steeper than 15% and than 30%, and the mean slope (USGS 3DEP 10 m)",
-      "es": "Pendiente del terreno por municipio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
+      "es": "Pendiente del terreno por municipio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio (USGS 3DEP 10 m)"
      },
      "description": {
       "en": "Slope of the land by municipio: land steeper than 15% and than 30%, and the mean slope (USGS 3DEP 10 m). 79 records and 3 fields.",
-      "es": "Pendiente del terreno por municipio: terreno con más de 15 % y de 30 % de pendiente, y la pendiente promedio (USGS 3DEP 10 m). 79 registros y 3 campos."
+      "es": "Pendiente del terreno por municipio: terreno con más de 15% y de 30% de pendiente, y la pendiente promedio (USGS 3DEP 10 m). 79 registros y 3 campos."
      },
      "keyword": {
       "en": [
@@ -9051,8 +9134,8 @@
       ]
      },
      "issued": "2026-11-17",
-     "modified": "2026-11-17",
-     "version": "3",
+     "modified": "2026-12-29",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "temporal": {
       "@type": "dcterms:PeriodOfTime",
@@ -9920,8 +10003,8 @@
       ]
      },
      "issued": "2026-11-24",
-     "modified": "2026-12-28",
-     "version": "36",
+     "modified": "2026-12-29",
+     "version": "37",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9950,11 +10033,11 @@
      "identifier": "transit_routes",
      "title": {
       "en": "Transit routes, all operators",
-      "es": "Rutas de transporte público, todos los operadores"
+      "es": "Rutas de transporte colectivo, todos los operadores"
      },
      "description": {
       "en": "Transit routes, all operators. 205 records and 17 fields.",
-      "es": "Rutas de transporte público, todos los operadores. 205 registros y 17 campos."
+      "es": "Rutas de transporte colectivo, todos los operadores. 205 registros y 17 campos."
      },
      "keyword": {
       "en": [
@@ -9965,8 +10048,8 @@
       ]
      },
      "issued": "2026-10-01",
-     "modified": "2026-12-28",
-     "version": "28",
+     "modified": "2026-12-29",
+     "version": "29",
      "accrualPeriodicity": "http://purl.org/cld/freq/daily",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -9982,7 +10065,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/transit_routes.geojson",
        "mediaType": "http://www.iana.org/assignments/media-types/application/geo+json",
-       "byteSize": 809519,
+       "byteSize": 803180,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10068,6 +10151,105 @@
        "downloadURL": "https://observatory.foundationpr.org/data/transport.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
        "byteSize": 1779417,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tree_height_barrio",
+     "@type": "dcat:Dataset",
+     "identifier": "tree_height_barrio",
+     "title": {
+      "en": "Tree height lost with Hurricane María, by barrio, 901 barrios (USGS lidar, 2016-2017 against 2018-2019)",
+      "es": "Altura que perdieron los árboles con el huracán María, por barrio, 901 barrios (lidar del USGS, 2016-2017 contra 2018-2019)"
+     },
+     "description": {
+      "en": "Tree height lost with Hurricane María, by barrio, 901 barrios (USGS lidar, 2016-2017 against 2018-2019). 799 records and 2 fields.",
+      "es": "Altura que perdieron los árboles con el huracán María, por barrio, 901 barrios (lidar del USGS, 2016-2017 contra 2018-2019). 799 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture_buildings",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tree_height_barrio.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 23289,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tree_height_series",
+     "@type": "dcat:Dataset",
+     "identifier": "tree_height_series",
+     "title": {
+      "en": "Tree height lost with Hurricane María, by municipio (USGS lidar, 2016-2017 against 2018-2019)",
+      "es": "Altura que perdieron los árboles con el huracán María, por municipio (lidar del USGS, 2016-2017 contra 2018-2019)"
+     },
+     "description": {
+      "en": "Tree height lost with Hurricane María, by municipio (USGS lidar, 2016-2017 against 2018-2019). 79 records and 2 fields.",
+      "es": "Altura que perdieron los árboles con el huracán María, por municipio (lidar del USGS, 2016-2017 contra 2018-2019). 79 registros y 2 campos."
+     },
+     "keyword": {
+      "en": [
+       "Land and protected areas",
+       "Environment and climate",
+       "Hazards"
+      ],
+      "es": [
+       "Suelo y áreas protegidas",
+       "Ambiente y clima",
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-28",
+     "modified": "2026-12-28",
+     "version": "1",
+     "accrualPeriodicity": "http://purl.org/cld/freq/irregular",
+     "temporal": {
+      "@type": "dcterms:PeriodOfTime",
+      "startDate": "2018",
+      "endDate": "2018"
+     },
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_1m",
+      "https://observatory.foundationpr.org/dictionary.html#src-overture_buildings",
+      "https://observatory.foundationpr.org/dictionary.html#src-census_tiger"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tree_height_series.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 6245,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -10174,11 +10356,11 @@
      "identifier": "treeloss_surface",
      "title": {
       "en": "Tree cover loss image: its corners, size, years and periods",
-      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos"
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus períodos"
      },
      "description": {
       "en": "Tree cover loss image: its corners, size, years and periods. 1 records and 12 fields.",
-      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus periodos. 1 registros y 12 campos."
+      "es": "Imagen de la pérdida de cobertura arbórea: sus esquinas, su tamaño, sus años y sus períodos. 1 registros y 12 campos."
      },
      "keyword": {
       "en": [
@@ -10709,8 +10891,8 @@
       ]
      },
      "issued": "2026-12-02",
-     "modified": "2026-12-23",
-     "version": "4",
+     "modified": "2026-12-28",
+     "version": "5",
      "accrualPeriodicity": "http://purl.org/cld/freq/monthly",
      "landingPage": "https://observatory.foundationpr.org/data-management.html",
      "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
@@ -10723,7 +10905,7 @@
        "@type": "dcat:Distribution",
        "downloadURL": "https://observatory.foundationpr.org/data/visitor_economy.json",
        "mediaType": "http://www.iana.org/assignments/media-types/application/json",
-       "byteSize": 11367,
+       "byteSize": 18886,
        "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
       }
      ]
@@ -14971,6 +15153,22 @@
     "en": "USGS — 3D Elevation Program (3DEP), 1-meter digital elevation model from lidar (Puerto Rico, 2023-2025 flights)"
    },
    "publisherName": "US Geological Survey (USGS), National Geospatial Program",
+   "page": "https://www.usgs.gov/3d-elevation-program",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; USGS asks for credit"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_3dep_lidar",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — 3D Elevation Program (3DEP), lidar of Puerto Rico before and after Hurricane María (2016-2017 and 2018-2019 flights)"
+   },
+   "publisherName": "US Geological Survey (USGS), National Geospatial Program; copy served by Microsoft's Planetary Computer",
    "page": "https://www.usgs.gov/3d-elevation-program",
    "rights": {
     "@type": "dcterms:RightsStatement",

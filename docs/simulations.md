@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. Built 2026-12-23.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month. Built 2026-12-23 and 24.
 
 ## Rules for every simulation
 
@@ -43,7 +43,7 @@ The residents and homes are those of `exposure_municipio.json`. The block drawin
 | `site/js/closures.js` | The same model in the browser. One closure takes about 60 ms. |
 | `site/js/closures_page.js` | The map, the lists, the flood button and the address (`#x=<lng>,<lat>;…&f=1`). |
 
-**How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 73 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
+**How it works.** Roads, blocks and hospitals are those of `cutoff.py`: the OpenStreetMap graph (`roads.bin`) read in both directions, 36,390 blocks on their nearest road, 71 hospitals. The drive is the fastest one at the planning speed of each road class. A closure is one point: the rest of the road stays open up to it. On a divided road the roadway in the other direction, within 45 m, closes too.
 
 **The flood button.** It closes at once the 23,477 stretches of road that `cutoff.py` closes in FEMA's 1% annual chance flood area, by the same rules: expressways and the spans of sound bridges stay open. The file holds the first and the last closed point of each one, because no one can pass either.
 
@@ -52,13 +52,15 @@ The residents and homes are those of `exposure_municipio.json`. The block drawin
 | Residents with no open road to a hospital | 531,988 (16.2%) | 532,031 (16.2%) |
 | of them, on a street that floods | 257,286 | 255,628 |
 | of them, on a dry street | 274,702 | 276,403 |
-| Residents with a drive 5 minutes or more longer | 597,792 | not measured |
+| Residents with a drive 5 minutes or more longer | 601,706 | not measured |
 
 The two agree because they use the same roads and the same rules. On the same census table, `cutoff.py` gives exactly the figures of this model: the small differences come from block points that the Census has moved since November. This shows that the program is right, not that the model matches a real flood. It is a worst case, with the 1% flood everywhere at once.
 
 **Nothing loads until the visitor opens it.** The road graph is 3.4 MB compressed, so it is under "on first use" in the page's budget.
 
-**The bridges.** Of 2,426 bridges, 1,890 were closed one at a time. The other 536 have no road within 60 m, or another road passes within 15 m without meeting theirs (an overpass), so the inventory's point does not say which road they carry. 85 bridges cut someone off and 374 delay someone by 5 minutes or more. Those with the same result as another are listed once. The lists say who depends on a bridge, not how likely it is to close.
+**The hospitals.** They are the places of OpenStreetMap whose name says hospital or medical center. On 2026-12-28 two were taken out that do not serve residents: a veterinary hospital and a prison's medical center (`conditions.NOT_FOR_RESIDENTS`). No one more is cut off without them; the residents with a longer drive in the flood case went from 597,792 to 601,706. The list still has places that look psychiatric or for rehabilitation: which ones should count is a question for the specialist.
+
+**The bridges.** Of 2,426 bridges, 1,890 were closed one at a time. The other 536 have no road within 60 m, or another road passes within 15 m without meeting theirs (an overpass), so the inventory's point does not say which road they carry. 85 bridges cut someone off and 373 delay someone by 5 minutes or more. Those with the same result as another are listed once. The lists say who depends on a bridge, not how likely it is to close.
 
 **The check: four bridges that hurricanes closed.** The news gives the place, not the bridge's number. We matched each one in the inventory by its road, river and position, and three of the four also have a temporary bridge there (numbers that begin with E).
 
@@ -74,6 +76,21 @@ Four cases are few, and the model was too optimistic in one: a road on the map m
 **Still missing (rule 2):** the review of a specialist in roads or emergency management. Until then the page stays in review and says so.
 
 **Rebuild.** `python road_closures.py` after any new `roads.bin`, `flood.geojson`, `bridges.geojson` or `gazetteer.json`. The file holds the hash of its `roads.bin`; a test fails when they differ.
+
+## 3. Satellite fire detections, month by month
+
+**Real records, not a simulation**, and the page says so. A fire spread model was tested in December 2026 on seven mapped fires and was not accurate enough to publish: it overlapped the real burned areas by 35%, and a plain circle by 33%.
+
+| File | What it does |
+|---|---|
+| `fires.py` | Writes `site/data/fires_monthly.json` with `fires_series.json`; `--months` writes it alone, without a key. The detections of the complete years (2019 to 2025) by month and municipio. |
+| `site/js/fires_page.js` | The map, the month control, the year menu, the chart and the table. The address keeps the month and the year (`#fm=<1-12>&fy=<year>`). |
+
+The data and the municipio outlines load when the section comes near. The map colors whole municipios and never draws a point, because a 375 m pixel can hold a house (`docs/fires.md`). The color classes are the same for all the years together and for one year, so a single year looks lighter.
+
+**The check.** The twelve months add up to the yearly count of `fires_series.json` in each of the 78 municipios and seven years (`tests/test_fires.py`).
+
+**Refresh.** The refresh unit `fires` rebuilds both files. A new year enters when NASA publishes its complete file.
 
 ## Adding a simulation
 

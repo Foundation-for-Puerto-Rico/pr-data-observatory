@@ -4530,7 +4530,7 @@
   "credit": "Source: USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico Island and Regional Data, Table 88",
   "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios; and the first block of Tables 44 to 78, one crop each, for Puerto Rico and the eight agricultural regions.",
   "cadence": "The census is taken every five years; the 2022 volume was issued in July 2024. The observatory keeps the 2022 figures until the next census is published.",
-  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json). Farms, cuerdas and harvest of 34 crops for Puerto Rico and its eight agricultural regions, 2018 and 2022 (ag_regions.json).",
+  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json). Farms, cuerdas and harvest of 34 crops, and of vegetables, nursery crops and grasses, for Puerto Rico and its eight agricultural regions, 2018 and 2022 (ag_regions.json).",
   "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Crop acreage and production are published by agricultural region, not by municipio; the observatory keeps them by region (ag_regions.json) and never divides them among municipios.",
   "verified": {
    "date": "2026-11-25",
@@ -7903,6 +7903,40 @@
    "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
   }
  },
+ "usgs_3dep_lidar": {
+  "id": "usgs_3dep_lidar",
+  "kind": "data",
+  "name": "USGS — 3D Elevation Program (3DEP), lidar of Puerto Rico before and after Hurricane María (2016-2017 and 2018-2019 flights)",
+  "publisher": "US Geological Survey (USGS), National Geospatial Program; copy served by Microsoft's Planetary Computer",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "more_links": [
+   {
+    "label": "Planetary Computer: surface heights from 3DEP lidar (2 m)",
+    "url": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-dsm"
+   },
+   {
+    "label": "Planetary Computer: 3DEP lidar points",
+    "url": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-copc"
+   },
+   {
+    "label": "USGS: list of lidar projects with their flight dates (WESM)",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/WESM.csv"
+   }
+  ],
+  "licence": "US Government work, public domain; USGS asks for credit",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: USGS 3D Elevation Program lidar, projects PR_PuertoRico_2015 and PR_PuertoRico_VirginIslands_2018_D18, courtesy of the U.S. Geological Survey; processed by Microsoft Planetary Computer",
+  "access": "tree_height.py reads the surface heights (2 m cells) of both projects and the laser points of 640 random places from Planetary Computer's public files, which need no account. The site never calls either.",
+  "cadence": "Two finished collections: flown 26 January 2016 to 16 March 2017, and 17 April 2018 to 19 April 2019 (USGS's project list). They do not change.",
+  "used_for": "The tree height lost with Hurricane María, by barrio and municipio (tree_height_series.json, tree_height_barrio.json).",
+  "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
+  "verified": {
+   "date": "2026-12-28",
+   "status": "verified"
+  },
+  "authority": "authoritative"
+ },
  "usgs_3dep_1m": {
   "id": "usgs_3dep_1m",
   "kind": "data",
@@ -7923,9 +7957,9 @@
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
   "credit": "Source: USGS 3D Elevation Program, 1-meter DEM, project PR_PuertoRicoUSVI_D24, courtesy of the U.S. Geological Survey",
-  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. The site never calls USGS. No image of heights is published.",
-  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots are rebuilt by hand if USGS publishes a newer one.",
-  "used_for": "The layer Low spots where rain can pool of the 2D map (low_spots.geojson).",
+  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. relief.py reads the same tiles in cells of 4 m for the shaded pictures. The site never calls USGS. The pictures hold shades, not heights; anyone can read the heights with base_data.py (docs/base-data.md).",
+  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots and the shaded pictures are rebuilt by hand if USGS publishes a newer one.",
+  "used_for": "Two layers of the 2D map: Low spots where rain can pool (low_spots.geojson) and Shape of the ground (relief.pmtiles). Also the ground under the trees in the tree height lost with Hurricane María (tree_height_series.json, tree_height_barrio.json).",
   "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
   "verified": {
    "date": "2026-12-23",

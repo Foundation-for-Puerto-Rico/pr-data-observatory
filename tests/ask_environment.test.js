@@ -1,6 +1,23 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert/strict');
 const R = require('./ask_runtime');
+const fs = require('node:fs');
+const path = require('node:path');
+const chat = fs.readFileSync(path.join(R.ROOT, 'site/js/chat.js'), 'utf8');
+for (const view of ['2d', '3d']) test(view + ' changes the selected heat image on consecutive requests', async () => {
+  const env = R.env({ view, lang: 'es', chatSrc: chat + `
+    let surfTime = 'day';
+    function surfPaint() { CH.lastPaint = surfTime; }
+    CH.selectedTime = () => surfTime;
+  ` });
+  const night = await env.answer('Mapa de calor nocturno');
+  assert.equal(night.error, null);
+  assert.equal(env.chat.CH.selectedTime(), 'night');
+  const morning = await env.answer('Morning heat map', { keepState: true });
+  assert.equal(morning.error, null);
+  assert.equal(env.chat.CH.selectedTime(), 'day');
+  assert.equal(env.chat.CH.lastPaint, 'day');
+});
 for (const lang of ['es', 'en']) {
   const es = lang === 'es';
   test(lang + ' satellite and water questions use available layers', async () => {

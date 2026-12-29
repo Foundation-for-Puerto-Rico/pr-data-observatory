@@ -1,7 +1,7 @@
 {
  "housing.population": {
   "name": "Población residente",
-  "how_to_read": "Es un nivel: dice cuántas personas viven en un lugar, no qué tan rápido cambia el lugar. Para ver el cambio, compare 2010 con 2020 (dos valores basados en el censo), o compare años dentro de una misma base (2011-2019, o 2020-2025). No lea la diferencia entre 2019 y 2020 como un año de crecimiento. En housing_series.json, cada año también lleva una etiqueta 'basis' que indica cuál de estos es (se listan en Códigos).",
+  "how_to_read": "Es una cifra de un momento dado: dice cuántas personas viven en un lugar, no qué tan rápido cambia el lugar. Para ver el cambio, compare 2010 con 2020 (dos valores basados en el censo), o compare años dentro de una misma base (2011-2019, o 2020-2025). No lea la diferencia entre 2019 y 2020 como un año de crecimiento. En housing_series.json, cada año también lleva una etiqueta 'basis' que indica cuál de estos es (se listan en Códigos).",
   "_en": {
    "name": "9510f9e2",
    "how_to_read": "b00c2587"
@@ -9,7 +9,7 @@
  },
  "housing.pop_change_since_2010_pct": {
   "name": "Cambio de población desde el censo de 2010",
-  "how_to_read": "En el corte de datos 2026-10, el cambio para toda la isla es -11.81% en 2020 y -14.52% en 2025. En 2025, solo uno de los 78 municipios, Rincón (+2.51%), tiene más personas que en 2010; en 2020, ninguno las tenía. Las mayores pérdidas en 2025 son las de Guánica (-39.05%) y Maricao (-30.91%). La página Vivienda colorea el mapa en torno a cero. La etiqueta 'basis' de cada año en housing_series.json es una de las que se listan en Códigos en housing.population.",
+  "how_to_read": "En el corte de datos 2026-10, el cambio para toda la isla es -11.81% en 2020 y -14.52% en 2025. En 2025, solo uno de los 78 municipios, Rincón (+2.51%), tiene más personas que en 2010; en 2020, ninguno las tenía. Las mayores pérdidas en 2025 son las de Guánica (-39.05%) y Maricao (-30.91%). La página Vivienda colorea el mapa tomando el cero como punto medio. La etiqueta 'basis' de cada año en housing_series.json es una de las que se listan en Códigos en housing.population.",
   "_en": {
    "name": "2ee692f9",
    "how_to_read": "61c500be"

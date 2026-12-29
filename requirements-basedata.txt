@@ -1,0 +1,8 @@
+# What base_data.py and relief.py need, run by hand; no scheduled job uses them (docs/base-data.md, docs/relief.md).
+rasterio>=1.4,<2
+numpy>=2,<3
+shapely>=2.1,<3
+pyproj>=3.7,<4
+requests>=2.32
+pmtiles>=3.4,<4   # only relief.py
+pillow>=11        # only relief.py: writes the pictures (WebP)
