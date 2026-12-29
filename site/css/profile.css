@@ -51,7 +51,10 @@ table.pf-vs wbr, .pf-brief-tbl wbr { display: none; }
 .stack table.pf-vs wbr { display: inline; }
 table.pf-vs .pf-dif { font-weight: 600; }
 table.pf-vs .pf-spark { height: 32px; }
-body:not(.pf-two) #pBrief { display: none; }
+body:not(.pf-two) #pBrief, body:not(.pf-two) #pTop, #pTop[hidden] { display: none; }
+.pf-top { margin-bottom: 20px; }
+.pf-top .pf-dif { font-weight: 600; }
+.pf-top .pf-dif small { font-weight: 400; white-space: nowrap; }
 /* The brief of two places (js/profile_brief.js): only the brief is seen, and only the brief is printed */
 .pf-briefing .prof, .pf-brief[hidden] { display: none; }
 .pf-brief { max-width: 900px; margin: 0 auto; padding: calc(var(--topbar-height, 56px) + 20px) 20px 90px; font-size: 14px; line-height: 1.5; color: var(--color-text); }
