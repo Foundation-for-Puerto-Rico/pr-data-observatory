@@ -78,7 +78,6 @@
   }
 
   // Load the menu and footer after first paint.
-  const ITEMS_V = 42, MORE_V = 2;   // ?v= of js/knowledge_items.js (as on knowledge.html) and of js/core/knowledge_more.js
   const DOMAINS = TOPICS, REVIEWERS = REVIEWER_NAMES;
   const top = (a) => String(a.domain || '').split('.')[0];
   const named = (o, l) => (o && (o[l] || o.en)) || '';
@@ -112,7 +111,7 @@
       if (render.waiting) { if (then) render.waiting.push(then); return; }
       render.waiting = then ? [then] : [];
       const add = (src, done) => { const el = doc.createElement('script'); el.src = src; el.onload = done; doc.body.appendChild(el); };
-      add('js/knowledge_items.js?v=' + ITEMS_V, () => add('js/core/knowledge_more.js?v=' + MORE_V, () => render.waiting.forEach(f => f())));
+      add('js/knowledge_items.js?v=42', () => add('js/core/knowledge_more.js?v=2', () => render.waiting.forEach(f => f())));
     };
     if (a && doc.createElement && !render.wired) {
       if (doc.readyState === 'complete') setTimeout(() => more(), 0); else root.addEventListener('load', () => more(), { once: true });

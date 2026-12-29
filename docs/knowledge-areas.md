@@ -46,7 +46,7 @@ The API: `AREAS`, `STATUSES`, `visible()`, `find(id)`, `marked(area)` (whether i
 
 ## Adding an area
 
-1. Add one item to `knowledge_src/items.json` and run `python knowledge.py`. Raise the `?v=` of `core/knowledge.js` on every area page and of `knowledge_items.js` on `knowledge.html`.
+1. Add one item to `knowledge_src/items.json` and run `python knowledge.py`.
 2. Make its page in the same family as `housing.html` (`twin.css`, `housing.css`, the same top bar with the Knowledge Area button marked `aria-current="page"`), with the tab group above and its `data-ka`.
 3. Add the new icon to the `icon_names` of every area page (the Material Symbols font only has the icons it lists). A test checks this.
 4. Add the page to `i18n_src/pages.json` (its scopes, including `knowledge`, with `core/knowledge.js` among its scripts), to `dictionary_src/routes.json` (its budget) and to `tests/browser/throttle.js`. Add it to the pages that `dictionary.py --links` accepts if a dictionary entry links to it.
@@ -83,7 +83,7 @@ When an area's content is approved but its owner wants to keep a visible marker 
 - the page keeps `<meta name="robots" content="noindex, nofollow">` while the marker is on;
 - the placeholder checks and the ban on program terms in `tests/knowledge.test.js` do not apply to it (it is published).
 
-To take the marker off later: delete `review: true` in `core/knowledge.js` (raise its `?v=` on every area page), remove the page's notice box (keep it when the area has `ai: true`: the notice then shows only the AI sentence) and its `noindex` line, and update the page's tests (`tests/test_wcrp_rvi.py` checks the marker, the notice and `noindex` for WCRP).
+To take the marker off later: delete `review: true` in `core/knowledge.js`, remove the page's notice box (keep it when the area has `ai: true`: the notice then shows only the AI sentence) and its `noindex` line, and update the page's tests (`tests/test_wcrp_rvi.py` checks the marker, the notice and `noindex` for WCRP).
 
 WCRP is the first area published this way (2026-10-19, decision 51, branch `wcrp-publish`): it followed the steps below, with `review: true` added in step 2.
 
