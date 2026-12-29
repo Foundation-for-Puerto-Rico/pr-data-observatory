@@ -1703,6 +1703,14 @@ Object.assign(Handlers, {
         html = chP(B(esc(name) + ' (' + wet.year + ')') + ' &middot; ' +
           [wet, mang].map((r, j) => label[j] + ' ' + r.values[i].toFixed(2) + ' km\u00b2').join(' &middot; ')) + html;
       }
+      const land = api.meta('ch_land_km2') && chVec('ch_land_km2');
+      const species = api.meta('ch_species') && chVec('ch_species');
+      if (land && species && land.year === species.year && [land, species].every(r => Number.isFinite(r.values[i]))) {
+        const area = land.values[i].toFixed(2), count = species.values[i];
+        html = chP(B(esc(name) + ' · USFWS (' + land.year + ')') + ' · ' + esc(es
+          ? `Hábitat crítico terrestre designado, ${area} km². Especies amenazadas o en peligro con al menos una hectárea designada en el área, ${count}. La designación no confirma presencia actual.`
+          : `Designated critical habitat on land covers ${area} km². Threatened or endangered species with at least one hectare designated in this area, ${count}. Designation does not confirm current presence.`)) + html;
+      }
     }
     if (forest && st.years.length) html = chP(B(st.years.join(' / '))) + html;
     const on = chLayersOn(rel), place = st.zoom || st.places[0];   // the nearest layers, on; the place asked about, in view

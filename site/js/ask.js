@@ -263,7 +263,7 @@
     ['biodiversity', 'biodiversidad|diversidad biologica|riqueza de especies|flora y fauna|especies amenazadas', 'biodiversity|biological diversity|species richness|flora and fauna|threatened species', '', '', { missing: {
       es: 'el Observatorio no tiene un inventario de especies para medir la biodiversidad. Puede explorar los humedales y manglares del inventario de 1983 y las áreas protegidas como contexto. Estas capas no indican qué especies viven allí',
       en: 'the Observatory lacks a species inventory to measure biodiversity. Explore wetlands and mangroves from the 1983 inventory and protected areas for context. These layers do not identify which species live there'
-    }, related: 'lyProt', near: 'wetland_km2|mangrove_km2|wetland_pct' }],
+    }, related: 'lyHabitat|lyProt', near: 'wetland_km2|mangrove_km2|wetland_pct' }],
     ['forestCover', 'cobertura forestal|cubierta forestal|cobertura de bosque*|perdida de bosque*|deforestacion|superficie forestal', 'forest cover|forest loss|deforestation|forest area|loss of forest*', '', '', { missing: {
       es: 'falta una serie comparable de cobertura forestal. Hay datos de cobertura arbórea de 2017 a 2024 que incluyen huertos y plantaciones. No permiten calcular la pérdida de bosque hasta 2025',
       en: 'a comparable forest cover series is unavailable. Tree cover for 2017–2024 includes orchards and plantations. It cannot establish forest loss through 2025'

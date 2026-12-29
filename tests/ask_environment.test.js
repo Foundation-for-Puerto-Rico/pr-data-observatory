@@ -26,6 +26,9 @@ for (const lang of ['es', 'en']) {
     assert.match(o.text, /1983.*488\.27.*94\.99/);
     assert.match(o.text, es ? /inventario de especies/ : /species inventory/);
     assert.ok(o.layers.includes('lyProt'));
+    assert.ok(o.layers.includes('lyHabitat'));
+    assert.match(o.text, /USFWS.*536\.75.*12/);
+    assert.match(o.text, es ? /presencia actual/ : /current presence/);
     const keys = ['wetland_km2', 'mangrove_km2', 'wetland_pct'];
     assert.equal(o.follow.length, keys.length);
     for (const [i, q] of o.follow.entries()) assert.ok((await env.answer(q)).data.includes(keys[i]), q);
