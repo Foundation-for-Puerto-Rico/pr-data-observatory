@@ -15,7 +15,7 @@ const AGG = require(path.join(ROOT, 'site', 'js', 'profile_region.js')).agg, C =
 const X = Core.engine.create(), muni = data('municipalities.json'), docs = {};
 for (const f of Core.datasets.FILES) docs[f.name] = data(f.file);
 Core.datasets.apply(X, docs, muni, +data('meta.json').generated_at.slice(0, 4));
-const REG = data('geo/regions.json').regions, DIS = data('geo/districts.json').districts, reg = (id) => REG.find(r => r.id === id) || DIS.find(d => d.id === id);
+const REG = data('geo/regions.json').regions, DIS = data('geo/districts.json').districts, reg = (id) => REG.find(r => r.id === id) || DIS.find(d => d.id === id) || { id, kind: 'muni', ids: [id] };
 const field = (i, f) => { const m = muni[X.geo.names[i]]; return m && m[f] != null ? m[f] : null; };
 const popOf = (y) => ({ pop: X.calc({ key: 'population', norm: 'value' }, X.resolve('population', y).y), field });
 function pair(a, b, year = null) {
@@ -82,6 +82,8 @@ test('the comparison is loaded on first use, with its Spanish, and stays in the 
   assert.ok(!html.includes('profile_compare.js') && html.includes('id="pVs"'));
   assert.match(js, /I18N\.load\('regioncompare'\)[\s\S]{0,120}core\/mapby\.js\?v=\d+[\s\S]{0,40}profile_compare\.js\?v=\d+/);
   assert.match(js, /searchParams\.set\('vs', P\.vs\.id\)/);
+  const es = JSON.parse(read('i18n_src/es/regioncompare.json')), own = read('site/js/profile_compare.js');
+  for (const k of own.matchAll(/\bTn\(\w+, '([^']+)'/g)) if (k[1] in es) assert.ok(Array.isArray(es[k[1]]) && es[k[1]].length === 2, 'one and other in Spanish: ' + k[1]);
   const mv = (f) => read(f).match(/core\/mapby\.js\?v=(\d+)/)[1]; assert.strictEqual(mv('site/js/profile.js'), mv('site/js/economy.js'), 'one version of core/mapby.js');
 });
 
@@ -100,4 +102,21 @@ test('where they differ most: the difference over the standard deviation of the 
     for (const d of new Set(t.map(x => x.r.dom))) assert.ok(t.filter(x => x.r.dom === d).length <= 2, d);
     assert.deepStrictEqual(C.top(X, rows.slice().reverse()).map(x => x.z), t.map(x => x.z), 'the order of the datasets does not matter');
   }
+});
+
+test('a municipio beside a region: its own published figures, with their margins and no mark, and the figure a shaded map shows', () => {
+  const g = X.geo.ids[X.placeIndex('Aguada')], i = X.geo.ids.indexOf(g), A = C.place(X, { id: g, kind: 'muni', ids: [g] }); assert.strictEqual(A.one, i);
+  for (const id of ['reg-sol-norte', 'reg-capital']) {
+    const p = pair(g, id), rows = X.list().map(v => p.row(v.key)).filter(Boolean), inside = id === 'reg-sol-norte'; assert.ok(rows.length > 400);
+    for (const r of rows) {
+      const own = X.calc(r.L0, r.y)[i]; if (own == null) { assert.strictEqual(r.r[0], null, r.v.key); continue; }
+      assert.deepStrictEqual([r.r[0].value, r.r[0].how], [own, 'one'], r.v.key);
+      const fair = (X.calc(r.L, r.y) || [])[i]; assert.strictEqual(r.c[0], fair == null || !isFinite(fair) ? null : fair, r.v.key);
+      if (inside) assert.strictEqual(r.m, null, r.v.key + ': the municipio is in the region, so no margin for the difference');
+    }
+    if (!inside) assert.ok(rows.some(r => r.m != null));
+    rows.forEach(r => { r.dom = String(r.v.group).split(' · ')[0]; });
+    const t = C.top(X, rows); assert.ok(t.length >= 5); t.forEach(({ r }) => { if (r.v.type === 'count') assert.ok(r.r[0].value >= C.FEW, r.v.key); });
+  }
+  const js = read('site/js/profile.js'); assert.match(js, /ProfCompare\.render\(firstPlace\(\), P\.vs/); assert.match(js, /ProfCompare\.csv\(firstPlace\(\), P\.vs/);
 });

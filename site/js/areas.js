@@ -5,6 +5,7 @@
    value, the figures are medians of the areas and counts of areas, and the panel says so.
 
      list()       the area layers that are on and loaded: [{ key: 'ar_businesses', k, label, area: true }]
+     table(k)     the rows of one of them for the workbench's Places tab (js/points.js bench), with every measure of the layer, and those of its CSV
      insights(x)  the Insights of one of them, with the region and "only what the map shows" filters of js/ws_map.js
 
    js/ws_map.js loads it after js/points.js (whose bars and filter line it uses), with the same Spanish. */
@@ -58,8 +59,9 @@
 
   // ── The measure ──────────────────────────────────────────────────────────────
   /** The measure the layer is shaded by: { prop, title, colors, labels, num: whether its values are numbers and not kinds, write(v) }. */
-  function measure(k) {
-    const a = Core.facilities.areaSpec(k), title = a.title || Facilities.LAYERS[k].label, one = a.labels ? a.labels[1] || '' : '%';
+  const measure = (k) => measureOf(k, Core.facilities.areaSpec(k));
+  function measureOf(k, a) {
+    const title = a.title || Facilities.LAYERS[k].label, one = a.labels ? a.labels[1] || '' : '%';
     if (k === 'subbarrios') return { prop: 'd', title: a.title, num: true, write: (v) => fmt(v) };   // its file holds the class (c) and the residents per km² (d)
     const unit = /%/.test(one) ? '%' : /°C/.test(one) ? ' °C' : '', kinds = ['oz', 'qct', 'nmtctracts'].includes(k);
     return { prop: a.prop, title, num: !kinds, write: (v) => (a.fmt === 'usd' ? '$' + fmt(v) : a.fmt === 'year' ? String(Math.round(v)) : fmt(v, a.d != null ? a.d : Number.isInteger(v) ? 0 : 1) + unit) };
@@ -79,6 +81,25 @@
     const so = feats.filter(f => typeof f.properties[prop] === 'number').sort((a, b) => b.properties[prop] - a.properties[prop]);
     const end = (xs) => { const v = xs.length ? xs[0].properties[prop] : null, n = xs.filter(f => f.properties[prop] === v).length; return n > TIES ? { v, n } : { rows: xs.slice(0, TOP) }; };
     return so.length <= TOP * 2 ? { high: { rows: so }, low: null } : { high: end(so), low: end(so.slice().reverse()) };
+  }
+
+  // ── The table of the workbench ───────────────────────────────────────────────
+  const every = (k) => { const a = Facilities.LAYERS[k].area; return a.measures ? a.measures.map(m => measureOf(k, m)) : [measure(k)]; };
+  const oneMuni = (k) => UNIT[k] === 'muni';   // the area is the municipio: no second column for it
+  /** The column of the measure the map shows now (0, the name, when the layer has kinds). */
+  const shown = (k) => { const M = measure(k); return M.num ? (oneMuni(k) ? 1 : 2) + every(k).findIndex(m => m.prop === M.prop) : 0; };
+  /** What a value needs beside it: a survey estimate with a wide margin (<measure>_u), or a value its source withholds (<measure>_s). */
+  const caution = (p, prop) => (p[prop + '_u'] ? T('less reliable') : p[prop + '_s'] ? T('fewer than 10 homes; not shown') : '');
+  /** { head, how, rows: [{ f, v, say }], csv: { head, row(r) } }: a row per area with its values as numbers, and in `say` the cautions of its cells. The CSV adds the code, the margins of error and the center. */
+  function table(k) {
+    const d = Facilities.doc(k), munis = S.muniFc.features, Ms = every(k), a = Core.facilities.areaSpec(k), one = oneMuni(k), n = one ? 1 : 2, has = (x) => d.features.some(f => f.properties[x] != null);
+    const extra = Ms.map(M => ({ m: has(M.prop + '_m'), c: has(M.prop + '_u') || has(M.prop + '_s') }));
+    const titles = Ms.map(M => T(M.title)), base = one ? [T('Municipality')] : [T('Name'), T('Municipality')];
+    const rows = d.features.map(f => { const p = f.properties, m = homeOf(f, munis), say = [];
+      return { f, say, v: [nameOf(k, p, m), ...(one ? [] : [m || null]), ...Ms.map((M, i) => { const x = p[M.prop]; say[n + i] = caution(p, M.prop); return x == null ? null : M.num ? x : T((a.labels || [])[Core.facilities.areaClass(k, x)] || ''); })] }; });
+    return { head: [...base, ...titles], how: [...base.map(() => null), ...Ms.map(M => (M.num ? M.write : null))], rows, csv: {
+      head: [T('Code'), ...base, ...titles.flatMap((t, i) => [t, ...(extra[i].m ? [T('{what}: margin of error', { what: t })] : []), ...(extra[i].c ? [T('{what}: caution', { what: t })] : [])]), T('Latitude'), T('Longitude')],
+      row: ({ f, v, say }) => { const p = f.properties, [lng, lat] = middle(f); return [UNIT[k] === HEX ? p.id || p.h : UNIT[k] === 'zip' ? p.z : p.g, ...v.slice(0, n), ...Ms.flatMap((M, i) => [v[n + i], ...(extra[i].m ? [p[M.prop + '_m']] : []), ...(extra[i].c ? [say[n + i]] : [])]), +lat.toFixed(5), +lng.toFixed(5)]; } } };
   }
 
   /** x: what js/ws_map.js lends: { k, W, bar, body, card, regionOf, options, again, fold, areaNote } */
@@ -109,12 +130,13 @@
     const regs = [...by].map(([r, fs]) => ({ r, v: M.num ? quantile(sorted(fs, M.prop), .5) : fs.length })).filter(o => o.v != null).sort((p, q) => p.r.localeCompare(q.r)), mx = Math.max(...regs.map(o => Math.abs(o.v))) || 1;
     if (regs.length) out.push(card('region', T('By tourism region'), `<div class="ws-bars">${regs.map(({ r, v }) => `<button type="button" class="ws-bar${R.size && !R.has(r) ? ' off' : ''}${R.has(r) ? ' on' : ''}" data-region="${esc(r)}" aria-pressed="${R.has(r)}"><span class="bl"><b>${esc(r)}</b><em>${esc(M.num ? w(v) : fmt(v))}</em></span><span class="tr"><i style="width:${Math.max(2, Math.abs(v) / mx * 100).toFixed(1)}%"></i></span></button>`).join('')}</div>`,
       (M.num ? T('The median of the areas of each region.') : T('How many areas each region has.')) + ' ' + T('Click a region to filter.')));
-    body.innerHTML = `<div class="ws-about"><b>${esc(T(L.label))}</b><span>${esc(T(M.title))}</span><button type="button" class="linklike" data-help="fac_${esc(k)}">${icon('info')}${esc(T('What it means, source and cautions'))}</button></div>` + out.join('');
-    PointsView.wireBar(x);
+    body.innerHTML = `<div class="ws-about"><b>${esc(T(L.label))}</b><span>${esc(T(M.title))}</span><button type="button" class="linklike" data-help="fac_${esc(k)}">${icon('info')}${esc(T('What it means, source and cautions'))}</button><button type="button" class="linklike" id="arTable">${icon('table_view')}${esc(T('See the table of areas'))}</button></div>` + out.join('');
+    PointsView.follow(k); PointsView.wireBar(x);
+    document.getElementById('arTable').onclick = () => PointsView.show(k);
     body.querySelectorAll('[data-region]').forEach(e => { e.onclick = () => { const r = e.dataset.region; R.has(r) ? R.delete(r) : R.add(r); x.again(); }; });
     body.querySelectorAll('[data-wfold]').forEach(e => { e.onclick = () => x.fold(e.dataset.wfold); });
     body.querySelectorAll('[data-ar]').forEach(e => { e.onclick = () => Facilities.open(k, x.at[+e.dataset.ar]); });
   }
 
-  window.AreasView = { list, insights, _test: { isArea, middle, homeOf, nameOf, measure, quantile, sorted, classes, ends, count } };
+  window.AreasView = { list, insights, table, shown, count, _test: { isArea, middle, homeOf, nameOf, measure, quantile, sorted, classes, ends, count } };
 })();
