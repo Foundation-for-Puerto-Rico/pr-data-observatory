@@ -127,5 +127,67 @@
     }
    ]
   }
+ },
+ {
+  "id": "hazards.fire_months",
+  "name": "Satellite fire detections by month (Simulations page)",
+  "ask": {
+   "en": [
+    "fire season",
+    "fires by month",
+    "fire animation"
+   ],
+   "es": [
+    "temporada de fuegos",
+    "fuegos por mes",
+    "animación de fuegos"
+   ]
+  },
+  "domain": "hazards",
+  "domains": [
+   "hazards",
+   "environment"
+  ],
+  "group": "Fires by month (NASA FIRMS)",
+  "kind": "layer",
+  "plain": "How many times a satellite saw the heat of a fire in each municipio in each month from 2019 to 2025. The Simulations page plays them from January to December.",
+  "definition": "The satellite fire detections of fires.fire_n, counted by month: pixels of 375 m where VIIRS on NOAA-20 saw heat and that NASA FIRMS tags as presumed vegetation fires, with nominal or high confidence. Each belongs to the municipio that holds its center.",
+  "unit": "detections",
+  "value_type": "level",
+  "geography": "78 municipios",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2019,
+   "last": 2025,
+   "frequency": "A year is added when NASA publishes its complete file."
+  },
+  "method": "fires.py counts the yearly files of FIRMS by month and municipio. The twelve months of a year add up to fires.fire_n.",
+  "sources": [
+   "nasa_firms",
+   "census_tiger"
+  ],
+  "source_detail": "NASA FIRMS yearly files for Puerto Rico, VIIRS 375 m on NOAA-20",
+  "how_to_read": "Read it as the season of fires, not as the number of fires. A municipio's color covers all of it, not the place that burned. Months with few detections jump from year to year.",
+  "caveats": [
+   "A detection is a hot pixel, not a fire: a large fire counts several times, and a small one, or one under clouds, may not be seen.",
+   "It says nothing about the area burned or the cause.",
+   "It is a record, not a forecast or a model."
+  ],
+  "see_also": [
+   "fires.fire_n",
+   "fires.fire_per100km2"
+  ],
+  "added": "2026-12-24",
+  "where": {
+   "files": [
+    "fires_monthly.json:*"
+   ],
+   "view": [
+    {
+     "label": "Simulations page",
+     "href": "simulations.html"
+    }
+   ]
+  }
  }
 ]
