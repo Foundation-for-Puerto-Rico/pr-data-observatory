@@ -42,6 +42,7 @@ NASA's Black Marble monthly product, **VNP46A3** collection 2 (https://doi.org/1
 ## How it is kept current
 
 - **Monthly.** `refresh/sources.json` has a unit `nightlights` and a monthly check (`calendar`, rule `month`). The freshness job starts `rebuild.yml` with that unit; the Rebuild step gets `EARTHDATA_TOKEN` and restores the monthly summaries from the Actions cache (about 5 MB), so it downloads only the new months (about 70 MB each) and opens a pull request that a person reviews.
+- **Unfinished months.** NASA sometimes posts a month's file before the month ends (November 2026's was made on November 13; 792 of the 901 barrios had no value and every pixel with a value was flagged poor or gap-filled). The build reads the date in the file's name and leaves such a month out until NASA replaces the file.
 - **By hand.** `.github/workflows/nightlights.yml` runs the build and keeps the three files with the run as an artifact for 30 days. Start it from the Actions tab once it is on main, or by pushing a tag named `nightlights-run-*`. A tag named `nightlights-diag-*` only reports what LAADS answers for one file (`python nightlights.py --diagnose`), without ever printing the token.
 - **The token expires about every 60 days** (this one on 2027-01-02). An expired token stops the rebuild with a clear message and changes nothing. Renew it with step 3 of the setup guide and update the secret.
 

@@ -50,6 +50,13 @@ test('a difference no larger than its margin is marked; one with no margin is no
   assert.strictEqual(B.unclear({ d: 0.1, m: null }), false); assert.strictEqual(B.unclear({ d: null, m: null }), false);
 });
 
+test('where they differ most: the brief shows the first rows of the list of the comparison, drawn by the same code, and names their sources', () => {
+  const js = read('site/js/profile_brief.js'), rows = made('ersv', 'reg-capital').filter(r => !r.off); rows.forEach(r => { r.dom = String(r.v.group).split(' · ')[0]; });
+  const few = C.top(X, rows, B.MOST); assert.strictEqual(few.length, B.MOST);
+  assert.deepStrictEqual(few.map(t => t.r.v.key), C.top(X, rows).slice(0, B.MOST).map(t => t.r.v.key));
+  assert.match(js, /ProfCompare\.topHtml\(X, most, names, ctx\.dname, 'pBriefTopH'\)/); assert.match(js, /id="pBriefSrc">\$\{sources\(used\)\}/);
+});
+
 test('the brief is loaded on first use, prints alone and has its Spanish', () => {
   const js = read('site/js/profile_brief.js'), css = read('site/css/profile.css');
   const page = JSON.parse(read('i18n_src/pages.json')).pages.profile, es = Object.assign({}, ...[...page.scopes, ...page.modules.regioncompare.scopes].filter(n => fs.existsSync(path.join(ROOT, 'i18n_src/es', n + '.json'))).map(n => JSON.parse(read(`i18n_src/es/${n}.json`))));
