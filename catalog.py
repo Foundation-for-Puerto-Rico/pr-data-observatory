@@ -94,7 +94,7 @@ def island_value(spec, muni):
         return sum(field_value(x, r["num"]) or 0 for x in rows) / den * r.get("scale", 1) if den else None
     if "wmean" in spec:
         w = spec["wmean"]
-        pairs = [(x.get(w["field"]), x.get(w["weight"])) for x in rows if x.get(w["field"]) is not None and x.get(w["weight"])]
+        pairs = [(x.get(w["field"]), field_value(x, w["weight"])) for x in rows if x.get(w["field"]) is not None and field_value(x, w["weight"])]
         tot = sum(b for _, b in pairs)
         return sum(a * b for a, b in pairs) / tot if tot else None
     return None

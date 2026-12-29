@@ -70,6 +70,42 @@
    "was": {"en": "A 2021-22 school that the Common Core of Data directory lacks was left out of Puerto Rico's figures as well as the municipios': Puerto Rico 96.2% of 843 schools.", "es": "Una escuela de 2021-22 que falta en el directorio del Common Core of Data quedaba fuera de las cifras de Puerto Rico además de las de los municipios: Puerto Rico 96.2% de 843 escuelas."},
    "now": {"en": "It counts in Puerto Rico's figures, though in no municipio's: 96.1% of 844 schools. Puerto Rico's other school measures do not change at the published precision.", "es": "Cuenta en las cifras de Puerto Rico, aunque en las de ningún municipio: 96.1% de 844 escuelas. Las otras medidas escolares de Puerto Rico no cambian a la precisión publicada."},
    "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/118", "found": {"en": "Found by comparing the published figures with the source's (facts from the source).", "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."}
-  }
+  },
+    {
+      "date": "2026-12-29",
+      "doc": "municipalities.protected_land_pct",
+      "label": { "en": "Specially protected rural land and urban land in the 2015 land use plan: Puerto Rico and regions", "es": "Suelo rústico especialmente protegido y suelo urbano en el plan de uso de terrenos de 2015: Puerto Rico y regiones" },
+      "was": { "en": "The municipios were averaged by their Census land area, not by the land the plan classifies. Puerto Rico showed 63.2% protected on the map (63.8% on the home card) and 14.6% urban.", "es": "Los municipios se promediaban por su superficie terrestre del Censo, no por el terreno que el plan clasifica. Puerto Rico aparecía con 63.2% protegido en el mapa (63.8% en la tarjeta de inicio) y 14.6% urbano." },
+      "now": { "en": "Averaged by the plan's own areas, as the plan's totals give: 63.7% protected and 14.2% urban. The averages of regions and districts change too.", "es": "Se promedian por las superficies del propio plan, como dan sus totales: 63.7% protegido y 14.2% urbano. También cambian los promedios de regiones y distritos." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Electricity bill page: the home energy charge from July 2027", "es": "Página de la factura de luz: el cargo por energía de un hogar desde julio de 2027" },
+      "was": { "en": "The page said the charge falls by about 3.3¢ per kWh, as the introduction of the Energy Bureau's order says.", "es": "La página decía que el cargo baja cerca de 3.3¢ por kWh, como dice la introducción de la orden del Negociado de Energía." },
+      "now": { "en": "It falls from 8.65¢ to 6.28¢, about 2.4¢, in the order's table of adopted rates (Appendix B).", "es": "Baja de 8.65¢ a 6.28¢, cerca de 2.4¢, en la tabla de tarifas adoptadas de la orden (Apéndice B)." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "SSI page: children in Puerto Rico's AABD program", "es": "Página del SSI: los menores en el programa AABD de Puerto Rico" },
+      "was": { "en": "The page said AABD does not cover any children with a disability.", "es": "La página decía que AABD no cubre a ningún menor con una discapacidad." },
+      "now": { "en": "AABD covers children only if they are blind (Puerto Rico Regulation 7653, sections 3.2 and 3.5).", "es": "AABD cubre a menores solo si son ciegos (Reglamento 7653 de Puerto Rico, secciones 3.2 y 3.5)." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Broadband page: places the federal BEAD program can fund", "es": "Página de banda ancha: lugares que el programa federal BEAD puede financiar" },
+      "was": { "en": "The page said BEAD can fund the locations below 100/20 Mbps.", "es": "La página decía que BEAD puede financiar las ubicaciones por debajo de 100/20 Mbps." },
+      "now": { "en": "Those locations are below the speed at which BEAD counts a place as served, but Puerto Rico's final proposal of December 2025 reported none eligible.", "es": "Esas ubicaciones están por debajo de la velocidad desde la que BEAD considera servido un lugar, pero la propuesta final de Puerto Rico de diciembre de 2025 informó que ninguna era elegible." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    }
  ]
 }

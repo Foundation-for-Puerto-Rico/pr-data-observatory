@@ -307,7 +307,7 @@
         "en": "Land and how it is protected or used: protected areas, the 2015 land-use plan and zoning."
       },
       "icon": "terrain", "accent": "--fpr-green",
-      "headline": {"variable": "municipalities.protected_land_pct", "norm": "value", "label": {"es": "Suelo rústico especialmente protegido (plan de usos del terreno)", "en": "Specially protected rural land (land use plan)"}, "island": {"ratio": {"num": "landuse_km2.protected", "den": "landuse_km2", "scale": 100}, "unit": "%", "d": 1}},
+      "headline": {"variable": "municipalities.protected_land_pct", "norm": "value", "label": {"es": "Suelo rústico especialmente protegido (plan de usos del terreno)", "en": "Specially protected rural land (land use plan)"}, "island": {"wmean": {"field": "protected_land_pct", "weight": "landuse_km2"}, "unit": "%", "d": 1}},
       "examples": {
         "es": ["¿Qué parte de cada municipio es área protegida?"],
         "en": ["What share of each municipality is protected land?"]
@@ -358,7 +358,7 @@
       },
       "presets": [
         {"id": "broadband", "name": {"es": "Dónde falta banda ancha", "en": "Where broadband is needed"},
-         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Hexágonos: la proporción por debajo de 100/20 Mbps, la velocidad que BEAD puede financiar, en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Hexagons: the share below 100/20 Mbps, the speeds BEAD can fund, in cells of about 0.74 km² (FCC, June)."},
+         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Hexágonos: la proporción por debajo de 100/20 Mbps, la velocidad desde la que BEAD considera servida una ubicación, en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Hexagons: the share below 100/20 Mbps, the speed at which BEAD counts a location as served, in cells of about 0.74 km² (FCC, June)."},
          "show": [["bb_unserved_pct", "fill", {"ramp": "red"}]], "on": ["broadband"]},
         {"id": "transit", "name": {"es": "Cobertura del transporte colectivo", "en": "Transit coverage"},
          "note": {"es": "Sombreado: residentes a 400 m o menos a pie de una parada con horario vigente. Líneas y puntos: rutas y paradas.", "en": "Shading: residents within a 400 m walk of a stop with a current timetable. Lines and points: routes and stops."},

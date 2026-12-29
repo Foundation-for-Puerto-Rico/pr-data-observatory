@@ -210,7 +210,10 @@ class PublishedCatalog(unittest.TestCase):
         rows = list(self.muni.values())
         by_id = {d["id"]: d for d in self.cat["domains"]}
         lu = [r.get("landuse_km2") or {} for r in rows]   # Land since 2026-11-17: the island's share of specially protected rural land in the 2015 plan, not tourism places
-        self.assertEqual(by_id["environment.land"]["headline"]["value"], round(sum(x.get("protected", 0) for x in lu) / sum(sum(x.values()) for x in lu) * 100, 1))
+        self.assertEqual(by_id["environment.land"]["headline"]["value"], round(sum(r["protected_land_pct"] * sum(x.values()) for r, x in zip(rows, lu)) / sum(sum(x.values()) for x in lu), 1))
+        plan = json.loads((ROOT / "site" / "data" / "landuse_summary.json").read_text(encoding="utf-8"))   # the plan's own island areas: rounded municipal areas gave 63.8, the plan gives 63.7
+        land = sum(plan["puerto_rico"][c["key"]] for c in plan["classes"] if c["in_share"])
+        self.assertEqual(by_id["environment.land"]["headline"]["value"], round(sum(plan["puerto_rico"][c["key"]] for c in plan["classes"] if c["group"] == "protected") / land * 100, 1))
         self.assertEqual(by_id["economy.visitor-economy"]["headline"]["value"], sum(r["assets"] for r in rows))
         mb = by_id["infrastructure.mobility"]["headline"]
         w = sum(r["population_2020"] for r in rows)
