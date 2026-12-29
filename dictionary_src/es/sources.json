@@ -1998,5 +1998,17 @@
    "used_for": "08450e2e",
    "terms_note": "d861eaf3"
   }
+ },
+ "usgs_tsunami_walk": {
+  "access": "Dos archivos ZIP públicos en ScienceBase, sin cuenta: los 16 mapas de tiempo a pie (12.5 MB, shapefiles) y las tablas de residentes (0.1 MB). tsunami_walk.py los descarga una vez.",
+  "cadence": "Estático: dos publicaciones de datos de 2025. Una versión nueva se usa solo cuando FPR vuelve a correr el programa.",
+  "used_for": "Los minutos para salir a pie de la zona de tsunami en la página Simulaciones, y los residentes sin tiempo suficiente por municipio (tsunami_walk.json, tsunami_walk_north.png y tsunami_walk_south.png).",
+  "terms_note": "Sin restricciones. El USGS pide cuidado con la sensibilidad del modelo a los cambios bruscos de elevación, y que se le dé crédito. Los mapas no son zonas de desalojo: las oficiales de Puerto Rico son las de la Red Sísmica de Puerto Rico.",
+  "_en": {
+   "access": "846f13a9",
+   "cadence": "2e72318a",
+   "used_for": "affd0423",
+   "terms_note": "2b542398"
+  }
  }
 }

@@ -1,13 +1,16 @@
 /* PR Data Observatory: the brief of two regions or districts (profile.html?region=ersv&vs=reg-capital&brief=1; docs/regions.md). Loaded by profile_compare.js on first use: the
-   Brief button, or an address with brief=1. A page of one or two sheets to print, save as a PDF or send: the two places on the map, a fixed list of key figures (KEYS),
+   Brief button, or an address with brief=1. A page of one or two sheets to print, save as a PDF or send: the two places on the map, a fixed list of key figures (KEYS), the MOST datasets where they differ most,
    what is missing, how to read them, and the source and license of each.
    It adds no figure: every number is a cell of the comparison (ProfCompare.cells), for the same year and with the same margins. The list is the same for every pair of
-   places, so it is never chosen for what it shows, and the brief says where the rest is. */
+   places, so it is never chosen for what it shows, and the brief says where the rest is. What sets this pair apart comes after it, under its own
+   heading and with its rule: the first rows of the comparison's own list (ProfCompare.top). */
 const ProfBrief = (() => {
   'use strict';
   // Two or so of each field, among the datasets that most pairs of places have (tests/profile_brief.test.js checks that each one exists)
   const KEYS = ['population', 'pop_change_since_2020_pct', 'age65_pct', 'median_hh_income', 'poverty_pct', 'laus_unemp_rate', 'qcew_jobs', 'tourism_places', 'owner_occupied_pct', 'vacancy_pct',
     'median_gross_rent', 'renter_cost_burden_pct', 'bachelors_pct', 'acs_uninsured_pct', 'hc_drive_min', 'no_internet_pct', 'no_vehicle_hh_pct', 'exp_flood_sfha_pop'];
+
+  const MOST = 5;   // rows of "Where they differ most": with more, the brief needs a third sheet
 
   /** The key figures among `made` (every row of the comparison, those off the page's year included), in the order of KEYS, and what is missing: { rows, gaps: [{ v, why, who }] };
       why: 'year' (no figure for the page's year), 'both' or 'one' (who: 0 or 1). A dataset the page does not hold (its file did not load) is left out. */
@@ -33,20 +36,21 @@ const ProfBrief = (() => {
     const script = () => (typeof Download !== 'undefined' ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'js/download.js?v=2'; s.onload = ok; s.onerror = no; document.head.append(s); }));
     return credits || (credits = Promise.all([script(), fetchJson('data/credits.json')]).then(([, got]) => got).catch(() => { credits = null; return null; }));
   }
-  /** Each source once, with the figures that come from it. */
+  /** Each source once, with the figures that come from it; sources of the same figures share a line (an overlay of roads and landslides has a dozen). */
   function sources(rows) {
     if (!C) return `<li>${esc(T('Loading…'))}</li>`;
     const by = new Map();
     rows.forEach(r => { const ss = Download.sources(C, last.ctx.X.from(r.v.key)); (ss.length ? ss : [{ id: '', n: T('See the data dictionary'), l: '' }]).forEach(s => { if (!by.has(s.id)) by.set(s.id, { s, of: [] }); by.get(s.id).of.push(T(r.v.label)); }); });
-    return [...by.values()].map(({ s, of }) => `<li><b>${esc(s.n)}</b>${s.l ? ` (${esc(s.l)})` : ''}: ${esc(of.join('; '))}</li>`).join('');
+    const lines = new Map(); by.forEach(({ s, of }) => { const t = of.join('; '); if (!lines.has(t)) lines.set(t, []); lines.get(t).push(`<b>${esc(s.n)}</b>${s.l ? ` (${esc(s.l)})` : ''}`); });
+    return [...lines].map(([t, ss]) => `<li>${ss.join('; ')}: ${esc(t)}</li>`).join('');
   }
 
   function draw() {
-    const { names, made, ctx, both, shareNames } = last, { X, P } = ctx, [a, b] = names, { rows, gaps } = pick(X, made), other = I18N.lang === 'es' ? 'en' : 'es';
+    const { names, made, ctx, both, shareNames } = last, { X, P } = ctx, [a, b] = names, { rows, gaps } = pick(X, made), most = ProfCompare.top(X, P.rows, MOST), used = [...new Set([...rows, ...most.map(t => t.r)])], other = I18N.lang === 'es' ? 'en' : 'es';
     const day = new Date().toLocaleDateString(I18N.lang === 'es' ? 'es-PR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }), ic = (n) => `<span class="ms-icon" aria-hidden="true">${n}</span>`;
     const tr = (r) => { const c = ProfCompare.cells(X, r); return `<tr><th scope="row">${esc(T(r.v.label))}<small>${c.about}</small></th><td class="num">${c.val[0]}</td><td class="num">${c.val[1]}</td><td class="num">${c.dif}${unclear(r) ? `<small>${esc(T('within the margin of error'))}</small>` : ''}</td><td class="num">${c.pr}</td></tr>`; };
     const why = (g) => (g.why === 'year' ? T('its source has no figure for {year}', { year: ctx.year }) : g.why === 'both' ? T('no value for one or more municipios of each place') : T('no value for one or more municipios of {name}', { name: names[g.who] }));
-    const marks = new Set(rows.flatMap(r => r.r.filter(Boolean).map(x => ProfRegion.MARK[x.how])));
+    const marks = new Set(used.flatMap(r => r.r.filter(Boolean).map(x => ProfRegion.MARK[x.how])));
     const read = [
       ctx.year == null ? T('Each figure is of the latest period its source has, the same for the two places. The rows can be of different years.') : T('Every figure is of {year}.', { year: ctx.year }),
       T('For a count or a total, the smaller figure under it is the one to compare: it takes the size of the place into account. The difference is {a} minus {b} in that figure, before it is rounded.', { a, b }),
@@ -63,16 +67,17 @@ const ProfBrief = (() => {
       <h2>${esc(T('Key figures'))}</h2>
       ${rows.length ? `<div class="pf-brief-scroll" tabindex="0" role="region" aria-label="${esc(T('Key figures'))}"><table class="pf-brief-tbl"><thead><tr><th scope="col">${esc(T('Dataset'))}</th>${[a, b, T('Difference'), T('Puerto Rico')].map(c => `<th scope="col" class="num">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>` : `<p>${esc(T('None of the key figures has a value here. Choose another period on the comparison.'))}</p>`}
       <p class="note">${esc(T('The key figures are the same for every pair of places. The comparison has {n} datasets:', { n: fmt(P.rows.length) }))} <a href="${esc(page.href)}">${esc(page.href)}</a></p>
+      <section class="pf-top">${ProfCompare.topHtml(X, most, names, ctx.dname, 'pBriefTopH')}</section>
       ${gaps.length ? `<h2>${esc(T('What is missing'))}</h2><ul>${gaps.map(g => `<li><b>${esc(T(g.v.label))}</b>: ${esc(why(g))}.</li>`).join('')}</ul>` : ''}
       <h2>${esc(T('How to read these figures'))}</h2><ul>${read.filter(t => !/^Σ/.test(t) || marks.size).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <h2>${esc(T('Sources and licenses'))}</h2><ul id="pBriefSrc">${sources(rows)}</ul>`;
+      <h2>${esc(T('Sources and licenses'))}</h2><ul id="pBriefSrc">${sources(used)}</ul>`;
     const said = (t) => { $('#pBriefSaid').textContent = t; };
     box().querySelectorAll('[data-do]').forEach(btn => { btn.onclick = () => {
       if (btn.dataset.do === 'close') close();
       else if (btn.dataset.do === 'print') window.print();
       else (navigator.clipboard ? navigator.clipboard.writeText(here) : Promise.reject()).then(() => said(T('Link copied. It opens this brief.')), () => said(T('This browser did not allow the copy: copy the address of the page.')));
     }; });
-    if (!C) loadCredits().then(got => { if (!got) return; C = got; const ul = $('#pBriefSrc'); if (ul) ul.innerHTML = sources(rows); });
+    if (!C) loadCredits().then(got => { if (!got) return; C = got; const ul = $('#pBriefSrc'); if (ul) ul.innerHTML = sources(used); });
   }
 
   /** The brief follows the address: on with brief=1 while two places are compared and every dataset has loaded. o: what the comparison drew (profile_compare.js). */
@@ -90,6 +95,6 @@ const ProfBrief = (() => {
   }
   if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('popstate', () => { if (!asked()) pushed = false; sync(); });
 
-  if (typeof module === 'object' && module.exports) module.exports = { KEYS, pick, unclear };
+  if (typeof module === 'object' && module.exports) module.exports = { KEYS, MOST, pick, unclear };
   return { KEYS, pick, sync, open, close };
 })();
