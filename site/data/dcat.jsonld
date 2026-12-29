@@ -10554,6 +10554,123 @@
      ]
     },
     {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tsunami_walk",
+     "@type": "dcat:Dataset",
+     "identifier": "tsunami_walk",
+     "title": {
+      "en": "Walking out of a tsunami zone: residents without enough time by municipio, and streets by minute (USGS)",
+      "es": "Salir a pie de una zona de tsunami: residentes sin tiempo suficiente por municipio, y calles por minuto (USGS)"
+     },
+     "description": {
+      "en": "Walking out of a tsunami zone: residents without enough time by municipio, and streets by minute (USGS). 1 records and 28 fields.",
+      "es": "Salir a pie de una zona de tsunami: residentes sin tiempo suficiente por municipio, y calles por minuto (USGS). 1 registros y 28 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards"
+      ],
+      "es": [
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-29",
+     "modified": "2026-12-29",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_tsunami_walk"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tsunami_walk.json",
+       "mediaType": "http://www.iana.org/assignments/media-types/application/json",
+       "byteSize": 4228,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tsunami_walk_north_png",
+     "@type": "dcat:Dataset",
+     "identifier": "tsunami_walk_north_png",
+     "title": {
+      "en": "Walking out of a tsunami zone: minutes from each street, north coast (USGS)",
+      "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa norte (USGS)"
+     },
+     "description": {
+      "en": "Walking out of a tsunami zone: minutes from each street, north coast (USGS). 37,884 records and 1 fields.",
+      "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa norte (USGS). 37,884 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards"
+      ],
+      "es": [
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-29",
+     "modified": "2026-12-29",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_tsunami_walk"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tsunami_walk_north.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 36912,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
+     "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#tsunami_walk_south_png",
+     "@type": "dcat:Dataset",
+     "identifier": "tsunami_walk_south_png",
+     "title": {
+      "en": "Walking out of a tsunami zone: minutes from each street, south coast (USGS)",
+      "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa sur (USGS)"
+     },
+     "description": {
+      "en": "Walking out of a tsunami zone: minutes from each street, south coast (USGS). 4,892 records and 1 fields.",
+      "es": "Salir a pie de una zona de tsunami: minutos desde cada calle, costa sur (USGS). 4,892 registros y 1 campos."
+     },
+     "keyword": {
+      "en": [
+       "Hazards"
+      ],
+      "es": [
+       "Riesgos"
+      ]
+     },
+     "issued": "2026-12-29",
+     "modified": "2026-12-29",
+     "version": "1",
+     "landingPage": "https://observatory.foundationpr.org/data-management.html",
+     "contactPoint": "https://observatory.foundationpr.org/data/dcat.jsonld#contact",
+     "publisher": "https://observatory.foundationpr.org/data/dcat.jsonld#publisher",
+     "wasDerivedFrom": [
+      "https://observatory.foundationpr.org/dictionary.html#src-usgs_tsunami_walk"
+     ],
+     "distribution": [
+      {
+       "@type": "dcat:Distribution",
+       "downloadURL": "https://observatory.foundationpr.org/data/tsunami_walk_south.png",
+       "mediaType": "http://www.iana.org/assignments/media-types/image/png",
+       "byteSize": 5513,
+       "rights": "https://observatory.foundationpr.org/data/dcat.jsonld#rights"
+      }
+     ]
+    },
+    {
      "@id": "https://observatory.foundationpr.org/data/dcat.jsonld#turnout_series",
      "@type": "dcat:Dataset",
      "identifier": "turnout_series",
@@ -15343,6 +15460,28 @@
     "@type": "dcterms:ProvenanceStatement",
     "label": {
      "en": "USGS's own National Structures Dataset. Chosen over OpenStreetMap for fire stations on 2026-10-17: USGS has 94 Puerto Rico stations and OpenStreetMap 77, of which 74 lie within 500 m of a USGS station. For police stations USGS has only 8, so that layer uses OpenStreetMap."
+    }
+   }
+  },
+  {
+   "@id": "https://observatory.foundationpr.org/dictionary.html#src-usgs_tsunami_walk",
+   "@type": "prov:Entity",
+   "title": {
+    "en": "USGS — Pedestrian evacuation time maps and resident counts for tsunami zones in Puerto Rico (Peters, Wood and Jones)"
+   },
+   "publisherName": "US Geological Survey (USGS), Western Geographic Science Center",
+   "page": "https://doi.org/10.5066/P13QYXUT",
+   "rights": {
+    "@type": "dcterms:RightsStatement",
+    "label": {
+     "en": "US Government work, public domain; the data releases state CC0 1.0"
+    },
+    "page": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+   },
+   "provenance": {
+    "@type": "dcterms:ProvenanceStatement",
+    "label": {
+     "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
     }
    }
   },

@@ -40,3 +40,9 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 #fiYear { font:inherit; min-height:44px; padding:0 10px; border-radius:8px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; }
 .su-legend i.fi-none { border:1px solid #7C8A90; }
 #fiTable caption { text-align:left; padding:8px 10px; }
+/* 4 · Walk out of a tsunami zone (js/tsunami_page.js) */
+#tsMap { position:relative; isolation:isolate; z-index:0; height:min(480px, 65vh); border-radius:8px; border:1px solid var(--color-border); background:#eef0f2; }
+@media (max-width: 560px) { #tsMap { height:320px; } }
+.ts-pick { display:flex; flex-wrap:wrap; gap:8px 20px; } .ts-pick span { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.ts-pick select { font:inherit; min-height:44px; max-width:100%; padding:0 10px; border-radius:8px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; }
+#tsTable caption { text-align:left; padding:8px 10px; }

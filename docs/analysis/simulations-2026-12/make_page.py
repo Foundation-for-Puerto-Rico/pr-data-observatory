@@ -1,6 +1,6 @@
 """Writes the Knowledge Area page "Simulations" (site/simulations.html) and its Spanish (i18n_src/es/simulations.json).
 
-  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) and road_closures.json (road_closures.py);
+  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) road_closures.json (road_closures.py) and tsunami_walk.json (tsunami_walk.py);
                                                            write the page and the Spanish of the page, site/js/simulations_page.js, site/js/closures_page.js and site/js/sim_player.js.
                                                            Then run python i18n.py.
 
@@ -70,6 +70,17 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("Satellite fire detections in Puerto Rico by month, {year}", "Detecciones de fuegos por satélite en Puerto Rico por mes, {year}"),
     ("Satellite fire detections in Puerto Rico by month, {a} to {b} together", "Detecciones de fuegos por satélite en Puerto Rico por mes, {a} a {b} en conjunto"),
     ("January to April had {p}% of the detections ({a} of {b}).", "De enero a abril hubo el {p}% de las detecciones ({a} de {b})."),
+    # site/js/tsunami_page.js
+    ("Minute {n}", "Minuto {n}"), ("Minutes after the earthquake", "Minutos después del terremoto"), ("Right away", "De inmediato"), ("After waiting {n} minutes", "Tras esperar {n} minutos"),
+    ("up to 5 minutes", "hasta 5 minutos"), ("5 to 10 minutes", "de 5 a 10 minutos"), ("10 to 20 minutes", "de 10 a 20 minutos"), ("more than 20 minutes", "más de 20 minutos"),
+    ("Still to walk", "Lo que falta por caminar"), ("out of the zone", "fuera de la zona"), ("After {n} min", "Tras {n} min"), ("no one has left yet", "nadie ha salido todavía"), ("people have walked for {n} min", "las personas llevan {n} min caminando"),
+    ("of the streets in the zone: a person who was there is already out of it", "de las calles de la zona: una persona que estaba ahí ya salió"),
+    ("residents would not have enough time before the wave", "residentes no tendrían tiempo suficiente antes de la ola"), ("residents in the zone that floods", "residentes en la zona que se inunda"),
+    ("Map of the streets in the tsunami zone, by the minutes still to walk to safety, at minute {n}", "Mapa de las calles en la zona de tsunami, según los minutos que faltan por caminar para estar a salvo, en el minuto {n}"),
+    ("Residents without enough time, by when they start to walk", "Residentes sin tiempo suficiente, según cuándo empiezan a caminar"), ("Residents without enough time", "Residentes sin tiempo suficiente"),
+    ("They start to walk", "Empiezan a caminar"), ("In the zone", "En la zona"),
+    ("Leaving right away, {a} residents would not have enough time. After waiting 5 minutes, {b}. After waiting 10, {c}.", "Si salen de inmediato, {a} residentes no tendrían tiempo suficiente. Si esperan 5 minutos, {b}. Si esperan 10, {c}."),
+    ("Residents without enough time, by when they start to walk. Select a municipio to see it on the map.", "Residentes sin tiempo suficiente, según cuándo empiezan a caminar. Seleccione un municipio para verlo en el mapa."),
     ("Bridge", "Puente"), ("Most affected barrio", "Barrio más afectado"),
     ("Bridges that are the only way out for the most residents", "Puentes que son la única salida para más residentes"),
     ("Bridges whose closure lengthens the drive of the most residents by {n} minutes or more", "Puentes cuyo cierre alarga {n} minutos o más el viaje de más residentes"),
@@ -89,6 +100,8 @@ def build():
     D = json.loads((ROOT / "site" / "data" / "surge_surface.json").read_text(encoding="utf-8"))
     X = json.loads((ROOT / "site" / "data" / "exposure_municipio.json").read_text(encoding="utf-8"))
     C = json.loads((ROOT / "site" / "data" / "road_closures.json").read_text(encoding="utf-8"))
+    W = json.loads((ROOT / "site" / "data" / "tsunami_walk.json").read_text(encoding="utf-8"))["coasts"]
+    n0, n10 = f"{W['north']['late'][0]:,}", f"{W['north']['late'][2]:,}"
     ev = [next(b for b in C["bridges"] if b["id"] == i) for i in C["events"]]
     n_hosp, tested = len(C["hospitals"]), f"{C['notes']['tested']:,}"
     total, unclear = f"{C['notes']['bridges']:,}", f"{C['notes']['ambiguous'] + C['notes']['no_road']:,}"
@@ -118,7 +131,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
-<link rel="stylesheet" href="css/simulations.css?v=3">
+<link rel="stylesheet" href="css/simulations.css?v=4">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
 </head>
@@ -142,7 +155,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#tsunami">{t("Tsunami", "Tsunami")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -249,6 +262,34 @@ def build():
     <p class="pm-small">{t("Why there is no fire spread simulation: we tested a model on seven real fires in the region, and it was not accurate enough to publish.", "Por qué no hay una simulación de cómo se propaga un fuego: probamos un modelo con siete fuegos reales de la región y no fue lo bastante preciso para publicarlo.")}</p>
   </section>
 
+  <section class="block" id="tsunami">
+    <h2><span class="ms-icon" aria-hidden="true">timer</span>{t("4 · Walk out of a tsunami zone", "4 · Salir a pie de una zona de tsunami")}</h2>
+    <p class="su-label">{t("Simulation, not an evacuation map", "Simulación, no es un mapa de desalojo")}</p>
+    <p class="pm-p">{t(f"After a strong earthquake near the coast, minutes count. In this USGS simulation for the north coast, {n0} residents would not have enough time to walk to safety if everyone left right away. If they waited 10 minutes, {n10}.", f"Después de un terremoto fuerte cerca de la costa, los minutos cuentan. En esta simulación del USGS para la costa norte, {n0} residentes no tendrían tiempo suficiente para llegar a pie a un lugar seguro si todos salieran de inmediato. Si esperaran 10 minutos, {n10}.")}</p>
+    <div class="note caution"><b>{t("If you feel a strong or long earthquake near the coast, do not wait for an alert.", "Si siente un terremoto fuerte o largo cerca de la costa, no espere una alerta.")}</b> {t("Go to high ground on foot, right away. Follow the official evacuation maps, not this one.", "Vaya a pie a un lugar alto, de inmediato. Siga los mapas oficiales de desalojo, no este.")}</div>
+    <p class="pm-small"><a href="https://redsismica.uprm.edu/spanish/tsunami/mapas_desalojo.php" target="_blank" rel="noopener">{t("Official tsunami evacuation maps, Red Sísmica de Puerto Rico (in Spanish)", "Mapas oficiales de desalojo por tsunami, Red Sísmica de Puerto Rico")}</a></p>
+    <p class="pm-p ts-pick"><span><label for="tsCoast">{t("Coast", "Costa")}</label> <select id="tsCoast"><option value="north">{t(f"North, magnitude {W['north']['mw']} earthquake", f"Norte, terremoto de magnitud {W['north']['mw']}")}</option><option value="south">{t(f"South, magnitude {W['south']['mw']} earthquake", f"Sur, terremoto de magnitud {W['south']['mw']}")}</option></select></span>
+      <span><label for="tsWait">{t("People start to walk", "Las personas empiezan a caminar")}</label> <select id="tsWait"><option value="0">{t("Right away", "De inmediato")}</option><option value="5">{t("5 minutes later", "5 minutos después")}</option><option value="10">{t("10 minutes later", "10 minutos después")}</option></select></span></p>
+    <div id="tsPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="tsMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="tsLegend" data-t="skip"></p>
+        <p class="pm-small" id="tsStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="tsHome">{t("See the whole coast", "Ver toda la costa")}</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="tsNow" data-t="skip"></p>
+        <div class="su-figs" id="tsFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>{t("How to read it.", "Cómo leerlo.")}</b> {t("Each street turns green when a person who was there has reached the edge of the zone that floods. The map does not show the wave, because the USGS files do not say at what minute it reaches each place. The residents without enough time are the USGS count of those whose walk takes longer than the wave.", "Cada calle se pone verde cuando una persona que estaba ahí ya llegó al borde de la zona que se inunda. El mapa no muestra la ola, porque los archivos del USGS no dicen en qué minuto llega a cada lugar. Los residentes sin tiempo suficiente son los que contó el USGS: los que tardan más en salir que la ola en llegar.")}</div>
+    <div class="card pm-chart" id="tsChart" data-t="skip"></div>
+    <p class="pm-p" id="tsRead" data-t="skip"></p>
+    <div class="card pm-tablebox" id="tsTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Residents in the tsunami zone by municipio", "Residentes en la zona de tsunami por municipio")}"></div>
+    <p class="pm-small">{t("A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.", "Que un municipio no esté en la tabla no quiere decir que esté a salvo: estos mapas cubren solo parte de la costa y un tsunami por cada lado.")}</p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Whose model it is.", "De quién es el modelo.")}</b> {t("The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.", "El Centro Nacional de Huracanes corrió su modelo de marejada SLOSH con muchos huracanes simulados de cada categoría, con distintas direcciones, velocidades y puntos de entrada. Para cada lugar guardó el agua más alta. El Observatorio no corrió ni cambió el modelo.")}</div>
@@ -257,6 +298,8 @@ def build():
     <div class="note"><b>{t("What it leaves out.", "Lo que no incluye.")}</b> {t("Rain and river floods, waves breaking on the shore as they happen in a real storm, erosion, a higher sea in the future, and new construction. A hurricane's category measures only its wind: its size, speed and path also change the surge. Water can go beyond the area shown.", "La lluvia y las crecidas de los ríos, el golpe de las olas en la costa como ocurre en una tormenta real, la erosión, un mar más alto en el futuro y las construcciones nuevas. La categoría de un huracán mide solo su viento: su tamaño, velocidad y trayectoria también cambian la marejada. El agua puede pasar del área que se muestra.")}</div>
     <div class="note"><b>{t("Road closures.", "Cierre de carreteras.")}</b> {t(f"This model is the Observatory's own estimate, and no specialist has reviewed it yet. It places each 2020 census block on its nearest road and finds its fastest drive to any of {n_hosp} hospitals in OpenStreetMap, before and after the closure, at a planning speed for each type of road. It leaves out traffic, road conditions, landslides and one-way rules. It does not check that a hospital is open or has an emergency room. OpenStreetMap may lack a road or show one that is not passable. Vieques and Culebra are left out, because no road joins them to a hospital.", f"Este modelo es un estimado del propio Observatorio y ningún especialista lo ha revisado todavía. Ubica cada bloque censal de 2020 en su carretera más cercana y busca su viaje más rápido a cualquiera de {n_hosp} hospitales de OpenStreetMap, antes y después del cierre, con una velocidad de planificación para cada tipo de carretera. No incluye el tránsito, el estado de las carreteras, los derrumbes ni las vías de una sola dirección. No verifica que un hospital esté abierto ni que tenga sala de emergencias. A OpenStreetMap le puede faltar una carretera, o puede mostrar una que no es transitable. Vieques y Culebra no se incluyen, porque ninguna carretera las une a un hospital.")}</div>
     <div class="note"><b>{t("Fire detections.", "Detecciones de fuegos.")}</b> {t("We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.", "Contamos las detecciones de un solo satélite, NOAA-20, que NASA marca como probables fuegos de vegetación con confianza nominal o alta, solo en años completos. Cada una va al municipio donde está su centro. No publicamos los puntos, porque una detección puede incluir una casa.")}</div>
+    <div class="note"><b>{t("Tsunami.", "Tsunami.")}</b> {t("The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.", "El modelo es del USGS. Para cada punto de las calles pavimentadas busca el camino más corto para salir de la zona que se inunda, a un paso lento de 1.2 metros por segundo, y toma en cuenta las cuestas. De los 16 tsunamis que el USGS cartografió, mostramos para cada costa el que tiene más residentes en su zona. Dibujamos las calles en celdas de unos 27 m y sumamos sus conteos por lugar para cada municipio. No incluye a visitantes ni trabajadores, a personas que no pueden caminar a ese paso, calles dañadas ni edificios altos que sirvan de refugio.")}</div>
+    <div class="note"><b>{t("Our check of the tsunami figures.", "Nuestra verificación de las cifras de tsunami.")}</b> {t("We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.", "Volvimos a contar los residentes de las dos zonas con los bloques y las calles del Censo 2020. En la costa norte obtuvimos 52,979, y el USGS 51,854. En la costa sur, 2,902 y 2,488. En los municipios con pocos residentes en la zona, los dos conteos pueden diferir mucho más. No verificamos cuántos no tendrían tiempo suficiente.")}</div>
     <div class="note"><b>{t("Not for one house.", "No es para una casa en particular.")}</b> {t("A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.", "Un bloque es más grande que un solar, y los mapas son de 2018. Sirven para comparar áreas, no para evaluar una propiedad.")}</div>
   </section>
 
@@ -268,8 +311,9 @@ def build():
     <div class="note"><b>{t("Bridges.", "Puentes.")}</b> {t("Federal Highway Administration, National Bridge Inventory, 2025. US Government work.", "Administración Federal de Carreteras, Inventario Nacional de Puentes, 2025. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Flood area.", "Área inundable.")}</b> {t("FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.", "FEMA, National Flood Hazard Layer, área con 1% de probabilidad anual de inundación. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Fires.", "Fuegos.")}</b> {t("NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.", "NASA FIRMS, detecciones de fuegos activos VIIRS de 375 m, NOAA-20, 2019 a 2025. Datos abiertos.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) and data/fires_monthly.json (fires.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py) y data/fires_monthly.json (fires.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS.")}</div>
+    <div class="note"><b>{t("Tsunami walking times.", "Tiempos de desalojo a pie por tsunami.")}</b> {t("Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.", "Peters y Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; y Wood, Peters y Jones, 2025, conteos de residentes por lugar, doi.org/10.5066/P13GXERU. Datos publicados por el Servicio Geológico de los Estados Unidos (USGS), CC0 1.0.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) y data/tsunami_walk.json con sus dos imágenes (tsunami_walk.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS; Servicio Geológico de los Estados Unidos.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
@@ -279,11 +323,12 @@ def build():
 <script src="js/core/text.js?v={ver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={ver("js/core/charts.js")}"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=3"></script>
+<script src="js/simulations_page.js?v=4"></script>
 <script src="js/roads.js?v={roads_v}"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
 <script src="js/fires_page.js?v=1"></script>
+<script src="js/tsunami_page.js?v=1"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>
@@ -296,7 +341,7 @@ def build():
         ES.pop(lead, None)
         ES.pop(body, None)
     (ROOT / "site" / "simulations.html").write_text(page, encoding="utf-8", newline="\n")
-    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js, site/js/tsunami_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
     es.update(ES)
     for one, other, es_one, es_other in JS_PLURAL:
         es[one] = [es_one, es_other]
