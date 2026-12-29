@@ -288,7 +288,7 @@ def assemble(S, mids, names, bids, barrio_of):
         var("bb_unserved_pct", "Locations unserved, below 25/3 Mbps (FCC, %)", "%", 1, "rate",
             "The share of the area's locations with no service of 25/3 Mbps or more over a reliable technology (they may still have satellite or unlicensed fixed wireless): 'unserved' in NTIA's BEAD terms." + TIER, lambda c: pct(c, 3)),
         var("bb_below100_n", "Locations below 100/20 Mbps, underserved or unserved (FCC)", "", 0, "count",
-            "The number of the area's locations that are underserved or unserved: those that cannot get 100/20 Mbps over a reliable technology (the locations NTIA's BEAD program can fund)." + TIER, lambda c: c[2] + c[3], classes="jenks"),
+            "The number of the area's locations that are underserved or unserved: those that cannot get 100/20 Mbps over a reliable technology (below the speed at which NTIA's BEAD program counts a location as served)." + TIER, lambda c: c[2] + c[3], classes="jenks"),
         var("bb_fiber_pct", "Locations where fiber is available (FCC, %)", "%", 1, "rate",
             "The share of the area's locations where at least one provider reports fiber to the premises, at any speed.", lambda c: pct(c, 4)),
     ]
