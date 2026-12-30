@@ -124,6 +124,8 @@ jobs:
           path: cache/ecostress
           key: ecostress-values-${{ github.run_id }}
           restore-keys: ecostress-values-
+      - name: Build the generated files, which are not stored (docs/generated-files.md)
+        run: python generate.py
       - name: Rebuild
         env:
           UNIT: ${{ inputs.unit }}
@@ -160,10 +162,7 @@ jobs:
         run: |
           python freshness.py --sync-time | tee .years_moved
           python docs/analysis/first-at-2026-12/make_page.py   # the Knowledge Area page "Where each municipio stands out" ranks the series of many units
-          python i18n.py
-          python dictionary.py
-          python catalog.py
-          python registry.py
+          python generate.py
           python i18n.py --check
           python contract.py
           python budget.py
@@ -187,8 +186,8 @@ jobs:
           day=$(date -u +%F)
           branch="bot/rebuild-${UNIT}-${day}-${{ github.run_id }}"
           git switch -c "$branch"
-          git add site/first-at.html i18n_src/es/first_at.json site/i18n/es.firstat.js   # the page re-ranked by make_page.py above
-          git add site/data dictionary_src/datasets.json dictionary_src/data_ledger.json   # the ledger moves the last-updated date of each file whose content changed (registry.py)
+          git add site/first-at.html i18n_src/es/first_at.json   # the page re-ranked by make_page.py above
+          git add site/data dictionary_src/datasets.json   # the ledger is the nightly job's (refresh-transit.yml)
           git commit -m "Rebuild ${UNIT} data ${day} (${SOURCES:-by hand})"
           git push -u origin "$branch"
           if [ -z "$APP_SLUG" ]; then

@@ -10,9 +10,9 @@ The rules these files follow are stated once, in `docs/governance.md` (the polic
 | Piece | What it does |
 |---|---|
 | `ledger.py` | Counts each file (one adapter per family of files, section 2) and computes its content hash (section 4). Keeps the ledger. `python ledger.py --count FILE [--fields]` prints the counts of a file and the fields counted; `python ledger.py --backfill [REF]` rebuilds the ledger from git. |
-| `dictionary_src/data_ledger.json` | The ledger, committed: for each file `first_published`, `last_updated`, `versions`, `hash`, `bytes`, `kind`, `records`, `fields`, `values`, `vertices`; files no longer published under `removed`; `history`, the totals on each date they changed. Written by `registry.py`, never by hand. |
+| `dictionary_src/data_ledger.json` | The ledger, committed: for each file `first_published`, `last_updated`, `versions`, `hash`, `bytes`, `kind`, `records`, `fields`, `values`, `vertices`; files no longer published under `removed`; `history`, the totals on each date they changed. Written by the nightly job (section 4), never by hand and never in a pull request. |
 | `header.py` | Gives each data file the header its builder leaves out: `built`, the day its content last changed, and `source_ids`, the sources of its contract record. `registry.py` runs it first. Neither field counts as a change of content. `python header.py --check` says which files lack it. |
-| `registry.py` | Runs on every build (and on the nightly transit refresh): updates the ledger, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when the ledger or `registry.json` does not describe the files as they are (CI runs it). It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
+| `registry.py` | Runs on every build (and on the nightly transit refresh): brings the ledger up to the files in memory, then writes `site/data/registry.json` only when something other than the date changed. `python registry.py --check` fails when `registry.json` does not describe the files as they are. It also writes `site/data/dcat.jsonld`, the same inventory in the format other catalogs read (`dcat.py`; `docs/data-standards.md`, section 12), and `--check` fails when that file is not what the inventory gives. Neither file lists itself or the other. |
 | `site/data/registry.json` | What the page reads (one request, about 11 KB compressed): the file rows with their counts, dates, documenting items and review; `totals`, `history`, `domain_names`, `withheld`. The data dictionary and the chat read it too. |
 | `site/js/datamgmt.js`, `site/css/datamgmt.css` | The page. Its pure functions (`DM`: sorting, totals, CSV, axis ticks) are tested in Node (`tests/datamgmt.test.js`). |
 | `dictionary_src/datasets.json` | The data contract: the reviews (with a short `summary`, the `opened` day, the `owner` role and the `due` day for an open one, and the `date` of a cleared one) and the `flags` the Compliance review column shows (section 5). |
@@ -124,14 +124,13 @@ not read, the total is higher:
   2026-10-05; the exposure files, the crosswalk, the WCRP points and `catalog.json` 2026-10-06; `transit_supply.json` 2026-10-09; `health_series.json`
   2026-10-12; the ACS small-area files and the education, health, infrastructure and environment series 2026-10-14; the facility, conditions and
   nonprofit files 2026-10-17; the community, landslide and age files 2026-10-18; the WCRP index and Social Capital files 2026-10-19.
-- **Nightly refresh**: `refresh_network.py` runs `registry.apply()` last, in both of its paths, and `refresh-transit.yml` commits
-  `dictionary_src/data_ledger.json` with `site/data` (and counts it when it decides whether anything changed). `rebuild.yml` already ran `registry.py`; it now
-  commits the ledger too. Both bot pull requests therefore pass `python registry.py --check` in `tests.yml`, which compares hashes, counts and sizes and never a
-  date with today.
-- **Conflicts**: two branches that change data both change the ledger. Take main's `data_ledger.json` and run `python registry.py`: the branch's changed files
-  get the build date.
-- **Versions** count every build that changed a file's content. A branch built several times with different content counts each build, although only the last
-  is published; before opening or updating a pull request, `python ledger.py --backfill origin/main` and then `python registry.py` count the branch once.
+- **Who writes it**: only the nightly job (`refresh-transit.yml`), with `python registry.py --record`. A pull request leaves it alone, so two that change data
+  do not conflict on it. Until the next record, `registry.py` works out in memory the rows of the files that changed since the last one
+  (`registry.ledger_now`), and the site publishes those.
+- **Dates of a change**: the Puerto Rico date of the last first-parent commit that touched the file, which on main is the merge that published it
+  (`ledger.publication_days`). So the page shows the same date before and after the nightly record. The files that are built, not stored
+  (`docs/generated-files.md`), take the date of the last commit. Git needs its whole history for this: a shallow clone, as in the Tests workflow, gives every change the date of its last commit.
+- **Versions** count one more for each record that finds new content: two merges of one file on the same day count once.
 
 ## 5. The Compliance review column
 
@@ -219,7 +218,7 @@ Repositorio (source: GitHub Docs, About repositories), highlighted.
 ## 9. Checks
 
 ```
-python registry.py --check          the ledger and registry.json are current
+python registry.py --check          registry.json is current
 python ledger.py --count places.json --fields
 python -m unittest tests.test_ledger tests.test_workflows
 node --test tests/datamgmt.test.js

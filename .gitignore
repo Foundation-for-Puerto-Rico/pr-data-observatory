@@ -11,3 +11,15 @@ build.log
 # A base-map provider key, if one is ever needed (site/js/core/basemap.js, docs/basemap.md): never committed
 site/js/basemap.local.js
 connector/data/
+
+# The generated files: built by python generate.py when the site is tested and published, never committed (docs/generated-files.md)
+/site/i18n/es.*.js
+/site/data/dictionary.json
+/site/data/dictionary_*.json
+/site/data/licences.json
+/site/data/credits.json
+/site/data/catalog.json
+/site/data/catalog_*.json
+/site/data/registry.json
+/site/data/dcat.jsonld
+/site/data/datapackage.json

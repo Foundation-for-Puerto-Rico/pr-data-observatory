@@ -9,22 +9,21 @@ What was kept from the earlier pages, and what is only partly done, is in `docs/
 ```
 git clone https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory.git
 cd pr-data-observatory
+python generate.py        # once after you clone the repository, and again after you change or pull a source (about 2 minutes; generated-files.md)
 python -m http.server 8151 --bind 127.0.0.1 --directory site
 ```
 
-Then open `http://127.0.0.1:8151/index.html`. The address works on that computer only. The page needs the internet for the base map, the icons and the map libraries. There is no build step for the pages: `site/` is what is published.
+Then open `http://127.0.0.1:8151/index.html`. The address works on that computer only. The page needs the internet for the base map, the icons and the map libraries. The pages have no build step; the dictionary, the catalog, the inventory and the Spanish bundles do (`docs/generated-files.md`).
 
 After a change, run the checks that `tests.yml` runs:
 
 ```
 pip install -r requirements.txt
+python generate.py
 python -m unittest discover -s tests
 node --test tests/*.test.js
 python contract.py
 python i18n.py --check
-python i18n.py            # writes site/i18n/; commit what it writes
-python catalog.py --check
-python registry.py --check
 python dictionary.py --check
 python budget.py
 python check_refresh.py
@@ -117,7 +116,7 @@ Nothing in the workspace is a list kept by hand.
 | Workflows: sources | `data/registry.json`: every `.geojson` whose title says "points" | `registry.py` |
 | The timeline's years, the widgets' datasets | The engine (`core/datasets.js`) | `docs/adding-data.md` |
 
-So adding a dataset is what it was (`docs/adding-data.md`): once the build has run and the generated files are committed, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
+So adding a dataset is what it was (`docs/adding-data.md`): once its data file and its records are merged, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
 
 ## The examples of the Workflows page (15 December 2026)
 

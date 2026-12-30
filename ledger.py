@@ -15,14 +15,16 @@ Definitions (docs/data-management.md, section 1, gives them in full with the val
 Content hash: the SHA-256 of the file's JSON in canonical form (keys sorted, no spaces), with the build stamps (STAMPS) left out wherever they are not
 inside a record, so a rebuild that only writes a new date has the same hash. A file that is not JSON is hashed as bytes (line ends as LF).
 
-Ledger (dictionary_src/data_ledger.json): for each file the first-published date, the last date its content changed, how many content versions were
+Ledger (dictionary_src/data_ledger.json, written once a night by `python registry.py --record`): for each file the first-published date, the last date its content changed, how many content versions were
 published, and the current hash, size, records, fields, values and vertices; and a history of the totals, one row per date they changed.
-registry.py updates it on every build (update()); `python ledger.py --backfill` rebuilds it from the git history of main (backfill()).
+Between two records registry.py works out the rows of the files that changed since (update()), with the day each one's change reached the branch
+(publication_days()), so a pull request never writes the ledger; `python ledger.py --backfill` rebuilds it from the git history of main (backfill()).
 Dates are Puerto Rico dates (UTC-4, no daylight saving time).
 
   python ledger.py --count FILE...     the counts of published files (site/data/FILE), with the table each field belongs to (--fields)
   python ledger.py --backfill [REF]    rebuild the ledger's dates and history from the first-parent history of REF (default origin/main), then the working tree
 """
+import fnmatch
 import hashlib
 import gzip
 import json
@@ -34,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import generate
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -877,8 +880,8 @@ def totals(files, items):
 
 def empty_ledger():
     return {"version": VERSION, "about": "Written by registry.py on every build (ledger.update) and rebuilt from git by python ledger.py --backfill; docs/data-management.md. "
-            "first_published never moves; last_updated is the date of the build (or, before 2026-10-19, of the merge into main) that last changed the file's content hash; "
-            "versions counts the content versions published. Dates are Puerto Rico dates (UTC-4). On a merge conflict, take main's version of this file and run python registry.py.",
+            "first_published never moves; last_updated is the date the last change of the file's content hash was published; "
+            "versions counts the content versions published. Dates are Puerto Rico dates (UTC-4). A nightly job writes this file; a pull request leaves it alone (docs/generated-files.md).",
             "files": {}, "removed": {}, "history": []}
 
 
@@ -893,22 +896,24 @@ def dump(led, path=LEDGER):
     Path(path).write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def update(led, cur, items, day):
+def update(led, cur, items, day, days=None):
     """The ledger after a build on `day` whose files are `cur` (current()). A file whose content hash changed gets last_updated = day and one more version;
     a new file gets first_published = day (or its old date, when it was published before and removed); first_published never moves. Counts and sizes
     follow the files. The history gets a row for `day` when the totals differ from the last row (a second build on the same day replaces that row).
-    Returns (ledger, the files whose content changed)."""
+    Returns (ledger, the files whose content changed). `days`: {file: its own day}, for files whose change was published on another day than `day`."""
+    days = days or {}
     led = json.loads(json.dumps(led))   # a copy
     files, removed, changed = led.setdefault("files", {}), led.setdefault("removed", {}), []
     for name in sorted(cur):
         c, old = cur[name], files.get(name)
         if old is None:
             back = removed.pop(name, None)
-            files[name] = {"first_published": back["first_published"] if back else day, "last_updated": day, "versions": (back or {}).get("versions", 0) + 1, **c}
+            d = days.get(name, day)
+            files[name] = {"first_published": back["first_published"] if back else d, "last_updated": d, "versions": (back or {}).get("versions", 0) + 1, **c}
             changed.append(name)
             continue
         if old.get("hash") != c["hash"]:
-            old["last_updated"] = day
+            old["last_updated"] = max(days.get(name, day), old["first_published"])
             old["versions"] = old.get("versions", 1) + 1
             changed.append(name)
         for k in [k for k in old if k not in c and k not in ("first_published", "last_updated", "versions")]:
@@ -954,6 +959,33 @@ def problems(led, cur, items):
     if [h["date"] for h in hist] != sorted({h["date"] for h in hist}):
         P.append("the history has two rows for a date or is out of order")
     return P
+
+
+def publication_days(names, root=ROOT):
+    """(day, {file: day}) from git: the Puerto Rico date on which the last change of each file reached this branch (its last first-parent commit; on main,
+    the merge that published it). `day` is that of the last commit, for the files that no commit holds because they are built (generate.py) and for the row of
+    the history. A file changed in the working tree has today's date. A shallow clone has no dates of files to give, so `day` stands for them too."""
+    def out(*args):
+        r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8")
+        return r.stdout.strip() if r.returncode == 0 else None
+    pr = lambda ts: datetime.fromtimestamp(int(ts), PR_TZ).date().isoformat()
+    head = out("log", "-1", "--format=%ct")
+    if not head:
+        return today(), {}
+    whole = out("rev-parse", "--is-shallow-repository") == "false"
+    # only files that git holds: the log of a built file ends at the commit that stopped storing it, which is not when it last changed
+    held = set((out("-c", "core.quotepath=off", "ls-files", "--", "site/data") or "").splitlines())
+    raw_status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", "site/data"], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout   # not stripped: the first two columns are the state
+    changed = {l[3:].strip('"') for l in (raw_status or "").splitlines()}
+    days = {}
+    for name in names:
+        path = f"site/data/{name}"
+        ts = None if path in changed or path not in held or not whole else out("log", "-1", "--first-parent", "--format=%ct", "--", path)
+        if path in changed:
+            days[name] = today()
+        elif ts:
+            days[name] = pr(ts)
+    return today() if changed else pr(head), days
 
 
 # ── Backfill from git ────────────────────────────────────────────────────────
@@ -1014,7 +1046,8 @@ def backfill(ref="origin/main", log=print):
                     continue
                 touched = True
                 if status == "D":
-                    state.pop(name, None)
+                    if not any(fnmatch.fnmatch(path, p) for p in generate.PATTERNS):   # a built file is still published after git stopped storing it
+                        state.pop(name, None)
                     continue
                 if new not in cache:
                     raw = blobs.read(new)
@@ -1060,7 +1093,7 @@ def main(argv=None):
         ref = argv[1] if len(argv) > 1 else "origin/main"
         led = backfill(ref)
         dump(led)
-        print(f"wrote {LEDGER.relative_to(ROOT)}; now run python registry.py to add the working tree's changes")
+        print(f"wrote {LEDGER.relative_to(ROOT)}; now run python registry.py --record to add the working tree's changes")
         return 0
     print(__doc__)
     return 0
