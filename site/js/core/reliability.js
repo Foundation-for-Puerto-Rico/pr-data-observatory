@@ -76,6 +76,7 @@
     if (r.n.flagged && r.notCarried) out.push({ kind: 'notCarried', n: 0, swatch: null, label: T('Margins of error are not carried through this view; the flags use the published estimates') });
     if (r.withheld) out.push({ kind: 'withheld', n: r.withheld, swatch: null, label: T('No value where the source withholds a figure that could identify one employer, or reports none') });
     if (r.n.bare) out.push({ kind: 'bare', n: r.n.bare, swatch: null, label: bareNote(r.n.bare) });
+    if (L.norm === 'change' && E.V[L.key].trend_note) out.push({ kind: 'trend', n: 0, swatch: null, label: T(E.V[L.key].trend_note) });
     return out;
   }
 
@@ -88,6 +89,7 @@
     if (v.derived) out.push({ kind: 'derived', text: T('Computed in the browser from other series ({formula}); it is not a published figure, and margins of error are not carried through.', { formula: v.derived.formula }) });
     if (v.withheld) out.push({ kind: 'withheld', text: T('Some small-municipality figures are withheld to protect employers’ confidentiality, so the place has no value.') });
     if (v.caution) out.push({ kind: 'dataset', text: T(v.caution) });   // a dataset's own caution, from its file (the drive time to a hospital: which barrios show 0)
+    if (v.trend_note) out.push({ kind: 'trend', text: T(v.trend_note) });   // what the source's own changes do to a comparison of years (rainfall.py)
     out.push({ kind: 'area', text: T('A pattern across places does not describe the people who live there.') });
     return out;
   }

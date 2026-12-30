@@ -37,9 +37,10 @@ SRC = "chirps"
 
 GHCN = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/"
 FULL_YEAR, MIN_YEARS = 360, 5        # a gauge's year counts with 360 daily readings; a gauge counts in the summary with 5 such years
-SHOWN = {"North coast": ("RQW00011641", "RQC00665807", "RQC00666361"), "West": ("RQC00662801", "RQC00665911"), "Southwest": ("RQC00665097", "RQC00663532"),
-         "South coast": ("RQC00667292", "RQC00665020", "RQC00664193"), "Mountains": ("RQC00660061", "RQC00669432", "RQC00664867", "RQC00660158"),
-         "East": ("RQC00665064", "RQC00663657", "RQW00011630"), "El Yunque": ("RQC00666992", "RQC00666805", "RQC00668144"), "Culebra": ("RQC00666343",)}
+SUMMIT, SUMMIT_YEAR = "RQC00666992", 350   # Pico del Este, on top of El Yunque, has no year of 360 readings: the page gives it apart, with years of 350
+SHOWN = {"North coast": ("RQW00011641", "RQC00665807", "RQC00666361"), "West": ("RQC00662801", "RQC00665911"), "Southwest": ("RQC00665097", "RQC00663532", "RQC00668955"),
+         "South coast": ("RQC00667292", "RQC00662723", "RQC00664193"), "Mountains": ("RQC00660061", "RQC00669432", "RQC00664867", "RQC00660158"),
+         "East": ("RQC00665064", "RQC00663657", "RQW00011630"), "El Yunque": ("RQC00666805", "RQC00668144"), "Culebra": ("RQC00666343",)}
 
 
 # ── the zonal mean ──
@@ -108,12 +109,16 @@ def documents():
     few = {n: size[g] for g, n in zip(ids, names) if size[g] < 2}
     common = {"group": G, "sources": [SRC], "ref": f"Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly totals {FIRST}-{LAST}"}
     est = "An estimate from satellites and rain gauges on cells of about 5.5 km, not a measurement: a municipio's figure is the average over its land, and one spot in it can get much more or much less."
-    old = "Do not use it to say whether rain has gone up or down since 1981: the estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025."
-    vs = [{"key": "rain_mm", "label": "Rainfall in the year (estimate, mm)", "unit": "mm", "d": 0, "type": "ratio", **common,
-           "definition": f"The rain that fell in the year, on average over the municipio's land, in millimeters (25.4 mm are one inch). {est} {old}", "trend_note": old,
+    old = "Do not use it to say whether rain has gone up or down since 1981: the estimates read about 9% more than the rain gauges in 1981-1985 and about the same in 2021-2025."
+    listed = lambda rows: ", ".join(rows[:-1]) + " and " + rows[-1]
+    tiny = f"The figures of {listed([f'{n} ({c} of a cell)' if c < 1 else n for n, c in few.items()])} rest on fewer than two cells of about 5.5 km: read them as the rain of the area around them."
+    common |= {"est_by": "Climate Hazards Center", "few": {g: size[g] for g in ids if size[g] < 2}, "caution": tiny}
+    yearly = {**common, "trend_note": old, "against": {"mm": "rain_mm", "pct": "rain_pct", "avg": "rain_avg_mm", "period": f"{NORMAL[0]}-{NORMAL[-1]}"}}   # against: the chat compares each year with the average, never one year with another
+    vs = [{"key": "rain_mm", "label": "Rainfall in the year (estimate, mm)", "unit": "mm", "d": 0, "type": "ratio", **yearly,
+           "definition": f"The rain that fell in the year, on average over the municipio's land, in millimeters (25.4 mm are one inch). {est}",
            "years": ms.series(ids, {y: {g: round(v) for g, v in by.items()} for y, by in mm.items()})},
-          {"key": "rain_pct", "label": "Rainfall in the year (estimate, % of the 1991-2020 average)", "unit": "%", "d": 0, "type": "rate", **common,
-           "definition": f"The rain of the year as a percent of the same place's average for 1991-2020. 100 is an average year, less than 100 a drier one and more than 100 a wetter one. {est} {old}", "trend_note": old,
+          {"key": "rain_pct", "label": "Rainfall in the year (estimate, % of the 1991-2020 average)", "unit": "%", "d": 0, "type": "rate", **yearly,
+           "definition": f"The rain of the year as a percent of the same place's average for 1991-2020. 100 is an average year, less than 100 a drier one and more than 100 a wetter one. {est}",
            "years": ms.series(ids, {y: {g: round(100 * v / avg[g]) for g, v in by.items()} for y, by in mm.items()})},
           {"key": "rain_avg_mm", "label": "Average yearly rainfall, 1991-2020 (estimate, mm)", "unit": "mm", "d": 0, "type": "ratio", **common,
            "definition": f"The average of the 30 yearly totals from 1991 to 2020, in millimeters. {est}",
@@ -128,19 +133,26 @@ def documents():
 
 # ── the comparison with NOAA's gauges ──
 
-def gauge_years(rows):
-    """{year: mm} of the years with FULL_YEAR daily readings that passed NOAA's checks; rows are the lines of a station's file (tenths of a mm)."""
+def gauge_years(rows, need=FULL_YEAR):
+    """{year: mm} of the years with `need` daily readings that passed NOAA's checks; rows are the lines of a station's file (tenths of a mm). A day with the
+    measurement flag P ("missing presumed zero") was not read: it counts as missing."""
     n, total = collections.Counter(), collections.Counter()
     for r in rows:
         y = int(r[1][:4])
-        if r[2] == "PRCP" and not r[5] and FIRST <= y <= LAST:
+        if r[2] == "PRCP" and r[4] != "P" and not r[5] and FIRST <= y <= LAST:
             n[y] += 1
             total[y] += int(r[3])
-    return {y: total[y] / 10 for y in sorted(n) if n[y] >= FULL_YEAR}
+    return {y: total[y] / 10 for y in sorted(n) if n[y] >= need}
 
 
-def gauges():
-    """[(id, name, height in m, [(year, gauge, cell)])] of every gauge of Puerto Rico in NOAA's daily file with a full year since FIRST."""
+def cell_of(lat, lon, t):
+    """(row, column) of the cell over a gauge. The file's corner is a 32-bit number, a hair off 0.05 degrees; a gauge on the line between two cells takes the one to the
+    south or east, as the grid of 0.05 says, and not the one the rounding would give."""
+    return int((lat - t[5]) / t[4] + 1e-3), int((lon - t[2]) / t[0] + 1e-3)
+
+
+def gauges(need=FULL_YEAR):
+    """[(id, name, height in m, [(year, gauge, cell)])] of every gauge of Puerto Rico in NOAA's daily file with a full year since FIRST (need: the readings of a full year)."""
     ms.download(GHCN + "ghcnd-stations.txt", CACHE / "ghcn" / "stations.txt")
     ms.download(GHCN + "ghcnd-inventory.txt", CACHE / "ghcn" / "inventory.txt")
     where = {s[:11]: (float(s[12:20]), float(s[21:30]), float(s[31:37]), s[41:71].strip()) for s in (CACHE / "ghcn" / "stations.txt").read_text(encoding="utf-8").splitlines() if s.startswith("RQ")}
@@ -150,12 +162,12 @@ def gauges():
         if not s.startswith("RQ") or s[31:35] != "PRCP" or int(s[41:45]) < FIRST + 9 or int(s[41:45]) - int(s[36:40]) < 8:
             continue
         lat, lon, high, name = where[s[:11]]
-        r, c = int((lat - t[5]) / t[4]), int((lon - t[2]) / t[0])
+        r, c = cell_of(lat, lon, t)
         if lon < WEST or not (0 <= r < grid[LAST].shape[0] and 0 <= c < grid[LAST].shape[1]) or grid[LAST][r, c] < 0:
             continue
         f = ms.download(f"{GHCN}by_station/{s[:11]}.csv.gz", CACHE / "ghcn" / f"{s[:11]}.csv.gz")
         with gzip.open(f, "rt", encoding="utf-8") as fh:
-            y = gauge_years(csv.reader(fh))
+            y = gauge_years(csv.reader(fh), need)
         if y:
             out.append((s[:11], name, high, [(k, v, float(grid[k][r, c])) for k, v in y.items()]))
     return out
@@ -177,6 +189,8 @@ def compare():
         d = [b / a - 1 for a, b, _ in part]
         print(f"{title}: {len(d)} gauges with {MIN_YEARS} full years or more; median difference {100 * statistics.median(d):+.0f}%; within 10%: {sum(abs(x) <= .1 for x in d)}; within 20%: {sum(abs(x) <= .2 for x in d)}; "
               f"from {100 * min(d):+.0f}% to {100 * max(d):+.0f}%; typical difference in one year {100 * statistics.median(o for *_, o in part):.0f}%; correlation between places {statistics.correlation([a for a, *_ in part], [b for _, b, _ in part]):.2f}")
+    top = next(g for g in gauges(SUMMIT_YEAR) if g[0] == SUMMIT)
+    print(f"{top[1].title()} ({top[2]:.0f} m), years with {SUMMIT_YEAR} readings: {[v[0] for v in top[3]]}: gauge {line(top[3])[0]:,.0f}, cell {line(top[3])[1]:,.0f}, {100 * (line(top[3])[1] / line(top[3])[0] - 1):+.0f}%")
     print("| Years | Gauges with 3 full years or more | Median difference |\n|---|---|---|")
     for since in range(FIRST, LAST, 5):
         part = [[v for v in g[3] if since <= v[0] < since + 5] for g in every.values()]
