@@ -123,6 +123,7 @@ A source is checked daily during the months a release is expected, and otherwise
 <!-- schedule:start (python freshness.py --doc) -->
 | Source | Checked | Daily in | Rebuilt | Merged |
 |---|---|---|---|---|
+| VA Geographic Distribution of VA Expenditures (GDX) | every 30 days | Aug, Sep, Oct | automatic after a code edit | after a person reviews it |
 | Census Building Permits Survey, Island Areas | every 30 days | May, Jun | automatic after a code edit | after a person reviews it |
 | Census County Business Patterns, Puerto Rico | every 30 days | Apr, May, Jun, Jul | automatic after a code edit | after a person reviews it |
 | Act 60 annual reports and quarterly evidence review | every 7 days | Sep, Oct | by hand (local) | after a person reviews it |

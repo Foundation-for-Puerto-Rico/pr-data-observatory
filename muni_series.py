@@ -1,4 +1,4 @@
-"""What the small series builders share (cbp.py, building_permits.py, energy_burden.py): the 78 municipios in the order of the other series
+"""What the small series builders share (cbp.py, building_permits.py, va_gdx.py, energy_burden.py): the 78 municipios in the order of the other series
 files, the download into cache/, and writing or checking a file of site/data/ in the shape of economy_series.json."""
 import json
 import sys

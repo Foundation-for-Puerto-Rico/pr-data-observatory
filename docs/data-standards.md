@@ -265,7 +265,7 @@ layers on it count different things, such as jobs where the work is done beside 
 | Earthquakes | `usgs_comcat`, `usgs_shakemap` | One USGS service lists both. |
 | Boundaries | `census_tiger`, `census_cartographic` | Areas and counts never come from the simplified outlines. |
 | Education series of the innovation index | `unesco_uis`, `wb_wdi` | The World Bank mirrors UNESCO's series. The one with the most recent year is used. |
-| Public money | `usaspending`, `openfema`, `fac`, `ogp`, `jp_pica` | The same dollars at different stages. They are never added together (`docs/spending.md`). |
+| Public money | `usaspending`, `openfema`, `fac`, `ogp`, `jp_pica`, `va_gdx` | The same dollars, at different stages or in more than one report. They are never added together (`docs/spending.md`). |
 
 ## 12. The catalog
 

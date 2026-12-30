@@ -8138,5 +8138,38 @@
   "lineage": {
    "en": "DOE's laboratory spreads the answers of the American Community Survey (2018-2022 survey, in 2022 dollars) over the homes of each area and scales electricity and gas to what the utilities reported for 2022. The survey itself (acs5) gives the share of homes with an electricity cost of $250 or more a month, with margins of error; this source gives an average over all energy, without them."
   }
+ },
+ "va_gdx": {
+  "id": "va_gdx",
+  "kind": "data",
+  "name": "US Department of Veterans Affairs — Geographic Distribution of VA Expenditures (GDX)",
+  "publisher": "US Department of Veterans Affairs (VA), National Center for Veterans Analysis and Statistics",
+  "url": "https://www.va.gov/vetdata/expenditures.asp",
+  "more_links": [
+   {
+    "label": "What each category includes (fiscal year 2025)",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY2025_Report_and_Production_final.pdf"
+   }
+  ],
+  "licence": "US Government work; VA says that its materials are not copyright protected",
+  "licence_class": "open",
+  "short": {
+   "en": "VA expenditures (GDX)",
+   "es": "VA expenditures (GDX)"
+  },
+  "licence_url": "https://department.va.gov/copyright-policy/",
+  "credit": "Source: US Department of Veterans Affairs, Geographic Distribution of VA Expenditures (GDX), fiscal years 2008-2025",
+  "access": "One Excel workbook a fiscal year, no key. Up to 2023 the sheet 'PR' lists the 78 municipios in thousands of dollars; since 2024 the two county sheets (direct and indirect) list them in dollars. The build stops if a year does not have the 78 municipios or if the categories do not add up to the total. One exception: VA leaves insurance out of the 2024 total.",
+  "cadence": "Yearly: fiscal year 2025 was prepared in September 2026.",
+  "used_for": "VA's spending in total, on compensation and pensions, on medical care and on education, by municipio and fiscal year (va_gdx_series.json).",
+  "terms_note": "VA's copyright page, read on 2026-12-30, says that government-produced materials on its websites are not copyright protected. The categories changed in fiscal year 2024, when payments to survivors and adapted homes and cars got categories of their own and general operating expenses were left out (burial benefits are named apart only in the guide for 2025), so earlier and later years are not joined.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "VA's statistics center puts the report together each year. Its notes say that compensation, pensions, education and vocational rehabilitation come from USAspending.gov for fiscal years 2012 to 2023, and from VA's benefits office since 2024. For 2009 to 2011 they name FAADS, an older federal list of awards, for compensation, pensions and vocational rehabilitation; the sheet for 2008 names no source. Medical care comes from VA's Allocation Resource Center and its financial system. USAspending reports awards of the same programs (one is listing 64.109), so the two are never added."
+  }
  }
 }

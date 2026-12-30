@@ -1,0 +1,485 @@
+[
+ {
+  "id": "va_gdx.va_total",
+  "ask": {
+   "en": [
+    "veterans affairs spending",
+    "va spending"
+   ],
+   "es": [
+    "gasto de asuntos del veterano",
+    "gasto de la va"
+   ]
+  },
+  "name": "Veterans Affairs spending, total (since 2024)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "Everything the Department of Veterans Affairs (VA) spent in each municipio, in fiscal years 2024 and 2025.",
+  "definition": "All the money VA's report places in the municipio in the federal fiscal year, direct and indirect: compensation and pensions, payments to survivors, medical care, education, construction, loan guaranty, adapted homes and cars, memorial benefits and, only in 2025, insurance. General operating expenses are not in it. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2024,
+   "last": 2025,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $2.69 billion in fiscal year 2025 and $2.39 billion in 2024. Highest in 2025: San Juan ($281.1 million), Bayamón ($193.3 million), Carolina ($138.9 million). Lowest: Culebra ($1.1 million), Maricao ($2.0 million).",
+  "caveats": [
+   "The total is not what residents receive: construction is booked where the VA facility is (in fiscal year 2025, half in Morovis and half in San Juan).",
+   "The 2024 total leaves out insurance ($1,142,415 in Puerto Rico, $131,323 of it in San Juan), as VA's workbook does. The 2025 total includes it ($1,286,199).",
+   "Totals are net: a category can be negative. Loan guaranty is -$385,687 for Puerto Rico in 2025.",
+   "VA's direct and indirect totals are not shown apart: in 2024 the loan guaranty program is direct and adapted homes are indirect, and in 2025 it is the other way around.",
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's benefits office supplies the figures for compensation, pensions, education and vocational rehabilitation since fiscal year 2024, and USAspending reports awards of the same programs, such as compensation for veterans (economy.fed_prog_va_compensation).",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "va_gdx.va_total_to2023",
+   "economy.fed_prog_va_compensation"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_total"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs spending, total (since 2024)",
+     "href": "index.html#e=va_total.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_total_to2023",
+  "ask": {
+   "en": [
+    "veterans affairs spending before 2024"
+   ],
+   "es": [
+    "gasto de asuntos del veterano antes de 2024"
+   ]
+  },
+  "name": "Veterans Affairs spending, total (2008-2023)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "Everything the Department of Veterans Affairs (VA) spent in each municipio, every fiscal year from 2008 to 2023.",
+  "definition": "All the money VA's report places in the municipio in the federal fiscal year: compensation and pensions, medical care, education, construction, insurance and VA's general operating expenses. VA books its loan guaranty money in Texas, so there is none here. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $2.24 billion in fiscal year 2023 and $1.00 billion in 2008. Highest in 2023: San Juan ($250.4 million), Bayamón ($165.2 million), Carolina ($115.2 million). Lowest: Culebra ($1.1 million), Maricao ($1.7 million).",
+  "caveats": [
+   "The total is not what residents receive. Construction and VA's operating expenses are booked where its offices are: most of the operating expenses are in San Juan from 2010 to 2021, and in Guaynabo in 2008, 2022 and 2023.",
+   "Loan guaranty is 0 for Puerto Rico in every year: VA books all of it in Travis County, Texas, where the payments are processed.",
+   "Totals are net: a category can be negative, as construction in San Juan in 2023 (-$2.5 million).",
+   "VA's direct and indirect totals are not shown apart: in 2024 the loan guaranty program is direct and adapted homes are indirect, and in 2025 it is the other way around.",
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's notes say that it took its figures for compensation, pensions, education and vocational rehabilitation from USAspending.gov for fiscal years 2012 to 2023. For 2009 to 2011 they name an older federal list of awards (FAADS) for compensation, pensions and vocational rehabilitation. The sheet for 2008 names no source.",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation.",
+   "In fiscal year 2009 VA's own total for Puerto Rico is 0.5% higher than its 78 municipios. The observatory uses the sum of the municipios."
+  ],
+  "see_also": [
+   "va_gdx.va_total",
+   "economy.fed_prog_va_compensation"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_total_to2023"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs spending, total (2008-2023)",
+     "href": "index.html#e=va_total_to2023.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_cp",
+  "ask": {
+   "en": [
+    "veterans compensation and pensions",
+    "veterans pensions"
+   ],
+   "es": [
+    "compensacion y pensiones de veteranos",
+    "pensiones de veteranos"
+   ]
+  },
+  "name": "Veterans Affairs compensation and pensions (since 2024)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) paid in compensation and pensions in each municipio, in fiscal years 2024 and 2025.",
+  "definition": "Compensation for a disability from military service, and pensions for veterans. Payments to survivors are apart since 2024. Burial benefits are apart in 2025; VA does not say where they are in 2024. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2024,
+   "last": 2025,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $1.40 billion in fiscal year 2025 and $1.15 billion in 2024. Highest in 2025: San Juan ($108.4 million), Bayamón ($84.1 million), Ponce ($70.0 million). Lowest: Culebra ($538,976), Maricao ($1.2 million).",
+  "caveats": [
+   "2024 and 2025 may not be fully comparable: VA's guide for 2025 puts burial benefits with memorial benefits, and its notes for 2024 do not say where they are.",
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's benefits office supplies the figures for compensation, pensions, education and vocational rehabilitation since fiscal year 2024, and USAspending reports awards of the same programs, such as compensation for veterans (economy.fed_prog_va_compensation).",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "va_gdx.va_cp_to2023",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_cp"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs compensation and pensions (since 2024)",
+     "href": "index.html#e=va_cp.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_cp_to2023",
+  "ask": {
+   "en": [
+    "veterans compensation and pensions before 2024"
+   ],
+   "es": [
+    "compensacion y pensiones de veteranos antes de 2024"
+   ]
+  },
+  "name": "Veterans Affairs compensation and pensions (2008-2023)",
+  "domain": "public-money",
+  "domains": [
+   "public-money"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) paid in compensation and pensions in each municipio, every fiscal year from 2008 to 2023.",
+  "definition": "Compensation for a disability from military service, pensions, payments to survivors, and burial benefits. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $1.20 billion in fiscal year 2023 and $491.5 million in 2008. Highest in 2023: San Juan ($98.9 million), Bayamón ($78.2 million), Ponce ($58.9 million). Lowest: Culebra ($610,111), Maricao ($1.0 million).",
+  "caveats": [
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's notes say that it took its figures for compensation, pensions, education and vocational rehabilitation from USAspending.gov for fiscal years 2012 to 2023. For 2009 to 2011 they name an older federal list of awards (FAADS) for compensation, pensions and vocational rehabilitation. The sheet for 2008 names no source.",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation.",
+   "In fiscal year 2009 VA's own total for Puerto Rico is 0.5% higher than its 78 municipios. The observatory uses the sum of the municipios."
+  ],
+  "see_also": [
+   "va_gdx.va_cp",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total_to2023"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_cp_to2023"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs compensation and pensions (2008-2023)",
+     "href": "index.html#e=va_cp_to2023.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_medical",
+  "ask": {
+   "en": [
+    "veterans medical care",
+    "va medical care"
+   ],
+   "es": [
+    "cuidado medico de veteranos",
+    "gasto medico de la va"
+   ]
+  },
+  "name": "Veterans Affairs medical care (since 2024)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "health"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) spent on medical care for the patients who live in each municipio, in fiscal years 2024 and 2025.",
+  "definition": "Medical care in VA's facilities and in the community, research, prosthetics and canteens. Medical care is placed where the patient lives, not where the care is given. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2024,
+   "last": 2025,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $1.06 billion in fiscal year 2025 and $1.02 billion in 2024. Highest in 2025: San Juan ($139.4 million), Bayamón ($90.9 million), Carolina ($65.7 million). Lowest: Culebra ($568,880), Maricao ($641,881).",
+  "caveats": [
+   "Care is placed where the patient lives, not where it is given. Research is placed at VA's facility.",
+   "Do not add it to the federal awards from USAspending, which count the awards of every department, VA among them. VA's notes say that the medical figures come from its Allocation Resource Center and its financial system.",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "va_gdx.va_medical_to2023",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_medical"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs medical care (since 2024)",
+     "href": "index.html#e=va_medical.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_medical_to2023",
+  "ask": {
+   "en": [
+    "veterans medical care before 2024"
+   ],
+   "es": [
+    "cuidado medico de veteranos antes de 2024"
+   ]
+  },
+  "name": "Veterans Affairs medical care (2008-2023)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "health"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) spent on medical care for the patients who live in each municipio, every fiscal year from 2008 to 2023.",
+  "definition": "VA's medical services, their administration and buildings, and research. Medical care is placed where the patient lives, not where the care is given. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $934.0 million in fiscal year 2023 and $434.4 million in 2008. Highest in 2023: San Juan ($149.4 million), Bayamón ($79.9 million), Carolina ($57.0 million). Lowest: Culebra ($534,238), Maricao ($620,736).",
+  "caveats": [
+   "Care is placed where the patient lives, not where it is given. Research is placed at VA's facility.",
+   "San Juan's figure goes from $110.4 million in 2021 to $206.6 million in 2022 and $149.4 million in 2023 in VA's report, which does not explain the change.",
+   "Do not add it to the federal awards from USAspending, which count the awards of every department, VA among them. VA's notes say that the medical figures come from its Allocation Resource Center and its financial system; the sheet for 2008 names no source.",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation.",
+   "In fiscal year 2009 VA's own total for Puerto Rico is 0.5% higher than its 78 municipios. The observatory uses the sum of the municipios."
+  ],
+  "see_also": [
+   "va_gdx.va_medical",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total_to2023"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_medical_to2023"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs medical care (2008-2023)",
+     "href": "index.html#e=va_medical_to2023.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_education",
+  "ask": {
+   "en": [
+    "veterans education benefits",
+    "gi bill"
+   ],
+   "es": [
+    "beneficios de educacion de veteranos",
+    "educacion de veteranos"
+   ]
+  },
+  "name": "Veterans Affairs education and vocational rehabilitation (since 2024)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "education"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) spent on education and vocational rehabilitation in each municipio, in fiscal years 2024 and 2025.",
+  "definition": "Education benefits for veterans and their families, and vocational rehabilitation and employment. Adapted cars and homes are apart since 2024. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2024,
+   "last": 2025,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $73.6 million in fiscal year 2025 and $61.1 million in 2024. Highest in 2025: San Juan ($5.2 million), Bayamón ($4.1 million), Aguadilla ($3.5 million). Lowest: Culebra ($0), Maricao ($34,746).",
+  "caveats": [
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's benefits office supplies the figures for compensation, pensions, education and vocational rehabilitation since fiscal year 2024, and USAspending reports awards of the same programs, such as compensation for veterans (economy.fed_prog_va_compensation).",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation."
+  ],
+  "see_also": [
+   "va_gdx.va_education_to2023",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_education"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs education and vocational rehabilitation (since 2024)",
+     "href": "index.html#e=va_education.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "va_gdx.va_education_to2023",
+  "ask": {
+   "en": [
+    "veterans education benefits before 2024"
+   ],
+   "es": [
+    "beneficios de educacion de veteranos antes de 2024"
+   ]
+  },
+  "name": "Veterans Affairs education and vocational rehabilitation (2008-2023)",
+  "domain": "public-money",
+  "domains": [
+   "public-money",
+   "education"
+  ],
+  "group": "Veterans Affairs",
+  "kind": "variable",
+  "plain": "What the Department of Veterans Affairs (VA) spent on education and vocational rehabilitation in each municipio, every fiscal year from 2008 to 2023.",
+  "definition": "Education benefits for veterans and their families, vocational rehabilitation, adapted cars and adapted homes. The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both. VA changed its categories in 2024, so the years before and after are two series that cannot be compared.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year after the federal fiscal year ends."
+  },
+  "method": "va_gdx.py reads VA's workbook of each fiscal year. Up to 2023 it takes the municipio rows of the sheet for Puerto Rico and turns thousands of dollars into dollars. Since 2024 it takes the rows of Puerto Rico in the two county sheets, direct and indirect. Medical care in 2025 adds VA's two columns (in the community and at VA), and education in 2025 adds the column of vocational rehabilitation. The build stops when the categories of a municipio do not add up to its total; the one exception is insurance in 2024, which VA leaves out of the total. Puerto Rico's figure is the sum of the 78 municipios.",
+  "sources": [
+   "va_gdx"
+  ],
+  "source_detail": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, workbooks of fiscal years 2008 to 2025, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $53.1 million in fiscal year 2023 and $19.3 million in 2008. Highest in 2023: San Juan ($4.4 million), Bayamón ($3.1 million), Ponce ($2.5 million). Lowest: Culebra ($0), Vieques ($25,257).",
+  "caveats": [
+   "A figure can be negative: Culebra has -$675 in fiscal year 2016.",
+   "Do not add it to the federal awards from USAspending: part of the same money is in both. VA's notes say that it took its figures for compensation, pensions, education and vocational rehabilitation from USAspending.gov for fiscal years 2012 to 2023. For 2009 to 2011 they name an older federal list of awards (FAADS) for compensation, pensions and vocational rehabilitation. The sheet for 2008 names no source.",
+   "VA changed its categories in fiscal year 2024, so the years before and after are two series. The step between 2023 and 2024 is not a change in spending.",
+   "Federal fiscal years run from 1 October to 30 September. Dollars of each year, not adjusted for inflation.",
+   "In fiscal year 2009 VA's own total for Puerto Rico is 0.5% higher than its 78 municipios. The observatory uses the sum of the municipios."
+  ],
+  "see_also": [
+   "va_gdx.va_education",
+   "economy.fed_prog_va_compensation",
+   "va_gdx.va_total_to2023"
+  ],
+  "where": {
+   "files": [
+    "va_gdx_series.json:va_education_to2023"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Public money · Veterans Affairs (VA)): Veterans Affairs education and vocational rehabilitation (2008-2023)",
+     "href": "index.html#e=va_education_to2023.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ }
+]
