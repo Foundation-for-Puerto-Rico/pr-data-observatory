@@ -1,6 +1,6 @@
 # Simulations (`simulations.html`)
 
-A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month, and the fourth walks out of a tsunami zone. Built 2026-12-23, 24 and 28.
+A page of the Knowledge Area for simulations: what could happen, step by step, on the map. The first one is storm surge, the second closes roads. A third section plays real fire records month by month, the fourth walks out of a tsunami zone, and the fifth shows the sea level by year. Built 2026-12-23, 24, 28 and 30.
 
 ## Rules for every simulation
 
@@ -116,6 +116,50 @@ The data and the municipio outlines load when the section comes near. The map co
 **The check.** With 2020 census blocks and street lengths we counted the residents of the zones again: 52,979 on the north coast (2% more than the USGS) and 2,902 on the south (17% more). In San Juan, 16,841 against 18,805. Where few people live in the zone the difference is large (Manatí: 570 against 40), because we spread a block's residents evenly along its streets and the USGS places them on buildings. The residents without enough time were not checked: that needs the wave's arrival times.
 
 **What the page does not show.** The minute at which the wave arrives, because the files do not have it. The rest of the coast: the USGS measured no walking time for the west, and the official zones (Red Sísmica) state no license. The page links to them and says that it does not replace them.
+
+## 5. Sea level rise by year
+
+**Both parts are NOAA's**: the heights by year and scenario (its 2022 report, at the San Juan tide gauge) and the maps of the land under water at each foot. We only join them, and count the 2020 residents with `exposure.py`.
+
+| File | What it does |
+|---|---|
+| `sea_level_rise.py` | Writes `site/data/sea_level_rise.json` (heights at two gauges, areas, places) and `sea_level_rise.png` (131 KB). About half a minute. `--check` rebuilds and compares; `--refresh` asks NOAA for the heights again. |
+| `site/js/sea_level_page.js` | The map, the scenario and year controls, the figures, the chart and the tables. `simulations_page.js` loads it when the section comes near. The address keeps the choices (`#ls=<0 to 4>&ly=<year>&lb=1`; `lb` is the table by barrio, which loads `exposure_barrio.json`). |
+| `site/js/twin3d.js` (`SCENARIOS`) | The same heights in the 3D view, to 2150. A test compares them with the JSON. |
+
+Height in feet above the level of the maps, and residents:
+
+| Scenario | 2050 | 2070 | 2100 |
+|---|---|---|---|
+| Low | 0.7: fewer than 11,005 | 0.95: fewer than 11,005 | 1.3: 11,005 to 16,777 |
+| Intermediate-Low | 0.9: fewer than 11,005 | 1.3: 11,005 to 16,777 | 1.9: 11,005 to 16,777 |
+| Intermediate | 0.98: fewer than 11,005 | 1.6: 11,005 to 16,777 | 3.5: 25,302 to 42,393 |
+| Intermediate-High | 1.2: 11,005 to 16,777 | 2.4: 16,777 to 25,302 | 5.1: 63,851 to 87,127 |
+| High | 1.4: 11,005 to 16,777 | 3.1: 25,302 to 42,393 | 6.9: 87,127 to 111,795 |
+
+**Always two numbers.** A height falls between two of NOAA's maps, so the page gives the count of the map below and of the map above, never a number in between. Under 1 ft it says "fewer than 11,005", not zero.
+
+**The two starting points.** NOAA's API gives the heights above 2005 (its value for 2005 is zero in every scenario; the [Sea Level Rise Viewer FAQ](https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf) says "The 2022 projections actually start in 2005"). The maps start from mean higher high water of the 1983-2001 tidal epoch. The [2022 report](https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf), section 2.4, says: "Note that the current National Tidal Datum Epoch (NTDE) has a baseline of 1992 (midpoint of the 1983–2001 epoch). Comparisons between the projections here and calculations tied to the NTDE will require an adjustment between 1992 and 2000 (see Table A1.2 for offsets)." NOAA gives the size: 2 cm from 1992 to 2000 and 1 cm from 2000 to 2005, in Table A1.2 for the Caribbean and in its [API for each gauge](https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=9755371). So we add 3 cm (0.1 ft). From 2030 to 2100 it moves two of the 40 cases over a whole foot, both from under 1 ft to over it: Low in 2080 and Intermediate-Low in 2060.
+
+**Why San Juan stands for all of Puerto Rico.** NOAA gives projections for one more gauge, Magueyes Island (Lajas). To 2100 the two differ by 2 cm at most, and with the 3 cm they always fall between the same two maps. Without them they would differ in two cases (Intermediate-High in 2090 and 2100), because the heights there are within 1 cm of a whole foot. After 2100, which only the 3D view shows, they differ in two (Intermediate-High in 2110 and 2140).
+
+**The picture.** A cell of 0.0005 degrees (about 55 m) takes what NOAA's polygons say at its center. Land under water, without what is already wet at high tide today:
+
+| Feet | NOAA's polygons, km² | Drawn, km² | | Feet | NOAA's polygons, km² | Drawn, km² |
+|---|---|---|---|---|---|---|
+| 1 | 91.4 | 91.5 | | 6 | 341.9 | 342.0 |
+| 2 | 152.3 | 152.7 | | 7 | 386.0 | 386.3 |
+| 3 | 199.3 | 200.0 | | 8 | 432.0 | 432.4 |
+| 4 | 246.4 | 246.7 | | 9 | 468.1 | 468.3 |
+| 5 | 298.1 | 298.2 | | 10 | 500.9 | 500.5 |
+
+NOAA's areas are measured on a grid five times finer. The low areas not connected to the sea (9 to 25 km²) are drawn within 0.3 km².
+
+**Residents already on wet ground.** 3,392 of the 11,005 residents counted at 1 ft live in blocks whose point is wet in NOAA's map of today's high tide (0 ft). The page says so.
+
+**What it leaves out.** Surge, rain, groundwater, erosion, subsidence beyond the trend of the gauge, and new construction. NOAA calls its maps a screening-level tool.
+
+**Not verified.** The API calls its low and high values a confidence interval and does not state the level. The report uses the 17th and 83rd percentiles for its likely ranges, but we did not confirm that these are the same, so the page says only "low and high values".
 
 ## Adding a simulation
 

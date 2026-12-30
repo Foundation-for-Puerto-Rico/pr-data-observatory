@@ -129,9 +129,9 @@
     $('#suMap').scrollIntoView({ block: 'nearest' });
   });
   function focus(id) { const m = M.municipios.find(x => x.geoid === id); if (m) { const [w, s, e, n] = m.box; map.fitBounds([[s, w], [n, e]], { animate: false }); } }
-  // the address holds every section of the page: each one changes only its own part (js/closures_page.js x and f, js/fires_page.js fm and fy, js/tsunami_page.js tc, td and tm)
+  // the address holds every section of the page: each one changes only its own part (js/closures_page.js x and f, js/fires_page.js fm and fy, js/tsunami_page.js tc, td and tm, js/sea_level_page.js ls, ly and lb)
   function write() {
-    const rest = root.location.hash.slice(1).split('&').filter(p => /^(x|f|fm|fy|tc|td|tm)=/.test(p)), h = [`c=${S.c}`, ...(S.m ? [`m=${S.m}`] : []), ...rest].join('&');
+    const rest = root.location.hash.slice(1).split('&').filter(p => /^(x|f|fm|fy|tc|td|tm|ls|ly|lb)=/.test(p)), h = [`c=${S.c}`, ...(S.m ? [`m=${S.m}`] : []), ...rest].join('&');
     if (root.location.hash.slice(1) !== h) root.history.replaceState(null, '', '#' + h);
   }
 
@@ -145,4 +145,8 @@
     }).catch(() => { m.getContainer().dataset.basemap = 'off'; });
   }
   root.SimulationsPage.basemap = basemap;
+
+  // the script of the fifth section loads when the section comes near, so the page starts as light as before
+  const near = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { near.disconnect(); const s = doc.createElement('script'); s.src = 'js/sea_level_page.js?v=1'; doc.body.appendChild(s); } }, { rootMargin: '900px' });
+  near.observe($('#sealevel'));
 })(typeof window !== 'undefined' ? window : globalThis);

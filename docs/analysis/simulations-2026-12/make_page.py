@@ -1,6 +1,6 @@
 """Writes the Knowledge Area page "Simulations" (site/simulations.html) and its Spanish (i18n_src/es/simulations.json).
 
-  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) road_closures.json (road_closures.py) and tsunami_walk.json (tsunami_walk.py);
+  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) road_closures.json (road_closures.py), tsunami_walk.json (tsunami_walk.py) and sea_level_rise.json (sea_level_rise.py);
                                                            write the page and the Spanish of the page, site/js/simulations_page.js, site/js/closures_page.js and site/js/sim_player.js.
                                                            Then run python i18n.py.
 
@@ -81,6 +81,22 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("They start to walk", "Empiezan a caminar"), ("In the zone", "En la zona"),
     ("Leaving right away, {a} residents would not have enough time. After waiting 5 minutes, {b}. After waiting 10, {c}.", "Si salen de inmediato, {a} residentes no tendrían tiempo suficiente. Si esperan 5 minutos, {b}. Si esperan 10, {c}."),
     ("Residents without enough time, by when they start to walk. Select a municipio to see it on the map.", "Residentes sin tiempo suficiente, según cuándo empiezan a caminar. Seleccione un municipio para verlo en el mapa."),
+    # site/js/sea_level_page.js
+    ("Low", "Bajo"), ("Intermediate-Low", "Intermedio-bajo"), ("Intermediate", "Intermedio"), ("Intermediate-High", "Intermedio-alto"), ("High", "Alto"), ("Year", "Año"), ("Scenario", "Escenario"),
+    ("fewer than {n}", "menos de {n}"), ("{n} or more", "{n} o más"), ("{a} to {b}", "{a} a {b}"), ("{a} at {x} ft, {b} at {y} ft", "{a} con {x} pies, {b} con {y} pies"), ("{a} to {b} ft", "{a} a {b} pies"),
+    ("{ft} ft above the level of the maps", "{ft} pies sobre el nivel de los mapas"),
+    ("residents live where the sea would be: the first number at {a} ft, the second at {b} ft", "residentes viven donde estaría el mar: la primera cifra es con {a} pies y la segunda, con {b}"),
+    ("NOAA's low and high values for this scenario and year", "valores bajo y alto de NOAA para este escenario y año"),
+    ("under the sea at {n} ft", "bajo el mar con {n} pies"), ("also at {n} ft", "también con {n} pies"), ("under the sea at 1 ft; not all yet", "bajo el mar con 1 pie; todavía no todo"),
+    ("low area not connected to the sea", "área baja sin conexión con el mar"), ("already wet at high tide today", "ya se moja hoy con la marea alta"),
+    ("The five scenarios in {year}. This page does not say which one will happen.", "Los cinco escenarios en {year}. Esta página no dice cuál ocurrirá."),
+    ("Height (ft)", "Altura (pies)"), ("Residents where the sea would be", "Residentes donde estaría el mar"),
+    ("% of its residents, at most", "% de sus residentes, como máximo"), ("The number is between the two columns.", "La cantidad está entre las dos columnas."), ("The height is under 1 ft, so each number is a maximum.", "La altura es de menos de 1 pie, así que cada cifra es un máximo."),
+    ("At {n} ft", "Con {n} pies"), ("At 1 ft", "Con 1 pie"), ("under the sea at 1 ft", "bajo el mar con 1 pie"), ("Low area, apart", "Área baja, aparte"),
+    ("residents in low areas not connected to the sea, counted apart", "residentes en áreas bajas sin conexión con el mar, contados aparte"),
+    ("residents live where the sea would be: the count at 1 ft is the lowest one we have", "residentes viven donde estaría el mar: la cifra con 1 pie es la más baja que tenemos"),
+    ("Select a place to see it on the map.", "Seleccione un lugar para verlo en el mapa."), ("The figures of a barrio are approximate.", "Las cifras de un barrio son aproximadas."),
+    ("Height of the sea in San Juan by scenario (ft)", "Altura del mar en San Juan según el escenario (pies)"), ("Map of the land under the sea in {year}, {scenario} scenario", "Mapa del terreno bajo el mar en {year}, escenario {scenario}"),
     ("Bridge", "Puente"), ("Most affected barrio", "Barrio más afectado"),
     ("Bridges that are the only way out for the most residents", "Puentes que son la única salida para más residentes"),
     ("Bridges whose closure lengthens the drive of the most residents by {n} minutes or more", "Puentes cuyo cierre alarga {n} minutos o más el viaje de más residentes"),
@@ -102,6 +118,14 @@ def build():
     C = json.loads((ROOT / "site" / "data" / "road_closures.json").read_text(encoding="utf-8"))
     W = json.loads((ROOT / "site" / "data" / "tsunami_walk.json").read_text(encoding="utf-8"))["coasts"]
     n0, n10 = f"{W['north']['late'][0]:,}", f"{W['north']['late'][2]:,}"
+    N = json.loads((ROOT / "site" / "data" / "sea_level_rise.json").read_text(encoding="utf-8"))
+    ft = lambda sc, y, st="san_juan", add=None: (N["stations"][st]["cm"][sc][N["years"].index(y)][0] + (sum(N["stations"][st]["offset_cm"].values()) if add is None else add)) / 30.48   # noqa: E731
+    when = [(sc, y) for sc in N["stations"]["san_juan"]["cm"] for y in range(2030, 2101, 10)]
+    if any(int(ft(sc, y)) != int(ft(sc, y, "magueyes")) for sc, y in when) or [(sc, y) for sc, y in when if int(ft(sc, y, add=0)) != int(ft(sc, y))] != [("Low", 2080), ("Intermediate-Low", 2060)]:
+        raise SystemExit("the text says that the two gauges never fall in different feet, and that the 3 cm move only Low in 2080 and Intermediate-Low in 2060")
+    slr = lambda n: f"{sum(X['vars'][f'slr_{n}ft']['pop']):,}"   # noqa: E731
+    lo, hi = int(ft("Low", 2100)), int(ft("High", 2100))
+    gap = f"{max(abs(k['drawn'] / k['noaa'] - 1) for k in N['km2'].values()) * 100:.1f}"
     ev = [next(b for b in C["bridges"] if b["id"] == i) for i in C["events"]]
     n_hosp, tested = len(C["hospitals"]), f"{C['notes']['tested']:,}"
     total, unclear = f"{C['notes']['bridges']:,}", f"{C['notes']['ambiguous'] + C['notes']['no_road']:,}"
@@ -112,7 +136,7 @@ def build():
     ref = (ROOT / "site" / "birds.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
     roads_v = re.search(r"js/roads\.js\?v=(\d+)", (ROOT / "site" / "reach-15.html").read_text(encoding="utf-8")).group(1)
-    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"account_tree", "dark_mode", "explore", "grid_view", "info", "light_mode", "play_arrow", "pause", "cyclone", "zoom_out_map", "compare_arrows", "block"})
+    icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"account_tree", "dark_mode", "explore", "grid_view", "info", "light_mode", "play_arrow", "pause", "cyclone", "zoom_out_map", "compare_arrows", "block", "water"})
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -131,7 +155,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
-<link rel="stylesheet" href="css/simulations.css?v=4">
+<link rel="stylesheet" href="css/simulations.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
 </head>
@@ -155,7 +179,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#tsunami">{t("Tsunami", "Tsunami")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#tsunami">{t("Tsunami", "Tsunami")}</a><a href="#sealevel">{t("Sea level by year", "Nivel del mar por año")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -195,6 +219,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">compare_arrows</span>{t("Storm surge is not sea level rise", "La marejada ciclónica no es el aumento del nivel del mar")}</h2>
     <div class="note"><b>{t("Storm surge is sudden.", "La marejada ciclónica es repentina.")}</b> {t("It arrives with a hurricane and drains afterward.", "Llega con un huracán y luego el agua se retira.")}</div>
     <div class="note"><b>{t("Sea level rise is slow.", "El aumento del nivel del mar es lento.")}</b> {t("It happens over decades and the land stays under water. A higher sea also lets surge reach farther inland. This simulation does not include that effect.", "Ocurre a lo largo de décadas y el terreno queda bajo el agua. Con el mar más alto, la marejada también llega más adentro. Esta simulación no incluye ese efecto.")}</div>
+    <p class="pm-small"><a href="#sealevel">{t("See sea level rise by year, with the residents in each place", "Ver el aumento del nivel del mar por año, con los residentes de cada lugar")}</a></p>
     <p class="pm-small"><a href="3d.html">{t("See sea level rise by year in the 3D view", "Ver el aumento del nivel del mar por año en la vista 3D")}</a></p>
   </section>
 
@@ -290,6 +315,34 @@ def build():
     <p class="pm-small">{t("A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.", "Que un municipio no esté en la tabla no quiere decir que esté a salvo: estos mapas cubren solo parte de la costa y un tsunami por cada lado.")}</p>
   </section>
 
+  <section class="block" id="sealevel">
+    <h2><span class="ms-icon" aria-hidden="true">water</span>{t("5 · Sea level rise by year", "5 · Aumento del nivel del mar por año")}</h2>
+    <p class="su-label">{t("Simulation, not a forecast", "Simulación, no es un pronóstico")}</p>
+    <p class="pm-p">{t(f"How much the sea rises depends on how much the planet warms and on how the ice responds. That is why NOAA gives five scenarios and not one number. In 2050 they are close to each other: from {ft('Low', 2050):.1f} to {ft('High', 2050):.1f} ft in San Juan. In 2100 they are far apart: from {ft('Low', 2100):.1f} to {ft('High', 2100):.1f} ft. In the lowest one, the sea would reach land where {slr(lo)} to {slr(lo + 1)} people lived in 2020. In the highest one, {slr(hi)} to {slr(hi + 1)}.", f"Cuánto sube el mar depende de cuánto se caliente el planeta y de cómo responda el hielo. Por eso NOAA da cinco escenarios y no una sola cifra. En 2050 se parecen: de {ft('Low', 2050):.1f} a {ft('High', 2050):.1f} pies en San Juan. En 2100 se separan: de {ft('Low', 2100):.1f} a {ft('High', 2100):.1f} pies. En el más bajo, el mar llegaría a terrenos donde vivían de {slr(lo)} a {slr(lo + 1)} personas en 2020. En el más alto, de {slr(hi)} a {slr(hi + 1)}.")}</p>
+    <p class="pm-p ts-pick"><span><label for="slScenario">{t("NOAA scenario", "Escenario de NOAA")}</label> <select id="slScenario"><option value="0">{t("Low", "Bajo")}</option><option value="1">{t("Intermediate-Low", "Intermedio-bajo")}</option><option value="2" selected>{t("Intermediate", "Intermedio")}</option><option value="3">{t("Intermediate-High", "Intermedio-alto")}</option><option value="4">{t("High", "Alto")}</option></select></span></p>
+    <div id="slPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="slMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="slLegend" data-t="skip"></p>
+        <p class="pm-small" id="slStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="slHome">{t("See all of Puerto Rico", "Ver todo Puerto Rico")}</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="slNow" data-t="skip"></p>
+        <div class="su-figs" id="slFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>{t("Why there are two numbers.", "Por qué hay dos cifras.")}</b> {t("NOAA has a map for each whole foot, and the height of a year falls between two of them. The number of residents is somewhere between the two, and we do not guess where.", "NOAA tiene un mapa para cada pie entero, y la altura de un año cae entre dos de ellos. La cantidad está entre las dos cifras, y no adivinamos dónde.")}</div>
+    <div class="note"><b>{t("They are the residents of 2020.", "Son los residentes de 2020.")}</b> {t("The page does not say how many people will live there in the future. It also does not say what will happen to a house: it is for looking at areas.", "La página no dice cuántas personas vivirán ahí en el futuro. Tampoco dice qué pasará con una casa: sirve para mirar áreas.")}</div>
+    <div class="note"><b>{t("What this map leaves out.", "Lo que no incluye este mapa.")}</b> {t("Storm surge, rain, erosion and new construction. With a higher sea, a storm would reach farther inland than what you see here.", "La marejada ciclónica, la lluvia, la erosión y las construcciones nuevas. Con el mar más alto, una tormenta llegaría más adentro de lo que se ve aquí.")}</div>
+    <div class="card pm-tablebox" id="slAll" data-t="skip" tabindex="0" role="region" aria-label="{t("The five scenarios compared", "Comparación de los cinco escenarios")}"></div>
+    <div class="card pm-chart" id="slChart" data-t="skip"></div>
+    <p class="pm-p ts-pick"><span><label for="slLevel">{t("Show the residents by", "Mostrar los residentes por")}</label> <select id="slLevel"><option value="municipio">{t("municipio", "municipio")}</option><option value="barrio">{t("barrio", "barrio")}</option></select></span></p>
+    <div class="card pm-tablebox" id="slTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Residents where the sea would be, by place", "Residentes donde estaría el mar, por lugar")}"></div>
+    <p class="pm-small"><a href="https://coast.noaa.gov/slr/" target="_blank" rel="noopener">{t("NOAA Sea Level Rise Viewer", "Visor de aumento del nivel del mar de NOAA (en inglés)")}</a> · <a href="https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf" target="_blank" rel="noopener">{t("NOAA's 2022 report on the scenarios (PDF, 22 MB)", "Informe de NOAA de 2022 sobre los escenarios (PDF de 22 MB, en inglés)")}</a></p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Whose model it is.", "De quién es el modelo.")}</b> {t("The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.", "El Centro Nacional de Huracanes corrió su modelo de marejada SLOSH con muchos huracanes simulados de cada categoría, con distintas direcciones, velocidades y puntos de entrada. Para cada lugar guardó el agua más alta. El Observatorio no corrió ni cambió el modelo.")}</div>
@@ -300,6 +353,8 @@ def build():
     <div class="note"><b>{t("Fire detections.", "Detecciones de fuegos.")}</b> {t("We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.", "Contamos las detecciones de un solo satélite, NOAA-20, que NASA marca como probables fuegos de vegetación con confianza nominal o alta, solo en años completos. Cada una va al municipio donde está su centro. No publicamos los puntos, porque una detección puede incluir una casa.")}</div>
     <div class="note"><b>{t("Tsunami.", "Tsunami.")}</b> {t("The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.", "El modelo es del USGS. Para cada punto de las calles pavimentadas busca el camino más corto para salir de la zona que se inunda, a un paso lento de 1.2 metros por segundo, y toma en cuenta las cuestas. De los 16 tsunamis que el USGS cartografió, mostramos para cada costa el que tiene más residentes en su zona. Dibujamos las calles en celdas de unos 27 m y sumamos sus conteos por lugar para cada municipio. No incluye a visitantes ni trabajadores, a personas que no pueden caminar a ese paso, calles dañadas ni edificios altos que sirvan de refugio.")}</div>
     <div class="note"><b>{t("Our check of the tsunami figures.", "Nuestra verificación de las cifras de tsunami.")}</b> {t("We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.", "Volvimos a contar los residentes de las dos zonas con los bloques y las calles del Censo 2020. En la costa norte obtuvimos 52,979, y el USGS 51,854. En la costa sur, 2,902 y 2,488. En los municipios con pocos residentes en la zona, los dos conteos pueden diferir mucho más. No verificamos cuántos no tendrían tiempo suficiente.")}</div>
+    <div class="note"><b>{t("Sea level: the heights.", "Nivel del mar: las alturas.")}</b> {t(f"They are NOAA's local projections for the San Juan tide gauge, from the 2022 report. NOAA also gives them for Magueyes Island, in Lajas. The two differ by 2 cm at most until 2100 and always fall between the same two maps, so we use San Juan's for all of Puerto Rico. The projections start in 2005, and the maps start from the average of the highest daily tide from 1983 to 2001, centered in 1992. NOAA's report says that the two need an adjustment, and NOAA gives its size: 3 cm. We add it. It changes the pair of maps in only two cases: Low in 2080 and Intermediate-Low in 2060.", f"Son las proyecciones locales de NOAA para el mareógrafo de San Juan, del informe de 2022. NOAA también las da para Isla Magueyes, en Lajas. Las dos se diferencian en 2 cm como máximo hasta 2100 y siempre caen entre los mismos dos mapas, así que usamos la de San Juan para todo Puerto Rico. Las proyecciones empiezan en 2005, y los mapas parten del promedio de la marea más alta de cada día de 1983 a 2001, con centro en 1992. El informe de NOAA dice que las dos cosas necesitan un ajuste, y NOAA da su tamaño: 3 cm. Lo sumamos. Cambia el par de mapas en solo dos casos: Bajo en 2080 e Intermedio-bajo en 2060.")}</div>
+    <div class="note"><b>{t("Sea level: the map and the residents.", "Nivel del mar: el mapa y los residentes.")}</b> {t(f"NOAA mapped the land that each foot of rise would cover, from 1 to 10. We drew its maps in cells of about 55 m; the area drawn differs from NOAA's by {gap}% at most. We count the residents of each 2020 census block at one point inside it, on NOAA's own maps. The count at 1 ft includes {N['residents_today']:,} residents of blocks whose point is already wet at high tide today on NOAA's map. NOAA calls its maps a screening-level tool: they show the scale of what could flood, not exact places, and are not for permits or legal purposes.", f"NOAA hizo mapas del terreno que cubriría cada pie de aumento, de 1 a 10. Los dibujamos en celdas de unos 55 m; el área dibujada difiere de la de NOAA en {gap}% como máximo. Contamos los residentes de cada bloque censal de 2020 según un punto en su interior, en los mapas originales de NOAA. La cifra con 1 pie incluye {N['residents_today']:,} residentes de bloques cuyo punto, en el mapa de NOAA, ya se moja hoy con la marea alta. NOAA dice que sus mapas son una herramienta de evaluación preliminar: muestran la magnitud de lo que podría inundarse, no lugares exactos, y no sirven para permisos ni fines legales.")}</div>
     <div class="note"><b>{t("Not for one house.", "No es para una casa en particular.")}</b> {t("A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.", "Un bloque es más grande que un solar, y los mapas son de 2018. Sirven para comparar áreas, no para evaluar una propiedad.")}</div>
   </section>
 
@@ -312,8 +367,9 @@ def build():
     <div class="note"><b>{t("Flood area.", "Área inundable.")}</b> {t("FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.", "FEMA, National Flood Hazard Layer, área con 1% de probabilidad anual de inundación. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Fires.", "Fuegos.")}</b> {t("NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.", "NASA FIRMS, detecciones de fuegos activos VIIRS de 375 m, NOAA-20, 2019 a 2025. Datos abiertos.")}</div>
     <div class="note"><b>{t("Tsunami walking times.", "Tiempos de desalojo a pie por tsunami.")}</b> {t("Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.", "Peters y Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; y Wood, Peters y Jones, 2025, conteos de residentes por lugar, doi.org/10.5066/P13GXERU. Datos publicados por el Servicio Geológico de los Estados Unidos (USGS), CC0 1.0.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) y data/tsunami_walk.json con sus dos imágenes (tsunami_walk.py).")}</div>
-    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS; Servicio Geológico de los Estados Unidos.")}</div>
+    <div class="note"><b>{t("Sea level rise.", "Aumento del nivel del mar.")}</b> {t("NOAA Center for Operational Oceanographic Products and Services, sea level rise projections for stations 9755371 (San Juan) and 9759110 (Magueyes Island), from Sweet et al., 2022, Global and Regional Sea Level Rise Scenarios for the United States; and NOAA Office for Coastal Management, Sea Level Rise Viewer, Puerto Rico data of 2017.", "Centro de Productos y Servicios Oceanográficos Operacionales de NOAA (CO-OPS), proyecciones de aumento del nivel del mar para las estaciones 9755371 (San Juan) y 9759110 (Isla Magueyes), de Sweet et al., 2022, Global and Regional Sea Level Rise Scenarios for the United States; y Oficina de Manejo Costero de NOAA, Sea Level Rise Viewer, datos de Puerto Rico de 2017.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json with its two pictures (tsunami_walk.py), data/sea_level_rise.json and data/sea_level_rise.png (sea_level_rise.py) and data/exposure_barrio.json (exposure.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json con sus dos imágenes (tsunami_walk.py), data/sea_level_rise.json y data/sea_level_rise.png (sea_level_rise.py) y data/exposure_barrio.json (exposure.py).")}</div>
+    <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center, CO-OPS and Office for Coastal Management; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes, CO-OPS y Oficina de Manejo Costero de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS; Servicio Geológico de los Estados Unidos.")}</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v={ver("js/core/knowledge.js")}"></script>
@@ -323,7 +379,7 @@ def build():
 <script src="js/core/text.js?v={ver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={ver("js/core/charts.js")}"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=4"></script>
+<script src="js/simulations_page.js?v=5"></script>
 <script src="js/roads.js?v={roads_v}"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
@@ -341,7 +397,7 @@ def build():
         ES.pop(lead, None)
         ES.pop(body, None)
     (ROOT / "site" / "simulations.html").write_text(page, encoding="utf-8", newline="\n")
-    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js, site/js/tsunami_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js, site/js/tsunami_page.js, site/js/sea_level_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
     es.update(ES)
     for one, other, es_one, es_other in JS_PLURAL:
         es[one] = [es_one, es_other]
