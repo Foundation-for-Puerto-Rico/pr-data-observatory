@@ -41,7 +41,7 @@
   async function open() {
     try {
       const [d, g] = await Promise.all([fetchJson('data/fires_monthly.json'), fetchJson('data/municipios.geojson')]);
-      D = d; S = readHash(root.location.hash, D.years); C = counts(D, S.year); start(g);
+      D = d; S = readHash(root.SimulationsPage.address(), D.years); C = counts(D, S.year); start(g);
     } catch (e) { const s = $('#fiStatus'); s.hidden = false; s.textContent = T('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }); return; }
     $('#fiMap').dataset.done = '1';
   }

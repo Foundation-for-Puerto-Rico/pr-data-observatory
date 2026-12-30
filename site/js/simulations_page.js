@@ -43,7 +43,10 @@
   const loc = () => (root.I18N && root.I18N.lang === 'es' ? 'es-PR' : 'en-US');
   const fmt = (v, d = 0) => v == null || !isFinite(v) ? '—' : Number(v).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
   const RGB = COLORS.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-  const S = readHash(root.location.hash);
+  // each section reads its choices when it opens, and a link of the menu may have replaced the address by then: the one the page opened with is kept behind the one of now
+  const first = root.location.hash;
+  Object.assign(root.SimulationsPage, { first, address: () => root.location.hash + '&' + first.slice(1) });
+  const S = readHash(first);
   let M, X, G, map, player;
 
   Promise.all([fetchJson('data/surge_surface.json'), fetchJson('data/exposure_municipio.json')]).then(([m, x]) => {
@@ -149,4 +152,5 @@
   // the script of the fifth section loads when the section comes near, so the page starts as light as before
   const near = new IntersectionObserver((e) => { if (e.some(x => x.isIntersecting)) { near.disconnect(); const s = doc.createElement('script'); s.src = 'js/sea_level_page.js?v=1'; doc.body.appendChild(s); } }, { rootMargin: '900px' });
   near.observe($('#sealevel'));
+  if (/[#&]l[sy]=/.test(first)) $('#sealevel').scrollIntoView();
 })(typeof window !== 'undefined' ? window : globalThis);

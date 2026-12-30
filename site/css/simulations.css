@@ -52,3 +52,5 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 #slPlayer .sim-steps span { width:52px; }
 #slTable caption, #slAll caption { text-align:left; padding:8px 10px; }
 #slTable { max-height:440px; overflow:auto; }
+/* on a phone the tables of this section fit without a sideways scroll, and no number or name breaks in two */
+@media (max-width: 560px) { #slFigures { grid-template-columns:1fr; } #slTable th, #slTable td, #slAll th, #slAll td { padding:6px 4px; font-size:12px; } #slTable td, #slAll td { white-space:nowrap; } }

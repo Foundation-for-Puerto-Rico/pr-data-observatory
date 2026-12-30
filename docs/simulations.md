@@ -127,23 +127,29 @@ The data and the municipio outlines load when the section comes near. The map co
 | `site/js/sea_level_page.js` | The map, the scenario and year controls, the figures, the chart and the tables. `simulations_page.js` loads it when the section comes near. The address keeps the choices (`#ls=<0 to 4>&ly=<year>&lb=1`; `lb` is the table by barrio, which loads `exposure_barrio.json`). |
 | `site/js/twin3d.js` (`SCENARIOS`) | The same heights in the 3D view, to 2150. A test compares them with the JSON. |
 
-Height in feet above the level of the maps, and residents:
+NOAA's central value in feet above the level of the maps, and the residents of the map below and of the map above:
 
 | Scenario | 2050 | 2070 | 2100 |
 |---|---|---|---|
-| Low | 0.7: fewer than 11,005 | 0.95: fewer than 11,005 | 1.3: 11,005 to 16,777 |
-| Intermediate-Low | 0.9: fewer than 11,005 | 1.3: 11,005 to 16,777 | 1.9: 11,005 to 16,777 |
-| Intermediate | 0.98: fewer than 11,005 | 1.6: 11,005 to 16,777 | 3.5: 25,302 to 42,393 |
+| Low | 0.7: 3,392 to 11,005 | 0.95: 3,392 to 11,005 | 1.3: 11,005 to 16,777 |
+| Intermediate-Low | 0.9: 3,392 to 11,005 | 1.3: 11,005 to 16,777 | 1.9: 11,005 to 16,777 |
+| Intermediate | 0.98: 3,392 to 11,005 | 1.6: 11,005 to 16,777 | 3.5: 25,302 to 42,393 |
 | Intermediate-High | 1.2: 11,005 to 16,777 | 2.4: 16,777 to 25,302 | 5.1: 63,851 to 87,127 |
 | High | 1.4: 11,005 to 16,777 | 3.1: 25,302 to 42,393 | 6.9: 87,127 to 111,795 |
 
-**Always two numbers.** A height falls between two of NOAA's maps, so the page gives the count of the map below and of the map above, never a number in between. Under 1 ft it says "fewer than 11,005", not zero.
+**Always two numbers.** A height falls between two of NOAA's maps, so the page gives the count of the map below and of the map above, never a number in between. Under 1 ft the map below is NOAA's 0 ft map (3,392 residents). `sea_level_rise.py` counts it with `exposure.py`'s own blocks, point rule and barrios, because the exposure files start at 1 ft.
 
-**The two starting points.** NOAA's API gives the heights above 2005 (its value for 2005 is zero in every scenario; the [Sea Level Rise Viewer FAQ](https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf) says "The 2022 projections actually start in 2005"). The maps start from mean higher high water of the 1983-2001 tidal epoch. The [2022 report](https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf), section 2.4, says: "Note that the current National Tidal Datum Epoch (NTDE) has a baseline of 1992 (midpoint of the 1983–2001 epoch). Comparisons between the projections here and calculations tied to the NTDE will require an adjustment between 1992 and 2000 (see Table A1.2 for offsets)." NOAA gives the size: 2 cm from 1992 to 2000 and 1 cm from 2000 to 2005, in Table A1.2 for the Caribbean and in its [API for each gauge](https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=9755371). So we add 3 cm (0.1 ft). From 2030 to 2100 it moves two of the 40 cases over a whole foot, both from under 1 ft to over it: Low in 2080 and Intermediate-Low in 2060.
+**The two numbers are not a minimum and a maximum.** They hold for NOAA's central value. NOAA also gives a low and a high value, and the page shows their counts beside them: from the map at or below the low value to the map at or above the high one. Intermediate in 2050 goes from 3,392 (0 ft) to 16,777 (2 ft), and High in 2100 from 87,127 (6 ft) to 150,858 (8 ft). The maps have their own error too. NOAA's [FAQ](https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf) says: "Based on the accuracy of the elevation and tidal surface data used as mapping inputs, users should round to the nearest one-foot mapping increment to view potential impacts."
+
+**What a count is.** Residents of the 2020 census blocks whose internal point (at or near the center) falls in the flooded area. A block counts whole, in or out.
+
+**Where the heights start.** From mean higher high water of 1983-2001, which the page calls the average high tide of 1983-2001. By 2020 all five scenarios were already 10 cm (0.3 ft) above it: 7 cm since 2005 and the 3 cm explained below. A height just under a foot is printed with two decimals (0.98 ft), so that it does not read as the whole foot.
+
+**The two starting points.** NOAA's API gives the heights above 2005 (its value for 2005 is zero in every scenario; the [Sea Level Rise Viewer FAQ](https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf) says "The 2022 projections actually start in 2005"). The maps start from mean higher high water of the 1983-2001 tidal epoch. The [2022 report](https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf), section 2.4, says: "Note that the current National Tidal Datum Epoch (NTDE) has a baseline of 1992 (midpoint of the 1983–2001 epoch). Comparisons between the projections here and calculations tied to the NTDE will require an adjustment between 1992 and 2000 (see Table A1.2 for offsets)." NOAA gives two sizes, 2 cm from 1992 to 2000 and 1 cm from 2000 to 2005, in Table A1.2 for the Caribbean and in its [API for each gauge](https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=9755371). So we add 3 cm (0.1 ft): the sum is ours. From 2030 to 2100 it moves two of the 40 cases over a whole foot, both from under 1 ft to over it: Low in 2080 and Intermediate-Low in 2060.
 
 **Why San Juan stands for all of Puerto Rico.** NOAA gives projections for one more gauge, Magueyes Island (Lajas). To 2100 the two differ by 2 cm at most, and with the 3 cm they always fall between the same two maps. Without them they would differ in two cases (Intermediate-High in 2090 and 2100), because the heights there are within 1 cm of a whole foot. After 2100, which only the 3D view shows, they differ in two (Intermediate-High in 2110 and 2140).
 
-**The picture.** A cell of 0.0005 degrees (about 55 m) takes what NOAA's polygons say at its center. Land under water, without what is already wet at high tide today:
+**The picture.** A cell of 0.0005 degrees (about 55 m) takes what NOAA's polygons say at its center. Land under water, without what is already wet on the 0 ft map:
 
 | Feet | NOAA's polygons, km² | Drawn, km² | | Feet | NOAA's polygons, km² | Drawn, km² |
 |---|---|---|---|---|---|---|
@@ -155,7 +161,11 @@ Height in feet above the level of the maps, and residents:
 
 NOAA's areas are measured on a grid five times finer. The low areas not connected to the sea (9 to 25 km²) are drawn within 0.3 km².
 
-**Residents already on wet ground.** 3,392 of the 11,005 residents counted at 1 ft live in blocks whose point is wet in NOAA's map of today's high tide (0 ft). The page says so.
+**Residents already on wet ground.** 3,392 of the residents counted at every foot (of 11,005 at 1 ft) are in blocks whose point is wet in NOAA's 0 ft map. The page says so beside the figures.
+
+**A recount with current GDAL.** Counting the exposure files' residents again with a current GDAL gives slightly different totals at three heights: 87,113 at 6 ft (published: 87,127), 111,765 at 7 ft (111,795) and 185,639 at 9 ft (185,279). The differences are in Luquillo, Toa Baja and Loíza. The cause is not confirmed. The published files were not rebuilt.
+
+**Shared links.** The section's script loads late, and by then a link of the page's menu may have replaced the address. `simulations_page.js` keeps the address the page opened with, and the fires, tsunami and sea level sections read it behind the current one. A link with `ls` or `ly` opens on this section.
 
 **What it leaves out.** Surge, rain, groundwater, erosion, subsidence beyond the trend of the gauge, and new construction. NOAA calls its maps a screening-level tool.
 

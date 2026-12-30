@@ -4247,7 +4247,7 @@
   "sources": [
    "fema_nfhl",
    "noaa_slr",
-   "noaa_slr_scenarios"
+   "noaa_slr_projections"
   ],
   "source_detail": "flood.geojson. The sea level tiles are streamed live from NOAA, and the year and scenario curves are typed into the page code. Credit lines on the map: 'FEMA NFHL' and 'Sea level rise: NOAA OCM' (the NOAA Office for Coastal Management).",
   "how_to_read": "Read the flood zones as FEMA's mapped hazard. Read the sea level layer as a what-if at the chosen height.",
@@ -4506,7 +4506,6 @@
   "sources": [
    "noaa_slr",
    "noaa_slr_projections"
-   
   ],
   "how_to_read": "Read a year as a position on a scenario curve. Several years show the same layer, because heights are rounded to whole feet.",
   "caveats": [

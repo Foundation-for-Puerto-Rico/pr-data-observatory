@@ -264,7 +264,7 @@
   "group": "Sea level rise",
   "kind": "layer",
   "plain": "How high the sea may be from 2030 to 2100 in five NOAA scenarios, the land it would cover, and how many residents of 2020 live there, as a range.",
-  "definition": "Height of the sea at the San Juan tide gauge for a year and a scenario (NOAA, 2022 report, central value) above the level of NOAA's flood maps: the average of the higher high tide of each day in 1983 to 2001. NOAA maps the land under water at each whole foot, so the page gives the 2020 residents of the map below the height and of the map above it. Under 1 ft it says fewer than the count at 1 ft.",
+  "definition": "Height of the sea at the San Juan tide gauge for a year and a scenario (NOAA, 2022 report, central value) above the level of NOAA's flood maps: the average of the higher high tide of each day in 1983 to 2001. By NOAA's scenarios, about 0.3 ft of that rise had happened by 2020. NOAA maps the land under water at each whole foot, so the page gives the 2020 residents of the map below the height and of the map above it. Under 1 ft, the map below is NOAA's 0 ft map. Beside NOAA's low and high values it gives the counts of the maps around those two.",
   "unit": "ft above mean higher high water, and residents",
   "value_type": "level",
   "geography": "Puerto Rico; cells of about 55 m, residents by municipio and barrio",
@@ -274,7 +274,7 @@
    "last": 2100,
    "frequency": "NOAA issued the projections in 2022."
   },
-  "method": "sea_level_rise.py keeps NOAA's projections for San Juan and Magueyes Island. A height is the projection (cm above 2005) plus 3 cm, NOAA's own offset from 1992 to 2005 at both gauges. From 2030 to 2100 the two gauges always fall between the same two maps, so San Juan's stands for all of Puerto Rico. The residents are those of exposure.py. The picture takes what NOAA's polygons say at the center of each cell of 0.0005 degrees; the land drawn differs from NOAA's by 0.4% at most.",
+  "method": "sea_level_rise.py keeps NOAA's projections for San Juan and Magueyes Island. A height is the projection (cm above 2005) plus 3 cm, our sum of the two offsets that NOAA gives at both gauges: 2 cm from 1992 to 2000 and 1 cm from 2000 to 2005. From 2030 to 2100 the two gauges always fall between the same two maps, so San Juan's stands for all of Puerto Rico. The residents are those of exposure.py; the count at 0 ft uses the same blocks and rule. The picture takes what NOAA's polygons say at the center of each cell of 0.0005 degrees; the land drawn differs from NOAA's by 0.4% at most.",
   "sources": [
    "noaa_slr_projections",
    "noaa_slr_scenarios",
@@ -282,15 +282,15 @@
    "census_tiger"
   ],
   "source_detail": "NOAA CO-OPS Derived Product API (slr_projections, slr_projectionOffsets), read 2026-12-30; NOAA Sea Level Rise Viewer polygons for Puerto Rico (2017 data)",
-  "how_to_read": "Compare scenarios and years, not houses. The number of residents is between the two that the page gives.",
+  "how_to_read": "Compare scenarios and years, not houses. The two numbers of residents are the counts of the maps just below and just above NOAA's middle value. Its low and high values give a wider range.",
   "caveats": [
    "A simulation, not a forecast: NOAA gives several scenarios and this page does not say which one will happen.",
    "The residents are those of the 2020 Census, not future ones.",
    "It leaves out storm surge, rain, erosion and new construction.",
    "Low areas not connected to the sea may flood too and are counted apart.",
-   "NOAA calls its maps a screening-level tool: they show the scale of what could flood, not exact places.",
-   "The count at 1 ft includes 3,392 residents of blocks whose point is already wet at high tide today on NOAA's map.",
-   "The figures of a barrio are approximate: each census block counts whole, by one point."
+   "NOAA calls its maps a screening-level tool: they show the scale of what could flood, not exact places. Its FAQ says to round to the nearest foot.",
+   "The count of every foot includes 3,392 residents of blocks whose point is already wet on NOAA's 0 ft map, the average high tide of 1983 to 2001.",
+   "The figures of a barrio are approximate: each census block counts whole, by one point at or near its center."
   ],
   "see_also": [
    "hazards.slr_inundation",

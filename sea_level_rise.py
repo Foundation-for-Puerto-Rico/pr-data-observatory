@@ -16,7 +16,7 @@ NOAA's own numbers; js/sea_level_page.js and js/twin3d.js add the offset.
 
 The picture is a longitude/latitude grid of 0.0005 degrees (about 55 m). A cell takes what NOAA's polygons say at its center, which keeps the area of each layer. The
 color of a pixel is a code, not a color to look at: red = the first foot at which the cell is low-lying and not connected to the sea (0 never), green = the first foot
-at which the sea reaches it (0 never), blue = 1 where NOAA's map of today's high tide (0 ft) is already wet inside a municipio's outline.
+at which the sea reaches it (0 never), blue = 1 where NOAA's 0 ft map (the average high tide of 1983-2001) is already wet inside a municipio's outline.
 """
 import argparse
 import json
@@ -117,8 +117,24 @@ def pack(low, sea, today):
     return inv.reshape(code.shape).astype(np.uint8), [(int(v) >> 16 & 255, int(v) >> 8 & 255, int(v) & 255) for v in u[1:]]
 
 
-def places(level, file, id_key):
-    """The areas of a level with residents in any of the maps: id, name (and municipio for a barrio) and the box of the outline the table moves the map to."""
+def residents_0ft():
+    """{level: {geoid: residents}} of the blocks whose point is already wet in NOAA's 0 ft map (the average high tide of 1983-2001). The count of each higher foot includes
+    them. The exposure files start at 1 ft; this is the same count (exposure.py: its blocks, its point rule, its barrio of each block) for the map below it."""
+    table = exposure.network.load_block_table(exposure.CACHE / "network", False)
+    b, (ids, _) = exposure.Blocks(table), exposure.crosswalk_ids()
+    wet = {"0": exposure.points_in_polygons(exposure.slr_layer(exposure.slr_gdb(), "slr", 0), b.lon, b.lat)}
+    out = {}
+    for level in ("municipio", "barrio"):
+        rolled, _ = exposure.roll_up(b, exposure.unit_index(b, level, ids[level], exposure.geo.block_barrios(table, False, exposure.CACHE / "geo")), len(ids[level]), wet)
+        out[level] = {g: int(n) for g, n in zip(ids[level], rolled["0"][0]) if n}
+    if sum(out["municipio"].values()) != sum(out["barrio"].values()):
+        raise SystemExit("sea_level_rise: the residents at 0 ft of the barrios do not add up to those of the municipios")
+    return out
+
+
+def places(level, file, id_key, wet):
+    """The areas of a level with residents in any of the maps: id, name (and municipio for a barrio), the residents at 0 ft (`wet`) and the box of the outline the table
+    moves the map to."""
     ex = exposure.load_json(OUT / exposure.FILE[level])
     units = {r[0]: r for r in exposure.load_json(OUT / "geo" / "crosswalk.json")["units"][level]}
     has = {g for i, g in enumerate(ex["geo"]["ids"]) if any(ex["vars"][f"{k}_{n}ft"]["pop"][i] for k in ("slr", "low") for n in FEET)}
@@ -126,16 +142,10 @@ def places(level, file, id_key):
     for f in exposure.load_json(OUT / file)["features"]:
         g = str(f["properties"][id_key])
         if g in has:
-            out.append({"geoid": g, "name": units[g][2], "box": [round(v, 3) for v in shape(f["geometry"]).bounds]})
-    if {p["geoid"] for p in out} != has:
+            out.append({"geoid": g, "name": units[g][2], "pop_0ft": wet.get(g, 0), "box": [round(v, 3) for v in shape(f["geometry"]).bounds]})
+    if {p["geoid"] for p in out} != has or not set(wet) <= has:
         raise SystemExit(f"sea_level_rise: {file} lacks an outline of the {level} level")
     return sorted(out, key=lambda p: p["geoid"])
-
-
-def residents_today():
-    """The residents of the blocks whose point is already wet in NOAA's 0 ft map (today's high tide): the count of 1 ft includes them."""
-    b = exposure.Blocks(exposure.network.load_block_table(exposure.CACHE / "network", False))
-    return int(b.pop[exposure.points_in_polygons(exposure.slr_layer(exposure.slr_gdb(), "slr", 0), b.lon, b.lat)].sum())
 
 
 def water():
@@ -171,6 +181,7 @@ def compute(refresh=False):
         years, cm = projections(fetch("slr_projections", sid, refresh), sid)
         stations[key] = {"id": sid, "name": name, "offset_cm": offsets(fetch("slr_projectionOffsets", sid, refresh)), "cm": cm}
     png, area, bounds, size = water()
+    wet = residents_0ft()
     return png, {
         "built": str(date.today()), "as_of": "2022",
         "what": "Relative sea level by scenario and decade at two tide gauges (NOAA, 2022 report), and the land under water at 1 to 10 ft (NOAA Sea Level Rise Viewer)",
@@ -178,9 +189,9 @@ def compute(refresh=False):
         "baseline": {"projections": 2005, "maps": 1992, "maps_level": "mean higher high water, 1983-2001 tidal epoch"},
         "years": years, "values": ["central", "low", "high"], "stations": stations,
         "image": PNG.name, "bounds": bounds, "size": size, "pixel_deg": STEP,
-        "encoding": "red = first foot low-lying and not connected to the sea; green = first foot under the sea; blue = 1 where today's high tide map (0 ft) is wet; transparent = dry in every map",
-        "km2": area, "residents_today": residents_today(),
-        "municipios": places("municipio", "municipios.geojson", "GEOID"), "barrios": places("barrio", "barrios.geojson", "geoid"),
+        "encoding": "red = first foot low-lying and not connected to the sea; green = first foot under the sea; blue = 1 where the 0 ft map (the average high tide of 1983-2001) is wet; transparent = dry in every map",
+        "km2": area, "residents_today": sum(wet["municipio"].values()),
+        "municipios": places("municipio", "municipios.geojson", "GEOID", wet["municipio"]), "barrios": places("barrio", "barrios.geojson", "geoid", wet["barrio"]),
     }
 
 
