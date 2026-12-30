@@ -294,7 +294,7 @@ test('no area page loads the items file on its first load: core/knowledge.js loa
     assert.doesNotMatch(read(a.page), /knowledge_items\.js/, `${a.page}: not on the first load (page-weight budget)`);
   }
   const core = fs.readFileSync(path.join(SITE, 'js', 'core', 'knowledge.js'), 'utf8'), home = read('knowledge.html');
-  assert.strictEqual(/const ITEMS_V = (\d+)/.exec(core)[1], /knowledge_items\.js\?v=(\d+)/.exec(home)[1], 'one cached copy for the home page and the area pages');
+  assert.strictEqual(/knowledge_items\.js\?v=(\d+)/.exec(core)[1], /knowledge_items\.js\?v=(\d+)/.exec(home)[1], 'one cached copy for the home page and the area pages');
   for (const it of Object.keys(K.DOMAINS)) assert.ok(K.DOMAINS[it].en && K.DOMAINS[it].es, `topic ${it} named in both languages`);
 });
 
