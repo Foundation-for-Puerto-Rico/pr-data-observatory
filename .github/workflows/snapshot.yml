@@ -24,9 +24,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0      # the dates of the inventory (ledger.py, publication_days)
+          filter: blob:none
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Build the generated files, which are not stored (docs/generated-files.md)
+        run: python generate.py
       - name: Name, notes and ZIP file
         id: snap
         run: |

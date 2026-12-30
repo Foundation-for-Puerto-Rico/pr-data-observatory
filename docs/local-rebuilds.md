@@ -33,9 +33,8 @@ keeping a copy.
 2. Run the command of the unit in the table below. A command with `--refresh` downloads the newest release; without it, the build uses the
    files already in `cache/`.
 3. Read what changed: `git diff --stat`, and the figures of any page the table's last column names.
-4. Run the checks the Tests workflow runs: `python -m unittest discover -s tests`, `node --test tests/*.test.js`, `python contract.py`,
-   `python i18n.py --check`, `python registry.py --check` and `python catalog.py --check`. A rebuild that changes a register also needs
-   `python dictionary.py` and `python registry.py`.
+4. Run `python generate.py` (`docs/generated-files.md`), then the checks the Tests workflow runs: `python -m unittest discover -s tests`, `node --test tests/*.test.js`, `python contract.py`,
+   `python i18n.py --check` and `python budget.py`.
 5. Open a pull request. A refresh that brings a new year of data needs a fresh reading of the source's terms (`python source_terms.py`). A
    pull request that changes a file of rule 4.8 needs a second person's approval.
 6. After the merge, the daily issue "Data freshness" stops listing the release.
