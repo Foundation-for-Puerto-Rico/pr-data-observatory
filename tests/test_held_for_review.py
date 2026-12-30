@@ -52,7 +52,7 @@ class HeldForReview(unittest.TestCase):
             self.assertNotIn("plain_es", built[eid], f"{eid}: the built dictionary shows a held Spanish summary: run python dictionary.py")
         released = {eid for r in self.held.get("released", []) for eid in r.get("dictionary_plain", [])}
         for eid, s in src.items():   # the same safety net as for the scopes
-            if not eid.startswith("_") and eid not in released and (pat.search(s["en"]) or pat.search(s["es"]) or eid.startswith(("economy.fed_", "economy.fema_pa_", "housing.fema_ia_"))):   # the federal money and FEMA summaries wait for Finance and Compliance too (decision 21)
+            if not eid.startswith("_") and eid not in released and (pat.search(s["en"]) or pat.search(s["es"]) or eid.startswith(("economy.fed_", "economy.fema_pa_", "housing.fema_ia_", "va_gdx."))):   # the federal money and FEMA summaries wait for Finance and Compliance too (decision 21)
                 self.fail(f"{eid}: the Spanish summary mentions federal grant work and is not held: hold it (docs/i18n.md) or record the review")
 
     def test_a_held_dataset_title_shows_english(self):

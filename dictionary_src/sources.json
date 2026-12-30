@@ -8155,21 +8155,21 @@
   "licence_class": "open",
   "short": {
    "en": "VA expenditures (GDX)",
-   "es": "Gasto de la VA (GDX)"
+   "es": "VA expenditures (GDX)"
   },
   "licence_url": "https://department.va.gov/copyright-policy/",
   "credit": "Source: US Department of Veterans Affairs, Geographic Distribution of VA Expenditures (GDX), fiscal years 2008-2025",
-  "access": "One Excel workbook a fiscal year, no key. Up to 2023 the sheet 'PR' lists the 78 municipios in thousands of dollars; since 2024 the two county sheets (direct and indirect) list them in dollars. The build stops if a year does not have the 78 municipios or if the categories do not add up to the total.",
+  "access": "One Excel workbook a fiscal year, no key. Up to 2023 the sheet 'PR' lists the 78 municipios in thousands of dollars; since 2024 the two county sheets (direct and indirect) list them in dollars. The build stops if a year does not have the 78 municipios or if the categories do not add up to the total. One exception: VA leaves insurance out of the 2024 total.",
   "cadence": "Yearly: fiscal year 2025 was prepared in September 2026.",
   "used_for": "VA's spending in total, on compensation and pensions, on medical care and on education, by municipio and fiscal year (va_gdx_series.json).",
-  "terms_note": "VA's copyright page, read on 2026-12-30, says that government-produced materials on its websites are not copyright protected. The categories changed in fiscal year 2024, when payments to survivors, burial benefits, and adapted homes and cars got categories of their own and general operating expenses were left out, so earlier and later years are not joined.",
+  "terms_note": "VA's copyright page, read on 2026-12-30, says that government-produced materials on its websites are not copyright protected. The categories changed in fiscal year 2024, when payments to survivors and adapted homes and cars got categories of their own and general operating expenses were left out (burial benefits are named apart only in the guide for 2025), so earlier and later years are not joined.",
   "verified": {
    "date": "2026-12-30",
    "status": "verified"
   },
   "authority": "authoritative",
   "lineage": {
-   "en": "VA's offices give their payments by county to its statistics center, which publishes them each year. USAspending reports the obligations of one of these programs (listing 64.109, compensation for disability) by place of performance: that money is also in this report's compensation and pensions, so the two are never added."
+   "en": "VA's statistics center puts the report together each year. Its notes say that compensation, pensions, education and vocational rehabilitation come from USAspending.gov for fiscal years 2012 to 2023, and from VA's benefits office since 2024. For 2009 to 2011 they name FAADS, an older federal list of awards, for compensation, pensions and vocational rehabilitation; the sheet for 2008 names no source. Medical care comes from VA's Allocation Resource Center and its financial system. USAspending reports awards of the same programs (one is listing 64.109), so the two are never added."
   }
  }
 }

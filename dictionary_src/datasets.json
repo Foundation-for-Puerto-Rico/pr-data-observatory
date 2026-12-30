@@ -10488,7 +10488,7 @@
    "file": "va_gdx_series.json",
    "title": {
     "en": "Veterans Affairs spending by municipio and federal fiscal year, 2008-2025 (VA, Geographic Distribution of VA Expenditures)",
-    "es": "Gasto de Asuntos del Veterano por municipio y año fiscal federal, 2008-2025 (VA, Geographic Distribution of VA Expenditures)"
+    "es": "Veterans Affairs spending by municipio and federal fiscal year, 2008-2025 (VA, Geographic Distribution of VA Expenditures)"
    },
    "geography": {
     "level": "municipio",
@@ -10533,12 +10533,12 @@
      "note": "Federal money by municipio: what the Department of Veterans Affairs spent (benefits, medical care, education and its own operations), as its yearly GDX report states it. It names no recipient. It is flagged like the USAspending figure for veterans' compensation, which it overlaps (HANDOFF decisions 9, 13 and 20): Finance and Compliance review comes before any external communication, and no review is recorded.",
      "summary": {
       "en": "Federal spending of the Department of Veterans Affairs by municipio; Compliance review open.",
-      "es": "Gasto federal del Departamento de Asuntos del Veterano por municipio; revisión de Cumplimiento abierta."
+      "es": "revisión de Finanzas y Cumplimiento del contenido de fondos federales"
      }
     }
    ],
    "tier": "small",
-   "note": "Eight series for the 78 municipios and Puerto Rico (the key list ends with 72), dollars of each year: total, compensation and pensions, medical care, and education and vocational rehabilitation, each as two series that are never joined, fiscal years 2008-2023 and 2024-2025, because VA changed its categories in 2024. VA's direct and indirect totals are not published: it defines them differently in 2024 and 2025. Money spent: part of it is also in the USAspending figures of economy_series.json, so the two are never added. Built by va_gdx.py; docs/va-spending.md."
+   "note": "Eight series for the 78 municipios and Puerto Rico (the key list ends with 72), dollars of each year: total, compensation and pensions, medical care, and education and vocational rehabilitation, each as two series that are never joined, fiscal years 2008-2023 and 2024-2025, because VA changed its categories in 2024. VA's direct and indirect totals are not published: it defines them differently in 2024 and 2025. The 2024 total leaves out insurance, as VA's workbook does. Part of the money is also in the USAspending figures of economy_series.json (VA took its benefits figures from USAspending.gov for 2012-2023), so the two are never added. Built by va_gdx.py; docs/va-spending.md."
   }
  ]
 }

@@ -8,14 +8,20 @@ Source, no key: the yearly workbooks of the Geographic Distribution of VA Expend
 VA changed the categories in fiscal year 2024, so each figure is two series that are never joined:
 - FY2008-FY2023, one sheet for Puerto Rico in thousands of dollars. Compensation and pension includes the payments to survivors (DIC and survivors
   pension) and burial benefits; education includes vocational rehabilitation, cars and adapted homes; the total includes VA's general operating expenses.
+  VA books all its loan guaranty money in Travis County, Texas, so it is 0 for Puerto Rico.
   FY2006 and FY2007 are left out: until then education also held the loan guaranty program.
-- FY2024 on, two sheets of counties (direct and indirect), in dollars. Compensation and pension no longer has survivors or burial benefits; education and
+- FY2024 on, two sheets of counties (direct and indirect), in dollars. Compensation and pension no longer has survivors (burial benefits are named apart only in FY2025); education and
   vocational rehabilitation no longer has cars and adapted homes; the total has no general operating expenses and adds memorial benefits.
+  The FY2024 total leaves out insurance, which that workbook marks with an asterisk; the FY2025 total has it.
+A category can be negative (loan guaranty in FY2025), so the totals are net.
 Direct and indirect are not published as series: in FY2024 the loan guaranty program is direct and adapted homes are indirect, and in FY2025 the reverse.
 VA's money for medical care follows where the patient lives; construction and research are booked at the facility.
 
-Overlap: USAspending's compensation for veterans (economy_series.json, fed_prog_va_compensation) is inside compensation and pension here. Never add them:
-this report gives money spent, USAspending money committed.
+Overlap: never add this report to USAspending. The notes of VA's workbooks say where the figures come from:
+- FY2012-FY2023: USAspending.gov for compensation, pension, education and vocational rehabilitation. FY2009-FY2011: the older federal list of awards
+  (FAADS) for compensation, pension and vocational rehabilitation. The FY2008 sheet names no source.
+- FY2024 on: VA's benefits office for those programs, which USAspending reports too (economy_series.json, fed_prog_va_compensation, is one of them).
+- Medical care: VA's Allocation Resource Center and its financial system.
 """
 import muni_names
 import muni_series as ms
@@ -37,6 +43,8 @@ OLD_ALL = ["compensation & pension", "construction", "education & vocational", "
 NEW_COLS = {2024: {"total": ["total direct", "total indirect"], "cp": ["compensation & pension"], "medical": ["medical care"], "education": ["education & vocational"]},
             2025: {"total": ["total direct", "total indirect"], "cp": ["compensation & pension"], "medical": ["medical community care", "medical va care"],
                    "education": ["education", "veteran readiness"]}}
+# the categories that a total leaves out in the workbook itself: insurance in FY2024 ($1,142,415 in Puerto Rico), marked "Insurance*" there
+NOT_IN_TOTAL = {2024: ("insurance",)}
 
 
 def sheet(path, name):
@@ -86,6 +94,16 @@ def old_year(rows):
     return out
 
 
+def add_up(year, place, d):
+    """Stop when the categories of one sheet do not add up to its total (within $2), other than those of NOT_IN_TOTAL."""
+    total = [h for h in d if h.startswith("total")]
+    if len(total) != 1:
+        raise SystemExit(f"va_gdx: {len(total)} total columns in a sheet of FY{year}")
+    parts = sum(x for h, x in d.items() if h not in total and not h.startswith(NOT_IN_TOTAL.get(year, ("\0",))))
+    if abs(parts - d[total[0]]) > 2:
+        raise SystemExit(f"va_gdx: the categories of {place} in FY{year} add up to {parts:,.2f} and its {total[0]} is {d[total[0]]:,.2f}")
+
+
 def new_year(year, direct, indirect):
     """{geoid: {figure: dollars}} of the two county sheets of a year since FY2024 (dollars)."""
     parts = {}
@@ -95,10 +113,9 @@ def new_year(year, direct, indirect):
         for r in body:
             if len(r) > at and head(r[st]) == "puerto rico":
                 g = muni_names.municipio_id(r[at])
-                d = parts.setdefault(g, {})
-                for j, h in enumerate(heads):
-                    if h and j not in (st, at):
-                        d[h] = float(r[j] or 0) if j < len(r) else 0.0
+                d = {h: float(r[j] or 0) if j < len(r) else 0.0 for j, h in enumerate(heads) if h and j not in (st, at)}
+                add_up(year, r[at], d)
+                parts.setdefault(g, {}).update(d)
     return {g: {k: round(pick(list(d), list(d.values()), c)) for k, c in NEW_COLS[year].items()} for g, d in parts.items()}
 
 
@@ -116,14 +133,14 @@ def documents():
         if set(by) != set(ids):
             raise SystemExit(f"va_gdx: {len(by)} municipios in FY{y} (78 expected)")
         by[ms.PR] = {k: sum(v[k] for v in by.values()) for k in ("total", *PARTS)}
-    add = "Money spent, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both."
+    add = "The amounts are as VA reports them, in dollars of each year. Do not add it to the federal awards from USAspending: part of the same money is in both."
     text = {
         "total": ("Veterans Affairs spending, total",
-                  "All the money VA's report places in the municipio in the federal fiscal year: compensation and pensions, medical care, education, construction, insurance, loan guaranty and VA's general operating expenses.",
-                  "All the money VA's report places in the municipio in the federal fiscal year, direct and indirect: compensation and pensions, payments to survivors, medical care, education, construction, insurance, loan guaranty, adapted homes and cars, and memorial benefits. General operating expenses are not in it."),
+                  "All the money VA's report places in the municipio in the federal fiscal year: compensation and pensions, medical care, education, construction, insurance and VA's general operating expenses. VA books its loan guaranty money in Texas, so there is none here.",
+                  "All the money VA's report places in the municipio in the federal fiscal year, direct and indirect: compensation and pensions, payments to survivors, medical care, education, construction, loan guaranty, adapted homes and cars, memorial benefits and, only in 2025, insurance. General operating expenses are not in it."),
         "cp": ("Veterans Affairs compensation and pensions",
                "Compensation for a disability from military service, pensions, payments to survivors, and burial benefits.",
-               "Compensation for a disability from military service, and pensions for veterans. Payments to survivors and burial benefits are apart since 2024."),
+               "Compensation for a disability from military service, and pensions for veterans. Payments to survivors are apart since 2024. Burial benefits are apart in 2025; VA does not say where they are in 2024."),
         "medical": ("Veterans Affairs medical care",
                     "VA's medical services, their administration and buildings, and research. Medical care is placed where the patient lives, not where the care is given.",
                     "Medical care in VA's facilities and in the community, research, prosthetics and canteens. Medical care is placed where the patient lives, not where the care is given."),
@@ -144,7 +161,9 @@ def documents():
             "notes": {"break": "FY2008-FY2023 and FY2024 on have different categories: two series, never joined",
                       "units": "Thousands of dollars in the source up to FY2023, dollars since; dollars here",
                       "island": "Puerto Rico is the sum of the 78 municipios; in FY2009 VA's own total for the territory is 0.5% higher ($1,093.3 million against $1,087.7 million)",
-                      "not_added": "Compensation and pension overlaps USAspending's listing 64.109 (fed_prog_va_compensation)"}}
+                      "insurance": "The FY2024 total leaves out insurance ($1,142,415 in Puerto Rico, $131,323 in San Juan), as VA's workbook does; the FY2025 total has it",
+                      "net": "A category can be negative, so totals are net: loan guaranty is -$385,687 in FY2025",
+                      "not_added": "Compensation, pension, education and vocational rehabilitation overlap USAspending: VA took them from it for FY2012-FY2023"}}
 
 
 def build(refresh=False, check=False):
