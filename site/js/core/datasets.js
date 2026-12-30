@@ -19,7 +19,7 @@
     { name: 'infra', file: 'infrastructure_series.json' }, { name: 'bridges', file: 'bridges_series.json' }, { name: 'traffic', file: 'traffic_series.json' }, { name: 'crashes', file: 'crashes_series.json' }, { name: 'envi', file: 'environment_series.json' }, { name: 'hazard', file: 'hazard_series.json' },
     { name: 'gateways', file: 'gateway_series.json' }, { name: 'facilities', file: 'facility_series.json' }, { name: 'nonprofits', file: 'nonprofit_series.json' }, { name: 'agriculture', file: 'agriculture_series.json' }, { name: 'econcensus', file: 'econ_census_series.json' },
     { name: 'conditions', file: 'conditions_series.json' }, { name: 'community', file: 'community_series.json' }, { name: 'landslide', file: 'landslide_series.json' }, { name: 'habitat', file: 'critical_habitat_series.json' }, { name: 'heat', file: 'heat_series.json' }, { name: 'vegetation', file: 'vegetation_series.json' }, { name: 'buildings', file: 'buildings_series.json' }, { name: 'fires', file: 'fires_series.json' }, { name: 'sargassum', file: 'sargassum_series.json' }, { name: 'landcover', file: 'landcover_series.json' }, { name: 'treeloss', file: 'treeloss_series.json' }, { name: 'nightheat', file: 'night_heat_series.json' }, { name: 'climb', file: 'climb_series.json' }, { name: 'slope', file: 'slope_series.json' }, { name: 'treeheight', file: 'tree_height_series.json' },
-    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' }, { name: 'eburden', file: 'energy_burden_series.json' }, { name: 'permits', file: 'permits_series.json' }, { name: 'cbp', file: 'cbp_series.json' },
+    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' }, { name: 'eburden', file: 'energy_burden_series.json' }, { name: 'permits', file: 'permits_series.json' }, { name: 'cbp', file: 'cbp_series.json' }, { name: 'rainfall', file: 'rainfall_series.json' },
   ];
 
   function apply(E, docs, muni, year) {
@@ -47,9 +47,9 @@
     if (d.prof) A.seriesFile(E, d.prof, { dict: 'proficiency.', group: '', time: P.SCHOOL_START });   // META-PR results by municipio (docs/proficiency.md)
     if (d.prov) A.seriesFile(E, d.prov, { dict: 'providers.', group: '', time: P.SNAP });   // health care providers by type, NPPES (docs/providers.md)
     if (d.heartstroke) A.seriesFile(E, d.heartstroke, { dict: 'heart_stroke.', group: '', time: P.back(2) });   // deaths from heart disease and stroke, CDC's 3-year rates (docs/heart-stroke-deaths.md)
-    if (d.deathscause) A.seriesFile(E, d.deathscause, { dict: 'deaths_cause.', group: '', time: P.back(4) });   // deaths by cause, 2017-2021, counted from the death records (docs/deaths-by-cause.md)
-    if (d.substancedeaths) A.seriesFile(E, d.substancedeaths, { dict: 'substance_deaths.', group: '', time: P.back(4) });   // overdose and alcohol-induced deaths, 2017-2021, from the death records (docs/substance-deaths.md)
-    if (d.opioidrx) A.seriesFile(E, d.opioidrx, { dict: 'opioid_prescribing.', group: '', time: P.CAL });   // opioid prescribing in Medicare Part D, 2013-2024, from CMS (docs/opioid-prescribing.md)
+    if (d.deathscause) A.seriesFile(E, d.deathscause, { dict: 'deaths_cause.', group: '', time: P.back(4) });   // docs/deaths-by-cause.md
+    if (d.substancedeaths) A.seriesFile(E, d.substancedeaths, { dict: 'substance_deaths.', group: '', time: P.back(4) });   // from the death records (docs/substance-deaths.md)
+    if (d.opioidrx) A.seriesFile(E, d.opioidrx, { dict: 'opioid_prescribing.', group: '', time: P.CAL });   // docs/opioid-prescribing.md
     if (d.turnout) A.seriesFile(E, d.turnout, { dict: 'turnout.', group: '', time: P.EVENT });   // election turnout, general elections of 2016 to 2024, CEE (docs/turnout.md)
     if (d.educ) A.seriesFile(E, d.educ, { dict: 'education.', group: 'Education · ', time: P.SCHOOL_START });   // NCES via the Urban Institute; docs/education.md
     if (d.laborsex) A.seriesFile(E, d.laborsex, { dict: 'labor_sex.', group: '' });   // ACS B23001 (women_labor.py); its group sorts next to Labor force
@@ -58,6 +58,7 @@
     if (d.cbp) A.seriesFile(E, d.cbp, { dict: 'cbp.', group: '', time: P.CAL });
     if (d.permits) A.seriesFile(E, d.permits, { dict: 'permits.', group: '', time: P.CAL });
     if (d.eburden) A.seriesFile(E, d.eburden, { dict: 'energy_burden.', group: '', time: P.back(4) });
+    if (d.rainfall) A.seriesFile(E, d.rainfall, { dict: 'rainfall.', group: '', time: P.CAL, times: { rain_avg_mm: P.back(29) } });   // CHIRPS; docs/rainfall.md
     if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
     if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // docs/fires.md
     if (d.sargassum) A.seriesFile(E, d.sargassum, { dict: 'sargassum.', group: '', time: P.CAL, times: { sarg_coast_mh_now: P.SNAP } });   // NOAA sargassum risk (docs/sargassum.md)

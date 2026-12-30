@@ -3544,7 +3544,10 @@
    "date": "2026-11-12",
    "status": "link-works"
   },
-  "authority": "authoritative"
+  "authority": "authoritative",
+  "lineage": {
+   "en": "USGS measures with its own instruments in reservoirs, rivers, wells and rain gauges, and publishes the readings as provisional. The rain figures are what fell on each gauge. The yearly rain of a municipio (chirps) is another organization's estimate from satellites and gauges."
+  }
  },
  "nasa_black_marble": {
   "id": "nasa_black_marble",
@@ -8137,6 +8140,47 @@
   "authority": "authoritative",
   "lineage": {
    "en": "DOE's laboratory spreads the answers of the American Community Survey (2018-2022 survey, in 2022 dollars) over the homes of each area and scales electricity and gas to what the utilities reported for 2022. The survey itself (acs5) gives the share of homes with an electricity cost of $250 or more a month, with margins of error; this source gives an average over all energy, without them."
+  }
+ },
+ "chirps": {
+  "id": "chirps",
+  "kind": "data",
+  "name": "Climate Hazards Center, UC Santa Barbara — CHIRPS version 3 (rainfall estimates)",
+  "publisher": "Climate Hazards Center, University of California, Santa Barbara, with the US Geological Survey",
+  "url": "https://www.chc.ucsb.edu/data/chirps3",
+  "more_links": [
+   {
+    "label": "The files the build reads (one a year)",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/"
+   },
+   {
+    "label": "DOI 10.15780/G2JQ0P",
+    "url": "https://doi.org/10.15780/G2JQ0P"
+   },
+   {
+    "label": "How the estimates are made (Scientific Data, 2026)",
+    "url": "https://doi.org/10.1038/s41597-026-07096-4"
+   }
+  ],
+  "licence": "Public domain (waiver by the Climate Hazards Center), also offered as CC BY 4.0; credit the Climate Hazards Center",
+  "licence_class": "open",
+  "licence_url": "https://www.chc.ucsb.edu/data/chirps3",
+  "short": {
+   "en": "CHIRPS v3",
+   "es": "CHIRPS v3"
+  },
+  "credit": "Source: Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, DOI 10.15780/G2JQ0P; municipio averages computed by FPR",
+  "access": "One GeoTIFF a year on data.chc.ucsb.edu, no key (about 4 MB each, the global file cut to Latin America), 1981 to 2025: the total of the year in mm on cells of 0.05 degrees (about 5.5 km). The build averages the cells over the land of each municipio.",
+  "cadence": "Monthly data in the third week of the next month; the yearly file later, with no fixed date (2025 was issued in November 2026).",
+  "used_for": "Rainfall by municipio and year, its percent of the 1991-2020 average, and that average (rainfall_series.json).",
+  "terms_note": "The data page says: \"CHIRPS3 is in the public domain, as registered with Creative Commons, and is licensed under a Creative Commons Attribution 4.0 International License.\" It adds that the Center has waived its rights. The observatory gives the credit that CC BY asks for. The figures are estimates from satellites and rain gauges.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Climate Hazards Center estimates rain from the time that cold clouds cover each cell, seen by satellites, and adjusts it with rain gauges, many of them NOAA's. It raises the gauges' figures for the rain the wind blows past them. USGS's gauges in the rain layer (usgs_water) measure at one spot, day by day: the two are not joined."
   }
  }
 }

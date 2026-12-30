@@ -1,6 +1,16 @@
 {
  "_about": "When each data source is checked for a new release and how it is rebuilt (docs/automation.md, part 2). freshness.py reads it. probe: the cheap check (no data download). every_days: how often; hot_months: months when a release is expected, checked daily then. unit: what rebuilds it (units). review: 'auto' lets GitHub merge the rebuild's pull request when its checks pass; 'human' waits for a person. code_edit: a new period also needs a code change before the rebuild picks it up.",
  "units": {
+  "rainfall": {
+   "how": "raise LAST in rainfall.py, then python rainfall.py --refresh; run python rainfall.py --gauges and compare with docs/rainfall.md",
+   "runs": [
+    "python rainfall.py --refresh"
+   ],
+   "files": [
+    "rainfall_series.json"
+   ],
+   "where": "ci"
+  },
   "permits": {
    "how": "add the year to YEARS in building_permits.py, then python building_permits.py --refresh",
    "runs": [
@@ -965,6 +975,23 @@
   }
  },
  "sources": [
+  {
+   "id": "chirps",
+   "name": "CHIRPS version 3 yearly rainfall",
+   "probe": {
+    "kind": "walk",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.{y}.tif",
+    "start": "2025",
+    "step": "year"
+   },
+   "every_days": 30,
+   "hot_months": [
+    2
+   ],
+   "unit": "rainfall",
+   "review": "human",
+   "code_edit": "LAST in rainfall.py names the last year"
+  },
   {
    "id": "census_bps",
    "name": "Census Building Permits Survey, Island Areas",

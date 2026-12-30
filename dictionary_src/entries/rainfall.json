@@ -1,0 +1,211 @@
+[
+ {
+  "id": "rainfall.rain_mm",
+  "ask": {
+   "en": [
+    "yearly rainfall",
+    "annual rainfall",
+    "rainfall by year",
+    "rainfall by municipio",
+    "rain fell",
+    "how much rain fell"
+   ],
+   "es": [
+    "lluvia anual",
+    "lluvia por ano",
+    "lluvia por municipio",
+    "precipitacion anual",
+    "lluvia cayo",
+    "cuanta lluvia cayo"
+   ]
+  },
+  "name": "Rainfall in the year (estimate, mm)",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "hazards"
+  ],
+  "group": "Rainfall",
+  "kind": "variable",
+  "plain": "How much rain fell in each municipio, every year from 1981 to 2025, in millimeters. An estimate from satellites and rain gauges.",
+  "definition": "The rain that fell in the year, on average over the municipio's land, in millimeters (25.4 mm are one inch). An estimate from satellites and rain gauges on cells of about 5.5 km, not a measurement: a municipio's figure is the average over its land, and one spot in it can get much more or much less. Do not use it to say whether rain has gone up or down since 1981: the estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025.",
+  "unit": "mm",
+  "value_type": "ratio",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 1981,
+   "last": 2025,
+   "frequency": "Yearly, with no fixed date."
+  },
+  "method": "rainfall.py reads the Climate Hazards Center's file of each year, with the total in mm of each cell of 0.05 degrees (about 5.5 km). A municipio's figure is the mean of the cells its land touches, each weighted by the municipio's land in it. Puerto Rico's figure does the same with all the land. Mona, Monito and Desecheo are left out: they have no residents, and with them Mayagüez would read 1,870 mm a year and not 2,190. The cells were compared with 85 rain gauges of NOAA (docs/rainfall.md).",
+  "sources": [
+   "chirps"
+  ],
+  "source_detail": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files chirps-v3.0.1981.tif to chirps-v3.0.2025.tif, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 1,780 mm in 2025. The driest year was 1994 (1,238 mm) and the wettest 2010 (2,460 mm). Highest in 2025: Las Marías (2,681 mm), San Sebastián (2,586 mm), Jayuya (2,559 mm). Lowest: Culebra (649 mm), Santa Isabel (842 mm).",
+  "caveats": [
+   "An estimate from satellites and rain gauges, not a measurement. Against 85 NOAA gauges, the average of the years was within 20% for 81 of them, and the median difference was 6% (the estimate is higher). In a single year the typical difference was 12%. Do not read much into small differences.",
+   "It misses the extremes of steep places. At Pico del Este, on top of El Yunque, the cell reads 14% less than the gauge, and at the foot of the mountain it reads 11% to 33% more.",
+   "Do not use it to say whether rain has gone up or down since 1981. The estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025, so part of a change can be the estimate and not the rain.",
+   "Cells are about 5.5 km wide. Cataño has less land than half a cell; Culebra and Hormigueros have about one; Arroyo, Barceloneta, Florida, Loíza, Maunabo, Rincón and Trujillo Alto have less than two. Their figures are close to those of the area around them.",
+   "One figure for a whole municipio hides its differences: the mountains of Ponce or Río Grande get much more rain than their coast. Barrios are not published, because most are smaller than a cell.",
+   "A year's total does not show when the rain fell: a year can be near the average and have a dry spell and a flood."
+  ],
+  "see_also": [
+   "rainfall.rain_pct",
+   "rainfall.rain_avg_mm",
+   "layers.rain",
+   "drought.drought_area_pct"
+  ],
+  "where": {
+   "files": [
+    "rainfall_series.json:rain_mm"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Rainfall (estimate)): Rainfall in the year (estimate, mm)",
+     "href": "index.html#e=rain_mm.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rainfall.rain_pct",
+  "ask": {
+   "en": [
+    "wet years",
+    "dry years",
+    "wet and dry years",
+    "rainfall compared with the average"
+   ],
+   "es": [
+    "anos lluviosos",
+    "anos secos",
+    "anos de mucha lluvia",
+    "lluvia comparada con el promedio"
+   ]
+  },
+  "name": "Rainfall in the year (estimate, % of the 1991-2020 average)",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "hazards"
+  ],
+  "group": "Rainfall",
+  "kind": "variable",
+  "plain": "Whether a year was wetter or drier than usual in each municipio: 100 is the average of 1991-2020. An estimate.",
+  "definition": "The rain of the year as a percent of the same place's average for 1991-2020. 100 is an average year, less than 100 a drier one and more than 100 a wetter one. An estimate from satellites and rain gauges on cells of about 5.5 km, not a measurement: a municipio's figure is the average over its land, and one spot in it can get much more or much less. Do not use it to say whether rain has gone up or down since 1981: the estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 1981,
+   "last": 2025,
+   "frequency": "Yearly, with no fixed date."
+  },
+  "method": "rainfall.py reads the Climate Hazards Center's file of each year, with the total in mm of each cell of 0.05 degrees (about 5.5 km). A municipio's figure is the mean of the cells its land touches, each weighted by the municipio's land in it. Puerto Rico's figure does the same with all the land. Mona, Monito and Desecheo are left out: they have no residents, and with them Mayagüez would read 1,870 mm a year and not 2,190. The cells were compared with 85 rain gauges of NOAA (docs/rainfall.md). The percent divides each year by the same place's average for 1991-2020, before rounding.",
+  "sources": [
+   "chirps"
+  ],
+  "source_detail": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files chirps-v3.0.1981.tif to chirps-v3.0.2025.tif, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 96% in 2025, 67% in 1994 (the driest year) and 133% in 2010 (the wettest). Highest in 2025: Arecibo and Hatillo (111%). Lowest: Culebra (73%), Humacao (75%).",
+  "caveats": [
+   "Rain below the average is not the same as drought: the Drought Monitor also weighs soil moisture, rivers and reservoirs.",
+   "An estimate from satellites and rain gauges, not a measurement. Against 85 NOAA gauges, the average of the years was within 20% for 81 of them, and the median difference was 6% (the estimate is higher). In a single year the typical difference was 12%. Do not read much into small differences.",
+   "It misses the extremes of steep places. At Pico del Este, on top of El Yunque, the cell reads 14% less than the gauge, and at the foot of the mountain it reads 11% to 33% more.",
+   "Do not use it to say whether rain has gone up or down since 1981. The estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025, so part of a change can be the estimate and not the rain.",
+   "Cells are about 5.5 km wide. Cataño has less land than half a cell; Culebra and Hormigueros have about one; Arroyo, Barceloneta, Florida, Loíza, Maunabo, Rincón and Trujillo Alto have less than two. Their figures are close to those of the area around them.",
+   "One figure for a whole municipio hides its differences: the mountains of Ponce or Río Grande get much more rain than their coast. Barrios are not published, because most are smaller than a cell.",
+   "A year's total does not show when the rain fell: a year can be near the average and have a dry spell and a flood."
+  ],
+  "see_also": [
+   "rainfall.rain_mm",
+   "rainfall.rain_avg_mm",
+   "drought.drought_area_pct"
+  ],
+  "where": {
+   "files": [
+    "rainfall_series.json:rain_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Rainfall (estimate)): Rainfall in the year (estimate, % of the 1991-2020 average)",
+     "href": "index.html#e=rain_pct.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "rainfall.rain_avg_mm",
+  "ask": {
+   "en": [
+    "average rainfall",
+    "usual rainfall",
+    "rainiest municipios",
+    "rains the most",
+    "rains most"
+   ],
+   "es": [
+    "lluvia promedio",
+    "promedio de lluvia",
+    "municipios mas lluviosos",
+    "donde llueve mas",
+    "donde llueve"
+   ]
+  },
+  "name": "Average yearly rainfall, 1991-2020 (estimate, mm)",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "hazards"
+  ],
+  "group": "Rainfall",
+  "kind": "variable",
+  "plain": "How much rain falls in an average year in each municipio, from the 30 years 1991 to 2020. An estimate from satellites and rain gauges.",
+  "definition": "The average of the 30 yearly totals from 1991 to 2020, in millimeters. An estimate from satellites and rain gauges on cells of about 5.5 km, not a measurement: a municipio's figure is the average over its land, and one spot in it can get much more or much less.",
+  "unit": "mm",
+  "value_type": "ratio",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "static",
+   "first": 2020,
+   "last": 2020,
+   "frequency": "Fixed: the average of 1991 to 2020."
+  },
+  "method": "rainfall.py reads the Climate Hazards Center's file of each year, with the total in mm of each cell of 0.05 degrees (about 5.5 km). A municipio's figure is the mean of the cells its land touches, each weighted by the municipio's land in it. Puerto Rico's figure does the same with all the land. Mona, Monito and Desecheo are left out: they have no residents, and with them Mayagüez would read 1,870 mm a year and not 2,190. The cells were compared with 85 rain gauges of NOAA (docs/rainfall.md). The average is that of the 30 yearly figures of 1991 to 2020.",
+  "sources": [
+   "chirps"
+  ],
+  "source_detail": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files chirps-v3.0.1981.tif to chirps-v3.0.2025.tif, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 1,848 mm a year. Highest: Naguabo (2,997 mm), Luquillo (2,665 mm), Las Marías (2,649 mm). Lowest: Culebra (893 mm), Santa Isabel (921 mm), Guánica (985 mm).",
+  "caveats": [
+   "An estimate from satellites and rain gauges, not a measurement. Against 85 NOAA gauges, the average of the years was within 20% for 81 of them, and the median difference was 6% (the estimate is higher). In a single year the typical difference was 12%. Do not read much into small differences.",
+   "It misses the extremes of steep places. At Pico del Este, on top of El Yunque, the cell reads 14% less than the gauge, and at the foot of the mountain it reads 11% to 33% more.",
+   "Do not use it to say whether rain has gone up or down since 1981. The estimates were about 10% above the gauges in 1981-1985 and level with them in 2021-2025, so part of a change can be the estimate and not the rain.",
+   "Cells are about 5.5 km wide. Cataño has less land than half a cell; Culebra and Hormigueros have about one; Arroyo, Barceloneta, Florida, Loíza, Maunabo, Rincón and Trujillo Alto have less than two. Their figures are close to those of the area around them.",
+   "One figure for a whole municipio hides its differences: the mountains of Ponce or Río Grande get much more rain than their coast. Barrios are not published, because most are smaller than a cell.",
+   "A year's total does not show when the rain fell: a year can be near the average and have a dry spell and a flood."
+  ],
+  "see_also": [
+   "rainfall.rain_mm",
+   "rainfall.rain_pct",
+   "layers.rain"
+  ],
+  "where": {
+   "files": [
+    "rainfall_series.json:rain_avg_mm"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Environment · Rainfall (estimate)): Average yearly rainfall, 1991-2020 (estimate, mm)",
+     "href": "index.html#e=rain_avg_mm.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ }
+]
