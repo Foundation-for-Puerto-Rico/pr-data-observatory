@@ -6,9 +6,12 @@ The counters run on small documents made here; the ledger on made-up builds (a r
 last_updated, first_published never moves); and the published files are checked against an independent count of four of them.
 """
 import json
+import os
 import re
 import struct
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -266,14 +269,14 @@ class PublishedLedger(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.cur = current()
-        cls.led = ledger.load()
+        cls.led = registry.ledger_now(cls.cur, ledger.documented_items())[0]   # the stored ledger may be a day old (docs/generated-files.md)
         cls.reg = load(DATA / "registry.json")
 
     def test_the_ledger_is_current(self):
-        self.assertEqual(ledger.problems(self.led, self.cur, ledger.documented_items()), [], "run python registry.py and commit dictionary_src/data_ledger.json")
+        self.assertEqual(ledger.problems(self.led, self.cur, ledger.documented_items()), [], "run python generate.py")
 
     def test_the_registry_is_what_the_files_and_the_ledger_give(self):
-        self.assertEqual(registry.comparable(self.reg), registry.comparable(registry.build(self.cur, self.led)), "run python registry.py and commit site/data/registry.json")
+        self.assertEqual(registry.comparable(self.reg), registry.comparable(registry.build(self.cur, self.led)), "run python generate.py")
 
     def test_dates_are_in_order_and_backfilled_from_the_first_publication(self):
         for name, f in self.led["files"].items():
@@ -437,6 +440,58 @@ class Page(unittest.TestCase):
         for term in ("Record", "Field", "Value (data point)", "Vertex", "First published", "Last updated", "Compliance review"):
             self.assertIn(term, g)
             self.assertTrue(g[term]["plain_es"] and g[term]["source"]["url"].startswith("https://"), term)
+
+
+
+class PublicationDays(unittest.TestCase):
+    """The day a file's last change reached the branch, from git (docs/generated-files.md)."""
+
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        self.root = Path(t.name) / "a"
+        (self.root / "site" / "data").mkdir(parents=True)
+        self.git("init", "-q", "-b", "main")
+
+    def git(self, *a, when=None):
+        env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t", "GIT_CONFIG_GLOBAL": os.devnull}
+        if when:
+            env.update(GIT_AUTHOR_DATE=when, GIT_COMMITTER_DATE=when)
+        subprocess.run(["git", *a], cwd=self.root, check=True, capture_output=True, env=env)
+
+    def put(self, name, text, when=None):
+        (self.root / "site" / "data" / name).write_text(text, encoding="utf-8")
+        if when:
+            self.git("add", "-A"); self.git("commit", "-qm", name, when=when)
+
+    def test_a_merge_dates_a_file_not_the_work_before_it(self):
+        self.put("a.json", "1", "2026-10-01T12:00:00Z")
+        self.git("switch", "-qc", "work"); self.put("b.json", "1", "2026-10-02T12:00:00Z")
+        self.git("switch", "-q", "main"); self.git("merge", "-q", "--no-ff", "-m", "m", "work", when="2026-10-06T02:00:00Z")   # still October 5 in Puerto Rico
+        self.assertEqual(ledger.publication_days(["a.json", "b.json", "built.json"], self.root), ("2026-10-05", {"a.json": "2026-10-01", "b.json": "2026-10-05"}))
+
+    def test_an_uncommitted_change_is_of_today(self):
+        self.put("a.json", "1", "2026-10-01T12:00:00Z"); self.put("a.json", "2"); self.put("new.json", "1")
+        t = ledger.today()
+        self.assertEqual(ledger.publication_days(["a.json", "new.json"], self.root), (t, {"a.json": t, "new.json": t}))
+
+    def test_a_shallow_clone_gives_the_day_of_its_last_commit(self):
+        self.put("a.json", "1", "2026-10-01T12:00:00Z"); self.put("b.json", "1", "2026-10-02T12:00:00Z")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", self.root.as_uri(), str(self.root.parent / "b")], check=True, capture_output=True)
+        self.assertEqual(ledger.publication_days(["a.json"], self.root.parent / "b"), ("2026-10-02", {}))
+
+    def test_a_file_git_no_longer_stores_takes_the_last_commit_not_the_one_that_dropped_it(self):
+        self.put("built.json", "1", "2026-10-01T12:00:00Z")
+        self.git("rm", "-q", "--cached", "site/data/built.json"); (self.root / ".gitignore").write_text("/site/data/built.json\n", encoding="utf-8")
+        self.git("add", "-A"); self.git("commit", "-qm", "drop", when="2026-10-02T12:00:00Z")
+        self.put("a.json", "1", "2026-10-09T12:00:00Z")
+        self.assertEqual(ledger.publication_days(["built.json", "a.json"], self.root), ("2026-10-09", {"a.json": "2026-10-09"}))
+
+    def test_the_ledger_takes_each_files_own_day(self):
+        led, _ = ledger.update(ledger.empty_ledger(), described(a=("h1", 1, 1, 1), b=("h2", 1, 1, 1)), 3, "2026-10-09", {"a": "2026-10-07"})
+        self.assertEqual([led["files"][k]["last_updated"] for k in "ab"], ["2026-10-07", "2026-10-09"])
+        self.assertEqual(led["files"]["a"]["first_published"], "2026-10-07")
+        led, _ = ledger.update(led, described(a=("h3", 1, 1, 1), b=("h2", 1, 1, 1)), 3, "2026-10-09", {"a": "2026-10-08"})
+        self.assertEqual((led["files"]["a"]["last_updated"], led["files"]["a"]["versions"], led["files"]["b"]["last_updated"]), ("2026-10-08", 2, "2026-10-09"))
 
 
 if __name__ == "__main__":

@@ -4,12 +4,13 @@ the data dictionary and the chat read.
 The observatory's database only grows: every dataset that is harvested stays, and new ones are added. This file is how the chat (and whoever maintains
 the observatory) sees what is there and how big it is, against the hosting limits, so growth is planned and never a surprise. For each file it gives the
 size, the records, fields and values (data points) counted by ledger.py, the dates it was first published and last updated (the ledger,
-dictionary_src/data_ledger.json, which this updates), the dictionary items that document it and the state of its compliance review (the data contract,
+dictionary_src/data_ledger.json, and what changed since its last record), the dictionary items that document it and the state of its compliance review (the data contract,
 dictionary_src/datasets.json); and, for the whole folder, the totals, their history and the counts of what is not published. Definitions:
 docs/data-management.md.
 
-  python registry.py           update the ledger and write registry.json (only when something other than the build date changed)
-  python registry.py --check   exit 1 when the ledger or registry.json does not describe the files as they are (dates are never compared with today)
+  python registry.py           write registry.json (only when something other than the build date changed)
+  python registry.py --record  the same, and write the ledger too: only the nightly job does this (refresh-transit.yml; docs/generated-files.md)
+  python registry.py --check   exit 1 when registry.json does not describe the files as they are (dates are never compared with today)
 
 It also writes the same inventory as a catalog that other catalogs read, site/data/dcat.jsonld (dcat.py: W3C DCAT 3), and --check fails when that
 file is not what the inventory gives.
@@ -265,15 +266,26 @@ def write(reg, day):
     return reg
 
 
-def apply(log=print, day=None):
-    """Update the ledger and rewrite registry.json when something changed. Returns True when registry.json was written."""
-    day = day or ledger.today()
-    header.apply(log=log, today=day)   # first: a file a build just rewrote gets its header back
+def ledger_now(cur, items, day=None):
+    """(ledger, the files with new content, the stored ledger): the stored ledger brought up to the files as they are. It is not written: its last record may be
+    a day old, and the files changed since then take the day git says they were published (ledger.publication_days)."""
+    before, days = ledger.load(), {}
+    if day is None:
+        new = [n for n, c in cur.items() if (before["files"].get(n) or {}).get("hash") != c["hash"]]
+        day, days = ledger.publication_days(new)
+        day = max([day, *(h["date"] for h in before.get("history", [])[-1:])])   # the history never goes back
+    led, changed = ledger.update(before, cur, items, day, days)
+    return led, changed, before
+
+
+def apply(log=print, day=None, record=False):
+    """Rewrite registry.json when something changed, and the ledger when `record`. Returns True when registry.json was written."""
+    header.apply(log=log, today=day or ledger.today())   # first: a file a build just rewrote gets its header back
     cur = ledger.current()
     items = ledger.documented_items()
-    before = ledger.load()
-    led, changed = ledger.update(before, cur, items, day)
-    if led != before:
+    led, changed, before = ledger_now(cur, items, day)
+    day = day or ledger.today()
+    if record and led != before:
         ledger.dump(led)
         log(f"data_ledger.json: {len(changed)} file(s) with new content: {', '.join(changed[:8])}{'…' if len(changed) > 8 else ''}" if changed else "data_ledger.json: counts or sizes updated")
     reg = build(cur, led)
@@ -299,7 +311,7 @@ def apply(log=print, day=None):
 def check():
     cur = ledger.current()
     items = ledger.documented_items()
-    led = ledger.load()
+    led = ledger_now(cur, items)[0]
     P = ledger.problems(led, cur, items)
     try:
         have = load(OUT)
@@ -315,10 +327,9 @@ def check():
     for p in P[:20]:
         print("  " + p)
     if P:
-        print(f"registry: {len(P)} problem(s). Run python registry.py and commit site/data/registry.json, site/data/dcat.jsonld, site/data/datapackage.json and dictionary_src/data_ledger.json "
-              "(on a conflict in the ledger, take main's version first).")
+        print(f"registry: {len(P)} problem(s). Run python generate.py: it writes site/data/registry.json, site/data/dcat.jsonld and site/data/datapackage.json again.")
         return 1
-    print(f"registry.json and data_ledger.json are current ({len(cur)} files)")
+    print(f"registry.json is current ({len(cur)} files)")
     return 0
 
 
@@ -326,7 +337,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if "--check" in argv:
         return check()
-    apply()
+    apply(record="--record" in argv)
     return 0
 
 

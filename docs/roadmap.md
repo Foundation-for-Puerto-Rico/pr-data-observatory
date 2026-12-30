@@ -21,9 +21,9 @@ Cada área dice qué hay hoy, qué falta (renglones con un código, como `DX-3`)
 
 1. **Pick an item** whose status is `open`. Read the guides it names first.
 2. **Claim it.** Open a draft pull request (or an issue) whose title starts with the item's code, for example `DX-4: Head Start locations`. Change the item's status here to `in progress` with the pull request number, in the same pull request.
-3. **Follow the house rules.** `CONTRIBUTING.md` (one branch per change, tests pass, generated files committed), `docs/adding-data.md` (the checklist for a new dataset), `docs/governance.md` (sources, licenses, privacy) and `docs/i18n.md` (every visible string in Spanish and English).
+3. **Follow the house rules.** `CONTRIBUTING.md` (one branch per change, tests pass, generated files never committed), `docs/adding-data.md` (the checklist for a new dataset), `docs/governance.md` (sources, licenses, privacy) and `docs/i18n.md` (every visible string in Spanish and English).
 4. **Finish it.** When the item meets its done criteria, mark it `done` with the pull request number, or delete it and add a line to the change log at the end.
-5. **Expect conflicts in generated files.** Many branches rebuild the same files (`site/data/catalog.json`, `site/data/dictionary*.json`, `site/i18n/es.*.js`, `site/js/knowledge_items.js`, the data contract). Merge `main` into your branch and run the generators again (`python dictionary.py`, `python catalog.py`, `python registry.py`, `python i18n.py`, `python knowledge.py`) instead of resolving those files by hand.
+5. **Leave the generated files out.** The dictionary, the catalog, the inventory and the Spanish bundles are built when the site is tested and published, and git ignores them (`docs/generated-files.md`). Run `python generate.py` to see them on your computer. `site/js/knowledge_items.js` is still stored: after a conflict there, run `python knowledge.py`.
 
 "Decision N" in this repository refers to FPR's internal decision log, which is not public (see the README). Each guide describes what the decision changed.
 

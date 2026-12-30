@@ -3,7 +3,8 @@ name: Publish site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "connector/**", ".github/workflows/pages.yml"]
+    # The sources of the generated files are here too: a change to one of them alone changes the site (generate.py; docs/generated-files.md).
+    paths: ["site/**", "connector/**", "dictionary_src/**", "i18n_src/**", "*.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -22,7 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0          # the whole history, for the date each file was last published (ledger.py, publication_days) ...
+          filter: blob:none       # ... without the old contents of the files
       - name: Check the CRP register before deployment
         run: |
           if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git diff --quiet HEAD^1 HEAD -- plans_src plans.py crp_publication.py tools/plans site/data/plan_items.json site/js/crp.js; then
@@ -47,6 +49,17 @@ jobs:
         run: python3 places_refresh.py --check
       - name: Tourism supply over time (each Overture release counted by the page's rules; the newest equals tourism_supply.json; decision 131 step 7)
         run: python3 tourism_change.py --check
+      # Any of these stops publishing, and the site stays as it was.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the generated files (the dictionary, the catalog, the inventory and the Spanish bundles; docs/generated-files.md)
+        run: python generate.py
+      - name: Data contract, Spanish and page weight of what is about to be published
+        run: |
+          python contract.py
+          python i18n.py --check
+          python budget.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -111,24 +124,8 @@ jobs:
           api_location: connector
           skip_app_build: true
           skip_api_build: true   # the packages are already in connector/.python_packages (step above)
-
-  # A rehearsal: builds the generated files (generate.py: the dictionary, the catalog, the inventory and the Spanish bundles) from their sources and
-  # compares them with the stored ones, which are what the job above publishes. It runs beside that job, so it never delays or stops publishing.
-  # docs/generated-files.md
-  rehearsal:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: requirements.txt
-      - run: pip install -r requirements.txt
-      - name: Build the generated files again and compare them with the stored ones
+      - name: The generated files are on the site (git ignores them, so nothing else would say that they were left out)
         run: |
-          if python generate.py --rehearse > rehearsal.txt 2>&1; then result="The rebuilt files say the same as the stored ones."
-          else result="The rebuilt files differ from the stored ones, or the build failed."; echo "::warning::$result The site published the stored ones (docs/generated-files.md)."; fi
-          cat rehearsal.txt
-          { echo "### Generated files: rehearsal"; echo "$result"; echo '```'; tail -n 45 rehearsal.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          for f in data/registry.json data/catalog.json data/dictionary_list.json data/dcat.jsonld i18n/es.map.js; do
+            curl -fsS --retry 5 --retry-delay 10 --retry-all-errors -o /dev/null -w "%{http_code} %{url_effective}\n" "https://observatory.foundationpr.org/$f"
+          done

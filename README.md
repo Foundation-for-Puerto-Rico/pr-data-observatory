@@ -307,7 +307,7 @@ agriculture.py        builds site/data/agriculture_series.json: farms, land, sal
 health_series.py      builds site/data/health_series.json: health center sites and shortage-area designations for each municipio, as of the day the files were made (HRSA; docs/health.md)
 community_assets.py   builds site/data/historic_places.geojson, town_halls.geojson and community_series.json: historic places (NPS), city halls (OpenStreetMap), treatment facilities (SAMHSA, counts only) (docs/community.md)
 registry.py           builds site/data/registry.json: every published file with its size, records, fields, values, dates and compliance review, the totals and their history
-                      (`python registry.py --check` says whether it and the ledger are current; docs/data-management.md)
+                      (`python registry.py --check` says whether it is current; docs/data-management.md)
 dcat.py               the same inventory as a catalog that other catalogs read, site/data/dcat.jsonld (W3C DCAT 3 in JSON-LD): one dataset for each published file of
                       figures or map layers, with its dates, version, download address and sources; registry.py writes it and checks it (docs/data-standards.md)
 ledger.py             counts the records, fields, values and vertices of each published file and keeps the ledger dictionary_src/data_ledger.json (first published,
