@@ -20,6 +20,14 @@ python generate.py --list | xargs -r git rm -q --cached --ignore-unmatch
 
 Then resolve any other conflict, which is a real one, and commit.
 
+## Version stamps
+
+Pages load scripts and styles with a number, as in `js/app.js?v=12`, so a browser fetches a file again after it changes. Do not raise these numbers. When the site is published, `stamps.py` replaces each one, in the published copy only, with a number worked out from the content of the file and of the files it loads. On `js/i18n.js` the number also covers the Spanish of that page.
+
+- A new `<script>`, stylesheet or script loaded by another script still needs a number, so that it gets a stamp: write `?v=1`. Write it as plain text (`'js/x.js?v=1'`), not put together from variables.
+- When two branches changed the same number, keep either one.
+- `python stamps.py site --check` fails when a stamped file does not exist.
+
 ## Why
 
 They hold totals, sizes and dates of the whole site, so two pull requests that changed different data still rewrote the same lines and conflicted. On December 29, 2026, six open pull requests conflicted with `main` on `data_ledger.json`, `registry.json` and `catalog.json` and on nothing else. Each merge meant a sync and another run of the tests for all the others.

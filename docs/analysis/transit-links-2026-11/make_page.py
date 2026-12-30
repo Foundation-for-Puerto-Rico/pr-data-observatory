@@ -143,7 +143,7 @@ def build():
         raise SystemExit(f"transit_links_page.js has strings with no Spanish here: {missing}")
     ref = (ROOT / "site" / "opportunity-zones.html").read_text(encoding="utf-8")
     ver = lambda n: re.search(re.escape(n) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 70   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 70   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "commute", "map", "table_view", "info", "menu_book", "location_city", "route", "directions_bus", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>

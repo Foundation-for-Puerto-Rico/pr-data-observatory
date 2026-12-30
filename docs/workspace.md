@@ -161,7 +161,7 @@ To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` lis
 2. Open a pull request. `tests.yml` runs on it; the ruleset requires its `checks` job.
 3. **Merging publishes.** `pages.yml` runs on every push to `main` that touches `site/` or `connector/` and deploys them to Azure Static Web Apps, which serves `observatory.foundationpr.org` (`docs/azure.md`). It first runs the privacy checks and bundles the connector's data. Keep a pull request as a draft if it must not go out yet.
 4. **To undo a release**, open a pull request that reverts the merge (`git revert -m 1 <merge commit>`) and merge it. The site is published again from the reverted `main`. Do not rewrite the history of `main`.
-5. Files are cached for 10 minutes (`staticwebapp.config.json`). A changed script or stylesheet needs its `?v=` raised in every page that loads it, and in the generator of a generated page.
+5. Files are cached for 10 minutes (`staticwebapp.config.json`). Publishing gives a changed script or stylesheet a new `?v=` in every page that loads it (`docs/generated-files.md`, "Version stamps"), so do not raise it by hand.
 
 ## Navigation and names since 25 November 2026
 
