@@ -8040,11 +8040,11 @@
   "licence_class": "open",
   "short": {
    "en": "County Business Patterns",
-   "es": "Patrones de Negocios por Condado"
+   "es": "Patrones de Negocios por Condado (CBP)"
   },
   "licence_url": "https://www.census.gov/about/policies/citation.html",
-  "credit": "Source: US Census Bureau, County Business Patterns, Puerto Rico, 2008-2023",
-  "access": "One zipped text file a year for Puerto Rico and the Island Areas on www2.census.gov, no key: cbp<yy>pr_ia_co.zip, 2008 to 2023 (under 0.3 MB each). The build takes the all-industry row of each municipio and of code 999 (no fixed place or an unknown municipio) and stops if it does not find all 79.",
+  "credit": "Source: US Census Bureau, County Business Patterns, Puerto Rico, 2003-2023",
+  "access": "One zipped text file a year on www2.census.gov, no key (under 0.3 MB each): cbp<yy>prc.zip for Puerto Rico, 2003 to 2007, and cbp<yy>pr_ia_co.zip for Puerto Rico and the Island Areas, 2008 to 2023. The build takes the all-industry row of each municipio and of code 999 (no fixed place or an unknown municipio) and stops if it does not find all 79.",
   "cadence": "Yearly, about a year and a half after the year ends (2023 was issued in June 2025).",
   "used_for": "Establishments with employees, and with fewer than 5 employees, by municipio and year (cbp_series.json).",
   "terms_note": "The download folder states no license. The Bureau's citation page asks users to cite it as the source and says that conclusions drawn from the data are the responsibility of whoever draws them. The figures describe no single business: since 2017 a cell with fewer than three establishments is left out. The Bureau's page on methods says it is no longer current, because a Commerce Department order prohibits the noise the Bureau adds to employees and payroll: later years may follow other rules.",
@@ -8127,7 +8127,7 @@
   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
   "credit": "Source: US Department of Energy, Low-Income Energy Affordability Data (LEAD) Tool, 2022 update, DOI 10.25984/2504170, CC BY 4.0; municipio averages computed by FPR",
   "access": "One zip file for Puerto Rico, no key (PR-2022-LEAD-data.zip, 68 MB). The build reads its county file by area median income, adds up the rows of each municipio and divides DOE's averages. DOE's three other county files give the same totals.",
-  "cadence": "Now and then: this is the update for 2022, issued in 2024.",
+  "cadence": "No fixed schedule: this is the 2022 update, issued in 2024.",
   "used_for": "The share of household income spent on home energy and its yearly cost, by municipio (energy_burden_series.json).",
   "terms_note": "The submission page gives the license as CC BY 4.0. DOE defines energy burden as \"the average annual housing energy costs divided by the average annual household income\". The rows are estimates for groups of homes, not households. The file also has columns on race and education, which the build does not read.",
   "verified": {
@@ -8136,7 +8136,7 @@
   },
   "authority": "authoritative",
   "lineage": {
-   "en": "DOE's laboratory spreads the answers of the American Community Survey of 2018 to 2022 over the homes of each area and scales electricity and gas to what the utilities reported for 2022. The survey itself (acs5) gives the share of homes with an electricity cost of $250 or more a month, with margins of error; this source gives an average over all energy, without them."
+   "en": "DOE's laboratory spreads the answers of the American Community Survey (2018-2022 survey, in 2022 dollars) over the homes of each area and scales electricity and gas to what the utilities reported for 2022. The survey itself (acs5) gives the share of homes with an electricity cost of $250 or more a month, with margins of error; this source gives an average over all energy, without them."
   }
  }
 }
