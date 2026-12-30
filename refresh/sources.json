@@ -3375,7 +3375,7 @@
   },
   {
    "id": "noaa_slr_scenarios",
-   "why": "Numbers from the 2022 report, typed by hand."
+   "why": "A report of 2022."
   },
   {
    "id": "live_transit_checks",
@@ -3812,6 +3812,10 @@
   {
    "id": "usgs_tsunami_walk",
    "why": "Two finished data releases of 2025. Run python tsunami_walk.py by hand if the USGS replaces them."
+  },
+  {
+   "id": "noaa_slr_projections",
+   "why": "The numbers of the 2022 report. Run python sea_level_rise.py --refresh by hand when NOAA issues a new one."
   }
  ]
 }

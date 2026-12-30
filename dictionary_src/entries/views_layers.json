@@ -4492,7 +4492,7 @@
   "group": "3D + Time view",
   "kind": "method",
   "plain": "The 'Sea level by year' controls turn a year and a scenario of the National Oceanic and Atmospheric Administration (NOAA) into the sea level layer. Pick a year from 2020 to 2150 and one of four scenarios, and the map shows the matching NOAA layer.",
-  "definition": "The year slider runs from 2020 to 2150 in steps of 5 and starts at 2050. The scenario menu offers Intermediate-Low, Intermediate (start), Intermediate-High and High, the NOAA 2022 scenarios. A note says, for example, '2050 · Intermediate ≈ 1.0 ft (0.30 m) above the 2000 baseline → showing the NOAA 1 ft layer'. The height is rounded to whole feet and held between 1 and 10 feet. Moving either control swaps the layer when the height in whole feet changes. Play moves the year forward 12 years each second until 2150, then stops. Pressing Play again at 2150 restarts at 2020. Playing needs the Years clock, and choosing it switches the layer on.",
+  "definition": "The year slider runs from 2020 to 2150 in steps of 5 and starts at 2050. The scenario menu offers Intermediate-Low, Intermediate (start), Intermediate-High and High, the NOAA 2022 scenarios. A note says, for example, '2050 · Intermediate ≈ 1.0 ft (0.30 m) in San Juan, above the level of NOAA’s maps → showing the NOAA 1 ft layer'. The height is rounded to whole feet and held between 1 and 10 feet. Moving either control swaps the layer when the height in whole feet changes. Play moves the year forward 12 years each second until 2150, then stops. Pressing Play again at 2150 restarts at 2020. Playing needs the Years clock, and choosing it switches the layer on.",
   "unit": "year and scenario",
   "value_type": "level",
   "geography": "Puerto Rico coast",
@@ -4505,13 +4505,14 @@
   "method": "twin3d.js (currentFeet, setSlr, the year and scenario handlers). The conversion from year and scenario to feet is described in the entry 'Sea level rise by year and scenario'.",
   "sources": [
    "noaa_slr",
-   "noaa_slr_scenarios"
+   "noaa_slr_projections"
+   
   ],
   "how_to_read": "Read a year as a position on a scenario curve. Several years show the same layer, because heights are rounded to whole feet.",
   "caveats": [
-   "The curves are global average sea level above the 2000 level, read approximately from the tables of NOAA's 2022 report and typed into the page. They are not NOAA's published values for Puerto Rico.",
+   "The heights are NOAA's projections for the San Juan tide gauge, on the level of its flood maps. The page uses them for all of Puerto Rico.",
    "The map is a what-if at a height, not a forecast for a year.",
-   "The note on the page calls the scenarios 'planning what-ifs'.",
+   "The note on the page calls the scenarios a 'planning what-if'.",
    "The layer never shows less than 1 ft, so the first years show more water than the scenario gives (see the entry 'Sea level rise by year and scenario').",
    "The layer never shows more than 10 ft, so the highest part of the High scenario is capped (see the same entry).",
    "NOAA says the sea level layer shows water at the highest high tides and does not model storm surge, erosion, subsidence or new construction. NOAA calls it a planning reference that should not be used for navigation, permitting or other legal purposes."
@@ -4533,14 +4534,14 @@
    ]
   },
   "values": {
-   "Scenario curves": "The four curves (meters above the 2000 level for 2020, 2050, 2100 and 2150) are listed in the entry 'Sea level rise by year and scenario'.",
+   "Scenario curves": "The four curves (San Juan, by decade from 2020 to 2150) are described in the entry 'Sea level rise by year and scenario'.",
    "int_low": "Intermediate-Low scenario.",
    "int": "Intermediate scenario (the start choice).",
    "int_high": "Intermediate-High scenario.",
    "high": "High scenario."
   },
   "added": "2026-10-03",
-  "source_detail": "twin3d.js, SCENARIOS: the curves, typed into the page from NOAA's 2022 report (no data file). The layer itself is NOAA's tile service. Credit line on the map: 'Sea level rise: NOAA OCM' (the NOAA Office for Coastal Management)."
+  "source_detail": "twin3d.js, SCENARIOS: NOAA's projections for San Juan, the same numbers as sea_level_rise.json. The layer itself is NOAA's tile service. Credit line on the map: 'Sea level rise: NOAA OCM' (the NOAA Office for Coastal Management)."
  },
  {
   "id": "layers.storm_controls_3d",
