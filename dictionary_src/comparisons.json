@@ -413,6 +413,27 @@
    ]
   },
   {
+   "id": "rainfall",
+   "name": {
+    "en": "Rainfall",
+    "es": "Lluvia",
+    "es_in": "la lluvia"
+   },
+   "sources": [
+    "usgs_water",
+    "chirps"
+   ],
+   "differs": {
+    "en": "USGS's gauges measure the rain at 54 spots, day by day, and serve for the rain of the last hours and days. CHIRPS estimates the rain of a whole municipio for each year since 1981, from satellites and gauges. A gauge and the municipio around it can differ a lot, so the two are not joined.",
+    "es": "Los pluviómetros del USGS miden la lluvia en 54 puntos, día a día, y sirven para la lluvia de las últimas horas y los últimos días. CHIRPS estima la lluvia de todo un municipio en cada año desde 1981, con satélites y pluviómetros. Un pluviómetro y el municipio que lo rodea pueden diferir mucho, así que las dos fuentes no se unen."
+   },
+   "entries": [
+    "layers.rain",
+    "rainfall.rain_mm",
+    "rainfall.rain_avg_mm"
+   ]
+  },
+  {
    "id": "coastal_flooding",
    "name": {
     "en": "Flooding from the sea",

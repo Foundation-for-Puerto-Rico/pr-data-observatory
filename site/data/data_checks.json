@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-30",
- "series": 777,
+ "series": 780,
  "places": 79,
  "rules": [
   {
@@ -44,8 +44,8 @@
     "en": "A percentage of a whole is between 0 and 100. Changes and differences, which can be negative or larger than 100, are left out.",
     "es": "Un porcentaje de un total está entre 0 y 100. Se excluyen los cambios y las diferencias, que pueden ser negativos o mayores que 100."
    },
-   "datasets": 1,
-   "explained": 1,
+   "datasets": 2,
+   "explained": 2,
    "to_fix": 0,
    "new": 0
   },
@@ -639,6 +639,63 @@
     "es": "La definición del conjunto de datos."
    },
    "date": "2026-12-05"
+  },
+  {
+   "rule": "share_range",
+   "key": "rain_pct",
+   "label": {
+    "en": "Rainfall in the year (estimate, % of the 1991-2020 average)",
+    "es": "Lluvia del año (estimado, % del promedio de 1991-2020)"
+   },
+   "doc": "rainfall.rain_pct",
+   "periods": [
+    "1981",
+    "1982",
+    "1983",
+    "1984",
+    "1985",
+    "1986",
+    "1987",
+    "1988",
+    "1989",
+    "1990",
+    "1992",
+    "1993",
+    "1995",
+    "1996",
+    "1998",
+    "1999",
+    "2001",
+    "2003",
+    "2004",
+    "2005",
+    "2006",
+    "2007",
+    "2008",
+    "2009",
+    "2010",
+    "2011",
+    "2012",
+    "2013",
+    "2016",
+    "2017",
+    "2019",
+    "2020",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "The figure is a percent of the place's average for 1991-2020, not a share of a whole: a year wetter than the average is over 100.",
+    "es": "La cifra es un por ciento del promedio del lugar para 1991-2020, no una parte de un total: un año más lluvioso que el promedio pasa de 100."
+   },
+   "checked": {
+    "en": "The dataset's definition, and CHIRPS's yearly files, read 2026-12-30. Puerto Rico's wettest year, 2010: 2,460 mm against an average of 1,848 mm, 133%.",
+    "es": "La definición del conjunto de datos y los archivos anuales de CHIRPS, leídos el 2026-12-30. El año más lluvioso de Puerto Rico, 2010: 2,460 mm frente a un promedio de 1,848 mm, 133%."
+   },
+   "date": "2026-12-30"
   },
   {
    "rule": "share_range",
@@ -1703,8 +1760,8 @@
   }
  ],
  "facts": {
-  "facts": 1111,
-  "agree": 1111,
+  "facts": 1117,
+  "agree": 1117,
   "topics": [
    {
     "id": "population",
@@ -1778,8 +1835,8 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 52,
-    "facts": 6,
+    "series": 55,
+    "facts": 9,
     "no_figure": 46,
     "done": "2026-12-08"
    },

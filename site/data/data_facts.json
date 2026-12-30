@@ -33275,6 +33275,192 @@
    "read": "2026-12-19"
   },
   {
+   "id": "rain_mm_san_juan_2025",
+   "topic": "environment",
+   "label": {
+    "en": "Rainfall in the year (estimate, mm)",
+    "es": "Lluvia del año (estimado, mm)"
+   },
+   "doc": "rainfall.rain_mm",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 1687.6,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "mm",
+   "published": 1688,
+   "ok": true,
+   "says": {
+    "en": "San Juan, rain of 2025: 1,687.6 mm.",
+    "es": "San Juan, lluvia de 2025: 1,687.6 mm."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.2025.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "rain_mm_ponce_1981",
+   "topic": "environment",
+   "label": {
+    "en": "Rainfall in the year (estimate, mm)",
+    "es": "Lluvia del año (estimado, mm)"
+   },
+   "doc": "rainfall.rain_mm",
+   "place": "Ponce",
+   "year": 1981,
+   "value": 1577.9,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "mm",
+   "published": 1578,
+   "ok": true,
+   "says": {
+    "en": "Ponce, rain of 1981: 1,577.9 mm.",
+    "es": "Ponce, lluvia de 1981: 1,577.9 mm."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.1981.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "rain_pct_san_juan_1994",
+   "topic": "environment",
+   "label": {
+    "en": "Rainfall in the year (estimate, % of the 1991-2020 average)",
+    "es": "Lluvia del año (estimado, % del promedio de 1991-2020)"
+   },
+   "doc": "rainfall.rain_pct",
+   "place": "San Juan",
+   "year": 1994,
+   "value": 55.9,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "%",
+   "published": 56,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 1994: 1,005.5 mm, 55.9% of its 1991-2020 average (1,800.0 mm).",
+    "es": "San Juan, 1994: 1,005.5 mm, 55.9% de su promedio de 1991-2020 (1,800.0 mm)."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.1994.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "rain_pct_ponce_2010",
+   "topic": "environment",
+   "label": {
+    "en": "Rainfall in the year (estimate, % of the 1991-2020 average)",
+    "es": "Lluvia del año (estimado, % del promedio de 1991-2020)"
+   },
+   "doc": "rainfall.rain_pct",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 137.7,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "%",
+   "published": 138,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2010: 1,956.6 mm, 137.7% of its 1991-2020 average (1,420.8 mm).",
+    "es": "Ponce, 2010: 1,956.6 mm, 137.7% de su promedio de 1991-2020 (1,420.8 mm)."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.2010.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "rain_avg_san_juan",
+   "topic": "environment",
+   "label": {
+    "en": "Average yearly rainfall, 1991-2020 (estimate, mm)",
+    "es": "Lluvia anual promedio, 1991-2020 (estimado, mm)"
+   },
+   "doc": "rainfall.rain_avg_mm",
+   "place": "San Juan",
+   "year": 2020,
+   "value": 1800,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "mm",
+   "published": 1800,
+   "ok": true,
+   "says": {
+    "en": "San Juan, average of the 30 years 1991 to 2020: 1,800.0 mm.",
+    "es": "San Juan, promedio de los 30 años de 1991 a 2020: 1,800.0 mm."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.1991.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "rain_avg_ponce",
+   "topic": "environment",
+   "label": {
+    "en": "Average yearly rainfall, 1991-2020 (estimate, mm)",
+    "es": "Lluvia anual promedio, 1991-2020 (estimado, mm)"
+   },
+   "doc": "rainfall.rain_avg_mm",
+   "place": "Ponce",
+   "year": 2020,
+   "value": 1420.8,
+   "tol": {
+    "abs": 0.51
+   },
+   "unit": "mm",
+   "published": 1421,
+   "ok": true,
+   "says": {
+    "en": "Ponce, average of the 30 years 1991 to 2020: 1,420.8 mm.",
+    "es": "Ponce, promedio de los 30 años de 1991 a 2020: 1,420.8 mm."
+   },
+   "source": {
+    "name": "Climate Hazards Center, UC Santa Barbara, CHIRPS version 3, yearly files",
+    "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/annual/latam/tifs/chirps-v3.0.1991.tif",
+    "where": {
+     "en": "mean of the cells the municipio's land touches, weighted by the land in each, worked out apart from rainfall.py",
+     "es": "promedio de las celdas que toca el terreno del municipio, ponderado por el terreno en cada una, calculado aparte de rainfall.py"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
    "id": "cbp_estab_san_juan_2023",
    "topic": "economy",
    "label": {

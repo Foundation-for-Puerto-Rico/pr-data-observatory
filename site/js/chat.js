@@ -216,8 +216,8 @@ function chLang(q, last) {
   return es > 0 ? 'es' : (last || 'en');
 }
 function chYears(n) {
-  const ys = [...n.matchAll(/\b(20[0-2]\d)\b/g)].map(m => +m[1]);
-  return ys;
+  const re = /\b(?:built|constru\w*|edific\w*|born|naci\w*)\b/.test(n) ? /\b(20[0-2]\d)\b/g : /\b(19\d\d|20[0-2]\d)\b/g;   // "homes built before 1950", "born in 1960": the year of the home or the person, not of the figure
+  return [...n.matchAll(re)].map(m => +m[1]);
 }
 function chPlaces(n) {
   const api = chApi(); if (!api) return { places: [], rest: n };
@@ -522,7 +522,7 @@ function chLabelList() {
 // (catalog.json, CH.ask), read also beside a rule's dataset ("poverty and bridges"). A name must match with two words or more; an "ask" phrase may be one word.
 let CH_LEX_SIG = '', CH_LEX = [];
 const chSame = (q, l) => q === l || (q.length >= 4 && l.length >= 4 && Math.abs(q.length - l.length) <= 2 && (q.startsWith(l) || l.startsWith(q)));   // one word, or its plural ("puente"/"puentes", "escuela"/"escuelas"); "medicos" is not "medicare"
-function chLexicon() {
+function chLexAll() {
   const api = chApi(); if (!api) return [];
   const ask = CH.ask || {}, sig = api.datasets().length + '/' + Object.keys(ask).length + '/' + I18N.lang;
   if (sig === CH_LEX_SIG) return CH_LEX;
@@ -541,6 +541,11 @@ function chLexicon() {
   CH_LEX_SIG = sig; CH_LEX = out;
   return out;
 }
+const chLexicon = () => CH.noYear ? chLexAll().filter(L => !/^rain_/.test(L.key)) : chLexAll();
+// Rain of today, of a gauge, of one storm, or as the cause of floods and landslides: never a year's total (the gauges on the map have the last hours and days; docs/rainfall.md)
+const CH_RAIN_NOW = /\b(?:hoy|ahora|ayer|anoche|today|now|yesterday|tonight|current(?:ly)?|esta (?:semana|manana|tarde|noche)|este mes|(?:this|last|past) (?:week|month|morning|night|days?|hours?)|(?:last|past) \d+ (?:days?|hours?)|ultim[oa]s? (?:\d+ )?(?:horas?|dias?|semanas?|mes)|cuanto (?:ha )?llovi\w*|did it rain|rained)\b/,
+  CH_RAIN_EVENT = /\b(?:gau?ges?|pluviometros?|storm|hurricane|tormenta|huracan|forecast|pronostico|raining|lloviendo)\b|\b(?:lluvias?|llovio|rain(?:fall|ed)?|fell|cayo|did|dejo|trajo) (?:(?:de|con|en|por|from|during|with|durante|in) )?(?:maria|fiona|georges|hugo|irma)\b|\b(?:inundacion\w*|flood\w*|derrumbes?|deslizamientos?|landslides?) (?:por|de|a causa de|debido a|causad\w+ por|from|by|due to|caused by) (?:las? |the |heavy )*(?:lluvias?|rains?|rainfall)\b/;
+const chRainNow = (n) => CH_RAIN_EVENT.test(n.replace(/\b(?:after|since|before|desde|tras|despues del?|antes del?) (?:the |el |la )?(?:hurricane|huracan|tormenta|storm)\b/g, '')) || (CH_RAIN_NOW.test(n) && !chYears(n).length);
 // the words between two items of a list: a comma or a connector, then an article and "de" ("café y plátanos", "las fincas de café y las de plátano", "coffee, banana and plantain farms")
 const CH_LIST_GAP = '\\s*(?:[,;&+/]\\s*(?:(?:y|e|and)\\s+)?|(?:y|e|and|o|or|u)\\s+)(?:(?:el|la|los|las|the)\\s+)?(?:(?:de|del|of)\\s+)?', CH_LISTED = new RegExp('^' + CH_LIST_GAP + '$');
 const chListed = (n, x, hits) => hits.some(h => h !== x && ((h.end <= x.pos && CH_LISTED.test(n.slice(h.end, x.pos))) || (x.end <= h.pos && CH_LISTED.test(n.slice(x.end, h.pos)))));   // x stands in a list beside one of the hits
@@ -673,6 +678,8 @@ function chRankNotes(m, rest, n, lang) {   // m: the meta of the dataset; rest: 
   if (m.moe) out.push(chMoeNote(lang));
   return out.map(s => `<p class="ch-note">${s}</p>`).join('');
 }
+/** The years asked that a series does not have, and the ones used in their place. */
+const chReplaced = (list, m, es) => list.length ? `<p class="ch-note">${esc(list.map(([a, b]) => es ? `No hay dato de ${a}; usé ${b}.` : `There is no value for ${a}; I used ${b}.`).join(' ') + (es ? ` La serie va de ${m.ys[0]} a ${m.ys[m.ys.length - 1]}.` : ` The series runs from ${m.ys[0]} to ${m.ys[m.ys.length - 1]}.`))}</p>` : '';
 function chWindowNote(from, to, lang) {   // the survey windows of two labels (the last year of each): how many of their five years they share
   const share = Math.max(0, 5 - Math.abs(to - from));
   return lang === 'es'
@@ -709,10 +716,11 @@ function chIntent(n, st) {
   if (st.places.length && !st.keys.length) return st.places.length >= 2 ? 'areas' : 'muni';   // two places or more: side by side
   if (st.keys.length >= 2) return 'show';
   if (st.keys.length === 1) return st.places.length ? (st.places.length >= 2 ? 'areas' : 'value') : 'show';
-  if (st.years.length && !st.keys.length && has(/^\W*(and |now |also |y |ahora |en )?(in |for |en |para |de |del )?(20[0-2]\d)\W*$/)) return 'year';
+  if (st.years.length && !st.keys.length && has(/^\W*(and |now |also |y |ahora |en )?(in |for |en |para |de |del )?(20[0-2]\d|19\d\d)\W*$/)) return 'year';
   return 'unknown';
 }
 function chParse(q) {
+  CH.noYear = chRainNow(norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '));
   const n = norm(q).replace(/[¿¡]/g, '').replace(/\s+/g, ' '), qq = q.normalize('NFC').trim().replace(/[¿¡]/g, '').replace(/\s+/g, ' '), lang = chLang(q, CH.lastLang || CH.ui), { places, rest: r1 } = chPlaces(n), { keys: k0, rest, dropped, related, relPairs, named } = chConcepts(r1), api = chApi(), keys = api ? k0.filter(k => api.meta(k)) : k0, years = chYears(n);   // a dataset the page did not load (an optional file failed) is not offered   // Spanish questions open with ¿: the patterns below match the words, so drop the marks
   const num = n.match(/\btop (\d{1,2})\b|\b(\d{1,2}) (?:highest|lowest|most|least)\b|\blos (\d{1,2})\b/);
   const st = { q, n, lang, places, keys, years, rest, named: named || [], n_top: num ? Math.min(15, +(num[1] || num[2] || num[3])) : 5, dir: /\b(lowest|least|bottom|fewest|smallest|menor\w*|mas baj\w*|menos|minim\w*)\b/.test(rest) ? 'asc' : 'desc', related, relPairs, dropped: dropped.map(d => ({ key: d.key, text: ((qq.length === n.length ? qq.slice(d.pos, d.end) : d.text) || d.text).trim() })), ctx: [...CH_CONTEXT.filter(([re]) => re.test(n)).map(c => c[1])] };
@@ -779,14 +787,14 @@ const Tools = {
     return { a, b, normA: na, normB: nb, yearA: A.year, yearB: B.year, r: c.r, n: c.n, outliers: c.outliers.slice(0, 3).map(o => ({ place: chApi().places()[o.i], z: o.z })) };
   },
   trend({ dataset, from = null, to = null, norm = 'value', real = false }) {
-    const api = chApi(), m = api.meta(dataset), ys = (m.ys || []).filter(y => y >= 2003); if (!ys.length) return { error: 'no years' };
-    const y0 = from && ys.includes(from) ? from : ys[0], y1 = to && ys.includes(to) ? to : ys[ys.length - 1];
+    const api = chApi(), m = api.meta(dataset), all = m.ys || [], late = all.filter(y => y >= 2003), ys = late.length ? late : all; if (!ys.length) return { error: 'no years' };   // with no year asked a change starts in 2003 or later; a year asked can be any of the series
+    const near = (y) => all.reduce((p, q) => Math.abs(q - y) < Math.abs(p - y) ? q : p), y1 = to ? near(to) : ys[ys.length - 1], f = from ? near(from) : ys[0], y0 = f < y1 ? f : ys[0] < y1 ? ys[0] : all[0];
     const a = chVec(dataset, { year: y0, norm, real }), b = chVec(dataset, { year: y1, norm, real }); if (!a || !b) return { error: 'no data' };
     const pr0 = a.values[a.values.length - 1], pr1 = b.values[b.values.length - 1];
     const rate = m.type === 'rate' || m.type === 'ratio', mv = [], minBase = m.type === 'count' ? 50 : m.type === 'total$' ? 100000 : 0;
     for (let i = 0; i < a.values.length - 1; i++) { const x = a.values[i], y = b.values[i]; if (x != null && y != null && (rate || x >= Math.max(minBase, 1e-9))) mv.push({ i, place: api.places()[i], d: rate ? y - x : (y - x) / x * 100, x, y }); }
     mv.sort((p, q) => q.d - p.d);
-    return { dataset, label: m.label, from: y0, to: y1, rate, puertoRico: { from: pr0, to: pr1 }, up: mv.slice(0, 3), down: mv.slice(-3).reverse(), years: ys, all: mv };
+    return { dataset, label: m.label, from: y0, to: y1, rate, puertoRico: { from: pr0, to: pr1 }, up: mv.slice(0, 3), down: mv.slice(-3).reverse(), years: ys, all: mv, replaced: [...(from && from !== y0 ? [[from, y0]] : []), ...(to && to !== y1 ? [[to, y1]] : [])] };
   },
 };
 
@@ -816,6 +824,11 @@ function chYearNotes(L, keys, rs, lang) {
   return out;
 }
 
+/** The year the map takes: the first of the datasets when the year asked is before all of them (the map would be blank, and the answer uses the first). */
+function chMapYear(keys, year) { const f = keys.map(k => chApi().meta(k)).filter(m => m && m.ys && m.ys.length && !chOneYear(m)).map(m => m.ys[0]); return year && f.length ? Math.max(year, Math.min(...f)) : year; }
+/** The note of an answer whose year the series does not have. */
+function chYearSaid(year, keys, lang) { const x = year ? chYearNotes({ years: [year] }, keys, keys.map(k => chVec(k, { year })), lang) : []; return x.length ? `<p class="ch-note">${x.map(esc).join(' ')}</p>` : ''; }
+
 // plan which layers show a set of datasets well (decision 132, steps 2 and 4): every dataset shaded, a count by its fair denominator (docs/engine.md, "Fair
 // denominators"), rates before counts. The map shades the first two together (the two-dataset grid); a third and a fourth are shaded too and shown side by side
 // (js/sidebyside.js), which the answer offers. The 3D view keeps the first two, as height and color.
@@ -827,7 +840,7 @@ function chPlan(keys) {
 const Handlers = {
   async show(st) {
     const api = chApi(), t = chTx(st.lang), keys = st.keys.slice(0, 4), layers = chPlan(keys).map((l, i) => st.byBarrio && i === 0 && l.mode === 'fill' ? { ...l, norm: 'value', level: 'barrio' } : l), year = st.years.length ? st.years[st.years.length - 1] : (CH.ctx.year && !st.keys.length ? CH.ctx.year : null);   // "por barrio": the first shading by barrio, when its dataset has barrio values (economy.js)
-    const spec = { layers, year, context: st.ctx, base: st.years.length > 1 ? Math.min(...st.years) : undefined };
+    const spec = { layers, year: chMapYear(keys, year), context: st.ctx, base: st.years.length > 1 ? Math.min(...st.years) : undefined };
     if (st.places.length) spec.select = st.places[0];
     const res = await api.show(spec);
     CH.ctx = { keys, year, muni: st.places[0] || null };
@@ -852,8 +865,9 @@ const Handlers = {
     const api = chApi(), t = chTx(st.lang), k = st.keys[0], place = st.places[0], year = st.years[st.years.length - 1] ?? null, norm_ = chViewNorm(k), lens = [{ norm: 'value' }, ...(norm_ !== 'value' ? [{ norm: norm_ }] : [])];
     const i = api.placeIndex(place); let html = '';
     lens.forEach(lv => { const r = chVec(k, { year, norm: lv.norm }); if (!r) return; if (lv !== lens[0] && r.values[i] == null && api.missing(k, i)) return; const l = chList(r.values), pos = l.findIndex(x => x.i === i) + 1; html += chP(`${B(place)}: ${esc(chLabel(k))}${lv.norm !== 'value' ? ' · ' + esc(chLc(chNormLabel(k, lv.norm))) : ''} · ${r.year} → ${B(chCell(k, r.values[i], i, lv.norm))}${lv.norm === 'value' ? chMoeText(k, r.year, i) : ''}${pos ? ` (${st.lang === 'es' ? `puesto ${pos} de ${l.length} de mayor a menor` : `${chOrd(pos)} highest of ${l.length}`}; ${t.island}: ${esc(chVal(k, r.values[r.values.length - 1], lv.norm))})` : ''}.`); });
+    html += chYearSaid(year, [k], st.lang);
     if ((api.meta(k) || {}).moe) html += `<p class="ch-note">${chMoeNote(st.lang)}</p>`;
-    await api.show({ layers: chPlan([k]), year, context: st.ctx, select: place });
+    await api.show({ layers: chPlan([k]), year: chMapYear([k], year), context: st.ctx, select: place });
     CH.ctx = { keys: [k], year, muni: place };
     return { html, actions: [{ label: t.actInspect, run: () => api.benchOpen('inspect') }, { label: t.actSources, run: () => api.info(k) }] };
   },
@@ -879,7 +893,7 @@ const Handlers = {
     const notes = chYearNotes({ years: year ? [year] : [] }, [k], [chVec(k, { year })], st.lang); if (notes.length) html += `<p class="ch-note">${notes.map(esc).join(' ')}</p>`;
     const pl = st.u && st.places.length === 1 ? st.places[0] : null;
     if (pl && first) { const v0 = views[views.length - 1], r0 = chVec(k, { year, norm: v0.norm }), l0 = r0 ? chList(r0.values, st.dir) : [], i0 = api.placeIndex(pl), pos = l0.findIndex(x => x.i === i0) + 1; if (pos) html = chP(`${B(pl)}: ${esc(chVal(k, r0.values[i0], v0.norm))}; ${st.lang === 'es' ? `puesto ${pos} de ${l0.length} ${st.dir === 'asc' ? 'de menor a mayor' : 'de mayor a menor'}` : `${chOrd(pos)} of ${l0.length}, ${st.dir === 'asc' ? 'lowest first' : 'highest first'}`}. ${within ? esc(st.lang === 'es' ? 'No hay valores por barrio para este dato aquí, así que la tabla ordena los municipios.' : 'There are no barrio values for this dataset here, so the table ranks the municipios.') : ''}`) + html; }
-    await api.show({ layers: chPlan([k]), year, context: st.ctx, select: pl || (first && first.top[0] ? first.top[0].place : undefined) });
+    await api.show({ layers: chPlan([k]), year: chMapYear([k], year), context: st.ctx, select: pl || (first && first.top[0] ? first.top[0].place : undefined) });
     CH.ctx = { keys: [k], year, muni: pl };
     const actions = [{ label: t.actWorkbench, run: () => api.benchOpen('table'), primary: true }];
     if (!m.snapshot && m.years.length > 1) actions.push({ label: t.actTrend, run: () => api.benchOpen('trend') });
@@ -889,12 +903,13 @@ const Handlers = {
   },
   async compare(st) {
     const api = chApi(), t = chTx(st.lang), [a, b] = st.keys, year = st.years.length ? st.years[st.years.length - 1] : null, c = Tools.correlate({ a, b, year });
-    await api.show({ layers: [{ key: a, mode: 'fill', norm: chNormFor(a) }, { key: b, mode: 'fill', norm: chNormFor(b) }], year, context: st.ctx, bench: 'scatter', ...(st.places.length === 1 && st.u ? { select: st.places[0] } : {}) });   // a place named in the question is selected, so its dot stands out
+    await api.show({ layers: [{ key: a, mode: 'fill', norm: chNormFor(a) }, { key: b, mode: 'fill', norm: chNormFor(b) }], year: chMapYear([a, b], year), context: st.ctx, bench: 'scatter', ...(st.places.length === 1 && st.u ? { select: st.places[0] } : {}) });   // a place named in the question is selected, so its dot stands out
     CH.ctx = { keys: [a, b], year, muni: null };
     if (c.error) return { html: chP(esc(chErr(c.error, st.lang))), actions: [] };
     const la = chTitle(a, c.normA, c.yearA), lb = chTitle(b, c.normB, c.yearB), dir = Math.abs(c.r) < .3 ? t.nolink : (c.r > 0 ? t.together : t.apart);
     let html = chP(`${B(chLabel(a))} ${st.lang === 'es' ? 'y' : 'and'} ${B(chLabel(b))}`) + chP(esc(t.corr(c.r, c.n, chLabel(a), chLabel(b), dir)));
     html += `<p class="ch-note">${esc(la)} ↔ ${esc(lb)}</p>`;
+    html += chYearSaid(year, [a, b], st.lang);
     if (Math.abs(c.r) >= .3 && c.outliers.length) html += chP(esc(t.outliers(c.outliers.slice(0, 3).map(o => o.place).join(', '))));
     html += `<p class="ch-note">${esc(t.caveat)}</p>`;
     return { html, actions: [{ label: t.actScatter, run: () => api.benchOpen('scatter'), primary: true }, { label: t.actSources, run: () => api.info(a) }] };
@@ -903,22 +918,36 @@ const Handlers = {
     const api = chApi(), t = chTx(st.lang), k = st.keys[0], m = api.meta(k);
     if (chOneYear(m)) { return { html: chP(st.lang === 'es' ? `${B(T(m.label))} es un solo corte de datos; no tengo serie en el tiempo.` : `${B(T(m.label))} is a single snapshot; there is no time series.`), actions: [] }; }
     const from = st.since || (st.years.length > 1 ? Math.min(...st.years) : (st.years.length === 1 && /\b(since|desde)\b/.test(st.n) ? st.years[0] : null)), to = st.until || (st.years.length > 1 ? Math.max(...st.years) : null);   // since, until: an event the question dates by (ask.js reads "después de María" as 2017)
+    if (m.against) return Handlers.against(st, m, [from, ...st.years, to].filter(Boolean));
     const r = Tools.trend({ dataset: k, from, to, norm: 'value' }); if (r.error) return { html: chP(esc(chErr(r.error, st.lang))), actions: [] };
-    const pr = r.puertoRico, pct = r.rate ? null : (pr.from ? (pr.to - pr.from) / pr.from * 100 : null);
-    let html = chP(`${B(chLabel(k))}: ${esc(t.island)} ${r.from} → ${r.to}: ${esc(chVal(k, pr.from))} → ${B(chVal(k, pr.to))}${pct != null ? ` (${pct >= 0 ? '+' : '−'}${fmt(Math.abs(pct), 1)}%)` : (pr.from != null && pr.to != null ? ` (${pr.to - pr.from >= 0 ? '+' : '−'}${fmt(Math.abs(pr.to - pr.from), 1)} ${st.lang === 'es' ? 'puntos' : 'points'})` : '')}.`);
-    const f = (x) => `${x.place} (${r.rate ? (x.d >= 0 ? '+' : '−') + fmt(Math.abs(x.d), 1) + (st.lang === 'es' ? ' pts' : ' pts') : (x.d >= 0 ? '+' : '−') + fmt(Math.abs(x.d), 0) + '%'})`;
+    const unit = m.unit && m.unit !== '%' && m.unit !== '$' ? m.unit : '', pr = r.puertoRico, pct = r.rate ? null : (pr.from ? (pr.to - pr.from) / pr.from * 100 : null);
+    let html = chP(`${B(chLabel(k))}: ${esc(t.island)} ${r.from} → ${r.to}: ${esc(chVal(k, pr.from))} → ${B(chVal(k, pr.to))}${pct != null ? ` (${pct >= 0 ? '+' : '−'}${fmt(Math.abs(pct), 1)}%)` : (pr.from != null && pr.to != null ? ` (${pr.to - pr.from >= 0 ? '+' : '−'}${unit ? `${fmt(Math.abs(pr.to - pr.from), m.d)} ${esc(T(unit))}` : `${fmt(Math.abs(pr.to - pr.from), 1)} ${st.lang === 'es' ? 'puntos' : 'points'}`})` : '')}.`);
+    const f = (x) => `${x.place} (${r.rate ? (x.d >= 0 ? '+' : '−') + (unit ? `${fmt(Math.abs(x.d), m.d)} ${T(unit)}` : fmt(Math.abs(x.d), 1) + ' pts') : (x.d >= 0 ? '+' : '−') + fmt(Math.abs(x.d), 0) + '%'})`;
     const pl = st.u && st.places.length === 1 ? st.places[0] : null, own = pl && r.all.find(x => x.place === pl);   // a place named in the question: its own change first, and where it stands (ask.js)
     if (pl) html = (own ? chP(`${B(pl)} ${r.from} → ${r.to}: ${esc(chVal(k, own.x))} → ${B(chVal(k, own.y))} (${esc(f(own).slice(pl.length + 2, -1))}); ${st.lang === 'es' ? `puesto ${r.all.indexOf(own) + 1} de ${r.all.length} en el cambio, de mayor a menor` : `${chOrd(r.all.indexOf(own) + 1)} of ${r.all.length} by change, highest first`}.`) : chP(esc(st.lang === 'es' ? `${pl} no tiene valores para ${r.from} y ${r.to}.` : `${pl} has no values for ${r.from} and ${r.to}.`))) + html;
     const es2 = st.lang === 'es', fell = r.down.length && r.down[0].d < 0, rose = r.up.filter(x => x.d > 0), still = r.up.filter(x => x.d <= 0); st.period = [r.from, r.to];
     // the words follow the signs: places that rose are "rose most", the others of the top three (all of them when every place fell) "fell least"
     const top = [rose.length ? `${B(es2 ? 'Más subieron' : 'Rose most')}: ${esc(rose.map(f).join(', '))}.` : '', still.length ? `${B(es2 ? 'Menos bajaron' : 'Fell least')}: ${esc(still.map(f).join(', '))}.` : ''].filter(Boolean).join(' ');
-    html += chP(`${top} ${B(fell ? (es2 ? 'Más bajaron' : 'Fell most') : (es2 ? 'Subieron menos' : 'Rose least'))}: ${esc(r.down.map(f).join(', '))}.`);
+    if (r.all.length) html += chP(`${top} ${B(fell ? (es2 ? 'Más bajaron' : 'Fell most') : (es2 ? 'Subieron menos' : 'Rose least'))}: ${esc(r.down.map(f).join(', '))}.`);
     if (m.time && m.time.type === 'window') html += `<p class="ch-note">${chWindowNote(r.from, r.to, st.lang)}</p>`;
+    html += chReplaced(r.replaced, m, es2);
     if (m.unit === '$') html += `<p class="ch-note">${st.lang === 'es' ? 'Dólares del año de cada dato; use “ajustado por inflación” en la capa para comparar en dólares constantes.' : 'Dollars of each year; tick “inflation-adjusted” on the layer to compare in constant dollars.'}</p>`;
     await api.show({ layers: [{ key: k, mode: 'fill', norm: r.rate ? 'change' : 'change', real: m.unit === '$' }], year: null, base: r.from, context: st.ctx, ...(pl ? { select: pl } : {}) });
     api.trendPlaces([...(pl ? [pl] : []), ...[...r.up.slice(0, 2), ...r.down.slice(0, 2)].map(x => x.place)]); api.benchOpen('trend');
     CH.ctx = { keys: [k], year: null, muni: null };
     return { html: html + (chMapless() ? '' : `<p class="ch-note">${st.lang === 'es' ? `El mapa muestra el cambio desde ${r.from}.` : `The map shows the change since ${r.from}.`}</p>`), actions: [{ label: t.actTrend, run: () => api.benchOpen('trend'), primary: true }, { label: t.actSources, run: () => api.info(k) }] };
+  },
+  async against(st, m, asked) {   // a series whose own method changed over the years (trend_note; rainfall.py): each year asked against the place's average, never one year against another
+    const api = chApi(), es = st.lang === 'es', { mm, pct, avg, period } = m.against, last = m.ys[m.ys.length - 1], near = (y) => m.ys.reduce((p, q) => Math.abs(q - y) < Math.abs(p - y) ? q : p);
+    const want = [...new Set(asked)].sort((a, b) => a - b), years = [...new Set([...want.map(near), ...(want.length < 2 ? [last] : [])])], places = st.places.length ? st.places.slice(0, 3) : [null];
+    const at = (key, year, i) => chVec(key, { year }).values[i];
+    let html = chP(esc(es ? `Con estos datos no calculo cuánto cambió la lluvia de un año a otro. Comparo cada año con el promedio de ${period}.` : `With these data I do not work out how much rain changed from one year to another. I compare each year with the average of ${period}.`));
+    for (const p of places) { const i = p ? api.placeIndex(p) : api.places().length - 1; html += chP(years.map(y => `${B(p || chTx(st.lang).island)} · ${y}: ${B(chVal(mm, at(mm, y, i)) + ' mm')}, ${esc(chVal(pct, at(pct, y, i)))} ${es ? 'del promedio' : 'of the average'} (${esc(chVal(avg, at(avg, null, i)))} mm).`).join('<br>')); }
+    html += `<p class="ch-note">${esc(T(m.trend_note))}</p>` + chReplaced(want.map(y => [y, near(y)]).filter(([a, b]) => a !== b), m, es);
+    const year = years[years.length - 1]; st.period = [years[0], year];
+    await api.show({ layers: chPlan([pct]), year, context: st.ctx, ...(st.places.length ? { select: st.places[0] } : {}) });
+    CH.ctx = { keys: [pct], year, muni: st.places[0] || null };
+    return { html, actions: [{ label: chTx(st.lang).actWorkbench, run: () => api.benchOpen('table') }, { label: chTx(st.lang).actSources, run: () => api.info(pct) }] };
   },
   async areas(st) {   // two places or more side by side: the datasets asked for, or a few headline ones (plan item 14, the compare_areas tool)
     const api = chApi(), t = chTx(st.lang), es = st.lang === 'es', places = st.places.slice(0, 5), ix = places.map(p => api.placeIndex(p)), year = st.years[st.years.length - 1] ?? null;
@@ -927,8 +956,9 @@ const Handlers = {
     // the datasets asked for also as a shaded map compares them; the headline ones as published
     keys.forEach(k => { const nm = chNormFor(k); for (const n of (nm !== 'value' && st.keys.length && k !== 'population' ? ['value', nm] : ['value'])) { const r = chVec(k, { year, norm: n }); if (!r) continue; rows.push([`${chShort(chLabel(k))}${n !== 'value' ? ' (' + chLc(chNormLabel(k, n)) + ')' : ''} · ${r.year}`, ...ix.map(i => chCell(k, r.values[i], i, n)), chVal(k, r.values[r.values.length - 1], n)]); } });
     let html = chP(B(places.join(' · '))) + chTable([es ? 'Indicador' : 'Indicator', ...places, t.island], rows, st.lang);
+    html += chYearSaid(year, keys, st.lang);
     if (keys.some(k => (api.meta(k) || {}).moe)) html += `<p class="ch-note">${chMoeNote(st.lang)}</p>`;
-    await api.show({ layers: chPlan([keys[0]]), year, context: st.ctx, select: places[0] });
+    await api.show({ layers: chPlan([keys[0]]), year: chMapYear([keys[0]], year), context: st.ctx, select: places[0] });
     CH.ctx = { keys: keys.slice(0, 1), year, muni: places[0] };
     return { html, actions: places.slice(0, 3).map(p => chProfileAction(p, st.lang)).filter(Boolean) };
   },
@@ -990,7 +1020,7 @@ const Handlers = {
     return { html, actions: [] };
   },
   async insights(st) { return chInsights(st); },
-  async year(st) { const y = st.years[0]; chApi().setYear(y); CH.ctx.year = y; return { html: chP(chTx(st.lang).sawYear(y)), actions: [] }; },
+  async year(st) { const y = st.years[0], k = CH.ctx.keys[0]; chApi().setYear(y); CH.ctx.year = y; return { html: chP(chTx(st.lang).sawYear(y)) + (k ? chYearSaid(y, [k], st.lang) : ''), actions: [] }; },
   async clear(st) { if (CH.handed) return { html: chP(esc(st.lang === 'es' ? 'Una pregunta que llega en un enlace no quita las capas del mapa. Para quitarlas, pídalo aquí.' : 'A question that arrives in a link does not turn the map’s layers off. To turn them off, ask here.')), actions: [] };   // a link must not clear the map
     if (chMapless()) return { html: chP(esc(st.lang === 'es' ? 'Esta página no tiene mapa, así que no hay capas que quitar.' : 'This page has no map, so there are no layers to turn off.')), actions: [] }; chApi().clear(); if (typeof ActiveLayers !== 'undefined' && ActiveLayers && ActiveLayers.off) ActiveLayers.off(null); CH.ctx = { keys: [], year: null, muni: null }; return { html: chP(chTx(st.lang).clearedMap), actions: [] }; },
   async help(st) { const t = chTx(st.lang); return { html: chP(t.hello) + chP(`${B(t.tryAsk)}`) + `<ul class="ch-ul">${t.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>`, actions: [] }; },
@@ -1172,7 +1202,7 @@ function chRefine(st, { A, ix }) {
     const u0 = A.understand(st.n, ix, { rest: st.rest, places: st.places, explain: true }), b0 = !u0.sens.length ? chBarrioFind(st, u0, ix) : null;
     if (b0) { const s2 = chParse(st.n.slice(0, b0.a) + ' '.repeat(b0.b - b0.a) + st.n.slice(b0.b)); for (const k of ['n', 'keys', 'rest', 'dropped', 'related', 'relPairs', 'intent', 'years']) st[k] = s2[k]; st.barPre = b0; }
   }
-  const api = chApi(), view = chView(), n = st.n, ok = (k) => !!api.meta(k), okLayer = (id) => view === '3d' ? !A.ONLY_2D.has(id) : !A.ONLY_3D.has(id), places0 = st.places.slice(), keys0 = st.keys.slice();
+  const api = chApi(), view = chView(), n = st.n, ok = (k) => !!api.meta(k) && !(CH.noYear && /^rain_/.test(k)), okLayer = (id) => view === '3d' ? !A.ONLY_2D.has(id) : !A.ONLY_3D.has(id), places0 = st.places.slice(), keys0 = st.keys.slice();
   const u = A.understand(n, ix, { rest: st.rest, places: st.places, explain: true });
   Object.assign(st, { u, view, layersAsked: [], proxy: [], missing: [], pages: [], standIn: [], groups: [], alts: [], sens: u.sens.map(s => s.kind), relation: null, topics: [], quals: u.quals || [], layers3d: view === '2d' ? (u.layers3d || []) : [] });
   if (chLang(st.q, 'x') === 'x' && u.vote.es !== u.vote.en) st.lang = u.vote.es > u.vote.en ? 'es' : 'en';   // no word that chLang knows ("vivienda", "transit"): the lexicon's language
@@ -1261,7 +1291,8 @@ function chRefine(st, { A, ix }) {
   }
   st.topics = used;
   const rulePos = rules.length ? rules[0].a : Infinity;
-  const merged = [...new Set([...add.filter(x => x.a < rulePos).map(x => x.key), ...st.keys, ...add.filter(x => x.a >= rulePos).map(x => x.key)])].slice(0, 4);
+  const yearly = (k) => k === 'rain_avg_mm' && (st.years.length || st.since) && !/\b(?:average|usual\w*|normal\w*|promedio)\b/.test(n) ? 'rain_mm' : k;   // "where did it rain most in 1985": that year, not the average of 30
+  const merged = [...new Set([...add.filter(x => x.a < rulePos).map(x => x.key), ...st.keys, ...add.filter(x => x.a >= rulePos).map(x => x.key)].map(yearly))].slice(0, 4);
   const relT = used.find(t => t.rel), lead = merged.find(k => !relT || k !== relT.rel);
   if (relT && lead) st.relation = [lead, relT.rel];
   st.ctx = [...new Set([...(st.ctx || []), ...st.layersAsked, ...layers])].filter(okLayer);
@@ -1353,10 +1384,10 @@ function chLayerSrc(id, lang) { const r = chLayerRow(id) || CH_LAYER_EXTRA[id], 
 function chAbout(k, lang, proxy, moeSaid, level, period) {
   const api = chApi(), m = api.meta(k); if (!m) return '';
   const es = lang === 'es', src = [...new Set((m.sources || []).map(id => (api.sources()[id] || {}).name).filter(Boolean))].slice(0, 2).join('; ');
-  const r = chVec(k), y = r && r.year, win = m.time && m.time.type === 'window' && y ? `${y - (m.time.windowYears || 5) + 1}–${y}` : null, snap = m.snapshot || (m.time && m.time.type === 'snapshot');
+  const r = chVec(k, { year: period && period[0] === period[1] ? period[0] : null }), y = r && r.year, win = m.time && m.time.type === 'window' && y ? `${y - (m.time.windowYears || 5) + 1}–${y}` : null, snap = m.snapshot || (m.time && m.time.type === 'snapshot');
   const W = (y1) => m.time && m.time.type === 'window' ? `${y1 - (m.time.windowYears || 5) + 1}–${y1}` : String(y1), wins = m.time && m.time.type === 'window';
   const when = period && period[0] !== period[1] && !snap ? (es ? `${wins ? 'ventanas de cinco años ' : ''}de ${W(period[0])} a ${W(period[1])}` : `${wins ? 'five-year windows ' : ''}${W(period[0])} to ${W(period[1])}`) : snap ? (es ? `corte de ${m.time && m.time.asOf ? chDate(m.time.asOf) : y}` : `snapshot of ${m.time && m.time.asOf ? m.time.asOf : y}`) : win ? (es ? `ventana de cinco años ${win}` : `five-year window ${win}`) : y ? String(y) : '';
-  const est = m.moe && moeSaid ? '' : m.moe ? (es ? 'Es un estimado de encuesta con margen de error.' : 'It is a survey estimate with a margin of error.') : /\bestimate\b/i.test(m.label) ? (es ? 'Es un estimado del observatorio.' : 'It is an estimate made by the observatory.') : '';
+  const est = m.moe && moeSaid ? '' : m.moe ? (es ? 'Es un estimado de encuesta con margen de error.' : 'It is a survey estimate with a margin of error.') : /\bestimate\b/i.test(m.label) ? m.est_by ? (es ? `Es un estimado del ${m.est_by}; el observatorio saca el promedio de cada municipio.` : `It is an estimate by the ${m.est_by}; the observatory averages it over each municipio.`) : (es ? 'Es un estimado del observatorio.' : 'It is an estimate made by the observatory.') : '';
   return `${es ? 'Sobre' : 'About'} «${chLabel(k)}»: ${level === 'barrio' ? (es ? 'por barrio' : 'by barrio') : (es ? 'por municipio' : 'by municipio')}${when ? ', ' + when : ''}${src ? `; ${es ? 'fuente' : 'source'}: ${src}` : ''}.${est ? ' ' + est : ''}${proxy ? ' ' + (es ? 'Es una aproximación, no la medida exacta.' : 'It is an approximation, not the exact measure.') : ''}`;
 }
 /** What every answer gets from the understanding: the typos read, the layers switched on, the relation of two topics, approximations and missing data (added to
@@ -1365,6 +1396,8 @@ function chDecorate(out, st) {
   if (!st.u || typeof out.html !== 'string') return out;
   const api = chApi(), es = st.lang === 'es', A = typeof Ask !== 'undefined' ? Ask : null, notes = [], shown = (st.shown || []).length > 0 || (['show', 'value', 'rank', 'trend', 'compare', 'areas', 'catalog', 'sources'].includes(st.intent) && st.keys.length > 0);   // st.shown: what the handler put on the map (chAnswer)
   (st.placeNotes || []).forEach(x => notes.push(esc(x[es ? 'es' : 'en'])));
+  { const m = shown && st.keys.map(k => api.meta(k)).find(x => x && x.few), few = m ? api.places().slice(0, -1).filter(p => m.few[api.placeId(p)] && (st.places.includes(p) || out.html.includes(p))) : [];   // municipios whose figure rests on very few cells of the source (rainfall.py)
+    if (few.length) notes.push(esc(`${es ? 'Con menos de dos celdas de unos 5.5 km' : 'With fewer than two cells of about 5.5 km'}: ${few.map(p => `${p} (${fmt(m.few[api.placeId(p)], 1)})`).join(', ')}. ${es ? 'Lea ahí la cifra como la lluvia del área alrededor.' : 'Read the figure there as the rain of the area around it.'}`)); }
   if (st.ai) notes.push(...(st.ai.missing ? [esc(chTx(st.lang).aiMissing)] : []), ...((st.ctx || []).length + (st.keys.length ? 1 : 0) > 1 ? [esc(chTx(st.lang).aiCross)] : []), esc(chTx(st.lang).aiNote));
   if (st.officials && st.intent === 'muni' && A) out.html = chP(esc(A.SENS_TEXT.officials[es ? 'es' : 'en'])) + out.html;
   if (st.zoom && st.zoom.name && st.intent !== 'layers' && !(st.barrio && (st.level === 'barrio' || !st.keys.length))) notes.push(esc(chMapless() ? (es ? `${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} está en ${st.zoom.muni}; los datos son del municipio.` : `${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} is in ${st.zoom.muni}; the data are the municipio's.`) : es ? `El mapa va a ${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} (${st.zoom.muni}); los datos son del municipio.` : `The map goes to ${st.zoom.name.replace(/\b\w/g, c => c.toUpperCase())} (${st.zoom.muni}); the data are the municipio's.`));   // a place inside a municipio: the figures are the municipio's
@@ -1398,7 +1431,7 @@ function chDecorate(out, st) {
     if (st.crimeSite && A) { notes.push(`${AP} ${esc(A.SENS_TEXT.crimeSite[es ? 'es' : 'en'])}`); approx++; }
     if (approx && !prox.length && !miss.length) { chAddWish(st.q); notes.push(esc(chTx(st.lang).noted)); }
   }
-  if (shown && k1 && st.intent !== 'sources') notes.push(esc(chAbout(k1, st.lang, prox.length + approx > 0, out.html.includes(chMoeNote(st.lang)), st.level, st.intent === 'trend' ? st.period : st.disaster ? [st.disaster.ys[0].y, st.disaster.ys[st.disaster.ys.length - 1].y] : null)));
+  if (shown && k1 && st.intent !== 'sources') notes.push(esc(chAbout(k1, st.lang, prox.length + approx > 0, out.html.includes(chMoeNote(st.lang)), st.level, st.intent === 'trend' ? st.period : st.disaster ? [st.disaster.ys[0].y, st.disaster.ys[st.disaster.ys.length - 1].y] : st.years.length ? [st.years[st.years.length - 1], st.years[st.years.length - 1]] : null)));
   const seen = new Set();   // a sentence once: not one the answer already says, not twice among the notes
   const fresh = notes.filter(x => { const t = x.replace(/<[^>]+>/g, ''); if (seen.has(t) || out.html.includes(x)) return false; seen.add(t); return true; });
   if (fresh.length) out.html += fresh.map(x => `<p class="ch-note">${x}</p>`).join('');

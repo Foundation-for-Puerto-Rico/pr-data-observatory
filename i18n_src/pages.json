@@ -3340,6 +3340,22 @@
       "pages": [
         "map"
       ]
+    },
+    {
+      "file": "rainfall_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].trend_note",
+        "vars[].caution"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
     }
   ]
 }

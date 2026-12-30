@@ -49,6 +49,7 @@ CONTRACT = {
     "commuting_series.json": {"commuting_flows": "census_commuting_flows", "census_2020": "census_decennial"},
     "svi_series.json": {"cdc_svi": "cdc_svi"},
     "cbp_series.json": {"census_cbp": "census_cbp"},
+    "rainfall_series.json": {"chirps": "chirps"},
     "permits_series.json": {"census_bps": "census_bps"},
     "energy_burden_series.json": {"doe_lead": "doe_lead"},
     "credit_series.json": {"fdic_sod": "fdic_sod", "hmda": "hmda"},

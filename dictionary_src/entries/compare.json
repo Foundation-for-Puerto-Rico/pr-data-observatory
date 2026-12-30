@@ -680,6 +680,41 @@
   "added": "2026-12-15"
  },
  {
+  "id": "compare.rainfall",
+  "name": "Rainfall: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure rainfall differ, and which one the observatory uses for what.",
+  "definition": "2 sources report rainfall: USGS — Water Data API (reservoir water levels, river flow, groundwater levels and rainfall); Climate Hazards Center, UC Santa Barbara — CHIRPS version 3 (rainfall estimates). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "usgs_water",
+   "chirps"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "USGS's gauges measure the rain at 54 spots, day by day, and serve for the rain of the last hours and days. CHIRPS estimates the rain of a whole municipio for each year since 1981, from satellites and gauges. A gauge and the municipio around it can differ a lot, so the two are not joined.",
+  "see_also": [
+   "layers.rain",
+   "rainfall.rain_mm",
+   "rainfall.rain_avg_mm"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
   "id": "compare.coastal_flooding",
   "name": "Flooding from the sea: how the sources differ",
   "domain": "system.docs",

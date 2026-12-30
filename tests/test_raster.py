@@ -305,8 +305,10 @@ class Strips(unittest.TestCase):
         enc = {1: bytes, 5: lzw_encode, 8: zlib.compress}[compression]
         strips = [enc(a[r:r + per].tobytes()) for r in range(0, h, per)]
         n = len(strips)
-        tags = [(256, 4, [w]), (257, 4, [h]), (258, 3, [8]), (259, 3, [compression]), (262, 3, [1]), (273, 4, None), (277, 3, [1]), (278, 4, [per]), (279, 4, [len(s) for s in strips]),
+        tags = [(256, 4, [w]), (257, 4, [h]), (258, 3, [8 * a.itemsize]), (259, 3, [compression]), (262, 3, [1]), (273, 4, None), (277, 3, [1]), (278, 4, [per]), (279, 4, [len(s) for s in strips]),
                 (33550, 12, [0.5, 0.5, 0.0]), (33922, 12, [0.0, 0.0, 0.0, 10.0, 20.0, 0.0])]
+        if a.dtype.kind == "f":
+            tags.insert(-2, (339, 3, [3]))
         size = {3: 2, 4: 4, 12: 8}
         extra = 8 + 2 + 12 * len(tags) + 4
         data = extra + sum(size[t] * (n if v is None else len(v)) for _, t, v in tags if size[t] * (n if v is None else len(v)) > 4)
@@ -329,6 +331,16 @@ class Strips(unittest.TestCase):
                 got, t = raster.strip_window(self.write(a, comp, per), (11.1, 16.0, 13.0, 18.6))   # columns 2-5, rows 3-7
                 np.testing.assert_array_equal(got, a[3:8, 2:6], f"compression {comp}, {per} rows a strip")
                 self.assertEqual(t, (0.5, 0.0, 11.0, 0.0, -0.5, 18.5))
+
+    def test_32_bit_floats(self):
+        a = np.random.default_rng(4).random((11, 9)).astype("<f4") * 4000
+        a[0, 0] = -9999
+        for comp in (1, 5):
+            got, _ = raster.strip_window(self.write(a, comp, 1), (10.0, 16.0, 13.0, 20.0))
+            np.testing.assert_array_equal(got, a[:8, :6], f"compression {comp}")
+            self.assertEqual(got.dtype, np.float32)
+        with self.assertRaises(raster.RasterError):
+            raster.strip_window(self.write(a.astype("<f8"), 1, 1), (10.0, 16.0, 13.0, 20.0))
 
     def test_a_tiled_file_is_refused(self):
         f = str(Path(self.tmp.name) / "t.tif")

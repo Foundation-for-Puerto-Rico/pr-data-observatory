@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-30, 17 rows are 'candidate', 30 'checked', 47 'blocked', 114 'live' and 1 'building'. Of the 114 live rows, 29 are live in part: their 'gap' field says what is still missing.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 17 filas están en 'candidate' (candidato), 30 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 114 en 'live' (publicado) y 1 en 'building' (en construcción). De las 114 filas publicadas, 29 lo están en parte: su campo 'gap' dice lo que falta."
+  "en": "Every candidate dataset has a status. On 2026-12-30, 15 rows are 'candidate', 31 'checked', 47 'blocked', 115 'live' and 1 'building'. Of the 115 live rows, 30 are live in part: their 'gap' field says what is still missing.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 15 filas están en 'candidate' (candidato), 31 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 115 en 'live' (publicado) y 1 en 'building' (en construcción). De las 115 filas publicadas, 30 lo están en parte: su campo 'gap' dice lo que falta."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -5427,5 +5427,21 @@
  "compare.home_energy_cost": {
   "en": "How the sources that measure home energy cost differ, and which one the observatory uses for what.",
   "es": "En qué difieren las fuentes que miden el costo de la energía en el hogar y cuál usa el observatorio para qué."
+ },
+ "rainfall.rain_mm": {
+  "en": "How much rain fell in each municipio, every year from 1981 to 2025, in millimeters. An estimate from satellites and rain gauges.",
+  "es": "Cuánta lluvia cayó en cada municipio, cada año de 1981 a 2025, en milímetros. Es un estimado de satélites y pluviómetros."
+ },
+ "rainfall.rain_pct": {
+  "en": "Whether a year was wetter or drier than usual in each municipio: 100 is the average of 1991-2020. An estimate.",
+  "es": "Si un año fue más lluvioso o más seco de lo usual en cada municipio: 100 es el promedio de 1991-2020. Es un estimado."
+ },
+ "rainfall.rain_avg_mm": {
+  "en": "How much rain falls in an average year in each municipio, from the 30 years 1991 to 2020. An estimate from satellites and rain gauges.",
+  "es": "Cuánta lluvia cae en un año promedio en cada municipio, según los 30 años de 1991 a 2020. Es un estimado de satélites y pluviómetros."
+ },
+ "compare.rainfall": {
+  "en": "How the sources that measure rainfall differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden la lluvia y cuál usa el observatorio para qué."
  }
 }

@@ -654,7 +654,7 @@
     const concepts = hits.filter(h => h.kind === 'concept'), layers = hits.filter(h => h.kind === 'layer'), layers3d = [...new Set(hits.filter(h => h.kind === 'layer3d').map(h => h.id))];
     // language: the lexicon's words of each language in the question
     const vote = { es: 0, en: 0 }; hits.forEach(h => { if (h.lang === 'es' || h.lang === 'en') { const other = h.lang === 'es' ? 'en' : 'es', both = ix.phrases.some(p => p.kind === h.kind && p.id === h.id && p.lang === other && p.words.join(' ') === h.words.join(' ')); if (!both) vote[h.lang]++; } });
-    return { tokens: T, hits, concepts, layers, layers3d, places, dataset, metric, time, trend: TREND.test(n), explain, sens, fresh: FRESH.test(n), countData: COUNT_DATA.test(n), relate: RELATE.test(n) || DENSITY.test(n), density: DENSITY.test(n), vote, lang,
+    return { tokens: T, hits, concepts, layers, layers3d, places, dataset, metric, time, trend: TREND.test(n.replace(/\b(?:lluvia cayo|rain(?:fall)? fell)\b/g, '')), explain, sens, fresh: FRESH.test(n), countData: COUNT_DATA.test(n), relate: RELATE.test(n) || DENSITY.test(n), density: DENSITY.test(n), vote, lang,
       quals: QUALS.filter(q => q.re.test(n)).map(q => q.id) };
   }
   /** The one municipio a misspelt name is close to: words ws (one or two), within one edit of the name (two from eight letters), and no other municipio as close;

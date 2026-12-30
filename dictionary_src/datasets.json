@@ -10482,6 +10482,38 @@
    "review": [],
    "tier": "small",
    "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost (2018-2022 survey, in 2022 dollars). DOE's model of the American Community Survey, scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-2026-12.md."
+  },
+  {
+   "id": "rainfall_series",
+   "file": "rainfall_series.json",
+   "title": {
+    "en": "Rainfall by municipio and year, 1981-2025, its percent of the 1991-2020 average, and that average (CHIRPS version 3, estimates)",
+    "es": "Lluvia por municipio y año, 1981-2025, su por ciento del promedio de 1991-2020 y ese promedio (CHIRPS versión 3, estimados)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "period",
+    "first": 1981,
+    "last": 2025,
+    "years_path": "years"
+   },
+   "domains": [
+    "environment",
+    "hazards"
+   ],
+   "sources": [
+    "chirps"
+   ],
+   "licence_class": "open",
+   "cadence": "annual",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "Three series for the 78 municipios and Puerto Rico (the key list ends with 72): the rain of each year in mm, its percent of the 1991-2020 average, and that average. Means of cells of about 5.5 km weighted by the land in each; 10 municipios have less land than two cells (notes.few_cells). Mona, Monito and Desecheo are left out. Compared with 83 NOAA gauges. Barrios are not published. Built by rainfall.py; docs/rainfall.md."
   }
  ]
 }
