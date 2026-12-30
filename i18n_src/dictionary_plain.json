@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-30, 20 rows are 'candidate', 29 'checked', 47 'blocked', 112 'live' and 1 'building'. Of the 112 live rows, 27 are live in part: their 'gap' field says what is still missing.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 20 filas están en 'candidate' (candidato), 29 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 112 en 'live' (publicado) y 1 en 'building' (en construcción). De las 112 filas publicadas, 27 lo están en parte: su campo 'gap' dice lo que falta."
+  "en": "Every candidate dataset has a status. On 2026-12-30, 19 rows are 'candidate', 29 'checked', 47 'blocked', 113 'live' and 1 'building'. Of the 113 live rows, 28 are live in part: their 'gap' field says what is still missing.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 19 filas están en 'candidate' (candidato), 29 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 113 en 'live' (publicado) y 1 en 'building' (en construcción). De las 113 filas publicadas, 28 lo están en parte: su campo 'gap' dice lo que falta."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -5407,5 +5407,13 @@
  "compare.establishments": {
   "en": "How the sources that measure establishments differ, and which one the observatory uses for what.",
   "es": "En qué difieren las fuentes que miden establecimientos y cuál usa el observatorio para qué."
+ },
+ "permits.permit_units": {
+  "en": "How many new homes were authorized by the building permits reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025.",
+  "es": "Cuántas viviendas nuevas se autorizaron en los permisos de construcción informados a la encuesta del Negociado del Censo en cada municipio, cada año de 2022 a 2025."
+ },
+ "permits.permit_value": {
+  "en": "The construction value written on the permits for new homes reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025.",
+  "es": "El valor de construcción escrito en los permisos de viviendas nuevas informados a la encuesta del Negociado del Censo en cada municipio, cada año de 2022 a 2025."
  }
 }

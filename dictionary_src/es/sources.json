@@ -2020,5 +2020,15 @@
    "cadence": "bd062575",
    "used_for": "80e7ce0f"
   }
+ },
+ "census_bps": {
+  "access": "Un archivo de texto pequeño por año en www2.census.gov, sin clave (<año>islandareas.txt, de 2022 a 2025). El proceso lee los 78 municipios (estado 72). Los archivos regulares por condado no traen filas de Puerto Rico. Cada fila da las cifras con los estimados del Negociado para las oficinas que no contestaron, y solo las informadas: para Puerto Rico ambas son iguales en todas las filas, y el proceso se detiene si no lo son.",
+  "cadence": "Anual, cada mayo para el año anterior.",
+  "used_for": "Viviendas nuevas en los permisos de construcción informados a la encuesta y su valor de construcción, por municipio y año (permits_series.json).",
+  "_en": {
+   "access": "c572883a",
+   "cadence": "6abe0a00",
+   "used_for": "734b7407"
+  }
  }
 }

@@ -19,7 +19,7 @@
     { name: 'infra', file: 'infrastructure_series.json' }, { name: 'bridges', file: 'bridges_series.json' }, { name: 'traffic', file: 'traffic_series.json' }, { name: 'crashes', file: 'crashes_series.json' }, { name: 'envi', file: 'environment_series.json' }, { name: 'hazard', file: 'hazard_series.json' },
     { name: 'gateways', file: 'gateway_series.json' }, { name: 'facilities', file: 'facility_series.json' }, { name: 'nonprofits', file: 'nonprofit_series.json' }, { name: 'agriculture', file: 'agriculture_series.json' }, { name: 'econcensus', file: 'econ_census_series.json' },
     { name: 'conditions', file: 'conditions_series.json' }, { name: 'community', file: 'community_series.json' }, { name: 'landslide', file: 'landslide_series.json' }, { name: 'habitat', file: 'critical_habitat_series.json' }, { name: 'heat', file: 'heat_series.json' }, { name: 'vegetation', file: 'vegetation_series.json' }, { name: 'buildings', file: 'buildings_series.json' }, { name: 'fires', file: 'fires_series.json' }, { name: 'sargassum', file: 'sargassum_series.json' }, { name: 'landcover', file: 'landcover_series.json' }, { name: 'treeloss', file: 'treeloss_series.json' }, { name: 'nightheat', file: 'night_heat_series.json' }, { name: 'climb', file: 'climb_series.json' }, { name: 'slope', file: 'slope_series.json' }, { name: 'treeheight', file: 'tree_height_series.json' },
-    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' }, { name: 'cbp', file: 'cbp_series.json' },
+    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' }, { name: 'permits', file: 'permits_series.json' }, { name: 'cbp', file: 'cbp_series.json' },
   ];
 
   function apply(E, docs, muni, year) {
@@ -56,6 +56,7 @@
     if (d.nightlights) A.seriesFile(E, d.nightlights, { dict: 'nightlights.', group: '', time: P.CAL });
     if (d.broadband) A.seriesFile(E, d.broadband, { dict: 'broadband.', group: '', time: P.JUN30 });   // fixed broadband by June release (FCC BDC; BEAD tiers and fiber); barrio file; docs/broadband.md
     if (d.cbp) A.seriesFile(E, d.cbp, { dict: 'cbp.', group: '', time: P.CAL });
+    if (d.permits) A.seriesFile(E, d.permits, { dict: 'permits.', group: '', time: P.CAL });
     if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
     if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // docs/fires.md
     if (d.sargassum) A.seriesFile(E, d.sargassum, { dict: 'sargassum.', group: '', time: P.CAL, times: { sarg_coast_mh_now: P.SNAP } });   // NOAA sargassum risk (docs/sargassum.md)

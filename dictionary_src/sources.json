@@ -8056,5 +8056,46 @@
   "lineage": {
    "en": "The Census Bureau's yearly count of establishments with paid employees, from its Business Register. The QCEW counts the establishments that report to unemployment insurance, government included, and the Economic Census counts those of the years ending in 2 and 7: three collections with their own rules, so each is compared only with itself."
   }
+ },
+ "census_bps": {
+  "id": "census_bps",
+  "kind": "data",
+  "name": "US Census Bureau — Building Permits Survey (BPS), Island Areas files",
+  "publisher": "US Census Bureau",
+  "url": "https://www.census.gov/construction/bps/",
+  "more_links": [
+   {
+    "label": "How the survey is made",
+    "url": "https://www.census.gov/construction/bps/methodology.html"
+   },
+   {
+    "label": "The Island Areas files the build reads",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/"
+   },
+   {
+    "label": "Announcements (Puerto Rico returns with 2022)",
+    "url": "https://www.census.gov/construction/bps/announcements.html"
+   }
+  ],
+  "licence": "US Government work; cite the Census Bureau as the source",
+  "licence_class": "open",
+  "short": {
+   "en": "Building Permits Survey",
+   "es": "Encuesta de Permisos de Construcción"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: US Census Bureau, Building Permits Survey, Puerto Rico, 2022-2025",
+  "access": "One small text file a year on www2.census.gov, no key (<year>islandareas.txt, 2022 to 2025). The build reads the 78 municipios (state 72). The regular county files have no Puerto Rico rows. Each row gives the figures with the Bureau's estimates for offices that did not answer, and the reported ones only: for Puerto Rico both are equal in every row, and the build stops if they are not.",
+  "cadence": "Yearly, each May for the year before.",
+  "used_for": "New homes in the building permits reported to the survey and their construction value, by municipio and year (permits_series.json).",
+  "terms_note": "The download folder states no license. The Bureau's citation page asks users to cite it as the source and says that conclusions drawn from the data are the responsibility of whoever draws them. The Bureau said in 2024 that its 2022 figures were the first it released for Puerto Rico since 2016. It does not say how complete Puerto Rico's answers are or what a zero means there.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "Permit offices answer the Census Bureau's survey; the Bureau adds up the new privately owned housing units they authorized. No other source of the register reports permits: the American Community Survey and the census count homes that exist."
+  }
  }
 }
