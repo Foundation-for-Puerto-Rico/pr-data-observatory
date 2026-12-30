@@ -856,8 +856,10 @@ def page_files(out):
         x["one"] = first_sentence(e.get("plain") or e.get("definition") or "")   # the first sentence the list shows
         if e.get("plain_es"):
             x["one_es"] = first_sentence(e["plain_es"])
-        x["wp"] = search_words([e.get("plain")])   # the words of the English summary: the search ranks an entry higher when they hold a word typed
-        known = _JS_SPACES.split(js_norm(" ".join([e["id"], e["name"], e.get("group") or "", e.get("unit") or "", x["wp"]])))
+        x["wp"] = search_words([e.get("plain")], _JS_SPACES.split(js_norm(x["one"])))   # the words of the English summary that its first sentence does not hold (the page joins both): the search ranks an entry higher when they hold a word typed
+        known = _JS_SPACES.split(js_norm(" ".join([e["id"], e["name"], e.get("group") or "", e.get("unit") or "", x["one"], x["wp"]])))
+        if not x["wp"]:
+            del x["wp"]
         words[e["id"]] = search_words([e.get(k) for k in SEARCH_KEYS] + list(e.get("caveats") or []), known)   # the other words the search reads: dictionary_words.json
         entries.append(x)
         d = {k: e[k] for k in DETAIL_KEYS if k in e}
@@ -905,7 +907,7 @@ def spanish_page_files(out, list_entries, detail_names, list_words):
         if e.get("how_to_read_es"):
             details[detail_file(e["domain"])][e["id"]] = {"how_to_read_es": e["how_to_read_es"]}
             x = by_list[e["id"]]
-            known = _JS_SPACES.split(js_norm(" ".join([e["id"], e["name"], e.get("name_es") or "", e.get("group") or "", e.get("unit") or "", x["wp"], list_words.get(e["id"], "")])))
+            known = _JS_SPACES.split(js_norm(" ".join([e["id"], e["name"], e.get("name_es") or "", e.get("group") or "", e.get("unit") or "", x["one"], x.get("wp", ""), list_words.get(e["id"], "")])))
             words = search_words([e["how_to_read_es"]], known)   # the words of the Spanish "how to read it" that the English list does not already hold
             if words:
                 w[e["id"]] = words

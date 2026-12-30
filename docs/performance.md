@@ -451,3 +451,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
 
 **Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.
+
+**Room on the dictionary page, second pass (2026-12-30).** `dictionary_list.json` held the first sentence of each summary (field `one`) and, sorted, all the words of the summary for the search (field `wp`): for most entries the same words twice. `wp` now holds only the words that the first sentence does not, and the page joins the two before it searches (`js/dictionary.js`), so a search finds and ranks what it did. With the fifteen new entries of the day the page's first data goes from 558.5 to 519.0 KB. The limit stays at 555 KB.
