@@ -141,6 +141,9 @@ list of each region's municipios. A withheld figure reads "withheld" and one tha
 Since 2026-12-28 it also has charts (`site/js/crops_page.js`, on the shared chart module): the change in cuerdas of each crop from 2018 to 2022 in
 Puerto Rico, and, for each crop, the eight regions in both censuses by cuerdas, farms, or harvest or sales. They are bars, not lines, because two
 censuses are not a trend. A withheld figure has no bar and the line under the chart names it. The charts read `ag_regions.json` once the page is ready.
+Since 2026-12-30 a reader can choose a municipio in section 1 and see its region's ten items with the most cuerdas in 2022, beside 2018 (`regionTop`).
+The totals of census tables are left out, and the items withheld in the region are named under the chart, since their size is not known.
+The text says the figures are the region's and not the municipio's.
 There is no map view of the regions: the map shades municipios, and a regional figure must not be drawn on a municipio as if it were its own.
 
 **The tables that hold several items each (added 2026-12-23).** The file also holds 31 items from four tables, each for the island and the eight

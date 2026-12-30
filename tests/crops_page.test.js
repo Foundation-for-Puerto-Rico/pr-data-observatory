@@ -50,3 +50,15 @@ test("the page's sentence on what changed is the chart's", () => {
   assert.ok(page.includes(`${n} of the ${all} crops have a figure for Puerto Rico in both censuses. ${up} of them had more cuerdas in 2022 than in 2018, ${down} had fewer`));
   assert.ok(page.includes(`${R[0].name.toLowerCase()} (${R[0].change.toLocaleString('en-US')} cuerdas more)`) && page.includes(`${R[n - 1].name.toLowerCase()} (${(-R[n - 1].change).toLocaleString('en-US')} fewer)`));
 });
+
+test("a region's items with the most cuerdas: totals left out, a withheld item named and never drawn as zero, and every municipio in one region", () => {
+  const { regionTop } = globalThis.CropsPage;
+  assert.deepStrictEqual(regionTop(made, 1, 2), { top: [{ key: 'n', name: 'N', from: 1, to: 90 }, { key: 'c', name: 'C', from: null, to: 6 }], withheld: ['A'] });
+  assert.deepStrictEqual(D.regions.flatMap(r => r.municipios).filter((x, i, all) => all.indexOf(x) === i).length, 78);
+  D.regions.forEach((r, i) => {
+    const { top, withheld } = regionTop(D, i + 1, 10);
+    assert.strictEqual(top.length, 10, r.name);
+    top.forEach(x => { assert.ok(!D.crops.find(c => c.key === x.key).total); assert.ok(!withheld.includes(x.name)); });
+  });
+  assert.strictEqual(regionTop(D, 1, 10).top[0].key, 'coffee');
+});

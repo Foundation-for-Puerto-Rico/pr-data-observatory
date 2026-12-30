@@ -69,6 +69,11 @@ JS = [   # the strings of site/js/crops_page.js
     ("No bar:", "Sin barra:"), ("Withheld in {y}: {r}.", "No divulgada en {y}: {r}."), ("Not available in {y}: {r}.", "No disponible en {y}: {r}."), ("Not in the census of {y}.", "No está en el censo de {y}."),
     ("all eight regions", "las ocho regiones"), ("Region {n}", "Región {n}"), ("Regions {n}", "Regiones {n}"),
     ("no figure (withheld or not available)", "sin cifra (no divulgada o no disponible)"), ("No region has a figure above zero to draw.", "Ninguna región tiene una cifra mayor que cero para dibujar."),
+    ("{m} is in {region}, with {others}. These figures are the whole region's, not the figures of {m}.", "{m} está en la {region}, junto con {others}. Estas cifras son de toda la región, no de {m}."),
+    ("{region}: the crops and grasses with the most cuerdas in {b}, beside {a}", "{region}: los cultivos y las yerbas con más cuerdas en {b}, junto a {a}"),
+    ("Not in this chart, because the census withholds their {b} cuerdas in this region and their size is not known: {r}.", "No están en esta gráfica, porque el censo no divulga sus cuerdas de {b} en esta región y no se conoce su tamaño: {r}."),
+    ("Select a crop's name to open its chart and table.", "Seleccione el nombre de un cultivo para abrir su gráfica y su tabla."), ("Press Enter to open its chart and table.", "Presione Enter para abrir su gráfica y su tabla."),
+    ("Paragrass hay", "Heno malojillo"), ("Guinea hay", "Heno guinea"), ("Merker hay", "Heno Merker"), ("Pangola hay", "Heno pangola"), ("Star hay", "Heno estrella"), ("Pajón hay", "Heno pajón"), ("Maralfalfa hay", "Heno maralfalfa"), ("Other hay", "Otro heno"),
     ("The census gives no harvest or sales for this item.", "El censo no da cosecha ni ventas para este renglón."),
 ]
 for _en, _es in JS:
@@ -210,7 +215,7 @@ def build():
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/health_conditions.css?v={ver("css/health_conditions.css")}">
 <link rel="stylesheet" href="css/charts.css?v={cver("css/charts.css")}">
-<link rel="stylesheet" href="css/crops.css?v=3">
+<link rel="stylesheet" href="css/crops.css?v=4">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v=71" data-page="cropsbyregion"></script>
 </head>
@@ -250,7 +255,9 @@ def build():
 
   <section class="block" id="regions">
     <h2><span class="ms-icon" aria-hidden="true">map</span>{t("1 · The eight agricultural regions", "1 · Las ocho regiones agrícolas")}</h2>
-    <p class="pm-p">{t("The regions are those of the census. Each municipio is in one region. The list says which region a municipio is in; no figure on this page is for a municipio.", "Las regiones son las del censo. Cada municipio está en una región. La lista dice en qué región está un municipio; ninguna cifra de esta página es de un municipio.")}</p>
+    <p class="pm-p">{t("The regions are those of the census. Each municipio is in one region. The list says which region a municipio is in; no figure on this page is for a municipio. Choose a municipio to see what is grown in its region.", "Las regiones son las del censo. Cada municipio está en una región. La lista dice en qué región está un municipio; ninguna cifra de esta página es de un municipio. Elija un municipio para ver qué se cultiva en su región.")}</p>
+    <div class="pm-controls"><label>{t("Municipio", "Municipio")} <select id="crMuni" disabled><option value="">{t("Choose a municipio", "Elija un municipio")}</option></select></label></div>
+    <div id="crRegion" aria-live="polite"></div>
     <div class="card pm-tablebox"><table class="pm-table hc-table cr-regions"><caption>{t("The eight agricultural regions and their municipios", "Las ocho regiones agrícolas y sus municipios")}</caption>
       <thead><tr><th scope="col">{t("Region", "Región")}</th><th scope="col" class="num">{t("Municipios", "Municipios")}</th><th scope="col">{t("Which ones", "Cuáles")}</th></tr></thead>
       <tbody>{region_rows}</tbody></table></div>
@@ -291,7 +298,7 @@ def build():
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
-<script src="js/crops_page.js?v=1"></script>
+<script src="js/crops_page.js?v=2"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

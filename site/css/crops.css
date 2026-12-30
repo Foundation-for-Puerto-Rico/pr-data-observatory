@@ -11,3 +11,7 @@
 .cr-chart .hc-key { margin-top:2px; }
 .cr-plot { margin-right:26px; }
 .cr-plot .ch-svg { overflow:visible; }   /* half of the last axis label (8,000 or $300,000) sits past the end of the axis */
+#crRegion .ch-go { cursor:pointer; }
+#crRegion .card { margin-bottom:6px; }
+.cr-why { margin:0 0 14px; font-size:.8125rem; line-height:1.5; color:var(--color-text-muted); }
+.cr-crop { scroll-margin-top:120px; }
