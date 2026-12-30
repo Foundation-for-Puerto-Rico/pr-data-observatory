@@ -1,6 +1,16 @@
 {
  "_about": "When each data source is checked for a new release and how it is rebuilt (docs/automation.md, part 2). freshness.py reads it. probe: the cheap check (no data download). every_days: how often; hot_months: months when a release is expected, checked daily then. unit: what rebuilds it (units). review: 'auto' lets GitHub merge the rebuild's pull request when its checks pass; 'human' waits for a person. code_edit: a new period also needs a code change before the rebuild picks it up.",
  "units": {
+  "cbp": {
+   "how": "raise LAST in cbp.py, then python cbp.py --refresh",
+   "runs": [
+    "python cbp.py --refresh"
+   ],
+   "files": [
+    "cbp_series.json"
+   ],
+   "where": "ci"
+  },
   "act60": {
    "where": "local",
    "runs": [],
@@ -945,6 +955,26 @@
   }
  },
  "sources": [
+  {
+   "id": "census_cbp",
+   "name": "Census County Business Patterns, Puerto Rico",
+   "probe": {
+    "kind": "walk",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/{y}/cbp{yy}pr_ia_co.zip",
+    "start": "2023",
+    "step": "year"
+   },
+   "every_days": 30,
+   "hot_months": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "unit": "cbp",
+   "review": "human",
+   "code_edit": "LAST in cbp.py names the last year"
+  },
   {
    "id": "ddec_incentives",
    "name": "Act 60 annual reports and quarterly evidence review",

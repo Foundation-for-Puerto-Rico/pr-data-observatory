@@ -48,6 +48,7 @@ CONTRACT = {
     "energy_series.json": {"luma_bureau": "luma_bureau", "acs": "acs5"},
     "commuting_series.json": {"commuting_flows": "census_commuting_flows", "census_2020": "census_decennial"},
     "svi_series.json": {"cdc_svi": "cdc_svi"},
+    "cbp_series.json": {"census_cbp": "census_cbp"},
     "credit_series.json": {"fdic_sod": "fdic_sod", "hmda": "hmda"},
     "drought_series.json": {"usdm": "usdm"},
     "storm_recovery_series.json": {"nasa_black_marble": "nasa_black_marble", "census_tiger": "census_tiger"},

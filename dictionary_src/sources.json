@@ -8019,5 +8019,42 @@
   "lineage": {
    "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
   }
+ },
+ "census_cbp": {
+  "id": "census_cbp",
+  "kind": "data",
+  "name": "US Census Bureau — County Business Patterns (CBP), Puerto Rico",
+  "publisher": "US Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/cbp.html",
+  "more_links": [
+   {
+    "label": "How the figures are made",
+    "url": "https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html"
+   },
+   {
+    "label": "The files the build reads (one folder a year)",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/"
+   }
+  ],
+  "licence": "US Government work; cite the Census Bureau as the source",
+  "licence_class": "open",
+  "short": {
+   "en": "County Business Patterns",
+   "es": "Patrones de Negocios por Condado"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: US Census Bureau, County Business Patterns, Puerto Rico, 2008-2023",
+  "access": "One zipped text file a year for Puerto Rico and the Island Areas on www2.census.gov, no key: cbp<yy>pr_ia_co.zip, 2008 to 2023 (under 0.3 MB each). The build takes the all-industry row of each municipio and of code 999 (no fixed place or an unknown municipio) and stops if it does not find all 79.",
+  "cadence": "Yearly, about a year and a half after the year ends (2023 was issued in June 2025).",
+  "used_for": "Establishments with employees, and with fewer than 5 employees, by municipio and year (cbp_series.json).",
+  "terms_note": "The download folder states no license. The Bureau's citation page asks users to cite it as the source and says that conclusions drawn from the data are the responsibility of whoever draws them. The figures describe no single business: since 2017 a cell with fewer than three establishments is left out. The Bureau's page on methods says it is no longer current, because a Commerce Department order prohibits the noise the Bureau adds to employees and payroll: later years may follow other rules.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Census Bureau's yearly count of establishments with paid employees, from its Business Register. The QCEW counts the establishments that report to unemployment insurance, government included, and the Economic Census counts those of the years ending in 2 and 7: three collections with their own rules, so each is compared only with itself."
+  }
  }
 }

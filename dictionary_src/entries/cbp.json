@@ -1,0 +1,185 @@
+[
+ {
+  "id": "cbp.cbp_estab",
+  "ask": {
+   "en": [
+    "county business patterns",
+    "establishments with employees",
+    "businesses with employees"
+   ],
+   "es": [
+    "patrones de negocios",
+    "establecimientos con empleados",
+    "negocios con empleados"
+   ]
+  },
+  "name": "Establishments with employees (County Business Patterns)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "County Business Patterns",
+  "kind": "variable",
+  "plain": "How many places of business with employees each municipio had, every year from 2008 to 2023.",
+  "definition": "An establishment is one place of business with paid employees at some time in the year. The self-employed with no employees, farms and most government offices are not counted. Puerto Rico's figure adds the establishments with no fixed place or an unknown municipio (code 999), which are in no municipio. It is a different count from the QCEW and the Economic Census: compare each source with itself and never add them.",
+  "unit": "establishments",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year and a half after the year ends."
+  },
+  "method": "cbp.py reads the Census Bureau's file for Puerto Rico and the Island Areas of each year (cbp<yy>pr_ia_co.zip) and takes the row of all industries (NAICS '------') of each municipio. Puerto Rico's figure is the sum of the 78 municipios and of code 999, the establishments with no fixed place or an unknown municipio (102 in 2023). The column of the smallest size is n1_4 up to 2016 and n<5 from 2017. The series starts in 2008, the first year of this file with the same columns every year.",
+  "sources": [
+   "census_cbp"
+  ],
+  "source_detail": "US Census Bureau, County Business Patterns, files cbp08pr_ia_co.zip to cbp23pr_ia_co.zip, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 50,332 in 2023 and 46,348 in 2008. Highest in 2023: San Juan (12,333), Bayamón (3,119), Ponce (2,506). Lowest: Maricao (28), Culebra (55).",
+  "caveats": [
+   "Do not add it to the QCEW or the Economic Census, or join it to them. The QCEW counts establishments that report to unemployment insurance, government included. The Economic Census is taken every five years.",
+   "Only establishments with paid employees are counted. The self-employed with no employees, farms and most government offices are not.",
+   "Puerto Rico's figure has some establishments that are in no municipio (code 999: 19 in 2008, 102 in 2023), so the 78 municipios add up to a little less.",
+   "A change can come from businesses that opened, closed, moved or were classified again. The figures do not say which."
+  ],
+  "see_also": [
+   "cbp.cbp_estab_lt5",
+   "economy.qcew_estabs",
+   "economy.ecn_establishments"
+  ],
+  "where": {
+   "files": [
+    "cbp_series.json:cbp_estab"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · County Business Patterns): Establishments with employees (County Business Patterns)",
+     "href": "index.html#e=cbp_estab.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "cbp.cbp_estab_lt5",
+  "ask": {
+   "en": [
+    "small businesses",
+    "businesses with fewer than 5 employees",
+    "microbusinesses"
+   ],
+   "es": [
+    "negocios pequenos",
+    "negocios con menos de 5 empleados",
+    "microempresas"
+   ]
+  },
+  "name": "Establishments with fewer than 5 employees (County Business Patterns)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "County Business Patterns",
+  "kind": "variable",
+  "plain": "How many places of business had fewer than 5 employees in each municipio, every year from 2008 to 2023.",
+  "definition": "Establishments with fewer than 5 employees in the week of March 12. An establishment is one place of business with paid employees at some time in the year. The self-employed with no employees, farms and most government offices are not counted. Puerto Rico's figure adds the establishments with no fixed place or an unknown municipio (code 999), which are in no municipio.",
+  "unit": "establishments",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year and a half after the year ends."
+  },
+  "method": "cbp.py reads the Census Bureau's file for Puerto Rico and the Island Areas of each year (cbp<yy>pr_ia_co.zip) and takes the row of all industries (NAICS '------') of each municipio. Puerto Rico's figure is the sum of the 78 municipios and of code 999, the establishments with no fixed place or an unknown municipio (102 in 2023). The column of the smallest size is n1_4 up to 2016 and n<5 from 2017. The series starts in 2008, the first year of this file with the same columns every year.",
+  "sources": [
+   "census_cbp"
+  ],
+  "source_detail": "US Census Bureau, County Business Patterns, files cbp08pr_ia_co.zip to cbp23pr_ia_co.zip, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 27,828 in 2023 and 25,084 in 2008. Highest in 2023: San Juan (6,932), Bayamón (1,613), Ponce (1,325). Lowest: Maricao (16), Florida (34).",
+  "caveats": [
+   "Do not add it to the QCEW or the Economic Census, or join it to them. The QCEW counts establishments that report to unemployment insurance, government included. The Economic Census is taken every five years.",
+   "Only establishments with paid employees are counted. The self-employed with no employees, farms and most government offices are not.",
+   "Puerto Rico's figure has some establishments that are in no municipio (code 999: 19 in 2008, 102 in 2023), so the 78 municipios add up to a little less.",
+   "A change can come from businesses that opened, closed, moved or were classified again. The figures do not say which."
+  ],
+  "see_also": [
+   "cbp.cbp_estab_lt5_pct",
+   "cbp.cbp_estab"
+  ],
+  "where": {
+   "files": [
+    "cbp_series.json:cbp_estab_lt5"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · County Business Patterns): Establishments with fewer than 5 employees (County Business Patterns)",
+     "href": "index.html#e=cbp_estab_lt5.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "cbp.cbp_estab_lt5_pct",
+  "ask": {
+   "en": [
+    "share of small businesses",
+    "percent of businesses with fewer than 5 employees"
+   ],
+   "es": [
+    "porcentaje de negocios pequenos",
+    "proporcion de microempresas"
+   ]
+  },
+  "name": "Establishments with fewer than 5 employees (% of establishments)",
+  "domain": "economy",
+  "domains": [
+   "economy"
+  ],
+  "group": "County Business Patterns",
+  "kind": "variable",
+  "plain": "Out of every 100 places of business with employees in a municipio, how many had fewer than 5.",
+  "definition": "Of every 100 establishments with employees, how many had fewer than 5 in the week of March 12. An establishment is one place of business with paid employees at some time in the year. The self-employed with no employees, farms and most government offices are not counted.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2008,
+   "last": 2023,
+   "frequency": "Yearly, about a year and a half after the year ends."
+  },
+  "method": "cbp.py reads the Census Bureau's file for Puerto Rico and the Island Areas of each year (cbp<yy>pr_ia_co.zip) and takes the row of all industries (NAICS '------') of each municipio. Puerto Rico's figure is the sum of the 78 municipios and of code 999, the establishments with no fixed place or an unknown municipio (102 in 2023). The column of the smallest size is n1_4 up to 2016 and n<5 from 2017. The series starts in 2008, the first year of this file with the same columns every year.",
+  "sources": [
+   "census_cbp"
+  ],
+  "source_detail": "US Census Bureau, County Business Patterns, files cbp08pr_ia_co.zip to cbp23pr_ia_co.zip, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 55.3% in 2023 and 54.1% in 2008. Highest in 2023: Maunabo (74.5%), Aguada (67.5%), Adjuntas (66.0%). Lowest: Cataño (35.2%), Santa Isabel (41.3%).",
+  "caveats": [
+   "A municipio with few establishments (Culebra, Maricao) moves several points from one year to the next.",
+   "Do not add it to the QCEW or the Economic Census, or join it to them. The QCEW counts establishments that report to unemployment insurance, government included. The Economic Census is taken every five years.",
+   "Only establishments with paid employees are counted. The self-employed with no employees, farms and most government offices are not.",
+   "Puerto Rico's figure has some establishments that are in no municipio (code 999: 19 in 2008, 102 in 2023), so the 78 municipios add up to a little less.",
+   "A change can come from businesses that opened, closed, moved or were classified again. The figures do not say which."
+  ],
+  "see_also": [
+   "cbp.cbp_estab_lt5",
+   "cbp.cbp_estab"
+  ],
+  "where": {
+   "files": [
+    "cbp_series.json:cbp_estab_lt5_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Jobs and employers · County Business Patterns): Establishments with fewer than 5 employees (% of establishments)",
+     "href": "index.html#e=cbp_estab_lt5_pct.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ }
+]

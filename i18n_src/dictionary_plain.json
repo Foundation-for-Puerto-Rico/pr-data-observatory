@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-14, 26 rows are 'candidate', 47 'checked', 49 'blocked', 84 'live' and 1 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-14, 26 filas están en \"Candidato\", 47 en \"Verificado\", 49 en \"Bloqueado\", 84 en \"En vivo\" y 1 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-30, 20 rows are 'candidate', 29 'checked', 47 'blocked', 112 'live' and 1 'building'. Of the 112 live rows, 27 are live in part: their 'gap' field says what is still missing.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 20 filas están en 'candidate' (candidato), 29 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 112 en 'live' (publicado) y 1 en 'building' (en construcción). De las 112 filas publicadas, 27 lo están en parte: su campo 'gap' dice lo que falta."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -5391,5 +5391,21 @@
  "hazards.fire_months": {
   "en": "How many times a satellite saw the heat of a fire in each municipio in each month from 2019 to 2025. The Simulations page plays them from January to December.",
   "es": "Cuántas veces vio un satélite el calor de un fuego en cada municipio en cada mes de 2019 a 2025. La página Simulaciones los muestra de enero a diciembre."
+ },
+ "cbp.cbp_estab": {
+  "en": "How many places of business with employees each municipio had, every year from 2008 to 2023.",
+  "es": "Cuántos lugares de negocio con empleados tenía cada municipio, cada año de 2008 a 2023."
+ },
+ "cbp.cbp_estab_lt5": {
+  "en": "How many places of business had fewer than 5 employees in each municipio, every year from 2008 to 2023.",
+  "es": "Cuántos lugares de negocio tenían menos de 5 empleados en cada municipio, cada año de 2008 a 2023."
+ },
+ "cbp.cbp_estab_lt5_pct": {
+  "en": "Out of every 100 places of business with employees in a municipio, how many had fewer than 5.",
+  "es": "De cada 100 lugares de negocio con empleados en un municipio, cuántos tenían menos de 5."
+ },
+ "compare.establishments": {
+  "en": "How the sources that measure establishments differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden establecimientos y cuál usa el observatorio para qué."
  }
 }

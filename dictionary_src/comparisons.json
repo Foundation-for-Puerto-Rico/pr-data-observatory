@@ -78,6 +78,28 @@
    ]
   },
   {
+   "id": "establishments",
+   "name": {
+    "en": "Establishments",
+    "es": "Establecimientos"
+   },
+   "sources": [
+    "bls_qcew",
+    "econ_census_2022",
+    "census_cbp"
+   ],
+   "differs": {
+    "en": "The QCEW counts establishments that report to unemployment insurance, government included. County Business Patterns and the Economic Census leave out farms and government. The Economic Census is taken every five years, and only County Business Patterns gives their size every year. Each is compared only with itself.",
+    "es": "El QCEW cuenta los establecimientos que informan al seguro por desempleo, incluido el gobierno. Los Patrones de Negocios por Condado y el Censo Económico dejan fuera las fincas y el gobierno. El Censo Económico se hace cada cinco años, y solo los Patrones de Negocios por Condado dan su tamaño cada año. Cada uno se compara solo consigo mismo."
+   },
+   "entries": [
+    "cbp.cbp_estab",
+    "cbp.cbp_estab_lt5",
+    "economy.qcew_estabs",
+    "economy.ecn_establishments"
+   ]
+  },
+  {
    "id": "income",
    "name": {
     "en": "Income",

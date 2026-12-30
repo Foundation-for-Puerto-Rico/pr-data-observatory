@@ -2010,5 +2010,15 @@
    "used_for": "affd0423",
    "terms_note": "2b542398"
   }
+ },
+ "census_cbp": {
+  "access": "Un archivo de texto comprimido por año para Puerto Rico y las Áreas Insulares en www2.census.gov, sin clave: cbp<aa>pr_ia_co.zip, de 2008 a 2023 (menos de 0.3 MB cada uno). El proceso toma la fila de todas las industrias de cada municipio y del código 999 (sin lugar fijo o municipio desconocido) y se detiene si no encuentra las 79.",
+  "cadence": "Anual, cerca de año y medio después de que termina el año (2023 se publicó en junio de 2025).",
+  "used_for": "Establecimientos con empleados, y con menos de 5 empleados, por municipio y año (cbp_series.json).",
+  "_en": {
+   "access": "6e65ed51",
+   "cadence": "bd062575",
+   "used_for": "80e7ce0f"
+  }
  }
 }

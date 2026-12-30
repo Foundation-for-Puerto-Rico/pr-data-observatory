@@ -19,7 +19,7 @@
     { name: 'infra', file: 'infrastructure_series.json' }, { name: 'bridges', file: 'bridges_series.json' }, { name: 'traffic', file: 'traffic_series.json' }, { name: 'crashes', file: 'crashes_series.json' }, { name: 'envi', file: 'environment_series.json' }, { name: 'hazard', file: 'hazard_series.json' },
     { name: 'gateways', file: 'gateway_series.json' }, { name: 'facilities', file: 'facility_series.json' }, { name: 'nonprofits', file: 'nonprofit_series.json' }, { name: 'agriculture', file: 'agriculture_series.json' }, { name: 'econcensus', file: 'econ_census_series.json' },
     { name: 'conditions', file: 'conditions_series.json' }, { name: 'community', file: 'community_series.json' }, { name: 'landslide', file: 'landslide_series.json' }, { name: 'habitat', file: 'critical_habitat_series.json' }, { name: 'heat', file: 'heat_series.json' }, { name: 'vegetation', file: 'vegetation_series.json' }, { name: 'buildings', file: 'buildings_series.json' }, { name: 'fires', file: 'fires_series.json' }, { name: 'sargassum', file: 'sargassum_series.json' }, { name: 'landcover', file: 'landcover_series.json' }, { name: 'treeloss', file: 'treeloss_series.json' }, { name: 'nightheat', file: 'night_heat_series.json' }, { name: 'climb', file: 'climb_series.json' }, { name: 'slope', file: 'slope_series.json' }, { name: 'treeheight', file: 'tree_height_series.json' },
-    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' },
+    { name: 'wcrp', file: 'wcrp_rvi_barrio.json' }, { name: 'laborsex', file: 'labor_sex_series.json' }, { name: 'nightlights', file: 'nightlights_series.json' }, { name: 'broadband', file: 'broadband_series.json' }, { name: 'energy', file: 'energy_series.json' }, { name: 'cbp', file: 'cbp_series.json' },
   ];
 
   function apply(E, docs, muni, year) {
@@ -29,7 +29,7 @@
     A.snapshot(E, muni, E.snapYear);   // places in a hazard or protected area, transit stops, residents near a stop, land by plan class
     if (d.expo) A.exposure(E, { municipio: d.expo });   // residents and housing units inside a hazard, inside protected land or near transit (docs/exposure.md)
     if (d.popu) A.seriesFile(E, d.popu, { dict: 'population.', group: 'Population · ' });   // age, households, disability and veterans, from the survey (docs/small-area.md)
-    if (d.commuting) A.seriesFile(E, d.commuting, { dict: 'commuting.', group: '' });   // daytime population and commuting by municipio, calculated from the Census Bureau's commuting flows (docs/commuting.md)
+    if (d.commuting) A.seriesFile(E, d.commuting, { dict: 'commuting.', group: '' });   // docs/commuting.md
     if (d.health) A.snapshotFile(E, d.health, { dict: 'health.', group: 'Health care · ' });   // health center sites and shortage-area designations, from HRSA (docs/health.md)
     if (d.care) A.snapshotFile(E, d.care, { dict: 'health.', group: 'Health care · ' });   // hospitals and care facilities (CMS) and distance to a health center (care_access.py; docs/health.md)
     if (d.svi) A.snapshotFile(E, d.svi, { dict: 'svi.', group: '' });   // CDC/ATSDR Social Vulnerability Index: ranks among the 78 municipios (docs/svi.md)
@@ -55,22 +55,23 @@
     if (d.laborsex) A.seriesFile(E, d.laborsex, { dict: 'labor_sex.', group: '' });   // ACS B23001 (women_labor.py); its group sorts next to Labor force
     if (d.nightlights) A.seriesFile(E, d.nightlights, { dict: 'nightlights.', group: '', time: P.CAL });
     if (d.broadband) A.seriesFile(E, d.broadband, { dict: 'broadband.', group: '', time: P.JUN30 });   // fixed broadband by June release (FCC BDC; BEAD tiers and fiber); barrio file; docs/broadband.md
+    if (d.cbp) A.seriesFile(E, d.cbp, { dict: 'cbp.', group: '', time: P.CAL });
     if (d.energy) A.seriesFile(E, d.energy, { dict: 'energy.', group: '', time: P.CAL, times: { en_batteries: P.DATE, en_battery_mwh: P.DATE, en_ami_pct: P.DATE } });
-    if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // vegetation fire detections by year and the last 12 months (NASA FIRMS, NOAA-20; docs/fires.md)
+    if (d.fires) A.seriesFile(E, d.fires, { dict: 'fires.', group: '', time: P.CAL, times: { fire_n_12m: P.SNAP } });   // docs/fires.md
     if (d.sargassum) A.seriesFile(E, d.sargassum, { dict: 'sargassum.', group: '', time: P.CAL, times: { sarg_coast_mh_now: P.SNAP } });   // NOAA sargassum risk (docs/sargassum.md)
     if (d.landcover) A.seriesFile(E, d.landcover, { dict: 'landcover.', group: '', time: P.CAL });   // land cover shares by year (Impact Observatory 10 m; docs/land-cover.md)
     if (d.treeloss) A.seriesFile(E, d.treeloss, { dict: 'treeloss.', group: '', time: P.CAL });   // docs/tree-cover-loss.md
     if (d.medi) A.seriesFile(E, d.medi, { dict: 'health.', group: 'Health care · ', time: P.CAL });   // Medicare enrollment every year since 2013, from CMS (docs/health.md)
-    if (d.infra) A.snapshotFile(E, d.infra, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // drinking water systems (EPA ECHO) and power plants (EIA-860M) (docs/infrastructure.md)
+    if (d.infra) A.snapshotFile(E, d.infra, { dict: 'infrastructure.', group: 'Infrastructure · ' });   // docs/infrastructure.md
     if (d.traffic) A.seriesFile(E, d.traffic, { dict: 'infrastructure.', group: '', time: P.CAL });
-    if (d.crashes) A.seriesFile(E, d.crashes, { dict: 'infrastructure.', group: '', time: P.CAL, times: { crash_rate_5y: P.back(4), crash_per_vkm: P.back(4) } });   // people killed in traffic crashes by municipio and year, counts only (NHTSA FARS; docs/road-safety.md)
+    if (d.crashes) A.seriesFile(E, d.crashes, { dict: 'infrastructure.', group: '', time: P.CAL, times: { crash_rate_5y: P.back(4), crash_per_vkm: P.back(4) } });   // docs/road-safety.md
     if (d.bridges) A.seriesFile(E, d.bridges, { dict: 'infrastructure.', group: 'Infrastructure · ', time: P.DATE });   // bridges and their condition every year (FHWA NBI; docs/infrastructure.md)
-    if (d.envi) A.snapshotFile(E, d.envi, { dict: 'environment.', group: 'Environment · ' });   // hazard loss (FEMA NRI), landslides after María (USGS) and wetlands (USFWS NWI) (docs/environment.md)
+    if (d.envi) A.snapshotFile(E, d.envi, { dict: 'environment.', group: 'Environment · ' });   // docs/environment.md
     if (d.hazard) A.seriesFile(E, d.hazard, { dict: 'environment.', group: 'Environment · ', time: P.CAL });   // community resilience (Census CRE) and earthquakes (USGS ComCat) every year (docs/environment.md)
     if (d.gateways) A.seriesFile(E, d.gateways, { dict: 'infrastructure.', group: 'Infrastructure · ', time: P.CAL });   // BTS T-100, FAA, ferry census; docs/infrastructure.md
     if (d.facilities) A.snapshotFile(E, d.facilities, { dict: 'facilities.' });   // HUD, USGS, OpenStreetMap, USAC; docs/facilities.md
-    if (d.agriculture) A.seriesFile(E, d.agriculture, { dict: 'agriculture.', time: P.CAL });   // farms, land and sales in 2007, 2012 and 2022; farms by product and operators in 2022, which say in the file that they are one-year (USDA Census of Agriculture; docs/agriculture.md)
-    if (d.econcensus) A.seriesFile(E, d.econcensus, { dict: 'econ_census.', time: P.CAL });   // establishments, employees and sales of each of the 18 sectors in 2017 and 2022 (Census Bureau, Economic Census of Island Areas; docs/economic-census.md)
+    if (d.agriculture) A.seriesFile(E, d.agriculture, { dict: 'agriculture.', time: P.CAL });   // docs/agriculture.md
+    if (d.econcensus) A.seriesFile(E, d.econcensus, { dict: 'econ_census.', time: P.CAL });   // docs/economic-census.md
     if (d.nonprofits) A.snapshotFile(E, d.nonprofits, { dict: 'nonprofits.' });   // tax-exempt organizations by NTEE major group (IRS EO BMF; docs/facilities.md)
     if (d.conditions) A.snapshotFile(E, d.conditions, { dict: 'conditions.' });   // EPA, HUD CHAS, TIGER, drive time; barrio file; docs/conditions.md
     if (d.community) A.snapshotFile(E, d.community, { dict: 'community.' });   // historic places (NPS), treatment facilities (SAMHSA) (docs/community.md)
@@ -78,7 +79,7 @@
     if (d.habitat) A.snapshotFile(E, d.habitat, { dict: 'critical_habitat.' });   // USFWS critical habitat; barrio file; docs/critical-habitat.md
     if (d.heat) A.snapshotFile(E, d.heat, { dict: 'heat.' });   // Landsat; docs/heat.md
     if (d.vegetation) A.snapshotFile(E, d.vegetation, { dict: 'vegetation.' });
-    if (d.buildings) A.snapshotFile(E, d.buildings, { dict: 'buildings.' });   // buildings, land under roofs, flood hazard areas (Overture; docs/buildings.md)   // NDVI (Sentinel-2; docs/vegetation.md)
+    if (d.buildings) A.snapshotFile(E, d.buildings, { dict: 'buildings.' });   // docs/buildings.md
     if (d.nightheat) A.snapshotFile(E, d.nightheat, { dict: 'night_heat.' });   // ECOSTRESS; docs/ecostress.md
     if (d.climb) A.snapshotFile(E, d.climb, { dict: 'climb.' });   // 3DEP; docs/climb.md
     if (d.slope) A.snapshotFile(E, d.slope, { dict: 'slope.' });   // 3DEP; docs/slope.md

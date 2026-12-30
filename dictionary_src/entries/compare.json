@@ -121,6 +121,43 @@
   "added": "2026-12-15"
  },
  {
+  "id": "compare.establishments",
+  "name": "Establishments: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure establishments differ, and which one the observatory uses for what.",
+  "definition": "3 sources report establishments: BLS — Quarterly Census of Employment and Wages (QCEW); U.S. Census Bureau — 2022 Economic Census of Island Areas, Geographic Area Statistics for Puerto Rico (table IA2200BASIC01); US Census Bureau — County Business Patterns (CBP), Puerto Rico. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "bls_qcew",
+   "econ_census_2022",
+   "census_cbp"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The QCEW counts establishments that report to unemployment insurance, government included. County Business Patterns and the Economic Census leave out farms and government. The Economic Census is taken every five years, and only County Business Patterns gives their size every year. Each is compared only with itself.",
+  "see_also": [
+   "cbp.cbp_estab",
+   "cbp.cbp_estab_lt5",
+   "economy.qcew_estabs",
+   "economy.ecn_establishments"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
   "id": "compare.income",
   "name": "Income: how the sources differ",
   "domain": "system.docs",
