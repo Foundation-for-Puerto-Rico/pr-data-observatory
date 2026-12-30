@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-30, 19 rows are 'candidate', 29 'checked', 47 'blocked', 113 'live' and 1 'building'. Of the 113 live rows, 28 are live in part: their 'gap' field says what is still missing.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 19 filas están en 'candidate' (candidato), 29 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 113 en 'live' (publicado) y 1 en 'building' (en construcción). De las 113 filas publicadas, 28 lo están en parte: su campo 'gap' dice lo que falta."
+  "en": "Every candidate dataset has a status. On 2026-12-30, 18 rows are 'candidate', 29 'checked', 47 'blocked', 114 'live' and 1 'building'. Of the 114 live rows, 29 are live in part: their 'gap' field says what is still missing.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 18 filas están en 'candidate' (candidato), 29 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 114 en 'live' (publicado) y 1 en 'building' (en construcción). De las 114 filas publicadas, 29 lo están en parte: su campo 'gap' dice lo que falta."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -5415,5 +5415,17 @@
  "permits.permit_value": {
   "en": "The construction value written on the permits for new homes reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025.",
   "es": "El valor de construcción escrito en los permisos de viviendas nuevas informados a la encuesta del Negociado del Censo en cada municipio, cada año de 2022 a 2025."
+ },
+ "energy_burden.energy_burden_pct": {
+  "en": "Out of every $100 of household income, how many dollars go to electricity, gas and other fuels in the home, on average in each municipio, in 2022.",
+  "es": "De cada $100 de ingreso del hogar, cuántos dólares se van en electricidad, gas y otros combustibles de la casa, en promedio en cada municipio, en 2022."
+ },
+ "energy_burden.energy_cost_home": {
+  "en": "How much a household pays in a year for electricity, gas and other fuels in the home, on average in each municipio, in 2022.",
+  "es": "Cuánto paga un hogar en un año por electricidad, gas y otros combustibles de la casa, en promedio en cada municipio, en 2022."
+ },
+ "compare.home_energy_cost": {
+  "en": "How the sources that measure home energy cost differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden costo de la energía en el hogar y cuál usa el observatorio para qué."
  }
 }

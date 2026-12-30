@@ -567,6 +567,41 @@
   "added": "2026-12-15"
  },
  {
+  "id": "compare.home_energy_cost",
+  "name": "Home energy cost: how the sources differ",
+  "domain": "system.docs",
+  "domains": [
+   "system.docs"
+  ],
+  "group": "Comparing sources",
+  "kind": "method",
+  "plain": "How the sources that measure home energy cost differ, and which one the observatory uses for what.",
+  "definition": "2 sources report home energy cost: US Census Bureau — American Community Survey 5-year; US Department of Energy — Low-Income Energy Affordability Data (LEAD) Tool, 2022 update. Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "unit": "not applicable",
+  "value_type": "text",
+  "geography": "As in each entry it links to",
+  "coverage": {
+   "timeline": "static",
+   "frequency": "Updated when a source is added or replaced"
+  },
+  "method": "The figures of different sources are not mixed in one series. Each figure is shown and cited with its own source and period.",
+  "sources": [
+   "acs5",
+   "doe_lead"
+  ],
+  "source_detail": "dictionary_src/comparisons.json",
+  "how_to_read": "The survey gives the share of homes that pay $250 or more a month for electricity, with margins of error. DOE's model uses the same survey to estimate the average cost of all home energy and its share of income, without margins of error. Neither is a sum of bills.",
+  "see_also": [
+   "energy.en_bill250_pct",
+   "energy_burden.energy_burden_pct",
+   "energy_burden.energy_cost_home"
+  ],
+  "where": {
+   "files": []
+  },
+  "added": "2026-12-15"
+ },
+ {
   "id": "compare.transit",
   "name": "Transit: how the sources differ",
   "domain": "system.docs",

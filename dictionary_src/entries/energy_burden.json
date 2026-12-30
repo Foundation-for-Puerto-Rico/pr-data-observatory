@@ -1,0 +1,125 @@
+[
+ {
+  "id": "energy_burden.energy_burden_pct",
+  "ask": {
+   "en": [
+    "energy burden",
+    "share of income spent on energy",
+    "income spent on electricity"
+   ],
+   "es": [
+    "carga energetica",
+    "parte del ingreso que se va en energia",
+    "ingreso que se va en luz"
+   ]
+  },
+  "name": "Share of household income spent on home energy (estimate)",
+  "domain": "infrastructure.energy",
+  "domains": [
+   "infrastructure.energy",
+   "housing"
+  ],
+  "group": "Energy burden",
+  "kind": "variable",
+  "plain": "Out of every $100 of household income, how many dollars go to electricity, gas and other fuels in the home, on average in each municipio, in 2022.",
+  "definition": "The average yearly cost of a home's electricity, gas and other fuels divided by the average yearly household income, as the US Department of Energy defines energy burden. Fuel for cars is not in it. An estimate from a model, with no margin of error, not a sum of bills.",
+  "unit": "%",
+  "value_type": "rate",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "five-year window",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "Now and then; the figures are for 2022 (survey answers of 2018 to 2022)."
+  },
+  "method": "energy_burden.py adds up the rows of each municipio in DOE's file. The average income is the sum of income over the homes with an income value, and the average cost of electricity, of gas and of other fuels is each sum over the homes with a value for it (DOE's columns 'HINCP*UNITS' and 'HINCP UNITS', and the like). The burden is the three average costs over the average income, as DOE defines it: \"the average annual housing energy costs divided by the average annual household income\". Where the average income is under $1,000 a year there would be no value; no municipio is.",
+  "sources": [
+   "doe_lead"
+  ],
+  "source_detail": "US Department of Energy, LEAD Tool, 2022 update, 'PR AMI Counties 2022.csv', DOI 10.25984/2504170, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 4.4% in 2022. Highest in 2022: Vieques (6.9%), Las Marías (6.4%), Guánica (6.3%). Lowest: Guaynabo (3.2%), Gurabo (3.3%).",
+  "caveats": [
+   "An estimate from a model, not a sum of bills. DOE gives no margins of error, so small differences between municipios say little.",
+   "The model uses survey answers of 2018 to 2022, in dollars of 2022. Rates and bills have changed since.",
+   "It is a municipio's average. Homes with a low income spend a much larger share, and the average does not show it.",
+   "Home energy only: electricity, gas and other fuels the household pays for. Fuel for cars is not in it."
+  ],
+  "see_also": [
+   "energy_burden.energy_cost_home",
+   "energy.en_bill250_pct",
+   "housing.median_hh_income"
+  ],
+  "where": {
+   "files": [
+    "energy_burden_series.json:energy_burden_pct"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Infrastructure · Energy burden (estimate)): Share of household income spent on home energy (estimate)",
+     "href": "index.html#e=energy_burden_pct.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "energy_burden.energy_cost_home",
+  "ask": {
+   "en": [
+    "home energy cost",
+    "yearly energy cost of a household"
+   ],
+   "es": [
+    "costo de la energia por hogar",
+    "gasto de energia del hogar"
+   ]
+  },
+  "name": "Home energy cost per household in a year (estimate)",
+  "domain": "infrastructure.energy",
+  "domains": [
+   "infrastructure.energy",
+   "housing"
+  ],
+  "group": "Energy burden",
+  "kind": "variable",
+  "plain": "How much a household pays in a year for electricity, gas and other fuels in the home, on average in each municipio, in 2022.",
+  "definition": "The average cost of electricity, gas and other fuels for a household in a year, in dollars of 2022. An estimate from a model, with no margin of error, not a sum of bills.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "five-year window",
+   "first": 2022,
+   "last": 2022,
+   "frequency": "Now and then; the figures are for 2022 (survey answers of 2018 to 2022)."
+  },
+  "method": "energy_burden.py adds up the rows of each municipio in DOE's file. The average income is the sum of income over the homes with an income value, and the average cost of electricity, of gas and of other fuels is each sum over the homes with a value for it (DOE's columns 'HINCP*UNITS' and 'HINCP UNITS', and the like). The burden is the three average costs over the average income, as DOE defines it: \"the average annual housing energy costs divided by the average annual household income\". Where the average income is under $1,000 a year there would be no value; no municipio is.",
+  "sources": [
+   "doe_lead"
+  ],
+  "source_detail": "US Department of Energy, LEAD Tool, 2022 update, 'PR AMI Counties 2022.csv', DOI 10.25984/2504170, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $1,639 in 2022. Highest in 2022: Guaynabo ($2,303), Toa Alta ($2,210), Dorado ($1,999). Lowest: Adjuntas ($1,228), San Germán ($1,242).",
+  "caveats": [
+   "An estimate from a model, not a sum of bills. DOE gives no margins of error, so small differences between municipios say little.",
+   "The model uses survey answers of 2018 to 2022, in dollars of 2022. Rates and bills have changed since.",
+   "It is a municipio's average. Homes with a low income spend a much larger share, and the average does not show it.",
+   "Home energy only: electricity, gas and other fuels the household pays for. Fuel for cars is not in it."
+  ],
+  "see_also": [
+   "energy_burden.energy_burden_pct",
+   "energy.en_bill250_pct"
+  ],
+  "where": {
+   "files": [
+    "energy_burden_series.json:energy_cost_home"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Infrastructure · Energy burden (estimate)): Home energy cost per household in a year (estimate)",
+     "href": "index.html#e=energy_cost_home.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ }
+]

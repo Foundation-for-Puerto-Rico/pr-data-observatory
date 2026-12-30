@@ -10450,6 +10450,38 @@
    "review": [],
    "tier": "small",
    "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): new privately owned housing units authorized by the permits reported to the survey, and the construction value on those permits, in dollars of each year. A zero means that no permits were reported: the Bureau does not say whether the office issued none or did not answer (notes.zero_municipios lists them). Built by building_permits.py; docs/census-doe-va-2026-12.md."
+  },
+  {
+   "id": "energy_burden_series",
+   "file": "energy_burden_series.json",
+   "title": {
+    "en": "Share of household income spent on home energy and its yearly cost, by municipio, 2022 (US Department of Energy, LEAD, estimates)",
+    "es": "Parte del ingreso del hogar que se va en energía y su costo anual, por municipio, 2022 (Departamento de Energía de EE. UU., LEAD, estimados)"
+   },
+   "geography": {
+    "level": "municipio",
+    "key": "geo.ids",
+    "boundary_year": 2020
+   },
+   "time": {
+    "type": "window",
+    "first": 2022,
+    "last": 2022,
+    "years_path": "years"
+   },
+   "domains": [
+    "infrastructure.energy",
+    "housing"
+   ],
+   "sources": [
+    "doe_lead"
+   ],
+   "licence_class": "open",
+   "cadence": "static",
+   "published": "2026-12",
+   "review": [],
+   "tier": "small",
+   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost in dollars of 2022. DOE's model of the ACS 2018-2022 scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-va-2026-12.md."
   }
  ]
 }

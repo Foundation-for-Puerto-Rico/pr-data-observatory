@@ -2030,5 +2030,15 @@
    "cadence": "6abe0a00",
    "used_for": "734b7407"
   }
+ },
+ "doe_lead": {
+  "access": "Un archivo zip para Puerto Rico, sin clave (PR-2022-LEAD-data.zip, 68 MB). El proceso lee su archivo por condado según el ingreso mediano del área, suma las filas de cada municipio y divide los promedios del Departamento de Energía. Sus otros tres archivos por condado dan los mismos totales.",
+  "cadence": "De vez en cuando: esta es la actualización de 2022, publicada en 2024.",
+  "used_for": "La parte del ingreso del hogar que se va en energía y su costo anual, por municipio (energy_burden_series.json).",
+  "_en": {
+   "access": "43852823",
+   "cadence": "60486bd7",
+   "used_for": "8a74ccfe"
+  }
  }
 }

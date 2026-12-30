@@ -344,6 +344,26 @@
    ]
   },
   {
+   "id": "home_energy_cost",
+   "name": {
+    "en": "Home energy cost",
+    "es": "Costo de la energía en el hogar"
+   },
+   "sources": [
+    "acs5",
+    "doe_lead"
+   ],
+   "differs": {
+    "en": "The survey gives the share of homes that pay $250 or more a month for electricity, with margins of error. DOE's model uses the same survey to estimate the average cost of all home energy and its share of income, without margins of error. Neither is a sum of bills.",
+    "es": "La encuesta da la proporción de hogares que pagan $250 o más al mes de electricidad, con márgenes de error. El modelo del Departamento de Energía usa la misma encuesta para estimar el costo promedio de toda la energía del hogar y qué parte del ingreso es, sin márgenes de error. Ninguna es una suma de facturas."
+   },
+   "entries": [
+    "energy.en_bill250_pct",
+    "energy_burden.energy_burden_pct",
+    "energy_burden.energy_cost_home"
+   ]
+  },
+  {
    "id": "transit",
    "name": {
     "en": "Transit",
