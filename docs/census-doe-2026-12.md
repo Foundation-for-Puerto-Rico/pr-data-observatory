@@ -1,13 +1,12 @@
-# Establishments, building permits, energy burden and Veterans Affairs spending
+# Establishments, building permits and energy burden
 
-Four datasets by municipio, added on 2026-12-30. Each has its own builder, file and source. `muni_series.py` holds what the four builders share.
+Three datasets by municipio, added on 2026-12-30. Each has its own builder, file and source. `muni_series.py` holds what the three builders share.
 
 | Dataset | Years | Builder | File | Source |
 |---|---|---|---|---|
 | Establishments with employees, and with fewer than 5 | 2008-2023 | `cbp.py` | `cbp_series.json` | Census Bureau, County Business Patterns (CBP) |
 | New homes in building permits, and their value | 2022-2025 | `building_permits.py` | `permits_series.json` | Census Bureau, Building Permits Survey (BPS) |
 | Share of income spent on home energy, and its cost | 2022 | `energy_burden.py` | `energy_burden_series.json` | US Department of Energy (DOE), LEAD Tool |
-| Veterans Affairs spending: total and three categories | fiscal years 2008-2025 | `va_gdx.py` | `va_gdx_series.json` | US Department of Veterans Affairs (VA), GDX report |
 
 Every builder keeps its downloads in `cache/`. `--refresh` downloads them again. `--check` rebuilds in memory and fails if the published file would change. No source asks for a key.
 
@@ -21,7 +20,6 @@ Every builder keeps its downloads in `cache/`. `--refresh` downloads them again.
 | Their value, 2025 | $532,947,994 | $45,831,372 |
 | Energy burden, 2022 | 4.37% | 3.61% |
 | Home energy cost a year, 2022 | $1,639 | $1,712 |
-| VA spending, fiscal year 2025 | $2,691.4 million | $281.1 million |
 
 ## Establishments (County Business Patterns)
 
@@ -55,28 +53,6 @@ ELEP is electricity, GASP is gas, FULP is other fuels and HINCP is household inc
 
 **What is left out.** Census tracts, and the burden by income group. Both are in DOE's files.
 
-## Veterans Affairs spending (GDX)
-
-**Two series for each figure.** VA changed its categories in fiscal year 2024, so each figure has a series for 2008-2023 and another since 2024. They are never joined.
-
-- Compensation and pensions no longer has payments to survivors and burial benefits.
-- Education no longer has adapted homes and cars.
-- The total no longer has general operating expenses, and it adds memorial benefits.
-
-Fiscal years 2006 and 2007 are left out: until then education also had the loan guaranty program.
-
-**Units.** VA gives thousands of dollars up to fiscal year 2023 and dollars since. The file has dollars.
-
-**Direct and indirect.** They are not published apart. In 2024 the loan guaranty program is direct and adapted homes are indirect. In 2025 it is the other way around.
-
-**Place.** Medical care is placed where the patient lives. Construction, research and operating expenses are placed where VA has its facilities (in fiscal year 2025, half of the construction money is in Morovis and half in San Juan). Most operating expenses are in San Juan from 2010 to 2021, and in Guaynabo in 2008, 2022 and 2023, so the total is not what residents receive.
-
-**Sums.** Puerto Rico is the sum of the 78 municipios. In fiscal year 2009 VA's own total for the territory is 0.5% higher ($1,093.3 million against $1,087.7 million).
-
-**Never add it to USAspending.** `economy.fed_prog_va_compensation` is VA's disability compensation (listing 64.109) as USAspending reports it. The same money is in this report's compensation and pensions. In fiscal year 2025, USAspending has $1,348.5 million for Puerto Rico and this report has $1,397.6 million for all compensation and pensions.
-
-**Review.** Federal money: the contract has an open Compliance review. The Spanish of its dictionary entries and source card is held until it closes, as for the other federal figures.
-
 ## Next year's data
 
-`refresh/sources.json` checks the three yearly sources. A new year needs a small edit first: `LAST` in `cbp.py`, `YEARS` in `building_permits.py`, or `NEW` and `NEW_COLS` in `va_gdx.py`. DOE's file is finished: a later update has another address.
+`refresh/sources.json` checks the two yearly sources. A new year needs a small edit first: `LAST` in `cbp.py`, or `YEARS` in `building_permits.py`. DOE's file is finished: a later update has another address.

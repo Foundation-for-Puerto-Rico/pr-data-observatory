@@ -1,4 +1,4 @@
-"""Energy burden by municipio (energy_burden.py; docs/census-doe-va-2026-12.md): DOE's formula on invented rows, and the published file against figures worked out from DOE's
+"""Energy burden by municipio (energy_burden.py; docs/census-doe-2026-12.md): DOE's formula on invented rows, and the published file against figures worked out from DOE's
 file on 2026-12-30.
 
     python -m unittest tests.test_energy_burden

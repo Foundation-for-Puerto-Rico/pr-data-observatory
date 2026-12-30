@@ -906,7 +906,7 @@
   "group": "Comparing sources",
   "kind": "method",
   "plain": "How the sources that measure public money differ, and which one the observatory uses for what.",
-  "definition": "6 sources report public money: USAspending.gov — federal awards by place of performance; FEMA — OpenFEMA assistance and declarations data; Federal Audit Clearinghouse — single audits; Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico; Junta de Planificación — Programa de Inversiones de Cuatro Años (PICA); US Department of Veterans Affairs — Geographic Distribution of VA Expenditures (GDX). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
+  "definition": "5 sources report public money: USAspending.gov — federal awards by place of performance; FEMA — OpenFEMA assistance and declarations data; Federal Audit Clearinghouse — single audits; Oficina de Gerencia y Presupuesto (OGP) — budget data sheets (Sábana) of the Government of Puerto Rico; Junta de Planificación — Programa de Inversiones de Cuatro Años (PICA). Each source's record says which body has the authority over the figure and the path it took to the observatory (its lineage).",
   "unit": "not applicable",
   "value_type": "text",
   "geography": "As in each entry it links to",
@@ -920,8 +920,7 @@
    "openfema",
    "fac",
    "ogp",
-   "jp_pica",
-   "va_gdx"
+   "jp_pica"
   ],
   "source_detail": "dictionary_src/comparisons.json",
   "how_to_read": "The same dollars at different stages. They are never added together (`docs/spending.md`).",
@@ -930,9 +929,7 @@
    "economy.fema_pa_obligated",
    "economy.fac_expended",
    "economy.spending_state",
-   "economy.spending_pica",
-   "va_gdx.va_total",
-   "va_gdx.va_cp"
+   "economy.spending_pica"
   ],
   "where": {
    "files": []

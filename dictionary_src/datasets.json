@@ -10417,7 +10417,7 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Three series for the 78 municipios and Puerto Rico (the key list ends with 72), all industries: establishments with paid employees, those with fewer than 5 employees and their share. Puerto Rico's figure also holds the establishments of code 999 (no fixed place or an unknown municipio), which are in no municipio: notes.unplaced gives them by year. Employees, payroll and sectors are not published. Built by cbp.py; docs/census-doe-va-2026-12.md."
+   "note": "Three series for the 78 municipios and Puerto Rico (the key list ends with 72), all industries: establishments with paid employees, those with fewer than 5 employees and their share. Puerto Rico's figure also holds the establishments of code 999 (no fixed place or an unknown municipio), which are in no municipio: notes.unplaced gives them by year. Employees, payroll and sectors are not published. Built by cbp.py; docs/census-doe-2026-12.md."
   },
   {
    "id": "permits_series",
@@ -10449,7 +10449,7 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): new privately owned housing units authorized by the permits reported to the survey, and the construction value on those permits, in dollars of each year. A zero means that no permits were reported: the Bureau does not say whether the office issued none or did not answer (notes.zero_municipios lists them). Built by building_permits.py; docs/census-doe-va-2026-12.md."
+   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): new privately owned housing units authorized by the permits reported to the survey, and the construction value on those permits, in dollars of each year. A zero means that no permits were reported: the Bureau does not say whether the office issued none or did not answer (notes.zero_municipios lists them). Built by building_permits.py; docs/census-doe-2026-12.md."
   },
   {
    "id": "energy_burden_series",
@@ -10481,64 +10481,7 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost in dollars of 2022. DOE's model of the ACS 2018-2022 scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-va-2026-12.md."
-  },
-  {
-   "id": "va_gdx_series",
-   "file": "va_gdx_series.json",
-   "title": {
-    "en": "Veterans Affairs spending by municipio and federal fiscal year, 2008-2025 (VA, Geographic Distribution of VA Expenditures)",
-    "es": "Gasto de Asuntos del Veterano por municipio y año fiscal federal, 2008-2025 (VA, Geographic Distribution of VA Expenditures)"
-   },
-   "geography": {
-    "level": "municipio",
-    "key": "geo.ids",
-    "boundary_year": 2020
-   },
-   "time": {
-    "type": "period",
-    "first": 2008,
-    "last": 2025,
-    "years_path": "years"
-   },
-   "domains": [
-    "public-money"
-   ],
-   "sources": [
-    "va_gdx"
-   ],
-   "licence_class": "open",
-   "cadence": "annual",
-   "published": "2026-12",
-   "flags": [
-    "federal-grant"
-   ],
-   "review": [
-    {
-     "type": "compliance",
-     "status": "open",
-     "opened": "2026-12-30",
-     "owner": "compliance-reviewer",
-     "due": "2027-03-30",
-     "fields": [
-      "va_total_to2023",
-      "va_total",
-      "va_cp_to2023",
-      "va_cp",
-      "va_medical_to2023",
-      "va_medical",
-      "va_education_to2023",
-      "va_education"
-     ],
-     "note": "Federal money by municipio: what the Department of Veterans Affairs spent (benefits, medical care, education and its own operations), as its yearly GDX report states it. It names no recipient. It is flagged like the USAspending figure for veterans' compensation, which it overlaps (HANDOFF decisions 9, 13 and 20): Finance and Compliance review comes before any external communication, and no review is recorded.",
-     "summary": {
-      "en": "Federal spending of the Department of Veterans Affairs by municipio; Compliance review open.",
-      "es": "Gasto federal del Departamento de Asuntos del Veterano por municipio; revisión de Cumplimiento abierta."
-     }
-    }
-   ],
-   "tier": "small",
-   "note": "Eight series for the 78 municipios and Puerto Rico (the key list ends with 72), dollars of each year: total, compensation and pensions, medical care, and education and vocational rehabilitation, each as two series that are never joined, fiscal years 2008-2023 and 2024-2025, because VA changed its categories in 2024. VA's direct and indirect totals are not published: it defines them differently in 2024 and 2025. Money spent: part of it is also in the USAspending figures of economy_series.json, so the two are never added. Built by va_gdx.py; docs/census-doe-va-2026-12.md."
+   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost in dollars of 2022. DOE's model of the ACS 2018-2022 scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-2026-12.md."
   }
  ]
 }

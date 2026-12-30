@@ -1,4 +1,4 @@
-"""County Business Patterns by municipio (cbp.py; docs/census-doe-va-2026-12.md): the reading of the file on invented rows, and the published file against figures read in
+"""County Business Patterns by municipio (cbp.py; docs/census-doe-2026-12.md): the reading of the file on invented rows, and the published file against figures read in
 the Census Bureau's files on 2026-12-30.
 
     python -m unittest tests.test_cbp

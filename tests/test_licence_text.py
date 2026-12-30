@@ -51,7 +51,6 @@ CONTRACT = {
     "cbp_series.json": {"census_cbp": "census_cbp"},
     "permits_series.json": {"census_bps": "census_bps"},
     "energy_burden_series.json": {"doe_lead": "doe_lead"},
-    "va_gdx_series.json": {"va_gdx": "va_gdx"},
     "credit_series.json": {"fdic_sod": "fdic_sod", "hmda": "hmda"},
     "drought_series.json": {"usdm": "usdm"},
     "storm_recovery_series.json": {"nasa_black_marble": "nasa_black_marble", "census_tiger": "census_tiger"},

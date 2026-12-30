@@ -1,4 +1,4 @@
-"""Establishments with employees in each municipio, every year since 2008: the Census Bureau's County Business Patterns (docs/census-doe-va-2026-12.md).
+"""Establishments with employees in each municipio, every year since 2008: the Census Bureau's County Business Patterns (docs/census-doe-2026-12.md).
 
     python cbp.py             # build site/data/cbp_series.json from the cache (downloads only what is missing)
     python cbp.py --refresh   # download again, and look for the year after LAST

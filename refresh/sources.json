@@ -1,16 +1,6 @@
 {
  "_about": "When each data source is checked for a new release and how it is rebuilt (docs/automation.md, part 2). freshness.py reads it. probe: the cheap check (no data download). every_days: how often; hot_months: months when a release is expected, checked daily then. unit: what rebuilds it (units). review: 'auto' lets GitHub merge the rebuild's pull request when its checks pass; 'human' waits for a person. code_edit: a new period also needs a code change before the rebuild picks it up.",
  "units": {
-  "va_gdx": {
-   "how": "add the workbook to NEW and its columns to NEW_COLS in va_gdx.py, then python va_gdx.py --refresh",
-   "runs": [
-    "python va_gdx.py --refresh"
-   ],
-   "files": [
-    "va_gdx_series.json"
-   ],
-   "where": "ci"
-  },
   "permits": {
    "how": "add the year to YEARS in building_permits.py, then python building_permits.py --refresh",
    "runs": [
@@ -975,26 +965,6 @@
   }
  },
  "sources": [
-  {
-   "id": "va_gdx",
-   "name": "VA Geographic Distribution of VA Expenditures (GDX)",
-   "probe": {
-    "kind": "walk",
-    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY{yy}.xlsx",
-    "start": "2025",
-    "step": "year"
-   },
-   "every_days": 30,
-   "hot_months": [
-    8,
-    9,
-    10
-   ],
-   "unit": "va_gdx",
-   "review": "human",
-   "code_edit": "NEW and NEW_COLS in va_gdx.py name the workbook and its columns: VA changed them in 2024 and in 2025",
-   "note": "Federal money, held for Compliance. Read the new workbook's data guide first: a category that changes starts a new series."
-  },
   {
    "id": "census_bps",
    "name": "Census Building Permits Survey, Island Areas",

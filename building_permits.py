@@ -1,4 +1,4 @@
-"""New homes authorized by building permits and their value, by municipio and year: the Census Bureau's Building Permits Survey (docs/census-doe-va-2026-12.md).
+"""New homes authorized by building permits and their value, by municipio and year: the Census Bureau's Building Permits Survey (docs/census-doe-2026-12.md).
 
     python building_permits.py             # build site/data/permits_series.json from the cache (downloads only what is missing)
     python building_permits.py --refresh   # download again

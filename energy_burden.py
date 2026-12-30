@@ -1,4 +1,4 @@
-"""The share of household income spent on home energy, by municipio, 2022: the US Department of Energy's LEAD data (docs/census-doe-va-2026-12.md).
+"""The share of household income spent on home energy, by municipio, 2022: the US Department of Energy's LEAD data (docs/census-doe-2026-12.md).
 
     python energy_burden.py             # build site/data/energy_burden_series.json from the cache (downloads the 68 MB file when it is missing)
     python energy_burden.py --refresh   # download again
