@@ -1,8 +1,9 @@
-"""Building permits by municipio (building_permits.py; docs/census-doe-va-2026-12.md): the reading of the file on invented lines, and the published file against figures read
+"""Building permits by municipio (building_permits.py; docs/census-doe-2026-12.md): the reading of the file on invented lines, and the published file against figures read
 in the Census Bureau's files on 2026-12-30.
 
     python -m unittest tests.test_building_permits
 """
+import hashlib
 import json
 import sys
 import unittest
@@ -18,6 +19,18 @@ def line(county, figures, reported=None, state="72"):
 
 
 FIG = [1, 1, 100, 1, 2, 200, 1, 3, 300, 1, 50, 400]   # buildings, units and value of the four sizes
+
+
+# Puerto Rico's homes and their value, and the digest of the 78 municipios (digest), worked out from the Bureau's files with awk, apart from building_permits.py, on 2026-12-30
+SOURCE = {2022: (3_999, 559_089_380, "ab0c2861803a"), 2023: (3_316, 589_436_567, "a9c0e1ccab8b"),
+          2024: (3_642, 519_143_301, "ede6936b1dd8"), 2025: (3_407, 532_947_994, "607dd9b627f7")}
+
+
+def digest(doc, year, *keys):
+    """The first 12 characters of the SHA-1 of "geoid:value:value" of the 78 municipios, one after the other in the order of their codes, with a semicolon after each."""
+    v = {x["key"]: x["years"][str(year)] for x in doc["vars"]}
+    rows = sorted(":".join(map(str, (g, *(v[k][i] for k in keys)))) for i, g in enumerate(doc["geo"]["ids"]) if g != "72")
+    return hashlib.sha1("".join(r + ";" for r in rows).encode()).hexdigest()[:12]
 
 
 class Reading(unittest.TestCase):
@@ -43,6 +56,12 @@ class Published(unittest.TestCase):
                                       ("permit_units", "72", 2022, 3999), ("permit_units", "72", 2023, 3316), ("permit_units", "72", 2024, 3642),
                                       ("permit_units", "72", 2025, 3407), ("permit_value", "72", 2025, 532947994)):
             self.assertEqual(self.at(key, geo, year), value, (key, geo, year))
+
+    def test_every_year_is_the_source_s(self):
+        self.assertEqual([str(y) for y in SOURCE], [str(y) for y in self.doc["years"]])
+        for year, (a, b, mark) in SOURCE.items():
+            self.assertEqual((self.at("permit_units", "72", year), self.at("permit_value", "72", year)), (a, b), year)
+            self.assertEqual(digest(self.doc, year, "permit_units", "permit_value"), mark, f"{year}: the value of a municipio is not the one in the source file")
 
     def test_the_zeros_are_listed_and_the_words_say_reported(self):
         names = dict(zip(self.doc["geo"]["ids"], self.doc["geo"]["names"]))

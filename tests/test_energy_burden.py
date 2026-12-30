@@ -1,8 +1,9 @@
-"""Energy burden by municipio (energy_burden.py; docs/census-doe-va-2026-12.md): DOE's formula on invented rows, and the published file against figures worked out from DOE's
+"""Energy burden by municipio (energy_burden.py; docs/census-doe-2026-12.md): DOE's formula on invented rows, and the published file against figures worked out from DOE's
 file on 2026-12-30.
 
     python -m unittest tests.test_energy_burden
 """
+import hashlib
 import json
 import sys
 import unittest
@@ -43,6 +44,12 @@ class Published(unittest.TestCase):
         for key, geo, value in (("energy_burden_pct", "72", 4.37), ("energy_burden_pct", "72127", 3.61), ("energy_burden_pct", "72147", 6.88), ("energy_burden_pct", "72061", 3.21),
                                 ("energy_cost_home", "72", 1639), ("energy_cost_home", "72127", 1712)):
             self.assertEqual(self.v[key]["years"]["2022"][ids.index(geo)], value, (key, geo))
+
+    def test_the_78_municipios_are_the_source_s(self):
+        """The digest was worked out from DOE's file with awk, apart from energy_burden.py, on 2026-12-30."""
+        burden, cost = (self.v[k]["years"]["2022"] for k in ("energy_burden_pct", "energy_cost_home"))
+        rows = sorted(f"{g}:{a:.2f}:{b};" for g, a, b in zip(self.doc["geo"]["ids"], burden, cost) if g != "72")
+        self.assertEqual(hashlib.sha1("".join(rows).encode()).hexdigest()[:12], "91ab7bf2e27e")
 
     def test_the_names_say_estimate(self):
         for v in self.v.values():

@@ -26,6 +26,7 @@ ADDED = "2026-12-15"
 GROUP = "Comparing sources"
 PREFIX = "compare."
 PLAIN = "How the sources that measure {name} differ, and which one the observatory uses for what."
+# {name} is the subject's Spanish name in lower case, or its "es_in" when the sentence needs an article
 PLAIN_ES = "En qué difieren las fuentes que miden {name} y cuál usa el observatorio para qué."
 NAME = "{name}: how the sources differ"
 NAME_ES = "{name}: en qué difieren las fuentes"
@@ -97,7 +98,7 @@ def plain_file(reg=None, current=None):
     """i18n_src/dictionary_plain.json with the summary of each subject in both languages (its other entries as they are)."""
     reg = _load(REG) if reg is None else reg
     current = _load(PLAIN_FILE) if current is None else current
-    want = {PREFIX + s["id"]: {"en": PLAIN.format(name=_lower(s["name"]["en"])), "es": PLAIN_ES.format(name=s["name"]["es"][0].lower() + s["name"]["es"][1:])}
+    want = {PREFIX + s["id"]: {"en": PLAIN.format(name=_lower(s["name"]["en"])), "es": PLAIN_ES.format(name=s["name"].get("es_in") or s["name"]["es"][0].lower() + s["name"]["es"][1:])}
             for s in reg["subjects"] if not held(s)}
     out = {k: want.get(k, v) for k, v in current.items() if not k.startswith(PREFIX) or k in want}   # in place: classifications.py writes the same file
     out.update({k: v for k, v in want.items() if k not in out})

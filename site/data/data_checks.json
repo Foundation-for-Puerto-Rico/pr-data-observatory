@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-29",
+ "changed": "2026-12-30",
  "series": 785,
  "places": 79,
  "rules": [
@@ -1659,7 +1659,7 @@
    "key": "permit_units",
    "label": {
     "en": "New homes in building permits reported to the survey",
-    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo"
    },
    "doc": "permits.permit_units",
    "periods": [
@@ -1703,8 +1703,8 @@
   }
  ],
  "facts": {
-  "facts": 1125,
-  "agree": 1125,
+  "facts": 1127,
+  "agree": 1127,
   "topics": [
    {
     "id": "population",

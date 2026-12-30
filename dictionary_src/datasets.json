@@ -10392,8 +10392,8 @@
    "id": "cbp_series",
    "file": "cbp_series.json",
    "title": {
-    "en": "Establishments with employees and with fewer than 5 employees, by municipio and year, 2008-2023 (Census Bureau, County Business Patterns)",
-    "es": "Establecimientos con empleados y con menos de 5 empleados, por municipio y año, 2008-2023 (Negociado del Censo, Patrones de Negocios por Condado)"
+    "en": "Establishments with employees and with fewer than 5 employees, by municipio and year, 2003-2023 (Census Bureau, County Business Patterns)",
+    "es": "Establecimientos (locales) con empleados y con menos de 5 empleados, por municipio y año, 2003-2023 (Negociado del Censo, Patrones de Negocios por Condado, CBP)"
    },
    "geography": {
     "level": "municipio",
@@ -10402,7 +10402,7 @@
    },
    "time": {
     "type": "period",
-    "first": 2008,
+    "first": 2003,
     "last": 2023,
     "years_path": "years"
    },
@@ -10417,14 +10417,14 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Three series for the 78 municipios and Puerto Rico (the key list ends with 72), all industries: establishments with paid employees, those with fewer than 5 employees and their share. Puerto Rico's figure also holds the establishments of code 999 (no fixed place or an unknown municipio), which are in no municipio: notes.unplaced gives them by year. Employees, payroll and sectors are not published. Built by cbp.py; docs/census-doe-va-2026-12.md."
+   "note": "Three series for the 78 municipios and Puerto Rico (the key list ends with 72), all industries: establishments with paid employees, those with fewer than 5 employees and their share. Puerto Rico's figure also holds the establishments of code 999 (no fixed place or an unknown municipio), which are in no municipio: notes.unplaced gives them by year. Employees, payroll and sectors are not published. Built by cbp.py; docs/census-doe-2026-12.md."
   },
   {
    "id": "permits_series",
    "file": "permits_series.json",
    "title": {
     "en": "New homes in building permits reported to the survey and their value, by municipio and year, 2022-2025 (Census Bureau, Building Permits Survey)",
-    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta y su valor, por municipio y año, 2022-2025 (Negociado del Censo, Encuesta de Permisos de Construcción)"
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo y su valor declarado, por municipio y año, 2022-2025 (Negociado del Censo, Encuesta de Permisos de Construcción)"
    },
    "geography": {
     "level": "municipio",
@@ -10449,14 +10449,14 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): new privately owned housing units authorized by the permits reported to the survey, and the construction value on those permits, in dollars of each year. A zero means that no permits were reported: the Bureau does not say whether the office issued none or did not answer (notes.zero_municipios lists them). Built by building_permits.py; docs/census-doe-va-2026-12.md."
+   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): new privately owned housing units authorized by the permits reported to the survey, and the construction value on those permits, in dollars of each year. A zero means that no permits were reported: the Bureau does not say whether the office issued none or did not answer (notes.zero_municipios lists them). Built by building_permits.py; docs/census-doe-2026-12.md."
   },
   {
    "id": "energy_burden_series",
    "file": "energy_burden_series.json",
    "title": {
-    "en": "Share of household income spent on home energy and its yearly cost, by municipio, 2022 (US Department of Energy, LEAD, estimates)",
-    "es": "Parte del ingreso del hogar que se va en energía y su costo anual, por municipio, 2022 (Departamento de Energía de EE. UU., LEAD, estimados)"
+    "en": "Share of household income spent on home energy and its yearly cost, by municipio (US Department of Energy, LEAD, estimates; 2018-2022 survey, in 2022 dollars)",
+    "es": "Porcentaje del ingreso del hogar que se gasta en energía y su costo anual, por municipio (Departamento de Energía de EE. UU., LEAD, estimados; encuesta de 2018-2022, en dólares de 2022)"
    },
    "geography": {
     "level": "municipio",
@@ -10481,7 +10481,7 @@
    "published": "2026-12",
    "review": [],
    "tier": "small",
-   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost in dollars of 2022. DOE's model of the ACS 2018-2022 scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-va-2026-12.md."
+   "note": "Two series for the 78 municipios and Puerto Rico (the key list ends with 72): energy burden, the average yearly cost of electricity, gas and other fuels in the home over the average yearly household income, and that cost (2018-2022 survey, in 2022 dollars). DOE's model of the American Community Survey, scaled to 2022 utility data, with no margins of error. Each average uses the homes with a value for it, as DOE's data dictionary defines. DOE's census tracts are not published here. Built by energy_burden.py; docs/census-doe-2026-12.md."
   },
   {
    "id": "va_gdx_series",
@@ -10538,7 +10538,7 @@
     }
    ],
    "tier": "small",
-   "note": "Eight series for the 78 municipios and Puerto Rico (the key list ends with 72), dollars of each year: total, compensation and pensions, medical care, and education and vocational rehabilitation, each as two series that are never joined, fiscal years 2008-2023 and 2024-2025, because VA changed its categories in 2024. VA's direct and indirect totals are not published: it defines them differently in 2024 and 2025. Money spent: part of it is also in the USAspending figures of economy_series.json, so the two are never added. Built by va_gdx.py; docs/census-doe-va-2026-12.md."
+   "note": "Eight series for the 78 municipios and Puerto Rico (the key list ends with 72), dollars of each year: total, compensation and pensions, medical care, and education and vocational rehabilitation, each as two series that are never joined, fiscal years 2008-2023 and 2024-2025, because VA changed its categories in 2024. VA's direct and indirect totals are not published: it defines them differently in 2024 and 2025. Money spent: part of it is also in the USAspending figures of economy_series.json, so the two are never added. Built by va_gdx.py; docs/va-spending.md."
   }
  ]
 }

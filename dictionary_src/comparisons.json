@@ -89,8 +89,8 @@
     "census_cbp"
    ],
    "differs": {
-    "en": "The QCEW counts establishments that report to unemployment insurance, government included. County Business Patterns and the Economic Census leave out farms and government. The Economic Census is taken every five years, and only County Business Patterns gives their size every year. Each is compared only with itself.",
-    "es": "El QCEW cuenta los establecimientos que informan al seguro por desempleo, incluido el gobierno. Los Patrones de Negocios por Condado y el Censo Económico dejan fuera las fincas y el gobierno. El Censo Económico se hace cada cinco años, y solo los Patrones de Negocios por Condado dan su tamaño cada año. Cada uno se compara solo consigo mismo."
+    "en": "The QCEW counts establishments that report to unemployment insurance, government included. County Business Patterns leaves out farms and most government offices, and the Economic Census leaves out farms and government. The Economic Census is taken every five years, and only County Business Patterns gives their size every year. Each is compared only with itself.",
+    "es": "El QCEW cuenta los establecimientos que informan al seguro por desempleo, incluido el gobierno. Los Patrones de Negocios por Condado (CBP) dejan fuera las fincas y la mayoría de las oficinas de gobierno, y el Censo Económico deja fuera las fincas y el gobierno. El Censo Económico se hace cada cinco años, y solo los CBP dan su tamaño cada año. Cada uno se compara solo consigo mismo."
    },
    "entries": [
     "cbp.cbp_estab",
@@ -347,7 +347,8 @@
    "id": "home_energy_cost",
    "name": {
     "en": "Home energy cost",
-    "es": "Costo de la energía en el hogar"
+    "es": "Costo de la energía en el hogar",
+    "es_in": "el costo de la energía en el hogar"
    },
    "sources": [
     "acs5",
@@ -355,7 +356,7 @@
    ],
    "differs": {
     "en": "The survey gives the share of homes that pay $250 or more a month for electricity, with margins of error. DOE's model uses the same survey to estimate the average cost of all home energy and its share of income, without margins of error. Neither is a sum of bills.",
-    "es": "La encuesta da la proporción de hogares que pagan $250 o más al mes de electricidad, con márgenes de error. El modelo del Departamento de Energía usa la misma encuesta para estimar el costo promedio de toda la energía del hogar y qué parte del ingreso es, sin márgenes de error. Ninguna es una suma de facturas."
+    "es": "La encuesta da la proporción de hogares que pagan $250 o más al mes de electricidad, con márgenes de error. El modelo del Departamento de Energía usa la misma encuesta para estimar el costo promedio de toda la energía del hogar y qué parte del ingreso representa, sin márgenes de error. Ni la encuesta ni el modelo suman facturas reales."
    },
    "entries": [
     "energy.en_bill250_pct",

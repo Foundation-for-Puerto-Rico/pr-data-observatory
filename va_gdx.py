@@ -1,4 +1,4 @@
-"""What the US Department of Veterans Affairs (VA) spent in each municipio, by federal fiscal year: VA's GDX report (docs/census-doe-va-2026-12.md).
+"""What the US Department of Veterans Affairs (VA) spent in each municipio, by federal fiscal year: VA's GDX report (docs/va-spending.md).
 
     python va_gdx.py             # build site/data/va_gdx_series.json from the cache (downloads only what is missing)
     python va_gdx.py --refresh   # download again

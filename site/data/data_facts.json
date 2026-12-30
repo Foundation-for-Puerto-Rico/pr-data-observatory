@@ -33279,7 +33279,7 @@
    "topic": "economy",
    "label": {
     "en": "Establishments with employees (County Business Patterns)",
-    "es": "Establecimientos con empleados (Patrones de Negocios por Condado)"
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
    },
    "doc": "cbp.cbp_estab",
    "place": "San Juan",
@@ -33308,7 +33308,7 @@
    "topic": "economy",
    "label": {
     "en": "Establishments with fewer than 5 employees (County Business Patterns)",
-    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado)"
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
    },
    "doc": "cbp.cbp_estab_lt5",
    "place": "San Juan",
@@ -33364,11 +33364,69 @@
    "read": "2026-12-30"
   },
   {
+   "id": "cbp_estab_san_juan_2003",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "San Juan",
+   "year": 2003,
+   "value": 12137,
+   "tol": null,
+   "unit": "establishments",
+   "published": 12137,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments, all industries, 2003: 12,137.",
+    "es": "San Juan, establecimientos, todas las industrias, 2003: 12,137."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2003, Puerto Rico county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2003/cbp03prc.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_san_juan_2003",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "San Juan",
+   "year": 2003,
+   "value": 6745,
+   "tol": null,
+   "unit": "establishments",
+   "published": 6745,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments with fewer than 5 employees, 2003: 6,745.",
+    "es": "San Juan, establecimientos con menos de 5 empleados, 2003: 6,745."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2003, Puerto Rico county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2003/cbp03prc.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n1_4",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n1_4"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
    "id": "cbp_estab_ponce_2010",
    "topic": "economy",
    "label": {
     "en": "Establishments with employees (County Business Patterns)",
-    "es": "Establecimientos con empleados (Patrones de Negocios por Condado)"
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
    },
    "doc": "cbp.cbp_estab",
    "place": "Ponce",
@@ -33397,7 +33455,7 @@
    "topic": "economy",
    "label": {
     "en": "Establishments with fewer than 5 employees (County Business Patterns)",
-    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado)"
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
    },
    "doc": "cbp.cbp_estab_lt5",
    "place": "Ponce",
@@ -33457,7 +33515,7 @@
    "topic": "housing",
    "label": {
     "en": "New homes in building permits reported to the survey",
-    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo"
    },
    "doc": "permits.permit_units",
    "place": "San Juan",
@@ -33486,7 +33544,7 @@
    "topic": "housing",
    "label": {
     "en": "Construction value in building permits reported to the survey",
-    "es": "Valor de construcción en permisos informados a la encuesta"
+    "es": "Valor de construcción declarado en los permisos informados al Censo"
    },
    "doc": "permits.permit_value",
    "place": "San Juan",
@@ -33515,7 +33573,7 @@
    "topic": "housing",
    "label": {
     "en": "New homes in building permits reported to the survey",
-    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo"
    },
    "doc": "permits.permit_units",
    "place": "Bayamón",
@@ -33544,7 +33602,7 @@
    "topic": "housing",
    "label": {
     "en": "Construction value in building permits reported to the survey",
-    "es": "Valor de construcción en permisos informados a la encuesta"
+    "es": "Valor de construcción declarado en los permisos informados al Censo"
    },
    "doc": "permits.permit_value",
    "place": "Bayamón",
@@ -33573,7 +33631,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Share of household income spent on home energy (estimate)",
-    "es": "Parte del ingreso del hogar que se va en energía (estimado)"
+    "es": "Porcentaje del ingreso del hogar que se gasta en energía (estimado)"
    },
    "doc": "energy_burden.energy_burden_pct",
    "place": "San Juan",
@@ -33635,7 +33693,7 @@
    "topic": "infrastructure",
    "label": {
     "en": "Share of household income spent on home energy (estimate)",
-    "es": "Parte del ingreso del hogar que se va en energía (estimado)"
+    "es": "Porcentaje del ingreso del hogar que se gasta en energía (estimado)"
    },
    "doc": "energy_burden.energy_burden_pct",
    "place": "Vieques",

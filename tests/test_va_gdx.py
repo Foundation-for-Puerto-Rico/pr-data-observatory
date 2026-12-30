@@ -1,4 +1,4 @@
-"""Veterans Affairs spending by municipio (va_gdx.py; docs/census-doe-va-2026-12.md): the published file against figures read in VA's workbooks on 2026-12-30.
+"""Veterans Affairs spending by municipio (va_gdx.py; docs/va-spending.md): the published file against figures read in VA's workbooks on 2026-12-30.
 
     python -m unittest tests.test_va_gdx
 """
