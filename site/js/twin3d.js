@@ -22,11 +22,14 @@ const HELP = {
   gaps: [T('Service gaps'), T('Census blocks with 40 or more residents whose nearest scheduled stop is more than an 800 m walk away, along mapped roads (a block with no mapped road within 150 m is measured in a straight line). Circle size follows the number of residents. Stops from expired timetables still count, so real gaps are larger. The road map has no footpaths, so the walk is an estimate.')],
   xfer: [T('Integration points'), T('Places where a stop of one transit system is within 250 m of a stop of another system. These are the natural places to align timetables, fares and signage.')],
 };
-const SCENARIOS = { // NOAA 2022 global mean sea level scenarios, meters above 2000 baseline (approx. from the report's tables)
-  int_low:  { label: T('Intermediate-Low'),  pts: [[2020, .07], [2050, .24], [2100, .5], [2150, .8]] },
-  int:      { label: T('Intermediate'),      pts: [[2020, .07], [2050, .3], [2100, 1.0], [2150, 1.9]] },
-  int_high: { label: T('Intermediate-High'), pts: [[2020, .07], [2050, .37], [2100, 1.5], [2150, 2.9]] },
-  high:     { label: T('High'),              pts: [[2020, .07], [2050, .44], [2100, 2.0], [2150, 3.9]] },
+// NOAA's 2022 sea level scenarios at the San Juan tide gauge, in cm above 2005, for 2020 to 2150 by decade: the numbers of data/sea_level_rise.json (a test compares them).
+// The 3 cm are NOAA's own offset from 2005 to 1992, the middle of the tidal epoch its maps start from (docs/simulations.md, section 5).
+const slrPts = (cm) => cm.map((v, i) => [2020 + 10 * i, (v + 3) / 100]);
+const SCENARIOS = {
+  int_low:  { label: T('Intermediate-Low'),  pts: slrPts([7, 12, 17, 23, 29, 36, 42, 49, 56, 63, 70, 78, 85, 93]) },
+  int:      { label: T('Intermediate'),      pts: slrPts([7, 12, 19, 27, 36, 47, 62, 80, 103, 125, 144, 162, 179, 197]) },
+  int_high: { label: T('Intermediate-High'), pts: slrPts([7, 13, 21, 33, 49, 71, 96, 122, 153, 181, 203, 222, 241, 259]) },
+  high:     { label: T('High'),              pts: slrPts([7, 14, 24, 39, 62, 93, 127, 166, 207, 248, 284, 314, 343, 368]) },
 };
 const CAT_COLORS = { 0: '#8C8E8E', 1: '#5FAFDA', 2: '#A6BF33', 3: '#FFA600', 4: '#FF4D38', 5: '#8C180D' };
 // badge colors: FPR tint backgrounds with their dark text, all above 4.5:1
@@ -617,7 +620,7 @@ function currentFeet() {
   let m = sc.pts[sc.pts.length - 1][1];
   for (let i = 1; i < sc.pts.length; i++) { const [y0, m0] = sc.pts[i - 1], [y1, m1] = sc.pts[i]; if (y <= y1) { m = m0 + (m1 - m0) * (y - y0) / (y1 - y0); break; } }
   const ft = Math.min(10, Math.max(1, Math.round(m * 3.28084)));
-  $('#slrNote').innerHTML = Th('<b>{year}</b> · {scenario} ≈ <b>{ft} ft</b> ({m} m) above the 2000 baseline → showing the NOAA <b>{layer} ft</b> layer.', { year: y, scenario: sc.label, ft: (m * 3.28084).toFixed(1), m: m.toFixed(2), layer: ft });
+  $('#slrNote').innerHTML = Th('<b>{year}</b> · {scenario} ≈ <b>{ft} ft</b> ({m} m) in San Juan, above the level of NOAA’s maps → showing the NOAA <b>{layer} ft</b> layer.', { year: y, scenario: sc.label, ft: (m * 3.28084).toFixed(1), m: m.toFixed(2), layer: ft });
   $('#slrLabel').textContent = T('{ft} ft · {year}', { ft, year: y });   // a narrow no-break space (U+202F, the SI separator of a value and its unit; Gotham draws U+00A0 far too wide): the label never wraps as "NOAA 1 / ft"
   return ft;
 }
