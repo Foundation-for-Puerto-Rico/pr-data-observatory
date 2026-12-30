@@ -160,6 +160,70 @@
     "name": "2a8310ae",
     "how_to_read": "28bd2cc6"
    }
+  },
+  "va_gdx.va_total": {
+   "name": "Gasto de Asuntos del Veterano, total (desde 2024)",
+   "how_to_read": "Puerto Rico: $2.69 mil millones en el año fiscal 2025 y $2.39 mil millones en el de 2024. Más altos en 2025: San Juan ($281.1 millones), Bayamón ($193.3 millones), Carolina ($138.9 millones). Más bajos: Culebra ($1.1 millones), Maricao ($2.0 millones).",
+   "_en": {
+    "name": "54bad11f",
+    "how_to_read": "f4fb0da0"
+   }
+  },
+  "va_gdx.va_total_to2023": {
+   "name": "Gasto de Asuntos del Veterano, total (2008-2023)",
+   "how_to_read": "Puerto Rico: $2.24 mil millones en el año fiscal 2023 y $1.00 mil millones en el de 2008. Más altos en 2023: San Juan ($250.4 millones), Bayamón ($165.2 millones), Carolina ($115.2 millones). Más bajos: Culebra ($1.1 millones), Maricao ($1.7 millones).",
+   "_en": {
+    "name": "bcd6ae2a",
+    "how_to_read": "cc9ebd4f"
+   }
+  },
+  "va_gdx.va_cp": {
+   "name": "Compensación y pensiones de Asuntos del Veterano (desde 2024)",
+   "how_to_read": "Puerto Rico: $1.40 mil millones en el año fiscal 2025 y $1.15 mil millones en el de 2024. Más altos en 2025: San Juan ($108.4 millones), Bayamón ($84.1 millones), Ponce ($70.0 millones). Más bajos: Culebra ($538,976), Maricao ($1.2 millones).",
+   "_en": {
+    "name": "e109e85d",
+    "how_to_read": "8ce058ed"
+   }
+  },
+  "va_gdx.va_cp_to2023": {
+   "name": "Compensación y pensiones de Asuntos del Veterano (2008-2023)",
+   "how_to_read": "Puerto Rico: $1.20 mil millones en el año fiscal 2023 y $491.5 millones en el de 2008. Más altos en 2023: San Juan ($98.9 millones), Bayamón ($78.2 millones), Ponce ($58.9 millones). Más bajos: Culebra ($610,111), Maricao ($1.0 millones).",
+   "_en": {
+    "name": "8f36669d",
+    "how_to_read": "e4c956ea"
+   }
+  },
+  "va_gdx.va_medical": {
+   "name": "Cuidado médico de Asuntos del Veterano (desde 2024)",
+   "how_to_read": "Puerto Rico: $1.06 mil millones en el año fiscal 2025 y $1.02 mil millones en el de 2024. Más altos en 2025: San Juan ($139.4 millones), Bayamón ($90.9 millones), Carolina ($65.7 millones). Más bajos: Culebra ($568,880), Maricao ($641,881).",
+   "_en": {
+    "name": "74277b8d",
+    "how_to_read": "d4863930"
+   }
+  },
+  "va_gdx.va_medical_to2023": {
+   "name": "Cuidado médico de Asuntos del Veterano (2008-2023)",
+   "how_to_read": "Puerto Rico: $934.0 millones en el año fiscal 2023 y $434.4 millones en el de 2008. Más altos en 2023: San Juan ($149.4 millones), Bayamón ($79.9 millones), Carolina ($57.0 millones). Más bajos: Culebra ($534,238), Maricao ($620,736).",
+   "_en": {
+    "name": "b156ffb5",
+    "how_to_read": "a86a9814"
+   }
+  },
+  "va_gdx.va_education": {
+   "name": "Educación y rehabilitación vocacional de Asuntos del Veterano (desde 2024)",
+   "how_to_read": "Puerto Rico: $73.6 millones en el año fiscal 2025 y $61.1 millones en el de 2024. Más altos en 2025: San Juan ($5.2 millones), Bayamón ($4.1 millones), Aguadilla ($3.5 millones). Más bajos: Culebra ($0), Maricao ($34,746).",
+   "_en": {
+    "name": "b8e5b666",
+    "how_to_read": "b03b3aaf"
+   }
+  },
+  "va_gdx.va_education_to2023": {
+   "name": "Educación y rehabilitación vocacional de Asuntos del Veterano (2008-2023)",
+   "how_to_read": "Puerto Rico: $53.1 millones en el año fiscal 2023 y $19.3 millones en el de 2008. Más altos en 2023: San Juan ($4.4 millones), Bayamón ($3.1 millones), Ponce ($2.5 millones). Más bajos: Culebra ($0), Vieques ($25,257).",
+   "_en": {
+    "name": "466659cb",
+    "how_to_read": "5073de25"
+   }
   }
  },
  "sources": {
@@ -197,6 +261,16 @@
     "cadence": "18250099",
     "used_for": "1d838c5d",
     "terms_note": "62a05741"
+   }
+  },
+  "va_gdx": {
+   "access": "Un libro de Excel por año fiscal, sin clave. Hasta 2023 la hoja 'PR' lista los 78 municipios en miles de dólares; desde 2024 las dos hojas por condado (directo e indirecto) los listan en dólares. El proceso se detiene si a un año le falta alguno de los 78 municipios o si las categorías no suman el total.",
+   "cadence": "Anual: el año fiscal 2025 se preparó en septiembre de 2026.",
+   "used_for": "El gasto de la VA en total, en compensación y pensiones, en cuidado médico y en educación, por municipio y año fiscal (va_gdx_series.json).",
+   "_en": {
+    "access": "79a58db8",
+    "cadence": "23625938",
+    "used_for": "8682b413"
    }
   }
  },

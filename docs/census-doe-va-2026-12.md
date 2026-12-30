@@ -69,7 +69,7 @@ Fiscal years 2006 and 2007 are left out: until then education also had the loan 
 
 **Direct and indirect.** They are not published apart. In 2024 the loan guaranty program is direct and adapted homes are indirect. In 2025 it is the other way around.
 
-**Place.** Medical care is placed where the patient lives. Construction, research and operating expenses are placed where VA has its offices. Most operating expenses are in San Juan from 2010 to 2021, and in Guaynabo in 2008, 2022 and 2023, so the total is not what residents receive.
+**Place.** Medical care is placed where the patient lives. Construction, research and operating expenses are placed where VA has its facilities (in fiscal year 2025, half of the construction money is in Morovis and half in San Juan). Most operating expenses are in San Juan from 2010 to 2021, and in Guaynabo in 2008, 2022 and 2023, so the total is not what residents receive.
 
 **Sums.** Puerto Rico is the sum of the 78 municipios. In fiscal year 2009 VA's own total for the territory is 0.5% higher ($1,093.3 million against $1,087.7 million).
 
