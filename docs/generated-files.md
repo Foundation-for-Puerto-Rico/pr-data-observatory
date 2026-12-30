@@ -1,27 +1,37 @@
 # Generated files
 
-About 200 published files are worked out from other files of this repository: the dictionary (`dictionary*.json`, `licences.json`, `credits.json`), the catalog (`catalog*.json`), the inventory (`registry.json`, `dcat.jsonld`, `datapackage.json`) and the Spanish bundles (`site/i18n/es.*.js`). `generate.py` lists them and builds them in the order they need each other.
+About 200 published files are worked out from other files of this repository: the dictionary (`dictionary*.json`, `licences.json`, `credits.json`), the catalog (`catalog*.json`), the inventory (`registry.json`, `dcat.jsonld`, `datapackage.json`) and the Spanish bundles (`site/i18n/es.*.js`). They are not stored here. The site publishes them at the same addresses as before.
 
-## Why they are moving out of the repository
+## What to do
 
-They hold totals, sizes and dates of the whole site, so two pull requests that change different data still rewrite the same lines and conflict. On December 29, 2026, six open pull requests conflicted with `main` on `data_ledger.json`, `registry.json` and `catalog.json` and on nothing else. Each merge meant a sync and another run of the tests for all the others.
+- **In a pull request**, leave them out. Git ignores them, and a test fails if one is committed. Leave `dictionary_src/data_ledger.json` out too: only the nightly job writes it.
+- **On your computer**, run `python generate.py` after you clone the repository, and again after you change or pull a source (`dictionary_src/`, `i18n_src/`, a data file). It takes about 2 minutes. After a change to the Spanish only, `python i18n.py` is enough (about 30 seconds).
+- **To add a dataset**, commit its data file, its script and its records in `dictionary_src/` and `i18n_src/` (`docs/adding-data.md`). Still commit `data_checks.json`, `data_facts.json` and `data_standards.json` when their scripts change them.
 
-The plan has four steps, each in its own pull request:
+## Bringing an older branch up to date
 
-1. **Rehearsal (now).** Publishing builds the files again and compares them with the stored ones. The stored ones are still what the site publishes.
-2. **Stop storing them.** The tests and publishing build them.
-3. **Script version numbers** (`?v=`) set when the site is published.
-4. **Proof.** Two data pull requests merged one after the other without a sync.
+A branch from before this change still has the files, so merging `main` into it reports them as "deleted in main". Remove them and take main's ledger:
 
-## For now, nothing changes in how you work
+```
+git merge origin/main
+git checkout origin/main -- dictionary_src/data_ledger.json
+python generate.py --list | xargs -r git rm -q --cached --ignore-unmatch
+```
 
-Commit the generated files as before (`python i18n.py`, `python dictionary.py`, `python catalog.py`, `python registry.py`, or `python generate.py` for all of them in order). The Tests workflow still fails when they are out of date.
+Then resolve any other conflict, which is a real one, and commit.
 
-## The rehearsal
+## Why
 
-The `rehearsal` job of `pages.yml` runs `python generate.py --rehearse` after each merge that publishes. It deletes the generated files, builds them from their sources and compares what they say. It leaves out the build day, the ledger's dates and version counts, and compressed sizes, which differ by a few bytes between machines. The result is in the run's summary, and a difference shows as a warning. The job runs beside the one that publishes and cannot stop it.
+They hold totals, sizes and dates of the whole site, so two pull requests that changed different data still rewrote the same lines and conflicted. On December 29, 2026, six open pull requests conflicted with `main` on `data_ledger.json`, `registry.json` and `catalog.json` and on nothing else. Each merge meant a sync and another run of the tests for all the others.
 
-## What is not in the list
+## How it works
 
-- `dictionary_src/data_ledger.json` holds the date each file was first published and last changed. The files themselves cannot give those dates back, so the ledger stays stored.
+`generate.py` lists the files and runs their four scripts in the order they need each other. The Tests, Publish site, Rebuild, transit refresh and Snapshot workflows run it before anything reads the files.
+
+- **If the build fails while publishing**, nothing is uploaded and the site stays as it was. Publishing also stops when the data contract, the Spanish or the page weights fail.
+- **Two pull requests can each pass and still break something together**, now that nothing makes the second one sync first. The Tests workflow runs again on `main` after each merge to catch that.
+
+## What is stored on purpose
+
+- `dictionary_src/data_ledger.json` holds the date each file was first published and last changed. The files themselves cannot give those dates back (`docs/data-management.md`, section 4).
 - `data_checks.json`, `data_facts.json` and `data_standards.json` keep the date their results last changed.

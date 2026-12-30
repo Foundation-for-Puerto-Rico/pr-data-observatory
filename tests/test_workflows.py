@@ -24,15 +24,36 @@ class Workflows(unittest.TestCase):
         order = [t.index(s) for s in ("python -u refresh_network.py", "python check_refresh.py", "node --test", "git push -u origin")]
         self.assertEqual(order, sorted(order), "the data checks and tests run before anything is pushed")
 
-    def test_the_bots_commit_the_ledger_with_the_data(self):
-        # refresh_network.py and rebuild.yml run registry.py, which moves the last-updated date of each changed file in dictionary_src/data_ledger.json
-        # (docs/data-management.md); a pull request without it would fail python registry.py --check
-        for wf in ("refresh-transit.yml", "rebuild.yml"):
+    def test_only_the_nightly_job_writes_the_ledger(self):
+        # docs/generated-files.md: a pull request that changed the ledger would conflict with every other one
+        night, rebuild = ((WF / f).read_text(encoding="utf-8") for f in ("refresh-transit.yml", "rebuild.yml"))
+        self.assertRegex(night, r"git add site/data[^\n]*dictionary_src/data_ledger\.json")
+        self.assertLess(night.index("python -u refresh_network.py"), night.index("python registry.py --record"))
+        self.assertLess(night.index("python registry.py --record"), night.index("git push -u origin"))
+        for wf in WF.glob("*.yml"):
+            if wf.name != "refresh-transit.yml":
+                t = wf.read_text(encoding="utf-8")
+                self.assertNotIn("--record", t, wf.name)
+                self.assertNotRegex(t, r"git add[^\n]*data_ledger", wf.name)
+
+    def test_the_generated_files_are_built_before_they_are_read(self):
+        for wf, reader in (("tests.yml", "unittest discover"), ("tests.yml", "connector/bundle_data.sh"), ("pages.yml", "connector/bundle_data.sh"), ("pages.yml", "tests/facts.js"),
+                           ("pages.yml", "static-web-apps-deploy"), ("snapshot.yml", "snapshot.py --write"), ("refresh-transit.yml", "-u refresh_network.py"), ("rebuild.yml", "bash .rebuild.sh")):
             t = (WF / wf).read_text(encoding="utf-8")
-            self.assertRegex(t, r"git add site/data[^\n]*dictionary_src/data_ledger\.json", wf)
-        self.assertIn("registry.apply()", (WF.parents[1] / "refresh_network.py").read_text(encoding="utf-8"))
-        self.assertIn("python registry.py", (WF / "rebuild.yml").read_text(encoding="utf-8"))
-        self.assertIn("python registry.py --check", (WF / "tests.yml").read_text(encoding="utf-8"))
+            self.assertLess(t.index("run: python generate.py"), t.index(reader), f"{wf}: {reader}")
+
+    def test_the_dates_come_from_the_whole_history(self):
+        for wf in ("pages.yml", "snapshot.yml", "refresh-transit.yml"):
+            self.assertRegex((WF / wf).read_text(encoding="utf-8"), r"fetch-depth: 0\b", wf)
+
+    def test_a_change_to_a_source_of_the_generated_files_publishes_the_site(self):
+        t = (WF / "pages.yml").read_text(encoding="utf-8")
+        paths = t[t.index("paths: ["):].split("\n", 1)[0]
+        for p in ("site/**", "connector/**", "dictionary_src/**", "i18n_src/**", "*.py"):
+            self.assertIn(f'"{p}"', paths)
+
+    def test_main_is_tested_after_each_merge(self):
+        self.assertRegex((WF / "tests.yml").read_text(encoding="utf-8"), r"push:\n    branches: \[main\]")
 
 
 if __name__ == "__main__":
