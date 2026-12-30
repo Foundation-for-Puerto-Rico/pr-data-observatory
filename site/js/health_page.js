@@ -59,7 +59,7 @@
   root.HealthPage = { latest, gap, axisMax, axisTicks, NAME, WHAT };
   if (!doc || !$('#hcAll')) return;
   // Sections 4 to 6 load once the page is ready (routes.json "deferred"; made room for decision 124, step 1). Each starts on its own,
-  // in this order (health_causes.js needs health_deaths.js); raise a ?v= here when its file changes.
+  // in this order (health_causes.js needs health_deaths.js); publishing sets each version (stamps.py).
   root.addEventListener('load', () => ['health_deaths.js?v=3', 'health_causes.js?v=2', 'health_cancer.js?v=2'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
 
   fetchJson('data/health_conditions.json').then((d) => { D = d; controls(); render(); }, (e) => {

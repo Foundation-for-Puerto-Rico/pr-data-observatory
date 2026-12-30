@@ -184,7 +184,7 @@ def build():
                                   f'<a href="{lt}FOURSQUARE-NOTICE.txt">{fsq}</a> · <a href="{lt}CC0-1.0.txt">CC0 1.0</a>')
     lic_line = lic("To copy or share the list of places, give credit, pass on the license texts and say what you changed:", "how to reuse the list", "Foursquare's notice")
     ES[lic_line] = lic("Para copiar o compartir la lista de lugares, dé crédito, entregue los textos de las licencias e indique qué cambió:", "cómo reutilizar la lista", "aviso de Foursquare")   # a sentence with links is translated as one unit, by its markup (js/i18n.js)
-    I18N_V = 112   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 112   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "attractions", "table_view", "donut_small",
                                                                                               "travel_explore", "hotel", "bar_chart", "language", "scatter_plot"})

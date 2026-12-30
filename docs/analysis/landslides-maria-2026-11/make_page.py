@@ -90,7 +90,7 @@ def build():
     n = D["n_model"]
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)   # the shared files' ?v= as the site has them now (pattern of the Opportunity Zones page)
-    I18N_V = 65   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 65   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
 
     page = f"""<!doctype html>
 <html lang="en">

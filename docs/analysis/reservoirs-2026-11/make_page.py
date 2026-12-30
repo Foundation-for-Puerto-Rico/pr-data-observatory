@@ -118,7 +118,7 @@ def build():
     other = n - n_aaa
     heat = (ROOT / "site" / "urban-heat.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
-    I18N_V = 66   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 66   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"info", "school", "water", "water_drop", "arrow_downward", "arrow_upward", "check", "remove", "open_in_new", "show_chart", "history", "park", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
 
     page = f"""<!doctype html>

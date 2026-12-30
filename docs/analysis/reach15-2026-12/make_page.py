@@ -76,7 +76,7 @@ def build():
     ati_trips = next((n for o, _, n in D["operators"] if o == "ati"), 0)
     ref = (ROOT / "site" / "reservoirs.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 72   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 72   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "directions_bus", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "warning", "timer"})
 
     systems_en = f"ATI (AMA buses, Tren Urbano and the Cataño ferry: {ati_trips} trips in the window)"

@@ -92,7 +92,7 @@ def build():
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
     cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
     cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
-    I18N_V = 101   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 101   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "flutter_dash", "table_view", "calendar_month",
                                                                                               "shield", "gavel", "bar_chart"})

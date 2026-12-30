@@ -357,7 +357,7 @@
    "why": "The program is a PDF read with pdftotext, which the clean runner does not have."
   },
   "inflation": {
-   "how": "python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py; raise js/i18n.js ?v= on inflation.html when its Spanish bundle changes",
+   "how": "python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py",
    "runs": [],
    "where": "local",
    "why": "The page's text carries the latest month's figures, so a new month rewrites the page and its Spanish bundle, which a person checks before it is published."

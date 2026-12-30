@@ -217,7 +217,7 @@ MONTHS = [("Jul", "jul"), ("Aug", "ago"), ("Sep", "sep"), ("Oct", "oct"), ("Nov"
 def build():
     ref = (ROOT / "site" / "unused-funds.html").read_text(encoding="utf-8")
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
-    I18N_V = 69   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 69   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {s[0] for s in STAGES} | {"info", "route", "groups", "account_balance", "calendar_month", "compare_arrows", "help", "map", "menu_book", "arrow_downward", "school", "footprint", "rule", "quiz", "query_stats", "difference", "account_tree", "dark_mode", "explore", "grid_view", "light_mode"})
     title = t("Knowledge Area · How public money moves", "Área de conocimiento · Cómo se mueve el dinero público")
 

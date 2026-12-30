@@ -110,6 +110,9 @@ jobs:
             echo "$file -> $url ($(du -k /tmp/layer.gz | cut -f1) KB gzip)"
             rm "$file"
           done < /tmp/large_layers.tsv
+      # After the page weights, which count the files as stored. Only this copy changes; the repository keeps its numbers.
+      - name: Set the version stamps of the scripts and styles from their content (docs/generated-files.md)
+        run: python stamps.py site
       - name: Size check (the Static Web App holds at most 500 MB for each environment)
         run: |
           mb=$(du -smc site connector | tail -1 | cut -f1)
