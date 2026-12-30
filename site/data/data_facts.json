@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-28",
+ "changed": "2026-12-29",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -33273,6 +33273,920 @@
     }
    },
    "read": "2026-12-19"
+  },
+  {
+   "id": "cbp_estab_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos con empleados (Patrones de Negocios por Condado)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 12333,
+   "tol": null,
+   "unit": "establishments",
+   "published": 12333,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments, all industries, 2023: 12,333.",
+    "es": "San Juan, establecimientos, todas las industrias, 2023: 12,333."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 6932,
+   "tol": null,
+   "unit": "establishments",
+   "published": 6932,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments with fewer than 5 employees, 2023: 6,932.",
+    "es": "San Juan, establecimientos con menos de 5 empleados, 2023: 6,932."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n<5",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n<5"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_pct_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (% of establishments)",
+    "es": "Establecimientos con menos de 5 empleados (% de los establecimientos)"
+   },
+   "doc": "cbp.cbp_estab_lt5_pct",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 56.2,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 56.2,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2023: 6,932 of 12,333 establishments had fewer than 5 employees, 56.21%. The file states the counts; the share is worked out from them.",
+    "es": "San Juan, 2023: 6,932 de 12,333 establecimientos tenían menos de 5 empleados, 56.21%. El archivo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n<5 over est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n<5 entre est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos con empleados (Patrones de Negocios por Condado)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 2365,
+   "tol": null,
+   "unit": "establishments",
+   "published": 2365,
+   "ok": true,
+   "says": {
+    "en": "Ponce, establishments, all industries, 2010: 2,365.",
+    "es": "Ponce, establecimientos, todas las industrias, 2010: 2,365."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; est",
+     "es": "fila fipstate 72, fipscty 113, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 1259,
+   "tol": null,
+   "unit": "establishments",
+   "published": 1259,
+   "ok": true,
+   "says": {
+    "en": "Ponce, establishments with fewer than 5 employees, 2010: 1,259.",
+    "es": "Ponce, establecimientos con menos de 5 empleados, 2010: 1,259."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; n1_4",
+     "es": "fila fipstate 72, fipscty 113, naics ------; n1_4"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_pct_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (% of establishments)",
+    "es": "Establecimientos con menos de 5 empleados (% de los establecimientos)"
+   },
+   "doc": "cbp.cbp_estab_lt5_pct",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 53.2,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 53.2,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2010: 1,259 of 2,365 establishments had fewer than 5 employees, 53.23%. The file states the counts; the share is worked out from them.",
+    "es": "Ponce, 2010: 1,259 de 2,365 establecimientos tenían menos de 5 empleados, 53.23%. El archivo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; n1_4 over est",
+     "es": "fila fipstate 72, fipscty 113, naics ------; n1_4 entre est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_units_san_juan_2025",
+   "topic": "housing",
+   "label": {
+    "en": "New homes in building permits reported to the survey",
+    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+   },
+   "doc": "permits.permit_units",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 92,
+   "tol": null,
+   "unit": "housing units",
+   "published": 92,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2025: 39 units in 1-unit buildings, 4 in 2-unit, 3 in 3 to 4-unit and 46 in larger ones, 92 in all. The file states the four figures; the total is worked out from them.",
+    "es": "San Juan, 2025: 39 viviendas en edificios de 1 unidad, 4 en los de 2, 3 en los de 3 a 4 y 46 en los más grandes, 92 en total. El archivo da las cuatro cifras; el total se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2025",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2025islandareas.txt",
+    "where": {
+     "en": "line 2025,72,127; the four Units columns",
+     "es": "línea 2025,72,127; las cuatro columnas Units"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_value_san_juan_2025",
+   "topic": "housing",
+   "label": {
+    "en": "Construction value in building permits reported to the survey",
+    "es": "Valor de construcción en permisos informados a la encuesta"
+   },
+   "doc": "permits.permit_value",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 45831372,
+   "tol": null,
+   "unit": "$",
+   "published": 45831372,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2025: the value of the four sizes of building adds up to $45,831,372.",
+    "es": "San Juan, 2025: el valor de los cuatro tamaños de edificio suma $45,831,372."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2025",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2025islandareas.txt",
+    "where": {
+     "en": "line 2025,72,127; the four Value columns",
+     "es": "línea 2025,72,127; las cuatro columnas Value"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_units_bayamon_2023",
+   "topic": "housing",
+   "label": {
+    "en": "New homes in building permits reported to the survey",
+    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+   },
+   "doc": "permits.permit_units",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 135,
+   "tol": null,
+   "unit": "housing units",
+   "published": 135,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2023: 135 units in 1-unit buildings, 0 in 2-unit, 0 in 3 to 4-unit and 0 in larger ones, 135 in all. The file states the four figures; the total is worked out from them.",
+    "es": "Bayamón, 2023: 135 viviendas en edificios de 1 unidad, 0 en los de 2, 0 en los de 3 a 4 y 0 en los más grandes, 135 en total. El archivo da las cuatro cifras; el total se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2023",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2023islandareas.txt",
+    "where": {
+     "en": "line 2023,72,021; the four Units columns",
+     "es": "línea 2023,72,021; las cuatro columnas Units"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_value_bayamon_2023",
+   "topic": "housing",
+   "label": {
+    "en": "Construction value in building permits reported to the survey",
+    "es": "Valor de construcción en permisos informados a la encuesta"
+   },
+   "doc": "permits.permit_value",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 26779650,
+   "tol": null,
+   "unit": "$",
+   "published": 26779650,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2023: the value of the four sizes of building adds up to $26,779,650.",
+    "es": "Bayamón, 2023: el valor de los cuatro tamaños de edificio suma $26,779,650."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2023",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2023islandareas.txt",
+    "where": {
+     "en": "line 2023,72,021; the four Value columns",
+     "es": "línea 2023,72,021; las cuatro columnas Value"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_burden_pct_san_juan_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Share of household income spent on home energy (estimate)",
+    "es": "Parte del ingreso del hogar que se va en energía (estimado)"
+   },
+   "doc": "energy_burden.energy_burden_pct",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 3.61,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 3.61,
+   "ok": true,
+   "says": {
+    "en": "San Juan: average income $47,443, electricity $1,588, gas $117 and other fuels $7 a year, 3.61% of income. DOE's file states the sums for groups of homes; the averages are worked out from them, from the file by poverty level.",
+    "es": "San Juan: ingreso promedio $47,443, electricidad $1,588, gas $117 y otros combustibles $7 al año, 3.61% del ingreso. El archivo del Departamento de Energía da las sumas por grupos de viviendas; los promedios se calculan de ellas, del archivo por nivel de pobreza."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72127; HINCP, ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72127; HINCP, ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_cost_home_san_juan_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Home energy cost per household in a year (estimate)",
+    "es": "Costo de la energía por hogar en un año (estimado)"
+   },
+   "doc": "energy_burden.energy_cost_home",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 1712,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 1712,
+   "ok": true,
+   "says": {
+    "en": "San Juan: electricity, gas and other fuels add up to $1,712 a household in a year, worked out from DOE's sums.",
+    "es": "San Juan: electricidad, gas y otros combustibles suman $1,712 por hogar en un año, calculado de las sumas del Departamento de Energía."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72127; ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72127; ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_burden_pct_vieques_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Share of household income spent on home energy (estimate)",
+    "es": "Parte del ingreso del hogar que se va en energía (estimado)"
+   },
+   "doc": "energy_burden.energy_burden_pct",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 6.88,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 6.88,
+   "ok": true,
+   "says": {
+    "en": "Vieques: average income $21,833, electricity $1,285, gas $214 and other fuels $3 a year, 6.88% of income. DOE's file states the sums for groups of homes; the averages are worked out from them, from the file by poverty level.",
+    "es": "Vieques: ingreso promedio $21,833, electricidad $1,285, gas $214 y otros combustibles $3 al año, 6.88% del ingreso. El archivo del Departamento de Energía da las sumas por grupos de viviendas; los promedios se calculan de ellas, del archivo por nivel de pobreza."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72147; HINCP, ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72147; HINCP, ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_cost_home_vieques_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Home energy cost per household in a year (estimate)",
+    "es": "Costo de la energía por hogar en un año (estimado)"
+   },
+   "doc": "energy_burden.energy_cost_home",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 1503,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 1503,
+   "ok": true,
+   "says": {
+    "en": "Vieques: electricity, gas and other fuels add up to $1,503 a household in a year, worked out from DOE's sums.",
+    "es": "Vieques: electricidad, gas y otros combustibles suman $1,503 por hogar en un año, calculado de las sumas del Departamento de Energía."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72147; ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72147; ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_total_to2023_san_juan_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs spending, total (2008-2023)",
+    "es": "Gasto de Asuntos del Veterano, total (2008-2023)"
+   },
+   "doc": "va_gdx.va_total_to2023",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 250391916,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 250391916,
+   "ok": true,
+   "says": {
+    "en": "San Juan, total expenditure, fiscal year 2023: $250,392 thousand.",
+    "es": "San Juan, gasto total, año fiscal 2023: $250,392 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2023",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx",
+    "where": {
+     "en": "sheet PR, row SAN JUAN, column Total Expenditure (thousands of dollars)",
+     "es": "hoja PR, fila SAN JUAN, columna Total Expenditure (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_cp_to2023_san_juan_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs compensation and pensions (2008-2023)",
+    "es": "Compensación y pensiones de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_cp_to2023",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 98883429,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 98883429,
+   "ok": true,
+   "says": {
+    "en": "San Juan, compensation and pension, fiscal year 2023: $98,883 thousand.",
+    "es": "San Juan, compensación y pensiones, año fiscal 2023: $98,883 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2023",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx",
+    "where": {
+     "en": "sheet PR, row SAN JUAN, column Compensation & Pensions (thousands of dollars)",
+     "es": "hoja PR, fila SAN JUAN, columna Compensation & Pensions (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_medical_to2023_san_juan_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs medical care (2008-2023)",
+    "es": "Cuidado médico de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_medical_to2023",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 149412248,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 149412248,
+   "ok": true,
+   "says": {
+    "en": "San Juan, medical care, fiscal year 2023: $149,412 thousand.",
+    "es": "San Juan, cuidado médico, año fiscal 2023: $149,412 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2023",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx",
+    "where": {
+     "en": "sheet PR, row SAN JUAN, column Medical Care (thousands of dollars)",
+     "es": "hoja PR, fila SAN JUAN, columna Medical Care (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_education_to2023_san_juan_2023",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs education and vocational rehabilitation (2008-2023)",
+    "es": "Educación y rehabilitación vocacional de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_education_to2023",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 4404464,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 4404464,
+   "ok": true,
+   "says": {
+    "en": "San Juan, education and vocational rehabilitation, fiscal year 2023: $4,404 thousand.",
+    "es": "San Juan, educación y rehabilitación vocacional, año fiscal 2023: $4,404 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2023",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY23.xlsx",
+    "where": {
+     "en": "sheet PR, row SAN JUAN, column Education & Vocational Rehabilitation/ Employment (thousands of dollars)",
+     "es": "hoja PR, fila SAN JUAN, columna Education & Vocational Rehabilitation/ Employment (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_total_to2023_ponce_2015",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs spending, total (2008-2023)",
+    "es": "Gasto de Asuntos del Veterano, total (2008-2023)"
+   },
+   "doc": "va_gdx.va_total_to2023",
+   "place": "Ponce",
+   "year": 2015,
+   "value": 73370832,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 73370832,
+   "ok": true,
+   "says": {
+    "en": "Ponce, total expenditure, fiscal year 2015: $73,371 thousand.",
+    "es": "Ponce, gasto total, año fiscal 2015: $73,371 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2015",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY15.xlsx",
+    "where": {
+     "en": "sheet PR, row PONCE, column Total Expenditure (thousands of dollars)",
+     "es": "hoja PR, fila PONCE, columna Total Expenditure (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_cp_to2023_ponce_2015",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs compensation and pensions (2008-2023)",
+    "es": "Compensación y pensiones de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_cp_to2023",
+   "place": "Ponce",
+   "year": 2015,
+   "value": 41029509,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 41029509,
+   "ok": true,
+   "says": {
+    "en": "Ponce, compensation and pension, fiscal year 2015: $41,030 thousand.",
+    "es": "Ponce, compensación y pensiones, año fiscal 2015: $41,030 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2015",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY15.xlsx",
+    "where": {
+     "en": "sheet PR, row PONCE, column Compensation & Pensions (thousands of dollars)",
+     "es": "hoja PR, fila PONCE, columna Compensation & Pensions (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_medical_to2023_ponce_2015",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs medical care (2008-2023)",
+    "es": "Cuidado médico de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_medical_to2023",
+   "place": "Ponce",
+   "year": 2015,
+   "value": 27927818,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 27927818,
+   "ok": true,
+   "says": {
+    "en": "Ponce, medical care, fiscal year 2015: $27,928 thousand.",
+    "es": "Ponce, cuidado médico, año fiscal 2015: $27,928 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2015",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY15.xlsx",
+    "where": {
+     "en": "sheet PR, row PONCE, column Medical Care (thousands of dollars)",
+     "es": "hoja PR, fila PONCE, columna Medical Care (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_education_to2023_ponce_2015",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs education and vocational rehabilitation (2008-2023)",
+    "es": "Educación y rehabilitación vocacional de Asuntos del Veterano (2008-2023)"
+   },
+   "doc": "va_gdx.va_education_to2023",
+   "place": "Ponce",
+   "year": 2015,
+   "value": 3947519,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 3947519,
+   "ok": true,
+   "says": {
+    "en": "Ponce, education and vocational rehabilitation, fiscal year 2015: $3,948 thousand.",
+    "es": "Ponce, educación y rehabilitación vocacional, año fiscal 2015: $3,948 mil."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2015",
+    "url": "https://www.va.gov/vetdata/docs/GDX/GDX_FY15.xlsx",
+    "where": {
+     "en": "sheet PR, row PONCE, column Education & Vocational Rehabilitation/ Employment (thousands of dollars)",
+     "es": "hoja PR, fila PONCE, columna Education & Vocational Rehabilitation/ Employment (miles de dólares)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_total_san_juan_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs spending, total (since 2024)",
+    "es": "Gasto de Asuntos del Veterano, total (desde 2024)"
+   },
+   "doc": "va_gdx.va_total",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 281140753,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 281140753,
+   "ok": true,
+   "says": {
+    "en": "San Juan, total expenditure, fiscal year 2025: $281,140,753. The workbook states two figures; the sum is worked out from them.",
+    "es": "San Juan, gasto total, año fiscal 2025: $281,140,753. El libro da dos cifras; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2025",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY25.xlsx",
+    "where": {
+     "en": "county sheets, row San Juan, Puerto Rico; Total Direct Expenditure + Total Indirect Expenditure",
+     "es": "hojas por condado, fila San Juan, Puerto Rico; Total Direct Expenditure + Total Indirect Expenditure"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_cp_san_juan_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs compensation and pensions (since 2024)",
+    "es": "Compensación y pensiones de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_cp",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 108411277,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 108411277,
+   "ok": true,
+   "says": {
+    "en": "San Juan, compensation and pension, fiscal year 2025: $108,411,277.",
+    "es": "San Juan, compensación y pensiones, año fiscal 2025: $108,411,277."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2025",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY25.xlsx",
+    "where": {
+     "en": "county sheets, row San Juan, Puerto Rico; Compensation & Pension",
+     "es": "hojas por condado, fila San Juan, Puerto Rico; Compensation & Pension"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_medical_san_juan_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs medical care (since 2024)",
+    "es": "Cuidado médico de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_medical",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 139373755,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 139373755,
+   "ok": true,
+   "says": {
+    "en": "San Juan, medical care, fiscal year 2025: $139,373,755. The workbook states two figures; the sum is worked out from them.",
+    "es": "San Juan, cuidado médico, año fiscal 2025: $139,373,755. El libro da dos cifras; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2025",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY25.xlsx",
+    "where": {
+     "en": "county sheets, row San Juan, Puerto Rico; Medical Community Care + Medical VA Care",
+     "es": "hojas por condado, fila San Juan, Puerto Rico; Medical Community Care + Medical VA Care"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_education_san_juan_2025",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs education and vocational rehabilitation (since 2024)",
+    "es": "Educación y rehabilitación vocacional de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_education",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 5187344,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 5187344,
+   "ok": true,
+   "says": {
+    "en": "San Juan, education and vocational rehabilitation, fiscal year 2025: $5,187,344. The workbook states two figures; the sum is worked out from them.",
+    "es": "San Juan, educación y rehabilitación vocacional, año fiscal 2025: $5,187,344. El libro da dos cifras; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2025",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY25.xlsx",
+    "where": {
+     "en": "county sheets, row San Juan, Puerto Rico; Education + Veteran Readiness & Employment",
+     "es": "hojas por condado, fila San Juan, Puerto Rico; Education + Veteran Readiness & Employment"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_total_ponce_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs spending, total (since 2024)",
+    "es": "Gasto de Asuntos del Veterano, total (desde 2024)"
+   },
+   "doc": "va_gdx.va_total",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 106806025,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 106806025,
+   "ok": true,
+   "says": {
+    "en": "Ponce, total expenditure, fiscal year 2024: $106,806,025. The workbook states two figures; the sum is worked out from them.",
+    "es": "Ponce, gasto total, año fiscal 2024: $106,806,025. El libro da dos cifras; la suma se calcula de ellas."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2024",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY24.xlsx",
+    "where": {
+     "en": "county sheets, row Ponce, Puerto Rico; Total Direct Expenditure + Total Indirect Expenditure",
+     "es": "hojas por condado, fila Ponce, Puerto Rico; Total Direct Expenditure + Total Indirect Expenditure"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_cp_ponce_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs compensation and pensions (since 2024)",
+    "es": "Compensación y pensiones de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_cp",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 57653457,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 57653457,
+   "ok": true,
+   "says": {
+    "en": "Ponce, compensation and pension, fiscal year 2024: $57,653,457.",
+    "es": "Ponce, compensación y pensiones, año fiscal 2024: $57,653,457."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2024",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY24.xlsx",
+    "where": {
+     "en": "county sheets, row Ponce, Puerto Rico; Compensation & Pension",
+     "es": "hojas por condado, fila Ponce, Puerto Rico; Compensation & Pension"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_medical_ponce_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs medical care (since 2024)",
+    "es": "Cuidado médico de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_medical",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 40447188,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 40447188,
+   "ok": true,
+   "says": {
+    "en": "Ponce, medical care, fiscal year 2024: $40,447,188.",
+    "es": "Ponce, cuidado médico, año fiscal 2024: $40,447,188."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2024",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY24.xlsx",
+    "where": {
+     "en": "county sheets, row Ponce, Puerto Rico; Medical Care",
+     "es": "hojas por condado, fila Ponce, Puerto Rico; Medical Care"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "va_education_ponce_2024",
+   "topic": "public-money",
+   "label": {
+    "en": "Veterans Affairs education and vocational rehabilitation (since 2024)",
+    "es": "Educación y rehabilitación vocacional de Asuntos del Veterano (desde 2024)"
+   },
+   "doc": "va_gdx.va_education",
+   "place": "Ponce",
+   "year": 2024,
+   "value": 2968262,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 2968262,
+   "ok": true,
+   "says": {
+    "en": "Ponce, education and vocational rehabilitation, fiscal year 2024: $2,968,262.",
+    "es": "Ponce, educación y rehabilitación vocacional, año fiscal 2024: $2,968,262."
+   },
+   "source": {
+    "name": "US Department of Veterans Affairs, Geographic Distribution of VA Expenditures, fiscal year 2024",
+    "url": "https://www.va.gov/VETDATA/docs/GDX/GDX_FY24.xlsx",
+    "where": {
+     "en": "county sheets, row Ponce, Puerto Rico; Education & Vocational Rehabilitation/ Employment",
+     "es": "hojas por condado, fila Ponce, Puerto Rico; Education & Vocational Rehabilitation/ Employment"
+    }
+   },
+   "read": "2026-12-30"
   }
  ]
 }

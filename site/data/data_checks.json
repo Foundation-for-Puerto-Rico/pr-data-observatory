@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
  "changed": "2026-12-29",
- "series": 770,
+ "series": 785,
  "places": 79,
  "rules": [
   {
@@ -119,8 +119,8 @@
     "en": "No count in a municipio grows or falls to a fifth or less, or five times or more, from one year to the next (when it is at least 100 in one of the two years).",
     "es": "Ningún conteo de un municipio sube o baja a la quinta parte o menos, o a cinco veces o más, de un año al siguiente (cuando es al menos 100 en uno de los dos años)."
    },
-   "datasets": 30,
-   "explained": 30,
+   "datasets": 31,
+   "explained": 31,
    "to_fix": 0,
    "new": 0
   },
@@ -1656,6 +1656,30 @@
   },
   {
    "rule": "jumps",
+   "key": "permit_units",
+   "label": {
+    "en": "New homes in building permits reported to the survey",
+    "es": "Viviendas nuevas en permisos de construcción informados a la encuesta"
+   },
+   "doc": "permits.permit_units",
+   "periods": [
+    "2022-2023",
+    "2023-2024",
+    "2024-2025"
+   ],
+   "status": "explained",
+   "reason": {
+    "en": "Few permits a year and place: one building with many homes moves the whole figure of a municipio, and the offices' reports can be incomplete (the Census Bureau does not say how complete they are in Puerto Rico).",
+    "es": "Hay pocos permisos por año y lugar: un solo edificio con muchas viviendas mueve toda la cifra de un municipio, y los informes de las oficinas pueden estar incompletos (el Negociado del Censo no dice cuán completos son en Puerto Rico)."
+   },
+   "checked": {
+    "en": "Census Bureau, Island Areas files 2022 to 2025, read 2026-12-30. Guaynabo: 29 homes in 2023; 431 in 2024, of which 396 are in 3 buildings of 5 or more homes; 53 in 2025. Las Piedras: 116 one-home permits in 2022 and 17 in 2023. The same as published.",
+    "es": "Negociado del Censo, archivos de Áreas Insulares de 2022 a 2025, leídos el 2026-12-30. Guaynabo: 29 viviendas en 2023; 431 en 2024, de las que 396 están en 3 edificios de 5 viviendas o más; 53 en 2025. Las Piedras: 116 permisos de una vivienda en 2022 y 17 en 2023. Igual a lo publicado."
+   },
+   "date": "2026-12-30"
+  },
+  {
+   "rule": "jumps",
    "key": "quakes_m25",
    "label": {
     "en": "Earthquakes of magnitude 2.5 or more",
@@ -1679,8 +1703,8 @@
   }
  ],
  "facts": {
-  "facts": 1095,
-  "agree": 1095,
+  "facts": 1125,
+  "agree": 1125,
   "topics": [
    {
     "id": "population",
@@ -1699,8 +1723,8 @@
      "es": "Economía",
      "en": "Economy"
     },
-    "series": 203,
-    "facts": 179,
+    "series": 206,
+    "facts": 182,
     "no_figure": 24,
     "done": "2026-12-05"
    },
@@ -1710,8 +1734,8 @@
      "es": "Dinero público",
      "en": "Public money"
     },
-    "series": 56,
-    "facts": 55,
+    "series": 64,
+    "facts": 63,
     "no_figure": 1,
     "done": "2026-12-05"
    },
@@ -1721,8 +1745,8 @@
      "es": "Vivienda",
      "en": "Housing"
     },
-    "series": 53,
-    "facts": 41,
+    "series": 55,
+    "facts": 43,
     "no_figure": 12,
     "done": "2026-12-06"
    },
@@ -1776,8 +1800,8 @@
      "es": "Infraestructura y movilidad",
      "en": "Infrastructure and mobility"
     },
-    "series": 87,
-    "facts": 50,
+    "series": 89,
+    "facts": 52,
     "no_figure": 36,
     "done": null
    },

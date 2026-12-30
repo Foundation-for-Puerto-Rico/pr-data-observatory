@@ -55,7 +55,7 @@ test('a dataset shown in place of what was asked says so (and the request goes o
   { const o = await ask('storm surge', 'en'); assert.ok(!o.data.includes('nri_eal_hurricane'), 'storm surge is not wind loss'); assert.ok(o.data.includes('exp_surge_cat3_pop'), 'storm surge: NOAA\'s surge maps (exposure series)'); assert.ok(!APPROX.test(o.text), 'storm surge: no longer an approximation'); }
   { const o = await ask('marejada ciclónica', 'es'); assert.ok(o.data.includes('exp_surge_cat3_pop'), 'marejada ciclónica: the surge maps'); }
   { const o = await ask('internet speed', 'en'); assert.ok(o.data.some(k => k.startsWith('bb_')), 'internet speed: the FCC speed tiers (broadband_series.json), not the survey stand-in'); assert.ok(!APPROX.test(o.text), 'internet speed: no longer an approximation'); }
-  for (const [q, lang] of [['electricity price', 'en'], ['ocupación hotelera', 'es'], ['building permits', 'en'], ['asma', 'es'], ['obesity', 'en'], ['dengue', 'es'], ['farmacias en Ponce', 'es'], ['salario mínimo', 'es']]) {
+  for (const [q, lang] of [['electricity price', 'en'], ['ocupación hotelera', 'es'], ['asma', 'es'], ['obesity', 'en'], ['dengue', 'es'], ['farmacias en Ponce', 'es'], ['salario mínimo', 'es']]) {
     const o = await ask(q, lang); assert.strictEqual(o.intent, 'nodata', q); assert.ok(/m[aá]s cercano|nearest/i.test(o.text), q + ': the nearest data');
     assert.ok(!o.data.length, q + ': no stand-in shaded');
   }

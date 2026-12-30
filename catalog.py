@@ -221,7 +221,8 @@ def search_norm(s):
 def es_words(text):
     """The words of an entry's Spanish summary (plain_es), for the Catalog search of a Spanish page: normalized as the page does, each once, in order, leaving out
     words of one or two letters and common little words. None when the entry has no Spanish summary."""
-    words = [w for w in re.findall(r"[a-z0-9]+", search_norm(text)) if len(w) > 2 and w not in ES_STOP]
+    text = re.sub(r"\bcorte de datos de \d{4}-\d\d\b", " ", search_norm(text))   # "in the 2026-10 snapshot" says nothing about the entry
+    words = [w for w in re.findall(r"[a-z0-9]+", text) if len(w) > 2 and w not in ES_STOP]
     return " ".join(dict.fromkeys(words)) or None
 
 
