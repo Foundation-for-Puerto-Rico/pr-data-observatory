@@ -613,8 +613,8 @@
   "es": "Mosaicos de mapa que se transmiten en vivo desde NOAA (Administración Nacional Oceánica y Atmosférica) y que muestran los terrenos que quedarían bajo agua en marea alta si el mar subiera de 1 a 10 pies. El observatorio no los guarda."
  },
  "hazards.slr_year_to_feet": {
-  "en": "The 3D view picks a layer of the US National Oceanic and Atmospheric Administration (NOAA) from a year and a scenario. It reads the scenario's rise in meters for that year, converts it to feet, rounds to a whole foot and keeps it between 1 and 10.",
-  "es": "La vista 3D escoge una capa de NOAA (Administración Nacional Oceánica y Atmosférica) a partir de un año y un escenario. Lee el aumento del nivel del mar del escenario en metros para ese año, lo convierte a pies, lo redondea a un pie entero y lo mantiene entre 1 y 10."
+  "en": "The 3D view picks a layer of the US National Oceanic and Atmospheric Administration (NOAA) from a year and a scenario. It reads the height of the sea at San Juan for that year, converts it to feet, rounds to a whole foot and keeps it between 1 and 10.",
+  "es": "La vista 3D escoge una capa de NOAA (Administración Nacional Oceánica y Atmosférica) a partir de un año y un escenario. Lee la altura del mar en San Juan para ese año, la convierte a pies, la redondea a un pie entero y la mantiene entre 1 y 10."
  },
  "hazards.storm_selection": {
   "en": "The observatory keeps every Atlantic storm from 1851 to 2025 whose track passed within 250 km (155 miles) of the coast of Puerto Rico's main island, Vieques or Culebra. The storms come from the Hurricane Database, 2nd generation (HURDAT2) of the US National Oceanic and Atmospheric Administration (NOAA). In the 2026-12 rebuild that is 207 storms.",
@@ -5391,5 +5391,9 @@
  "hazards.fire_months": {
   "en": "How many times a satellite saw the heat of a fire in each municipio in each month from 2019 to 2025. The Simulations page plays them from January to December.",
   "es": "Cuántas veces vio un satélite el calor de un fuego en cada municipio en cada mes de 2019 a 2025. La página Simulaciones los muestra de enero a diciembre."
+ },
+ "hazards.sea_level_year": {
+  "en": "How high the sea may be from 2030 to 2100 in five NOAA scenarios, the land it would cover, and how many residents of 2020 live there, as a range.",
+  "es": "Cuán alto puede estar el mar de 2030 a 2100 en cinco escenarios de NOAA, el terreno que cubriría y cuántos residentes de 2020 viven ahí, como un rango."
  }
 }

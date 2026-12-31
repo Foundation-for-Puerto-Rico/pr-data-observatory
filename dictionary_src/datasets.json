@@ -10387,6 +10387,69 @@
    "published": "2026-12",
    "review": [],
    "note": "Indexed PNG on a longitude/latitude grid of 0.00025 degrees (about 27 m). A pixel's color is a code, not a color to look at: its red is the minutes of a slow walk (1.2 m/s) out of the zone plus 1, the median of the streets in the cell; transparent where the zone has no street. Drawn by the Simulations page. Built by tsunami_walk.py; docs/simulations.md."
+  },
+  {
+   "id": "sea_level_rise",
+   "file": "sea_level_rise.json",
+   "title": {
+    "en": "Sea level by year and scenario at San Juan and Magueyes Island (NOAA, 2022), and the land each foot would cover",
+    "es": "Nivel del mar por año y escenario en San Juan e Isla Magueyes (NOAA, 2022), y el terreno que cubriría cada pie"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2022,
+    "last": 2022
+   },
+   "sources": [
+    "noaa_slr_projections",
+    "noaa_slr",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "NOAA's relative sea level projections for the two gauges of Puerto Rico that have them: central, low and high values, in cm above 2005, for the five scenarios and each decade to 2150; NOAA's two offsets from 1992 to 2005 (2 and 1 cm), whose sum puts a height on the level of the flood maps; the land under water at 1 to 10 ft on NOAA's polygons and as drawn, in km2; the corners, size and code of sea_level_rise.png; and the municipios and barrios with residents in any of the maps, with the box of their outline and the residents of blocks already wet on NOAA's 0 ft map. The residents at 1 to 10 ft are in exposure_municipio.json and exposure_barrio.json. Built by sea_level_rise.py; docs/simulations.md."
+  },
+  {
+   "id": "sea_level_rise_png",
+   "file": "sea_level_rise.png",
+   "title": {
+    "en": "Land under water at 1 to 10 ft of sea level rise, in cells of about 55 m (NOAA Sea Level Rise Viewer)",
+    "es": "Terreno bajo el agua con 1 a 10 pies de aumento del nivel del mar, en celdas de unos 55 m (NOAA Sea Level Rise Viewer)"
+   },
+   "geography": {
+    "level": "raster",
+    "key": null
+   },
+   "domains": [
+    "hazards",
+    "environment"
+   ],
+   "time": {
+    "type": "static",
+    "first": 2022,
+    "last": 2022
+   },
+   "sources": [
+    "noaa_slr",
+    "census_tiger"
+   ],
+   "licence_class": "unstated",
+   "cadence": "static",
+   "tier": "small",
+   "published": "2026-12",
+   "review": [],
+   "note": "Indexed PNG on a longitude/latitude grid of 0.0005 degrees. A pixel's color is a code, not a color to look at: red = the first foot at which the cell is low-lying and not connected to the sea, green = the first foot at which the sea reaches it, blue = 1 where NOAA's 0 ft map (the average high tide of 1983 to 2001) is already wet. Each cell takes what NOAA's polygons say at its center. Drawn by the Simulations page. Built by sea_level_rise.py; docs/simulations.md."
   }
  ]
 }

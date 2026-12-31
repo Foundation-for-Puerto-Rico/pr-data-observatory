@@ -850,9 +850,9 @@
   },
   "licence_url": "https://coast.noaa.gov/digitalcoast/data/slr.html",
   "credit": "Source: NOAA Office for Coastal Management, Sea Level Rise Viewer",
-  "access": "Map tiles streamed live from NOAA's ArcGIS server to the visitor's browser: https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_{n}ft/MapServer/tile/{z}/{y}/{x}, with n from 1 to 10 feet. No key.  For the exposure series, exposure.py also downloads NOAA's polygon version of the same data once (a File Geodatabase, PR_slr_final_dist.gdb in PR_slr_data_dist.zip, 23 MB, dated 27 September 2023), reads the layers PR_slr_{n}ft (inundation connected to the ocean) and PR_low_{n}ft (low-lying areas not connected to it) for n from 1 to 10 feet, and keeps only counts of residents and housing units for each area, not the polygons.",
+  "access": "Map tiles streamed live from NOAA's ArcGIS server to the visitor's browser: https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_{n}ft/MapServer/tile/{z}/{y}/{x}, with n from 1 to 10 feet. No key.  For the exposure series, exposure.py also downloads NOAA's polygon version of the same data once (a File Geodatabase, PR_slr_final_dist.gdb in PR_slr_data_dist.zip, 23 MB, dated 27 September 2023), reads the layers PR_slr_{n}ft (inundation connected to the ocean) and PR_low_{n}ft (low-lying areas not connected to it) for n from 1 to 10 feet, and keeps only counts of residents and housing units for each area, not the polygons. sea_level_rise.py draws the same layers in cells of about 55 m for the Simulations page.",
   "cadence": "NOAA lists a 2022 and a 2017 scenario set and updates the viewer from time to time. The observatory shows whatever NOAA serves at the moment. The polygon files are NOAA's 2017 data (the metadata says so); the observatory reads them again only when the build is run with its refresh option.",
-  "used_for": "The Sea level rise layer on the 2D map and the 3D map. The residents and housing units exposed to 1 to 10 feet of sea level rise, by municipio, barrio and tract (exposure_municipio.json, exposure_barrio.json, exposure_tract.json).",
+  "used_for": "The Sea level rise layer on the 2D map and the 3D map. The residents and housing units exposed to 1 to 10 feet of sea level rise, by municipio, barrio and tract (exposure_municipio.json, exposure_barrio.json, exposure_tract.json). The land under water at each foot on the Simulations page (sea_level_rise.png).",
   "terms_note": "NOAA's pages state no license. NOAA says the viewer shows inundation at the highest high tides and does not model storm surge, erosion, subsidence or future construction. NOAA's disclaimer says the maps show the scale of potential flooding, not exact locations, and are a planning reference that should not be used for navigation, permitting or other legal purposes, and it offers no warranty. The layers need NOAA's server to answer; the observatory shows a message when it does not. NOAA's metadata describes the method as a modified bathtub approach that accounts for tidal variation and for hydrological connectivity; the vertical accuracy depends on the elevation data and on NOAA's datum conversions; the data are a screening-level tool and are provided as is. It also says that acknowledgment of the NOAA Office for Coastal Management as the data source would be appreciated, which the credit line gives. Checked again on 2026-10-19 for the Data management page: the Digital Coast data page (https://coast.noaa.gov/digitalcoast/data/slr.html) and the metadata of the 1 to 10 ft inundation data (2017) state no license and no public-domain notice: access constraints \"None\", use constraints that are cautions (a screening-level tool, provided as is). So the class stays unstated; NOAA would have to state the terms.",
   "verified": {
    "date": "2026-10-19",
@@ -1616,18 +1616,51 @@
    "es": "escenarios de aumento del nivel del mar de NOAA (2022)"
   },
   "licence_url": "https://earth.gov/sealevel/us/internal_resources/756/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf",
-  "credit": "Adapted from: Sweet, W.V., et al., 2022: Global and Regional Sea Level Rise Scenarios for the United States. NOAA Technical Report NOS 01. Values approximated by Foundation for Puerto Rico",
-  "access": "No file is downloaded. FPR typed approximate values into the 3D map. They give global mean sea level in meters above the year-2000 level for four scenarios (Intermediate-Low, Intermediate, Intermediate-High and High) at 2020, 2050, 2100 and 2150. Values between those years are interpolated in a straight line.",
-  "cadence": "NOAA issued the report in 2022, its first update since 2017. The observatory's numbers change only when FPR updates them by hand.",
-  "used_for": "The Years clock on the 3D map: a year and a scenario give a rise in feet, which picks the nearest layer (1 to 10 feet) from NOAA's Sea Level Rise Viewer.",
-  "terms_note": "The values are approximations of the report's global mean sea level tables. The 2100 values match the report, but some others differ: the 2050 Intermediate-Low value (0.24 m) is the report's observation-based extrapolation, not the scenario (0.20 m); the 2050 Intermediate (0.30 m) and High (0.44 m) values are 0.02 m and 0.01 m above the report (0.28 m and 0.43 m); the 2020 Intermediate-High and High values (0.07 m) are 0.01 m below the report (0.08 m); and the 2150 Intermediate-High and High values (2.9 m and 3.9 m) are 0.2 m above the report (2.7 m and 3.7 m). The values are global averages, not values for Puerto Rico's coast. The result is indicative, not a forecast. The report defines five scenarios (Low to High) and the observatory offers four, without Low. The report's notice says that use of its information for publicity or advertising of proprietary products or their tests is not authorized. Checked again on 2026-10-19 for the Data management page: the report states no license and no public-domain notice, and its notice restricts one use (publicity or advertising of proprietary products), so the class stays unstated.",
+  "credit": "Adapted from: Sweet, W.V., et al., 2022: Global and Regional Sea Level Rise Scenarios for the United States. NOAA Technical Report NOS 01",
+  "access": "Read, not downloaded. The heights by year come from NOAA's API for each tide gauge (noaa_slr_projections).",
+  "cadence": "NOAA issued the report in 2022, its first update since 2017.",
+  "used_for": "The meaning of the scenarios and the adjustment between baselines, on the Simulations page and in the Years clock of the 3D map.",
+  "terms_note": "The report's notice says that use of its information for publicity or advertising of proprietary products or their tests is not authorized. Checked again on 2026-10-19 for the Data management page: the report states no license and no public-domain notice, and its notice restricts one use (publicity or advertising of proprietary products), so the class stays unstated.",
   "verified": {
    "date": "2026-10-19",
    "status": "link-works-licence-unclear"
   },
-  "authority": "secondary",
+  "authority": "authoritative",
   "lineage": {
-   "en": "Approximate values that FPR typed from the global mean sea level tables of NOAA's 2022 report; NOAA's report is the publisher of record, and some values differ from it. A year and a scenario pick the nearest layer of NOAA's Sea Level Rise Viewer."
+   "en": "NOAA's 2022 interagency report, the publisher of record of the scenarios. The heights shown are its local values, as NOAA's API gives them for each tide gauge."
+  }
+ },
+ "noaa_slr_projections": {
+  "id": "noaa_slr_projections",
+  "kind": "data",
+  "name": "NOAA — Sea level rise projections",
+  "publisher": "NOAA Center for Operational Oceanographic Products and Services (CO-OPS)",
+  "url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/",
+  "more_links": [
+   {
+    "label": "San Juan, station 9755371 (JSON)",
+    "url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/slr_projections.json?station=9755371"
+   },
+   {
+    "label": "Baseline offsets, San Juan (JSON)",
+    "url": "https://api.tidesandcurrents.noaa.gov/dpapi/prod/webapi/product/slr_projectionOffsets.json?station=9755371"
+   }
+  ],
+  "licence": "Public domain: 'The information on government servers are in the public domain, unless specifically annotated otherwise' (CO-OPS disclaimers); NOS asks for attribution",
+  "licence_class": "open",
+  "licence_url": "https://tidesandcurrents.noaa.gov/disclaimers.html",
+  "credit": "Source: NOAA Center for Operational Oceanographic Products and Services, sea level rise projections for San Juan and Magueyes Island, from Sweet et al. (2022). Read December 2026.",
+  "access": "The CO-OPS Derived Product API, no key: the projections and their baseline offsets. sea_level_rise.py reads them once for San Juan and Magueyes Island.",
+  "cadence": "The numbers of the 2022 report, until NOAA issues a new one.",
+  "used_for": "The heights by year and scenario on the Simulations page (sea_level_rise.json) and in the 3D view (Sea level by year).",
+  "terms_note": "Relative sea level: it includes the movement of the land at each gauge. The heights start at zero in 2005; the observatory adds the 3 cm that NOAA gives to compare them with its flood maps, which start from 1992. The API does not state the level of its low and high values.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "NOAA's local values of the 2022 scenarios. The observatory adds only NOAA's offset between baselines."
   }
  },
  "github_pages": {

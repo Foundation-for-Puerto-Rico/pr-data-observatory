@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/public_money.css?v=3">
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/charts.css?v=7">
-<link rel="stylesheet" href="css/simulations.css?v=4">
+<link rel="stylesheet" href="css/simulations.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v=102" data-page="simulations"></script>
 </head>
@@ -40,7 +40,7 @@
 
 <nav class="toc" id="toc" aria-label="On this page">
   <span class="ka-tabs" role="group" aria-label="Knowledge Area" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#tsunami">Tsunami</a><a href="#method">Method</a><a href="#sources">Sources</a>
+  <a href="#surge">Storm surge</a><a href="#compare">Surge and sea level</a><a href="#roads">Road closures</a><a href="#fires">Fires</a><a href="#tsunami">Tsunami</a><a href="#sealevel">Sea level by year</a><a href="#method">Method</a><a href="#sources">Sources</a>
 </nav>
 
 <main class="page">
@@ -80,6 +80,7 @@
     <h2><span class="ms-icon" aria-hidden="true">compare_arrows</span>Storm surge is not sea level rise</h2>
     <div class="note"><b>Storm surge is sudden.</b> It arrives with a hurricane and drains afterward.</div>
     <div class="note"><b>Sea level rise is slow.</b> It happens over decades and the land stays under water. A higher sea also lets surge reach farther inland. This simulation does not include that effect.</div>
+    <p class="pm-small"><a href="#sealevel">See sea level rise by year, with the residents in each place</a></p>
     <p class="pm-small"><a href="3d.html">See sea level rise by year in the 3D view</a></p>
   </section>
 
@@ -175,6 +176,36 @@
     <p class="pm-small">A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.</p>
   </section>
 
+  <section class="block" id="sealevel">
+    <h2><span class="ms-icon" aria-hidden="true">water</span>5 · Sea level rise by year</h2>
+    <p class="su-label">Simulation, not a forecast</p>
+    <p class="pm-p">How much the sea rises depends on how much the planet warms and on how the ice responds. That is why NOAA gives five scenarios and not one number. For 2050 they are close to each other: from 0.7 to 1.4 ft in San Juan. For 2100 they are far apart: from 1.3 to 6.9 ft. For 2100, the maps just below and just above the lowest scenario count 11,005 and 16,777 residents of 2020. For the highest one, 87,127 and 111,795.</p>
+    <p class="pm-p">The heights start from the average high tide of 1983-2001. By NOAA's scenarios, about 0.3 ft of that rise had already happened by 2020.</p>
+    <p class="pm-p ts-pick"><span><label for="slScenario">NOAA scenario</label> <select id="slScenario"><option value="0">Low</option><option value="1">Intermediate-Low</option><option value="2" selected>Intermediate</option><option value="3">Intermediate-High</option><option value="4">High</option></select></span></p>
+    <div id="slPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="slMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="slLegend" data-t="skip"></p>
+        <p class="pm-small" id="slStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="slHome">See all of Puerto Rico</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="slNow" data-t="skip"></p>
+        <div class="su-figs" id="slFigures" data-t="skip"></div>
+      </div>
+    </div>
+    <div class="note"><b>Why there are two numbers.</b> NOAA has a map for each whole foot, and the height of a year falls between two of them. At NOAA's middle value, the number is somewhere between the two counts, and we do not try to guess where.</div>
+    <div class="note"><b>The real number can be lower or higher.</b> NOAA also gives a low and a high value for each year, and the page shows the counts for those heights. The maps have their own error too: NOAA advises rounding to the nearest foot.</div>
+    <div class="note"><b>They are the residents of 2020.</b> The page does not say how many people will live there in the future. It also does not say what will happen to a house: it is for comparing areas, not houses.</div>
+    <div class="note"><b>What this map leaves out.</b> Storm surge, rain, erosion and new construction. With a higher sea, a storm would reach farther inland than what you see here.</div>
+    <div class="card pm-tablebox" id="slAll" data-t="skip" tabindex="0" role="region" aria-label="The five scenarios compared"></div>
+    <div class="card pm-chart" id="slChart" data-t="skip"></div>
+    <p class="pm-p ts-pick"><span><label for="slLevel">Show the residents by</label> <select id="slLevel"><option value="municipio">municipio</option><option value="barrio">barrio</option></select></span></p>
+    <div class="card pm-tablebox" id="slTable" data-t="skip" tabindex="0" role="region" aria-label="Residents where the sea would be, by place"></div>
+    <p class="pm-small"><a href="https://coast.noaa.gov/slr/" target="_blank" rel="noopener">NOAA Sea Level Rise Viewer</a> · <a href="https://coast.noaa.gov/data/digitalcoast/pdf/slr-faq.pdf" target="_blank" rel="noopener">NOAA's questions and answers on the viewer (PDF)</a> · <a href="https://cdn.oceanservice.noaa.gov/oceanserviceprod/hazards/sealevelrise/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf" target="_blank" rel="noopener">NOAA's 2022 report on the scenarios (PDF, 22 MB)</a></p>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>Method</h2>
     <div class="note"><b>Whose model it is.</b> The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.</div>
@@ -185,7 +216,9 @@
     <div class="note"><b>Fire detections.</b> We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.</div>
     <div class="note"><b>Tsunami.</b> The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.</div>
     <div class="note"><b>Our check of the tsunami figures.</b> We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.</div>
-    <div class="note"><b>Not for one house.</b> A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.</div>
+    <div class="note"><b>Sea level: the heights.</b> They are NOAA's local projections for the San Juan tide gauge, from the 2022 report. NOAA also gives them for Magueyes Island, in Lajas. The two differ by 2 cm at most until 2100 and always fall between the same two maps, so we use San Juan's for all of Puerto Rico. The projections start in 2005, and the maps start from the average of the highest tide of each day from 1983 to 2001, centered in 1992. This page calls it the average high tide. NOAA's report says that comparing the two needs an adjustment, and NOAA gives its size: 2 cm from 1992 to 2000 and 1 cm from 2000 to 2005. We add the two, 3 cm, to every height. That changes the pair of maps in only two cases: Low in 2080 and Intermediate-Low in 2060.</div>
+    <div class="note"><b>Sea level: the map and the residents.</b> NOAA mapped the land that each foot of rise would cover, from 1 to 10. We drew its maps in cells of about 55 m; the area drawn differs from NOAA's by 0.4% at most. Each 2020 census block counts whole, in or out, by one point at or near its center, on NOAA's own maps. The count of every foot includes 3,392 residents of blocks whose point is already wet on NOAA's 0 ft map, the average high tide of 1983-2001. NOAA calls its maps a screening-level tool: they show the scale of what could flood, not exact places, and are not for permits or legal purposes.</div>
+    <div class="note"><b>Not for one house.</b> A block is larger than a lot. The storm surge maps are from 2018, and the sea level maps use NOAA's data of 2017. They help compare areas, not judge a property.</div>
   </section>
 
   <section class="block" id="sources">
@@ -197,8 +230,9 @@
     <div class="note"><b>Flood area.</b> FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.</div>
     <div class="note"><b>Fires.</b> NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.</div>
     <div class="note"><b>Tsunami walking times.</b> Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.</div>
-    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).</div>
-    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.</div>
+    <div class="note"><b>Sea level rise.</b> NOAA Center for Operational Oceanographic Products and Services, sea level rise projections for stations 9755371 (San Juan) and 9759110 (Magueyes Island), from Sweet et al., 2022, Global and Regional Sea Level Rise Scenarios for the United States; and NOAA Office for Coastal Management, Sea Level Rise Viewer, Puerto Rico data of 2017.</div>
+    <div class="note"><b>Data files.</b> data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json with its two pictures (tsunami_walk.py), data/sea_level_rise.json and data/sea_level_rise.png (sea_level_rise.py) and data/exposure_barrio.json (exposure.py).</div>
+    <div class="note"><b>How to cite this page.</b> Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center, CO-OPS and Office for Coastal Management; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.</div>
   </section>
 </main>
 <script src="js/core/knowledge.js?v=59"></script>
@@ -208,7 +242,7 @@
 <script src="js/core/text.js?v=2"></script>
 <script src="js/core/charts.js?v=6"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=4"></script>
+<script src="js/simulations_page.js?v=5"></script>
 <script src="js/roads.js?v=2"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>

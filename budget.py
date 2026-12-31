@@ -64,7 +64,7 @@ def measure(name, r, external):
         row["over"].append("a library from another host has no size in routes.json: " + ", ".join(missing_ext))
     row["parts"] = {}
     for part, p in (r.get("parts") or {}).items():   # what loads when a visitor opens one part of the page, against that part's own limit
-        size = kb(sum(gz(SITE / s) for s in p["files"]))
+        size = kb(sum(external.get(s, 0) if s.startswith("http") else gz(SITE / s) for s in p["files"]))
         row["parts"][part] = {"kb": size, "budget_kb": p["kb"]}
         if size > p["kb"]:
             row["over"].append(f"part '{part}' {size} KB > {p['kb']} KB")

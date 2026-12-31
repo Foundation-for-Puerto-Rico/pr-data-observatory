@@ -46,3 +46,11 @@ p.su-label { margin:0 0 8px; padding:4px 10px; border-radius:6px; font-size:13px
 .ts-pick { display:flex; flex-wrap:wrap; gap:8px 20px; } .ts-pick span { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
 .ts-pick select { font:inherit; min-height:44px; max-width:100%; padding:0 10px; border-radius:8px; border:1px solid var(--ws-n-line); background:var(--color-surface); color:inherit; }
 #tsTable caption { text-align:left; padding:8px 10px; }
+/* 5 · Sea level rise by year (js/sea_level_page.js) */
+#slMap { position:relative; isolation:isolate; z-index:0; height:min(520px, 70vh); border-radius:8px; border:1px solid var(--color-border); background:#eef0f2; }
+@media (max-width: 560px) { #slMap { height:340px; } }
+#slPlayer .sim-steps span { width:52px; }
+#slTable caption, #slAll caption { text-align:left; padding:8px 10px; }
+#slTable { max-height:440px; overflow:auto; }
+/* on a phone the tables of this section fit without a sideways scroll, and no number or name breaks in two */
+@media (max-width: 560px) { #slFigures { grid-template-columns:1fr; } #slTable th, #slTable td, #slAll th, #slAll td { padding:6px 4px; font-size:12px; } #slTable td, #slAll td { white-space:nowrap; } }

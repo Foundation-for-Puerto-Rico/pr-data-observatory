@@ -39,7 +39,7 @@
   io.observe($('#tsunami'));
 
   async function open() {
-    try { D = await fetchJson('data/tsunami_walk.json'); S = readHash(root.location.hash); start(); await pick(); }
+    try { D = await fetchJson('data/tsunami_walk.json'); S = readHash(root.SimulationsPage.address()); start(); await pick(); }
     catch (e) { fail(e); }
   }
   function fail(e) { const s = $('#tsStatus'); s.hidden = false; s.textContent = T('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }); }

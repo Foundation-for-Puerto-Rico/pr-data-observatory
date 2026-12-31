@@ -180,14 +180,14 @@
   }
  },
  "noaa_slr": {
-  "access": "Mosaicos de mapa que se transmiten en vivo desde el servidor ArcGIS de NOAA al navegador de la persona que visita el sitio: https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_{n}ft/MapServer/tile/{z}/{y}/{x}, con n de 1 a 10 pies. Sin clave. Para la serie de exposición, exposure.py también descarga una vez la versión en polígonos de los mismos datos de NOAA (una File Geodatabase, PR_slr_final_dist.gdb en PR_slr_data_dist.zip, 23 MB, con fecha del 27 de septiembre de 2023), lee las capas PR_slr_{n}ft (inundación conectada al océano) y PR_low_{n}ft (áreas bajas no conectadas al océano) para n de 1 a 10 pies, y conserva solo los conteos de residentes y de unidades de vivienda de cada área, no los polígonos.",
+  "access": "Mosaicos de mapa que se transmiten en vivo desde el servidor ArcGIS de NOAA al navegador de la persona que visita el sitio: https://coast.noaa.gov/arcgis/rest/services/dc_slr/slr_{n}ft/MapServer/tile/{z}/{y}/{x}, con n de 1 a 10 pies. Sin clave. Para la serie de exposición, exposure.py también descarga una vez la versión en polígonos de los mismos datos de NOAA (una File Geodatabase, PR_slr_final_dist.gdb en PR_slr_data_dist.zip, 23 MB, con fecha del 27 de septiembre de 2023), lee las capas PR_slr_{n}ft (inundación conectada al océano) y PR_low_{n}ft (áreas bajas no conectadas al océano) para n de 1 a 10 pies, y conserva solo los conteos de residentes y de unidades de vivienda de cada área, no los polígonos. sea_level_rise.py dibuja las mismas capas en celdas de unos 55 m para la página Simulaciones.",
   "cadence": "NOAA ofrece un conjunto de escenarios de 2022 y otro de 2017, y actualiza el visor de vez en cuando. El observatorio muestra lo que NOAA sirva en ese momento. Los archivos de polígonos son los datos de 2017 de NOAA (así lo indican los metadatos); el observatorio vuelve a leerlos solo cuando la compilación se ejecuta con su opción de actualización.",
-  "used_for": "La capa Aumento del nivel del mar en el mapa 2D y en la vista 3D. Los residentes y las unidades de vivienda expuestos a un aumento del nivel del mar de 1 a 10 pies, por municipio, barrio y sector censal (exposure_municipio.json, exposure_barrio.json, exposure_tract.json).",
+  "used_for": "La capa Aumento del nivel del mar en el mapa 2D y en la vista 3D. Los residentes y las unidades de vivienda expuestos a un aumento del nivel del mar de 1 a 10 pies, por municipio, barrio y sector censal (exposure_municipio.json, exposure_barrio.json, exposure_tract.json). El terreno bajo el agua con cada pie de aumento en la página Simulaciones (sea_level_rise.png).",
   "terms_note": "Las páginas de NOAA no indican ninguna licencia. NOAA indica que el visor muestra la inundación en las mareas altas más altas y no modela la marejada ciclónica, la erosión, el hundimiento del terreno ni la construcción futura. El descargo de responsabilidad de NOAA indica que los mapas muestran la magnitud de una posible inundación, no ubicaciones exactas, y que son una referencia para la planificación que no debe usarse para la navegación, los permisos ni otros fines legales; además, NOAA no ofrece ninguna garantía. Las capas necesitan que el servidor de NOAA responda; el observatorio muestra un mensaje cuando no responde. Los metadatos de NOAA describen el método como un enfoque de 'bañera' modificado que toma en cuenta la variación de las mareas y la conectividad hidrológica; la precisión vertical depende de los datos de elevación y de las conversiones de datum de NOAA; los datos son una herramienta de evaluación preliminar y se ofrecen tal cual. También indican que se agradecería reconocer a la Oficina de Manejo Costero de NOAA (NOAA Office for Coastal Management) como fuente de los datos, y el crédito de la fuente lo hace. Se volvió a verificar el 2026-10-19 para la página Gestión de datos: la página de datos de Digital Coast (https://coast.noaa.gov/digitalcoast/data/slr.html) y los metadatos de los datos de inundación de 1 a 10 pies (2017) no indican ninguna licencia ni aviso de dominio público: las restricciones de acceso son \"None\" (ninguna) y las restricciones de uso son precauciones (una herramienta de evaluación preliminar que se ofrece tal cual). Por eso la clase sigue como no declarada; NOAA tendría que declarar los términos.",
   "_en": {
-   "access": "8f043c06",
+   "access": "115cb556",
    "cadence": "8adce114",
-   "used_for": "0f86c88d",
+   "used_for": "1a47771c",
    "terms_note": "b099e7f6"
   }
  },
@@ -432,15 +432,15 @@
   }
  },
  "noaa_slr_scenarios": {
-  "access": "No se descarga ningún archivo. FPR escribió valores aproximados en la vista 3D. Dan el nivel medio global del mar en metros por encima del nivel del año 2000 para cuatro escenarios (Intermedio-bajo, Intermedio, Intermedio-alto y Alto) en 2020, 2050, 2100 y 2150. Los valores entre esos años se interpolan en línea recta.",
-  "cadence": "NOAA publicó el informe en 2022, su primera actualización desde 2017. Las cifras del observatorio solo cambian cuando FPR las actualiza a mano.",
-  "used_for": "El reloj Años de la vista 3D: un año y un escenario dan un aumento en pies, que selecciona la capa más cercana (de 1 a 10 pies) del Visor de Aumento del Nivel del Mar de NOAA.",
-  "terms_note": "Los valores son aproximaciones de las tablas de nivel medio global del mar del informe. Los valores de 2100 coinciden con el informe, pero algunos otros difieren: el valor Intermedio-bajo de 2050 (0.24 m) es la extrapolación del informe basada en observaciones, no el escenario (0.20 m); los valores Intermedio (0.30 m) y Alto (0.44 m) de 2050 están 0.02 m y 0.01 m por encima del informe (0.28 m y 0.43 m); los valores Intermedio-alto y Alto de 2020 (0.07 m) están 0.01 m por debajo del informe (0.08 m), y los valores Intermedio-alto y Alto de 2150 (2.9 m y 3.9 m) están 0.2 m por encima del informe (2.7 m y 3.7 m). Los valores son promedios globales, no valores para la costa de Puerto Rico. El resultado es indicativo, no un pronóstico. El informe define cinco escenarios (de Bajo a Alto) y el observatorio ofrece cuatro, sin el Bajo. El aviso del informe indica que no se autoriza usar su información para la publicidad o la promoción de productos comerciales de marca ni de sus pruebas. Se volvió a verificar el 2026-10-19 para la página Gestión de datos: el informe no indica ninguna licencia ni aviso de dominio público, y su aviso restringe un solo uso (la publicidad o la promoción de productos comerciales de marca), así que la clase sigue como no declarada.",
+  "access": "Se lee, no se descarga. Las alturas por año vienen de la API de NOAA para cada mareógrafo (noaa_slr_projections).",
+  "cadence": "NOAA publicó el informe en 2022, su primera actualización desde 2017.",
+  "used_for": "El significado de los escenarios y el ajuste entre niveles de referencia, en la página Simulaciones y en el reloj Años de la vista 3D.",
+  "terms_note": "El aviso del informe indica que no se autoriza usar su información para la publicidad o la promoción de productos comerciales de marca ni de sus pruebas. Se volvió a verificar el 2026-10-19 para la página Gestión de datos: el informe no indica ninguna licencia ni aviso de dominio público, y su aviso restringe un solo uso (la publicidad o la promoción de productos comerciales de marca), así que la clase sigue como no declarada.",
   "_en": {
-   "access": "6b6c61ae",
-   "cadence": "84b52e67",
-   "used_for": "04262a53",
-   "terms_note": "feef542f"
+   "access": "e852c401",
+   "cadence": "71c34bdd",
+   "used_for": "e50400b1",
+   "terms_note": "66b86932"
   }
  },
  "github_pages": {
@@ -2009,6 +2009,18 @@
    "cadence": "2e72318a",
    "used_for": "affd0423",
    "terms_note": "2b542398"
+  }
+ },
+ "noaa_slr_projections": {
+  "access": "La API de productos derivados de CO-OPS, sin clave: las proyecciones y los ajustes de su nivel de referencia. sea_level_rise.py las lee una vez para San Juan e Isla Magueyes.",
+  "cadence": "Las cifras del informe de 2022, hasta que NOAA publique otro.",
+  "used_for": "Las alturas por año y escenario en la página Simulaciones (sea_level_rise.json) y en la vista 3D (Nivel del mar por año).",
+  "terms_note": "Es el nivel relativo del mar: incluye el movimiento del terreno en cada mareógrafo. Las alturas empiezan en cero en 2005; el observatorio suma los 3 cm que NOAA da para compararlas con sus mapas de inundación, que parten de 1992. La API no indica el nivel de sus valores bajo y alto.",
+  "_en": {
+   "access": "33b7feec",
+   "cadence": "61ab47f5",
+   "used_for": "0aaf385e",
+   "terms_note": "1e56c73b"
   }
  }
 }
