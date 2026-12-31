@@ -88,7 +88,7 @@ A line does not show that a trail is open, maintained, legal to enter or safe. E
 
 ## Photos (added 2026-12-31)
 
-11 spots and 3 Forest Service trails show a photo in their pop-up. The list is `outdoor_src/photos.json`, kept by hand. A photo is in it only when all three hold:
+19 spots and 3 Forest Service trails show a photo in their pop-up. The list is `outdoor_src/photos.json`, kept by hand. A photo is in it only when all three hold:
 
 1. It is a file of Wikimedia Commons under CC BY 4.0, CC BY-SA 4.0, CC BY 2.0, CC BY 3.0, CC BY-SA 3.0 or CC0, or in the public domain. Each of these has a record in the register of licenses (`dictionary_src/licences.json`), and each license in use has a source of its own (`commons_photos`, `commons_photos_by2`, `commons_photos_by3`, `commons_photos_bysa3`).
 2. The file's own title, description or category names the place. The register keeps those words (`names`).
@@ -97,6 +97,8 @@ A line does not show that a trail is open, maintained, legal to enter or safe. E
 A photo is never attached because it was taken close by. The search of 2026-12-31 looked on Wikimedia Commons by coordinates (within 800 meters of each pin) and by name, and the candidates were looked at one by one. Examples of what the review turned away: a photo of "Playa Escondida" in Manatí offered for the Playa Escondida of Fajardo; photos of plants, birds and road signs taken near a pin; a photo titled "La Mina Falls" whose picture does not match that waterfall; a photo whose stated license looked doubtful; and two photos of La Coca Falls in which the visitors can be recognized.
 
 The older versions (2.0 and 3.0) were admitted on 2026-12-31 at the project lead's request, after their texts were read. They ask for the title of the work with the credit, so the pop-up gives the title of every photo. Four photos came in this way: Playa Colorá, Cueva Ventana, El Mangó and La Coca Falls (shown with the listing "El Yunque waterfalls", which names it). No photo under CC BY-SA 2.0 is in use, so that license has no record.
+
+A third search, also on 2026-12-31, looked each spot up under the other names it goes by (the Spanish or official name, and Commons categories). It added eight spots. Left out there: a photo of a hotel pool filed as Baños de Coamo, photos whose file names suggest they were copied from an agency's website, and photos that name only the river or the municipio of a spot.
 
 Photos kept on Flickr and other sites were not searched: Openverse, the search service that covers them, allows 10 searches a day without a key.
 
