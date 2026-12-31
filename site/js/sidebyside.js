@@ -48,7 +48,7 @@ function sbsCondOk(M, c, i) {   // whether municipio i meets condition c of laye
 // ── The region's value (decision 133, step 3a) ───────────────────────────────
 // Made as the regional profile makes it (profile_region.js agg, loaded here on first use; docs/regions.md): a count or a total divided by residents, homes, land
 // or jobs is the sum over the sum, exact; a rate whose parts are published is pooled, exact; any other rate, ratio or median is the average of its municipios
-// weighted by residents or land, an estimate (≈). A count or a total itself, or its share of the island, has no region value a municipio can be compared with.
+// weighted by residents, land or what the figure is about, an estimate (≈). A count or a total itself, or its share of the island, has no region value a municipio can be compared with.
 function sbsRegionValue(M) {
   const R = ecRegion(), ev = EC.eval[M.id]; if (!R || !ev || ev.y == null || typeof ProfRegion === 'undefined') return null;
   const key = [M.key, M.norm, M.real ? 1 : 0, E.base, ev.y, R.id].join('|'), C = EC.rvC || (EC.rvC = new Map());
@@ -60,6 +60,7 @@ function sbsRegionCalc(M, y, ids) {
   const sum = (a) => { if (!a) return null; let t = 0; for (const i of ids) { if (a[i] == null || !isFinite(a[i])) return null; t += a[i]; } return t; };
   const ratio = (n, d, k = 1) => { const p = sum(n), q = sum(d); return p == null || !q ? null : { v: k * p / q, est: false }; };
   const base = () => { const ys = v.ys.filter(k => k <= E.base); return ys.length && y > ys[ys.length - 1] ? ys[ys.length - 1] : null; };
+  if (ProfRegion.agg.NONE.has(v.key)) return null;   // no sum or average of municipios gives it
   if (v.type === 'count' || v.type === 'total$') {
     switch (M.norm) {
       case 'per1000': return ratio(raw(y), E.pop(y), 1000);
@@ -77,7 +78,7 @@ function sbsRegionCalc(M, y, ids) {
   const agg = (yy) => {   // the region's own value in year yy, in the map's dollars when they are of one year
     const W = { pop: E.calc({ key: E.denominators.pop, norm: 'value' }, E.resolve(E.denominators.pop, yy).y), field: (i, f) => { const m = S.muni && S.muni[EC.NM[i]]; return m && m[f] != null ? m[f] : null; } };
     const r = ProfRegion.agg(E, v, ids, yy, W); if (!r) return null;
-    return { v: r.value * (v.unit === '$' && M.real ? E.cpiFactor(yy) : 1), est: r.how === 'avg' || r.how === 'avg-land' };
+    return { v: r.value * (v.unit === '$' && M.real ? E.cpiFactor(yy) : 1), est: r.how.startsWith('avg') };
   };
   const pr = () => { const a = raw(y); return a ? a[PR] : null; };
   switch (M.norm) {
@@ -128,7 +129,7 @@ function sbsWhere(vis, P, sel) {
     + (hatch.size ? row('hatch', T('Hatched: at least one of its values is less reliable'), hatch.size) : '')
     + `<p class="el-note">${esc(T('High and low are the top and bottom thirds used when two datasets are shaded together; above or below Puerto Rico compares with the value for the whole island.'))}`
     + (W ? ' ' + esc(T('The thirds are cut within {name}, from its {n} municipalities.', { name: W.name, n: total })) : '')
-    + (R && regional ? ' ' + esc(T('Above or below {name} compares with the value of the region: the sum of its municipios over the sum of what they are divided by, a pooled rate, or (≈) the average of its municipios weighted by residents or land, an estimate.', { name: R.name })) : '')
+    + (R && regional ? ' ' + esc(T('Above or below {name} compares with the value of the region: the sum of its municipios over the sum of what they are divided by, a pooled rate, or (≈) the average of its municipios weighted by residents, land or what the figure is about, an estimate.', { name: R.name })) : '')
     + `</p>`
     + `</div></div></section>`;
 }
@@ -148,7 +149,7 @@ function ecSideDraw() {
   if (!EC.sideCond) EC.sideCond = {};
   if (EC.sideSwLink) { const codes = EC.sideSwLink.split('.'); vis.forEach((M, k) => { if (SBS_CONDS.includes(codes[k])) EC.sideCond[M.id] = codes[k]; }); EC.sideSwLink = null; }   // a link's conditions (sw=), by the maps' order
   if (EC.regions && !ecRegion()) for (const id of Object.keys(EC.sideCond)) if (sbsRegional(EC.sideCond[id])) delete EC.sideCond[id];   // the region was taken off: its conditions go with it
-  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=12']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
+  if (ecRegion() && typeof ProfRegion === 'undefined' && !EC.prP) EC.prP = ecScripts(['js/profile_region.js?v=13']).then(() => { if (EC.side) ecSideDraw(); }, () => { EC.prP = null; });   // the region's values (sbsRegionValue)
   const had = box.contains(document.activeElement) ? document.activeElement.id : null;
   box.innerHTML = `<div class="sbs-head"><h2 id="sbsTitle"><span class="ms-icon" aria-hidden="true">grid_view</span>${esc(T('Side by side'))}</h2>`
     + `<label class="sbs-place">${esc(T('Place'))} <select id="sbsPlace"><option value="">${esc(T('Choose a municipality…'))}</option>${EC.NM.slice(0, EC.PR).map((n, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`

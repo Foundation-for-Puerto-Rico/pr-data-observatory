@@ -37,6 +37,7 @@ async function profRest() {
 const firstPlace = () => { const n = E().geo.names[P.area]; return P.reg || { id: geoidOf(P.area), kind: 'muni', ids: [geoidOf(P.area)], name: { en: n, es: n } }; };
 /** The page's place: a region (profile_region.js) or a municipio, alone or beside a region or district (profile_compare.js). */
 const draw = () => {
+  if (P.reg && typeof ProfRegion === 'undefined') { regLoad().then(draw, () => { $('#pNote').textContent = T('The regional profile could not be loaded. Check your connection and open the page again.'); }); return; }
   const vs = P.vs && P.vsOk; vsMenu();
   document.body.classList.toggle('pf-two', !!vs);   // the link to the map and the tourism block are of one place: css/profile.css leaves them out
   if (vs) { cmpLink(); ProfCompare.render(firstPlace(), P.vs, regionCtx()); } else { if (P.reg) ProfRegion.render(P.reg, regionCtx()); else render(P.area); tourism(); }
@@ -48,9 +49,12 @@ function vsMenu() {
   sel.innerHTML = `<option value="">${esc(P.reg ? T('Another region or district…') : T('A region or district…'))}</option>` + areaGroups(firstPlace());
   sel.value = P.vs ? (P.vs.w ? 'd:' : 'r:') + P.vs.id : '';
 }
+const js = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.head.append(s); });
+/** How a region's figures are made, and its page (profile_region.js): loaded for a region, a district or a comparison, so a municipio's page does not carry it. */
+function regLoad() { return P.regP || (P.regP = js('js/profile_region.js?v=13').catch(e => { P.regP = null; throw e; })); }
+if (/[?&](region|district|ids|vs)=/.test(location.search)) regLoad().catch(() => {});   // with the data, not after it
 function vsLoad() {
-  const js = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.head.append(s); });
-  return P.vsP || (P.vsP = Promise.all([I18N.load('regioncompare'), js('js/core/mapby.js?v=1'), js('js/profile_compare.js?v=5')]).then(() => { P.vsOk = true; }, e => { P.vsP = null; throw e; }));
+  return P.vsP || (P.vsP = Promise.all([I18N.load('regioncompare'), regLoad(), js('js/core/mapby.js?v=2'), js('js/profile_compare.js?v=6')]).then(() => { P.vsOk = true; }, e => { P.vsP = null; throw e; }));
 }
 /** Compares the page's place with `reg` (null: with none) and keeps it in the address (vs=). */
 function compareWith(reg) {
@@ -278,7 +282,7 @@ async function profInit() {
       btn.disabled = true; lbl.textContent = T('Preparing the download…');
       try { await P.rest; } catch { return; } finally { btn.disabled = false; lbl.textContent = text; }
     }
-    if (P.vs && P.vsOk) ProfCompare.csv(firstPlace(), P.vs, regionCtx()); else if (P.reg) ProfRegion.csv(P.reg, regionCtx()); else csv();
+    if (P.vs && P.vsOk) ProfCompare.csv(firstPlace(), P.vs, regionCtx()); else if (P.reg) typeof ProfRegion !== 'undefined' && ProfRegion.csv(P.reg, regionCtx()); else csv();
   };
   P.rest = profRest().catch(e => { const w = $('#pSections .pf-wait'); if (w) w.textContent = T('The data did not load ({error}). Check your connection and reload the page.', { error: e.message }); throw e; });
   P.rest.catch(() => {});   // the note says it; the CSV button waits on P.rest

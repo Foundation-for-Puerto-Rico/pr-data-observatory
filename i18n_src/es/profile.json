@@ -57,17 +57,19 @@
  "Sum of its municipios (exact)": "Suma de sus municipios (exacta)",
  "Pooled: the sum of the parts over the sum of the base (exact)": "Agrupada: la suma de las partes entre la suma de la base (exacta)",
  "Average of its municipios weighted by residents (estimate)": "Promedio de sus municipios ponderado por residentes (estimado)",
- "{n} dataset has no value for one or more of these municipios and is left out.": [
-  "{n} conjunto de datos no tiene valor para uno o más de estos municipios y se deja fuera.",
-  "{n} conjuntos de datos no tienen valor para uno o más de estos municipios y se dejan fuera."
- ],
+ "{n} dataset is left out: it has no value for one or more of these municipios, or no sum or average of municipios gives it.": [
+    "Se omite {n} conjunto de datos: no tiene valor para uno o más de estos municipios, o ninguna suma o promedio de municipios da su valor.",
+    "Se omiten {n} conjuntos de datos: no tienen valor para uno o más de estos municipios, o ninguna suma o promedio de municipios da su valor."
+  ],
  "Regions": "Regiones",
  "There is no region with the code {code}; showing San Juan.": "No hay una región con el código {code}; se muestra San Juan.",
  "Method": "Método",
  "Municipalities": "Municipios",
  "Area": "Área",
- "Average of its municipios weighted by land area (estimate)": "Promedio de sus municipios ponderado por área de tierra (estimado)",
- "Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a share whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, or by land area for a share of land (an estimate: the average of municipio medians is not the region's median). The rest of Puerto Rico is built the same way from the other municipios.": "Cada valor de la región se construye a partir de sus municipios: Σ un conteo o total, sumado (exacto, con su margen de error); ⊕ un porcentaje cuyas partes se publican, agrupado (exacto); ≈ cualquier otra tasa, mediana o nivel, el promedio de sus municipios ponderado por residentes, o por área de tierra si es un porcentaje de tierra (un estimado: el promedio de las medianas municipales no es la mediana de la región). El resto de Puerto Rico se construye igual con los demás municipios.",
+ "Average of its municipios weighted by what the figure is about: households, renters, workers, students, buildings… (estimate)": "Promedio de sus municipios ponderado por aquello que mide la cifra: hogares, inquilinos, trabajadores, estudiantes, edificios… (estimado)",
+ "The regional profile could not be loaded. Check your connection and open the page again.": "No se pudo cargar el perfil regional. Revise su conexión y abra la página otra vez.",
+ "Average of its municipios weighted by land area (estimate)": "Promedio de sus municipios ponderado por área de terreno (estimado)",
+ "Each value of the region is built from its municipios: Σ a count or total, added up (exact, with its margin of error); ⊕ a rate whose parts are published, pooled (exact); ≈ any other rate, median or level, the average of its municipios weighted by residents, by land area for a share of land, or by what the figure is about, such as households or renters (an estimate: the average of municipio medians is not the region's median). The rest of Puerto Rico is built the same way from the other municipios.": "Cada valor de la región se construye a partir de sus municipios: Σ un conteo o total, sumado (exacto, con su margen de error); ⊕ una tasa cuyas partes se publican, agrupada (exacta); ≈ cualquier otra tasa, mediana o nivel, el promedio de sus municipios ponderado por residentes, por área de terreno si es un porcentaje de terreno, o por aquello que mide la cifra, como hogares o inquilinos (un estimado: el promedio de las medianas municipales no es la mediana de la región). El resto de Puerto Rico se construye igual con los demás municipios.",
  "Your region of {n} municipios": "Su región de {n} municipios",
  "municipios chosen in Build my region": "municipios escogidos en Armar mi región",
  "A region needs two or more municipio codes; showing San Juan.": "Una región necesita dos o más códigos de municipio; se muestra San Juan.",

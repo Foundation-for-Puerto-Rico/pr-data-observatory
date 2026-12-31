@@ -78,7 +78,7 @@ Outside standard: ISO 8601 for dates.
   the map offers and how a group of municipios gets its figure. **required**: standard 7.
 - **A group of municipios.** A count or a dollar total is the sum of its municipios. A share whose numerator and base are both published
   is the sum of the numerators over the sum of the bases. Any other rate, ratio, median or level is never averaged as if it were a count:
-  the Region tab shows the range of the municipios, and the regional profile shows their average weighted by residents, marked as an
+  the Region tab shows the range of the municipios, and the regional profile shows their average, weighted by what the figure is about (`docs/regions.md`), marked as an
   estimate (dictionary entry `methods.std_units`).
 - **Unit.** Every dictionary entry states its unit, and every variable's unit points to the one list of units, `dictionary_src/units.json`
   (35 units in English and Spanish; SI units for measures; the cuerda kept and defined). A count also names what it counts (people, jobs,
