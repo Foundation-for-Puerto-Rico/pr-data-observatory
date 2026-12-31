@@ -1,7 +1,8 @@
 /* Crops by agricultural region, a page of the Knowledge Area (crops-by-region.html; docs/agriculture.md).
    Reads data/ag_regions.json (ag_regions.py: the Census of Agriculture of 2018 and 2022, Puerto Rico and its eight agricultural regions) once the page is ready, and draws
      1 the change in cuerdas of each crop from 2018 to 2022, for Puerto Rico,
-     2 for each crop, when its table is opened, the eight regions in both censuses, by the measure chosen.
+     2 for the municipio chosen, the items with the most cuerdas in its region (never a figure of the municipio),
+     3 for each crop, when its table is opened, the eight regions in both censuses, by the measure chosen.
    The tables are in the page (make_page.py). A withheld or not available figure has no bar, and the line under the chart names it: it is never a zero. */
 (function (root) {
   'use strict';
@@ -34,7 +35,12 @@
     });
     return out;
   }
-  root.CropsPage = { figure, changes, measureOf, missing };
+  /** The items of region i with the most cuerdas in the newer census, the totals of census tables left out: { top: [{ key, name, from, to }], withheld: [names] }. */
+  function regionTop(d, i, n) {
+    const a = Math.min(...d.years), b = Math.max(...d.years), all = d.crops.filter(c => !c.total).map(c => ({ key: c.key, name: c.name, from: figure(d, c.key, 'cuerdas', a, i).v, to: figure(d, c.key, 'cuerdas', b, i) }));
+    return { top: all.filter(r => r.to.v > 0).map(r => Object.assign(r, { to: r.to.v })).sort((p, q) => q.to - p.to || p.name.localeCompare(q.name)).slice(0, n), withheld: all.filter(r => r.to.flag === 'D').map(r => r.name) };
+  }
+  root.CropsPage = { figure, changes, measureOf, missing, regionTop };
   if (!doc || !doc.querySelector('#crChange')) return;
 
   const $ = (s) => doc.querySelector(s), esc_ = (s) => root.Core.text.escape(s), num = (v) => root.Core.text.num(v, 0);
@@ -43,6 +49,8 @@
   const TITLE = { farms: '{crop}: farms by region, {a} and {b}', cuerdas: '{crop}: cuerdas by region, {a} and {b}', quantity: '{crop}: harvest by region, in {unit}, {a} and {b}', sales: '{crop}: sales by region, in dollars, {a} and {b}' };
   const ISLAND = { farms: 'Puerto Rico: {v} farms in {a} and {w} in {b}.', cuerdas: 'Puerto Rico: {v} cuerdas in {a} and {w} in {b}.', quantity: 'Puerto Rico: {v} {unit} in {a} and {w} in {b}.', sales: 'Puerto Rico: ${v} in {a} and ${w} in {b}.' };
   const WHY = { D: 'Withheld in {y}: {r}.', NA: 'Not available in {y}: {r}.', none: 'Not in the census of {y}.' };
+  // the hays in a region's chart: on a phone the census's names ("Dry hay from …") would all be cut to the same letters
+  const HAY = { hay_paragrass: 'Paragrass hay', hay_guinea: 'Guinea hay', hay_merker: 'Merker hay', hay_pangola: 'Pangola hay', hay_star: 'Star hay', hay_pajon: 'Pajón hay', hay_maralfalfa: 'Maralfalfa hay', hay_other: 'Other hay' };
   let D, choice = 'cuerdas';
 
   function overview() {
@@ -76,11 +84,34 @@
       csv: { name: `crops-${c.key.replace(/_/g, '-')}-${m}.csv`, from: ['ag_regions.json'], note: why || undefined }   // the regions without a figure, and why,
     });
   }
+  function region(code) {
+    const box = $('#crRegion'), i = D.regions.findIndex(r => r.municipios.includes(code)), g = D.regions[i], a = Math.min(...D.years), b = Math.max(...D.years);
+    if (!g) { box.innerHTML = ''; return; }
+    const m = g.municipio_names[g.municipios.indexOf(code)], { top, withheld } = regionTop(D, i + 1, 10), name = tr(g.name);
+    const why = withheld.length ? tr('Not in this chart, because the census withholds their {b} cuerdas in this region and their size is not known: {r}.', { b, r: withheld.map(x => tr(x)).join('; ') }) : '';
+    box.innerHTML = `<p class="pm-p">${esc_(tr("{m} is in {region}, with {others}. These figures are the whole region's, not the figures of {m}.", { m, region: name, others: new Intl.ListFormat(doc.documentElement.lang || 'en').format(g.municipio_names.filter(x => x !== m)) }))} ${esc_(tr("Select a crop's name to open its chart and table."))}</p><div class="card cr-card"><div class="cr-plot"></div></div>${why ? `<p class="cr-why">${esc_(why)}</p>` : ''}`;
+    root.Core.charts.rows(box.querySelector('.cr-plot'), {
+      title: tr('{region}: the crops and grasses with the most cuerdas in {b}, beside {a}', { region: name, a, b }), head: tr('Crop'),
+      labels: top.map(r => tr(HAY[r.key] || r.name)), series: [{ name: String(a), role: 'ref', values: top.map(r => r.from) }, { name: String(b), color: 'var(--ch-2)', values: top.map(r => r.to) }],
+      format: num, axis: num, blank: tr('no figure (withheld or not available)'), go: (k) => top[k].key, goHelp: tr('Press Enter to open its chart and table.'),
+      csv: { name: `crops-region-${i + 1}-cuerdas.csv`, from: ['ag_regions.json'], note: why || undefined },
+    });
+  }
+  function openCrop(key) {
+    const x = doc.getElementById('crop-' + key.replace(/_/g, '-')), s = x && x.querySelector('summary');
+    if (!x) return;
+    x.open = true; x.scrollIntoView({ block: 'start' }); s.focus({ preventScroll: true });
+  }
   const drawOpen = () => doc.querySelectorAll('.cr-crop[open] .cr-chart').forEach(crop);
 
   fetchJson('data/ag_regions.json').then((d) => {
     D = d; overview(); drawOpen();
     doc.querySelectorAll('.cr-crop').forEach(x => x.addEventListener('toggle', () => { if (x.open) crop(x.querySelector('.cr-chart')); }));
+    const m = $('#crMuni');
+    D.regions.flatMap(r => r.municipios.map((id, k) => [id, r.municipio_names[k]])).sort((p, q) => p[1].localeCompare(q[1], 'es')).forEach(([id, name]) => m.add(new Option(name, id)));
+    m.disabled = false; m.onchange = () => region(m.value);
+    if (m.value) region(m.value);   // the browser keeps a choice after "Back"
+    $('#crRegion').addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) openCrop(g.dataset.go); });
     const s = $('#crMeasure'); s.disabled = false;
     s.onchange = () => { choice = s.value; drawOpen(); };
   }, (e) => { $('#crChange').innerHTML = `<p class="pm-p">${esc_(tr('The data could not be loaded ({error}). Check your connection and reload.', { error: e.message }))}</p>`; });

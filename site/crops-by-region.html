@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/chat.css?v=6">
 <link rel="stylesheet" href="css/health_conditions.css?v=4">
 <link rel="stylesheet" href="css/charts.css?v=7">
-<link rel="stylesheet" href="css/crops.css?v=3">
+<link rel="stylesheet" href="css/crops.css?v=4">
 <link rel="stylesheet" href="css/ws.css?v=8">
 <script src="js/i18n.js?v=71" data-page="cropsbyregion"></script>
 </head>
@@ -56,7 +56,9 @@
 
   <section class="block" id="regions">
     <h2><span class="ms-icon" aria-hidden="true">map</span>1 · The eight agricultural regions</h2>
-    <p class="pm-p">The regions are those of the census. Each municipio is in one region. The list says which region a municipio is in; no figure on this page is for a municipio.</p>
+    <p class="pm-p">The regions are those of the census. Each municipio is in one region. The list says which region a municipio is in; no figure on this page is for a municipio. Choose a municipio to see what is grown in its region.</p>
+    <div class="pm-controls"><label>Municipio <select id="crMuni" disabled><option value="">Choose a municipio</option></select></label></div>
+    <div id="crRegion" aria-live="polite"></div>
     <div class="card pm-tablebox"><table class="pm-table hc-table cr-regions"><caption>The eight agricultural regions and their municipios</caption>
       <thead><tr><th scope="col">Region</th><th scope="col" class="num">Municipios</th><th scope="col">Which ones</th></tr></thead>
       <tbody><tr><th scope="row">Region 1 - Utuado</th><td class="num">4</td><td>Adjuntas, Ciales, Jayuya, Utuado</td></tr><tr><th scope="row">Region 2 - Arecibo</th><td class="num">12</td><td>Arecibo, Barceloneta, Camuy, Dorado, Florida, Hatillo, Manatí, Quebradillas, Toa Alta, Toa Baja, Vega Alta, Vega Baja</td></tr><tr><th scope="row">Region 3 - Mayagüez</th><td class="num">7</td><td>Aguada, Aguadilla, Añasco, Isabela, Mayagüez, Moca, Rincón</td></tr><tr><th scope="row">Region 4 - Ponce</th><td class="num">7</td><td>Coamo, Juana Díaz, Peñuelas, Ponce, Salinas, Santa Isabel, Villalba</td></tr><tr><th scope="row">Region 5 - Caguas</th><td class="num">29</td><td>Aguas Buenas, Arroyo, Bayamón, Caguas, Canóvanas, Carolina, Cataño, Cayey, Ceiba, Cidra, Culebra, Fajardo, Guayama, Guaynabo, Gurabo, Humacao, Juncos, Las Piedras, Loíza, Luquillo, Maunabo, Naguabo, Patillas, Río Grande, San Juan, San Lorenzo, Trujillo Alto, Vieques, Yabucoa</td></tr><tr><th scope="row">Region 6 - Naranjito</th><td class="num">7</td><td>Aibonito, Barranquitas, Comerío, Corozal, Morovis, Naranjito, Orocovis</td></tr><tr><th scope="row">Region 7 - Lares</th><td class="num">4</td><td>Lares, Las Marías, Maricao, San Sebastián</td></tr><tr><th scope="row">Region 8 - San Germán</th><td class="num">8</td><td>Cabo Rojo, Guánica, Guayanilla, Hormigueros, Lajas, Sabana Grande, San Germán, Yauco</td></tr></tbody></table></div>
@@ -97,7 +99,7 @@
 <script src="js/common.js?v=27"></script>
 <script src="js/core/text.js?v=2"></script>
 <script src="js/core/charts.js?v=6"></script>
-<script src="js/crops_page.js?v=1"></script>
+<script src="js/crops_page.js?v=2"></script>
 <script src="js/chatboot.js?v=138"></script>
 </body>
 </html>
