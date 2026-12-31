@@ -10416,7 +10416,9 @@
     "padus",
     "drna_anp",
     "fema_nfhl",
-    "usgs_water"
+    "usgs_water",
+    "usfs_trails",
+    "commons_photos"
    ],
    "licence_class": "unstated",
    "cadence": "as-needed",
@@ -10437,6 +10439,38 @@
      }
     }
    ]
+  },
+  {
+   "id": "outdoor_trails",
+   "file": "outdoor_trails.geojson",
+   "title": {
+    "en": "Hiking trails: the Forest Service's trails of El Yunque and OpenStreetMap's hiking routes and named paths, lines",
+    "es": "Veredas: las veredas del Servicio Forestal en El Yunque y las rutas de senderismo y caminos con nombre de OpenStreetMap, líneas"
+   },
+   "domains": [
+    "economy.visitor-economy",
+    "environment"
+   ],
+   "geography": {
+    "level": "line",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "usfs_trails",
+    "osm",
+    "census_tiger",
+    "commons_photos"
+   ],
+   "licence_class": "open-with-conditions",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "271 trails in 57 municipios on 2026-12-31: 15 of the Forest Service (17.5 miles) and 256 of OpenStreetMap (58 routes and 198 named paths, 544.6 km as mapped). s is the source (1 Forest Service, 2 OpenStreetMap). The municipio is the one that holds the middle of the line. docs/outdoor-spots.md."
   }
  ]
 }

@@ -65,10 +65,47 @@ A match shows that another source has a feature close by, not that it is the sam
 
 Until a person at FPR decides, the pull request stays a draft and nothing is merged.
 
+## Trails as lines (added 2026-12-31)
+
+`outdoor_trails.py` builds a second file, `outdoor_trails.geojson`, from two open sources. It is its own map layer, "Hiking trails: Forest Service and OpenStreetMap", off by default.
+
+| Source | What is read | License | Count on 2026-12-31 |
+|---|---|---|---|
+| USDA Forest Service, National Forest System Trails | The trail lines inside Puerto Rico's box: the trails of El Yunque, with the agency's number, name, miles, trail class, surface and typical grade | A work of the U.S. government; the layer's metadata states access constraints of "None" | 15 trails, 17.5 miles |
+| OpenStreetMap, through the Overpass API | Relations tagged `route=hiking` or `route=foot`, and ways tagged `highway=path` that carry a name | ODbL 1.0 | 58 routes and 198 named paths, 544.6 km as mapped |
+
+Rules of the build:
+
+- One Forest Service feature per trail number; the pieces of one trail are joined and their miles added. A stub with no length is left out (1 on 2026-12-31).
+- From OpenStreetMap, nothing tagged `access=private` or `access=no`, no way with the tags of the Census TIGER road import, no path named as a street, no path under 100 meters, and no named path that a route already holds.
+- An OpenStreetMap line with 80 percent of its points within 60 meters of a Forest Service trail is the same trail. It is not drawn twice: the Forest Service trail keeps the OpenStreetMap id as a cross-check (7 of the 15 trails).
+- The Forest Service's length is the agency's figure. An OpenStreetMap length is worked out from the line, so a trail mapped in part reads shorter than it is.
+- Each outdoor spot names the nearest of these lines within 300 meters of its pin (30 of 101 spots). A spot with no line that close names none.
+
+A line does not show that a trail is open, maintained, legal to enter or safe. El Yunque closes trails after storms and landslides. The OpenStreetMap lines include town walking routes and mountain bike trails, because mappers tag them the same way, and they can cross private land that no mapper marked.
+
+**AllTrails was not used.** Its terms of service (updated December 17, 2025, https://www.alltrails.com/terms) forbid copying its content and reading the site with automated tools, so nothing was taken from it.
+
+## Photos (added 2026-12-31)
+
+7 spots and 3 Forest Service trails show a photo in their pop-up. The list is `outdoor_src/photos.json`, kept by hand. A photo is in it only when all three hold:
+
+1. It is a file of Wikimedia Commons under CC BY 4.0, CC BY-SA 4.0 or CC0, or in the public domain. These are the licenses the register of licenses holds (`dictionary_src/licences.json`).
+2. The file's own title or description names the place. The register keeps those words (`names`).
+3. A reviewer looked at the picture and it shows what its description says (`shows`, `seen`).
+
+A photo is never attached because it was taken close by. The search of 2026-12-31 looked on Wikimedia Commons by coordinates (within 800 meters of each pin) and by name, and the candidates were looked at one by one. Examples of what the review turned away: a photo of "Playa Escondida" in Manatí offered for the Playa Escondida of Fajardo; photos of plants, birds and road signs taken near a pin; a photo titled "La Mina Falls" whose picture does not match that waterfall; a photo whose stated license looked doubtful; and two photos of La Coca Falls in which the visitors can be recognized.
+
+Left out by rule, not by the review: photos under CC BY or CC BY-SA 2.0 and 3.0 (the register of licenses has no record of those versions), which would add at least Cueva Ventana, Playa Colorá and El Mangó.
+
+**Google Maps photos are not copied.** Google's terms for Google Maps (last modified January 27, 2026, https://maps.google.com/help/terms_maps/) say a user may not "copy the content", "mass download or create bulk feeds of the content", or use Google Maps "to create or augment any other mapping-related dataset". The pop-up of a spot has a link that opens the point on Google Maps instead, and says that those photos are other people's and are not checked by the Observatory.
+
+The pop-up names the photographer and the license under each photo and links both the license and the photo's page. The picture loads from Wikimedia's servers when the pop-up opens; the Observatory keeps no copy. `outdoor_spots.py` and `outdoor_trails.py` stop when the list names a place that is not in the file, a license outside the four above, a file that is not on Wikimedia Commons, or a photo without its credit.
+
 ## What would be better
 
-An official list of trails with a public manager and a stated status: the trails of El Yunque National Forest (USDA Forest Service) and of the Commonwealth forests (DRNA). The wanted-data row `outdoor_spots` names this gap.
+An official file of the trails of the Commonwealth forests (DRNA): they are in the trails layer only where a volunteer mapped them in OpenStreetMap. A source that says whether a trail or a spot is open today. The wanted-data row `outdoor_spots` names this gap.
 
 ## Rebuild
 
-`python outdoor_spots.py --refresh` reads the three sources again; `python outdoor_spots.py --check` compares the published file with the cache. No rebuild is scheduled (`refresh/sources.json`, static). From some networks hikepr.com does not pass certificate checks; the build stops there and does not skip them.
+`python outdoor_trails.py --refresh` reads the Forest Service and OpenStreetMap again; run it first, because `outdoor_spots.py` reads its file to name the nearest trail. `python outdoor_spots.py --refresh` reads hikepr.com, OpenStreetMap and GNIS again. `--check` on either compares the published file with the cache. No rebuild is scheduled (`refresh/sources.json`, static). From some networks hikepr.com does not pass certificate checks; the build stops there and does not skip them.

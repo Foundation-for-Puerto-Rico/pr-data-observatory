@@ -54,10 +54,15 @@ QUERY = ("[out:json][timeout:120];(" + "".join(f"nwr{sel}{BOX};" for sel in (
 FLOOR = 50      # fewer spots than this means the site changed: stop
 OSM_M = 300     # a feature of OpenStreetMap farther than this is not taken as the same place
 GNIS_M = 500    # GNIS places a feature by one point, often from an older map
+TRAIL_M = 300   # a trail of outdoor_trails.geojson farther than this from the pin is not named
 KINDS = [("waterfall", {"waterfall"}), ("swimming_hole", {"swimming hole", "swimming", "infinity pool", "hot springs"}), ("cave", {"cave"}),
          ("petroglyphs", {"petroglyphs"}), ("coast", {"coastal", "beach", "tide pool", "ocean"})]
 LEVELS = {"easy", "moderate", "challenging", "unrated"}   # unrated: the site shows "Not yet scouted", a pin with no trip report
 GNIS_NATURAL = {"Falls", "Summit", "Spring", "Lake", "Cliff", "Beach", "Cape", "Island", "Arch", "Pillar", "Rapids"}   # classes one point can stand for; a valley or a stream cannot
+PHOTOS = ROOT / "outdoor_src" / "photos.json"   # the photos a person matched to a place, one by one (docs/outdoor-spots.md)
+PHOTO_LICENCES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": None}   # the licenses of the register of licenses, and no conditions
+PHOTO_NONE = {}   # a place with no matched photo has no photo fields at all
 WARNING = "Rivers rise fast after rain. Stay out of the water when it turns brown or starts rising, even if the sky above you is clear."   # hikepr.com's words
 
 
@@ -136,6 +141,27 @@ def gnis_of(blob):
     return sorted(out, key=lambda x: x["id"])
 
 
+def photos(prefix, ids):
+    """{id: the photo fields} of the register for the keys that start with prefix. Stops on a photo of no known place, of a license the register of licenses
+    does not hold, or kept anywhere but Wikimedia Commons: a photo is never attached by closeness alone, and never without its credit."""
+    reg = json.loads(PHOTOS.read_text(encoding="utf-8"))["photos"] if PHOTOS.exists() else {}
+    out = {}
+    for key, r in reg.items():
+        if not key.startswith(prefix):
+            continue
+        i = key[len(prefix):]
+        if i not in ids:
+            raise SystemExit(f"outdoor photos: {key} is not a place of the file")
+        if r["licence"] not in PHOTO_LICENCES:
+            raise SystemExit(f"outdoor photos: {key} has a license the register does not hold, {r['licence']!r}")
+        if not r["page"].startswith("https://commons.wikimedia.org/wiki/File:") or not r["thumb"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) or "?" in r["thumb"]:
+            raise SystemExit(f"outdoor photos: {key} is not a file of Wikimedia Commons")
+        if not (r.get("by") and r.get("names") and r.get("seen")):
+            raise SystemExit(f"outdoor photos: {key} lacks its credit, the name its own text gives, or the day a person looked at it")
+        out[i] = {"photo": r["thumb"], "photo_page": r["page"], "photo_by": r["by"], "photo_lic": r["licence"], "photo_lic_url": PHOTO_LICENCES[r["licence"]], "photo_w": r["w"], "photo_h": r["h"]}
+    return out
+
+
 def kind_of(tags):
     return next((k for k, words in KINDS if words & set(tags)), "other")
 
@@ -162,6 +188,10 @@ def assemble(src):
     ftree = STRtree([g for _, g in flood])
     gauges = [{"usgs": f["properties"]["usgs"], "station": f["properties"]["station"], "lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1]}
               for f in json.loads((OUT / "river_gauges.geojson").read_text(encoding="utf-8"))["features"]]
+    tfile = OUT / "outdoor_trails.geojson"   # outdoor_trails.py: the Forest Service's trails and OpenStreetMap's hiking routes and named paths
+    trails = [(f["properties"], shape(f["geometry"])) for f in json.loads(tfile.read_text(encoding="utf-8"))["features"]] if tfile.exists() else []
+    ttree = STRtree([g for _, g in trails]) if trails else None
+    pics = photos("spot:", {str(s["id"]) for s in spots})
     feats, off, seen = [], 0, set()
     for s in sorted(spots, key=lambda x: x["id"]):
         if s["id"] in seen:
@@ -183,20 +213,25 @@ def assemble(src):
         o, om = nearest(xy, src["osm"], OSM_M)
         n, nm = nearest(xy, src["gnis"], GNIS_M)
         tags = [" ".join(t.split()) for t in s["t"]]
+        tr = trails[int(ttree.nearest(pt))] if trails else None
+        tm = meters(xy, tr[1].interpolate(tr[1].project(pt)).coords[0]) if tr else None
+        tr = tr[0] if tr and tm <= TRAIL_M else None
         feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 5), round(lat, 5)]},
-                      "properties": {"id": str(s["id"]), "name": " ".join(s["n"].split()), "area": " ".join(s["a"].split()), "municipio": hit[0], "geoid": geoid[hit[0]],
+                      "properties": {"id": str(s["id"]), "lon": round(lon, 5), "lat": round(lat, 5), "name": " ".join(s["n"].split()), "area": " ".join(s["a"].split()), "municipio": hit[0], "geoid": geoid[hit[0]],
                                      "kind": kind_of(tags), "level": s["lv"], "tags": tags, "water_pin": bool(s.get("al")),
                                      "prot": areas[0][0]["Unit_Nm"] if areas else None, "prot_access": areas[0][0].get("Pub_Access") if areas else None,
                                      "flood_zone": zones[0]["FLD_ZONE"] if zones else None,
                                      "gauge": g["usgs"] if g else None, "gauge_name": g["station"] if g else None, "gauge_km": round(gm / 1000, 1) if g else None,
                                      "osm": o["id"] if o else None, "osm_name": o["name"] if o else None, "osm_kind": o["kind"] if o else None, "osm_m": round(om) if o else None,
-                                     "gnis": n["id"] if n else None, "gnis_name": n["name"] if n else None, "gnis_class": n["class"] if n else None, "gnis_m": round(nm) if n else None}})
+                                     "gnis": n["id"] if n else None, "gnis_name": n["name"] if n else None, "gnis_class": n["class"] if n else None, "gnis_m": round(nm) if n else None,
+                                     "trail": tr["name"] if tr else None, "trail_src": tr["s"] if tr else None, "trail_km": tr["km"] if tr else None, "trail_m": round(tm) if tr else None,
+                                     **pics.get(str(s["id"]), PHOTO_NONE)}})
     P = [f["properties"] for f in feats]
     count = lambda key: {k: sum(1 for p in P if p[key] == k) for k in sorted({p[key] for p in P})}
     notes = {"spots": len(P), "municipios": len({p["geoid"] for p in P}), "read": src["read"], "spots_url": src["spots_url"], "kinds": count("kind"), "levels": count("level"),
              "water_pin": sum(1 for p in P if p["water_pin"]), "in_protected": sum(1 for p in P if p["prot"]), "in_flood_zone": sum(1 for p in P if p["flood_zone"]),
              "osm_matched": sum(1 for p in P if p["osm"]), "osm_within_m": OSM_M, "osm_features": len(src["osm"]), "osm_base": src["osm_base"],
-             "gnis_matched": sum(1 for p in P if p["gnis"]), "gnis_within_m": GNIS_M, "off_the_outlines": off, "warning": WARNING,
+             "gnis_matched": sum(1 for p in P if p["gnis"]), "gnis_within_m": GNIS_M, "trail_matched": sum(1 for p in P if p["trail"]), "trail_within_m": TRAIL_M, "photos": sum(1 for p in P if p.get("photo")), "off_the_outlines": off, "warning": WARNING,
              "source": "outdoor_spots.py: the list of hikepr.com, cross-checked with OpenStreetMap and USGS GNIS and placed on the observatory's own layers"}
     return {"type": "FeatureCollection", "vintage": src["read"], "as_of": src["read"], "notes": notes, "features": feats}
 

@@ -3820,6 +3820,14 @@
   {
    "id": "usgs_gnis",
    "why": "A cross-check read once on 2026-12-31 with the outdoor spots."
+  },
+  {
+   "id": "usfs_trails",
+   "why": "Read once on 2026-12-31 with the outdoor spots; the Forest Service updates the layer irregularly."
+  },
+  {
+   "id": "commons_photos",
+   "why": "Photos matched by hand on 2026-12-31 (outdoor_src/photos.json); nothing is rebuilt on a schedule."
   }
  ]
 }

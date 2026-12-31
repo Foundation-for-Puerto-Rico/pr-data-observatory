@@ -322,7 +322,8 @@ class PublishedCatalog(unittest.TestCase):
         # On 2026-12-21 the index reached 62.3 KB compressed with the four sargassum entries (docs/sargassum.md), so its compressed budget is 64 KB.
         # On 2026-12-22 the index reached 371 KB raw (62.6 KB compressed) with the Economic Census payroll and subsector entries, so its raw budget is 384 KB.
         # On 2026-12-31 the index reached 64.2 KB compressed with the outdoor spots entry (docs/outdoor-spots.md), so its compressed budget is 66 KB.
-        for name, raw_kb, gz_kb in (("catalog_index.json", 384, 66), ("catalog_es.json", 176, 46)):
+        # On 2026-12-31 the Spanish words reached 176.2 KB raw with the hiking trails entry and its two sources (docs/outdoor-spots.md), so their raw budget is 180 KB.
+        for name, raw_kb, gz_kb in (("catalog_index.json", 384, 66), ("catalog_es.json", 180, 46)):
             raw = (DATA / name).read_bytes()
             self.assertLessEqual(len(raw), raw_kb * 1024, name)
             self.assertLessEqual(len(gzip.compress(raw, 6)), gz_kb * 1024, name)

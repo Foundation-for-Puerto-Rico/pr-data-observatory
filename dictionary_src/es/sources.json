@@ -2034,5 +2034,29 @@
    "used_for": "a818347d",
    "terms_note": "1f2e925f"
   }
+ },
+ "usfs_trails": {
+  "access": "Un servicio de mapas de ArcGIS, sin clave. outdoor_trails.py pide las líneas de veredas dentro del recuadro de Puerto Rico: 15 veredas del Bosque Nacional El Yunque el 2026-12-31, cada una con un número, un nombre, un largo en millas, una clase de vereda, una superficie y una pendiente típica.",
+  "cadence": "Irregular, según los metadatos del Servicio Forestal (publicados el 14 de mayo de 2025). Se leyó una vez, el 31 de diciembre de 2026.",
+  "used_for": "La capa Veredas del mapa (outdoor_trails.geojson): las veredas que la agencia administra en El Yunque, y la vereda más cercana que se nombra en la ventana de un lugar al aire libre.",
+  "terms_note": "La capa dice dónde está una vereda y cómo está construida, no si está abierta hoy: el bosque cierra veredas después de tormentas y derrumbes. Todas las veredas de El Yunque figuran como 'no accesibles' en el campo de accesibilidad.",
+  "_en": {
+   "access": "39c87679",
+   "cadence": "da4f8c30",
+   "used_for": "595fa411",
+   "terms_note": "e8eae8dd"
+  }
+ },
+ "commons_photos": {
+  "access": "La API pública de Wikimedia Commons, sin clave. Los archivos se buscaron por nombre de lugar y por coordenadas el 2026-12-31. Una persona miró cada candidato; se conservaron 10 fotos (outdoor_src/photos.json). La ventana carga la copia de 500 píxeles del propio Wikimedia: el Observatorio no guarda copia de ninguna imagen.",
+  "cadence": "Se leyó una vez, el 31 de diciembre de 2026.",
+  "used_for": "La foto en la ventana de 7 lugares al aire libre y 3 veredas del Servicio Forestal.",
+  "terms_note": "Una foto se muestra solo cuando su propia descripción o título nombra el lugar y una persona la revisó: nunca porque se tomó cerca. Se dejaron fuera las fotos bajo versiones anteriores de las licencias Creative Commons (2.0 y 3.0) y las fotos que muestran personas que se pueden reconocer. Una foto muestra un lugar en otro día, no cómo está hoy.",
+  "_en": {
+   "access": "3752eaf4",
+   "cadence": "dee4f79c",
+   "used_for": "1eb634a3",
+   "terms_note": "8430384e"
+  }
  }
 }
