@@ -11,7 +11,7 @@ The project lead approved these four datasets on 2026-10-18. They come from offi
 |---|---|---|---|---|---|
 | Historic places (points and counts) | NPS, National Register of Historic Places, public locations map service, layers 0 and 1 | Public domain: a US Government work; the service's license field says "For general public distribution" (decided by FPR on 2026-10-18) | edits up to 2026-08-07; newest listing 2026-01 | 342 listings counted, in 74 municipios; 277 points for 269 listings drawn; 73 counted only | unit `community` on a runner; monthly count check |
 | City halls (points) | OpenStreetMap, `amenity=townhall`, through Overpass | ODbL 1.0, credit © OpenStreetMap contributors | OSM data of 2026-10-18 | 65 features: 63 city halls in 62 municipios, 2 annexes | by hand: `--refresh townhall` (runners cannot reach Overpass); guide to map the 16 missing: `docs/osm-city-halls.md` |
-| Treatment facilities (counts only) | SAMHSA, 2025 National Directories (N-SUMHSS 2024), Excel | Public domain (SAMHSA's Public Domain Notice; not for resale) | survey of 2024, released 2026-03-06 | 87 facilities: 28 substance use only, 17 mental health only, 42 both | unit `community`; the check reads the newest year on the National Directories page |
+| Treatment facilities (counts only) | SAMHSA, 2025 National Directories (N-SUMHSS 2024), Excel | Public domain (SAMHSA's Public Domain Notice; not for resale) | survey of 2024, released 2026-03-06 | 87 facilities: 28 substance use only, 17 mental health only, 42 both | unit `community_samhsa`, by hand; a reminder each quarter |
 | Water systems outside PRASA (counts only) | EPA ECHO, Safe Drinking Water Act (the same download as `water_systems`) | US federal data (public domain) | ECHO of 2026-10-14 | 207 systems serving 100,743 people, in 47 municipios | unit `infrastructure` |
 
 ## Rules
@@ -55,11 +55,12 @@ The project lead approved these four datasets on 2026-10-18. They come from offi
 
 | Unit | Command | Where | Review |
 |---|---|---|---|
-| `community` | `python community_assets.py --refresh nps,samhsa` | a runner (`rebuild.yml`) | automatic |
+| `community` | `python community_assets.py --refresh nps` (the treatment facilities and city halls stay as published) | a runner (`rebuild.yml`) | automatic |
+| `community_samhsa` | `python community_assets.py --refresh samhsa` | by hand | a person |
 | `osm` (city halls) | `python community_assets.py --refresh townhall` | by hand | a person |
 | `infrastructure` (non-PRASA) | `python infrastructure_series.py --refresh` | a runner | automatic |
 
-Freshness checks (`refresh/sources.json`): `nps_nrhp` counts Puerto Rico's points and polygons every 30 days (the layers have no edit date); `samhsa_nsumhss` reads the newest directory year every 14 days, daily in February to April. `python community_assets.py --check` rebuilds from the cache with no network.
+Freshness checks (`refresh/sources.json`): `nps_nrhp` counts Puerto Rico's points and polygons every 30 days (the layers have no edit date); `samhsa_nsumhss` is a reminder each quarter for a person to open SAMHSA's National Directories page, because the site has refused programs since 2026-11-24 (HTTP 403). If it also refuses `--refresh samhsa`, the build first needs a way to read the two Excel files downloaded by hand. `python community_assets.py --check` rebuilds from the cache with no network.
 
 ## Weight
 

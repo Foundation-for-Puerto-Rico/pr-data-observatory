@@ -181,6 +181,30 @@ class Probes(unittest.TestCase):
         import heat
         self.assertEqual([heat.summers(date(2026, 9, 30)), heat.summers(date(2026, 10, 1))], [[2023, 2024, 2025], [2024, 2025, 2026]])
 
+    def test_a_missing_intermediate_certificate_is_added_and_the_check_stays_on(self):
+        # datos.estadisticas.pr does not send its intermediate certificate: refresh/ca/ holds it and only that request uses it
+        import ssl
+        seen = {}
+
+        class H(FakeHttp):
+            def request(self, method, url, contact=False, **kw):
+                seen[url] = kw.get("verify", "default")
+                return super().request(method, url, contact, **kw)
+        h = H({"https://j": FakeResp(200, js={"v": 1})})
+        old = F.OUT
+        with tempfile.TemporaryDirectory() as t:
+            F.OUT = Path(t)
+            try:
+                p = {"kind": "json", "urls": ["https://j"], "paths": ["v"]}
+                F.probe({"probe": p}, h, self.T)
+                self.assertEqual(seen["https://j"], "default")
+                F.probe({"probe": {**p, "ca": BY["iepr_publicos"]["probe"]["ca"]}}, h, self.T)
+                names = [dict(x[0] for x in c["subject"]).get("commonName") for c in ssl.create_default_context(cafile=seen["https://j"]).get_ca_certs()]
+            finally:
+                F.OUT = old
+        self.assertIn("RapidSSL TLS RSA CA G1", names)
+        self.assertIn("DigiCert Global Root G2", names, "the usual list is there too")
+
     def test_walk_get_asks_for_a_byte_and_never_uses_head(self):
         # EPA's Envirofacts downloads answer HEAD with 500 and a missing year with 404 (conditions.py, TRI)
         h = FakeHttp({"https://t/2024.csv": FakeResp(206), "https://t/2025.csv": FakeResp(404)})

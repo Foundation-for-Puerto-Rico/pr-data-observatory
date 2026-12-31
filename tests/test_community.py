@@ -77,6 +77,16 @@ class Kept(unittest.TestCase):
         self.assertEqual(set(ca.KEEP["samhsa"]), {"dir", "key", "city", "state", "care"}, "a treatment facility keeps no name, address, telephone or point")
         self.assertNotIn("Address", ca.KEEP["nps"])
 
+    def test_the_published_treatment_facilities_are_read_back_whole(self):
+        # a clean runner keeps them as published, because SAMHSA's site refuses programs
+        d = json.loads((DATA / "community_series.json").read_text(encoding="utf-8"))
+        p = ca.samhsa_published()
+        ids = d["geo"]["ids"]
+        for v in d["vars"]:
+            if v["key"].startswith("bh_"):
+                self.assertEqual([p["counts"][v["key"]][g] for g in ids[:-1]] + [p["island"][v["key"]]], v["years"][str(p["survey_year"])], v["key"])
+        self.assertEqual(p["island"]["bh_all"], p["notes"]["facilities"])
+
     def test_the_caches_hold_only_the_kept_columns(self):
         extra = {"nps": {"layer", "lon", "lat"}, "townhall": {"osm", "lon", "lat"}, "samhsa": set()}
         found = False
