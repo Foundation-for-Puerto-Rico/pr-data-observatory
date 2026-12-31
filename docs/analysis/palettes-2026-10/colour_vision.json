@@ -202,75 +202,47 @@
   },
   "ramp gray": {
    "normal": {
-    "min": 1.5,
+    "min": 7.5,
     "pair": [
      "lightest and the map background",
-     "#E6E6E6",
+     "#CCCCCC",
      "#EDEDED"
     ],
-    "below_weak": [
-     [
-      "lightest and the map background",
-      "#E6E6E6",
-      "#EDEDED",
-      1.5
-     ]
-    ],
-    "below_clear": 3,
+    "below_weak": [],
+    "below_clear": 1,
     "pairs": 6
    },
    "protan": {
-    "min": 1.5,
+    "min": 7.5,
     "pair": [
      "lightest and the map background",
-     "#E6E6E6",
+     "#CCCCCC",
      "#EDEDED"
     ],
-    "below_weak": [
-     [
-      "lightest and the map background",
-      "#E6E6E6",
-      "#EDEDED",
-      1.5
-     ]
-    ],
-    "below_clear": 3,
+    "below_weak": [],
+    "below_clear": 1,
     "pairs": 6
    },
    "deutan": {
-    "min": 1.5,
+    "min": 7.5,
     "pair": [
      "lightest and the map background",
-     "#E6E6E6",
+     "#CCCCCC",
      "#EDEDED"
     ],
-    "below_weak": [
-     [
-      "lightest and the map background",
-      "#E6E6E6",
-      "#EDEDED",
-      1.5
-     ]
-    ],
-    "below_clear": 3,
+    "below_weak": [],
+    "below_clear": 1,
     "pairs": 6
    },
    "tritan": {
-    "min": 1.5,
+    "min": 7.5,
     "pair": [
      "lightest and the map background",
-     "#E6E6E6",
+     "#CCCCCC",
      "#EDEDED"
     ],
-    "below_weak": [
-     [
-      "lightest and the map background",
-      "#E6E6E6",
-      "#EDEDED",
-      1.5
-     ]
-    ],
-    "below_clear": 3,
+    "below_weak": [],
+    "below_clear": 1,
     "pairs": 6
    }
   },
@@ -718,63 +690,44 @@
   },
   "bivariate grid": {
    "normal": {
-    "min": 10.9,
+    "min": 15.2,
     "pair": [
-     "cell [0][1] and [0][2]",
-     "#ace4e4",
-     "#5ac8c8"
+     "cell [2][0] and [2][1]",
+     "#4685f7",
+     "#426991"
     ],
     "below_weak": [],
     "below_clear": 0,
     "pairs": 14
    },
    "protan": {
-    "min": 3.5,
+    "min": 14.3,
     "pair": [
-     "cell [1][0] and [1][1]",
-     "#dfb0d6",
-     "#a5add3"
+     "cell [1][2] and [2][2]",
+     "#866b2b",
+     "#3e4e2c"
     ],
-    "below_weak": [
-     [
-      "cell [0][0] and [0][1]",
-      "#e8e8e8",
-      "#ace4e4",
-      3.5
-     ],
-     [
-      "cell [1][0] and [1][1]",
-      "#dfb0d6",
-      "#a5add3",
-      3.5
-     ],
-     [
-      "cell [2][0] and [2][1]",
-      "#be64ac",
-      "#8c62aa",
-      4.6
-     ]
-    ],
-    "below_clear": 5,
+    "below_weak": [],
+    "below_clear": 0,
     "pairs": 14
    },
    "deutan": {
-    "min": 7.7,
+    "min": 13.9,
     "pair": [
-     "cell [0][0] and [0][1]",
-     "#e8e8e8",
-     "#ace4e4"
+     "cell [0][1] and [0][2]",
+     "#dbb889",
+     "#cf8829"
     ],
     "below_weak": [],
-    "below_clear": 4,
+    "below_clear": 0,
     "pairs": 14
    },
    "tritan": {
-    "min": 11.5,
+    "min": 14.5,
     "pair": [
      "cell [0][1] and [0][2]",
-     "#ace4e4",
-     "#5ac8c8"
+     "#dbb889",
+     "#cf8829"
     ],
     "below_weak": [],
     "below_clear": 0,
@@ -794,21 +747,14 @@
     "pairs": 10
    },
    "protan": {
-    "min": 3.4,
+    "min": 14.6,
     "pair": [
-     "1 and 4",
-     "#B82415",
-     "#47560F"
+     "2 and 4",
+     "#205D7B",
+     "#8B6BBE"
     ],
-    "below_weak": [
-     [
-      "1 and 4",
-      "#B82415",
-      "#47560F",
-      3.4
-     ]
-    ],
-    "below_clear": 1,
+    "below_weak": [],
+    "below_clear": 0,
     "pairs": 10
    },
    "deutan": {
@@ -823,11 +769,11 @@
     "pairs": 10
    },
    "tritan": {
-    "min": 12.1,
+    "min": 15.1,
     "pair": [
-     "4 and 5",
-     "#47560F",
-     "#2A2E2E"
+     "1 and 3",
+     "#B82415",
+     "#B56D00"
     ],
     "below_weak": [],
     "below_clear": 0,

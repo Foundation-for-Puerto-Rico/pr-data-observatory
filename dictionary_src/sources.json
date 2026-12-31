@@ -1863,7 +1863,7 @@
   "credit": "Source: NOAA National Hurricane Center, SLOSH Maximum of MEOWs storm surge maps for Puerto Rico (2018)",
   "access": "One public ZIP file, no key: https://www.nhc.noaa.gov/gis/hazardmaps/PR_SLOSH_MOM_Inundation.zip (7.3 MB, dated 30 November 2018). It holds five GeoTIFFs, one per hurricane category, of about 10 m cells in NAD83, each cell coded by the depth of water above ground in 1 ft bands (1 = under 1 ft, 2 = 1 to 2 ft, and so on). exposure.py downloads it once, reads the cell under each 2020 Census block's internal point with the project's own GeoTIFF reader (raster.py), and keeps only the counts of residents and housing units of each area, not the maps.",
   "cadence": "NHC published the Puerto Rico maps in November 2018 (the files inside are dated November 2017) and has not replaced them since; the mainland maps were updated later (version 4). The freshness check watches the ZIP file's date and size. A new file is used only when FPR rebuilds the exposure series with the refresh option.",
-  "used_for": "The residents and housing units in the area that NOAA's storm surge maps show flooded by a category 1 to 5 hurricane, at any depth and under 3 ft of water or more, by municipio, barrio and census tract (exposure_municipio.json, exposure_barrio.json, exposure_tract.json; families surge_cat1 to surge_cat5 and surge_deep_cat1 to surge_deep_cat5).",
+  "used_for": "The residents and housing units in the area that NOAA's storm surge maps show flooded by a category 1 to 5 hurricane, at any depth and under 3 ft of water or more, by municipio, barrio and census tract (exposure_municipio.json, exposure_barrio.json, exposure_tract.json; families surge_cat1 to surge_cat5 and surge_deep_cat1 to surge_deep_cat5). Also the map of the Simulations page (surge_surface.py: surge_surface.png and surge_surface.json).",
   "terms_note": "NHC says information on government servers may be used freely and is in the public domain, and that it must not be modified and then presented as official government material. The map metadata say the data show the scale of potential flooding, not the exact location, for general awareness of the storm surge hazard at a city or community level, not for a parcel or grid cell; they do not account for erosion, subsidence or future construction, and the risk may extend beyond the SLOSH model's grids. They are a planning reference and storm surge awareness tool, not for navigation, permitting, legal or regulatory purposes. Each map is the Maximum of MEOWs (MOM): for each category, the highest water among many hypothetical storms of different tracks, speeds and sizes, at high tide, so it is a near worst case, not one storm. The maps are not evacuation zones; those are set by Puerto Rico's emergency management bureau.",
   "verified": {
    "date": "2026-11-17",
@@ -4520,17 +4520,17 @@
   "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/",
   "more_links": [
    {
-    "label": "The whole volume as text (the build reads Table 88 and Tables 44 to 78 from it)",
+    "label": "The whole volume as text (the build reads Table 88 and Tables 44 to 81 from it)",
     "url": "https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt"
    }
   ],
   "licence": "US federal government work, public domain (17 U.S.C. 105); the publication states no license",
   "licence_class": "open",
   "licence_url": "https://www.law.cornell.edu/uscode/text/17/105",
-  "credit": "Source: USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico Island and Regional Data, Table 88",
-  "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios; and the first block of Tables 44 to 78, one crop each, for Puerto Rico and the eight agricultural regions.",
+  "credit": "Source: USDA National Agricultural Statistics Service, 2022 Census of Agriculture, Puerto Rico Island and Regional Data, Tables 44 to 81 (crops by agricultural region) and Table 88 (farms by municipio)",
+  "access": "The text edition of the volume (3 MB, no key). The build reads Table 88, Municipio Summary Highlights: 61 rows for Puerto Rico and the 78 municipios; the first block of Tables 44 to 78, one crop each; and Tables 62 and 79 to 81, several items each. Tables 44 to 81 give Puerto Rico and the eight agricultural regions.",
   "cadence": "The census is taken every five years; the 2022 volume was issued in July 2024. The observatory keeps the 2022 figures until the next census is published.",
-  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json). Farms, cuerdas and harvest of 34 crops for Puerto Rico and its eight agricultural regions, 2018 and 2022 (ag_regions.json).",
+  "used_for": "Farms, land in farms, sales, farms by product sold and principal operators in each municipio (agriculture_series.json). Farms, cuerdas and harvest of 34 crops, and of vegetables, nursery crops and grasses, for Puerto Rico and its eight agricultural regions, 2018 and 2022 (ag_regions.json).",
   "terms_note": "USDA withholds a figure, marked (D), when publishing it could identify a single farm. Crop acreage and production are published by agricultural region, not by municipio; the observatory keeps them by region (ag_regions.json) and never divides them among municipios.",
   "verified": {
    "date": "2026-11-25",
@@ -6383,7 +6383,7 @@
   "credit": "Source: Bureau of Transportation Statistics, National Transit Map, stops downloaded from agency feeds on 23 September 2026.",
   "access": "The National Transit Map stops layer, an ArcGIS feature service (no key), asked for the stops in Puerto Rico's box, 2,000 at a time. ntm_stops.py keeps nine fields (operator id, feed id, stop id, name, point, kind, wheelchair boarding, download date) and publishes only the stops of the municipal operators with no feed in the observatory.",
   "cadence": "BTS reloads the agencies' feeds a few times a year (the stops were downloaded on 2026-09-23). The freshness check reads the newest download date every 90 days (refresh unit ntm_stops).",
-  "used_for": "The Municipal bus stops without a timetable map layer (ntm_stops.geojson): 1,554 stops of 12 municipal services that publish no timetable feed of their own.",
+  "used_for": "The Municipal bus stops without a timetable map layer (ntm_stops.geojson): 1,050 stops of 8 municipal services that publish no timetable feed of their own.",
   "terms_note": "The National Transit Map holds what agencies gave the Federal Transit Administration; a service may have changed or stopped since. These stops have no timetables here, so they are not counted in the transit access measures.",
   "verified": {
    "date": "2026-12-19",
@@ -7903,6 +7903,40 @@
    "en": "The municipality's planning committee wrote the action plan; FEMA approved the plan. The observatory takes the rows of its action plan tables as printed."
   }
  },
+ "usgs_3dep_lidar": {
+  "id": "usgs_3dep_lidar",
+  "kind": "data",
+  "name": "USGS — 3D Elevation Program (3DEP), lidar of Puerto Rico before and after Hurricane María (2016-2017 and 2018-2019 flights)",
+  "publisher": "US Geological Survey (USGS), National Geospatial Program; copy served by Microsoft's Planetary Computer",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "more_links": [
+   {
+    "label": "Planetary Computer: surface heights from 3DEP lidar (2 m)",
+    "url": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-dsm"
+   },
+   {
+    "label": "Planetary Computer: 3DEP lidar points",
+    "url": "https://planetarycomputer.microsoft.com/dataset/3dep-lidar-copc"
+   },
+   {
+    "label": "USGS: list of lidar projects with their flight dates (WESM)",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/metadata/WESM.csv"
+   }
+  ],
+  "licence": "US Government work, public domain; USGS asks for credit",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: USGS 3D Elevation Program lidar, projects PR_PuertoRico_2015 and PR_PuertoRico_VirginIslands_2018_D18, courtesy of the U.S. Geological Survey; processed by Microsoft Planetary Computer",
+  "access": "tree_height.py reads the surface heights (2 m cells) of both projects and the laser points of 640 random places from Planetary Computer's public files, which need no account. The site never calls either.",
+  "cadence": "Two finished collections: flown 26 January 2016 to 16 March 2017, and 17 April 2018 to 19 April 2019 (USGS's project list). They do not change.",
+  "used_for": "The tree height lost with Hurricane María, by barrio and municipio (tree_height_series.json, tree_height_barrio.json).",
+  "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
+  "verified": {
+   "date": "2026-12-28",
+   "status": "verified"
+  },
+  "authority": "authoritative"
+ },
  "usgs_3dep_1m": {
   "id": "usgs_3dep_1m",
   "kind": "data",
@@ -7923,9 +7957,9 @@
   "licence_class": "open",
   "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
   "credit": "Source: USGS 3D Elevation Program, 1-meter DEM, project PR_PuertoRicoUSVI_D24, courtesy of the U.S. Geological Survey",
-  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. The site never calls USGS. No image of heights is published.",
-  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots are rebuilt by hand if USGS publishes a newer one.",
-  "used_for": "The layer Low spots where rain can pool of the 2D map (low_spots.geojson).",
+  "access": "lowspots.py reads the project's tiles of 10 by 10 km from The National Map's public files on AWS (no account), averaged to cells of 2.5 m. relief.py reads the same tiles in cells of 4 m for the shaded pictures. The site never calls USGS. The pictures hold shades, not heights; anyone can read the heights with base_data.py (docs/base-data.md).",
+  "cadence": "One collection: lidar flown from 27 December 2023 to 20 March 2025, tiles published on 24 June 2026. The low spots and the shaded pictures are rebuilt by hand if USGS publishes a newer one.",
+  "used_for": "Two layers of the 2D map: Low spots where rain can pool (low_spots.geojson) and Shape of the ground (relief.pmtiles). Also the ground under the trees in the tree height lost with Hurricane María (tree_height_series.json, tree_height_barrio.json).",
   "terms_note": "USGS-authored or produced data and information are in the public domain; USGS asks for credit ('courtesy of the U.S. Geological Survey').",
   "verified": {
    "date": "2026-12-23",
@@ -7953,6 +7987,39 @@
   },
   "authority": "authoritative"
  },
+ "usgs_tsunami_walk": {
+  "id": "usgs_tsunami_walk",
+  "kind": "data",
+  "name": "USGS — Pedestrian evacuation time maps and resident counts for tsunami zones in Puerto Rico (Peters, Wood and Jones)",
+  "publisher": "US Geological Survey (USGS), Western Geographic Science Center",
+  "url": "https://doi.org/10.5066/P13QYXUT",
+  "more_links": [
+   {
+    "label": "Residents in the tsunami zones and those without enough time (Wood, Peters and Jones)",
+    "url": "https://doi.org/10.5066/P13GXERU"
+   },
+   {
+    "label": "The article on both (International Journal of Disaster Risk Reduction, 2025)",
+    "url": "https://doi.org/10.1016/j.ijdrr.2025.105511"
+   }
+  ],
+  "licence": "US Government work, public domain; the data releases state CC0 1.0",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Source: Peters, J., and Wood, N., 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, https://doi.org/10.5066/P13QYXUT; and Wood, N.J., Peters, J., and Jones, J.L., 2025, Estimates of population exposure and evacuation potential for earthquake-related tsunami hazard zones in the United States, https://doi.org/10.5066/P13GXERU (U.S. Geological Survey data releases)",
+  "access": "Two public ZIP files on ScienceBase, no account: the 16 walking-time maps (12.5 MB, shapefiles) and the tables of residents (0.1 MB). tsunami_walk.py downloads them once.",
+  "cadence": "Static: two data releases of 2025. A new version is used only when FPR runs the script again.",
+  "used_for": "The minutes to walk out of the tsunami zone on the Simulations page, and the residents without enough time by municipio (tsunami_walk.json, tsunami_walk_north.png and tsunami_walk_south.png).",
+  "terms_note": "No constraints. USGS asks for care with the model's sensitivity to abrupt changes of elevation, and for credit. The maps are not evacuation zones: the official ones for Puerto Rico are those of the Red Sísmica de Puerto Rico.",
+  "verified": {
+   "date": "2026-12-28",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
+  }
+ },
  "fpr_muninews": {
   "id": "fpr_muninews",
   "kind": "data",
@@ -7963,7 +8030,7 @@
   "licence": "No license. Each headline belongs to its outlet. The observatory shows the headline, the outlet's name, the date and a link, and no article text. FPR's legal counsel has not reviewed the source list or the use of Google News (the news project's README, 21 December 2026).",
   "licence_class": "unstated",
   "licence_url": "https://policies.google.com/terms",
-  "credit": "Headlines: the outlet named on each story, collected through Google News search by FPR's municipal news scan (December 1 to 23, 2026, pilot)",
+  "credit": "Headlines: the outlet named on each story, collected through Google News search by FPR's municipal news scan (December 1 to 31, 2026, pilot)",
   "access": "Not downloaded by the observatory. municipal_news.py reads a frozen copy of the news project's December archive (news_src/pilot-2026-12/source); the scan itself ran one Google News RSS search per municipio per week and read outlet feeds.",
   "cadence": "None. A one-time pilot snapshot captured on 21 December 2026; no collection is scheduled.",
   "used_for": "The Local news section of a municipio on the map's Place panel and on the area profile (municipal_news_pilot.json).",

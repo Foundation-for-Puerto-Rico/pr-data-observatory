@@ -159,7 +159,8 @@
           ],
           "scripts": [
             "core/area.js",
-            "points.js"
+            "points.js",
+            "areas.js"
           ]
         },
         "catalog": {
@@ -534,6 +535,16 @@
         "access"
       ],
       "modules": {
+        "regioncompare": {
+          "scopes": [
+            "regioncompare"
+          ],
+          "scripts": [
+            "core/mapby.js",
+            "profile_compare.js",
+            "profile_brief.js"
+          ]
+        },
         "glossary": {
           "scopes": [
             "glossary"
@@ -1915,12 +1926,49 @@
       "scopes": [
         "common",
         "knowledge",
+        "charts",
         "cropsbyregion",
         "chat"
       ],
       "scripts": [
         "common.js",
         "core/knowledge.js",
+        "core/charts.js",
+        "crops_page.js",
+        "chatboot.js"
+      ],
+      "pick": [
+        "chat"
+      ],
+      "modules": {
+        "glossary": {
+          "scopes": [
+            "glossary"
+          ],
+          "scripts": [
+            "core/glossary.js"
+          ]
+        }
+      }
+    },
+    "simulations": {
+      "file": "simulations.html",
+      "scopes": [
+        "common",
+        "knowledge",
+        "charts",
+        "simulations",
+        "chat"
+      ],
+      "scripts": [
+        "common.js",
+        "core/knowledge.js",
+        "core/charts.js",
+        "sim_player.js",
+        "simulations_page.js",
+        "closures_page.js",
+        "fires_page.js",
+        "tsunami_page.js",
         "chatboot.js"
       ],
       "pick": [
@@ -2632,6 +2680,33 @@
     },
     {
       "file": "slope_barrio.json",
+      "paths": [
+        "vars[].noValueWhy[].why"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "tree_height_series.json",
+      "paths": [
+        "vars[].label",
+        "vars[].group",
+        "vars[].unit",
+        "vars[].noValue"
+      ],
+      "pages": [
+        "map"
+      ],
+      "modules": {
+        "map": "econ_terrain"
+      }
+    },
+    {
+      "file": "tree_height_barrio.json",
       "paths": [
         "vars[].noValueWhy[].why"
       ],

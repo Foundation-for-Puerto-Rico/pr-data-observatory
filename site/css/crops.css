@@ -3,3 +3,11 @@
 .cr-regions td:last-child { min-width:16em; }
 .cr-crop { margin-top:8px; }
 .cr-crop summary { font-weight:600; }
+.cr-group { margin:22px 0 4px; font-size:1rem; }
+.cr-group .cr-n { font-weight:400; opacity:.7; }
+/* The charts (js/crops_page.js) */
+.cr-card { padding:12px 14px; }
+.cr-chart { margin:8px 2px 4px; }
+.cr-chart .hc-key { margin-top:2px; }
+.cr-plot { margin-right:26px; }
+.cr-plot .ch-svg { overflow:visible; }   /* half of the last axis label (8,000 or $300,000) sits past the end of the axis */

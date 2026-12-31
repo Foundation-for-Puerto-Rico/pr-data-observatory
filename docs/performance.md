@@ -445,3 +445,11 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Economic Census payroll and subsectors together (2026-12-22).** The Spanish of both take the comparison page's scripts to 164.1 KB, so its budget goes from 164 KB to 166 KB.
 
 **Crops by agricultural region (2026-12-22).** The new Knowledge Area item in `js/core/knowledge.js` takes the Explore page's scripts to 40.1 KB and the Substance use page's to 48.1 KB, so their budgets go from 40 to 41 KB and from 48 to 49 KB.
+
+**Road closures simulation (2026-12-23).** The new file `road_closures.json` and its weights take the catalog the map reads first to 38,929 bytes, 17 over its 38 KB budget, which is now 40 KB. The simulation loads nothing until a visitor opens it.
+
+**Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
+
+**Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.
+
+**Municipal news pilot on main of 2026-12-31 (draft).** With the pilot's block (`js/news.js`, `js/core/news.js`) beside the comparison menu that main added, the area profile's scripts are 122.1 KB: their budget goes from 122 to 123 KB. The pilot's entry and source bring the data dictionary page's data to 555.2 KB (budget 555 to 560 KB) and the catalog index to 64.1 KB compressed (budget 64 to 66 KB, `tests/test_catalog.py`).

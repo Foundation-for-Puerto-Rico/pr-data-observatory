@@ -33,14 +33,14 @@ JS = [   # the strings of site/js/energy_page.js
     ("{r} MW renewable; EIA, {m}. Another {b} MW of solar is built, not yet in commercial operation", "{r} MW renovables; EIA, {m}. Otros {b} MW solares están construidos, aún sin operación comercial"),
     ("Rooftop solar", "Solar en techos"), ("{n} customers; LUMA, {m}", "{n} clientes; LUMA, {m}"),
     ("Home and business batteries", "Baterías en hogares y negocios"), ("installations; LUMA, {m}", "instalaciones; LUMA, {m}"),
-    ("Renewable share of production, {y}", "Parte renovable de la producción, {y}"), ("{p} from the plants alone", "{p} solo de las plantas"),
+    ("Renewable share of production, {y}", "Proporción renovable de la producción, {y}"), ("{p} from the plants alone", "{p} solo de las plantas"),
     ("Residential price", "Precio residencial"), ("{v} ¢/kWh", "{v} ¢/kWh"), ("United States {u} ¢/kWh; EIA, {m}", "Estados Unidos {u} ¢/kWh; EIA, {m}"),
     ("Stacked bar chart: Puerto Rico's electricity production by source, every year from {a} to {b}. In {b}, renewables were {r} of production with rooftop solar sent to the grid, {p} from the plants alone.",
-     "Gráfico de barras apiladas: la producción de electricidad de Puerto Rico por fuente, cada año de {a} a {b}. En {b}, las renovables fueron el {r} de la producción con la solar en techos enviada a la red, y el {p} solo de las plantas."),
+     "Gráfica de barras apiladas: la producción de electricidad de Puerto Rico por fuente, cada año de {a} a {b}. En {b}, las renovables fueron el {r} de la producción con la solar en techos enviada a la red, y el {p} solo de las plantas."),
     ("LUMA counted {a} of the electricity it distributed in {y} toward the renewable portfolio standard, on average over the year. Act 17-2019 set 40% for 2025; Act 1-2025 removed that target and kept 100% for 2050.",
-     "LUMA contó el {a} de la electricidad que distribuyó en {y} para la cartera de energía renovable, en promedio durante el año. La Ley 17-2019 fijó un 40 % para 2025; la Ley 1-2025 eliminó esa meta y mantuvo el 100 % para 2050."),
+     "LUMA contó el {a} de la electricidad que distribuyó en {y} para la cartera de energía renovable, en promedio durante el año. La Ley 17-2019 fijó un 40% para 2025; la Ley 1-2025 eliminó esa meta y mantuvo el 100% para 2050."),
     ("Line chart: rooftop solar capacity registered with the utility, every month from {a} to {b}, reaching {v} MW, against the {r} MW of renewable power plants.",
-     "Gráfico de líneas: la capacidad solar en techos registrada con la empresa eléctrica, cada mes de {a} a {b}, hasta llegar a {v} MW, frente a los {r} MW de las plantas de energía renovable."),
+     "Gráfica de líneas: la capacidad solar en techos registrada con la empresa eléctrica, cada mes de {a} a {b}, hasta llegar a {v} MW, frente a los {r} MW de las plantas de energía renovable."),
     ("Rooftop solar, MW (LUMA)", "Solar en techos, MW (LUMA)"), ("Renewable power plants: {v} MW (EIA, {m})", "Plantas de energía renovable: {v} MW (EIA, {m})"),
     ("Rooftop solar grew from {a} MW in {ma} to {b} MW in {mb}, {x} times the capacity of the renewable power plants. Batteries: {n} installations in {mn}, {f} in {mf}.",
      "La solar en techos pasó de {a} MW en {ma} a {b} MW en {mb}, {x} veces la capacidad de las plantas de energía renovable. Baterías: {n} instalaciones en {mn}, {f} en {mf}."),
@@ -52,8 +52,8 @@ JS = [   # the strings of site/js/energy_page.js
      "Solar en techos por distrito comercial de LUMA, {m}. LUMA no publica un mapa de sus distritos; cada uno lleva el nombre de su pueblo principal."),
     ("District", "Distrito"), ("Rooftop solar, MW", "Solar en techos, MW"), ("Installations", "Instalaciones"), ("kW per installation", "kW por instalación"),
     ("Line chart: minutes without power per customer each month from transmission and distribution outages (SAIDI), {a} to {b}. The last 12 months add up to {v} minutes.",
-     "Gráfico de líneas: minutos sin servicio por cliente cada mes por interrupciones de transmisión y distribución (SAIDI), de {a} a {b}. Los últimos 12 meses suman {v} minutos."),
-    ("SAIDI, transmission and distribution (minutes)", "SAIDI, transmisión y distribución (minutos)"), ("Of it, distribution", "De ello, distribución"),
+     "Gráfica de líneas: minutos sin servicio por cliente cada mes por interrupciones de transmisión y distribución (SAIDI), de {a} a {b}. Los últimos 12 meses suman {v} minutos."),
+    ("SAIDI, transmission and distribution (minutes)", "SAIDI, transmisión y distribución (minutos)"), ("Of it, distribution", "De eso, distribución"),
     ("In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA's figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.",
      "En los 12 meses hasta {m}, el cliente promedio estuvo sin servicio {v} minutos ({h} horas) por interrupciones de transmisión y distribución. Contando todos los eventos, incluidas las faltas de generación, la cifra de la EIA para 2025 es de {a} minutos ({ah} horas) y {f} interrupciones por cliente."),
     ("Minutes without power per customer", "Minutos sin servicio por cliente"),
@@ -64,22 +64,22 @@ JS = [   # the strings of site/js/energy_page.js
     ("Change from the 12 months before, minutes", "Cambio frente a los 12 meses anteriores, minutos"), ("Interruptions per customer", "Interrupciones por cliente"),
     ("Minutes per interruption", "Minutos por interrupción"), ("East", "Este"),
     ("Line chart: minutes without power per customer each month in the {name} district and in the whole grid, {a} to {b}.",
-     "Gráfico de líneas: minutos sin servicio por cliente cada mes en el distrito de {name} y en toda la red, de {a} a {b}."),
+     "Gráfica de líneas: minutos sin servicio por cliente cada mes en el distrito de {name} y en toda la red, de {a} a {b}."),
     ("{name}, month by month", "{name}, mes a mes"), ("{name} district (minutes)", "Distrito de {name} (minutos)"), ("The whole grid (minutes)", "Toda la red (minutos)"),
     ("{fy}: {v}", "{fy}: {v}"), ("FY {y}", "AF {y}"),
     ("minutes without power per customer", "minutos sin servicio por cliente"), ("interruptions per customer", "interrupciones por cliente"),
     ("Line chart: {what}, added up month by month from July, one line for each fiscal year since {y}; the darkest is the current fiscal year.",
-     "Gráfico de líneas: {what}, sumados mes a mes desde julio, una línea por cada año fiscal desde {y}; la más oscura es el año fiscal en curso."),
+     "Gráfica de líneas: {what}, sumados mes a mes desde julio, una línea por cada año fiscal desde {y}; la más oscura es el año fiscal en curso."),
     ("Fiscal year (FY) {y} so far, July to {m}: {v} {what}; the same months averaged {a} in FY {p0} to {p1}. Whole fiscal years: {list}.",
      "Año fiscal (AF) {y} hasta ahora, de julio a {m}: {v} {what}; los mismos meses promediaron {a} en los AF {p0} a {p1}. Años fiscales completos: {list}."),
     ("Line chart: average residential price of electricity in Puerto Rico and the United States, every month from {a} to {b}: {pr} and {us} cents per kWh in the last month.",
-     "Gráfico de líneas: el precio residencial promedio de la electricidad en Puerto Rico y en Estados Unidos, cada mes de {a} a {b}: {pr} y {us} centavos por kWh en el último mes."),
+     "Gráfica de líneas: el precio residencial promedio de la electricidad en Puerto Rico y en Estados Unidos, cada mes de {a} a {b}: {pr} y {us} centavos por kWh en el último mes."),
     ("Puerto Rico (the utility)", "Puerto Rico (la empresa eléctrica)"), ("United States", "Estados Unidos"),
     ("Month", "Mes"), ("Year", "Año"),   # the shared charts' tables (js/core/charts.js)
     ("Transmission lines inside FEMA flood hazard areas, as drawn on the map (simplified)", "Líneas de transmisión dentro de las zonas de riesgo de inundación de FEMA, como se dibujan en el mapa (simplificadas)"),
-    ("Voltage", "Voltaje"), ("Km mapped", "Km mapeados"), ("Km in the 1% flood area", "Km en la zona de inundación del 1 %"), ("Share", "Proporción"), ("Km in coastal V zones", "Km en zonas costeras V"),
+    ("Voltage", "Voltaje"), ("Km mapped", "Km mapeados"), ("Km in the 1% flood area", "Km en la zona de inundación del 1%"), ("Share", "Proporción"), ("Km in coastal V zones", "Km en zonas costeras V"),
     ("{n} of the {all} plants with an operating generator ({mw} of {allmw} MW) stand inside the 1% flood area. The largest:",
-     "{n} de las {all} plantas con un generador en operación ({mw} de {allmw} MW) están dentro de la zona de inundación del 1 %. Las más grandes:"),
+     "{n} de las {all} plantas con un generador en operación ({mw} de {allmw} MW) están dentro de la zona de inundación del 1%. Las más grandes:"),
     ("{name}, {muni}: {mw} MW", "{name}, {muni}: {mw} MW"),
 ]
 for en, es in JS:
@@ -164,7 +164,7 @@ def law_chart(s, law):
         g += f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="6" class="{"en-tgt-on" if on else "en-tgt-off"}"/>'
         g += f'<text x="{cx + 6 if int(y) == x1 else cx:.1f}" y="{cy - 11:.1f}" text-anchor="{"end" if int(y) == x1 else "middle"}" class="tick">{v}% · {y}</text>'   # above its circle
     return (f'<svg viewBox="0 0 {W} {H}" width="100%" aria-hidden="true">{g}</svg>'
-            f'<div class="pm-legend bb-legend"><span class="pm-keyrow"><i style="background:#009E73"></i><span>{t("Renewable share LUMA counted toward the standard, each month", "Parte renovable que LUMA contó para la cartera, cada mes")}</span></span>'
+            f'<div class="pm-legend bb-legend"><span class="pm-keyrow"><i style="background:#009E73"></i><span>{t("Renewable share LUMA counted toward the standard, each month", "Parte renovable que LUMA contó para la cartera de energía renovable, cada mes")}</span></span>'
             f'<span class="pm-keyrow"><i class="en-k-off"></i><span>{t("Targets of Act 17-2019 that Act 1-2025 removed", "Metas de la Ley 17-2019 que la Ley 1-2025 eliminó")}</span></span>'
             f'<span class="pm-keyrow"><i class="en-k-on"></i><span>{t("Target in force", "Meta vigente")}</span></span></div>')
 
@@ -187,7 +187,7 @@ def build():
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", heat).group(1)
     cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
     cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
-    I18N_V = 114   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 114   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", heat).group(1).split(",")) | {"school", "account_tree", "dark_mode", "explore", "grid_view", "light_mode", "bolt", "solar_power", "battery_charging_full", "eco", "payments", "flood", "show_chart",
                                                                                                "table_view", "info", "menu_book", "location_city", "map"})
     mixes = ", ".join
@@ -243,7 +243,7 @@ def build():
     <div class="eyebrow">{t("Knowledge Area · Energy", "Área de conocimiento · Energía")}</div>
     <h1>{t("Energy in Puerto Rico", "Energía en Puerto Rico")}</h1>
     <p class="lede">{t(f"In {ly}, {fossil}% of Puerto Rico's electricity came from oil, natural gas and coal. Renewables were {sh_all}% of production, and more than half of that was rooftop solar sent to the grid ({sh_dg}%); the renewable plants alone gave {sh_pl}%. Rooftop systems now add up to {num(roof)} MW, {times} times the {num(c['renewable_mw'])} MW of renewable power plants, and homes and businesses have {num(bess)} batteries.",
-                          f"En {ly}, el {fossil} % de la electricidad de Puerto Rico vino del petróleo, el gas natural y el carbón. Las renovables fueron el {sh_all} % de la producción, y más de la mitad fue solar en techos enviada a la red ({sh_dg} %); las plantas renovables solas aportaron el {sh_pl} %. Los sistemas en techos ya suman {num(roof)} MW, {times} veces los {num(c['renewable_mw'])} MW de las plantas de energía renovable, y los hogares y negocios tienen {num(bess)} baterías.")}</p>
+                          f"En {ly}, el {fossil}% de la electricidad de Puerto Rico vino del petróleo, el gas natural y el carbón. Las renovables fueron el {sh_all}% de la producción, y más de la mitad fue solar en techos enviada a la red ({sh_dg}%); las plantas renovables solas aportaron el {sh_pl}%. Los sistemas en techos ya suman {num(roof)} MW, {times} veces los {num(c['renewable_mw'])} MW de las plantas de energía renovable, y los hogares y negocios tienen {num(bess)} baterías.")}</p>
     <div id="enNow" aria-live="polite"></div>
     <div class="note caution"><b>{t("Read with care.", "Lea con cuidado.")}</b> {t("Rooftop solar that a home uses itself is not counted as production anywhere: the production figures include only what rooftop systems send to the grid. Capacity (MW) is what equipment is built to produce, not what it produces.", "La energía solar en techos que un hogar usa por sí mismo no se cuenta como producción en ninguna parte: las cifras de producción incluyen solo lo que los sistemas en techos envían a la red. La capacidad (MW) es lo que el equipo está hecho para producir, no lo que produce.")}</div>
   </section>
@@ -268,10 +268,10 @@ def build():
 
   <section class="block" id="municipios">
     <h2><span class="ms-icon" aria-hidden="true">location_city</span>{t("3 · By municipio and district", "3 · Por municipio y distrito")}</h2>
-    <p class="pm-p">{t("Batteries, electricity use and smart meters by municipio, from LUMA's monthly metrics. Batteries per 100 housing units use the 2020 Census; electricity sales cover homes, businesses, industry and government, so a municipio with large plants or malls uses more per resident. Smart meters are being installed: LUMA reports no share yet where the column is empty.", "Baterías, consumo de electricidad y contadores inteligentes por municipio, según las métricas mensuales de LUMA. Las baterías por cada 100 unidades de vivienda usan el Censo 2020; las ventas de electricidad incluyen hogares, comercios, industria y gobierno, así que un municipio con grandes plantas o centros comerciales consume más por residente. Los contadores inteligentes se están instalando: LUMA aún no informa una parte donde la columna está vacía.")}</p>
+    <p class="pm-p">{t("Batteries, electricity use and smart meters by municipio, from LUMA's monthly metrics. Batteries per 100 housing units use the 2020 Census; electricity sales cover homes, businesses, industry and government, so a municipio with large plants or malls uses more per resident. Smart meters are being installed: LUMA reports no share yet where the column is empty.", "Baterías, consumo de electricidad y contadores inteligentes por municipio, según las métricas mensuales de LUMA. Las baterías por cada 100 unidades de vivienda usan el Censo 2020; las ventas de electricidad incluyen hogares, comercios, industria y gobierno, así que un municipio con grandes plantas o centros comerciales consume más por residente. Los contadores inteligentes se están instalando: LUMA aún no informa el porcentaje donde la columna está vacía.")}</p>
     <div class="card pm-tablebox bb-tablebox" id="enMunis" data-t="skip"></div>
     <h3 class="bb-h3">{t("Rooftop solar by LUMA district", "Solar en techos por distrito de LUMA")}</h3>
-    <p class="pm-p">{t("LUMA reports rooftop solar by its 34 commercial districts, not by municipio.", "LUMA informa la solar en techos por sus 34 distritos comerciales, no por municipio.")}</p>
+    <p class="pm-p">{t("LUMA reports rooftop solar by its 34 commercial districts, not by municipio.", "LUMA informa la energía solar en techos por sus 34 distritos comerciales, no por municipio.")}</p>
     <div class="card pm-tablebox bb-tablebox" id="enDistricts" data-t="skip"></div>
   </section>
 
@@ -299,7 +299,7 @@ def build():
 
   <section class="block" id="hazards">
     <h2><span class="ms-icon" aria-hidden="true">flood</span>{t("6 · The grid and floods", "6 · La red y las inundaciones")}</h2>
-    <p class="pm-p">{t(f"The transmission lines of the map (OpenStreetMap, simplified) and the power plants (EIA) inside FEMA's 1% annual chance flood area and its coastal high-hazard V zones. The 38 kV network is about half mapped ({num(km38)} km), so its figures are a lower bound.", f"Las líneas de transmisión del mapa (OpenStreetMap, simplificadas) y las plantas de energía (EIA) dentro de la zona de 1 % de probabilidad anual de inundación de FEMA y de sus zonas costeras V de alto riesgo. La red de 38 kV está mapeada a medias ({num(km38)} km), así que sus cifras son un mínimo.")}</p>
+    <p class="pm-p">{t(f"The transmission lines of the map (OpenStreetMap, simplified) and the power plants (EIA) inside FEMA's 1% annual chance flood area and its coastal high-hazard V zones. The 38 kV network is about half mapped ({num(km38)} km), so its figures are a lower bound.", f"Las líneas de transmisión del mapa (OpenStreetMap, simplificadas) y las plantas de energía (EIA) dentro de la zona de 1% de probabilidad anual de inundación de FEMA y de sus zonas costeras V de alto riesgo. La red de 38 kV está mapeada a medias ({num(km38)} km), así que sus cifras son un mínimo.")}</p>
     <div class="card pm-tablebox bb-tablebox" id="enHazLines" data-t="skip"></div>
     <div id="enHazPlants" data-t="skip"></div>
     <p class="pm-small"><a href="index.html#l=powerlines,plants,flood">{t("See the lines, plants and flood areas on the map", "Ver las líneas, las plantas y las zonas inundables en el mapa")}</a></p>
@@ -309,7 +309,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Production by source.", "Producción por fuente.")}</b> {t("LUMA's monthly net production of the utility's and its contractors' plants by fuel, plus the energy rooftop systems export to the grid. Solar, wind and landfill gas are read from the file's contracted renewable production; the file's second set of columns for these fuels holds other quantities before October 2017. A year is shown when it has its twelve months.", "La producción neta mensual de LUMA de las plantas de la empresa eléctrica y de sus contratistas por combustible, más la energía que los sistemas en techos exportan a la red. La solar, la eólica y el gas de vertedero se leen de la producción renovable contratada del archivo; el segundo grupo de columnas del archivo para esas fuentes contiene otras cantidades antes de octubre de 2017. Un año se muestra cuando tiene sus doce meses.")}</div>
     <div class="note"><b>{t("Rooftop solar and batteries.", "Solar en techos y baterías.")}</b> {t("The capacity and the customers registered for net metering in LUMA's distributed generation filing; batteries by municipio from its monthly metrics, where LUMA splits San Juan into San Juan, Río Piedras and Santurce, added back together here.", "La capacidad y los clientes registrados en medición neta en el informe de generación distribuida de LUMA; las baterías por municipio de sus métricas mensuales, donde LUMA divide San Juan en San Juan, Río Piedras y Santurce, que aquí se suman.")}</div>
-    <div class="note"><b>{t("Floods.", "Inundaciones.")}</b> {t("The lines and plant points are intersected with the observatory's FEMA flood layer (zones in the 1% annual chance Special Flood Hazard Area; V zones are its coastal high-hazard part). Sea level rise and landslides are not counted yet.", "Las líneas y los puntos de las plantas se cruzan con la capa de inundaciones de FEMA del observatorio (zonas del Área Especial de Riesgo de Inundación de 1 % de probabilidad anual; las zonas V son su parte costera de alto riesgo). El aumento del nivel del mar y los deslizamientos aún no se cuentan.")}</div>
+    <div class="note"><b>{t("Floods.", "Inundaciones.")}</b> {t("The lines and plant points are intersected with the observatory's FEMA flood layer (zones in the 1% annual chance Special Flood Hazard Area; V zones are its coastal high-hazard part). Sea level rise and landslides are not counted yet.", "Las líneas y los puntos de las plantas se cruzan con la capa de inundaciones de FEMA del observatorio (zonas del Área Especial de Riesgo de Inundación de 1% de probabilidad anual; las zonas V son su parte costera de alto riesgo). El aumento del nivel del mar y los deslizamientos aún no se cuentan.")}</div>
     <div class="note"><b>{t("What the page does not say.", "Lo que la página no dice.")}</b> {t("It does not name any customer, address or installation. The full method and the code are in docs/energy.md of the project repository; each figure has an entry in the data dictionary.", "No nombra a ningún cliente, dirección ni instalación. El método completo y el código están en docs/energy.md del repositorio del proyecto; cada cifra tiene una entrada en el diccionario de datos.")}</div>
   </section>
 
@@ -318,7 +318,7 @@ def build():
     <div class="note"><b>{t("LUMA Energy, filed with the Puerto Rico Energy Bureau.", "LUMA Energy, presentado ante el Negociado de Energía de Puerto Rico.")}</b> {t(f"Distributed generation data, Exhibit 2 (case NEPR-MI-2019-0016), monthly from 2010 to {month(s['months'][-1])}; monthly metrics workbook (case NEPR-MI-2019-0007), monthly from June 2021 to {month(D['municipios']['as_of'])}. Public filings; no license is stated.", f"Datos de generación distribuida, Anejo 2 (caso NEPR-MI-2019-0016), mensual desde 2010 hasta {month(s['months'][-1], True)}; libro de métricas mensuales (caso NEPR-MI-2019-0007), mensual desde junio de 2021 hasta {month(D['municipios']['as_of'], True)}. Documentos públicos; no indican licencia.")}</div>
     <div class="note"><b>{t("US Energy Information Administration (EIA).", "Administración de Información Energética de EE. UU. (EIA).")}</b> {t(f"Form EIA-860M (power plants, {month(c['as_of'])}), Form EIA-861M (residential revenue and sales) and Form EIA-861 (reliability, 2025). US Government data, public domain.", f"Formulario EIA-860M (plantas de energía, {month(c['as_of'], True)}), Formulario EIA-861M (ingresos y ventas residenciales) y Formulario EIA-861 (confiabilidad, 2025). Datos del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("FEMA, OpenStreetMap and the Census Bureau.", "FEMA, OpenStreetMap y el Negociado del Censo.")}</b> {t("FEMA's National Flood Hazard Layer; transmission lines © OpenStreetMap contributors (ODbL); 2020 Census residents and housing units.", "La capa nacional de riesgo de inundación de FEMA; las líneas de transmisión © colaboradores de OpenStreetMap (ODbL); los residentes y las unidades de vivienda del Censo 2020.")}</div>
-    <div class="note"><b>{t("Laws.", "Leyes.")}</b> {t("Act 17-2019 (Puerto Rico Energy Public Policy Act) and Act 1-2025, which removed the 2025 and 2040 renewable targets, kept 100% for 2050 and moved the end of coal to December 31, 2032.", "La Ley 17-2019 (Ley de Política Pública Energética de Puerto Rico) y la Ley 1-2025, que eliminó las metas renovables de 2025 y 2040, mantuvo el 100 % para 2050 y movió el fin del carbón al 31 de diciembre de 2032.")}</div>
+    <div class="note"><b>{t("Laws.", "Leyes.")}</b> {t("Act 17-2019 (Puerto Rico Energy Public Policy Act) and Act 1-2025, which removed the 2025 and 2040 renewable targets, kept 100% for 2050 and moved the end of coal to December 31, 2032.", "La Ley 17-2019 (Ley de Política Pública Energética de Puerto Rico) y la Ley 1-2025, que eliminó las metas renovables de 2025 y 2040, mantuvo el 100% para 2050 y movió el fin del carbón al 31 de diciembre de 2032.")}</div>
     <div class="note"><b>{t("Data file.", "Archivo de datos.")}</b> {t("data/energy.json (energy_series.py), rebuilt when LUMA files new reports and EIA publishes a new month.", "data/energy.json (energy_series.py), que se reconstruye cuando LUMA presenta nuevos informes y la EIA publica un mes nuevo.")}</div>
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Energy in Puerto Rico, PR Data Observatory, data to {month(D['municipios']['as_of'])} (draft). Data: LUMA Energy filings with the Puerto Rico Energy Bureau; US EIA; FEMA; OpenStreetMap contributors.", f"Foundation for Puerto Rico, Área de conocimiento: Energía en Puerto Rico, Observatorio de Datos de PR, datos hasta {month(D['municipios']['as_of'], True)} (borrador). Datos: informes de LUMA Energy al Negociado de Energía de Puerto Rico; EIA de EE. UU.; FEMA; colaboradores de OpenStreetMap.")}</div>
   </section>
@@ -328,7 +328,7 @@ def build():
 <script src="js/common.js?v={ver("js/common.js")}"></script>
 <script src="js/core/text.js?v={cver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={cver("js/core/charts.js")}"></script>
-<script src="js/energy_page.js?v=4"></script>
+<script src="js/energy_page.js?v=5"></script>
 <script src="js/chatboot.js?v={ver("js/chatboot.js")}"></script>
 </body>
 </html>

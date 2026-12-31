@@ -110,7 +110,7 @@ class Page(unittest.TestCase):
     def test_rebuilds_regenerate_the_page(self):
         wf = (ROOT / ".github" / "workflows" / "rebuild.yml").read_text(encoding="utf-8")
         self.assertIn("python docs/analysis/first-at-2026-12/make_page.py", wf)
-        for path in ("site/first-at.html", "i18n_src/es/first_at.json", "site/i18n/es.firstat.js"):
+        for path in ("site/first-at.html", "i18n_src/es/first_at.json"):   # its Spanish bundle is built when the site is published
             self.assertIn(path, wf, "the rebuild's pull request must carry the regenerated page")
 
     def test_the_page_does_not_describe_itself(self):

@@ -1,4 +1,4 @@
-# Municipal news pilot, December 1 to 23, 2026
+# Municipal news pilot, December 1 to 31, 2026
 
 A local road test of "news about a community" inside the Observatory. It shows headlines about one municipio where people already explore that municipio: the map's Place panel and the area profile. It is **not published**, not a live feed and not a complete month. Nothing collects news on a schedule.
 
@@ -37,6 +37,20 @@ On the afternoon of 2026-12-23 the news project changed its rules and ran its wh
 - **Investment ledger:** 192 records (one new: a year-end total from the Department of Economic Development and Commerce, DDEC, left out as a total like the others). 162 announcements are shown, as before.
 - **Source status on this copy:** all 54 sources answered. The Google News search answered only in part (a "too many requests" reply for Aguas Buenas). Twelve outlet searches found nothing in the window; the collector marks those as quiet, not failed, and the panel does not count them as partial.
 - **Links checked on 2026-12-23 (evening):** 31 of the 301 shown stories carry the outlet's own link. The 25 not checked before all answered, and each page's title matched the headline. The other 270 are Google News links, which do not show the publisher's page to a plain request; they were not checked. No article text was read or kept.
+
+## Extended to December 31 (added 2026-12-31)
+
+On 2026-12-31 the pilot took the daily scans the collector had made since December 23. The news project stayed read-only: its scanner was not run, and nothing in it was changed.
+
+- **What was added.** Seven archive files, for December 24, 26, 27, 28, 29, 30 and 31, with 752 records. **There is no scan file for December 25**, and **the scan of December 31 was written at 10:21 AM (Puerto Rico time), so it holds that morning only.** Headlines published on December 25 that later scans found are in the pilot (four are shown). The files of December 1 to 23 and the collector's rules had not changed since the frozen copy of December 23.
+- **Not a complete month, not a feed.** The window now reads December 1 to 31, and the page says under it that nothing published after the last read is in the file and that a day without a scan can be missing headlines. Nothing is collected on a schedule.
+- **Window:** "Last 7 days" is now December 25 to 31 and "last 14 days" December 18 to 31.
+- **Review.** 396 stories went through the same headline-only review and the same theme filter (PROMPT-review.md, PROMPT-relevance.md): the 381 new ones and 15 whose headline the collector had changed. Three corrections were made by hand for consistency with the earlier passes: five automated earthquake pages of one outlet were marked not news, as before; one story placed in Carolina only by a museum's name became a mention; and two headlines about an expected attendance lost the visitor-economy theme, because an expected count is not a reported one.
+- **Counts now:** 381 stories are shown, with 413 associations in 63 municipios and 503 source articles. 72 of them were published from December 24 on. 1,246 wait in the review list and 770 are excluded.
+- **Overviews.** Every "last 7 days" and "last 14 days" window moved, so its overview was written again from its own headlines; 121 were written by the same prompt, each from the headlines of its own window, and the few whose headlines had not changed were kept. The file holds 146, one for each municipio and window with stories.
+- **Investment announcements.** The collector's ledger grew from 191 to 200 records. Of the eight new or changed ones, five are shown and three left out (a total over six manufacturers, a total over 22 municipal projects, and money that goes to another country). 167 announcements are shown; 160 state an amount, 25 state jobs and 94 name a municipio.
+- **Links checked on 2026-12-31:** 49 of the 72 newly shown stories carry the outlet's own link. 48 answered; one outlet refused the automated request (too many requests). 46 page titles matched the headline closely and two matched in part, on pages whose address carries the headline's words. The other 23 are Google News links, which do not show the publisher's address.
+- **Still true.** No article was opened, no person has checked the AI decisions, and the publication blockers below stand.
 
 ## What is in the public repository, and what is not (added 2026-12-23)
 

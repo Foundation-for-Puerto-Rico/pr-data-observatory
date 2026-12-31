@@ -13,7 +13,7 @@ It is a US federal government work, in the public domain (17 U.S.C. 105). No key
 
 The build reads the text edition of the whole volume (3 MB) and takes **Table 88, "Municipio Summary Highlights: 2022"**, the only table of the census
 that is published by municipio. Tables 20 to 81 give each crop's land and production by agricultural region, not by municipio. Since 14 December 2026
-Tables 44 to 78 are read into a file of their own, by region (see "Crops by agricultural region" below).
+Tables 44 to 81 are read into a file of their own, by region (see "Crops by agricultural region" below).
 
 ## What is published
 
@@ -125,8 +125,8 @@ Region 1 - Utuado has 7,130 of the coffee cuerdas and Region 7 - Lares 6,553.
 - A regional figure is the region's. It is never divided among the municipios of the region and never shown as the figure of one of them. The file lists
   each region's municipios only so that a page can say which region a municipio is in. No value in the file is for a municipio
   (`tests/test_ag_regions.py` checks that every row has nine values: the island and eight regions).
-- `(D)`, a figure USDA withholds, and `(NA)`, not available, are `null`, never zero; `flags` names each one (209 withheld, 24 not available). A dash is
-  the census's zero and is kept as 0. `(Z)`, less than half a unit, is kept as 0 and flagged (9 figures).
+- `(D)`, a figure USDA withholds, and `(NA)`, not available, are `null`, never zero; `flags` names each one (463 withheld, 24 not available). A dash is
+  the census's zero and is kept as 0. `(Z)`, less than half a unit, is kept as 0 and flagged (14 figures).
 - Nothing is estimated. A withheld figure is not worked out from the island's total.
 - The quantity harvested is in the unit of each table: hundredweight, tons, thousands of fruit or hundreds of fruit. `crops` names the unit of each crop.
 - 2018 was the first census after Hurricane María (September 2017).
@@ -135,12 +135,32 @@ The build stops when a table is not the one expected, when a region is missing, 
 Puerto Rico's figure (within rounding).
 
 **Where it is.** The page "Crops by agricultural region" of the Knowledge Area (`site/crops-by-region.html`, since 2026-12-21), the Data page and the data
-dictionary ("Crops by agricultural region"). The page is tables only: one for each crop, with a row for Puerto Rico and one for each region, and the
+dictionary ("Crops by agricultural region"). The page has a table for each crop, with a row for Puerto Rico and one for each region, and the
 list of each region's municipios. A withheld figure reads "withheld" and one that is not available reads "not available"; neither is ever a zero.
 `docs/analysis/crops-by-region-2026-12/make_page.py` writes the page and its Spanish from the file, and stops if a figure has no value and no flag.
+Since 2026-12-28 it also has charts (`site/js/crops_page.js`, on the shared chart module): the change in cuerdas of each crop from 2018 to 2022 in
+Puerto Rico, and, for each crop, the eight regions in both censuses by cuerdas, farms, or harvest or sales. They are bars, not lines, because two
+censuses are not a trend. A withheld figure has no bar and the line under the chart names it. The charts read `ag_regions.json` once the page is ready.
 There is no map view of the regions: the map shades municipios, and a regional figure must not be drawn on a municipio as if it were its own.
 
-**Not read:** Table 62 (fruits and coconuts together), and Tables 79 to 81 (vegetables, nursery crops and grasses), which hold several crops each.
+**The tables that hold several items each (added 2026-12-23).** The file also holds 31 items from four tables, each for the island and the eight
+regions, 2022 and 2018. `crops` names the `group` and the `measures` of every item.
+
+| Table | Group | Items | Figures |
+|---|---|---|---|
+| 62, Fruits and Coconuts | `fruits` | 1: the table's total | farms, cuerdas |
+| 79, Selected Vegetables or Melons | `vegetables` | 6: total vegetables, tomatoes, peppers, pumpkins, watermelons, herbs and spices | farms, cuerdas, harvest in pounds |
+| 80, Nursery and Greenhouse Crops, Floriculture, and Sod | `nursery` | 13 | farms, cuerdas, sales in dollars (`sales`); no harvest |
+| 81, Grasses | `grasses` | 11: all grasses, eight kinds of dry hay, haylage or greenchop, other silage | farms, cuerdas, harvest in tons |
+
+- An item with `"total": true` is the total of its census table. The items listed with it can add up to less or more than the total
+  (grasses in 2018: the items add up to 34,391 cuerdas and the total is 33,634). The build never adds items up
+  into a total and never works a total out.
+- The same rules hold: a regional figure stays the region's, `(D)` and `(NA)` are `null`, nothing is estimated, and the build stops when a table,
+  an item or a column is not the one expected, or when the regions of a row with nothing withheld do not add up to the island.
+- These tables withhold more: 254 of the file's 463 withheld figures are in them.
+
+**Not read:** irrigated land (any table) and farms by size (Table 62).
 
 ```
 python ag_regions.py           # build the file from the cached volume
@@ -152,5 +172,7 @@ python ag_regions.py --show    # the island row of each crop
 
 - The dictionary entries are in English only (their names have Spanish through the labels). The Spanish of the labels and of the topic was written with
   Claude and needs a native speaker's review.
+  The names of the crops, plants and grasses in Tables 79 to 81 follow USDA's own Spanish questionnaire for Puerto Rico (2022 Census of
+  Agriculture), where it names them (checked 2026-12-28).
 - Thirteen datasets have 2022 only (see "Census years"). The 2007 volume would add 2002 to the twelve that have a series; it is not read.
 - The regional crop tables (land and production of coffee, plantains and the other crops by agricultural region) are not read.

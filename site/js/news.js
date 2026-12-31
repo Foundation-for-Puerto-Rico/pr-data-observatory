@@ -101,7 +101,7 @@ const News = (() => {
     return `<p>${esc(T('The collector last read its sources on {when} (Puerto Rico time). Sources that answered: {ok} of {all}.', { when, ok: S.sources.filter(x => x.ok).length, all: S.sources.length }))}${part ? ' ' + esc(T('{names} answered only in part on that run, so headlines for some municipios may be missing.', { names: part })) : ''}${down ? ' ' + esc(T('Did not answer on that run: {names}.', { names: down })) : ''}</p>`;
   };
   const about = () => `<details class="nw-about"><summary>${esc(T('About this coverage'))}</summary>
-    <p>${esc(T('This is a pilot. It holds headlines published from {dates}, collected through {when} (Puerto Rico time). It is not a live feed and it does not cover the whole month.', { dates: span(doc.window.start, doc.window.end), when: through() }))}</p>
+    <p>${esc(T('This is a pilot. It holds headlines published from {dates}, collected through {when} (Puerto Rico time). It is not a live feed and not a complete record of the month: nothing published after that time is in it, and a day the collector did not run can be missing headlines.', { dates: span(doc.window.start, doc.window.end), when: through() }))}</p>
     ${sourceStatus()}
     <p>${esc(T('A fixed rule matched each headline to a municipio. An AI review then kept the headlines that say the story happened in the municipio or affects it. Neither step confirms what the outlets reported.'))}</p>
     <p>${esc(T('Only headlines, outlets, dates and links were collected. No article was read, so the overview and the translations rest on headlines alone.'))}</p>

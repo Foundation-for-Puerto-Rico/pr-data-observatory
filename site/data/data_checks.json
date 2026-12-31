@@ -1,7 +1,7 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-22",
- "series": 768,
+ "changed": "2026-12-29",
+ "series": 770,
  "places": 79,
  "rules": [
   {
@@ -788,7 +788,7 @@
    "key": "muni_year_result",
    "label": {
     "en": "Municipal government: surplus or deficit of the fiscal year (audited statements)",
-    "es": "Gobierno municipal: exceso o deficiencia del año fiscal (estados auditados)"
+    "es": "Gobierno municipal: superávit o déficit del año fiscal (estados auditados)"
    },
    "doc": "economy.muni_year_result",
    "periods": [
@@ -1754,9 +1754,9 @@
      "es": "Ambiente y clima",
      "en": "Environment and climate"
     },
-    "series": 50,
+    "series": 52,
     "facts": 6,
-    "no_figure": 44,
+    "no_figure": 46,
     "done": "2026-12-08"
    },
    {
@@ -1965,7 +1965,7 @@
      },
      {
       "en": "Share of Puerto Rico's jobs within 30 minutes by car (estimate, %)",
-      "es": "Parte de los empleos de Puerto Rico a 30 minutos en carro (estimado, %)"
+      "es": "Porcentaje de los empleos de Puerto Rico a 30 minutos en carro (estimado, %)"
      },
      {
       "en": "Jobs within 45 minutes by car (estimate)",
@@ -1973,7 +1973,7 @@
      },
      {
       "en": "Share of Puerto Rico's jobs within 45 minutes by car (estimate, %)",
-      "es": "Parte de los empleos de Puerto Rico a 45 minutos en carro (estimado, %)"
+      "es": "Porcentaje de los empleos de Puerto Rico a 45 minutos en carro (estimado, %)"
      }
     ],
     "why": {
@@ -2106,7 +2106,7 @@
     "labels": [
      {
       "en": "Area draining to or in a 303(d)-listed impaired water (EPA ATTAINS, %)",
-      "es": "Área que drena a un agua deteriorada de la lista 303(d), o que está en ella (EPA ATTAINS, %)"
+      "es": "Área que drena a un cuerpo de agua deteriorado de la lista 303(d), o que está en él (EPA ATTAINS, %)"
      },
      {
       "en": "Area in a sulfur dioxide non-attainment area (EPA Green Book, %)",
@@ -2315,11 +2315,11 @@
     "labels": [
      {
       "en": "Land steeper than 15% (%)",
-      "es": "Terreno con más de 15 % de pendiente (%)"
+      "es": "Terreno con más de 15% de pendiente (%)"
      },
      {
       "en": "Land steeper than 30% (%)",
-      "es": "Terreno con más de 30 % de pendiente (%)"
+      "es": "Terreno con más de 30% de pendiente (%)"
      },
      {
       "en": "Mean slope of the land (%)",
@@ -2329,6 +2329,30 @@
     "why": {
      "en": "USGS publishes the elevation of each pixel of about 10 m (3DEP), not slopes by municipio. The slope of each pixel and the shares of land steeper than 15% and 30% are worked out by the observatory. No publisher states the result.",
      "es": "El USGS publica la elevación de cada píxel de unos 10 m (3DEP), no pendientes por municipio. La pendiente de cada píxel y las proporciones de terreno con más de 15% y 30% de pendiente las calcula el observatorio. Ninguna fuente publica el resultado."
+    }
+   },
+   {
+    "label": {
+     "en": "Tree height lost with Hurricane María, USGS lidar (2 series)",
+     "es": "Altura que perdieron los árboles con el huracán María, lidar del USGS (2 series)"
+    },
+    "series": [
+     "th_lost_pct",
+     "th_lost_m"
+    ],
+    "labels": [
+     {
+      "en": "Tree height lost with Hurricane María (%)",
+      "es": "Altura que perdieron los árboles con el huracán María (%)"
+     },
+     {
+      "en": "Tree height lost with Hurricane María (m)",
+      "es": "Altura que perdieron los árboles con el huracán María (m)"
+     }
+    ],
+    "why": {
+     "en": "USGS publishes the laser points of each flight, not the height of the trees by municipio or its change. The height before and after the hurricane is worked out by the observatory from two flights, and corrected with places measured from the raw points. No publisher states the result.",
+     "es": "El USGS publica los puntos láser de cada vuelo, no la altura de los árboles por municipio ni su cambio. La altura antes y después del huracán la calcula el observatorio con dos vuelos, y la corrige con lugares medidos en los puntos originales. Ninguna fuente publica el resultado."
     }
    },
    {
@@ -3243,11 +3267,11 @@
      },
      {
       "en": "Walks to a current stop with a stretch steeper than a ramp may be (%)",
-      "es": "Caminos a una parada vigente con un tramo más empinado de lo que puede ser una rampa (%)"
+      "es": "Caminos a una parada vigente con un tramo más empinado de lo permitido para una rampa (%)"
      },
      {
       "en": "Residents whose walk to a current stop has a stretch steeper than a ramp may be (estimate)",
-      "es": "Residentes cuyo camino a una parada vigente tiene un tramo más empinado de lo que puede ser una rampa (estimado)"
+      "es": "Residentes cuyo camino a una parada vigente tiene un tramo más empinado de lo permitido para una rampa (estimado)"
      }
     ],
     "why": {
@@ -3683,7 +3707,7 @@
     "key": "water_health_vio",
     "label": {
      "en": "Water systems with a health-based violation",
-     "es": "Sistemas de agua con una violación basada en la salud"
+     "es": "Sistemas de agua con una violación de normas de salud"
     },
     "doc": "infrastructure.water_health_vio",
     "place": "Mayagüez",
@@ -3963,7 +3987,7 @@
     "key": "deaths_heart_rate",
     "label": {
      "en": "Deaths, heart disease, 2017-2021 (per 100,000 a year, age-adjusted)",
-     "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustada por edad)"
+     "es": "Muertes, enfermedades del corazón, 2017-2021 (por cada 100,000 al año, ajustadas por edad)"
     },
     "doc": "deaths_cause.deaths_heart_rate",
     "place": "Camuy",
@@ -4279,6 +4303,90 @@
    "found": {
     "en": "Found by comparing the published figures with the source's (facts from the source).",
     "es": "Lo encontró la comparación de las cifras publicadas con las de la fuente (datos de la fuente)."
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "doc": "municipalities.protected_land_pct",
+   "label": {
+    "en": "Specially protected rural land and urban land in the 2015 land use plan: Puerto Rico and regions",
+    "es": "Suelo rústico especialmente protegido y suelo urbano en el plan de uso de terrenos de 2015: Puerto Rico y regiones"
+   },
+   "was": {
+    "en": "The municipios were averaged by their Census land area, not by the land the plan classifies. Puerto Rico showed 63.2% protected on the map (63.8% on the home card) and 14.6% urban.",
+    "es": "Los municipios se promediaban por su superficie terrestre del Censo, no por el terreno que el plan clasifica. Puerto Rico aparecía con 63.2% protegido en el mapa (63.8% en la tarjeta de inicio) y 14.6% urbano."
+   },
+   "now": {
+    "en": "Averaged by the plan's own areas, as the plan's totals give: 63.7% protected and 14.2% urban. The averages of regions and districts change too.",
+    "es": "Se promedian por las superficies del propio plan, como dan sus totales: 63.7% protegido y 14.2% urbano. También cambian los promedios de regiones y distritos."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+   "found": {
+    "en": "Found by a check of the site's pages against their sources.",
+    "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes."
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "doc": null,
+   "label": {
+    "en": "Electricity bill page: the home energy charge from July 2027",
+    "es": "Página de la factura de luz: el cargo por energía de un hogar desde julio de 2027"
+   },
+   "was": {
+    "en": "The page said the charge falls by about 3.3¢ per kWh, as the introduction of the Energy Bureau's order says.",
+    "es": "La página decía que el cargo baja cerca de 3.3¢ por kWh, como dice la introducción de la orden del Negociado de Energía."
+   },
+   "now": {
+    "en": "It falls from 8.65¢ to 6.28¢, about 2.4¢, in the order's table of adopted rates (Appendix B).",
+    "es": "Baja de 8.65¢ a 6.28¢, cerca de 2.4¢, en la tabla de tarifas adoptadas de la orden (Apéndice B)."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+   "found": {
+    "en": "Found by a check of the site's pages against their sources.",
+    "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes."
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "doc": null,
+   "label": {
+    "en": "SSI page: children in Puerto Rico's AABD program",
+    "es": "Página del SSI: los menores en el programa AABD de Puerto Rico"
+   },
+   "was": {
+    "en": "The page said AABD does not cover any children with a disability.",
+    "es": "La página decía que AABD no cubre a ningún menor con una discapacidad."
+   },
+   "now": {
+    "en": "AABD covers children only if they are blind (Puerto Rico Regulation 7653, sections 3.2 and 3.5).",
+    "es": "AABD cubre a menores solo si son ciegos (Reglamento 7653 de Puerto Rico, secciones 3.2 y 3.5)."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+   "found": {
+    "en": "Found by a check of the site's pages against their sources.",
+    "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes."
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "doc": null,
+   "label": {
+    "en": "Broadband page: places the federal BEAD program can fund",
+    "es": "Página de banda ancha: lugares que el programa federal BEAD puede financiar"
+   },
+   "was": {
+    "en": "The page said BEAD can fund the locations below 100/20 Mbps.",
+    "es": "La página decía que BEAD puede financiar las ubicaciones por debajo de 100/20 Mbps."
+   },
+   "now": {
+    "en": "Those locations are below the speed at which BEAD counts a place as served, but Puerto Rico's final proposal of December 2025 reported none eligible.",
+    "es": "Esas ubicaciones están por debajo de la velocidad desde la que BEAD considera servido un lugar, pero la propuesta final de Puerto Rico de diciembre de 2025 informó que ninguna era elegible."
+   },
+   "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
+   "found": {
+    "en": "Found by a check of the site's pages against their sources.",
+    "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes."
    }
   }
  ]

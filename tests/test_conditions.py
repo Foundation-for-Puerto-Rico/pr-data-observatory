@@ -95,6 +95,11 @@ class Rules(unittest.TestCase):
         self.assertIsNone(C.near_hhs(C.name_words("METROPOLITAN HOSPITAL"), (-66.0990, 18.3897), two), "two buildings share as many words: no choice is made")
         self.assertTrue(C.named_hospital("Manatí Medical Center") and C.named_hospital("Centro Médico de Puerto Rico") and not C.named_hospital("CDT Dorado Medical Complex"))
 
+    def test_a_hospital_for_animals_or_a_prison_does_not_count(self):
+        for name in ("Blanco vetenary hospital", "Hospital Veterinario", "Centro Médico Correccional"):
+            self.assertFalse(C.named_hospital(name), name)
+        self.assertTrue(C.named_hospital("Hospital de Los Veteranos"))
+
     def test_a_busy_server_is_asked_again_after_a_wait(self):
         class Answer:
             def __init__(self, status, body=None, headers=None):

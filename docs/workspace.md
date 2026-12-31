@@ -9,22 +9,21 @@ What was kept from the earlier pages, and what is only partly done, is in `docs/
 ```
 git clone https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory.git
 cd pr-data-observatory
+python generate.py        # once after you clone the repository, and again after you change or pull a source (about 2 minutes; generated-files.md)
 python -m http.server 8151 --bind 127.0.0.1 --directory site
 ```
 
-Then open `http://127.0.0.1:8151/index.html`. The address works on that computer only. The page needs the internet for the base map, the icons and the map libraries. There is no build step for the pages: `site/` is what is published.
+Then open `http://127.0.0.1:8151/index.html`. The address works on that computer only. The page needs the internet for the base map, the icons and the map libraries. The pages have no build step; the dictionary, the catalog, the inventory and the Spanish bundles do (`docs/generated-files.md`).
 
 After a change, run the checks that `tests.yml` runs:
 
 ```
 pip install -r requirements.txt
+python generate.py
 python -m unittest discover -s tests
 node --test tests/*.test.js
 python contract.py
 python i18n.py --check
-python i18n.py            # writes site/i18n/; commit what it writes
-python catalog.py --check
-python registry.py --check
 python dictionary.py --check
 python budget.py
 python check_refresh.py
@@ -81,6 +80,18 @@ A layer of places (schools, colleges, bridges, libraries…) has points and no v
 - **Places with no point.** A file that counts places it has no point for (`notes.by_municipio`, today the private schools) adds a caution under the ranking of municipios: a 0 there can be a school with no point.
 - **Workbench.** The "On the map" panel has a Workbench button while no dataset by municipio is on (with one, the dataset cards bring their own). It opens the **Places** tab: one row per place, to sort, search, open on the map and download with its source. `COLS` in `points.js` adds columns by layer. The table draws 300 rows at a time; the download has all of them.
 
+### Tracts and hexagons in the Insights and the workbench
+
+A layer drawn by census tract, hexagon, ZIP code or subbarrio has one value per area and none per municipio. `site/js/areas.js` (loaded with `points.js`) reads the measure its legend shows ("Shade by") from the file the layer already loaded.
+
+- **Which layers.** Every layer of `core/facilities.js` with `area`, except the earthquake shaking, the legislative districts and the critical habitat. Opportunity Zones, Qualified Census Tracts and New Markets tracts are kinds: they show counts and no median.
+- **The figures** are the median of the areas with the range of the middle half, how many areas fall in each class of the legend (same colors), the five highest and five lowest, and the median by tourism region. Nothing is added up or weighted: each area counts the same, so the median is not Puerto Rico's own figure, and the panel says so.
+- **Ties.** When more than five areas share the highest or lowest value, the panel gives the value and the count, not five picked at random.
+- **Less reliable estimates** (`<measure>_u` in the tract files) are marked in the ranking.
+- **Where an area is.** Its file's municipio (`m`, or `mun`), else the municipio its center falls in (hexagons, ZIP codes). A coastal hexagon whose center is in the water takes the municipio that holds the most of its corners; one with no corner on land has none and is left out of the regions only.
+- **Filters.** A region, or "Only what the map shows" (by the center of each area). "Count only this area" does not apply, and the panel says so.
+- **Workbench.** The Places tab also lists these layers, with one row per area and one column per measure of the legend's "Shade by". It starts sorted by the measure on the map, the highest first. "less reliable" and "fewer than 10 homes; not shown" stand beside the values they belong to. The CSV has every area found (the table draws 300 rows at a time) and adds the area's code (GEOID, ZIP code or hexagon id), the margins of error and cautions of the file, and the latitude and longitude of its center. `table(k)` in `areas.js` makes it, and `bench()` in `points.js` draws it.
+
 ### What is kept in the browser
 
 | Key | What |
@@ -105,7 +116,7 @@ Nothing in the workspace is a list kept by hand.
 | Workflows: sources | `data/registry.json`: every `.geojson` whose title says "points" | `registry.py` |
 | The timeline's years, the widgets' datasets | The engine (`core/datasets.js`) | `docs/adding-data.md` |
 
-So adding a dataset is what it was (`docs/adding-data.md`): once the build has run and the generated files are committed, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
+So adding a dataset is what it was (`docs/adding-data.md`): once its data file and its records are merged, the dataset is in Data, on the map and on the timeline. A new area file for Workflows is the one exception: add a line to `AREAS` in `ws_flows.js`.
 
 ## The examples of the Workflows page (15 December 2026)
 
@@ -150,7 +161,7 @@ To add an example: add it to `EXAMPLES`, add its file to the page's `on_use` lis
 2. Open a pull request. `tests.yml` runs on it; the ruleset requires its `checks` job.
 3. **Merging publishes.** `pages.yml` runs on every push to `main` that touches `site/` or `connector/` and deploys them to Azure Static Web Apps, which serves `observatory.foundationpr.org` (`docs/azure.md`). It first runs the privacy checks and bundles the connector's data. Keep a pull request as a draft if it must not go out yet.
 4. **To undo a release**, open a pull request that reverts the merge (`git revert -m 1 <merge commit>`) and merge it. The site is published again from the reverted `main`. Do not rewrite the history of `main`.
-5. Files are cached for 10 minutes (`staticwebapp.config.json`). A changed script or stylesheet needs its `?v=` raised in every page that loads it, and in the generator of a generated page.
+5. Files are cached for 10 minutes (`staticwebapp.config.json`). Publishing gives a changed script or stylesheet a new `?v=` in every page that loads it (`docs/generated-files.md`, "Version stamps"), so do not raise it by hand.
 
 ## Navigation and names since 25 November 2026
 

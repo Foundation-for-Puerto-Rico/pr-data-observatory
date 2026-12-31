@@ -3,10 +3,11 @@ name: Tests
 # Runs on every pull request. Nothing here writes to the repository.
 # The ruleset on main requires its job, "checks", before a pull request can merge. The nightly bot opens its pull requests as the observatory's
 # GitHub App (docs/automation.md), so they start this workflow like anyone's.
-# It doesn't run again on push to main: every commit there arrives through a pull request that already passed "checks", and the
-# second run used about a third of the organization's Actions minutes (November 2026). To check main after a merge, run it by hand.
+# It runs again on main after each merge: two pull requests that each pass can still break something together, and nothing makes the second one sync first.
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,6 +23,13 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Verify changed CRPs on Vivienda's approved-plan list
+        run: |
+          if ! git diff --quiet HEAD^1 HEAD -- plans_src plans.py crp_publication.py tools/plans site/data/plan_items.json site/js/crp.js; then
+            python3 crp_publication.py --live
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,6 +39,8 @@ jobs:
         with:
           node-version: "22"
       - run: pip install -r requirements.txt
+      - name: Build the generated files (docs/generated-files.md)
+        run: python generate.py
       - name: Python tests
         run: python -m unittest discover -s tests
       - name: Browser-code tests (Node)
@@ -47,30 +57,8 @@ jobs:
         run: python governance.py --protected FETCH_HEAD >> "$GITHUB_STEP_SUMMARY"
       - name: Spanish sources
         run: python i18n.py --check
-      - name: Generated files are current (Spanish bundles, dictionary, catalog, registry and ledger)
-        run: |
-          python i18n.py
-          git diff --exit-code -- site/i18n || { echo "::error::The Spanish bundles are out of date: run i18n.py and commit what it writes."; exit 1; }
-          test -z "$(git status --porcelain -- site/i18n)" || { git status --porcelain -- site/i18n; echo "::error::i18n.py writes a Spanish bundle that is not committed (a new module?): commit it."; exit 1; }
-          python catalog.py --check
-          python registry.py --check   # the ledger and registry.json describe the files as they are; dates are never compared with today
-          for f in dictionary.json dictionary_summary.json; do git show "HEAD:site/data/$f" > "$RUNNER_TEMP/$f"; done
-          python dictionary.py
-          python - <<'PY'
-          # dictionary.py stamps today's date in "built": compare everything else
-          import json, os, sys
-          bad = []
-          for f in ("dictionary.json", "dictionary_summary.json"):
-              old = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], f), encoding="utf-8"))
-              new = json.load(open(f"site/data/{f}", encoding="utf-8"))
-              for d in (old, new):
-                  d.pop("built", None)
-              if old != new:
-                  bad.append(f)
-          if bad:
-              sys.exit(f"::error::Out of date: {', '.join(bad)}. Run dictionary.py and commit what it writes.")
-          print("dictionary files are current (build date aside)")
-          PY
+      - name: Every script and style named with a version exists
+        run: python stamps.py site --check
       - name: Page weight budget
         run: python budget.py
       - name: Privacy (no contact fields in the published places)

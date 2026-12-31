@@ -1,4 +1,4 @@
-"""Municipal news pilot, December 1 to 23, 2026 (docs/municipal-news-pilot.md).
+"""Municipal news pilot, December 1 to 31, 2026 (docs/municipal-news-pilot.md).
 
 Reads a frozen copy of the archive of the "Data Observatory Municipal News" project and writes one public file for the map's
 Place panel and the area profile, plus the reports a reviewer needs. It collects nothing: no scan, no web request, no AI call.
@@ -37,7 +37,7 @@ PILOT = ROOT / "news_src" / "pilot-2026-12"
 SRC = PILOT / "source"
 OUT = ROOT / "site" / "data" / "municipal_news_pilot.json"
 SCHEMA = 1
-START, END = date(2026, 12, 1), date(2026, 12, 23)   # extended on 2026-12-23 with the scans of December 22 and 23
+START, END = date(2026, 12, 1), date(2026, 12, 31)   # extended on 2026-12-23 (scans of December 22 and 23) and on 2026-12-31 (scans of December 24 to 31)
 PR = timezone(timedelta(hours=-4))   # America/Puerto_Rico: Atlantic Standard Time all year, no daylight saving time
 SURFACE = 0.6                        # the collector's own line (config/rules.json, thresholds.surface)
 RELATIONS = ("occurred_here", "affects", "mentions", "false_match", "unresolved")
@@ -428,7 +428,7 @@ def reports(rows, M, manifest, dropped_over):
            for r in rows]
     (rep / "decisions.json").write_text(dump(out), encoding="utf-8", newline="\n")
     c = manifest["counts"]
-    L = ["# Municipal news pilot, December 1 to 23, 2026: review and exclusion report", "",
+    L = ["# Municipal news pilot, December 1 to 31, 2026: review and exclusion report", "",
          f"Written by `municipal_news.py` from the snapshot frozen at {manifest['captured_at']}. Not published.", "",
          "| Count | Number |", "|---|---|"]
     L += [f"| {k.replace('_', ' ')} | {v} |" for k, v in c.items() if not isinstance(v, dict)]

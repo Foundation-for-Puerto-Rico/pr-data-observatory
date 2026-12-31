@@ -65,7 +65,7 @@ Near the end of each quarter the Bureau issues its order for the next one.
 2. Add the order's reference bill(s) to `REFERENCE` in `electricity_bill.py`.
 3. Run `python electricity_bill.py`, `python docs/analysis/electricity-bill-2026-12/make_page.py`, `python i18n.py`, `python registry.py`, and the tests.
 
-**Before July 2027** add the FY2028 rows of GRS and GSS to `energy_src/electricity_base_rates.csv` (close the 2026-07 rows with `hasta` = 2027-06): the final order of 2026-04-15 raises the home customer charge to $16 and lowers the energy charge by about 3.3 cents. The page's notes on the base rate name these figures and need a look then too.
+**Before July 2027** add the FY2028 rows of GRS and GSS to `energy_src/electricity_base_rates.csv` (close the 2026-07 rows with `hasta` = 2027-06): the final order of 2026-04-15 raises the home customer charge to $16 and lowers the energy charge from $0.08648 to $0.06275 per kWh, about 2.4 cents (Appendix B, the adopted rates; the order's introduction says "about 3.3 cents", which no pair of adopted rates gives, so the page follows Appendix B; corrected 2026-12-29). The page's notes on the base rate name these figures and need a look then too.
 
 ## Sources
 

@@ -11,8 +11,8 @@ Estas reglas aplican a todas las personas con acceso al repo. Son pocas a propó
 3. **Puedes revisar y fusionar tu propio PR.** No hace falta la aprobación de otra persona. Revisa tú el diff completo en la pestaña **Files changed** antes de fusionar.
 4. **Antes de fusionar, confirma que:**
    - La rama está al día con `main` y no tiene conflictos.
-   - Las pruebas pasan. El workflow `tests.yml` las corre en cada PR (pruebas de Python y de Node, contrato de datos, español, archivos generados, peso de las páginas y privacidad). El ruleset de `main` exige el check `checks` antes de fusionar. En tu máquina: `python -m unittest discover -s tests` y `node --test tests/*.test.js`.
-   - Si cambiaste datos, corriste el paso de `build.py` que los genera y los archivos de `site/data/` están en el PR.
+   - Las pruebas pasan. El workflow `tests.yml` las corre en cada PR (pruebas de Python y de Node, contrato de datos, español, peso de las páginas y privacidad). El ruleset de `main` exige el check `checks` antes de fusionar. En tu máquina: `python -m unittest discover -s tests` y `node --test tests/*.test.js`.
+   - Si cambiaste datos, corriste el paso de `build.py` que los genera y los archivos de datos de `site/data/` están en el PR. El diccionario, el catálogo, el inventario y los textos en español de `site/i18n/` no van en el PR: se generan al probar y al publicar, y git los ignora (`docs/generated-files.md`). Para verlos en tu máquina, corre `python generate.py`.
    - La descripción del PR dice qué cambia y por qué, e incluye `Closes #N` por cada issue que resuelve (`Refs #N` si solo avanza).
 5. **Pide revisión cuando el cambio lo amerite.** Es opcional, pero pídela si tocas el motor compartido (`site/js/core/`), el contrato de datos, licencias o fuentes, o algo que no estás seguro de cómo afecta al resto.
 6. **Nunca reescribas la historia de `main`.** No se permite force-push ni borrar la rama.

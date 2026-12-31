@@ -122,7 +122,7 @@
         "en": "Farms and farm sales"
        },
        "note": {
-        "es": "Dos sombreados: fincas por km² en 2022 y ventas de productos agrícolas por residente. Un municipio sin valor de ventas tiene la cifra retenida por el USDA.",
+        "es": "Dos sombreados: fincas por km² en 2022 y ventas de productos agrícolas por residente. Un municipio sin valor de ventas tiene una cifra que el USDA no divulga.",
         "en": "Two shadings: farms per km² in 2022, and sales of farm products per resident. A municipality with no sales value has its figure withheld by USDA."
        },
        "show": [
@@ -212,11 +212,11 @@
         "en": ["Where is rent highest?", "Which municipalities have the most vacant homes?"]
       },
       "presets": [
-        {"id": "costs", "name": {"es": "Renta e ingreso de los inquilinos", "en": "Rent and renter income"},
-         "note": {"es": "Dos sombreados: la renta bruta mediana y el ingreso mediano de los hogares inquilinos. Donde la renta es alta y el ingreso bajo, pagar la renta pesa más.", "en": "Two shadings: the median gross rent and the median income of renter households. Where rent is high and income is low, rent weighs most."},
+        {"id": "costs", "name": {"es": "Alquiler e ingreso de los inquilinos", "en": "Rent and renter income"},
+         "note": {"es": "Dos sombreados: el alquiler bruto mediano y el ingreso mediano de los hogares inquilinos. Donde el alquiler es alto y el ingreso bajo, pagar el alquiler pesa más.", "en": "Two shadings: the median gross rent and the median income of renter households. Where rent is high and income is low, rent weighs most."},
          "show": [["median_gross_rent", "fill"], ["median_renter_income", "fill"]], "on": []},
-        {"id": "vacant", "name": {"es": "Viviendas vacantes", "en": "Vacant homes"},
-         "note": {"es": "Sombreado: la tasa de vacantes.", "en": "Shading: the vacancy rate."},
+        {"id": "vacant", "name": {"es": "Viviendas desocupadas", "en": "Vacant homes"},
+         "note": {"es": "Sombreado: la tasa de viviendas desocupadas.", "en": "Shading: the vacancy rate."},
          "show": [["vacancy_pct", "fill"]], "on": []},
         {"id": "public", "name": {"es": "Residenciales públicos", "en": "Public housing"},
          "note": {"es": "Sombreado: hogares con uno o más problemas graves de vivienda. Puntos: residenciales públicos.", "en": "Shading: households with one or more severe housing problems. Points: public housing developments."},
@@ -307,7 +307,7 @@
         "en": "Land and how it is protected or used: protected areas, the 2015 land-use plan and zoning."
       },
       "icon": "terrain", "accent": "--fpr-green",
-      "headline": {"variable": "municipalities.protected_land_pct", "norm": "value", "label": {"es": "Suelo rústico especialmente protegido (plan de usos del terreno)", "en": "Specially protected rural land (land use plan)"}, "island": {"ratio": {"num": "landuse_km2.protected", "den": "landuse_km2", "scale": 100}, "unit": "%", "d": 1}},
+      "headline": {"variable": "municipalities.protected_land_pct", "norm": "value", "label": {"es": "Suelo rústico especialmente protegido (plan de usos del terreno)", "en": "Specially protected rural land (land use plan)"}, "island": {"wmean": {"field": "protected_land_pct", "weight": "landuse_km2"}, "unit": "%", "d": 1}},
       "examples": {
         "es": ["¿Qué parte de cada municipio es área protegida?"],
         "en": ["What share of each municipality is protected land?"]
@@ -332,7 +332,7 @@
          "note": {"es": "Áreas: zonas inundables de FEMA y el área que inundaría el aumento del nivel del mar.", "en": "Areas: FEMA flood zones and the area flooded by sea level rise."},
          "show": [], "on": ["flood", "slr"]},
         {"id": "flood_people", "name": {"es": "Quién vive en una zona inundable", "en": "Who lives in a flood zone"},
-         "note": {"es": "Sombreado: residentes en un área de riesgo de inundación de FEMA, como parte de los residentes del área. Áreas: zonas inundables.", "en": "Shading: residents in a FEMA flood hazard area, as a share of the area's residents. Areas: flood zones."},
+         "note": {"es": "Sombreado: residentes en una zona de riesgo de inundación de FEMA, como parte de los residentes del área. Áreas: zonas inundables.", "en": "Shading: residents in a FEMA flood hazard area, as a share of the area's residents. Areas: flood zones."},
          "show": [["exp_flood_sfha_pop", "fill", {"norm": "shareArea"}]], "on": ["flood"]},
         {"id": "surge_people", "name": {"es": "Quién vive donde llega la marejada ciclónica", "en": "Who lives where storm surge reaches"},
          "note": {"es": "Sombreado: residentes en el área que inundaría la marejada ciclónica de un huracán de categoría 3 (casi el peor caso, marea alta; NOAA), como parte de los residentes del área.", "en": "Shading: residents in the area a category 3 hurricane's storm surge would flood (near worst case, high tide; NOAA), as a share of the area's residents."},
@@ -358,7 +358,7 @@
       },
       "presets": [
         {"id": "broadband", "name": {"es": "Dónde falta banda ancha", "en": "Where broadband is needed"},
-         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Hexágonos: la proporción por debajo de 100/20 Mbps, la velocidad que BEAD puede financiar, en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Hexagons: the share below 100/20 Mbps, the speeds BEAD can fund, in cells of about 0.74 km² (FCC, June)."},
+         "note": {"es": "Sombreado: ubicaciones sin servicio (menos de 25/3 Mbps por una tecnología confiable), como parte de las ubicaciones del área. Hexágonos: la proporción por debajo de 100/20 Mbps, la velocidad desde la que BEAD considera servida una ubicación, en celdas de unos 0.74 km² (FCC, junio).", "en": "Shading: unserved locations (below 25/3 Mbps over a reliable technology), as a share of the area's locations. Hexagons: the share below 100/20 Mbps, the speed at which BEAD counts a location as served, in cells of about 0.74 km² (FCC, June)."},
          "show": [["bb_unserved_pct", "fill", {"ramp": "red"}]], "on": ["broadband"]},
         {"id": "transit", "name": {"es": "Cobertura del transporte colectivo", "en": "Transit coverage"},
          "note": {"es": "Sombreado: residentes a 400 m o menos a pie de una parada con horario vigente. Líneas y puntos: rutas y paradas.", "en": "Shading: residents within a 400 m walk of a stop with a current timetable. Lines and points: routes and stops."},
@@ -367,7 +367,7 @@
          "note": {"es": "Puntos: estaciones de bomberos y de emergencias médicas, y cuarteles de la policía.", "en": "Points: fire and EMS stations, and police stations."},
          "show": [], "on": ["fire", "police"]},
         {"id": "water", "name": {"es": "Puentes y agua potable", "en": "Bridges and drinking water"},
-         "note": {"es": "Dos sombreados: puentes en mala condición, como parte de los puentes, y sistemas comunitarios de agua con una violación basada en la salud (EPA ECHO).", "en": "Two shadings: bridges in poor condition, as a share of bridges, and community water systems with a health-based violation (EPA ECHO)."},
+         "note": {"es": "Dos sombreados: puentes en mala condición, como parte de los puentes, y sistemas comunitarios de agua con una violación de normas de salud (EPA ECHO).", "en": "Two shadings: bridges in poor condition, as a share of bridges, and community water systems with a health-based violation (EPA ECHO)."},
          "show": [["bridges_poor_pct", "fill"], ["water_health_vio", "fill"]], "on": []}
       ],
       "status": "partial", "system": false
@@ -376,7 +376,7 @@
       "id": "infrastructure.mobility", "parent": "infrastructure", "order": 91,
       "name": {"es": "Movilidad y transporte", "en": "Mobility and transit"},
       "description": {
-        "es": "Cómo se mueven las personas: paradas, rutas y horarios del transporte público, aeropuertos, carreteras y quién vive cerca del servicio.",
+        "es": "Cómo se mueven las personas: paradas, rutas y horarios del transporte colectivo, aeropuertos, carreteras y quién vive cerca del servicio.",
         "en": "How people move: public transit stops, routes and timetables, airports, roads and who lives near service."
       },
       "icon": "directions_bus", "accent": "--fpr-green",

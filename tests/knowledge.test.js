@@ -145,7 +145,7 @@ test('the pages: one notice box on each published page with a notice, written by
     if (boxes.length) assert.ok(/icon_names=([a-z0-9_,]+)/.exec(html)[1].split(',').includes('warning'), `${a.page}: the icon font has the notice's icon`);
   }
   for (const f of fs.readdirSync(SITE).filter(f => f.endsWith('.html'))) assert.doesNotMatch(read(f), /In review:<\/b>|En revisión:<\/b>/, `${f}: the notice's words live in core/knowledge.js only`);
-  assert.deepStrictEqual(K.AREAS.filter(a => a.ai).map(a => a.id), ['routes', 'gii', 'women', 'moneycycle', 'publicmoney', 'publicspending', 'unusedfunds', 'ssi', 'urbanheat', 'landslides', 'act60', 'inflation', 'visitoreconomy', 'healthconditions', 'substanceuse', 'reservoirs', 'broadband', 'energy', 'power', 'oppzones', 'tlinks', 'treach', 'reach', 'airtravel', 'firstat', 'birds', 'tourismsupply', 'fedcivil', 'electricbill', 'cropsbyregion'], 'the areas drafted with AI help (Route analysis, GII, Women in the labor force, FEMA disaster funding and need, Urban heat) keep their disclosure');
+  assert.deepStrictEqual(K.AREAS.filter(a => a.ai).map(a => a.id), ['routes', 'gii', 'women', 'moneycycle', 'publicmoney', 'publicspending', 'unusedfunds', 'ssi', 'urbanheat', 'landslides', 'act60', 'inflation', 'visitoreconomy', 'healthconditions', 'substanceuse', 'reservoirs', 'broadband', 'energy', 'power', 'oppzones', 'tlinks', 'treach', 'reach', 'airtravel', 'firstat', 'birds', 'tourismsupply', 'fedcivil', 'electricbill', 'cropsbyregion', 'simulations'], 'the areas drafted with AI help (Route analysis, GII, Women in the labor force, FEMA disaster funding and need, Urban heat) keep their disclosure');
 });
 
 test('the registry: unique ids, a known status, a name in both languages, and a page that draws its tabs from the registry', () => {
@@ -294,7 +294,7 @@ test('no area page loads the items file on its first load: core/knowledge.js loa
     assert.doesNotMatch(read(a.page), /knowledge_items\.js/, `${a.page}: not on the first load (page-weight budget)`);
   }
   const core = fs.readFileSync(path.join(SITE, 'js', 'core', 'knowledge.js'), 'utf8'), home = read('knowledge.html');
-  assert.strictEqual(/const ITEMS_V = (\d+)/.exec(core)[1], /knowledge_items\.js\?v=(\d+)/.exec(home)[1], 'one cached copy for the home page and the area pages');
+  assert.strictEqual(/knowledge_items\.js\?v=(\d+)/.exec(core)[1], /knowledge_items\.js\?v=(\d+)/.exec(home)[1], 'one cached copy for the home page and the area pages');
   for (const it of Object.keys(K.DOMAINS)) assert.ok(K.DOMAINS[it].en && K.DOMAINS[it].es, `topic ${it} named in both languages`);
 });
 

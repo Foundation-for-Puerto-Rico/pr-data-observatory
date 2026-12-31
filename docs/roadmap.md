@@ -21,9 +21,9 @@ Cada área dice qué hay hoy, qué falta (renglones con un código, como `DX-3`)
 
 1. **Pick an item** whose status is `open`. Read the guides it names first.
 2. **Claim it.** Open a draft pull request (or an issue) whose title starts with the item's code, for example `DX-4: Head Start locations`. Change the item's status here to `in progress` with the pull request number, in the same pull request.
-3. **Follow the house rules.** `CONTRIBUTING.md` (one branch per change, tests pass, generated files committed), `docs/adding-data.md` (the checklist for a new dataset), `docs/governance.md` (sources, licenses, privacy) and `docs/i18n.md` (every visible string in Spanish and English).
+3. **Follow the house rules.** `CONTRIBUTING.md` (one branch per change, tests pass, generated files never committed), `docs/adding-data.md` (the checklist for a new dataset), `docs/governance.md` (sources, licenses, privacy) and `docs/i18n.md` (every visible string in Spanish and English).
 4. **Finish it.** When the item meets its done criteria, mark it `done` with the pull request number, or delete it and add a line to the change log at the end.
-5. **Expect conflicts in generated files.** Many branches rebuild the same files (`site/data/catalog.json`, `site/data/dictionary*.json`, `site/i18n/es.*.js`, `site/js/knowledge_items.js`, the data contract). Merge `main` into your branch and run the generators again (`python dictionary.py`, `python catalog.py`, `python registry.py`, `python i18n.py`, `python knowledge.py`) instead of resolving those files by hand.
+5. **Leave the generated files out.** The dictionary, the catalog, the inventory and the Spanish bundles are built when the site is tested and published, and git ignores them (`docs/generated-files.md`). Run `python generate.py` to see them on your computer. `site/js/knowledge_items.js` is still stored: after a conflict there, run `python knowledge.py`.
 
 "Decision N" in this repository refers to FPR's internal decision log, which is not public (see the README). Each guide describes what the decision changed.
 
@@ -192,6 +192,7 @@ Make it easy and consistent to build good interactive charts and maps in the Kno
 | VZ-6 | **Take areas out of review.** For each of the 26 areas with the marker, list who must review it (the `reviewer` field), collect the review, and drop the marker when it is done. | needs decision | `knowledge_src/items.json` (`review`, `reviewer`) |
 | VZ-7 | **Planned actions in the areas.** Once area 2 has items, show what is planned beside what has happened in the relevant areas (for example, WCRP and hazards). | open (after AP-5) | Area 2 |
 | VZ-8 | **Accessibility and phone checks for charts**: contrast, focus order, screen-reader text and narrow screens, measured on every area page. | open | `tests/browser/` |
+| VZ-9 | **Simulations**: one area page that plays simulated hazards step by step with one shared control (`site/js/sim_player.js`). Storm surge by hurricane category first (NOAA SLOSH), then road closures (own estimate, needs a specialist's review). | in progress (both built 2026-12-23; the flood button and the fires by month 2026-12-24; tsunami evacuation on foot 2026-12-28) | `docs/simulations.md`, `surge_surface.py`, `road_closures.py`, `fires.py`, `tsunami_walk.py` |
 
 ### Done when
 

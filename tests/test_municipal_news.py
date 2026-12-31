@@ -68,8 +68,8 @@ class Importer(unittest.TestCase):
         for d in self.decisions:
             collector[d["collector_status"]] += 1
         self.assertGreater(collector["surfaced"], rr["surfaced"])   # the archive kept receiving records after the range run
-        self.assertEqual(len(self.manifest["sources"]), 28)   # 24 files of the first snapshot, the archive days of December 22 and 23, and the two feed files
-        self.assertEqual(sum(1 for f in self.manifest["sources"] if f["file"].startswith("archive/")), 23)
+        self.assertEqual(len(self.manifest["sources"]), 35)   # 24 files of the first snapshot, the archive days of December 22 and 23, the two feed files, and the seven archive days of December 24 to 31 (there is none for December 25)
+        self.assertEqual(sum(1 for f in self.manifest["sources"] if f["file"].startswith("archive/")), 30)   # December 1 to 31 without December 25, for which the collector has no file
 
     def test_the_collectors_feed_files_agree_with_the_archive(self):
         """data/latest.json holds the same records as the archive, and data/status.json says when each source last worked."""
@@ -90,11 +90,11 @@ class Importer(unittest.TestCase):
         self.assertNotIn("weather_alerts", self.public)        # alerts expire within hours; a frozen copy would mislead
 
     def test_window_and_days(self):
-        self.assertEqual(self.public["window"], {"start": "2026-12-01", "end": "2026-12-23", "timezone": "America/Puerto_Rico"})
+        self.assertEqual(self.public["window"], {"start": "2026-12-01", "end": "2026-12-31", "timezone": "America/Puerto_Rico"})
         self.assertEqual(mn.local_day("2026-12-02T03:30:00+00:00"), date(2026, 12, 1))   # 11:30 p.m. on December 1 in Puerto Rico
         self.assertEqual(mn.local_day("2026-12-02T04:00:00+00:00"), date(2026, 12, 2))
-        self.assertEqual([d.isoformat() for d in mn.window_of("last7")], ["2026-12-17", "2026-12-23"])
-        self.assertEqual([d.isoformat() for d in mn.window_of("last14")], ["2026-12-10", "2026-12-23"])
+        self.assertEqual([d.isoformat() for d in mn.window_of("last7")], ["2026-12-25", "2026-12-31"])
+        self.assertEqual([d.isoformat() for d in mn.window_of("last14")], ["2026-12-18", "2026-12-31"])
 
     def test_current_exclusion_rules_apply_to_older_records(self):
         rx = mn.rules()

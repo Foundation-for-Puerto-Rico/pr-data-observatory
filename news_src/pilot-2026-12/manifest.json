@@ -7,12 +7,12 @@
  },
  "window": {
   "start": "2026-12-01",
-  "end": "2026-12-23",
+  "end": "2026-12-31",
   "timezone": "America/Puerto_Rico"
  },
- "collected_through": "2026-12-23T18:57:14+00:00",
- "newest_publication": "2026-12-23T18:37:00+00:00",
- "captured_at": "2026-12-23T21:06:06+00:00",
+ "collected_through": "2026-12-31T14:21:38+00:00",
+ "newest_publication": "2026-12-31T14:10:03+00:00",
+ "captured_at": "2026-12-31T14:40:56+00:00",
  "evidence_level": "headline",
  "sources": [
   {
@@ -147,13 +147,48 @@
   },
   {
    "file": "feed/latest.json",
-   "sha256": "67a541a3328f34acad364b1c35ed858e419bb72b7a6c9dadcea4b57d0e7ce48e",
-   "bytes": 557137
+   "sha256": "366b2b7374aca4a9e8b6117efe903268fa8e111af9136266be747bf6cc56928d",
+   "bytes": 563471
   },
   {
    "file": "feed/status.json",
-   "sha256": "d44d0f7431c7feb5f4a62a5b6c86875e6bd1e486ed3808a4636c4bd1d5790421",
-   "bytes": 13179
+   "sha256": "f6b4f15550c513e4d171583e43de59f8c5cce34ffc678ba049bad0e6ec48b07a",
+   "bytes": 13280
+  },
+  {
+   "file": "archive/2026-12-24.json",
+   "sha256": "0c7305f93dd9a412ab461f2c27912c28f4968bb177fc8fdb4f3b8591a15b18a3",
+   "bytes": 95077
+  },
+  {
+   "file": "archive/2026-12-26.json",
+   "sha256": "49cf23bf58f7acd1c5b98189bb6bb1ad11e1a8b75be15be0b18bed72d38a155c",
+   "bytes": 140026
+  },
+  {
+   "file": "archive/2026-12-27.json",
+   "sha256": "4e59fbee3d5375ae1247b5a7687a823e6444ff632726b6a2c5dd2fd60667de9a",
+   "bytes": 89679
+  },
+  {
+   "file": "archive/2026-12-28.json",
+   "sha256": "ab5699d88ec3d2bd4916b1cae353760c9a76f28f40cf2f180b38fc4fbd0dd9d6",
+   "bytes": 133688
+  },
+  {
+   "file": "archive/2026-12-29.json",
+   "sha256": "2d248153d0662d54e344ce665ec6d9abacf4955247573bea20fd835f91ebbcd3",
+   "bytes": 163283
+  },
+  {
+   "file": "archive/2026-12-30.json",
+   "sha256": "7c4156bf4bf4eafe21addc86b3b7d229c5ef37fd548238c4c6451a6200c35bec",
+   "bytes": 106188
+  },
+  {
+   "file": "archive/2026-12-31.json",
+   "sha256": "f6ebb0813180edf3f3ea4595d6a568195c24ee15d72ccee7898007c8061fb7c9",
+   "bytes": 115900
   }
  ],
  "range_run": {
@@ -171,34 +206,36 @@
   }
  },
  "counts": {
-  "archive_records": 1650,
-  "stories": 1645,
+  "archive_records": 2402,
+  "stories": 2397,
   "records_merged_as_duplicates": 5,
   "stories_seen_on_more_than_one_day": 3,
-  "eligible_stories": 301,
-  "eligible_associations": 323,
-  "eligible_source_articles": 399,
-  "municipios_with_eligible_stories": 56,
-  "review_stories": 797,
-  "excluded_stories": 547,
+  "eligible_stories": 381,
+  "eligible_associations": 413,
+  "eligible_source_articles": 503,
+  "municipios_with_eligible_stories": 63,
+  "review_stories": 1246,
+  "excluded_stories": 770,
   "review_by_reason": {
-   "no_supported_municipio": 93,
-   "weak_place_match": 704
+   "no_supported_municipio": 195,
+   "weak_place_match": 1051
   },
   "excluded_by_reason": {
-   "no_observatory_theme": 343,
-   "review_not_news": 61,
+   "no_observatory_theme": 471,
+   "review_not_news": 87,
    "review_not_puerto_rico": 6,
-   "review_sensitive": 83,
-   "review_sports": 54
+   "review_sensitive": 121,
+   "review_sports": 63,
+   "sensitive_crime": 17,
+   "sensitive_death_or_injury": 5
   },
   "associations_not_shown_by_relation": {
-   "false_match": 1,
-   "mentions": 1,
-   "unresolved": 1
+   "false_match": 3,
+   "mentions": 2,
+   "unresolved": 2
   },
-  "developments_with_several_stories": 52,
-  "overviews": 149,
+  "developments_with_several_stories": 66,
+  "overviews": 146,
   "overviews_dropped_as_stale": 0
  },
  "generation": {
@@ -225,24 +262,24 @@
  },
  "feed": {
   "latest": {
-   "updated": "2026-12-23T18:52:58.060704+00:00",
+   "updated": "2026-12-31T14:18:09.794763+00:00",
    "covers_days": 7,
    "municipios": 78,
-   "surfaced_stories": 342,
-   "possible_stories": 287,
+   "surfaced_stories": 361,
+   "possible_stories": 303,
    "all_in_archive": true,
-   "weather_alerts_not_copied": 4
+   "weather_alerts_not_copied": 1
   },
   "status": {
-   "updated": "2026-12-23T18:52:58.060704+00:00",
+   "updated": "2026-12-31T14:18:09.794763+00:00",
    "sources": [
     {
      "source": "El Nuevo Día",
      "kind": "feed",
      "ok": true,
      "items": 30,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -250,8 +287,8 @@
      "kind": "feed",
      "ok": true,
      "items": 30,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -259,17 +296,17 @@
      "kind": "feed",
      "ok": true,
      "items": 50,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Metro Puerto Rico",
      "kind": "feed",
      "ok": true,
-     "items": 45,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 46,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -277,8 +314,8 @@
      "kind": "feed",
      "ok": true,
      "items": 50,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -286,8 +323,8 @@
      "kind": "feed",
      "ok": true,
      "items": 50,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -295,8 +332,8 @@
      "kind": "feed",
      "ok": true,
      "items": 50,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -304,8 +341,8 @@
      "kind": "feed",
      "ok": true,
      "items": 25,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -313,8 +350,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -322,8 +359,8 @@
      "kind": "feed",
      "ok": true,
      "items": 8,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -331,8 +368,8 @@
      "kind": "feed",
      "ok": true,
      "items": 5,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -340,8 +377,8 @@
      "kind": "feed",
      "ok": true,
      "items": 12,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -349,8 +386,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -358,8 +395,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -367,8 +404,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -376,8 +413,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -385,8 +422,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -394,8 +431,8 @@
      "kind": "feed",
      "ok": true,
      "items": 15,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -403,8 +440,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -412,8 +449,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -421,8 +458,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -430,8 +467,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -439,8 +476,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -448,8 +485,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -457,8 +494,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -466,8 +503,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -475,8 +512,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -484,8 +521,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -493,8 +530,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -502,8 +539,8 @@
      "kind": "feed",
      "ok": true,
      "items": 10,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -511,44 +548,44 @@
      "kind": "feed",
      "ok": true,
      "items": 30,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News search",
      "kind": "google_news",
      "ok": true,
-     "items": 646,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 565,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": true
     },
     {
      "source": "Google News: sanjuandailystar.com",
      "kind": "google_news_site",
      "ok": true,
-     "items": 1,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 2,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: newsismybusiness.com",
      "kind": "google_news_site",
      "ok": true,
-     "items": 12,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 8,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: caribbeanbusiness.com",
      "kind": "google_news_site",
-     "ok": true,
+     "ok": false,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -556,17 +593,17 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: sincomillas.com",
      "kind": "google_news_site",
-     "ok": true,
-     "items": 6,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "ok": false,
+     "items": 0,
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -574,35 +611,35 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 2,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: victoria840.com",
      "kind": "google_news_site",
-     "ok": true,
-     "items": 3,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "ok": false,
+     "items": 0,
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: teleonce.com",
      "kind": "google_news_site",
-     "ok": true,
-     "items": 100,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "ok": false,
+     "items": 0,
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: wapa.tv",
      "kind": "google_news_site",
      "ok": true,
-     "items": 100,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 98,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -610,17 +647,17 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: wkaq580.com",
      "kind": "google_news_site",
-     "ok": true,
-     "items": 5,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "ok": false,
+     "items": 0,
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -628,26 +665,26 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: radiopaz810.com",
      "kind": "google_news_site",
-     "ok": true,
+     "ok": false,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: elcalce.com",
      "kind": "google_news_site",
      "ok": true,
-     "items": 4,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 6,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -655,8 +692,8 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -664,8 +701,8 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -673,8 +710,8 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -682,17 +719,17 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "Google News: vocesdelsurpr.com",
      "kind": "google_news_site",
-     "ok": true,
+     "ok": false,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-30T18:34:32.028156+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -700,8 +737,8 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
@@ -709,55 +746,59 @@
      "kind": "google_news_site",
      "ok": true,
      "items": 0,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     },
     {
      "source": "National Weather Service alerts",
      "kind": "official_alert",
      "ok": true,
-     "items": 4,
-     "last_ok": "2026-12-23T18:52:58.060704+00:00",
-     "last_run": "2026-12-23T18:52:58.060704+00:00",
+     "items": 1,
+     "last_ok": "2026-12-31T14:18:09.794763+00:00",
+     "last_run": "2026-12-31T14:18:09.794763+00:00",
      "partial": false
     }
    ],
    "errors": {
-    "Google News search": "Aguas Buenas: HTTPError: HTTP Error 429: Too Many Requests",
-    "Google News: caribbeanbusiness.com": "no items in the window (quiet outlet, or Google does not index it)",
+    "Google News search": "Carolina: HTTPError: HTTP Error 429: Too Many Requests",
+    "Google News: caribbeanbusiness.com": "HTTPError: HTTP Error 429: Too Many Requests",
     "Google News: 9millones.com": "no items in the window (quiet outlet, or Google does not index it)",
+    "Google News: sincomillas.com": "HTTPError: HTTP Error 429: Too Many Requests",
+    "Google News: victoria840.com": "HTTPError: HTTP Error 429: Too Many Requests",
+    "Google News: teleonce.com": "HTTPError: HTTP Error 429: Too Many Requests",
     "Google News: univision.com/local/puerto-rico-wlii": "no items in the window (quiet outlet, or Google does not index it)",
+    "Google News: wkaq580.com": "HTTPError: HTTP Error 429: Too Many Requests",
     "Google News: waparadio.com": "no items in the window (quiet outlet, or Google does not index it)",
-    "Google News: radiopaz810.com": "no items in the window (quiet outlet, or Google does not index it)",
+    "Google News: radiopaz810.com": "HTTPError: HTTP Error 429: Too Many Requests",
     "Google News: wjournalpr.com": "no items in the window (quiet outlet, or Google does not index it)",
     "Google News: theweeklyjournal.com": "no items in the window (quiet outlet, or Google does not index it)",
     "Google News: lasemanapr.com": "no items in the window (quiet outlet, or Google does not index it)",
     "Google News: elexpresso.com": "no items in the window (quiet outlet, or Google does not index it)",
-    "Google News: vocesdelsurpr.com": "no items in the window (quiet outlet, or Google does not index it)",
+    "Google News: vocesdelsurpr.com": "HTTPError: HTTP Error 429: Too Many Requests",
     "Google News: laislaoeste.com": "no items in the window (quiet outlet, or Google does not index it)",
     "Google News: mayaguezsabeamango.com": "no items in the window (quiet outlet, or Google does not index it)"
    }
   }
  },
  "investments": {
-  "ledger_records": 192,
-  "announcements": 162,
-  "with_an_amount": 155,
+  "ledger_records": 200,
+  "announcements": 167,
+  "with_an_amount": 160,
   "with_jobs": 25,
-  "naming_a_municipio": 91,
-  "municipios_named": 42,
+  "naming_a_municipio": 94,
+  "municipios_named": 43,
   "records_merged_as_the_same_announcement": 12,
   "left_out_by_reason": {
-   "aggregate": 9,
+   "aggregate": 11,
    "not_an_investment": 6,
-   "not_puerto_rico": 3
+   "not_puerto_rico": 4
   },
   "sources": [
    {
     "file": "investments/ledger.json",
-    "sha256": "88e8575cfd64df37c1446baac9cb838ce81946eb25f969954abde90ac5a2078e",
-    "bytes": 455310
+    "sha256": "47ba1dea512a05d46d2ccda22d5554a3d2eb0d5d60265195cc4655059bd97bc3",
+    "bytes": 466690
    },
    {
     "file": "investments/searches.json",
@@ -765,6 +806,6 @@
     "bytes": 6426
    }
   ],
-  "captured_at": "2026-12-23T21:06:06+00:00"
+  "captured_at": "2026-12-31T14:40:56+00:00"
  }
 }

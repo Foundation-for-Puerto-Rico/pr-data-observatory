@@ -63,7 +63,7 @@ test('every source link is kept and is http or https', () => {
 });
 
 test('dates are publication days in Puerto Rico, closed at both ends', () => {
-  assert.deepStrictEqual(doc.presets, { all: ['2026-12-01', '2026-12-23'], last14: ['2026-12-10', '2026-12-23'], last7: ['2026-12-17', '2026-12-23'] });
+  assert.deepStrictEqual(doc.presets, { all: ['2026-12-01', '2026-12-31'], last14: ['2026-12-18', '2026-12-31'], last7: ['2026-12-25', '2026-12-31'] });
   for (const s of Object.values(doc.stories)) {
     const local = new Date(new Date(s.published).getTime() - 4 * 3600e3).toISOString().slice(0, 10);   // Puerto Rico is UTC-4 all year
     assert.strictEqual(s.day, local);
@@ -78,7 +78,7 @@ test('dates are publication days in Puerto Rico, closed at both ends', () => {
   const two = N.select(doc, busiest, st({ nw: days[0] + '_' + d }));
   assert.strictEqual(two.list.length, all.list.filter(r => r.s.day >= days[0] && r.s.day <= d).length);
   const wide = N.select(doc, busiest, st({ nw: '2026-11-01_2027-01-31' }));
-  assert.deepStrictEqual([wide.from, wide.to], ['2026-12-01', '2026-12-23']);
+  assert.deepStrictEqual([wide.from, wide.to], ['2026-12-01', '2026-12-31']);
   assert.strictEqual(wide.list.length, all.list.length);
   for (const bad of ['2026-12-10_2026-12-05', '2026-02-30_2026-12-05', 'yesterday', '__proto__', '2026-12-05']) assert.strictEqual(st({ nw: bad }).w, 'all', bad);
   const l7 = N.select(doc, busiest, st({ nw: 'last7' }));

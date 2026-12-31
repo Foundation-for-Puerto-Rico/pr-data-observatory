@@ -33,9 +33,8 @@ keeping a copy.
 2. Run the command of the unit in the table below. A command with `--refresh` downloads the newest release; without it, the build uses the
    files already in `cache/`.
 3. Read what changed: `git diff --stat`, and the figures of any page the table's last column names.
-4. Run the checks the Tests workflow runs: `python -m unittest discover -s tests`, `node --test tests/*.test.js`, `python contract.py`,
-   `python i18n.py --check`, `python registry.py --check` and `python catalog.py --check`. A rebuild that changes a register also needs
-   `python dictionary.py` and `python registry.py`.
+4. Run `python generate.py` (`docs/generated-files.md`), then the checks the Tests workflow runs: `python -m unittest discover -s tests`, `node --test tests/*.test.js`, `python contract.py`,
+   `python i18n.py --check` and `python budget.py`.
 5. Open a pull request. A refresh that brings a new year of data needs a fresh reading of the source's terms (`python source_terms.py`). A
    pull request that changes a file of rule 4.8 needs a second person's approval.
 6. After the merge, the daily issue "Data freshness" stops listing the release.
@@ -60,7 +59,7 @@ Each unit is one command. The schedule of every source, local or not, is in `doc
 | `osm` | OpenStreetMap roads and places (Geofabrik) | python roads.py, python gazetteer.py, then python build.py --refresh-network; python facilities.py --refresh osm (police stations); python community_assets.py --refresh townhall (city halls); python power_lines.py --refresh (transmission lines) | — |
 | `wcrp` | WCRP Risk and Vulnerability Indicators (ArcGIS, PlanningCDBG) | python wcrp_rvi.py --refresh | WCRP is a HUD CDBG-DR program: its files wait for Finance and Compliance review (HANDOFF), so a rebuild is run and reviewed by a person, never merged by itself. |
 | `spending-pica` | Planning Board four-year investment program (PICA) | python pica.py --refresh (needs pdftotext from poppler); then python money_layers.py (the Public money per resident map layer reads these files) | The program is a PDF read with pdftotext, which the clean runner does not have. |
-| `inflation` | DTRH consumer price index of Puerto Rico; Cleveland Fed inflation expectations; Philadelphia Fed Survey of Professional Forecasters; Census ACS 1-year (median household income) | python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py; raise js/i18n.js ?v= on inflation.html when its Spanish bundle changes | The page's text carries the latest month's figures, so a new month rewrites the page and its Spanish bundle, which a person checks before it is published. |
+| `inflation` | DTRH consumer price index of Puerto Rico; Cleveland Fed inflation expectations; Philadelphia Fed Survey of Professional Forecasters; Census ACS 1-year (median household income) | python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py | The page's text carries the latest month's figures, so a new month rewrites the page and its Spanish bundle, which a person checks before it is published. |
 | `essentials` | (no source of its own) | python essentials.py --refresh (downloads the newest Overture places, about 130 MB, and Geofabrik's Puerto Rico extract, about 75 MB; the OpenStreetMap check needs osmium) | — |
 | `degrees` | NCES IPEDS completions | python degrees.py --refresh (downloads two IPEDS ZIP files a year, about 10 MB each, from NCES) | — |
 | `school_conditions` | Civil Rights Data Collection (Urban Institute portal) | python school_conditions.py --refresh (Puerto Rico's all-students rows of three CRDC files a year from the Urban Institute's portal) | — |

@@ -3,7 +3,8 @@ name: Publish site
 on:
   push:
     branches: [main]
-    paths: ["site/**", "connector/**", ".github/workflows/pages.yml"]
+    # The sources of the generated files are here too: a change to one of them alone changes the site (generate.py; docs/generated-files.md).
+    paths: ["site/**", "connector/**", "dictionary_src/**", "i18n_src/**", "*.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +22,16 @@ jobs:
       contents: read   # the deploy token is the only credential this job needs
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # the whole history, for the date each file was last published (ledger.py, publication_days) ...
+          filter: blob:none       # ... without the old contents of the files
+      - name: Check the CRP register before deployment
+        run: |
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || ! git diff --quiet HEAD^1 HEAD -- plans_src plans.py crp_publication.py tools/plans site/data/plan_items.json site/js/crp.js; then
+            python3 crp_publication.py --live
+          else
+            python3 crp_publication.py
+          fi
       - name: Privacy check (no contact fields in the published data)
         run: |
           python3 - <<'PY'
@@ -38,6 +49,17 @@ jobs:
         run: python3 places_refresh.py --check
       - name: Tourism supply over time (each Overture release counted by the page's rules; the newest equals tourism_supply.json; decision 131 step 7)
         run: python3 tourism_change.py --check
+      # Any of these stops publishing, and the site stays as it was.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the generated files (the dictionary, the catalog, the inventory and the Spanish bundles; docs/generated-files.md)
+        run: python generate.py
+      - name: Data contract, Spanish and page weight of what is about to be published
+        run: |
+          python contract.py
+          python i18n.py --check
+          python budget.py
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -88,6 +110,9 @@ jobs:
             echo "$file -> $url ($(du -k /tmp/layer.gz | cut -f1) KB gzip)"
             rm "$file"
           done < /tmp/large_layers.tsv
+      # After the page weights, which count the files as stored. Only this copy changes; the repository keeps its numbers.
+      - name: Set the version stamps of the scripts and styles from their content (docs/generated-files.md)
+        run: python stamps.py site
       - name: Size check (the Static Web App holds at most 500 MB for each environment)
         run: |
           mb=$(du -smc site connector | tail -1 | cut -f1)
@@ -102,3 +127,8 @@ jobs:
           api_location: connector
           skip_app_build: true
           skip_api_build: true   # the packages are already in connector/.python_packages (step above)
+      - name: The generated files are on the site (git ignores them, so nothing else would say that they were left out)
+        run: |
+          for f in data/registry.json data/catalog.json data/dictionary_list.json data/dcat.jsonld i18n/es.map.js; do
+            curl -fsS --retry 5 --retry-delay 10 --retry-all-errors -o /dev/null -w "%{http_code} %{url_effective}\n" "https://observatory.foundationpr.org/$f"
+          done

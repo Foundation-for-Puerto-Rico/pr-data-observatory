@@ -57,8 +57,9 @@ const ProfRegion = (() => {
       if (split) return { value: sumOf(i => a[i]), moe: null, how: 'sum-split' };
       return { value: sumOf(i => a[i]), moe: m && ids.every(i => m[i] != null) ? Math.sqrt(sumOf(i => m[i] ** 2)) : null, how: 'sum' };
     }
-    const byLand = (snap && snap.island && snap.island.mean === 'land_km2') || LAND.test(v.key);
-    const wf = byLand ? (i) => X.geo.area[i] : (snap && snap.island && snap.island.mean) || RES2020.test(v.key) ? (i) => field(i, (snap && snap.island && snap.island.mean) || 'population_2020') : (i) => (W.pop || [])[i];
+    const byPlan = snap && snap.island && snap.island.mean === 'landuse_km2', byLand = byPlan || LAND.test(v.key);   // byPlan: the land the land use plan classifies, without water and roads
+    const planned = (i) => { const a = field(i, 'landuse_km2'); return a ? Object.values(a).reduce((t, x) => t + (x || 0), 0) : null; };
+    const wf = byPlan ? planned : byLand ? (i) => X.geo.area[i] : (snap && snap.island && snap.island.mean) || RES2020.test(v.key) ? (i) => field(i, (snap && snap.island && snap.island.mean) || 'population_2020') : (i) => (W.pop || [])[i];
     if (ids.some(i => !(wf(i) > 0))) return null;
     const w = sumOf(wf);
     return { value: sumOf(i => a[i] * wf(i)) / w, moe: null, how: byLand ? 'avg-land' : 'avg' };
@@ -132,5 +133,5 @@ const ProfRegion = (() => {
   }
 
   if (typeof module === 'object' && module.exports) module.exports = { agg, weights, POOL, CHANGE, LAND };
-  return { agg, rowOf, render, csv, POOL };
+  return { agg, rowOf, render, csv, POOL, MARK, HOW };
 })();

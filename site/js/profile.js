@@ -33,8 +33,46 @@ async function profRest() {
   draw();
 }
 
-/** The page's place: a region (profile_region.js) or a municipio. */
-const draw = () => { const r = P.reg ? (profNews(null), ProfRegion.render(P.reg, regionCtx())) : render(P.area); tourism(); find(); return r; };
+/** The first of two places side by side: the page's region or district, or its municipio in the same form. */
+const firstPlace = () => { const n = E().geo.names[P.area]; return P.reg || { id: geoidOf(P.area), kind: 'muni', ids: [geoidOf(P.area)], name: { en: n, es: n } }; };
+/** The page's place: a region (profile_region.js) or a municipio, alone or beside a region or district (profile_compare.js). */
+const draw = () => {
+  const vs = P.vs && P.vsOk; vsMenu();
+  document.body.classList.toggle('pf-two', !!vs);   // the link to the map and the tourism block are of one place: css/profile.css leaves them out
+  if (vs) { profNews(null); cmpLink(); ProfCompare.render(firstPlace(), P.vs, regionCtx()); } else { if (P.reg) { profNews(null); ProfRegion.render(P.reg, regionCtx()); } else render(P.area); tourism(); }   // the news pilot is of one municipio: hidden for a region and for two places
+  find();
+};
+/** The "Compare with" menu: every other region and district (docs/regions.md), for a municipio those it is in first. The comparison is loaded the first time one is chosen. */
+function vsMenu() {
+  const sel = $('#pVs'); $('#pVsBox').hidden = false;
+  sel.innerHTML = `<option value="">${esc(P.reg ? T('Another region or district…') : T('A region or district…'))}</option>` + areaGroups(firstPlace());
+  sel.value = P.vs ? (P.vs.w ? 'd:' : 'r:') + P.vs.id : '';
+}
+function vsLoad() {
+  const js = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.head.append(s); });
+  return P.vsP || (P.vsP = Promise.all([I18N.load('regioncompare'), js('js/core/mapby.js?v=1'), js('js/profile_compare.js?v=5')]).then(() => { P.vsOk = true; }, e => { P.vsP = null; throw e; }));
+}
+/** Compares the page's place with `reg` (null: with none) and keeps it in the address (vs=). */
+function compareWith(reg) {
+  const a = firstPlace(); P.vs = reg && reg.id !== a.id && !sameArea(reg, a) ? reg : null;
+  const u = new URL(location.href); if (P.vs) u.searchParams.set('vs', P.vs.id); else u.searchParams.delete('vs'); history.replaceState(null, '', u);
+  if (!P.vs || P.vsOk) { draw(); return; }
+  draw(); vsLoad().then(draw, () => { P.notice = T('The comparison could not be loaded. Check your connection and choose the second place again.'); P.vs = null; draw(); P.notice = ''; });
+}
+/** The place a value of the menus names: 'r:ersv', 'd:rd-27', 'r:custom'. */
+const placeOf = (val) => (val === 'r:custom' ? P.own : val.startsWith('r:') ? P.regions.find(r => r.id === val.slice(2)) : P.districts.find(d => d.id === val.slice(2))) || null;
+/** Two regions of the same whole municipios (the Eastern Region and Porta del Mar) have the same figures: nothing to compare. So do a municipio and a district inside it, whose
+    figures are the municipio's by its share of residents: every rate is the same. */
+const sameArea = (a, b) => ((!a.w && !b.w) || a.kind === 'muni' || b.kind === 'muni') && a.ids.length === b.ids.length && a.ids.every(g => b.ids.includes(g));
+/** The regions and the districts as groups of a menu. With `beside`, the places to compare with it: not itself, and one of the same municipios cannot be chosen. */
+function areaGroups(beside) {
+  const lg = I18N.lang === 'es' ? 'es' : 'en', name = (r) => (r.kind === 'house' ? (r.place ? T('District {n} · {place}', { n: r.n, place: r.place[lg] || r.place.en }) : T('District {n}', { n: r.n })) : r.name[lg] || r.name.en);
+  const opt = (r) => { const same = beside && sameArea(r, beside); return `<option value="${r.w ? 'd:' : 'r:'}${esc(r.id)}"${same ? ' disabled' : ''}>${esc(same ? T(r.w ? '{name} (inside the municipality: the same rates)' : '{name} (the same municipios)', { name: name(r) }) : name(r))}</option>`; };
+  const mine = beside && beside.kind === 'muni' ? [...P.regions, ...P.districts].filter(r => r.ids.includes(beside.id)) : [], inside = (r) => mine.includes(r);
+  const group = (label, list) => { const l = list.filter(r => !beside || (r.id !== beside.id && !inside(r))); return l.length ? `<optgroup label="${esc(label)}">${l.map(opt).join('')}</optgroup>` : ''; };
+  return (mine.length ? `<optgroup label="${esc(T('Where {name} is', { name: beside.name.en }))}">${mine.map(opt).join('')}</optgroup>` : '')
+    + group(T('Regions'), P.regions) + group(T('Senatorial districts'), P.districts.filter(d => d.kind === 'senate')) + group(T('Representative districts'), P.districts.filter(d => d.kind === 'house'));
+}
 /** The tourism supply block under the title (js/profile_tourism.js; decision 131, step 6): a municipio, a tourism region or the Eastern Region. */
 const tourism = () => window.ProfTourism && ProfTourism.show($('#pTourism'), P.reg ? { reg: P.reg } : { id: geoidOf(P.area), name: E().geo.names[P.area] }, { T, Tn, fmt, esc, lang: I18N.lang === 'es' ? 'es' : 'en' });
 const dnameOf = (id) => { const d = P.catalog.domains.find(x => x.id === id); return d ? I18N.name(d) : T('Other'); };
@@ -113,19 +151,36 @@ function find() {
     const a = document.querySelector(`#profNav a[href="#${sec.id}"]`); if (a) { a.hidden = !k; a.querySelector('small').textContent = k; }
     sec.querySelector('h2 small').textContent = Tn(k, '{n} dataset', '{n} datasets');
   });
-  fits();
   $('#pFound').textContent = !words.length ? '' : !P.complete ? T('Loading the other fields…') : n ? T('{n} of {total} datasets', { n: fmt(n), total: fmt(total) }) : T('No dataset has those words. Try a shorter word.');
+  fits();
 }
-/** Marks the tables that fit the page's width: only those can keep a group's row in view (css/profile.css); a wider one scrolls sideways in its frame. */
+/** How the tables are laid out (css/profile.css). When all fit the page's width they stay tables (fits). When one is wider, all are stacked: the dataset's name and its trend on
+    one line and its values under them, in columns as wide as the page, so nothing scrolls sideways. In both, the row of the group being read stays under the search
+    box, whose height changes when its count goes to a second line. The roles keep a stacked table a table for screen readers. */
+const ROLES = { TABLE: 'table', THEAD: 'rowgroup', TBODY: 'rowgroup', TR: 'row', TD: 'cell' };
 function fits() {
-  const all = [...document.querySelectorAll('#pSections .tbl-wrap')], ok = all.map(w => w.scrollWidth <= w.clientWidth + 1);
-  all.forEach((w, k) => w.classList.toggle('fits', ok[k]));
+  const all = [...document.querySelectorAll('#pSections .tbl-wrap')];
+  all.forEach(w => w.classList.remove('stack'));
+  const ok = all.every(w => w.scrollWidth <= w.clientWidth + 1);   // one layout for the whole page
+  all.forEach(w => {
+    w.classList.toggle('fits', ok); w.classList.toggle('stack', !ok);
+    if (ok || w.dataset.roles) return;
+    w.dataset.roles = '1'; w.style.setProperty('--pf-cols', w.querySelectorAll('thead th').length - 2);   // without the name and the trend
+    w.querySelectorAll('table, thead, tbody, tr, td, th').forEach(e => e.setAttribute('role', ROLES[e.tagName] || (e.closest('thead') ? 'columnheader' : 'rowheader')));
+  });
+  $('#pSections').style.setProperty('--pf-find', $('#pFindBar').offsetHeight + 'px');
 }
 /** Typing far down the list brings its start back under the box: the rows that match may all be above. */
 function findTyped() {
   find();
   const bar = $('#pFindBar').getBoundingClientRect(), top = $('#pSections').getBoundingClientRect().top;
   if (top < bar.bottom - 1) window.scrollBy(0, top - bar.bottom - 8);
+}
+
+/** "Compare municipalities": of a municipio's page only. */
+function cmpLink() {
+  $('#pCmp').hidden = !!P.reg; if (P.reg) return;
+  $('#pCmp').href = 'compare.html' + location.search.replace(/[?&](area|region|vs|brief|y)=[^&]*/g, '').replace(/^&/, '?') + '#m=' + geoidOf(P.area) + yq();   // this municipality first, in the year of this page; the comparison asks for the second (docs/municipality-focus.md)
 }
 
 function render(i) {
@@ -136,8 +191,7 @@ function render(i) {
   $('#pTitle').textContent = name;
   $('#pLede').textContent = T('{region} · {pop} residents (Census 2020) · {area} km² of land · code {geoid}', { region: m.region || '', pop: fmt(m.population_2020 || 0), area: fmt(m.land_km2 || 0), geoid: geoidOf(i) });
   $('#pMap').href = 'index.html#' + encodeURIComponent(name);
-  $('#pCmp').hidden = false; $('#pCmp').href = 'compare.html' + location.search.replace(/[?&](area|region|y)=[^&]*/g, '').replace(/^&/, '?') + '#m=' + geoidOf(i) + yq();   // this municipality first, in the year of this page; the comparison asks for the second (docs/municipality-focus.md)
-  $('#pArea').value = String(i); P.reg = null;
+  $('#pArea').value = String(i); P.reg = null; cmpLink();
   const strong = new Set([i]), fills = X.geo.names.slice(0, pr()).map((_, k) => k === i ? '#205D7B' : peers.list.some(p => p.i === k) ? '#8FCAE8' : '#E6E6E6');
   P.paths = P.paths || Core.minimap.project(P.fc, X.geo.names.slice(0, pr()), 600);
   $('#pMapFig').innerHTML = Core.minimap.svg(P.paths, fills, { label: T('Map of Puerto Rico with {name} and its five similar municipios marked', { name }), strong, titles: X.geo.names.slice(0, pr()) })
@@ -198,10 +252,7 @@ async function profInit() {
   try { await profLoad(); } catch (e) { $('#pTitle').textContent = T('The profile could not be loaded'); $('#pLede').textContent = T('The data did not load ({error}). Check your connection and reload the page.', { error: e.message }); return; }
   $('#snapshotLabel').innerHTML = `<b>${esc(snapshotLabel(P.meta.label))}</b>`;
   const X = E(), names = X.geo.names.slice(0, pr());
-  const lg = I18N.lang === 'es' ? 'es' : 'en', regOpt = (r) => `<option value="r:${esc(r.id)}">${esc(r.name[lg] || r.name.en)}</option>`;
-  const dOpt = (d) => `<option value="d:${esc(d.id)}">${esc(d.kind === 'house' ? (d.place ? T('District {n} · {place}', { n: d.n, place: d.place[lg] || d.place.en }) : T('District {n}', { n: d.n })) : d.name[lg] || d.name.en)}</option>`;
-  $('#pArea').innerHTML = (P.regions.length ? `<optgroup label="${esc(T('Regions'))}">${P.regions.map(regOpt).join('')}</optgroup>` : '') +
-    (P.districts.length ? `<optgroup label="${esc(T('Senatorial districts'))}">${P.districts.filter(d => d.kind === 'senate').map(dOpt).join('')}</optgroup><optgroup label="${esc(T('Representative districts'))}">${P.districts.filter(d => d.kind === 'house').map(dOpt).join('')}</optgroup>` : '') +
+  $('#pArea').innerHTML = areaGroups() +
     `<optgroup label="${esc(T('Municipalities'))}">${names.map((n, i) => ({ n, i })).sort((a, b) => a.n.localeCompare(b.n, 'es')).map(o => `<option value="${o.i}">${esc(o.n)}</option>`).join('')}</optgroup>`;
   P.y = yearAsked();
   const want = new URLSearchParams(location.search).get('area') || '', at = X.geo.ids.indexOf(want);
@@ -218,19 +269,26 @@ async function profInit() {
     source: { en: T('municipios chosen in Build my region'), es: T('municipios chosen in Build my region') } } : null;
   if (wantIds && !own) P.notice = T('A region needs two or more municipio codes; showing San Juan.');
   if (own) $('#pArea').insertAdjacentHTML('afterbegin', `<option value="r:custom">${esc(own.name.en)}</option>`);
-  P.area = i; P.reg = reg || dist || own || null; draw(); if (P.reg) $('#pArea').value = (P.reg.w ? 'd:' : 'r:') + P.reg.id;
-  $('#pArea').onchange = e => { P.notice = ''; const u = new URL(location.href), val = e.target.value;
-    if (val === 'r:custom') { P.reg = own; draw(); window.scrollTo(0, 0); return; }
-    if (val.startsWith('r:')) { P.reg = P.regions.find(r => r.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('district'); u.searchParams.set('region', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
-    if (val.startsWith('d:')) { P.reg = P.districts.find(d => d.id === val.slice(2)); u.searchParams.delete('area'); u.searchParams.delete('region'); u.searchParams.set('district', P.reg.id); history.replaceState(null, '', u); draw(); window.scrollTo(0, 0); return; }
-    const k = +val; u.searchParams.delete('region'); u.searchParams.delete('district'); u.searchParams.set('area', geoidOf(k)); history.replaceState(null, '', u); P.area = k; P.reg = null; draw(); window.scrollTo(0, 0); };
+  P.own = own;
+  const wantVs = new URLSearchParams(location.search).get('vs'), vs = wantVs && (P.regions.find(r => r.id === wantVs) || P.districts.find(d => d.id === wantVs));
+  if (wantVs && !vs) P.notice = [P.notice, T('There is no region or district with the code {code} to compare with.', { code: wantVs })].filter(Boolean).join(' ');
+  P.area = i; P.reg = reg || dist || own || null; if (vs && P.reg && sameArea(vs, P.reg)) P.notice = T('The two places have the same municipios, so there is nothing to compare.');
+  if (vs) compareWith(vs); else draw(); if (P.reg) $('#pArea').value = (P.reg.w ? 'd:' : 'r:') + P.reg.id;
+  $('#pArea').onchange = e => {
+    const val = e.target.value, u = new URL(location.href), q = u.searchParams; P.notice = '';
+    ['area', 'region', 'district', 'ids'].forEach(k => q.delete(k));
+    P.reg = /^[rd]:/.test(val) ? placeOf(val) : null;
+    if (!P.reg) { P.area = +val; q.set('area', geoidOf(P.area)); } else if (P.reg === P.own) q.set('ids', P.own.ids.join(',')); else q.set(P.reg.w ? 'district' : 'region', P.reg.id);
+    history.replaceState(null, '', u); compareWith(P.vs); window.scrollTo(0, 0);
+  };
+  $('#pVs').onchange = e => { P.notice = ''; compareWith(e.target.value ? placeOf(e.target.value) : null); };
   $('#pCsv').onclick = async () => {   // the file holds every dataset: wait for the other files
     if (!P.complete) {
       const btn = $('#pCsv'), lbl = btn.lastChild, text = lbl.textContent;
       btn.disabled = true; lbl.textContent = T('Preparing the download…');
       try { await P.rest; } catch { return; } finally { btn.disabled = false; lbl.textContent = text; }
     }
-    if (P.reg) ProfRegion.csv(P.reg, regionCtx()); else csv();
+    if (P.vs && P.vsOk) ProfCompare.csv(firstPlace(), P.vs, regionCtx()); else if (P.reg) ProfRegion.csv(P.reg, regionCtx()); else csv();
   };
   P.rest = profRest().catch(e => { const w = $('#pSections .pf-wait'); if (w) w.textContent = T('The data did not load ({error}). Check your connection and reload the page.', { error: e.message }); throw e; });
   P.rest.catch(() => {});   // the note says it; the CSV button waits on P.rest

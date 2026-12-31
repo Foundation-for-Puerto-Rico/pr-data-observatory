@@ -315,7 +315,7 @@
     "python fires.py --refresh"
    ],
    "files": [
-    "fires_series.json"
+    "fires_series.json", "fires_monthly.json"
    ],
    "where": "ci"
   },
@@ -357,7 +357,7 @@
    "why": "The program is a PDF read with pdftotext, which the clean runner does not have."
   },
   "inflation": {
-   "how": "python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py; raise js/i18n.js ?v= on inflation.html when its Spanish bundle changes",
+   "how": "python inflation.py --refresh, then python docs/analysis/inflation-2026-11/make_page.py (the page's figures are written into it) and python i18n.py",
    "runs": [],
    "where": "local",
    "why": "The page's text carries the latest month's figures, so a new month rewrites the page and its Spanish bundle, which a person checks before it is published."
@@ -3799,11 +3799,19 @@
   },
   {
    "id": "usgs_3dep_1m",
-   "why": "One lidar collection (flown 2023-2025). A newer one would be a new project with a new name: set PROJECT in lowspots.py and rebuild by hand (docs/low-spots.md)."
+   "why": "One lidar collection (flown 2023-2025). A newer one would be a new project with a new name: set PROJECT in lowspots.py and rebuild the low spots and the shaded pictures by hand (docs/low-spots.md, docs/relief.md)."
+  },
+  {
+   "id": "usgs_3dep_lidar",
+   "why": "Two finished lidar collections, before (2016-2017) and after (2018-2019) Hurricane María. The figures are rebuilt by hand with python tree_height.py (docs/tree-height.md)."
   },
   {
    "id": "usgs_pr_sinkholes",
    "why": "A finished inventory made from lidar of 2018."
+  },
+  {
+   "id": "usgs_tsunami_walk",
+   "why": "Two finished data releases of 2025. Run python tsunami_walk.py by hand if the USGS replaces them."
   },
   {
    "id": "fpr_muninews",

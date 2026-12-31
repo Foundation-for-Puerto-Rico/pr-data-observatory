@@ -12,6 +12,17 @@ build.log
 site/js/basemap.local.js
 connector/data/
 
+# The generated files: built by python generate.py when the site is tested and published, never committed (docs/generated-files.md)
+/site/i18n/es.*.js
+/site/data/dictionary.json
+/site/data/dictionary_*.json
+/site/data/licences.json
+/site/data/credits.json
+/site/data/catalog.json
+/site/data/catalog_*.json
+/site/data/registry.json
+/site/data/dcat.jsonld
+/site/data/datapackage.json
 # The municipal news pilot: its frozen inputs and review files hold every collected headline and stay out of the repository (docs/municipal-news-pilot.md)
 news_src/pilot-2026-12/source/
 news_src/pilot-2026-12/reports/

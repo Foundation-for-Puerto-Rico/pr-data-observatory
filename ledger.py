@@ -15,14 +15,16 @@ Definitions (docs/data-management.md, section 1, gives them in full with the val
 Content hash: the SHA-256 of the file's JSON in canonical form (keys sorted, no spaces), with the build stamps (STAMPS) left out wherever they are not
 inside a record, so a rebuild that only writes a new date has the same hash. A file that is not JSON is hashed as bytes (line ends as LF).
 
-Ledger (dictionary_src/data_ledger.json): for each file the first-published date, the last date its content changed, how many content versions were
+Ledger (dictionary_src/data_ledger.json, written once a night by `python registry.py --record`): for each file the first-published date, the last date its content changed, how many content versions were
 published, and the current hash, size, records, fields, values and vertices; and a history of the totals, one row per date they changed.
-registry.py updates it on every build (update()); `python ledger.py --backfill` rebuilds it from the git history of main (backfill()).
+Between two records registry.py works out the rows of the files that changed since (update()), with the day each one's change reached the branch
+(publication_days()), so a pull request never writes the ledger; `python ledger.py --backfill` rebuilds it from the git history of main (backfill()).
 Dates are Puerto Rico dates (UTC-4, no daylight saving time).
 
   python ledger.py --count FILE...     the counts of published files (site/data/FILE), with the table each field belongs to (--fields)
   python ledger.py --backfill [REF]    rebuild the ledger's dates and history from the first-parent history of REF (default origin/main), then the working tree
 """
+import fnmatch
 import hashlib
 import gzip
 import json
@@ -34,6 +36,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import contract
+import generate
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "site" / "data"
@@ -630,7 +633,7 @@ def a_nps_visits(name, doc, t):
 
 SERIES = {"acs_barrio.json", "acs_blockgroup.json", "acs_tract.json", "bridges_series.json", "traffic_series.json", "crashes_series.json", "care_series.json", "community_series.json", "conditions_barrio.json",
           "conditions_series.json", "economy_series.json", "education_series.json", "environment_series.json", "facility_series.json", "gateway_series.json",
-          "hazard_series.json", "health_series.json", "housing_series.json", "infrastructure_series.json", "infrastructure_barrio.json", "energy_series.json", "energy_barrio.json", "labor_sex_series.json", "landslide_barrio.json", "landslide_series.json", "critical_habitat_barrio.json", "critical_habitat_series.json", "heat_barrio.json", "heat_series.json", "vegetation_barrio.json", "vegetation_series.json", "buildings_barrio.json", "buildings_series.json", "fires_series.json", "sargassum_series.json", "night_heat_barrio.json", "night_heat_series.json", "climb_barrio.json", "climb_series.json", "slope_barrio.json", "slope_series.json", "landcover_barrio.json", "landcover_series.json", "treeloss_barrio.json", "treeloss_series.json", "nightlights_barrio.json", "nightlights_series.json", "broadband_barrio.json", "broadband_series.json",
+          "hazard_series.json", "health_series.json", "housing_series.json", "infrastructure_series.json", "infrastructure_barrio.json", "energy_series.json", "energy_barrio.json", "labor_sex_series.json", "landslide_barrio.json", "landslide_series.json", "critical_habitat_barrio.json", "critical_habitat_series.json", "heat_barrio.json", "heat_series.json", "vegetation_barrio.json", "vegetation_series.json", "buildings_barrio.json", "buildings_series.json", "fires_series.json", "sargassum_series.json", "night_heat_barrio.json", "night_heat_series.json", "climb_barrio.json", "climb_series.json", "slope_barrio.json", "slope_series.json", "tree_height_barrio.json", "tree_height_series.json", "landcover_barrio.json", "landcover_series.json", "treeloss_barrio.json", "treeloss_series.json", "nightlights_barrio.json", "nightlights_series.json", "broadband_barrio.json", "broadband_series.json",
           "medicare_series.json", "nonprofit_series.json", "agriculture_series.json", "econ_census_series.json", "population_age.json", "population_series.json", "commuting_series.json", "svi_series.json", "svi_tract.json", "credit_series.json", "drought_series.json", "storm_recovery_series.json", "storm_recovery_barrio.json", "essentials_series.json", "essentials_barrio.json", "cutoff_series.json", "cutoff_barrio.json", "jobs_reach_series.json", "netmig_age_series.json", "pep_age_series.json", "degrees_series.json", "school_conditions_series.json", "proficiency_series.json", "providers_series.json", "heart_stroke_series.json", "deaths_cause_series.json", "substance_deaths_series.json", "opioid_prescribing_series.json", "turnout_series.json", "facility_exposure_series.json", "wcrp_rvi_barrio.json"}
 SPECIAL = {"places.json": a_places, "electricity_bill.json": a_electricity_bill, "federal_civil.json": lambda n, d, t: rows([dict(zip(d["columns"], x)) for x in d["rows"]], t, "years"), "tourism_places.json": lambda n, d, t: rows([{"municipio": d["municipios"][m], "type": d["types"][k], "signs": g} for m, k, g in zip(d["municipio"], d["type"], d["signs"])], t, "places"),
            "tourism_supply.json": lambda n, d, t: rows([{"municipio": m, **{k: d["municipios"][k][i] for k in ("region", "places", "ATTRACTIONS", "GASTRONOMY", "ACCOMMODATIONS", "VISITOR_SERVICES", "with_website", "with_phone", "with_social", "presence0", "presence1", "presence2", "presence3", "withheld", "endorsed", "rooms", "km2", "types_n", "diversity", "top_barrio", "top_barrio_share", "barrios_half")}} for i, m in enumerate(d["municipios"]["names"])], t, "municipios"), "tourism_change.json": lambda n, d, t: rows([{"release": r["release"], "municipio": m, "places": sum(c)} for r in d["releases"] for m, c in zip(d["municipios"]["names"], r["counts"])], t, "release and municipio"), "birds.json": lambda n, d, t: rows([{"municipio": m, "records": r, "species": s, "checklists": c} for m, r, s, c in zip(d["municipios"]["names"], d["municipios"]["records"], d["municipios"]["species"], d["municipios"]["checklists"])], t, "municipios"), "ssi_gap.json": lambda n, d, t: rows([dict(zip(d["columns"], x)) for x in d["rows"]], t, "municipios"), "air_travel.json": lambda n, d, t: rows(d["airports"], t, "airports"), "air_routes.json": lambda n, d, t: rows([dict(zip(d["columns"], x)) for a in d["routes"].values() for x in a], t, "route-years"), "air_airports.json": lambda n, d, t: rows([dict(zip(d["columns"], v)) for v in d["airports"].values()], t, "airports"), "visitor_regions.json": lambda n, d, t: rows([{"region": g, "year": y, "figure": m, "lodging_type": c, "value": v} for g, x in d["values"].items() for y, yv in x.items() for m, mv in yv.items() for c, v in mv.items()], t, "region, year, figure and lodging type"), "visitor_air.json": lambda n, d, t: rows([{"airport": a, "origin": o, "month": m, "passengers": v} for a, x in d["arrivals"].items() for o, c in x.items() for m, v in c], t, "airport, origin and month"), "visitor_lodging.json": lambda n, d, t: rows(d["endorsed"] + d["non_endorsed"], t, "places to stay"), "visitor_economy.json": lambda n, d, t: rows([{"year": y, "metric": m, "group": c, "value": v} for cube in (d["annual"], d["region"]) for y, ms in cube["values"].items() for m, cs in ms.items() for c, v in cs.items()], t, "figures of the model"), "health_conditions.json": lambda n, d, t: rows(d["indicators"], t, "indicators"), "substance_use.json": lambda n, d, t: rows([{"month": m} for m in d["overdose"]["months"]], t, "months"), "cancer_types.json": lambda n, d, t: rows(d["types"], t, "types of cancer"), "upstream.json": lambda n, d, t: rows(d["sites"], t, "sites"), "facility_hazards.json": lambda n, d, t: rows([{"layer": k, "point": p, "hz": c} for k, m in d["layers"].items() for p, c in m.items()], t, "flagged points"), "transport.json": lambda n, d, t: rows(d, t, "stops"), "hurricanes.json": a_hurricanes,
@@ -659,6 +662,21 @@ SPECIAL["heat_water.json"] = lambda n, d, t: rows([{"skip": a, "water": b} for a
 SPECIAL["municipal_news_pilot.json"] = lambda n, d, t: rows([{"id": i, "what": "story", "day": s["day"], "outlet": s["outlet"]} for i, s in d["stories"].items()] + [{"id": r["id"], "what": "investment_announcement", "day": r["day"], "outlet": r["outlet"]} for r in (d.get("investments") or {}).get("records", [])], t, "headlines")
 # econ_census_industries.json (econ_census_industries.py): one record for each subsector with a published row, by place and year
 SPECIAL["econ_census_industries.json"] = lambda n, d, t: rows([{"geoid": g, "year": y, **dict(zip(d["columns"][:5], r[:5])), "high_noise": ",".join(r[5]) if r[5] else None} for g, ys in d["rows"].items() for y, rs in ys.items() for r in rs], t, "rows")
+
+def a_road_closures(name, doc, t):
+    """road_closures.json: each block placed on a road (its road, the share along it, its residents, its barrio), each hospital, each bridge and each road of the flood case is a record."""
+    P = doc["people"]
+    rows([dict(zip(P, r)) for r in zip(*P.values())], t, "people")
+    rows([dict(zip(("name", "road", "along"), h)) for h in doc["hospitals"]], t, "hospitals")
+    rows([{**{k: v for k, v in b.items() if k not in ("at", "over")}, "over": " ".join(b["over"]) if b["over"] else None, "lng": b["at"][0], "lat": b["at"][1]} for b in doc["bridges"]], t, "bridges")
+    F = {k: v for k, v in doc["flood"].items() if k != "result"}
+    rows([dict(zip(F, r)) for r in zip(*F.values())], t, "flood")
+    rows([doc["flood"]["result"]], t, "flood_result")
+
+
+SPECIAL["road_closures.json"] = a_road_closures
+# fires_monthly.json (fires.py): one record for each year, month and municipio with detections
+SPECIAL["fires_monthly.json"] = lambda n, d, t: rows([dict(zip(d["columns"], r)) for r in d["rows"]], t, "months")
 # beach_notices.json (beach_notices.py): one record for each beach a notice names
 SPECIAL["beach_notices.json"] = lambda n, d, t: rows([{"notice": x["id"], "posted": x["posted"], **b} for x in d["notices"] for b in x["beaches"]], t, "beaches")
 # beach_notices_history.json: the same, for every notice on DRNA's list; a notice that names no beach (finding all_suitable) is one record with no station
@@ -708,6 +726,11 @@ def a_pmtiles(name, raw, t):
         raise ValueError("not a PMTiles v3 file")
     off, length = struct.unpack_from("<QQ", raw, 24)
     meta = json.loads(gzip.decompress(raw[off:off + length]) if raw[97] == 2 else raw[off:off + length])
+    if "vector_layers" not in meta:   # relief.pmtiles (relief.py): pictures, not measured values. Each closest-zoom picture is a record with one field, its image
+        t.records += int(meta["tiles_top"])
+        t.values += int(meta["tiles_top"])
+        t.fields.add(("pictures", "image"))
+        return
     t.records += int(meta["features_z14"])
     t.values += int(meta["features_z14"]) + int(meta["values_z14"])   # each outline is a value, and each height or base height
     t.fields |= {("buildings", "outline")} | {("buildings", f) for f in meta["vector_layers"][0]["fields"]}
@@ -717,9 +740,9 @@ def family(name):
     """The adapter family of a published file, or None when no adapter knows it (a test makes sure every published data file has one)."""
     if name in FAMILY:
         return FAMILY[name]
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface", "tsunami_walk"))) and name.endswith(".png"):   # heat_surface.png, night_heat_surface.png, slope_surface.png
         return "image"
-    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface"))) and name.endswith(".json"):
+    if ("heat_surface" in name or name.startswith("slope_surface") or name.startswith(("landcover_surface", "treeloss_surface", "surge_surface", "tsunami_walk"))) and name.endswith(".json"):
         return "meta"
     if name.endswith(".geojson"):
         return "geojson"
@@ -859,8 +882,8 @@ def totals(files, items):
 
 def empty_ledger():
     return {"version": VERSION, "about": "Written by registry.py on every build (ledger.update) and rebuilt from git by python ledger.py --backfill; docs/data-management.md. "
-            "first_published never moves; last_updated is the date of the build (or, before 2026-10-19, of the merge into main) that last changed the file's content hash; "
-            "versions counts the content versions published. Dates are Puerto Rico dates (UTC-4). On a merge conflict, take main's version of this file and run python registry.py.",
+            "first_published never moves; last_updated is the date the last change of the file's content hash was published; "
+            "versions counts the content versions published. Dates are Puerto Rico dates (UTC-4). A nightly job writes this file; a pull request leaves it alone (docs/generated-files.md).",
             "files": {}, "removed": {}, "history": []}
 
 
@@ -875,22 +898,24 @@ def dump(led, path=LEDGER):
     Path(path).write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
-def update(led, cur, items, day):
+def update(led, cur, items, day, days=None):
     """The ledger after a build on `day` whose files are `cur` (current()). A file whose content hash changed gets last_updated = day and one more version;
     a new file gets first_published = day (or its old date, when it was published before and removed); first_published never moves. Counts and sizes
     follow the files. The history gets a row for `day` when the totals differ from the last row (a second build on the same day replaces that row).
-    Returns (ledger, the files whose content changed)."""
+    Returns (ledger, the files whose content changed). `days`: {file: its own day}, for files whose change was published on another day than `day`."""
+    days = days or {}
     led = json.loads(json.dumps(led))   # a copy
     files, removed, changed = led.setdefault("files", {}), led.setdefault("removed", {}), []
     for name in sorted(cur):
         c, old = cur[name], files.get(name)
         if old is None:
             back = removed.pop(name, None)
-            files[name] = {"first_published": back["first_published"] if back else day, "last_updated": day, "versions": (back or {}).get("versions", 0) + 1, **c}
+            d = days.get(name, day)
+            files[name] = {"first_published": back["first_published"] if back else d, "last_updated": d, "versions": (back or {}).get("versions", 0) + 1, **c}
             changed.append(name)
             continue
         if old.get("hash") != c["hash"]:
-            old["last_updated"] = day
+            old["last_updated"] = max(days.get(name, day), old["first_published"])
             old["versions"] = old.get("versions", 1) + 1
             changed.append(name)
         for k in [k for k in old if k not in c and k not in ("first_published", "last_updated", "versions")]:
@@ -936,6 +961,33 @@ def problems(led, cur, items):
     if [h["date"] for h in hist] != sorted({h["date"] for h in hist}):
         P.append("the history has two rows for a date or is out of order")
     return P
+
+
+def publication_days(names, root=ROOT):
+    """(day, {file: day}) from git: the Puerto Rico date on which the last change of each file reached this branch (its last first-parent commit; on main,
+    the merge that published it). `day` is that of the last commit, for the files that no commit holds because they are built (generate.py) and for the row of
+    the history. A file changed in the working tree has today's date. A shallow clone has no dates of files to give, so `day` stands for them too."""
+    def out(*args):
+        r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, encoding="utf-8")
+        return r.stdout.strip() if r.returncode == 0 else None
+    pr = lambda ts: datetime.fromtimestamp(int(ts), PR_TZ).date().isoformat()
+    head = out("log", "-1", "--format=%ct")
+    if not head:
+        return today(), {}
+    whole = out("rev-parse", "--is-shallow-repository") == "false"
+    # only files that git holds: the log of a built file ends at the commit that stopped storing it, which is not when it last changed
+    held = set((out("-c", "core.quotepath=off", "ls-files", "--", "site/data") or "").splitlines())
+    raw_status = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all", "--", "site/data"], cwd=root, capture_output=True, text=True, encoding="utf-8").stdout   # not stripped: the first two columns are the state
+    changed = {l[3:].strip('"') for l in (raw_status or "").splitlines()}
+    days = {}
+    for name in names:
+        path = f"site/data/{name}"
+        ts = None if path in changed or path not in held or not whole else out("log", "-1", "--first-parent", "--format=%ct", "--", path)
+        if path in changed:
+            days[name] = today()
+        elif ts:
+            days[name] = pr(ts)
+    return today() if changed else pr(head), days
 
 
 # ── Backfill from git ────────────────────────────────────────────────────────
@@ -996,7 +1048,8 @@ def backfill(ref="origin/main", log=print):
                     continue
                 touched = True
                 if status == "D":
-                    state.pop(name, None)
+                    if not any(fnmatch.fnmatch(path, p) for p in generate.PATTERNS):   # a built file is still published after git stopped storing it
+                        state.pop(name, None)
                     continue
                 if new not in cache:
                     raw = blobs.read(new)
@@ -1042,7 +1095,7 @@ def main(argv=None):
         ref = argv[1] if len(argv) > 1 else "origin/main"
         led = backfill(ref)
         dump(led)
-        print(f"wrote {LEDGER.relative_to(ROOT)}; now run python registry.py to add the working tree's changes")
+        print(f"wrote {LEDGER.relative_to(ROOT)}; now run python registry.py --record to add the working tree's changes")
         return 0
     print(__doc__)
     return 0

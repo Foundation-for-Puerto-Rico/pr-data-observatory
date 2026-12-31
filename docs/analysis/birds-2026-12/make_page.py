@@ -39,7 +39,7 @@ JS = [   # the strings of site/js/birds_page.js
     ("{name}: {c} checklists, {s} species, {r} records", "{name}: {c} listas de cotejo, {s} especies, {r} registros"),
     ("under {a}", "menos de {a}"), ("{a} to under {b}", "de {a} a menos de {b}"), ("{a} or more", "{a} o más"),
     ("From {hi} ({hv}) to {lo} ({lv}). Every municipio has reports; the counts follow where birdwatchers go as much as where the birds are.",
-     "De {hi} ({hv}) a {lo} ({lv}). Todos los municipios tienen informes; los conteos siguen tanto a dónde van los observadores como a dónde están las aves."),
+     "De {hi} ({hv}) a {lo} ({lv}). Todos los municipios tienen informes; los conteos reflejan tanto a dónde van los observadores como dónde están las aves."),
     ("Species reported in each month, {w}", "Especies informadas en cada mes, {w}"),
     ("{what} in each month, on average a year, {w}", "{what} en cada mes, en promedio al año, {w}"),
     ("The most in {a} ({av}); the fewest in {b} ({bv}).", "El mayor número en {a} ({av}); el menor en {b} ({bv})."),
@@ -49,8 +49,8 @@ JS = [   # the strings of site/js/birds_page.js
     ("Municipios, {w}: select a heading to sort", "Municipios, {w}: seleccione un encabezado para ordenar"), ("Municipio", "Municipio"), ("Puerto Rico", "Puerto Rico"),
     ("Listed birds of Puerto Rico in eBird, {w}: Puerto Rico as a whole", "Aves protegidas de Puerto Rico en eBird, {w}: Puerto Rico en conjunto"),
     ("Bird", "Ave"), ("Status", "Estado"), ("since {y}", "desde {y}"),
-    ("Checklists that report it", "Listas de cotejo que la informan"), ("Share of all checklists", "Parte de todas las listas"),
-    ("Endangered", "En peligro"), ("Threatened", "Amenazada"), ("Proposed endangered", "Propuesta en peligro"), ("Proposed threatened", "Propuesta amenazada"),
+    ("Checklists that report it", "Listas de cotejo que la informan"), ("Share of all checklists", "Proporción de las listas"),
+    ("Endangered", "En peligro"), ("Threatened", "Amenazada"), ("Proposed endangered", "Propuesta como en peligro"), ("Proposed threatened", "Propuesta como amenazada"),
     # the listed birds (USFWS ECOS's English names; the Spanish names used in Puerto Rico)
     ("Black-capped Petrel", "Diablotín"), ("Elfin-woods warbler", "Reinita de bosque enano"), ("Piping Plover", "Chorlito melódico"),
     ("Puerto Rican broad-winged hawk", "Guaraguao de bosque"), ("Puerto Rican nightjar", "Guabairo"), ("Puerto Rican parrot", "Cotorra puertorriqueña (iguaca)"),
@@ -91,7 +91,7 @@ def build():
     ver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", ref).group(1)
     cref = (ROOT / "site" / "substance-use.html").read_text(encoding="utf-8")   # the first page on the shared charts: their ?v= follow it
     cver = lambda name: re.search(re.escape(name) + r"\?v=(\d+)", cref).group(1)
-    I18N_V = 101   # the ?v= of js/i18n.js also versions this page's Spanish bundle: raise it above the site's when the page's strings change (docs/i18n.md, rule 12)
+    I18N_V = 101   # stays as it is: publishing sets the version from the page's strings (docs/i18n.md, rule 12)
     icons = sorted(set(re.search(r"icon_names=([a-z0-9_,]+)", ref).group(1).split(",")) | {"school", "map", "info", "menu_book", "account_tree", "dark_mode", "explore",
                                                                                               "grid_view", "light_mode", "flutter_dash", "table_view", "calendar_month",
                                                                                               "shield", "gavel", "bar_chart"})
@@ -170,7 +170,7 @@ def build():
     <div class="card pm-chart" id="brMonths" data-t="skip"></div>
     <p class="pm-p" id="brMonthRead" data-t="skip" aria-live="polite"></p>
     <details class="hc-more"><summary>{t("See the figures by month", "Ver las cifras por mes")}</summary><div class="card pm-tablebox" id="brMonthTable" data-t="skip"></div></details>
-    <p class="pm-p">{t("eBird grew fast: the records of each year show how many more reports there are now than twenty years ago, so older years are not comparable with recent ones.", "eBird creció rápido: los registros de cada año muestran cuántos más informes hay ahora que hace veinte años, así que los años viejos no se pueden comparar con los recientes.")}</p>
+    <p class="pm-p">{t("eBird grew fast: the records of each year show how many more reports there are now than twenty years ago, so older years are not comparable with recent ones.", "eBird creció rápido: los registros de cada año muestran cuántos más informes hay ahora que hace veinte años, así que los años anteriores no se pueden comparar con los recientes.")}</p>
     <div class="card pm-chart" id="brYears" data-t="skip"></div>
   </section>
 
@@ -183,7 +183,7 @@ def build():
 
   <section class="block" id="licences">
     <h2><span class="ms-icon" aria-hidden="true">gavel</span>{t("4 · Who may use these records", "4 · Quién puede usar estos registros")}</h2>
-    <p class="pm-p">{t(f"GBIF holds {num(lic_total)} bird records of Puerto Rico from {y0} to {y1}; {eb}% come from eBird. Each keeps the license its publisher chose: {by}% are CC BY 4.0 (use with credit), {nc}% are CC BY-NC 4.0, which rules out commercial use, and {cc0}% are CC0 1.0 (no conditions). This page uses only the eBird Observation Dataset, which is CC BY 4.0.", f"GBIF tiene {num(lic_total)} registros de aves de Puerto Rico de {y0} a {y1}; el {eb} % viene de eBird. Cada uno conserva la licencia que escogió quien lo publica: el {by} % es CC BY 4.0 (uso con crédito), el {nc} % es CC BY-NC 4.0, que no permite el uso comercial, y {cc0_es} % es CC0 1.0 (sin condiciones). Esta página usa solo el eBird Observation Dataset, que es CC BY 4.0.")}</p>
+    <p class="pm-p">{t(f"GBIF holds {num(lic_total)} bird records of Puerto Rico from {y0} to {y1}; {eb}% come from eBird. Each keeps the license its publisher chose: {by}% are CC BY 4.0 (use with credit), {nc}% are CC BY-NC 4.0, which rules out commercial use, and {cc0}% are CC0 1.0 (no conditions). This page uses only the eBird Observation Dataset, which is CC BY 4.0.", f"GBIF tiene {num(lic_total)} registros de aves de Puerto Rico de {y0} a {y1}; el {eb}% viene de eBird. Cada uno conserva la licencia que escogió quien lo publica: el {by}% es CC BY 4.0 (uso con crédito), el {nc}% es CC BY-NC 4.0, que no permite el uso comercial, y {cc0_es}% es CC0 1.0 (sin condiciones). Esta página usa solo el eBird Observation Dataset, que es CC BY 4.0.")}</p>
   </section>
 
   <section class="block" id="method">
@@ -199,7 +199,7 @@ def build():
     <h2><span class="ms-icon" aria-hidden="true">menu_book</span>{t("Sources and licenses", "Fuentes y licencias")}</h2>
     <div class="note"><b>{t("eBird Observation Dataset.", "eBird Observation Dataset.")}</b> {t(f"Cornell Lab of Ornithology, through GBIF.org, edition of {ed_en}, doi:10.15468/aomfnb. CC BY 4.0.", f"Laboratorio de Ornitología de Cornell, a través de GBIF.org, edición del {ed_es}, doi:10.15468/aomfnb. CC BY 4.0.")}</div>
     <div class="note"><b>{t("GBIF.org.", "GBIF.org.")}</b> {t("The occurrence search, for the counts and the licenses of every bird record of Puerto Rico. Each record keeps its publisher's license.", "La búsqueda de registros, para los conteos y las licencias de cada registro de aves de Puerto Rico. Cada registro conserva la licencia de quien lo publica.")}</div>
-    <div class="note"><b>{t("US Fish and Wildlife Service.", "Servicio de Pesca y Vida Silvestre de EE. UU.")}</b> {t("ECOS, the species listed under the Endangered Species Act with a range in Puerto Rico. US Government work, public domain.", "ECOS, las especies protegidas por la Ley de Especies en Peligro con rango en Puerto Rico. Obra del Gobierno de EE. UU., dominio público.")}</div>
+    <div class="note"><b>{t("US Fish and Wildlife Service.", "Servicio de Pesca y Vida Silvestre de EE. UU.")}</b> {t("ECOS, the species listed under the Endangered Species Act with a range in Puerto Rico. US Government work, public domain.", "ECOS, las especies protegidas por la Ley de Especies en Peligro cuya distribución incluye a Puerto Rico. Obra del Gobierno de EE. UU., dominio público.")}</div>
     <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/birds.json (birds.py), rebuilt when a new edition reaches GBIF; data/municipios.geojson for the map.", "data/birds.json (birds.py), que se prepara de nuevo cuando llega a GBIF una nueva edición; data/municipios.geojson para el mapa.")}</div>
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t(f"Foundation for Puerto Rico, Knowledge Area: Birds of Puerto Rico, PR Data Observatory, eBird data {y0} to {y1} (draft). Data: eBird Observation Dataset, Cornell Lab of Ornithology, through GBIF.org; US Fish and Wildlife Service, ECOS.", f"Foundation for Puerto Rico, Área de conocimiento: Aves de Puerto Rico, Observatorio de Datos de PR, datos de eBird de {y0} a {y1} (borrador). Datos: eBird Observation Dataset, Laboratorio de Ornitología de Cornell, a través de GBIF.org; Servicio de Pesca y Vida Silvestre de EE. UU., ECOS.")}</div>
   </section>

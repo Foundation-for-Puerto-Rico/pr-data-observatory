@@ -3806,15 +3806,23 @@
  },
  "slope.slope_steep15_pct": {
   "en": "Out of every 100 parts of the area's land, how many are steeper than 15%: where building and farming begin to need terraces or special design.",
-  "es": "De cada 100 partes del terreno del área, cuántas tienen más de 15 % de pendiente: donde construir y cultivar empieza a requerir terrazas o un diseño especial."
+  "es": "De cada 100 partes del terreno del área, cuántas tienen más de 15% de pendiente: donde construir y cultivar empieza a requerir terrazas o un diseño especial."
  },
  "slope.slope_steep30_pct": {
   "en": "Out of every 100 parts of the area's land, how many are steeper than 30%: ground generally treated as too steep to build on without engineering.",
-  "es": "De cada 100 partes del terreno del área, cuántas tienen más de 30 % de pendiente: terreno que en general se considera demasiado empinado para construir sin ingeniería."
+  "es": "De cada 100 partes del terreno del área, cuántas tienen más de 30% de pendiente: terreno que en general se considera demasiado empinado para construir sin ingeniería."
  },
  "slope.slope_mean": {
   "en": "How steep the area's land is on average, as a percent of rise over run.",
   "es": "Cuán empinado es en promedio el terreno del área, como porcentaje de la subida sobre la distancia horizontal."
+ },
+ "treeheight.th_lost_pct": {
+  "en": "How much shorter the trees were after Hurricane María than before it, out of every 100 parts of their height. By 2024 they had grown back a little over half of what they lost, on average for Puerto Rico.",
+  "es": "Cuánto más bajos quedaron los árboles después del huracán María que antes, por cada 100 partes de su altura. Para 2024 habían recuperado un poco más de la mitad de lo que perdieron, en promedio para Puerto Rico."
+ },
+ "treeheight.th_lost_m": {
+  "en": "How many meters shorter the trees were after Hurricane María than before it. By 2024 they had grown back a little over half of what they lost, on average for Puerto Rico.",
+  "es": "Cuántos metros más bajos quedaron los árboles después del huracán María que antes. Para 2024 habían recuperado un poco más de la mitad de lo que perdieron, en promedio para Puerto Rico."
  },
  "land.slope_layer": {
   "en": "A map of how steep the ground is, darker for steeper, from the USGS 10 m elevation model. A slider shows only the land at or above a slope.",
@@ -4858,7 +4866,7 @@
  },
  "classes.chas_problems": {
   "en": "Which edition of the list “Severe housing problems (CHAS)” the observatory uses, where it comes from and which files hold it.",
-  "es": "Qué edición de la lista «Problemas severos de vivienda (CHAS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+  "es": "Qué edición de la lista «Problemas graves de vivienda (CHAS)» usa el observatorio, de dónde viene y qué archivos la contienen."
  },
  "classes.comunidades_types": {
   "en": "Which edition of the list “Comunidades Especiales types” the observatory uses, where it comes from and which files hold it.",
@@ -4930,7 +4938,7 @@
  },
  "classes.padus_codes": {
   "en": "Which edition of the list “Protected-area designations, GAP status and access (PAD-US)” the observatory uses, where it comes from and which files hold it.",
-  "es": "Qué edición de la lista «Designaciones, estado GAP y acceso de las áreas protegidas (PAD-US)» usa el observatorio, de dónde viene y qué archivos la contienen."
+  "es": "Qué edición de la lista «Designaciones, estatus GAP y acceso de las áreas protegidas (PAD-US)» usa el observatorio, de dónde viene y qué archivos la contienen."
  },
  "classes.drna_designations": {
   "en": "Which edition of the list “Local protected-area designations (DRNA)” the observatory uses, where it comes from and which files hold it.",
@@ -5014,7 +5022,7 @@
  },
  "classes.gtfs_route_types": {
   "en": "Which edition of the list “Transit route types (GTFS)” the observatory uses, where it comes from and which files hold it.",
-  "es": "Qué edición de la lista «Tipos de ruta de transporte (GTFS)» usa el observatorio, de dónde viene y qué archivos la contienen."
+  "es": "Qué edición de la lista «Tipos de ruta de transporte colectivo (GTFS)» usa el observatorio, de dónde viene y qué archivos la contienen."
  },
  "classes.transport_kinds": {
   "en": "Which edition of the list “Stop and station kinds” the observatory uses, where it comes from and which files hold it.",
@@ -5062,7 +5070,7 @@
  },
  "classes.gii_framework": {
   "en": "Which edition of the list “Global Innovation Index pillars and indicators” the observatory uses, where it comes from and which files hold it.",
-  "es": "Qué edición de la lista «Pilares e indicadores del Índice Mundial de Innovación» usa el observatorio, de dónde viene y qué archivos la contienen."
+  "es": "Qué edición de la lista «Pilares e indicadores del Índice Global de Innovación» usa el observatorio, de dónde viene y qué archivos la contienen."
  },
  "compare.residents": {
   "en": "How the sources that measure residents differ, and which one the observatory uses for what.",
@@ -5367,5 +5375,21 @@
  "classes.sargassum_risk_levels": {
   "en": "Which edition of the list “Sargassum inundation risk levels (NOAA SIR)” the observatory uses, where it comes from and which files hold it.",
   "es": "Qué edición de la lista «Niveles de riesgo de llegada de sargazo (NOAA SIR)» usa el observatorio, de dónde viene y qué archivos la contienen."
+ },
+ "hazards.surge_surface": {
+  "en": "A picture of the land that a hurricane's storm surge may flood, and how deep the water may be, for hurricanes of category 1 to 5. The Simulations page plays it one category at a time.",
+  "es": "Una imagen del terreno que la marejada ciclónica de un huracán puede inundar, y de cuán profunda puede ser el agua, para huracanes de categoría 1 a 5. La página Simulaciones la muestra una categoría a la vez."
+ },
+ "hazards.tsunami_walk": {
+  "en": "How many minutes it takes to walk out of the zone that a tsunami may flood, street by street, and how many residents would not have enough time if they leave right away or wait 5 or 10 minutes.",
+  "es": "Cuántos minutos toma salir a pie de la zona que un tsunami puede inundar, calle por calle, y cuántos residentes no tendrían tiempo suficiente si salen de inmediato o esperan 5 o 10 minutos."
+ },
+ "hazards.road_closures": {
+  "en": "What the Simulations page needs to close any road or bridge and count the residents left with no open road to a hospital, or with a drive to one at least 5 minutes longer.",
+  "es": "Lo que la página Simulaciones necesita para cerrar cualquier carretera o puente y contar los residentes que se quedan sin una carretera abierta a un hospital, o con un viaje al menos 5 minutos más largo."
+ },
+ "hazards.fire_months": {
+  "en": "How many times a satellite saw the heat of a fire in each municipio in each month from 2019 to 2025. The Simulations page plays them from January to December.",
+  "es": "Cuántas veces vio un satélite el calor de un fuego en cada municipio en cada mes de 2019 a 2025. La página Simulaciones los muestra de enero a diciembre."
  }
 }

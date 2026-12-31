@@ -30,7 +30,7 @@
   const ageLabel = (g) => /^\d+\+$/.test(g) ? tr('65 and over').replace('65', g.slice(0, -1)) : /^\d+-\d+$/.test(g) ? tr('{a} years', { a: g }) : tr(g);
   root.SubstanceUsePage = { best, firstIndex, peakIndex, ageLabel };
   if (!doc || !$('#suTrend')) return;
-  // Sections 5 and 6 load once the page is ready (routes.json "deferred"), in this order (both need health_deaths.js); raise a ?v= here when a file changes.
+  // Sections 5 and 6 load once the page is ready (routes.json "deferred"), in this order (both need health_deaths.js); publishing sets each version (stamps.py).
   root.addEventListener('load', () => ['health_deaths.js?v=3', 'substance_deaths.js?v=1', 'opioid_prescribing.js?v=2', 'treatment_places.js?v=1'].forEach((f) => { const s = doc.createElement('script'); s.src = 'js/' + f; s.async = false; doc.body.appendChild(s); }));
 
   let D, S = { view: 'n', habit: 'binge' };
