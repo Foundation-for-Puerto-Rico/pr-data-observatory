@@ -8019,5 +8019,59 @@
   "lineage": {
    "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
   }
+ },
+ "hikepr": {
+  "id": "hikepr",
+  "kind": "data",
+  "name": "hikepr.com: waterfalls, swimming holes and trails of Puerto Rico (a private website's list)",
+  "publisher": "hikepr.com. The site names no person or organization that runs it.",
+  "url": "https://hikepr.com/",
+  "more_links": [],
+  "licence": "No license, terms of use or copyright notice stated. The site says its spot details come from local hiking groups and public maps, which it does not name.",
+  "licence_class": "unstated",
+  "licence_url": "https://hikepr.com/",
+  "credit": "Spots: hikepr.com, read December 31, 2026",
+  "access": "One file, spots.js, with one record per spot (101 on 2026-12-31). No key. The site's drive times are not read. Its robots file allows every reader.",
+  "cadence": "Not stated. Read once, on December 31, 2026; no rebuild is scheduled until FPR decides on the use of the source.",
+  "used_for": "The Outdoor spots map layer (outdoor_spots.geojson): the waterfalls, river pools (charcos), caves, petroglyph sites and trails the site lists.",
+  "terms_note": "Draft layer: FPR's legal counsel has not reviewed the use of this list. A pin is a private website's report, not a statement that a place is open, legal to enter or safe.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: the site says its spot details come from local hiking groups and public maps, and names neither. The observatory copies the list as the site publishes it and adds what its own layers say about each point."
+  },
+  "short": {
+   "en": "hikepr.com's list of outdoor spots",
+   "es": "lista de lugares al aire libre de hikepr.com"
+  }
+ },
+ "usgs_gnis": {
+  "id": "usgs_gnis",
+  "kind": "data",
+  "name": "USGS — Geographic Names Information System (GNIS), Domestic Names, Puerto Rico",
+  "publisher": "U.S. Geological Survey, for the U.S. Board on Geographic Names",
+  "url": "https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data",
+  "more_links": [
+   {
+    "label": "The Puerto Rico file (for developers)",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip"
+   }
+  ],
+  "licence": "Public domain: USGS's page on copyrights and credits says the data and information it authors or produces are in the U.S. public domain",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Place names: U.S. Geological Survey, Geographic Names Information System, read December 2026.",
+  "access": "One zip file of delimited text, no key: 5,818 named features of Puerto Rico on 2026-12-31, each with a class and one point.",
+  "cadence": "USGS updates the files several times a year. Read once, on December 31, 2026.",
+  "used_for": "A cross-check of the Outdoor spots layer: the official name and class of the nearest such feature within 500 meters of a spot.",
+  "terms_note": "GNIS places a feature by one point, often taken from an older map, so a match says a named feature is near, not that it is the same place.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
  }
 }

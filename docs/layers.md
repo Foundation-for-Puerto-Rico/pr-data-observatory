@@ -129,3 +129,5 @@ The planned route and the walk rings have no card and take no click, as on the 2
 The 2D map's land-use class filter and analysis, its places' confidence slider, worship switch and hexagons, and the 3D view's places drawing (heat or points) are controls of a layer in one view, not layers: both views have the layer.
 
 **Beach water sampling points (2026-12-21).** Environment gained Puntos de muestreo del agua de las playas (muestras pasadas) (DRNA through the Water Quality Portal; `beachwater`, docs/beach-water.md): points, off by default, in both views. One color for every point, because the file is a record of past samples and not a notice.
+
+**Outdoor spots (2026-12-31, draft).** Environment gained Lugares al aire libre: cascadas, charcos y veredas (lista de un sitio web) (hikepr.com, cross-checked with OpenStreetMap and USGS place names; `outdoor`, docs/outdoor-spots.md): points colored by kind, off by default, in both views. A private website's list with no stated license; its license review is open.

@@ -3812,6 +3812,14 @@
   {
    "id": "usgs_tsunami_walk",
    "why": "Two finished data releases of 2025. Run python tsunami_walk.py by hand if the USGS replaces them."
+  },
+  {
+   "id": "hikepr",
+   "why": "Read once on 2026-12-31 for a draft layer; no rebuild is scheduled until FPR decides on the use of the source."
+  },
+  {
+   "id": "usgs_gnis",
+   "why": "A cross-check read once on 2026-12-31 with the outdoor spots."
   }
  ]
 }

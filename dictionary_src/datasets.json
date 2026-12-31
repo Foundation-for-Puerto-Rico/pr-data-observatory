@@ -10387,6 +10387,56 @@
    "published": "2026-12",
    "review": [],
    "note": "Indexed PNG on a longitude/latitude grid of 0.00025 degrees (about 27 m). A pixel's color is a code, not a color to look at: its red is the minutes of a slow walk (1.2 m/s) out of the zone plus 1, the median of the streets in the cell; transparent where the zone has no street. Drawn by the Simulations page. Built by tsunami_walk.py; docs/simulations.md."
+  },
+  {
+   "id": "outdoor_spots",
+   "file": "outdoor_spots.geojson",
+   "title": {
+    "en": "Outdoor spots: waterfalls, river pools, caves and trails listed by hikepr.com, points",
+    "es": "Lugares al aire libre: cascadas, charcos, cuevas y veredas que enumera hikepr.com, puntos"
+   },
+   "domains": [
+    "environment",
+    "economy.visitor-economy"
+   ],
+   "geography": {
+    "level": "point",
+    "key": "field:municipio",
+    "boundary_year": 2020,
+    "joins_to": "municipio"
+   },
+   "time": {
+    "type": "snapshot"
+   },
+   "sources": [
+    "hikepr",
+    "osm",
+    "usgs_gnis",
+    "census_tiger",
+    "padus",
+    "drna_anp",
+    "fema_nfhl",
+    "usgs_water"
+   ],
+   "licence_class": "unstated",
+   "cadence": "as-needed",
+   "tier": "small",
+   "published": "2026-12",
+   "note": "101 spots in 48 municipios on 2026-12-31. From hikepr.com: id, name, area, level, tags and water_pin. Worked out by outdoor_spots.py: kind, municipio and geoid (by the 2020 Census outline, or the nearest), the protected area and the special flood hazard zone that hold the point, the nearest USGS river gauge in a straight line, and the nearest OpenStreetMap and GNIS features. docs/outdoor-spots.md.",
+   "review": [
+    {
+     "type": "licence",
+     "status": "open",
+     "opened": "2026-12-31",
+     "owner": "legal-reviewer",
+     "due": "2027-03-31",
+     "note": "hikepr.com states no license or terms and names no operator. The observatory copies its list of 101 spots (names, coordinates, difficulty and tags). Questions before publication: whether FPR may republish the list; whether to publish pins of river pools and cliff jumps at all, given the risk of drowning and flash floods; and whether the cave and petroglyph sites (16 spots) should be drawn, since exact locations of archaeological sites can invite damage.",
+     "summary": {
+      "en": "A private website's list with no stated license; river pools, cliff jumps and archaeological sites need a decision before publication.",
+      "es": "Lista de un sitio web privado sin licencia indicada; los charcos, saltos y sitios arqueológicos requieren una decisión antes de publicarse."
+     }
+    }
+   ]
   }
  ]
 }
