@@ -198,9 +198,9 @@
    "why_human": "The WCRP index is rebuilt from conditions_barrio.json, so a new release of the local conditions changes it; WCRP is a HUD CDBG-DR program and its files are reviewed by a person (unit wcrp), so such a rebuild never merges by itself."
   },
   "community": {
-   "how": "python community_assets.py --refresh nps,samhsa (the city halls of OpenStreetMap are kept as published; renew them by hand with --refresh townhall)",
+   "how": "python community_assets.py --refresh nps (the treatment facilities and the city halls of OpenStreetMap are kept as published; renew them by hand with --refresh samhsa and --refresh townhall)",
    "runs": [
-    "python community_assets.py --refresh nps,samhsa"
+    "python community_assets.py --refresh nps"
    ],
    "files": [
     "community_series.json",
@@ -208,6 +208,11 @@
     "town_halls.geojson"
    ],
    "where": "ci"
+  },
+  "community_samhsa": {
+   "how": "python community_assets.py --refresh samhsa",
+   "where": "local",
+   "why": "SAMHSA's site has refused programs since 2026-11-24 (HTTP 403), GitHub's servers included. If it still refuses this command, a person opens the National Directories page in a browser and the build needs a way to read the two Excel files downloaded by hand (docs/community.md)."
   },
   "landslide": {
    "how": "python landslide.py --refresh",
@@ -2236,19 +2241,14 @@
    "id": "samhsa_nsumhss",
    "name": "SAMHSA National Directories of treatment facilities (N-SUMHSS)",
    "probe": {
-    "kind": "regex",
-    "url": "https://www.samhsa.gov/data/data-we-collect/n-sumhss-national-substance-use-and-mental-health-services-survey/national-directories",
-    "pattern": "(\\d{4}) National Directory"
+    "kind": "calendar",
+    "rule": "quarter"
    },
-   "every_days": 14,
-   "hot_months": [
-    2,
-    3,
-    4
-   ],
-   "unit": "community",
-   "review": "auto",
-   "note": "A new edition each year (the 2025 directories came out on 2026-03-06); the check reads the newest year the National Directories page names."
+   "every_days": 30,
+   "hot_months": [],
+   "unit": "community_samhsa",
+   "review": "human",
+   "note": "A reminder, not a check: SAMHSA's site refuses programs (HTTP 403 since 2026-11-24), so a person opens its National Directories page each quarter and looks for a new edition. The published one is 2025, which came out on 2026-03-06; a new one comes each year."
   },
   {
    "id": "usgs_landslide_map",
@@ -2571,7 +2571,8 @@
     ],
     "paths": [
      "result.metadata_modified"
-    ]
+    ],
+    "ca": "rapidssl-tls-rsa-ca-g1.pem"
    },
    "every_days": 90,
    "hot_months": [],

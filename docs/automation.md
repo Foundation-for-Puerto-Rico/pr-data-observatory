@@ -192,7 +192,7 @@ A source is checked daily during the months a release is expected, and otherwise
 | HUD CHAS by census tract (eGIS) | every 14 days | — | automatic | after a person reviews it |
 | Census TIGER/Line EDGES (Puerto Rico) | every 30 days | Sep, Oct, Nov | automatic | when the checks pass (a person reviews it when `wcrp_rvi_barrio.json`, `wcrp_rvi_inputs.json` change) |
 | NPS National Register of Historic Places (public locations) | every 30 days | — | automatic | when the checks pass |
-| SAMHSA National Directories of treatment facilities (N-SUMHSS) | every 14 days | Feb, Mar, Apr | automatic | when the checks pass |
+| SAMHSA National Directories of treatment facilities (N-SUMHSS) | every 30 days | — | by hand (local) | after a person reviews it |
 | USGS landslide susceptibility map of Puerto Rico (first author's tile copy at UPRM; the USGS release's DOI record) | every 30 days | — | automatic | after a person reviews it |
 | USGS Landsat 8 and 9 Collection 2 Level-2 surface temperature (Planetary Computer): the summer window of surface heat | every 30 days | — | automatic | after a person reviews it |
 | Copernicus Sentinel-2 Level-2A, Collection 1 (Earth Search on AWS): the summer window of vegetation greenness | every 30 days | — | automatic | after a person reviews it |

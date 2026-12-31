@@ -237,6 +237,19 @@ def from_published(key):
                       "lon": f["geometry"]["coordinates"][0], "lat": f["geometry"]["coordinates"][1]} for f in fc["features"]]}
 
 
+def samhsa_published():
+    """The treatment facilities as last published: {vintage, survey_year, released, counts, island, notes}. For a run with no cache that was not asked to
+    refresh them (a clean runner: SAMHSA's site refuses programs since 2026-11-24)."""
+    if not OUT_SERIES.exists():
+        return None
+    d = json.loads(OUT_SERIES.read_text(encoding="utf-8"))
+    v = d["notes"]["vintages"]["samhsa_nsumhss"]
+    got = {x["key"]: x["years"][str(v["survey_year"])] for x in d["vars"] if x["key"] in ("bh_su", "bh_mh", "bh_both", "bh_all")}
+    ids = d["geo"]["ids"]   # the municipios, then Puerto Rico
+    return {"vintage": v["directory"], "survey_year": v["survey_year"], "released": v["released"], "notes": d["notes"]["treatment_facilities"],
+            "counts": {k: dict(zip(ids[:-1], vals[:-1])) for k, vals in got.items()}, "island": {k: vals[-1] for k, vals in got.items()}}
+
+
 def source(key, refresh=False, offline=False):
     path = CACHE / f"{key}.json"
     if path.exists() and not refresh:
@@ -407,11 +420,15 @@ def compute(refresh=(), offline=False):
             srcs[k] = from_published(k)   # a clean runner: keep the city halls as published (Overpass is refreshed by hand)
             log("  townhall: no cache, the published city halls are kept")
             continue
+        if k == "samhsa" and not path.exists() and k not in refresh and not offline and samhsa_published():
+            srcs[k] = samhsa_published()
+            log("  samhsa: no cache, the published treatment facilities are kept")
+            continue
         srcs[k] = source(k, k in refresh, offline)
     V = {k: s.get("vintage") for k, s in srcs.items()}
     hfeats, hn, hisland, hnotes = historic(srcs["nps"]["rows"], M)
     tfeats, tnotes = townhalls(srcs["townhall"]["rows"], M, srcs["townhall"].get("notes") if srcs["townhall"].get("from_published") else None)
-    bh, bh_island, bh_notes = treatment(srcs["samhsa"]["rows"], M)
+    bh, bh_island, bh_notes = (srcs["samhsa"][k] for k in ("counts", "island", "notes")) if "counts" in srcs["samhsa"] else treatment(srcs["samhsa"]["rows"], M)
     col = lambda c, isl: [c.get(f, 0) for f in M.ids] + [isl]
     ce_n, ce_viv, ce_isl = comunidades(M)
     CE = "Communities · Comunidades Especiales"

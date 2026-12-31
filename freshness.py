@@ -70,6 +70,16 @@ def due(src, entry, today):
 
 
 # ── the checks ─────────────────────────────────────────────────────────────
+def ca_bundle(name):
+    """A list of authorities for a server that does not send its intermediate certificate: the usual list (certifi) plus the intermediate kept in refresh/ca/.
+    The server's certificate is still checked, for that one request. Returns the path of the joined file."""
+    import certifi
+    out = OUT / f"ca-{Path(name).name}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(Path(certifi.where()).read_text(encoding="utf-8") + "\n" + (ROOT / "refresh" / "ca" / name).read_text(encoding="utf-8"), encoding="utf-8")
+    return str(out)
+
+
 class Http:
     """requests with retries and a polite user agent. With `contact`, the user agent is FRESHNESS_CONTACT alone (an FPR role address): download.bls.gov
     answers 403 to any user agent that is not a bare email address, even one that holds the address after other text (checked 2026-12-17)."""
@@ -207,8 +217,9 @@ def probe(src, http, today=None, last=None):
         return newest
     if kind == "json":
         vals = []
+        ca = {"verify": ca_bundle(p["ca"])} if p.get("ca") else {}   # "ca": an intermediate certificate the server leaves out (refresh/ca/)
         for i, u in enumerate(p["urls"]):   # "paths" holds the same paths for every address, or, with "per_url", one list of paths for each address in turn
-            r = http.request("GET", fill(u, today=today), contact=p.get("contact", False))
+            r = http.request("GET", fill(u, today=today), contact=p.get("contact", False), **ca)
             if r.status_code != 200:
                 raise ProbeError(f"HTTP {r.status_code}")
             try:
