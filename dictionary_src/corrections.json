@@ -106,6 +106,105 @@
       "now": { "en": "Those locations are below the speed at which BEAD counts a place as served, but Puerto Rico's final proposal of December 2025 reported none eligible.", "es": "Esas ubicaciones están por debajo de la velocidad desde la que BEAD considera servido un lugar, pero la propuesta final de Puerto Rico de diciembre de 2025 informó que ninguna era elegible." },
       "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/422",
       "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": "economy.spending_cdbg",
+      "label": { "en": "Yearly CDBG grants by municipio", "es": "Yearly CDBG grants by municipio" },
+      "was": { "en": "Five of the 27 entitlement grants of federal fiscal year 2019 were missing (Arecibo, Cayey, Guaynabo, Mayagüez and San Germán), because the list of grants came from a USAspending search that leaves them out. Total for 2019 to 2025: $221.6 million.", "es": "Five of the 27 entitlement grants of federal fiscal year 2019 were missing (Arecibo, Cayey, Guaynabo, Mayagüez and San Germán), because the list of grants came from a USAspending search that leaves them out. Total for 2019 to 2025: $221.6 million." },
+      "now": { "en": "All 27 grants are counted: $226.4 million. The subawards of the state program were read again the same day.", "es": "All 27 grants are counted: $226.4 million. The subawards of the state program were read again the same day." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": "route_compare.weekday_trips",
+      "label": { "en": "Route analysis: trips of ATI route 1", "es": "Análisis de ruta: viajes de la ruta 1 de la ATI" },
+      "was": { "en": "81 trips on a weekday, which counted 30 trips that run only on holidays, and 210 crossings of high-volume intersections at peak hours.", "es": "81 viajes en un día de semana, que incluían 30 que solo se dan en días feriados, y 210 cruces por intersecciones de alto volumen en las horas pico." },
+      "now": { "en": "51 trips and 135 crossings. The reader of the timetables now leaves out a service that its calendar removes on most of its days.", "es": "51 viajes y 135 cruces. La lectura de los horarios ahora deja fuera un servicio que su calendario elimina en la mayoría de sus días." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": "route_compare.other_operators",
+      "label": { "en": "Route analysis: other systems with a stop near each route", "es": "Análisis de ruta: otros sistemas con una parada cerca de cada ruta" },
+      "was": { "en": "Stops mapped by volunteers still named the ATI's former bus authority, so it counted as one more system. ATI route 7 showed 2.", "es": "Las paradas trazadas por voluntarios aún nombraban a la antigua autoridad de guaguas, hoy parte de la ATI, y esta contaba como un sistema más. La ruta 7 de la ATI mostraba 2." },
+      "now": { "en": "Only stops of a published timetable count. ATI route 7 shows 1, San Juan; the count changed on 43 of the 97 routes.", "es": "Solo cuentan las paradas de un horario publicado. La ruta 7 de la ATI muestra 1, San Juan; el conteo cambió en 43 de las 97 rutas." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": "agriculture.ag_operator_age",
+      "label": { "en": "Farm averages in municipios with no farms", "es": "Promedios de las fincas en municipios sin fincas" },
+      "was": { "en": "Culebra (2012 and 2022) and Cataño (2007 and 2012) have no farms and showed 0 as their average farm size and sales per farm, and Culebra as the average age of its farmers.", "es": "Culebra (2012 y 2022) y Cataño (2007 y 2012) no tienen fincas y mostraban 0 como tamaño promedio y como ventas por finca, y Culebra como edad promedio de sus agricultores." },
+      "now": { "en": "No value: a place with no farms has no average. Aguadilla, at 49.9 years, has the youngest farmers of the 78 municipios.", "es": "Sin valor: un lugar sin fincas no tiene promedio. Aguadilla, con 49.9 años, tiene los agricultores más jóvenes de los 78 municipios." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "First place page: Naranjito", "es": "Página de primeros lugares: Naranjito" },
+      "was": { "en": "Tied for first in the share of children aged 3 and 4, a survey estimate. A tie has no lead, so it did not meet the page's own rule for survey estimates.", "es": "Empatado en primer lugar en la proporción de niños de 3 y 4 años, un estimado de encuesta. En un empate no hay ventaja, así que no cumplía la regla de la propia página para los estimados de encuesta." },
+      "now": { "en": "5th of 78 in net migration of people aged 65 and over (2010 to 2020), its best place on the page.", "es": "5.º de 78 en migración neta de personas de 65 años o más (2010 a 2020), su mejor lugar en la página." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": "hazards.slr_year_to_feet",
+      "label": { "en": "3D map: sea level by year", "es": "Mapa 3D: nivel del mar por año" },
+      "was": { "en": "Seven of the 16 values were approximate and differed from the NOAA report the page names. In 2150: Intermediate-High 2.90 m and High 3.90 m.", "es": "Siete de los 16 valores eran aproximados y no coincidían con el informe de NOAA que nombra la página. En 2150: Intermedio-alto 2.90 m y Alto 3.90 m." },
+      "now": { "en": "The values of the report's global tables. In 2150: 2.7 m and 3.7 m.", "es": "Los valores de las tablas globales del informe. En 2150: 2.7 m y 3.7 m." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Housing page: vacant homes in the state housing study", "es": "Página de vivienda: viviendas desocupadas en el estudio estatal de vivienda" },
+      "was": { "en": "The card gave 370,000 vacant homes as a count of the 2020 Census.", "es": "La tarjeta presentaba 370,000 viviendas desocupadas como un conteo del Censo de 2020." },
+      "now": { "en": "The card says the study cites that figure as a Census estimate with no year, and that the 2020 Census counted 257,625.", "es": "La tarjeta indica que el estudio cita esa cifra como un estimado del Censo, sin año, y que el Censo de 2020 contó 257,625." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Electricity page: minutes without power", "es": "Página de energía: minutos sin servicio" },
+      "was": { "en": "The page said that LUMA's figure leaves out only the outages caused by a lack of generation.", "es": "La página decía que la cifra de LUMA deja fuera solo las interrupciones por falta de generación." },
+      "now": { "en": "It also leaves out the days of major events and planned outages, so the real time without power is longer.", "es": "También deja fuera los días de eventos mayores y las interrupciones planificadas, así que el tiempo real sin servicio es mayor." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Hurricane María landslides page: Vieques and Culebra", "es": "Página de los deslizamientos del huracán María: Vieques y Culebra" },
+      "was": { "en": "The page said the USGS did not study the landslides of Vieques and Culebra.", "es": "La página decía que el USGS no estudió los deslizamientos de Vieques y Culebra." },
+      "now": { "en": "The USGS looked at images of both and found no María landslides there. It did not examine Mona.", "es": "El USGS examinó imágenes de ambas y no encontró deslizamientos de María. No examinó Mona." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Birds page: species covered by the federal rule", "es": "Página de aves: especies que cubre la regla federal" },
+      "was": { "en": "\"Every listed species\", 74 in all.", "es": "«Todas las especies protegidas», 74 en total." },
+      "now": { "en": "The 74 species the US Fish and Wildlife Service places in Puerto Rico: 72 endangered or threatened and 2 proposed. Marine species that only NOAA Fisheries lists are not in the count.", "es": "Las 74 especies que el Servicio de Pesca y Vida Silvestre federal ubica en Puerto Rico: 72 en peligro o amenazadas y 2 propuestas. El conteo no incluye las especies marinas que solo están en la lista de NOAA Fisheries." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
+    },
+    {
+      "date": "2026-12-29",
+      "doc": null,
+      "label": { "en": "Opportunity Zones page: the income a tract is compared with", "es": "Página de Zonas de Oportunidad: el ingreso con que se compara un sector" },
+      "was": { "en": "The page said a tract is compared with its metropolitan or micropolitan area.", "es": "La página decía que un sector se compara con su área metropolitana o micropolitana." },
+      "now": { "en": "With its metropolitan area, or with all of Puerto Rico when it is outside one.", "es": "Con su área metropolitana, o con todo Puerto Rico cuando está fuera de una." },
+      "change": "https://github.com/Foundation-for-Puerto-Rico/pr-data-observatory/pull/428",
+      "found": { "en": "Found by a check of the site's pages against their sources.", "es": "Lo encontró una revisión de las páginas del sitio contra sus fuentes." }
     }
  ]
 }

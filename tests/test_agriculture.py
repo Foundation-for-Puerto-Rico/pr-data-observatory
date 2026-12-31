@@ -107,16 +107,30 @@ class Published(unittest.TestCase):
 
     def test_a_withheld_figure_is_empty_and_the_dataset_says_so(self):
         for v in self.d["vars"]:
-            n = sum(x is None for c in v["years"].values() for x in c[:-1])
-            col = v["years"]["2022"]
+            empty = self.d["notes"]["no_farms_cells"].get(v["key"], 0)
+            n = sum(x is None for c in v["years"].values() for x in c[:-1]) - empty
             self.assertEqual(n, self.d["notes"]["withheld_cells"].get(v["key"], 0), v["key"])
             if n:
-                self.assertEqual(v["noValue"], "Withheld by USDA", v["key"])
+                self.assertEqual(v["noValue"], "Withheld by USDA, or no farms" if empty else "Withheld by USDA", v["key"])
                 self.assertIn("withholds", v["definition"], v["key"])
                 for y, c in v["years"].items():
                     self.assertLessEqual(sum(x for x in c[:-1] if x is not None), c[-1] * (1.003 if v["type"] != "ratio" and not v.get("noShare") else 1e9), f"{v['key']} {y}: the municipios that are shown do not exceed Puerto Rico")
+            elif empty:
+                self.assertEqual(v["noValue"], "No farms", v["key"])
             else:
                 self.assertNotIn("noValue", v, v["key"])
+
+    def test_an_average_has_no_value_where_there_are_no_farms(self):
+        by = {v["key"]: v for v in self.d["vars"]}
+        for k in ag.PER_FARM:
+            for y, c in by[k]["years"].items():
+                for f, x in zip(by["ag_farms"]["years"][y], c):
+                    if f == 0:
+                        self.assertIsNone(x, f"{k} {y}: an average of no farms")
+                    else:
+                        self.assertNotEqual(x, 0, f"{k} {y}")
+        self.assertEqual(ag.without_farms("ag_operator_age", "2022", [50.1, 0], {"2022": [3, 0]}), [50.1, None])
+        self.assertEqual(ag.without_farms("ag_sales", "2022", [9, 0], {"2022": [3, 0]}), [9, 0])
 
     def test_the_earlier_censuses(self):
         """2012 and 2007 from the 2012 volume: the island figures USDA prints, the same number of farms in every table, no 2018 (published by region only)."""
@@ -129,7 +143,7 @@ class Published(unittest.TestCase):
         for y in ("2007", "2012"):
             f, l, a = (by[k]["years"][y] for k in ("ag_farms", "ag_land", "ag_avg_size"))
             for i in range(79):
-                self.assertEqual(a[i], None if l[i] is None else round(l[i] / f[i], 1) if f[i] else 0, f"average size {y}, place {i}")
+                self.assertEqual(a[i], None if l[i] is None else round(l[i] / f[i], 1) if f[i] else None, f"average size {y}, place {i}")
         self.assertNotIn("2018", by["ag_farms"]["years"])
         self.assertIn("2018 census was not published by municipio", by["ag_farms"]["definition"])
         self.assertIn("not adjusted for inflation", by["ag_sales"]["definition"])

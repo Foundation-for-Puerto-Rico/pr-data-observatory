@@ -145,7 +145,7 @@
   "group": "Agriculture",
   "kind": "variable",
   "plain": "The average size of a farm in each municipality, in cuerdas.",
-  "definition": "Land in farms divided by the number of farms, as USDA publishes it, in cuerdas. A few very large farms raise the average: most farms are smaller than it. The 2012 and 2007 figures are worked out here, land in farms divided by farms; the 2022 figure is the one USDA publishes. Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "definition": "Land in farms divided by the number of farms, as USDA publishes it, in cuerdas. A few very large farms raise the average: most farms are smaller than it. The 2012 and 2007 figures are worked out here, land in farms divided by farms; the 2022 figure is the one USDA publishes. Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero. A municipio with no farms has no value, which is not zero.",
   "unit": "cuerdas per farm",
   "value_type": "ratio",
   "geography": "78 municipalities and Puerto Rico",
@@ -155,7 +155,7 @@
    "last": 2022,
    "frequency": "Three census years: 2007, 2012 and 2022. USDA takes the census every five years; the 2018 census was published by agricultural region only, not by municipality, so there is no 2018 figure."
   },
-  "method": "agriculture.py copies the 2022 figure of each municipality and of Puerto Rico from Table 88 (Municipio Summary Highlights: 2022) of the text edition of the 2022 volume, and the 2012 and 2007 figures from Table 22 (land in farms divided by farms) of the 2012 volume (a PDF, each table \"2012 and 2007\"). Puerto Rico's value is the one USDA publishes. A dash in a table is zero; (D) is a withheld figure and is left empty. The build stops when the municipalities of a table do not add up to Puerto Rico's figure or when two tables give a different number of farms.",
+  "method": "agriculture.py copies the 2022 figure of each municipality and of Puerto Rico from Table 88 (Municipio Summary Highlights: 2022) of the text edition of the 2022 volume, and the 2012 and 2007 figures from Table 22 (land in farms divided by farms) of the 2012 volume (a PDF, each table \"2012 and 2007\"). Puerto Rico's value is the one USDA publishes. A dash in a table is zero, but where a municipality has no farms the average is left empty (Cataño in 2007 and 2012, Culebra in 2012 and 2022); (D) is a withheld figure and is left empty. The build stops when the municipalities of a table do not add up to Puerto Rico's figure or when two tables give a different number of farms.",
   "sources": [
    "usda_agcensus_pr",
    "usda_agcensus_pr_2012"
@@ -506,7 +506,7 @@
   "group": "Agriculture",
   "kind": "variable",
   "plain": "Farm sales divided by the number of farms, in dollars.",
-  "definition": "Sales divided by the number of farms, as USDA publishes it, in dollars of the census year (not adjusted for inflation). A few large farms raise the average: most farms sell less than it. Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero.",
+  "definition": "Sales divided by the number of farms, as USDA publishes it, in dollars of the census year (not adjusted for inflation). A few large farms raise the average: most farms sell less than it. Census years: 2007, 2012 and 2022. The 2018 census was not published by municipio. USDA withholds a figure when it could identify a single farm; a municipio with a withheld figure shows no value, which is not zero. A municipio with no farms has no value, which is not zero.",
   "unit": "$ per farm",
   "value_type": "level",
   "geography": "78 municipalities and Puerto Rico",
@@ -516,7 +516,7 @@
    "last": 2022,
    "frequency": "Three census years: 2007, 2012 and 2022. USDA takes the census every five years; the 2018 census was published by agricultural region only, not by municipality, so there is no 2018 figure."
   },
-  "method": "agriculture.py copies the 2022 figure of each municipality and of Puerto Rico from Table 88 (Municipio Summary Highlights: 2022) of the text edition of the 2022 volume, and the 2012 and 2007 figures from Table 36 of the 2012 volume (a PDF, each table \"2012 and 2007\"). Puerto Rico's value is the one USDA publishes. A dash in a table is zero; (D) is a withheld figure and is left empty. The build stops when the municipalities of a table do not add up to Puerto Rico's figure or when two tables give a different number of farms.",
+  "method": "agriculture.py copies the 2022 figure of each municipality and of Puerto Rico from Table 88 (Municipio Summary Highlights: 2022) of the text edition of the 2022 volume, and the 2012 and 2007 figures from Table 36 of the 2012 volume (a PDF, each table \"2012 and 2007\"). Puerto Rico's value is the one USDA publishes. A dash in a table is zero, but where a municipality has no farms the average is left empty (Cataño in 2007 and 2012, Culebra in 2012 and 2022); (D) is a withheld figure and is left empty. The build stops when the municipalities of a table do not add up to Puerto Rico's figure or when two tables give a different number of farms.",
   "sources": [
    "usda_agcensus_pr",
    "usda_agcensus_pr_2012"
@@ -1286,7 +1286,7 @@
   "group": "Agriculture",
   "kind": "variable",
   "plain": "The average age of the people who run the farms of each municipality.",
-  "definition": "The average age of principal operators, as USDA publishes it. The principal operator is the person who has the final say in decisions about the farm; each farm has one.",
+  "definition": "The average age of principal operators, as USDA publishes it. The principal operator is the person who has the final say in decisions about the farm; each farm has one. A municipio with no farms has no value, which is not zero.",
   "unit": "years",
   "value_type": "ratio",
   "geography": "78 municipalities and Puerto Rico",
@@ -1296,7 +1296,7 @@
    "last": 2022,
    "frequency": "One census year, 2022. USDA takes the census every five years; the 2022 volume was issued in July 2024. The 2012 and 2007 censuses do not give this figure by municipality in a table that matches, and the 2018 census was not published by municipality."
   },
-  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero; (D) is a withheld figure and is left empty.",
+  "method": "agriculture.py reads Table 88 (Municipio Summary Highlights: 2022) from the text edition of the census volume and copies the figure of each municipality and of Puerto Rico. Nothing is estimated or added up: Puerto Rico's value is the one USDA publishes. A dash in the table is zero, but where a municipality has no farms the average is left empty (Culebra in 2022); (D) is a withheld figure and is left empty.",
   "sources": [
    "usda_agcensus_pr"
   ],

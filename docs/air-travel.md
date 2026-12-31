@@ -31,7 +31,7 @@ Definitions:
 
 ## Limits
 
-- Small commuter airlines (Vieques, Culebra) report from October 2002; their airports' counts start then.
+- Small commuter airlines (Vieques, Culebra) report from October 2002; their earlier flights are not counted.
 - A month appears about three months after it ends; airlines correct months later.
 - The combined table leaves out the last 3 months of U.S. airlines' domestic reports until the foreign airlines' are in, so every month covers both.
 - Private planes and air taxis that do not report are not counted. Goods by sea are not counted.

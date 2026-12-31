@@ -1,7 +1,7 @@
 """Crops by agricultural region — site/data/ag_regions.json.
 
 The 2022 Census of Agriculture publishes each crop of Puerto Rico for the island and for eight agricultural
-regions, never for a municipio: Tables 44 to 81 of the Puerto Rico volume (USDA NASS, Volume 1, Part 52), the
+regions, not for a municipio (Table 88 gives only the farms that sold a few crops): Tables 44 to 81 of the Puerto Rico volume (USDA NASS, Volume 1, Part 52), the
 same file agriculture.py reads for the municipio tables. Each table gives 2022 and 2018 (rambutan: 2022 only).
 
   https://www.nass.usda.gov/sites/default/files/publications/agcensus/2022/Full_Report/Outlying_Areas/Puerto_Rico/CenV1PR.txt
@@ -273,7 +273,7 @@ def compute(refresh=False, offline=False):
     withheld = sum(1 for c in flags.values() for m in c.values() for y in m.values() for f in y.values() if f == "D")
     return {"source": "USDA NASS, 2022 Census of Agriculture, Puerto Rico Island and Regional Data (Volume 1, Part 52), Tables 44 to 81",
             "source_id": "usda_agcensus_pr", "url": ag.PAGE, "license": "US federal government work, public domain (17 U.S.C. 105)",
-            "geography": "Puerto Rico and its eight agricultural regions. The census does not publish crops by municipio.",
+            "geography": "Puerto Rico and its eight agricultural regions. The census does not publish the cuerdas or the harvest of each crop by municipio.",
             "years": sorted(YEARS), "ids": IDS, "measures": list(MEASURES) + ["sales"],
             "measure_names": {"farms": "Farms that grow the crop", "cuerdas": "Cuerdas in the crop", "quantity": "Quantity harvested", "sales": "Sales, in dollars"},
             "groups": {"crops": "One crop in each census table (Tables 44 to 78)", "fruits": "Fruits and coconuts together (Table 62)", "vegetables": "Selected vegetables or melons (Table 79)",

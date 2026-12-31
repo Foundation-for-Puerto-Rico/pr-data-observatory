@@ -54,8 +54,8 @@ JS = [   # the strings of site/js/energy_page.js
     ("Line chart: minutes without power per customer each month from transmission and distribution outages (SAIDI), {a} to {b}. The last 12 months add up to {v} minutes.",
      "Gráfica de líneas: minutos sin servicio por cliente cada mes por interrupciones de transmisión y distribución (SAIDI), de {a} a {b}. Los últimos 12 meses suman {v} minutos."),
     ("SAIDI, transmission and distribution (minutes)", "SAIDI, transmisión y distribución (minutos)"), ("Of it, distribution", "De eso, distribución"),
-    ("In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA's figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.",
-     "En los 12 meses hasta {m}, el cliente promedio estuvo sin servicio {v} minutos ({h} horas) por interrupciones de transmisión y distribución. Contando todos los eventos, incluidas las faltas de generación, la cifra de la EIA para 2025 es de {a} minutos ({ah} horas) y {f} interrupciones por cliente."),
+    ("In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting the days of major events and the generation shortfalls too, EIA's figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.",
+     "En los 12 meses hasta {m}, el cliente promedio estuvo sin servicio {v} minutos ({h} horas) por interrupciones de transmisión y distribución. Contando también los días de eventos mayores y las faltas de generación, la cifra de la EIA para 2025 es de {a} minutos ({ah} horas) y {f} interrupciones por cliente."),
     ("Minutes without power per customer", "Minutos sin servicio por cliente"),
     ("In the same 12 months the average customer had {f} interruptions, about {c} minutes each (CAIDI). {d} of the minutes without power started in distribution, the lines along the streets, and {t} in transmission or a substation.",
      "En los mismos 12 meses el cliente promedio tuvo {f} interrupciones, de unos {c} minutos cada una (CAIDI). El {d} de los minutos sin servicio empezó en la distribución, las líneas en las calles, y el {t} en la transmisión o en una subestación."),
@@ -277,7 +277,7 @@ def build():
 
   <section class="block" id="reliability">
     <h2><span class="ms-icon" aria-hidden="true">bolt</span>{t("4 · Reliability", "4 · Confiabilidad")}</h2>
-    <p class="pm-p">{t("SAIDI is the average number of minutes each customer is without power. LUMA's monthly figure counts outages of the transmission and distribution system it runs; outages caused by a lack of generation are not in it.", "El SAIDI es el promedio de minutos que cada cliente está sin servicio. La cifra mensual de LUMA cuenta las interrupciones del sistema de transmisión y distribución que opera; las interrupciones causadas por falta de generación no están incluidas.")}</p>
+    <p class="pm-p">{t("SAIDI is the average number of minutes each customer is without power. LUMA's monthly figure counts outages of the transmission and distribution system it runs. It leaves out the days of major events, such as hurricanes, planned outages, and outages caused by a lack of generation, so the real time without power is longer.", "El SAIDI es el promedio de minutos que cada cliente está sin servicio. La cifra mensual de LUMA cuenta las interrupciones del sistema de transmisión y distribución que opera. No incluye los días de eventos mayores, como los huracanes, las interrupciones planificadas ni las causadas por falta de generación, así que el tiempo real sin servicio es mayor.")}</p>
     <div class="card" id="enSaidi" data-t="skip"></div>
     <p class="pm-small" id="enSaidiNote" data-t="skip"></p>
     <p class="pm-p" id="enSaidiMore" data-t="skip"></p>

@@ -95,6 +95,22 @@ def refresh_reach15():
         print(f"  15-minute reach timetable not refreshed: {type(e).__name__}: {e}")
 
 
+def refresh_feed_ends(out=OUT):
+    """route_compare.json (route-analysis.html) keeps the routes as they were compared, but the page says which timetables have expired, so the end date of
+    each system's timetable follows operators.json. It writes only when a date changed and, like the files above, never stops the transit refresh."""
+    try:
+        path = out / "route_compare.json"
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        ends = {o["id"]: (o.get("feed") or {}).get("end") for o in json.loads((out / "operators.json").read_text(encoding="utf-8"))["operators"]}
+        changed = [o for o in doc["operators"] if ends.get(o["operator"]) and ends[o["operator"]] != o["feed_end"]]
+        for o in changed:
+            o["feed_end"] = ends[o["operator"]]
+        if changed:
+            path.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
+    except Exception as e:
+        print(f"  timetable end dates of the route analysis not refreshed: {type(e).__name__}: {e}")
+
+
 def refresh_climb():
     """The climb on the walk to a stop follows the same walkers as the exposure files (climb.py). Like them it must never stop the transit refresh."""
     try:
@@ -173,6 +189,7 @@ def main():
         access.apply_files(OUT, date.today())   # still recomputed: it writes only when a value changed
         refresh_exposure()                      # residents and housing units near a stop, in the exposure files, only when a value changed
         refresh_reach()                         # transit_reach.json: the class of each barrio, written only when it changed
+        refresh_feed_ends()                     # route_compare.json: the end date of each timetable, written only when one changed
         refresh_reach15()                       # reach15.json: a timetable that ends leaves the 15-minute window that day (written only when it changed)
         catalog.apply()                         # the Overview headline of residents near a stop follows municipalities.json
         supply.apply(OUT)                       # transit_supply.json: whether each timetable is current changes with the date, so it is recomputed (written only when it changed)
@@ -212,6 +229,7 @@ def main():
     access.apply_files(OUT, date.today())   # place_access.json, the access fields of municipalities.json and meta.json, the transit_* fields of places.json
     refresh_exposure()                      # the transit families of the three exposure files
     refresh_reach()                         # transit_reach.json: the class of each barrio, after the exposure files
+    refresh_feed_ends()                     # route_compare.json: the end date of each timetable
     refresh_reach15()                       # reach15.json: the 5:00 to 5:15 p.m. weekday timetable of the 15-minute reach page, from the trips written above
     refresh_climb()                         # the climb on the walk to a current stop (climb.py), after the walkers above
     refresh_ntm()                           # ntm_stops.geojson: the National Transit Map stops of the operators with no feed, which change when a feed appears or goes

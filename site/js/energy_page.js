@@ -135,7 +135,7 @@
     const s = D.saidi, sum = lastSum(s.td), e = s.eia861_2025;
     const label = T('Line chart: minutes without power per customer each month from transmission and distribution outages (SAIDI), {a} to {b}. The last 12 months add up to {v} minutes.', { a: MON(s.months[0]), b: MON(s.months[s.months.length - 1]), v: fmt(sum) });
     lineChart($('#enSaidi'), s.months, [{ values: s.td, color: '#4a1486', label: T('SAIDI, transmission and distribution (minutes)') }, { values: s.dist, color: '#a39fc9', label: T('Of it, distribution'), dash: true }], { label, h: 260, format: (v) => fmt(v) });
-    $('#enSaidiNote').textContent = T('In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting every event, generation shortfalls included, EIA\'s figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.', {
+    $('#enSaidiNote').textContent = T('In the 12 months to {m}, the average customer was without power {v} minutes ({h} hours) from transmission and distribution outages. Counting the days of major events and the generation shortfalls too, EIA\'s figure for 2025 is {a} minutes ({ah} hours), {f} interruptions per customer.', {
       m: MON(s.months[s.months.length - 1]), v: fmt(sum), h: fmt(sum / 60, 1), a: fmt(e.saidi_all), ah: fmt(e.saidi_all / 60, 1), f: fmt(e.saifi_all, 1) });
     // how many outages, how long each, and where they started (the same 12 months)
     const f12 = lastSum(s.saifi), d12 = lastSum(s.dist), t12 = lastSum(s.trans);

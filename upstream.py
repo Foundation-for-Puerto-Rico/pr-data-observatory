@@ -231,7 +231,7 @@ def assemble(cat, sites, blocks, bld, potw, protected_fc, nwis):
         ref = nwis.get(s["usgs"].replace("USGS-", ""), {})
         usgs_km2 = round(ref["drain_sqmi"] * SQMI_KM2, 1) if ref.get("drain_sqmi") else None
         pl = [live[j]["name"].title().replace("Wwtp", "WWTP").replace("Stp", "STP").replace("Prasa", "PRASA") for j in np.flatnonzero(np.isin(p_at, up))]
-        if s["kind"] == "reservoir" and usgs_km2 is None:   # off the stream, fed by a canal or pumps: USGS publishes no drainage area and the network cannot say what feeds it
+        if s["kind"] == "reservoir" and usgs_km2 is None:   # no published drainage area to check against (some of these are off the stream, fed by a canal or pumps)
             rows.append({"usgs": s["usgs"], "name": s["name"], "kind": s["kind"], "municipio": s["municipio"], "geoid": s["geoid"], "aaa": s.get("aaa"),
                          "km2": None, "usgs_km2": None, "placed": how, "agrees": None, "withheld": "off-stream",
                          "residents": None, "housing_units": None, "buildings": None, "residents_per_km2": None, "wastewater_plants": None, "plant_names": [],

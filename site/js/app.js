@@ -561,7 +561,7 @@ function renderAbout() {
   if ($('#aboutKpis')) $('#aboutKpis').innerHTML = [[c.municipalities || 78, T('municipalities')], [c.population_2020, T('residents (2020 Census)')], [c.tourism_places, T('tourism places')], [(m.network || {}).routes, T('transit routes, all operators')], [stopsAndStations, T('stops and stations')]]
     .map(([v, l]) => `<div class="kpi"><div class="v">${fmt(v)}</div><div class="l">${esc(l)}</div></div>`).join('');
   $('#snapshotLabel').innerHTML = `<b>${esc(snapshotLabel(m.label))}</b>`; $('#snapshotLabel').title = T('Built {date}', { date: (m.generated_at || '').slice(0, 10) });
-  if ($('#aboutBuilt')) $('#aboutBuilt').innerHTML = Th('Current snapshot: <b>{label}</b>, built {date}.', { label: snapshotLabel(m.label), date: (m.generated_at || '').slice(0, 10) });
+  if ($('#aboutBuilt')) $('#aboutBuilt').innerHTML = Th('Current snapshot: <b>{label}</b>.', { label: snapshotLabel(m.label) });
   document.title = T('PR Data Observatory · Foundation for Puerto Rico');
   document.querySelectorAll('.snap').forEach(e => e.textContent = m.label ? snapshotLabel(m.label) : '');
 }

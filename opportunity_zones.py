@@ -34,7 +34,7 @@ How each figure is made (docs/opportunity-zones.md):
   - Residents in a zone: the 2020 Census residents of the designated tracts, by tract, barrio (its blocks in designated tracts), municipio and Puerto Rico.
     A barrio can be split between tracts with different statuses, so its share in a zone can be anywhere from 0 to 100 percent.
   - Poverty rate and median family income: as Treasury published them for eligibility (ACS 2020-2024), never recomputed; income is given as a percent of
-    the comparison area's median family income (the metropolitan or micropolitan area, or Puerto Rico outside one).
+    the comparison area's median family income (the metropolitan area, or all of Puerto Rico outside one).
   - The first round: the 863 tracts of the 2018 list (2010 geography), and the share of 2010 Census residents in them; the two rounds' tracts are of
     different censuses, so the page compares counts and shares, never tract by tract.
 Checks that stop the build: Puerto Rico's designated tracts must all be eligible, no more than the 25 percent limit, the same in Treasury's and the CDFI

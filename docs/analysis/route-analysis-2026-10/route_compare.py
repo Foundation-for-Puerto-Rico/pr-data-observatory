@@ -89,12 +89,15 @@ def main():
 
     rail = [Point(*xy(s["lng"], s["lat"])) for s in stops.values() if s["kind"] == "rail_station"]
     rail_tree = STRtree(rail)
-    other = [(Point(*xy(s["lng"], s["lat"])), s.get("operator_name") or s.get("operator")) for s in stops.values()
-             if s["kind"] in ("transit_stop", "bus_stop", "bus_station", "ferry_terminal") and s.get("operator")]
+    # another system is one with a published timetable (GTFS): the stops volunteers mapped in OpenStreetMap still name the ATI's former bus authority (AMA)
+    short = {o["id"]: o.get("municipality") or o["name"] for o in json.loads((DATA / "operators.json").read_text(encoding="utf-8"))["operators"]}
+    timed = [s for s in stops.values() if s["kind"] in ("transit_stop", "bus_stop", "bus_station", "ferry_terminal") and s.get("operator")
+             and s.get("source") in ("ati_gtfs", "muni_gtfs")]
+    other = [(Point(*xy(s["lng"], s["lat"])), OPERATORS.get(s["operator"]) or short.get(s["operator"], s["operator"])) for s in timed]
     other_tree = STRtree([p for p, _ in other])
     ati_pts = [Point(*xy(s["lng"], s["lat"])) for s in stops.values() if s.get("operator") == "ati" and s["kind"] == "transit_stop"]
     ati_tree = STRtree(ati_pts)
-    op_of_other = [s.get("operator") for s in stops.values() if s["kind"] in ("transit_stop", "bus_stop", "bus_station", "ferry_terminal") and s.get("operator")]
+    op_of_other = [s["operator"] for s in timed]
     blocks = json.loads((DATA / "population_blocks.json").read_text(encoding="utf-8"))
     bpts = [Point(*xy(b[0], b[1])) for b in blocks]
     btree = STRtree(bpts)

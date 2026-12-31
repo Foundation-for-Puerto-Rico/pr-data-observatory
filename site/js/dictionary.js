@@ -351,7 +351,7 @@ function renderGlossary() {
 function renderFiles() {   // a summary: the table of files is on the Data management page (data-management.html), which reads the same registry
   const r = D.reg, files = r.files || [], t = r.totals || {};
   $('#filesLede').textContent = [T('The observatory runs on {n} data files that anyone can download from this site.', { n: files.length }),
-    r.total_bytes ? (r.used_fraction != null ? T('Together they are {size}, about {pct}% of the 1 GB a GitHub Pages site may hold.', { size: sizeText(r.total_bytes), pct: (r.used_fraction * 100).toFixed(0) }) : T('Together they are {size}.', { size: sizeText(r.total_bytes) })) : '',
+    r.total_bytes ? T('Together they are {size}.', { size: sizeText(r.total_bytes) }) : '',
     t.values ? T('The data files hold {records} records and {values} values (data points), counted at each build.', { records: fmt(t.records), values: fmt(t.values) }) : '',
     T("Each file's license is that of its sources (above).")].filter(Boolean).join(' ');
   $('#growNote').textContent = r.growth_note ? T(r.growth_note) : '';

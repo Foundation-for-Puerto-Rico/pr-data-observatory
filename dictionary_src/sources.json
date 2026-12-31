@@ -1616,31 +1616,27 @@
    "es": "escenarios de aumento del nivel del mar de NOAA (2022)"
   },
   "licence_url": "https://earth.gov/sealevel/us/internal_resources/756/noaa-nos-techrpt01-global-regional-SLR-scenarios-US.pdf",
-  "credit": "Adapted from: Sweet, W.V., et al., 2022: Global and Regional Sea Level Rise Scenarios for the United States. NOAA Technical Report NOS 01. Values approximated by Foundation for Puerto Rico",
-  "access": "No file is downloaded. FPR typed approximate values into the 3D map. They give global mean sea level in meters above the year-2000 level for four scenarios (Intermediate-Low, Intermediate, Intermediate-High and High) at 2020, 2050, 2100 and 2150. Values between those years are interpolated in a straight line.",
+  "credit": "Adapted from: Sweet, W.V., et al., 2022: Global and Regional Sea Level Rise Scenarios for the United States. NOAA Technical Report NOS 01. Values between the table years interpolated by Foundation for Puerto Rico",
+  "access": "No file is downloaded. FPR typed the values into the 3D map. They give global mean sea level in meters above the year-2000 level for four scenarios (Intermediate-Low, Intermediate, Intermediate-High and High) at 2020, 2050, 2100 and 2150. Values between those years are interpolated in a straight line.",
   "cadence": "NOAA issued the report in 2022, its first update since 2017. The observatory's numbers change only when FPR updates them by hand.",
   "used_for": "The Years clock on the 3D map: a year and a scenario give a rise in feet, which picks the nearest layer (1 to 10 feet) from NOAA's Sea Level Rise Viewer.",
-  "terms_note": "The values are approximations of the report's global mean sea level tables. The 2100 values match the report, but some others differ: the 2050 Intermediate-Low value (0.24 m) is the report's observation-based extrapolation, not the scenario (0.20 m); the 2050 Intermediate (0.30 m) and High (0.44 m) values are 0.02 m and 0.01 m above the report (0.28 m and 0.43 m); the 2020 Intermediate-High and High values (0.07 m) are 0.01 m below the report (0.08 m); and the 2150 Intermediate-High and High values (2.9 m and 3.9 m) are 0.2 m above the report (2.7 m and 3.7 m). The values are global averages, not values for Puerto Rico's coast. The result is indicative, not a forecast. The report defines five scenarios (Low to High) and the observatory offers four, without Low. The report's notice says that use of its information for publicity or advertising of proprietary products or their tests is not authorized. Checked again on 2026-10-19 for the Data management page: the report states no license and no public-domain notice, and its notice restricts one use (publicity or advertising of proprietary products), so the class stays unstated.",
+  "terms_note": "The values are those of the report's global mean sea level tables (Tables 2.1 and 2.3). The values are global averages, not values for Puerto Rico's coast. The result is indicative, not a forecast. The report defines five scenarios (Low to High) and the observatory offers four, without Low. The report's notice says that use of its information for publicity or advertising of proprietary products or their tests is not authorized. Checked again on 2026-10-19 for the Data management page: the report states no license and no public-domain notice, and its notice restricts one use (publicity or advertising of proprietary products), so the class stays unstated.",
   "verified": {
    "date": "2026-10-19",
    "status": "link-works-licence-unclear"
   },
   "authority": "secondary",
   "lineage": {
-   "en": "Approximate values that FPR typed from the global mean sea level tables of NOAA's 2022 report; NOAA's report is the publisher of record, and some values differ from it. A year and a scenario pick the nearest layer of NOAA's Sea Level Rise Viewer."
+   "en": "Values that FPR typed from the global mean sea level tables of NOAA's 2022 report, the publisher of record. A year and a scenario pick the nearest layer of NOAA's Sea Level Rise Viewer."
   }
  },
  "github_pages": {
   "id": "github_pages",
   "kind": "software",
-  "name": "GitHub Pages and Actions (hosting, nightly refresh)",
+  "name": "GitHub (code and automatic updates)",
   "publisher": "GitHub, Inc.",
-  "url": "https://docs.github.com/en/pages",
+  "url": "https://docs.github.com/en/actions",
   "more_links": [
-   {
-    "label": "GitHub Pages limits",
-    "url": "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
-   },
    {
     "label": "GitHub privacy statement",
     "url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
@@ -1648,11 +1644,11 @@
   ],
   "licence": "Service terms, not a data license",
   "licence_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
-  "credit": "Hosting: GitHub Pages",
-  "access": "A workflow (GitHub Actions) publishes the site folder to GitHub Pages each time the site files change on the main branch and after each nightly refresh that changes data. A second workflow runs every night at 04:17 Puerto Rico time and refreshes the transit data. The chat's data-request button opens a GitHub new-issue page that the visitor must review and submit.",
+  "credit": "Code and automatic updates: GitHub",
+  "access": "The code is kept on GitHub. A workflow (GitHub Actions) sends the site folder to Microsoft Azure, which hosts the site, each time the site files change on the main branch and after each nightly refresh that changes data. A second workflow runs every night at 04:17 Puerto Rico time and refreshes the transit data. The chat's data-request button opens a GitHub new-issue page that the visitor must review and submit.",
   "cadence": "Republished when the site files change and after each nightly refresh that changes data.",
-  "used_for": "Serving every page and data file of the observatory, running the nightly transit refresh, and the optional GitHub issue link in the chat.",
-  "terms_note": "This is a hosting service, not a data license. GitHub's Pages limits page says published sites may be no larger than 1 GB, with soft limits of 100 GB of bandwidth a month and 10 builds an hour (the build limit does not apply to custom workflows). Like any web host, GitHub receives the visitor's IP address when a page loads; see GitHub's privacy statement.",
+  "used_for": "Keeping the code, publishing the site, running the nightly transit refresh and the automatic data updates, and the optional GitHub issue link in the chat.",
+  "terms_note": "This is a service for code, not a data license. GitHub does not serve the observatory's pages: Microsoft Azure has hosted them since November 11, 2026. A visitor who opens a GitHub link, such as the chat's data request, is subject to GitHub's privacy statement.",
   "verified": {
    "date": "2026-10-03",
    "status": "verified"
@@ -1707,7 +1703,7 @@
   "credit": "Source: Foundation for Puerto Rico, PR Data Observatory, Snapshot 2026-10",
   "access": "Written by the programs that build the observatory's data and published as meta.json, registry.json and wanted.json. FPR edits wanted.json by hand. Nothing is downloaded from another party.",
   "cadence": "meta.json and registry.json are rewritten each time FPR rebuilds the data (a new snapshot). wanted.json changes only when FPR edits it (last updated 3 October 2026).",
-  "used_for": "The snapshot label, dates and counts (meta.json); each published file's size and its share of the 1 GB GitHub Pages limit (registry.json); and the list of candidate datasets that the chat reads to answer what is missing (wanted.json: 30 candidates in the 2026-10 snapshot).",
+  "used_for": "The snapshot label, dates and counts (meta.json); each published file's size (registry.json); and the list of candidate datasets that the chat reads to answer what is missing (wanted.json: 30 candidates in the 2026-10 snapshot).",
   "terms_note": "wanted.json lists candidate datasets only. Their licenses have not been confirmed, and the list is not a source of data in the observatory.",
   "verified": {
    "date": "2026-10-03",

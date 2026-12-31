@@ -22,11 +22,11 @@ const HELP = {
   gaps: [T('Service gaps'), T('Census blocks with 40 or more residents whose nearest scheduled stop is more than an 800 m walk away, along mapped roads (a block with no mapped road within 150 m is measured in a straight line). Circle size follows the number of residents. Stops from expired timetables still count, so real gaps are larger. The road map has no footpaths, so the walk is an estimate.')],
   xfer: [T('Integration points'), T('Places where a stop of one transit system is within 250 m of a stop of another system. These are the natural places to align timetables, fares and signage.')],
 };
-const SCENARIOS = { // NOAA 2022 global mean sea level scenarios, meters above 2000 baseline (approx. from the report's tables)
-  int_low:  { label: T('Intermediate-Low'),  pts: [[2020, .07], [2050, .24], [2100, .5], [2150, .8]] },
-  int:      { label: T('Intermediate'),      pts: [[2020, .07], [2050, .3], [2100, 1.0], [2150, 1.9]] },
-  int_high: { label: T('Intermediate-High'), pts: [[2020, .07], [2050, .37], [2100, 1.5], [2150, 2.9]] },
-  high:     { label: T('High'),              pts: [[2020, .07], [2050, .44], [2100, 2.0], [2150, 3.9]] },
+const SCENARIOS = { // NOAA 2022 global mean sea level scenarios, meters above 2000 baseline (Tables 2.1 and 2.3, global mean)
+  int_low:  { label: T('Intermediate-Low'),  pts: [[2020, .07], [2050, .20], [2100, .5], [2150, .8]] },
+  int:      { label: T('Intermediate'),      pts: [[2020, .07], [2050, .28], [2100, 1.0], [2150, 1.9]] },
+  int_high: { label: T('Intermediate-High'), pts: [[2020, .08], [2050, .37], [2100, 1.5], [2150, 2.7]] },
+  high:     { label: T('High'),              pts: [[2020, .08], [2050, .43], [2100, 2.0], [2150, 3.7]] },
 };
 const CAT_COLORS = { 0: '#8C8E8E', 1: '#5FAFDA', 2: '#A6BF33', 3: '#FFA600', 4: '#FF4D38', 5: '#8C180D' };
 // badge colors: FPR tint backgrounds with their dark text, all above 4.5:1

@@ -3783,7 +3783,7 @@
    "Links that open an entry": "dictionary.html#<id> opens that entry and scrolls to it, for example dictionary.html#economy.qcew_jobs. If a filter hides the entry, the filters are cleared first. An economy id that shares an entry with a housing series (for example economy.poverty_pct) opens the shared entry. Other anchors are #browse, #sources, #glossary, #files, #cite and #src-<source id> for one source card.",
    "Sources and licenses": "One card for each source: publisher, license or terms, credit line (with a Copy button), how the observatory gets the data, how often it changes, what the observatory uses it for, good to know, and when its link and license were last checked ('Link and license checked', 'Link works; license wording unclear', 'Link did not respond when checked' or 'Not yet checked'). A menu separates data sources from base maps, libraries and tools. 'Find a source' searches names, publishers, licenses, uses and credit lines.",
    "Glossary": "Terms, abbreviations and Spanish words in A to Z order, with a letter strip. Each term has a plain explanation and, where useful, links to entries.",
-   "Published data files": "A summary of the files in the observatory's data folder: their number, total size and share of the hosting limit (1 gigabyte for a GitHub Pages site), and the records and values of the data files, with a link to the Data management page, which lists each file. A note below explains that the folder only grows.",
+   "Published data files": "A summary of the files in the observatory's data folder: their number and total size, and the records and values of the data files, with a link to the Data management page, which lists each file. A note below explains that the folder only grows.",
    "How to cite": "A citation of the observatory as a whole in the same four formats, and five points of good practice: name the snapshot, name the year of the data, keep the unit, share the view, and note that some data have extra terms.",
    "Print": "Prints every entry in the current list, opened, without the top bar, the side panel, the filters and the buttons. Entries avoid breaking across pages."
   },
@@ -3799,7 +3799,7 @@
   "group": "Data management page",
   "kind": "layer",
   "plain": "The Data management page lists every data file the observatory publishes, with its records, fields, values, size, the dates it was first published and last updated, the dictionary items that document it and its compliance review. It also shows how the data grew over time and counts what is not published.",
-  "definition": "The page opens with six figures: published files, size (with its share of the 1 GB GitHub Pages limit), records, values, documented items and the last update. The table of published data files has the columns File (a download link), What it holds, Domain, Records, Fields, Values, Size, First published, Last updated, Documented by (a link to the file's entries in the data dictionary) and Compliance review, a totals row for the files shown, a text filter, filters by kind and by review, sorting on every column and a download of what is shown as a comma-separated values (CSV) file. The Growth section draws one total at a time by date, with a table of every date. 'What is not published' gives counts only, each with its rule. The Definitions section defines record, field, value, vertex, size, the two dates, documented by, compliance review and the totals.",
+  "definition": "The page opens with six figures: published files, size, records, values, documented items and the last update. The table of published data files has the columns File (a download link), What it holds, Domain, Records, Fields, Values, Size, First published, Last updated, Documented by (a link to the file's entries in the data dictionary) and Compliance review, a totals row for the files shown, a text filter, filters by kind and by review, sorting on every column and a download of what is shown as a comma-separated values (CSV) file. The Growth section draws one total at a time by date, with a table of every date. 'What is not published' gives counts only, each with its rule. The Definitions section defines record, field, value, vertex, size, the two dates, documented by, compliance review and the totals.",
   "unit": "page",
   "value_type": "text",
   "geography": "Puerto Rico",
@@ -3820,7 +3820,7 @@
    "The page needs JavaScript. Without it the page shows a message.",
    "Documentation and index files are listed and sized, not counted.",
    "Sizes use 1 MB = 1,048,576 bytes.",
-   "The page is public and open to search engines (since 2026-10-20). It is read-only: it is generated from the observatory's repository at each build, and only the Foundation for Puerto Rico team can change the data, through reviewed changes."
+   "The page is public and open to search engines (since 2026-10-20). It is read-only: it is generated from the observatory's repository at each build, and only the Foundation for Puerto Rico team can change the data, through changes that must pass the checks."
   ],
   "see_also": [
    "data.registry",
@@ -4492,7 +4492,7 @@
   "group": "3D + Time view",
   "kind": "method",
   "plain": "The 'Sea level by year' controls turn a year and a scenario of the National Oceanic and Atmospheric Administration (NOAA) into the sea level layer. Pick a year from 2020 to 2150 and one of four scenarios, and the map shows the matching NOAA layer.",
-  "definition": "The year slider runs from 2020 to 2150 in steps of 5 and starts at 2050. The scenario menu offers Intermediate-Low, Intermediate (start), Intermediate-High and High, the NOAA 2022 scenarios. A note says, for example, '2050 · Intermediate ≈ 1.0 ft (0.30 m) above the 2000 baseline → showing the NOAA 1 ft layer'. The height is rounded to whole feet and held between 1 and 10 feet. Moving either control swaps the layer when the height in whole feet changes. Play moves the year forward 12 years each second until 2150, then stops. Pressing Play again at 2150 restarts at 2020. Playing needs the Years clock, and choosing it switches the layer on.",
+  "definition": "The year slider runs from 2020 to 2150 in steps of 5 and starts at 2050. The scenario menu offers Intermediate-Low, Intermediate (start), Intermediate-High and High, the NOAA 2022 scenarios. A note says, for example, '2050 · Intermediate ≈ 0.9 ft (0.28 m) above the 2000 baseline → showing the NOAA 1 ft layer'. The height is rounded to whole feet and held between 1 and 10 feet. Moving either control swaps the layer when the height in whole feet changes. Play moves the year forward 12 years each second until 2150, then stops. Pressing Play again at 2150 restarts at 2020. Playing needs the Years clock, and choosing it switches the layer on.",
   "unit": "year and scenario",
   "value_type": "level",
   "geography": "Puerto Rico coast",
@@ -4509,7 +4509,7 @@
   ],
   "how_to_read": "Read a year as a position on a scenario curve. Several years show the same layer, because heights are rounded to whole feet.",
   "caveats": [
-   "The curves are global average sea level above the 2000 level, read approximately from the tables of NOAA's 2022 report and typed into the page. They are not NOAA's published values for Puerto Rico.",
+   "The curves are global average sea level above the 2000 level, taken from the tables of NOAA's 2022 report and typed into the page. They are not NOAA's values for Puerto Rico.",
    "The map is a what-if at a height, not a forecast for a year.",
    "The note on the page calls the scenarios 'planning what-ifs'.",
    "The layer never shows less than 1 ft, so the first years show more water than the scenario gives (see the entry 'Sea level rise by year and scenario').",

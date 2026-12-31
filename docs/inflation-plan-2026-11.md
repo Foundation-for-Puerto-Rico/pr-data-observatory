@@ -62,7 +62,7 @@ The bands are that method's own past errors: for each horizon, the errors of the
 ## 6. Limits stated on the page
 
 - Puerto Rico's index before 2007 is DTRH's older method concatenated to the new base; its rise in 2005-2008 partly reflects that method (stale weights from the 1970s basket). The model is estimated on 2008 onward only.
-- The two indexes are not the same measurement: DTRH aggregates with geometric means within items (since 2010) and weights rent and owners' equivalent rent much less than BLS. Part of the long-run gap is measurement, not prices.
+- The two indexes are not the same measurement: DTRH's basket is from 2000-01 while BLS updates its weights every year, and DTRH weights rent and owners' equivalent rent much less than BLS. The formula is not a reason: both use geometric means for most items (BLS since 1999, DTRH since 2010). Part of the long-run gap is measurement, not prices.
 - The basket weights are from the 2000-01 survey of DTRH; families differ.
 - The projection is not a forecast of FPR or of any agency; it shows what the US expectation implies for Puerto Rico and how wrong this method has been.
 

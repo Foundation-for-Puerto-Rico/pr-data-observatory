@@ -131,7 +131,7 @@ change (`CONTRIBUTING.md`, rules 1, 3 and 5).
 - A merge publishes the site. A publication is undone by a change that reverts it.
 - Automatic refreshes follow the same path. A refresh that brings a new year of data, or touches a source under review, waits for a person
   (`docs/automation.md`, "Who approves").
-- Today the nightly transit refresh is the only one that merges without a person reading it. It stops when a file cannot be read, is empty or
+- Some routine updates merge without a person reading them: the nightly transit refresh, and rebuilds whose sources are all routine (such as drought and energy) when they bring no new year. The checks must pass first. The transit refresh also stops when a file cannot be read, is empty or
   loses more than a quarter of its records (`check_refresh.py`).
 
 ### 4.5 Corrections

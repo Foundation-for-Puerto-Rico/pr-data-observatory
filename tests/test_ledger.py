@@ -406,7 +406,7 @@ class Page(unittest.TestCase):
         self.assertIn(f'<meta property="og:url" content="{url}">', html)
         self.assertIn('<meta name="twitter:card" content="summary">', html)
         # read-only, and it says so in both languages (the Spanish comes from the page's own scope, not common.js)
-        ro = "This page is generated automatically from the observatory's repository; only the Foundation for Puerto Rico team can change the data, through reviewed changes."
+        ro = "This page is generated automatically from the observatory's repository; only the Foundation for Puerto Rico team can change the data, through changes that must pass the checks."
         self.assertIn(f'<p class="lede" id="dmReadOnly">{ro}</p>', html)
         es = json.loads((ROOT / "i18n_src" / "es" / "datamgmt.json").read_text(encoding="utf-8"))
         self.assertIn("solo el equipo de Foundation for Puerto Rico puede modificar los datos", es[ro])

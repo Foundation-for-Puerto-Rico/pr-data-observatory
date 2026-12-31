@@ -26,7 +26,7 @@ the data. When a series changes some other way, such as a rebuild run by hand, `
 3. **Latest year only.** Each measure uses its latest year, and only if that year has a value for at least 70 of the 78 municipios
    (`MIN_COVER`). A suppressed value could hide the leader, so a measure with many gaps is skipped, not ranked.
 4. **Survey estimates.** An ACS measure counts a first place only when the leader's lead over the second is larger than
-   sqrt(moe1² + moe2²), the two 90% margins combined. Otherwise the measure gives no first place.
+   sqrt(moe1² + moe2²), the two 90% margins combined. Otherwise, or when the first place of an ACS measure is tied, the measure gives no first place.
 5. **Ties.** Equal values share a place; a place shared by more than three municipios (`MAX_TIE`) is left out (58 municipios share 100% of
    schools with a nurse, which is no distinction).
 6. **Gains.** Net migration and population growth give a first place only when the leader gained (a smaller loss is not a first place).

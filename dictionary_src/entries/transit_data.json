@@ -599,7 +599,7 @@
       "last": 2026,
       "frequency": "Feeds are re-read every night at 04:17 Puerto Rico time and the files are rewritten only when a feed changes. Snapshot built 2026-10-02."
     },
-    "method": "network.py counts rows of stop_times.txt per stop for trips on the weekday service. It does not apply the feed's calendar_dates.txt exceptions such as holidays; see Typical weekday.",
+    "method": "network.py counts rows of stop_times.txt per stop for trips on the weekday service. From the first transit refresh after December 29, 2026, a service that the feed's calendar_dates.txt removes on more than half of its dates of that weekday is not counted; other exceptions, such as single holidays, are not applied; see Typical weekday.",
     "sources": [
       "ati_gtfs",
       "muni_gtfs"
@@ -653,7 +653,7 @@
       "last": 2026,
       "frequency": "Feeds are re-read every night at 04:17 Puerto Rico time and the files are rewritten only when a feed changes. Snapshot built 2026-10-02."
     },
-    "method": "parse_gtfs in network.py counts the rows of stop_times.txt for each stop, on trips whose service pattern runs on Saturday, in the same pass that counts the weekday calls. Like the weekday count, it does not apply the exceptions in calendar_dates.txt (holidays, added or removed dates) and does not check the dates when a pattern starts and ends; see Typical weekday.",
+    "method": "parse_gtfs in network.py counts the rows of stop_times.txt for each stop, on trips whose service pattern runs on Saturday, in the same pass that counts the weekday calls. Like the weekday count, it does not check the dates when a pattern starts and ends. From the first transit refresh after December 29, 2026, a service that the feed's calendar_dates.txt removes on more than half of its dates of that weekday is not counted; other exceptions are not applied; see Typical weekday.",
     "sources": [
       "ati_gtfs",
       "muni_gtfs"
@@ -704,7 +704,7 @@
       "last": 2026,
       "frequency": "Feeds are re-read every night at 04:17 Puerto Rico time and the files are rewritten only when a feed changes. Snapshot built 2026-10-02."
     },
-    "method": "parse_gtfs in network.py counts the rows of stop_times.txt for each stop, on trips whose service pattern runs on Sunday, in the same pass that counts the weekday calls. Like the weekday count, it does not apply the exceptions in calendar_dates.txt (holidays, added or removed dates) and does not check the dates when a pattern starts and ends; see Typical weekday.",
+    "method": "parse_gtfs in network.py counts the rows of stop_times.txt for each stop, on trips whose service pattern runs on Sunday, in the same pass that counts the weekday calls. Like the weekday count, it does not check the dates when a pattern starts and ends. From the first transit refresh after December 29, 2026, a service that the feed's calendar_dates.txt removes on more than half of its dates of that weekday is not counted; other exceptions are not applied; see Typical weekday.",
     "sources": [
       "ati_gtfs",
       "muni_gtfs"
@@ -1725,7 +1725,7 @@
       "last": 2026,
       "frequency": "Feeds are re-read every night at 04:17 Puerto Rico time and the files are rewritten only when a feed changes. Snapshot built 2026-10-02."
     },
-    "method": "network.py counts the trips of the route whose service runs on each day type. Exceptions in calendar_dates.txt (holidays, added or removed dates) are not applied, and the date range of each service pattern is not checked.",
+    "method": "network.py counts the trips of the route whose service runs on each day type. The date range of each service pattern is not checked. From the first transit refresh after December 29, 2026, a service that the feed's calendar_dates.txt removes on more than half of its dates of that weekday is not counted; other exceptions (single holidays, added dates) are not applied.",
     "sources": [
       "ati_gtfs",
       "muni_gtfs"
@@ -1733,7 +1733,7 @@
     "source_detail": "GTFS trips.txt joined to calendar.txt (service days); calendar_dates.txt only when a feed has no calendar.txt",
     "how_to_read": "Compare routes of the same operator. A route with more trips has more scheduled service. The map draws wider lines for higher weekday counts. A timetable covers the dates from the operator's feed.start to feed.end in operators.json, not the build date. In the build of 2026-10-02 the earliest start is 2023-01-01 and the latest end is 2029-12-31; Ponce's feed ended 2024-12-31. Cite both the build date and the feed dates.",
     "caveats": [
-      "In the ATI feed read on 2026-10-02, route 1 shows 81 weekday trips, but 30 of them belong to a holiday service pattern that the feed removes on most dates. Without them the count is 51.",
+      "In the ATI feed read on 2026-10-02, route 1 shows 81 weekday trips, but 30 of them belong to a holiday service pattern that the feed removes on most dates. Without them the count is 51, which is what the next transit refresh will show.",
       "A feed that gives no Saturday or Sunday service shows 0 for those days. In the 2026-10 snapshot, only ATI, Guaynabo, Juncos and Vega Alta list Saturday service, and only ATI lists Sunday service.",
       "Counts are for the timetable in the feed, whether or not it has expired."
     ],
@@ -2882,7 +2882,7 @@
       "last": 2026,
       "frequency": "Feeds are re-read every night at 04:17 Puerto Rico time and the files are rewritten only when a feed changes. Snapshot built 2026-10-02."
     },
-    "method": "parse_gtfs in network.py. The feed's start and end dates for each pattern are not checked, and exceptions in calendar_dates.txt (holidays, added or removed dates) are not applied when the feed has a calendar.txt.",
+    "method": "parse_gtfs in network.py. The feed's start and end dates for each pattern are not checked. From the first transit refresh after December 29, 2026, a service that the feed's calendar_dates.txt removes on more than half of its dates of that weekday is not counted; other exceptions (single holidays, added dates) are not applied when the feed has a calendar.txt.",
     "sources": [
       "ati_gtfs",
       "muni_gtfs"

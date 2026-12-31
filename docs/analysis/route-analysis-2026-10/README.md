@@ -23,8 +23,8 @@ The measures, from the weekday timetables in `site/data/trips.json` (typical Wed
 4. Connections: a stop within 300 m of a Tren Urbano station, and the other systems with a stop within 250 m.
 5. Residents within 400 m of a stop (2020 Census blocks, each block once per route). Supplementary: footbridges within 30 m.
 
-`timetable_expired` marks the systems whose feed ended before 2026-10-19 (Caguas, Fajardo, Juncos, San Lorenzo). The page computes it again
-from each operator's `feed_end` and the day it is read, so Canóvanas (feed end 2026-10-31) is flagged from 2026-11-01 without a rebuild, and
+`timetable_expired` marks the systems whose feed ended before 2026-10-19 (Fajardo, Juncos, San Lorenzo; Caguas's had too, and Caguas published a new one that runs to 2027-10-29). The page computes it again
+from each operator's `feed_end` and the day it is read (every transit refresh updates `feed_end`: `refresh_network.py`, `refresh_feed_ends`), so Canóvanas (feed end 2026-10-31) is flagged from 2026-11-01 without a rebuild, and
 the line under the table names the systems expired that day.
 
 **Timetable-only routes** (`timepoints_only`): every route of Bayamón, Caguas, Juncos and San Lorenzo, and ATI express route 20, has a
@@ -39,6 +39,10 @@ The four input files come from the road-features analysis (`road_features.py`, `
 OpenStreetMap extract and the HPMS downloads in `cache/`). Those scripts and the rest of that analysis (signals against roundabouts, crashes)
 are not part of this tab and stay with that work until it is reviewed on its own.
 
+Corrected on 2026-12-29: ATI route 1 has 51 weekday trips, not 81 (the other 30 run only on holidays: `calendar_dates.txt` removes that service on
+every other day), so its crossings are 65 and 70; and the other systems are counted at timetable stops only, because stops mapped by volunteers still
+named the ATI's former bus authority. Both were changed in the committed files without running the comparison again on newer timetables.
+
 Checked on 2026-10-21: `python route_compare.py`, run on the `site/data` of this branch, writes the committed `route_compare.csv` and
 `route_compare.json` again, unchanged. So the congestion figures of the page reproduce from the repository: 69 of the 74 metro-area routes
 pass at least one junction with an estimated 2,000 or more vehicles an hour, and ATI route 7 passes them 494 times from 6:00 to 9:00.
@@ -51,7 +55,7 @@ K only on Sample Panel sections and says statewide or system-wide values shall n
 no K and the median K of its road class is used (`k_imputed`): the observatory's own estimate, which HPMS guidance does not endorse. HPMS
 reports state and federal-aid roads, so a junction of local streets has no flow. It is how many vehicles, not how well they move. The page
 says so in section 1 and in its sources, and notes by the headline that 15 of the 69 routes are timetable-only estimates (6 of Bayamón, 8 of
-Caguas and ATI express route 20) and that Caguas's timetable has expired.
+Caguas and ATI express route 20).
 
 ## The published data file
 

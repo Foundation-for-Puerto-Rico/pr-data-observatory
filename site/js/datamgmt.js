@@ -186,7 +186,7 @@ else (() => {
     const tile = (v, l, s, gl) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l"${gl ? ` data-gloss="${gl}"` : ''}>${esc(l)}</div>${s ? `<div class="s">${s.html || esc(s)}</div>` : ''}</div>`;
     $('#dmTiles').innerHTML = [
       tile(fmt(t.files), T('published files'), Tn(t.counted_files, '{n} data file counted', '{n} data files counted'), 'published-file'),
-      tile(sizeText(r.total_bytes), T('size'), T('{pct}% of the 1 GB GitHub Pages limit', { pct: fmt(r.total_bytes / r.limits.site_bytes * 100, 1) }), 'size-of-a-file'),
+      tile(sizeText(r.total_bytes), T('size'), '', 'size-of-a-file'),
       tile(fmt(t.records), T('records'), T('observation units'), 'record'),
       tile(fmt(t.values), T('values'), { html: Th('data points, in <span data-gloss="field">{n} fields</span>', { n: fmt(t.fields) }) }, 'value-data-point'),
       tile(fmt(t.items), T('documented items'), T('in the data dictionary'), 'documented-item'),

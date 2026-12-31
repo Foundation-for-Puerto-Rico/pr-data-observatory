@@ -75,7 +75,7 @@
 
     <h2 class="sec">Keep in mind</h2>
     <ul class="about-list tight">
-      <li><b>It is a snapshot.</b> The label at the top says which one. Transit timetables refresh every night; the rest is rebuilt in snapshots. Each dataset shows the year of its data.</li>
+      <li><b>It changes.</b> Transit timetables are checked every night. Other data are updated during the year, as their sources publish. Each dataset shows the year of its data.</li>
       <li><b>Places are listings, not a census of businesses.</b> Tourism places come from Overture Maps and can be missing, duplicated or out of date. The confidence slider filters them.</li>
       <li><b>Hazards are mapped zones.</b> A flood zone is FEMA's map of risk at a point, not a prediction, and it says nothing about a building's elevation or insurance.</li>
       <li><b>Timetables are not live.</b> Real-time bus positions are not public today. “On their timetable” is a schedule calculation.</li>
@@ -88,11 +88,11 @@
     <p class="note">When you ask the chat a question, the observatory sends it to Claude, an artificial intelligence model by Anthropic, a company in the United States. Claude chooses which layers and data to show; the observatory computes the figures. The observatory does not save your question. Anthropic deletes it within 30 days, unless the law requires it to keep it or the question breaks its rules of use (then, up to 2 years), and does not use it to train its models. To prevent abuse, the server counts the questions from each internet address during the day, in memory only. Do not write names, addresses or other personal information. To keep your questions in your browser, choose “Answer without AI” under the chat's box.</p>
     <p class="note">To draw the pages, your browser also asks other servers for files. Each server receives your IP address, the browser's usual HTTP headers and the file or tile it sends; a map tile shows which area of the map you are viewing. These are the servers:</p>
     <ul class="about-list tight">
-      <li><b>Microsoft Azure</b> (Azure Static Web Apps), which hosts the observatory itself: every page and its data.</li>
+      <li><b>Microsoft Azure</b> (Azure Static Web Apps and Azure Blob Storage), which hosts the observatory itself: every page and its data.</li>
       <li><b>Google Fonts</b> (<span translate="no">fonts.googleapis.com</span>, <span translate="no">fonts.gstatic.com</span>): the fonts, on every page.</li>
-      <li><b>cdnjs</b> (<span translate="no">cdnjs.cloudflare.com</span>): code libraries (Leaflet, MapLibre, Chart.js) on the map, 3D and Housing pages and the barrio vulnerability page.</li>
+      <li><b>cdnjs</b> (<span translate="no">cdnjs.cloudflare.com</span>): code libraries (Leaflet, MapLibre, Chart.js) on the map, 3D, Housing and Compare municipalities pages, and on these Knowledge pages: barrio vulnerability, 15 minutes from here, Simulations, Tourism supply and Hurricane María landslides.</li>
       <li><b>unpkg</b> (<span translate="no">unpkg.com</span>): the deck.gl and PMTiles libraries of the 3D view; PMTiles also draws the layer Shape of the ground (lidar) of the map.</li>
-      <li><b>OpenFreeMap</b> (<span translate="no">tiles.openfreemap.org</span>, served through Cloudflare): the base map's style, vector tiles, icons and label fonts, on the map, 3D and barrio vulnerability pages.</li>
+      <li><b>OpenFreeMap</b> (<span translate="no">tiles.openfreemap.org</span>, served through Cloudflare): the base map's style, vector tiles, icons and label fonts, on the map and 3D pages, and on these Knowledge pages: barrio vulnerability, 15 minutes from here, Simulations and Tourism supply.</li>
       <li><b>Amazon Web Services</b> (<span translate="no">s3.amazonaws.com</span>): the terrain elevation tiles of the 3D view.</li>
       <li><b>NOAA</b> (<span translate="no">coast.noaa.gov</span>): the sea level rise tiles, on the map and 3D pages, only while that layer is on.</li>
       <li><b>U.S. Geological Survey</b> (<span translate="no">basemap.nationalmap.gov</span>): The National Map base map and aerial imagery, only when you choose one of them as the base map.</li>
