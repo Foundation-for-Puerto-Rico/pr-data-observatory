@@ -451,3 +451,5 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
 
 **Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.
+
+**Municipal news pilot on main of 2026-12-31 (draft).** With the pilot's block (`js/news.js`, `js/core/news.js`) beside the comparison menu that main added, the area profile's scripts are 122.1 KB: their budget goes from 122 to 123 KB. The pilot's entry and source bring the data dictionary page's data to 555.2 KB (budget 555 to 560 KB) and the catalog index to 64.1 KB compressed (budget 64 to 66 KB, `tests/test_catalog.py`).

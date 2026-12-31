@@ -39,7 +39,7 @@ const firstPlace = () => { const n = E().geo.names[P.area]; return P.reg || { id
 const draw = () => {
   const vs = P.vs && P.vsOk; vsMenu();
   document.body.classList.toggle('pf-two', !!vs);   // the link to the map and the tourism block are of one place: css/profile.css leaves them out
-  if (vs) { cmpLink(); ProfCompare.render(firstPlace(), P.vs, regionCtx()); } else { if (P.reg) ProfRegion.render(P.reg, regionCtx()); else render(P.area); tourism(); }
+  if (vs) { profNews(null); cmpLink(); ProfCompare.render(firstPlace(), P.vs, regionCtx()); } else { if (P.reg) { profNews(null); ProfRegion.render(P.reg, regionCtx()); } else render(P.area); tourism(); }   // the news pilot is of one municipio: hidden for a region and for two places
   find();
 };
 /** The "Compare with" menu: every other region and district (docs/regions.md), for a municipio those it is in first. The comparison is loaded the first time one is chosen. */
@@ -119,6 +119,15 @@ function spark(t, L) {
   return `<svg class="pf-spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(lab)}"><title>${esc(lab)}</title><polyline fill="none" stroke="#205D7B" stroke-width="1.6" points="${t.map(p => `${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join(' ')}"/><circle cx="${X(xs[xs.length - 1]).toFixed(1)}" cy="${Y(ys[ys.length - 1]).toFixed(1)}" r="2.4" fill="#205D7B"/></svg>`;
 }
 
+/** The municipio's local news, December 2026 pilot (js/news.js, docs/municipal-news-pilot.md): scripts, styles, Spanish and data load after the page's own; a region has none. */
+let newsP;
+function profNews(i) {
+  const el = $('#news'); if (!el) return;
+  el.hidden = i == null; if (i == null) return;
+  const js = (src) => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); fail(new Error(src)); }; document.body.appendChild(s); });
+  newsP = newsP || Promise.all([I18N.load('news'), js('js/core/news.js?v=1').then(() => js('js/news.js?v=2'))]).catch(e => { newsP = null; throw e; });
+  newsP.then(() => { if (P.area === i && !el.hidden) News.panel(el, geoidOf(i), E().geo.names[i], { mode: 'full' }).then(() => { if (location.hash === '#news' && !P.newsSeen) { P.newsSeen = true; el.scrollIntoView(); } }); }, () => { el.hidden = true; });
+}
 /** The columns of a table. Each group of datasets opens with a row that names the group and the columns, and that row stays under the search box while its
     datasets scroll (css/profile.css). The table's own head is for screen readers, which would otherwise hear the names once per group. cols: [name, number?]. */
 const head = (cols) => `<thead><tr><th scope="col"><span class="sr-only">${esc(T('Dataset'))}</span></th>${cols.map(([c]) => `<th scope="col"><span class="sr-only">${esc(c)}</span></th>`).join('')}</tr></thead>`;
@@ -177,6 +186,7 @@ function cmpLink() {
 function render(i) {
   const X = E(), name = X.geo.names[i], m = P.muni[name] || {}, peers = peersOf(i);
   P.area = i;
+  profNews(i);
   document.title = T('{name} · Area profile · PR Data Observatory', { name });
   $('#pTitle').textContent = name;
   $('#pLede').textContent = T('{region} · {pop} residents (Census 2020) · {area} km² of land · code {geoid}', { region: m.region || '', pop: fmt(m.population_2020 || 0), area: fmt(m.land_km2 || 0), geoid: geoidOf(i) });
