@@ -4887,7 +4887,7 @@
   "credit": "Source: US Geological Survey, ShakeMap (ShakeMap Atlas for the 1918, 1920 and 1943 earthquakes)",
   "access": "The event web service (no key) lists the earthquakes of magnitude 5 or more around Puerto Rico with a ShakeMap; for each, the build reads the preferred ShakeMap's intensity contours and grid and publishes the areas of each intensity from IV up (shakemap.geojson).",
   "cadence": "A ShakeMap is made minutes after a strong earthquake and can be revised; the build reads the list again and any newer version when FPR rebuilds the data.",
-  "used_for": "The map's Shaking of the strongest earthquakes layer (shakemap.geojson, decision 121).",
+  "used_for": "The map's Shaking of the strongest earthquakes layer (shakemap.geojson, decision 121), and the earthquake shaking on the Simulations page (quake_shaking.json), with one scenario from the USGS catalog of scenarios.",
   "verified": {
    "date": "2026-12-04",
    "status": "link-works"

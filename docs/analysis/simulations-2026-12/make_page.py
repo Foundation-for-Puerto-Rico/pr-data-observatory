@@ -1,6 +1,6 @@
 """Writes the Knowledge Area page "Simulations" (site/simulations.html) and its Spanish (i18n_src/es/simulations.json).
 
-  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) road_closures.json (road_closures.py) and tsunami_walk.json (tsunami_walk.py);
+  python docs/analysis/simulations-2026-12/make_page.py   read site/data/surge_surface.json (surge_surface.py), exposure_municipio.json (exposure.py) road_closures.json (road_closures.py), tsunami_walk.json (tsunami_walk.py) and quake_shaking.json (quake_shaking.py);
                                                            write the page and the Spanish of the page, site/js/simulations_page.js, site/js/closures_page.js and site/js/sim_player.js.
                                                            Then run python i18n.py.
 
@@ -81,6 +81,21 @@ JS = [   # the strings of site/js/simulations_page.js and site/js/sim_player.js
     ("They start to walk", "Empiezan a caminar"), ("In the zone", "En la zona"),
     ("Leaving right away, {a} residents would not have enough time. After waiting 5 minutes, {b}. After waiting 10, {c}.", "Si salen de inmediato, {a} residentes no tendrían tiempo suficiente. Si esperan 5 minutos, {b}. Si esperan 10, {c}."),
     ("Residents without enough time, by when they start to walk. Select a municipio to see it on the map.", "Residentes sin tiempo suficiente, según cuándo empiezan a caminar. Seleccione un municipio para verlo en el mapa."),
+    # site/js/quake_page.js
+    ("IV or less, light", "IV o menos, leve"), ("V, moderate", "V, moderada"), ("VI, strong", "VI, fuerte"), ("VII, very strong", "VII, muy fuerte"), ("VIII, severe", "VIII, severa"), ("IX or more, violent", "IX o más, violenta"),
+    ("Magnitude {m}, {date}", "Magnitud {m}, {date}"), ("Magnitude {m}, USGS scenario", "Magnitud {m}, escenario del USGS"), ("Earthquake magnitude", "Magnitud del terremoto"),
+    ("Shaking intensity (Modified Mercalli)", "Intensidad de la sacudida (Mercalli Modificada)"), ("where the earthquake starts", "donde empieza el terremoto"),
+    ("it happened; the residents are those of 2020", "ocurrió; los residentes son los de 2020"), ("it has not happened", "no ha ocurrido"),
+    ("residents with very strong shaking or more (VII and up)", "residentes con sacudida muy fuerte o más (VII en adelante)"), ("of the residents of Puerto Rico", "de los residentes de Puerto Rico"),
+    ("of them, with severe shaking or more (VIII and up)", "de ellos, con sacudida severa o más (VIII en adelante)"),
+    ("A scenario of the USGS, calculated with a model. It does not say when or whether it will happen.", "Un escenario del USGS, calculado con un modelo. No dice cuándo ocurrirá ni si ocurrirá."),
+    ("The USGS estimated this map from {s} seismic stations, {r} reports of what people felt and a model.", "El USGS estimó este mapa con {s} estaciones sísmicas, {r} informes de lo que sintió la gente y un modelo."),
+    ("The USGS rebuilt this map from {r} historical reports and a model.", "El USGS reconstruyó este mapa con {r} informes históricos y un modelo."),
+    ("The USGS rebuilt this map with a model alone, without reports from the time. It is the least certain of the four that happened.", "El USGS reconstruyó este mapa solo con un modelo, sin informes de la época. Es el menos seguro de los cuatro que ocurrieron."),
+    ("Map of the intensity of the shaking: {quake}", "Mapa de la intensidad de la sacudida: {quake}"),
+    ("Residents with very strong shaking or more, by earthquake", "Residentes con sacudida muy fuerte o más, por terremoto"), ("Earthquake", "Terremoto"), ("Residents with very strong shaking or more", "Residentes con sacudida muy fuerte o más"),
+    ("IV or less", "IV o menos"), ("IX or more", "IX o más"),
+    ("Residents of each municipio by the intensity of the shaking, from the most shaken. {quake}. Select a municipio to see it on the map.", "Residentes de cada municipio según la intensidad de la sacudida, desde el más sacudido. {quake}. Seleccione un municipio para verlo en el mapa."),
     ("Bridge", "Puente"), ("Most affected barrio", "Barrio más afectado"),
     ("Bridges that are the only way out for the most residents", "Puentes que son la única salida para más residentes"),
     ("Bridges whose closure lengthens the drive of the most residents by {n} minutes or more", "Puentes cuyo cierre alarga {n} minutos o más el viaje de más residentes"),
@@ -101,6 +116,11 @@ def build():
     X = json.loads((ROOT / "site" / "data" / "exposure_municipio.json").read_text(encoding="utf-8"))
     C = json.loads((ROOT / "site" / "data" / "road_closures.json").read_text(encoding="utf-8"))
     W = json.loads((ROOT / "site" / "data" / "tsunami_walk.json").read_text(encoding="utf-8"))["coasts"]
+    Q = json.loads((ROOT / "site" / "data" / "quake_shaking.json").read_text(encoding="utf-8"))
+    very = {e["m"]: sum(e["pop"][3:]) for e in Q["events"]}   # residents at VII or more, by magnitude
+    q71, q77, q85 = f"{very[7.1]:,}", f"{very[7.7]:,}", f"{sum(Q['events'][-1]['pop'][4:]):,}"
+    if very[8.5] != Q["residents"]:
+        raise SystemExit("the text says that the scenario shakes all residents at VII or more")
     n0, n10 = f"{W['north']['late'][0]:,}", f"{W['north']['late'][2]:,}"
     ev = [next(b for b in C["bridges"] if b["id"] == i) for i in C["events"]]
     n_hosp, tested = len(C["hospitals"]), f"{C['notes']['tested']:,}"
@@ -131,7 +151,7 @@ def build():
 <link rel="stylesheet" href="css/public_money.css?v={ver("css/public_money.css")}">
 <link rel="stylesheet" href="css/chat.css?v={ver("css/chat.css")}">
 <link rel="stylesheet" href="css/charts.css?v={ver("css/charts.css")}">
-<link rel="stylesheet" href="css/simulations.css?v=4">
+<link rel="stylesheet" href="css/simulations.css?v=5">
 <link rel="stylesheet" href="css/ws.css?v=10">
 <script src="js/i18n.js?v={ver("js/i18n.js")}" data-page="simulations"></script>
 </head>
@@ -155,7 +175,7 @@ def build():
 
 <nav class="toc" id="toc" aria-label="{t("On this page", "En esta página")}">
   <span class="ka-tabs" role="group" aria-label="{t("Knowledge Area", "Área de conocimiento")}" data-ka="simulations"></span><span class="ka-sep" aria-hidden="true"></span>
-  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#tsunami">{t("Tsunami", "Tsunami")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
+  <a href="#surge">{t("Storm surge", "Marejada ciclónica")}</a><a href="#compare">{t("Surge and sea level", "Marejada y nivel del mar")}</a><a href="#roads">{t("Road closures", "Cierre de carreteras")}</a><a href="#fires">{t("Fires", "Fuegos")}</a><a href="#tsunami">{t("Tsunami", "Tsunami")}</a><a href="#quakes">{t("Shaking", "Sacudida")}</a><a href="#method">{t("Method", "Método")}</a><a href="#sources">{t("Sources", "Fuentes")}</a>
 </nav>
 
 <main class="page">
@@ -290,6 +310,32 @@ def build():
     <p class="pm-small">{t("A municipio that is not in the table is not safe: these maps cover only part of the coast and one tsunami for each side.", "Que un municipio no esté en la tabla no quiere decir que esté a salvo: estos mapas cubren solo parte de la costa y un tsunami por cada lado.")}</p>
   </section>
 
+  <section class="block" id="quakes">
+    <h2><span class="ms-icon" aria-hidden="true">show_chart</span>{t("5 · Earthquake shaking, by magnitude", "5 · Sacudida de un terremoto, según su magnitud")}</h2>
+    <p class="su-label">{t("USGS estimates, not a forecast", "Estimados del USGS, no son un pronóstico")}</p>
+    <p class="pm-p">{t(f"Magnitude is the size of an earthquake. Intensity is how hard the ground shakes in each place, and it also depends on how near the earthquake is and how deep. The 1918 earthquake, of magnitude 7.1, would give very strong shaking or more to {q71} of today's residents. The one of 1943 was larger, 7.7, but it broke farther from land: {q77}. That map is less certain, because it has no reports from the time.", f"La magnitud es el tamaño de un terremoto. La intensidad es cuán fuerte se sacude el suelo en cada lugar, y también depende de cuán cerca y cuán profundo ocurre. El terremoto de 1918, de magnitud 7.1, les daría una sacudida muy fuerte o más a {q71} de los residentes de hoy. El de 1943 fue mayor, de 7.7, pero ocurrió más lejos de tierra: {q77}. Ese mapa es menos seguro, porque no tiene informes de la época.")}</p>
+    <div class="note caution"><b>{t("No one can predict an earthquake.", "Nadie puede predecir un terremoto.")}</b> {t("If the ground shakes: drop, cover and hold on. Do not run outside. If you are near the coast, go to high ground on foot when the shaking stops.", "Si tiembla: agáchese, cúbrase y agárrese. No salga corriendo. Si está cerca de la costa, vaya a pie a un lugar alto cuando termine la sacudida.")}</div>
+    <p class="pm-small"><a href="https://redsismica.uprm.edu/spanish/" target="_blank" rel="noopener">{t("Red Sísmica de Puerto Rico: recent earthquakes and guidance (in Spanish)", "Red Sísmica de Puerto Rico: terremotos recientes y orientación")}</a></p>
+    <div id="eqPlayer" data-t="skip"></div>
+    <div class="su-grid">
+      <div>
+        <div id="eqMap" role="region" data-t="skip"></div>
+        <p class="su-legend" id="eqLegend" data-t="skip"></p>
+        <p class="pm-small" id="eqStatus" role="status" data-t="skip" hidden></p>
+        <button type="button" class="pm-btn" id="eqHome">{t("See all of Puerto Rico", "Ver todo Puerto Rico")}</button>
+      </div>
+      <div aria-live="polite">
+        <p class="su-now" id="eqNow" data-t="skip"></p>
+        <div class="su-figs" id="eqFigures" data-t="skip"></div>
+        <p class="pm-small" id="eqBasis" data-t="skip"></p>
+      </div>
+    </div>
+    <div class="note"><b>{t("What the zones mean.", "Qué significan las zonas.")}</b> {t("In VI everyone feels it and damage is slight. In VII a well-built ordinary building may have slight to moderate damage, and a poorly built one, considerable damage. In VIII an ordinary building may have considerable damage and collapse in part. These are the USGS descriptions of the Modified Mercalli scale.", "En VI todos lo sienten y los daños son leves. En VII un edificio común bien construido puede tener daños de leves a moderados, y uno mal construido, daños considerables. En VIII un edificio común puede tener daños considerables y derrumbarse en parte. Son las descripciones del USGS de la escala Mercalli Modificada.")}</div>
+    <div class="card pm-chart" id="eqChart" data-t="skip"></div>
+    <p class="pm-p">{t(f"In the scenario of magnitude 8.5, north of Puerto Rico, all residents have very strong shaking or more, and {q85} of them, severe.", f"En el escenario de magnitud 8.5, al norte de Puerto Rico, todos los residentes tienen una sacudida muy fuerte o más, y {q85} de ellos, severa.")}</p>
+    <div class="card pm-tablebox" id="eqTable" data-t="skip" tabindex="0" role="region" aria-label="{t("Residents by the intensity of the shaking, by municipio", "Residentes según la intensidad de la sacudida, por municipio")}"></div>
+  </section>
+
   <section class="block" id="method">
     <h2><span class="ms-icon" aria-hidden="true">info</span>{t("Method", "Método")}</h2>
     <div class="note"><b>{t("Whose model it is.", "De quién es el modelo.")}</b> {t("The National Hurricane Center ran its SLOSH surge model with many simulated hurricanes of each category, changing their direction, speed and point of landfall. For each place it kept the highest water. The Observatory did not run or change the model.", "El Centro Nacional de Huracanes corrió su modelo de marejada SLOSH con muchos huracanes simulados de cada categoría, con distintas direcciones, velocidades y puntos de entrada. Para cada lugar guardó el agua más alta. El Observatorio no corrió ni cambió el modelo.")}</div>
@@ -300,6 +346,8 @@ def build():
     <div class="note"><b>{t("Fire detections.", "Detecciones de fuegos.")}</b> {t("We count the detections of one satellite, NOAA-20, that NASA marks as likely vegetation fires with nominal or high confidence, in complete years only. Each one goes to the municipio that holds its center. We do not publish the points, because a detection can hold a house.", "Contamos las detecciones de un solo satélite, NOAA-20, que NASA marca como probables fuegos de vegetación con confianza nominal o alta, solo en años completos. Cada una va al municipio donde está su centro. No publicamos los puntos, porque una detección puede incluir una casa.")}</div>
     <div class="note"><b>{t("Tsunami.", "Tsunami.")}</b> {t("The model is the USGS's. For each point of the paved streets it finds the shortest walk out of the zone that floods, at a slow pace of 1.2 meters per second, taking slopes into account. Of the 16 tsunamis that the USGS mapped, we show for each coast the one with the most residents in its zone. We drew the streets in cells of about 27 m and added its counts by place up to municipios. It leaves out visitors, workers, people who cannot walk at that pace, damaged streets and tall buildings used as shelter.", "El modelo es del USGS. Para cada punto de las calles pavimentadas busca el camino más corto para salir de la zona que se inunda, a un paso lento de 1.2 metros por segundo, y toma en cuenta las cuestas. De los 16 tsunamis que el USGS cartografió, mostramos para cada costa el que tiene más residentes en su zona. Dibujamos las calles en celdas de unos 27 m y sumamos sus conteos por lugar para cada municipio. No incluye a visitantes ni trabajadores, a personas que no pueden caminar a ese paso, calles dañadas ni edificios altos que sirvan de refugio.")}</div>
     <div class="note"><b>{t("Our check of the tsunami figures.", "Nuestra verificación de las cifras de tsunami.")}</b> {t("We counted the residents of the two zones again with 2020 census blocks and streets. On the north coast we got 52,979, and the USGS 51,854. On the south coast, 2,902 and 2,488. In municipios with few residents in the zone the two counts can differ by much more. We did not check how many would not have enough time.", "Volvimos a contar los residentes de las dos zonas con los bloques y las calles del Censo 2020. En la costa norte obtuvimos 52,979, y el USGS 51,854. En la costa sur, 2,902 y 2,488. En los municipios con pocos residentes en la zona, los dos conteos pueden diferir mucho más. No verificamos cuántos no tendrían tiempo suficiente.")}</div>
+    <div class="note"><b>{t("Earthquake shaking.", "Sacudida de terremotos.")}</b> {t("The maps are the USGS's ShakeMaps. Four are of earthquakes that happened, and the fifth is the only scenario for Puerto Rico in the USGS catalog in December 2026. We placed each 2020 census block on the USGS grid of about 1.8 km and rounded its intensity to the nearest number. The count leaves out the condition of each building, landslides, soil that turns to liquid, tsunamis and aftershocks.", "Los mapas son los ShakeMaps del USGS. Cuatro son de terremotos que ocurrieron, y el quinto es el único escenario para Puerto Rico en el catálogo del USGS en diciembre de 2026. Ubicamos cada bloque censal de 2020 en la cuadrícula del USGS, de unos 1.8 km, y redondeamos su intensidad al número más cercano. El conteo no incluye el estado de cada edificio, los derrumbes, la licuación del suelo, los tsunamis ni las réplicas.")}</div>
+    <div class="note"><b>{t("Our check of the earthquake figures.", "Nuestra verificación de las cifras de terremotos.")}</b> {t("After a strong earthquake the USGS publishes its own count of the people in each zone (PAGER). For the magnitude 6.4 earthquake of January 7, 2020, on the same map, we count 161,417 residents in VII and the USGS 164,604. In VI, 221,730 and 223,768. For the other four maps we found no count made on the same map.", "Después de un terremoto fuerte, el USGS publica su propio conteo de las personas en cada zona (PAGER). Para el terremoto de magnitud 6.4 del 7 de enero de 2020, con el mismo mapa, contamos 161,417 residentes en VII y el USGS 164,604. En VI, 221,730 y 223,768. Para los otros cuatro mapas no encontramos un conteo hecho con el mismo mapa.")}</div>
     <div class="note"><b>{t("Not for one house.", "No es para una casa en particular.")}</b> {t("A block is larger than a lot, and the maps are from 2018. They help compare areas, not judge a property.", "Un bloque es más grande que un solar, y los mapas son de 2018. Sirven para comparar áreas, no para evaluar una propiedad.")}</div>
   </section>
 
@@ -312,7 +360,8 @@ def build():
     <div class="note"><b>{t("Flood area.", "Área inundable.")}</b> {t("FEMA, National Flood Hazard Layer, 1% annual chance flood area. US Government work.", "FEMA, National Flood Hazard Layer, área con 1% de probabilidad anual de inundación. Obra del Gobierno de los Estados Unidos.")}</div>
     <div class="note"><b>{t("Fires.", "Fuegos.")}</b> {t("NASA FIRMS, VIIRS 375 m active fire detections, NOAA-20, 2019 to 2025. Open data.", "NASA FIRMS, detecciones de fuegos activos VIIRS de 375 m, NOAA-20, 2019 a 2025. Datos abiertos.")}</div>
     <div class="note"><b>{t("Tsunami walking times.", "Tiempos de desalojo a pie por tsunami.")}</b> {t("Peters and Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; and Wood, Peters and Jones, 2025, resident counts by place, doi.org/10.5066/P13GXERU. US Geological Survey data releases, CC0 1.0.", "Peters y Wood, 2025, Pedestrian evacuation time maps for Puerto Rico tsunami-hazard zones, doi.org/10.5066/P13QYXUT; y Wood, Peters y Jones, 2025, conteos de residentes por lugar, doi.org/10.5066/P13GXERU. Datos publicados por el Servicio Geológico de los Estados Unidos (USGS), CC0 1.0.")}</div>
-    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) and data/tsunami_walk.json with its two pictures (tsunami_walk.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py) y data/tsunami_walk.json con sus dos imágenes (tsunami_walk.py).")}</div>
+    <div class="note"><b>{t("Earthquakes.", "Terremotos.")}</b> {t("US Geological Survey, ShakeMap: ShakeMap Atlas for the earthquakes of 1918, 1943 and 2020, and the scenario Puerto Rico Trench M 8.5. US Government work.", "Servicio Geológico de los Estados Unidos (USGS), ShakeMap: ShakeMap Atlas para los terremotos de 1918, 1943 y 2020, y el escenario Puerto Rico Trench M 8.5. Obra del Gobierno de los Estados Unidos.")}</div>
+    <div class="note"><b>{t("Data files.", "Archivos de datos.")}</b> {t("data/surge_surface.png and data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json with its two pictures (tsunami_walk.py) and data/quake_shaking.json (quake_shaking.py).", "data/surge_surface.png y data/surge_surface.json (surge_surface.py), data/exposure_municipio.json (exposure.py), data/road_closures.json (road_closures.py), data/roads.bin (roads.py), data/fires_monthly.json (fires.py), data/tsunami_walk.json con sus dos imágenes (tsunami_walk.py) y data/quake_shaking.json (quake_shaking.py).")}</div>
     <div class="note"><b>{t("How to cite this page.", "Cómo citar esta página.")}</b> {t("Foundation for Puerto Rico, Knowledge Area: Simulations, PR Data Observatory, December 2026 (draft). Data: NOAA National Hurricane Center; US Census Bureau; OpenStreetMap; Federal Highway Administration; FEMA; NASA FIRMS; US Geological Survey.", "Foundation for Puerto Rico, Área de conocimiento: Simulaciones, Observatorio de Datos de PR, diciembre de 2026 (borrador). Datos: Centro Nacional de Huracanes de NOAA; Negociado del Censo de los Estados Unidos; OpenStreetMap; Administración Federal de Carreteras; FEMA; NASA FIRMS; Servicio Geológico de los Estados Unidos.")}</div>
   </section>
 </main>
@@ -323,7 +372,7 @@ def build():
 <script src="js/core/text.js?v={ver("js/core/text.js")}"></script>
 <script src="js/core/charts.js?v={ver("js/core/charts.js")}"></script>
 <script src="js/sim_player.js?v=1"></script>
-<script src="js/simulations_page.js?v=4"></script>
+<script src="js/simulations_page.js?v=5"></script>
 <script src="js/roads.js?v={roads_v}"></script>
 <script src="js/closures.js?v=2"></script>
 <script src="js/closures_page.js?v=2"></script>
@@ -341,7 +390,7 @@ def build():
         ES.pop(lead, None)
         ES.pop(body, None)
     (ROOT / "site" / "simulations.html").write_text(page, encoding="utf-8", newline="\n")
-    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js, site/js/tsunami_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
+    es = {"_about": "The Simulations page of the Knowledge Area (simulations.html), site/js/simulations_page.js, site/js/closures_page.js, site/js/fires_page.js, site/js/tsunami_page.js, site/js/quake_page.js and site/js/sim_player.js. Written by docs/analysis/simulations-2026-12/make_page.py from its (English, Spanish) pairs: edit them there, not here."}
     es.update(ES)
     for one, other, es_one, es_other in JS_PLURAL:
         es[one] = [es_one, es_other]
