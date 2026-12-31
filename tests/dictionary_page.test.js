@@ -61,10 +61,12 @@ test('the search finds every entry it found when it read the whole text', () => 
     const l = { ...byId[e.id], w: W[e.id] || '' };
     assert.strictEqual(byId[e.id].w, undefined, e.id + ': the long texts\' words are in dictionary_words.json, not the list file');
     const before = [e.id, e.name, e.group, e.plain, e.plain_es, e.definition, e.method, e.unit, e.geography, e.source_detail, e.how_to_read, (e.caveats || []).join(' ')].join(' ');
-    const after = [l.id, l.name, l.group, l.wp, l.w, l.unit].join(' ');
+    const summary = norm(l.one + ' ' + (l.wp || ''));   // as dictionary.js joins them
+    const after = [l.id, l.name, l.group, summary, l.w, l.unit].join(' ');
     sameSearch(before, after, e.id);
-    sameSearch(e.plain, l.wp, e.id + ' (the summary, which ranks the results)');
-    assert.strictEqual(norm(l.wp), l.wp, e.id);
+    sameSearch(e.plain, summary, e.id + ' (the summary, which ranks the results)');
+    assert.strictEqual(norm(l.wp || ''), l.wp || '', e.id);
+    assert.notStrictEqual(l.wp, '', e.id + ': no empty list of words');
     assert.strictEqual(norm(l.w), l.w, e.id);
   }
 });
@@ -112,7 +114,7 @@ test('the Spanish is in the Spanish page\'s own files, is all of it, and nothing
   // the search in Spanish finds the Spanish name and "how to read it"
   for (const e of full.entries) {
     const l = byId[e.id];
-    const hay = norm([l.id, l.name, l.group, l.wp, (read('dictionary_words.json').w)[e.id], l.unit, es.names[e.id], es.w[e.id]].join(' '));
+    const hay = norm([l.id, l.name, l.group, l.one, l.wp, (read('dictionary_words.json').w)[e.id], l.unit, es.names[e.id], es.w[e.id]].join(' '));
     for (const w of words([e.name_es, e.how_to_read_es].join(' '))) assert.ok(hay.includes(w), `${e.id} (Spanish): "${w}" is not found`);
   }
   assert.strictEqual(fs.existsSync(path.join(DATA, 'dictionary.es.json')), false, 'no dictionary.es.json');

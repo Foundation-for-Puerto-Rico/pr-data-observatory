@@ -1,0 +1,126 @@
+[
+ {
+  "id": "permits.permit_units",
+  "ask": {
+   "en": [
+    "building permits",
+    "new homes",
+    "new housing permits",
+    "housing construction"
+   ],
+   "es": [
+    "permisos de construccion",
+    "viviendas nuevas",
+    "construccion de viviendas"
+   ]
+  },
+  "name": "New homes in building permits reported to the survey",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "environment.land"
+  ],
+  "group": "Building permits",
+  "kind": "variable",
+  "plain": "How many new homes were authorized by the building permits reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025. A zero can mean no permits or no report.",
+  "definition": "New privately owned housing units authorized by the building permits reported to the Census Bureau's survey in the year. A permit is not a finished home, and homes built without a permit are not in it. A zero means that no permits were reported to the survey: the Census Bureau does not say whether the office issued none or did not answer.",
+  "unit": "housing units",
+  "value_type": "count",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2025,
+   "frequency": "Yearly, each May for the year before."
+  },
+  "method": "building_permits.py reads the Census Bureau's Island Areas file of each year and adds up the units, or the value, of buildings with 1, 2, 3 to 4, and 5 or more units for each municipio. Puerto Rico's figure is the sum of the 78. The file gives each figure twice, with the Bureau's estimates for offices that did not answer and without them. The two are equal for every municipio and year, so nothing here is an estimate of the Bureau.",
+  "sources": [
+   "census_bps"
+  ],
+  "source_detail": "US Census Bureau, Building Permits Survey, 2022islandareas.txt to 2025islandareas.txt, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: 3,407 in 2025 and 3,999 in 2022. Highest in 2025: Gurabo (334), Isabela (291), Cabo Rojo (229). Lowest: Maricao (0), Cataño (1).",
+  "caveats": [
+   "A zero means that no permits were reported to the survey. The Census Bureau's documentation does not say whether the office issued none or did not answer. Zeros: Cataño in 2022 and 2024, Maricao in 2024 and 2025.",
+   "A permit is not a finished home. Some are never built, and homes built without a permit are not counted.",
+   "The Bureau does not say how complete the answers from Puerto Rico are. A low figure can be a low count of permits or a low count of reports.",
+   "New homes only: repairs, additions, and business and public buildings are not in it."
+  ],
+  "see_also": [
+   "permits.permit_value",
+   "housing.housing_units"
+  ],
+  "where": {
+   "files": [
+    "permits_series.json:permit_units"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Building permits): New homes in building permits reported to the survey",
+     "href": "index.html#e=permit_units.f"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ },
+ {
+  "id": "permits.permit_value",
+  "ask": {
+   "en": [
+    "value of building permits",
+    "construction value"
+   ],
+   "es": [
+    "valor de los permisos de construccion",
+    "valor de construccion"
+   ]
+  },
+  "name": "Construction value in building permits reported to the survey",
+  "domain": "housing",
+  "domains": [
+   "housing",
+   "environment.land"
+  ],
+  "group": "Building permits",
+  "kind": "variable",
+  "plain": "The construction value written on the permits for new homes reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025. A zero can mean no permits or no report.",
+  "definition": "The construction value written on the permits for new privately owned housing units reported to the survey in the year, in dollars of each year. It can differ from the true cost. A zero means that no permits were reported to the survey: the Census Bureau does not say whether the office issued none or did not answer.",
+  "unit": "$",
+  "value_type": "level",
+  "geography": "78 municipalities and Puerto Rico",
+  "coverage": {
+   "timeline": "annual",
+   "first": 2022,
+   "last": 2025,
+   "frequency": "Yearly, each May for the year before."
+  },
+  "method": "building_permits.py reads the Census Bureau's Island Areas file of each year and adds up the units, or the value, of buildings with 1, 2, 3 to 4, and 5 or more units for each municipio. Puerto Rico's figure is the sum of the 78. The file gives each figure twice, with the Bureau's estimates for offices that did not answer and without them. The two are equal for every municipio and year, so nothing here is an estimate of the Bureau.",
+  "sources": [
+   "census_bps"
+  ],
+  "source_detail": "US Census Bureau, Building Permits Survey, 2022islandareas.txt to 2025islandareas.txt, read 2026-12-30.",
+  "how_to_read": "Puerto Rico: $532.9 million in 2025 and $559.1 million in 2022. Highest in 2025: Dorado ($59.8 million), Isabela ($50.5 million), San Juan ($45.8 million). Lowest: Maricao ($0), Cataño ($90,332).",
+  "caveats": [
+   "The value on a permit can differ from the true cost of the work: the Bureau asks for caution when places are compared.",
+   "Dollars of each year, not adjusted for inflation.",
+   "A zero means that no permits were reported to the survey. The Census Bureau's documentation does not say whether the office issued none or did not answer. Zeros: Cataño in 2022 and 2024, Maricao in 2024 and 2025.",
+   "A permit is not a finished home. Some are never built, and homes built without a permit are not counted.",
+   "The Bureau does not say how complete the answers from Puerto Rico are. A low figure can be a low count of permits or a low count of reports.",
+   "New homes only: repairs, additions, and business and public buildings are not in it."
+  ],
+  "see_also": [
+   "permits.permit_units"
+  ],
+  "where": {
+   "files": [
+    "permits_series.json:permit_value"
+   ],
+   "view": [
+    {
+     "label": "Map, Analysis tab (group Housing · Building permits): Construction value in building permits reported to the survey",
+     "href": "index.html#e=permit_value.f.perCapita"
+    }
+   ]
+  },
+  "added": "2026-12-30"
+ }
+]

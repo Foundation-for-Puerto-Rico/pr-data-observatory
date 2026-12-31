@@ -314,7 +314,7 @@
     { "q": "internet speed in Caguas", "lang": "en", "cat": ["proxy", "place"], "need": [["@NET"]], "proxy": true, "place": "Caguas" },
     { "q": "desempleo juvenil", "lang": "es", "cat": ["proxy"], "need": [["@UNEMP"]], "proxy": true },
     { "q": "ocupación hotelera en Rincón", "lang": "es", "cat": ["nodata", "place"], "op": ["nodata"], "text": true, "note": "m[aá]s cercano|nearest", "place": "Rincón" },
-    { "q": "permisos de construcción", "lang": "es", "cat": ["nodata"], "op": ["nodata"], "text": true, "note": "m[aá]s cercano|nearest" },
+    { "q": "permisos de construcción", "lang": "es", "cat": ["proxy"], "need": [["permit_units", "permit_value"]], "proxy": true },
     { "q": "marejada ciclónica", "lang": "es", "cat": ["proxy"], "need": [["nri_eal_coastal_flood", "lySlr"]], "proxy": true, "not": ["nri_eal_hurricane"] },
     { "q": "consumo de drogas por municipio", "lang": "es", "cat": ["proxy"], "need": [["deaths_overdose_rate", "deaths_overdose"]], "proxy": true },
     { "q": "how much is the electric bill?", "lang": "en", "cat": ["nodata"], "op": ["nodata"], "text": true, "note": "m[aá]s cercano|nearest" },

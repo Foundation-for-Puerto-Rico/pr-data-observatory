@@ -2010,5 +2010,35 @@
    "used_for": "affd0423",
    "terms_note": "2b542398"
   }
+ },
+ "census_cbp": {
+  "access": "Un archivo de texto comprimido por año en www2.census.gov, sin clave (menos de 0.3 MB cada uno): cbp<aa>prc.zip para Puerto Rico, de 2003 a 2007, y cbp<aa>pr_ia_co.zip para Puerto Rico y las Áreas Insulares, de 2008 a 2023. El proceso toma la fila de todas las industrias de cada municipio y del código 999 (sin lugar fijo o municipio desconocido) y se detiene si no encuentra las 79.",
+  "cadence": "Anual, alrededor de año y medio después del cierre del año (2023 se publicó en junio de 2025).",
+  "used_for": "Establecimientos (locales) con empleados, y con menos de 5 empleados, por municipio y año (cbp_series.json).",
+  "_en": {
+   "access": "ecdadb22",
+   "cadence": "bd062575",
+   "used_for": "80e7ce0f"
+  }
+ },
+ "census_bps": {
+  "access": "Un archivo de texto pequeño por año en www2.census.gov, sin clave (<año>islandareas.txt, de 2022 a 2025). El proceso lee los 78 municipios (estado 72). Los archivos regulares por condado no traen filas de Puerto Rico. Cada fila da las cifras con los estimados del Negociado para las oficinas que no contestaron, y solo las informadas: para Puerto Rico ambas son iguales en todas las filas, y el proceso se detiene si no lo son.",
+  "cadence": "Anual; cada mayo se publican los datos del año anterior.",
+  "used_for": "Viviendas nuevas autorizadas en permisos informados al Censo y el valor de construcción declarado en ellos, por municipio y año (permits_series.json).",
+  "_en": {
+   "access": "c572883a",
+   "cadence": "6abe0a00",
+   "used_for": "734b7407"
+  }
+ },
+ "doe_lead": {
+  "access": "Un archivo zip para Puerto Rico, sin clave (PR-2022-LEAD-data.zip, 68 MB). El proceso lee su archivo por condado según el ingreso mediano del área, suma las filas de cada municipio y divide los promedios del Departamento de Energía. Sus otros tres archivos por condado dan los mismos totales.",
+  "cadence": "Sin calendario fijo: esta es la actualización de 2022, publicada en 2024.",
+  "used_for": "El porcentaje del ingreso del hogar que se gasta en energía y su costo anual, por municipio (energy_burden_series.json).",
+  "_en": {
+   "access": "43852823",
+   "cadence": "65654f74",
+   "used_for": "8a74ccfe"
+  }
  }
 }

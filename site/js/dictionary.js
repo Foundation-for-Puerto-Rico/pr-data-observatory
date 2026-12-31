@@ -135,6 +135,7 @@ async function boot() {
     e._levels = [];
     e._licence = strictestLicence((e.sources || []).map(id => (D.sources[id] || {}).licence_class));
     const srcNames = e.sources.map(id => (D.sources[id] || {}).name || id).join(' ');
+    e.wp = norm(e.one + ' ' + (e.wp || ''));   // the list file holds only the summary's words that its first sentence does not
     e._hay = norm([e.id, e.name, e.name_es, (e.domains || [e.domain]).map(dname).join(' '), e.group, lbl(e.group, e), KIND[e.kind], e.wp, e.unit, lbl(e.unit, e), srcNames].join(' '));   // wp, and the words of dictionary_words.json once in (loadWords): the words of the summaries, definition, method, geography, source notes, how to read (both languages) and cautions (dictionary.py search_words)
     return e;
   });

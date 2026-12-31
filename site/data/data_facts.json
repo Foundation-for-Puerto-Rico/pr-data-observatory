@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122, steps 2 and 4; docs/data-management.md, \"Facts from the source\"). Every fact from the source (dictionary_src/facts.json) with its topic, the published value and whether it agrees; data_checks.json has the count by topic. The Data management page reads this file when its list of facts is opened. \"changed\" is the date the list last changed.",
- "changed": "2026-12-28",
+ "changed": "2026-12-30",
  "list": [
   {
    "id": "storm_maria_wind",
@@ -33273,6 +33273,482 @@
     }
    },
    "read": "2026-12-19"
+  },
+  {
+   "id": "cbp_estab_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 12333,
+   "tol": null,
+   "unit": "establishments",
+   "published": 12333,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments, all industries, 2023: 12,333.",
+    "es": "San Juan, establecimientos, todas las industrias, 2023: 12,333."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 6932,
+   "tol": null,
+   "unit": "establishments",
+   "published": 6932,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments with fewer than 5 employees, 2023: 6,932.",
+    "es": "San Juan, establecimientos con menos de 5 empleados, 2023: 6,932."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n<5",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n<5"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_pct_san_juan_2023",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (% of establishments)",
+    "es": "Establecimientos con menos de 5 empleados (% de los establecimientos)"
+   },
+   "doc": "cbp.cbp_estab_lt5_pct",
+   "place": "San Juan",
+   "year": 2023,
+   "value": 56.2,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 56.2,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2023: 6,932 of 12,333 establishments had fewer than 5 employees, 56.21%. The file states the counts; the share is worked out from them.",
+    "es": "San Juan, 2023: 6,932 de 12,333 establecimientos tenían menos de 5 empleados, 56.21%. El archivo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2023, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2023/cbp23pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n<5 over est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n<5 entre est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_san_juan_2003",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "San Juan",
+   "year": 2003,
+   "value": 12137,
+   "tol": null,
+   "unit": "establishments",
+   "published": 12137,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments, all industries, 2003: 12,137.",
+    "es": "San Juan, establecimientos, todas las industrias, 2003: 12,137."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2003, Puerto Rico county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2003/cbp03prc.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; est",
+     "es": "fila fipstate 72, fipscty 127, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_san_juan_2003",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "San Juan",
+   "year": 2003,
+   "value": 6745,
+   "tol": null,
+   "unit": "establishments",
+   "published": 6745,
+   "ok": true,
+   "says": {
+    "en": "San Juan, establishments with fewer than 5 employees, 2003: 6,745.",
+    "es": "San Juan, establecimientos con menos de 5 empleados, 2003: 6,745."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2003, Puerto Rico county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2003/cbp03prc.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 127, naics ------; n1_4",
+     "es": "fila fipstate 72, fipscty 127, naics ------; n1_4"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with employees (County Business Patterns)",
+    "es": "Establecimientos (locales) con empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 2365,
+   "tol": null,
+   "unit": "establishments",
+   "published": 2365,
+   "ok": true,
+   "says": {
+    "en": "Ponce, establishments, all industries, 2010: 2,365.",
+    "es": "Ponce, establecimientos, todas las industrias, 2010: 2,365."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; est",
+     "es": "fila fipstate 72, fipscty 113, naics ------; est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (County Business Patterns)",
+    "es": "Establecimientos con menos de 5 empleados (Patrones de Negocios por Condado, CBP)"
+   },
+   "doc": "cbp.cbp_estab_lt5",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 1259,
+   "tol": null,
+   "unit": "establishments",
+   "published": 1259,
+   "ok": true,
+   "says": {
+    "en": "Ponce, establishments with fewer than 5 employees, 2010: 1,259.",
+    "es": "Ponce, establecimientos con menos de 5 empleados, 2010: 1,259."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; n1_4",
+     "es": "fila fipstate 72, fipscty 113, naics ------; n1_4"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "cbp_estab_lt5_pct_ponce_2010",
+   "topic": "economy",
+   "label": {
+    "en": "Establishments with fewer than 5 employees (% of establishments)",
+    "es": "Establecimientos con menos de 5 empleados (% de los establecimientos)"
+   },
+   "doc": "cbp.cbp_estab_lt5_pct",
+   "place": "Ponce",
+   "year": 2010,
+   "value": 53.2,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 53.2,
+   "ok": true,
+   "says": {
+    "en": "Ponce, 2010: 1,259 of 2,365 establishments had fewer than 5 employees, 53.23%. The file states the counts; the share is worked out from them.",
+    "es": "Ponce, 2010: 1,259 de 2,365 establecimientos tenían menos de 5 empleados, 53.23%. El archivo da los conteos; la proporción se calcula de ellos."
+   },
+   "source": {
+    "name": "US Census Bureau, County Business Patterns 2010, Puerto Rico and Island Areas county file",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/2010/cbp10pr_ia_co.zip",
+    "where": {
+     "en": "row fipstate 72, fipscty 113, naics ------; n1_4 over est",
+     "es": "fila fipstate 72, fipscty 113, naics ------; n1_4 entre est"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_units_san_juan_2025",
+   "topic": "housing",
+   "label": {
+    "en": "New homes in building permits reported to the survey",
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo"
+   },
+   "doc": "permits.permit_units",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 92,
+   "tol": null,
+   "unit": "housing units",
+   "published": 92,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2025: 39 units in 1-unit buildings, 4 in 2-unit, 3 in 3 to 4-unit and 46 in larger ones, 92 in all. The file states the four figures; the total is worked out from them.",
+    "es": "San Juan, 2025: 39 viviendas en edificios de 1 unidad, 4 en los de 2, 3 en los de 3 a 4 y 46 en los más grandes, 92 en total. El archivo da las cuatro cifras; el total se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2025",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2025islandareas.txt",
+    "where": {
+     "en": "line 2025,72,127; the four Units columns",
+     "es": "línea 2025,72,127; las cuatro columnas Units"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_value_san_juan_2025",
+   "topic": "housing",
+   "label": {
+    "en": "Construction value in building permits reported to the survey",
+    "es": "Valor de construcción declarado en los permisos informados al Censo"
+   },
+   "doc": "permits.permit_value",
+   "place": "San Juan",
+   "year": 2025,
+   "value": 45831372,
+   "tol": null,
+   "unit": "$",
+   "published": 45831372,
+   "ok": true,
+   "says": {
+    "en": "San Juan, 2025: the value of the four sizes of building adds up to $45,831,372.",
+    "es": "San Juan, 2025: el valor de los cuatro tamaños de edificio suma $45,831,372."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2025",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2025islandareas.txt",
+    "where": {
+     "en": "line 2025,72,127; the four Value columns",
+     "es": "línea 2025,72,127; las cuatro columnas Value"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_units_bayamon_2023",
+   "topic": "housing",
+   "label": {
+    "en": "New homes in building permits reported to the survey",
+    "es": "Viviendas nuevas autorizadas en permisos informados al Censo"
+   },
+   "doc": "permits.permit_units",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 135,
+   "tol": null,
+   "unit": "housing units",
+   "published": 135,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2023: 135 units in 1-unit buildings, 0 in 2-unit, 0 in 3 to 4-unit and 0 in larger ones, 135 in all. The file states the four figures; the total is worked out from them.",
+    "es": "Bayamón, 2023: 135 viviendas en edificios de 1 unidad, 0 en los de 2, 0 en los de 3 a 4 y 0 en los más grandes, 135 en total. El archivo da las cuatro cifras; el total se calcula de ellas."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2023",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2023islandareas.txt",
+    "where": {
+     "en": "line 2023,72,021; the four Units columns",
+     "es": "línea 2023,72,021; las cuatro columnas Units"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "permit_value_bayamon_2023",
+   "topic": "housing",
+   "label": {
+    "en": "Construction value in building permits reported to the survey",
+    "es": "Valor de construcción declarado en los permisos informados al Censo"
+   },
+   "doc": "permits.permit_value",
+   "place": "Bayamón",
+   "year": 2023,
+   "value": 26779650,
+   "tol": null,
+   "unit": "$",
+   "published": 26779650,
+   "ok": true,
+   "says": {
+    "en": "Bayamón, 2023: the value of the four sizes of building adds up to $26,779,650.",
+    "es": "Bayamón, 2023: el valor de los cuatro tamaños de edificio suma $26,779,650."
+   },
+   "source": {
+    "name": "US Census Bureau, Building Permits Survey, Island Areas, 2023",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/2023islandareas.txt",
+    "where": {
+     "en": "line 2023,72,021; the four Value columns",
+     "es": "línea 2023,72,021; las cuatro columnas Value"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_burden_pct_san_juan_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Share of household income spent on home energy (estimate)",
+    "es": "Porcentaje del ingreso del hogar que se gasta en energía (estimado)"
+   },
+   "doc": "energy_burden.energy_burden_pct",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 3.61,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 3.61,
+   "ok": true,
+   "says": {
+    "en": "San Juan: average income $47,443, electricity $1,588, gas $117 and other fuels $7 a year, 3.61% of income. DOE's file states the sums for groups of homes; the averages are worked out from them, from the file by poverty level.",
+    "es": "San Juan: ingreso promedio $47,443, electricidad $1,588, gas $117 y otros combustibles $7 al año, 3.61% del ingreso. El archivo del Departamento de Energía da las sumas por grupos de viviendas; los promedios se calculan de ellas, del archivo por nivel de pobreza."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72127; HINCP, ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72127; HINCP, ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_cost_home_san_juan_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Home energy cost per household in a year (estimate)",
+    "es": "Costo de la energía por hogar en un año (estimado)"
+   },
+   "doc": "energy_burden.energy_cost_home",
+   "place": "San Juan",
+   "year": 2022,
+   "value": 1712,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 1712,
+   "ok": true,
+   "says": {
+    "en": "San Juan: electricity, gas and other fuels add up to $1,712 a household in a year, worked out from DOE's sums.",
+    "es": "San Juan: electricidad, gas y otros combustibles suman $1,712 por hogar en un año, calculado de las sumas del Departamento de Energía."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72127; ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72127; ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_burden_pct_vieques_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Share of household income spent on home energy (estimate)",
+    "es": "Porcentaje del ingreso del hogar que se gasta en energía (estimado)"
+   },
+   "doc": "energy_burden.energy_burden_pct",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 6.88,
+   "tol": {
+    "abs": 0.06
+   },
+   "unit": "%",
+   "published": 6.88,
+   "ok": true,
+   "says": {
+    "en": "Vieques: average income $21,833, electricity $1,285, gas $214 and other fuels $3 a year, 6.88% of income. DOE's file states the sums for groups of homes; the averages are worked out from them, from the file by poverty level.",
+    "es": "Vieques: ingreso promedio $21,833, electricidad $1,285, gas $214 y otros combustibles $3 al año, 6.88% del ingreso. El archivo del Departamento de Energía da las sumas por grupos de viviendas; los promedios se calculan de ellas, del archivo por nivel de pobreza."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72147; HINCP, ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72147; HINCP, ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
+  },
+  {
+   "id": "energy_cost_home_vieques_2022",
+   "topic": "infrastructure",
+   "label": {
+    "en": "Home energy cost per household in a year (estimate)",
+    "es": "Costo de la energía por hogar en un año (estimado)"
+   },
+   "doc": "energy_burden.energy_cost_home",
+   "place": "Vieques",
+   "year": 2022,
+   "value": 1503,
+   "tol": {
+    "abs": 1
+   },
+   "unit": "$",
+   "published": 1503,
+   "ok": true,
+   "says": {
+    "en": "Vieques: electricity, gas and other fuels add up to $1,503 a household in a year, worked out from DOE's sums.",
+    "es": "Vieques: electricidad, gas y otros combustibles suman $1,503 por hogar en un año, calculado de las sumas del Departamento de Energía."
+   },
+   "source": {
+    "name": "US Department of Energy, LEAD Tool, 2022 update, PR FPL Counties 2022.csv (DOI 10.25984/2504170)",
+    "url": "https://data.openei.org/files/6219/PR-2022-LEAD-data.zip",
+    "where": {
+     "en": "rows FIP 72147; ELEP, GASP and FULP (*UNITS over UNITS)",
+     "es": "filas FIP 72147; ELEP, GASP y FULP (*UNITS entre UNITS)"
+    }
+   },
+   "read": "2026-12-30"
   }
  ]
 }

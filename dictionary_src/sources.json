@@ -8019,5 +8019,124 @@
   "lineage": {
    "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
   }
+ },
+ "census_cbp": {
+  "id": "census_cbp",
+  "kind": "data",
+  "name": "US Census Bureau — County Business Patterns (CBP), Puerto Rico",
+  "publisher": "US Census Bureau",
+  "url": "https://www.census.gov/programs-surveys/cbp.html",
+  "more_links": [
+   {
+    "label": "How the figures are made",
+    "url": "https://www.census.gov/programs-surveys/cbp/technical-documentation/methodology.html"
+   },
+   {
+    "label": "The files the build reads (one folder a year)",
+    "url": "https://www2.census.gov/programs-surveys/cbp/datasets/"
+   }
+  ],
+  "licence": "US Government work; cite the Census Bureau as the source",
+  "licence_class": "open",
+  "short": {
+   "en": "County Business Patterns",
+   "es": "Patrones de Negocios por Condado (CBP)"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: US Census Bureau, County Business Patterns, Puerto Rico, 2003-2023",
+  "access": "One zipped text file a year on www2.census.gov, no key (under 0.3 MB each): cbp<yy>prc.zip for Puerto Rico, 2003 to 2007, and cbp<yy>pr_ia_co.zip for Puerto Rico and the Island Areas, 2008 to 2023. The build takes the all-industry row of each municipio and of code 999 (no fixed place or an unknown municipio) and stops if it does not find all 79.",
+  "cadence": "Yearly, about a year and a half after the year ends (2023 was issued in June 2025).",
+  "used_for": "Establishments with employees, and with fewer than 5 employees, by municipio and year (cbp_series.json).",
+  "terms_note": "The download folder states no license. The Bureau's citation page asks users to cite it as the source and says that conclusions drawn from the data are the responsibility of whoever draws them. The figures describe no single business: since 2017 a cell with fewer than three establishments is left out. The Bureau's page on methods says it is no longer current, because a Commerce Department order prohibits the noise the Bureau adds to employees and payroll: later years may follow other rules.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "The Census Bureau's yearly count of establishments with paid employees, from its Business Register. The QCEW counts the establishments that report to unemployment insurance, government included, and the Economic Census counts those of the years ending in 2 and 7: three collections with their own rules, so each is compared only with itself."
+  }
+ },
+ "census_bps": {
+  "id": "census_bps",
+  "kind": "data",
+  "name": "US Census Bureau — Building Permits Survey (BPS), Island Areas files",
+  "publisher": "US Census Bureau",
+  "url": "https://www.census.gov/construction/bps/",
+  "more_links": [
+   {
+    "label": "How the survey is made",
+    "url": "https://www.census.gov/construction/bps/methodology.html"
+   },
+   {
+    "label": "The Island Areas files the build reads",
+    "url": "https://www2.census.gov/econ/bps/Island%20Areas/"
+   },
+   {
+    "label": "Announcements (Puerto Rico returns with 2022)",
+    "url": "https://www.census.gov/construction/bps/announcements.html"
+   }
+  ],
+  "licence": "US Government work; cite the Census Bureau as the source",
+  "licence_class": "open",
+  "short": {
+   "en": "Building Permits Survey",
+   "es": "Encuesta de Permisos de Construcción"
+  },
+  "licence_url": "https://www.census.gov/about/policies/citation.html",
+  "credit": "Source: US Census Bureau, Building Permits Survey, Puerto Rico, 2022-2025",
+  "access": "One small text file a year on www2.census.gov, no key (<year>islandareas.txt, 2022 to 2025). The build reads the 78 municipios (state 72). The regular county files have no Puerto Rico rows. Each row gives the figures with the Bureau's estimates for offices that did not answer, and the reported ones only: for Puerto Rico both are equal in every row, and the build stops if they are not.",
+  "cadence": "Yearly, each May for the year before.",
+  "used_for": "New homes in the building permits reported to the survey and their construction value, by municipio and year (permits_series.json).",
+  "terms_note": "The download folder states no license. The Bureau's citation page asks users to cite it as the source and says that conclusions drawn from the data are the responsibility of whoever draws them. The Bureau said in 2024 that its 2022 figures were the first it released for Puerto Rico since 2016. It does not say how complete Puerto Rico's answers are or what a zero means there.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "Permit offices answer the Census Bureau's survey; the Bureau adds up the new privately owned housing units they authorized. No other source of the register reports permits: the American Community Survey and the census count homes that exist."
+  }
+ },
+ "doe_lead": {
+  "id": "doe_lead",
+  "kind": "data",
+  "name": "US Department of Energy — Low-Income Energy Affordability Data (LEAD) Tool, 2022 update",
+  "publisher": "US Department of Energy, Office of State and Community Energy Programs, with the National Renewable Energy Laboratory",
+  "url": "https://data.openei.org/submissions/6219",
+  "more_links": [
+   {
+    "label": "DOI 10.25984/2504170",
+    "url": "https://doi.org/10.25984/2504170"
+   },
+   {
+    "label": "How the estimates are made (PDF)",
+    "url": "https://www.energy.gov/sites/default/files/2024-12/lead-methodology_122024.pdf"
+   },
+   {
+    "label": "DOE's map of these data (LEAD Tool)",
+    "url": "https://www.energy.gov/scep/slsc/lead-tool"
+   }
+  ],
+  "licence": "CC BY 4.0; credit the US Department of Energy and DOI 10.25984/2504170",
+  "licence_class": "open",
+  "short": {
+   "en": "DOE LEAD 2022",
+   "es": "LEAD 2022 del Departamento de Energía"
+  },
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "credit": "Source: US Department of Energy, Low-Income Energy Affordability Data (LEAD) Tool, 2022 update, DOI 10.25984/2504170, CC BY 4.0; municipio averages computed by FPR",
+  "access": "One zip file for Puerto Rico, no key (PR-2022-LEAD-data.zip, 68 MB). The build reads its county file by area median income, adds up the rows of each municipio and divides DOE's averages. DOE's three other county files give the same totals.",
+  "cadence": "No fixed schedule: this is the 2022 update, issued in 2024.",
+  "used_for": "The share of household income spent on home energy and its yearly cost, by municipio (energy_burden_series.json).",
+  "terms_note": "The submission page gives the license as CC BY 4.0. DOE defines energy burden as \"the average annual housing energy costs divided by the average annual household income\". The rows are estimates for groups of homes, not households. The file also has columns on race and education, which the build does not read.",
+  "verified": {
+   "date": "2026-12-30",
+   "status": "verified"
+  },
+  "authority": "authoritative",
+  "lineage": {
+   "en": "DOE's laboratory spreads the answers of the American Community Survey (2018-2022 survey, in 2022 dollars) over the homes of each area and scales electricity and gas to what the utilities reported for 2022. The survey itself (acs5) gives the share of homes with an electricity cost of $250 or more a month, with margins of error; this source gives an average over all energy, without them."
+  }
  }
 }

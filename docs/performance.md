@@ -451,3 +451,7 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
 
 **Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.
+
+**Room on the dictionary page, second pass (2026-12-30).** `dictionary_list.json` held the first sentence of each summary (field `one`) and, sorted, all the words of the summary for the search (field `wp`): for most entries the same words twice. `wp` now holds only the words that the first sentence does not, and the page joins the two before it searches (`js/dictionary.js`), so a search finds and ranks what it did. The page's first data goes from 558.5 KB to under 520 KB with the new entries of the day. The limit stays at 555 KB.
+
+**The index of the catalog and the Spanish words (2026-12-30).** The 9 entries of `docs/census-doe-2026-12.md` and their comparisons take `catalog_index.json`, which loads on the first search, to 64.6 KB compressed: its limit goes from 64 to 66 KB (`tests/test_catalog.py`). Its rows keep their shape because the connector reads the published file. `catalog_es.json` stays inside its 176 KB: the words "corte de datos de 2026-10", which about a hundred summaries repeat, are no longer in it.

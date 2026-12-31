@@ -1061,8 +1061,8 @@
   "es": "Cada fila de la lista de datos deseados dice qué es el conjunto de datos y por qué ayudaría. Da quién lo publica, la licencia, la geografía, cada cuánto se actualiza, el tamaño, el estado y qué revisar primero."
  },
  "data.wanted_status": {
-  "en": "Every candidate dataset has a status. On 2026-12-14, 26 rows are 'candidate', 47 'checked', 49 'blocked', 84 'live' and 1 'building'.",
-  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-14, 26 filas están en \"Candidato\", 47 en \"Verificado\", 49 en \"Bloqueado\", 84 en \"En vivo\" y 1 en \"En construcción\"."
+  "en": "Every candidate dataset has a status. On 2026-12-30, 17 rows are 'candidate', 30 'checked', 47 'blocked', 114 'live' and 1 'building'. Of the 114 live rows, 29 are live in part: their 'gap' field says what is still missing.",
+  "es": "Cada conjunto de datos candidato tiene un estado. El 2026-12-30, 17 filas están en 'candidate' (candidato), 30 en 'checked' (verificado), 47 en 'blocked' (bloqueado), 114 en 'live' (publicado) y 1 en 'building' (en construcción). De las 114 filas publicadas, 29 lo están en parte: su campo 'gap' dice lo que falta."
  },
  "data.dictionary": {
   "en": "The whole data dictionary in one file: every entry, source record and glossary term. The data dictionary page reads smaller files made from it. You can download it and use the dictionary in your own tools.",
@@ -5391,5 +5391,41 @@
  "hazards.fire_months": {
   "en": "How many times a satellite saw the heat of a fire in each municipio in each month from 2019 to 2025. The Simulations page plays them from January to December.",
   "es": "Cuántas veces vio un satélite el calor de un fuego en cada municipio en cada mes de 2019 a 2025. La página Simulaciones los muestra de enero a diciembre."
+ },
+ "cbp.cbp_estab": {
+  "en": "How many places of business with employees each municipio had, every year from 2003 to 2023.",
+  "es": "Cuántos establecimientos (locales) con empleados tenía cada municipio, cada año de 2003 a 2023."
+ },
+ "cbp.cbp_estab_lt5": {
+  "en": "How many places of business had fewer than 5 employees in each municipio, every year from 2003 to 2023.",
+  "es": "Cuántos establecimientos (locales) tenían menos de 5 empleados en cada municipio, cada año de 2003 a 2023."
+ },
+ "cbp.cbp_estab_lt5_pct": {
+  "en": "Out of every 100 places of business with employees in a municipio, how many had fewer than 5.",
+  "es": "De cada 100 establecimientos (locales) con empleados en un municipio, cuántos tenían menos de 5."
+ },
+ "compare.establishments": {
+  "en": "How the sources that measure establishments differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden establecimientos y cuál usa el observatorio para qué."
+ },
+ "permits.permit_units": {
+  "en": "How many new homes were authorized by the building permits reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025. A zero can mean no permits or no report.",
+  "es": "Cuántas viviendas nuevas se autorizaron en los permisos de construcción informados al Censo en cada municipio, cada año de 2022 a 2025. Un cero puede significar que no hubo permisos o que no se informaron."
+ },
+ "permits.permit_value": {
+  "en": "The construction value written on the permits for new homes reported to the Census Bureau's survey in each municipio, every year from 2022 to 2025. A zero can mean no permits or no report.",
+  "es": "El valor de construcción declarado en los permisos de viviendas nuevas informados al Censo en cada municipio, cada año de 2022 a 2025. Un cero puede significar que no hubo permisos o que no se informaron."
+ },
+ "energy_burden.energy_burden_pct": {
+  "en": "Out of every $100 of household income, how many dollars go to electricity, gas and other fuels in the home, on average in each municipio (2018-2022 survey, in 2022 dollars).",
+  "es": "De cada $100 de ingreso del hogar, cuántos dólares se gastan en electricidad, gas y otros combustibles de la casa, en promedio en cada municipio (encuesta de 2018-2022, en dólares de 2022)."
+ },
+ "energy_burden.energy_cost_home": {
+  "en": "How much a household pays in a year for electricity, gas and other fuels in the home, on average in each municipio (2018-2022 survey, in 2022 dollars).",
+  "es": "Cuánto paga un hogar en un año por electricidad, gas y otros combustibles de la casa, en promedio en cada municipio (encuesta de 2018-2022, en dólares de 2022)."
+ },
+ "compare.home_energy_cost": {
+  "en": "How the sources that measure home energy cost differ, and which one the observatory uses for what.",
+  "es": "En qué difieren las fuentes que miden el costo de la energía en el hogar y cuál usa el observatorio para qué."
  }
 }

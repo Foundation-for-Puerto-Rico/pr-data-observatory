@@ -48,7 +48,7 @@ class PageFiles(unittest.TestCase):
         words = self.files[dictionary.PAGE_WORDS]["w"]
         for e in self.files[dictionary.PAGE_LIST]["entries"]:
             self.assertNotIn("w", e, e["id"] + ": the long texts' words are in dictionary_words.json")
-            for v in (e["wp"], words.get(e["id"], "")):
+            for v in (e.get("wp", ""), words.get(e["id"], "")):
                 self.assertEqual(v, dictionary.js_norm(v), e["id"])
                 self.assertEqual(v.split(" "), sorted(set(v.split(" "))) if v else [""], e["id"])
 
