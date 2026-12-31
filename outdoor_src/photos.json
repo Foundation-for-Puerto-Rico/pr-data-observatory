@@ -1,7 +1,23 @@
 {
- "_about": "The photos shown with an outdoor spot or a trail (docs/outdoor-spots.md). A photo is in this list only when (1) it is a file of Wikimedia Commons under CC BY 4.0, CC BY-SA 4.0, CC0 or in the public domain, (2) the file's own description or title names the place (`names` keeps those words), and (3) a reviewer looked at the picture and it shows what the description says (`shows`, `seen`). A photo is never attached because it was taken close by. `m` is the distance from the photo's own coordinates to the spot's pin, when the file has coordinates. `thumb` is Wikimedia's own 500 pixel copy; the Observatory keeps no copy of a picture.",
+ "_about": "The photos shown with an outdoor spot or a trail (docs/outdoor-spots.md). A photo is in this list only when (1) it is a file of Wikimedia Commons under a Creative Commons Attribution or Attribution-ShareAlike license (2.0, 3.0 or 4.0), under CC0 or in the public domain, (2) the file's own description, title or category names the place (`names` keeps those words), and (3) a reviewer looked at the picture and it shows what the description says (`shows`, `seen`). A photo is never attached because it was taken close by. `m` is the distance from the photo's own coordinates to the spot's pin, when the file has coordinates. `thumb` is Wikimedia's own 500 pixel copy; the Observatory keeps no copy of a picture.",
  "read": "2026-12-31",
  "photos": {
+  "spot:17": {
+   "place": "Playa Colorá",
+   "file": "File:Colorá Beach, Fajardo, Puerto Rico (SEV-10-01-10 20).jpg",
+   "title": "Colorá Beach, Fajardo, Puerto Rico (SEV-10-01-10 20)",
+   "page": "https://commons.wikimedia.org/wiki/File:Color%C3%A1_Beach,_Fajardo,_Puerto_Rico_(SEV-10-01-10_20).jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Color%C3%A1_Beach%2C_Fajardo%2C_Puerto_Rico_%28SEV-10-01-10_20%29.jpg/500px-Color%C3%A1_Beach%2C_Fajardo%2C_Puerto_Rico_%28SEV-10-01-10_20%29.jpg",
+   "w": 500,
+   "h": 375,
+   "by": "Luis Villanueva-Cubero",
+   "licence": "CC BY-SA 3.0",
+   "names": "Colorá Beach, located in Fajardo, Puerto Rico, within the Northeast Ecological Corridor.",
+   "taken": "2010-01-10",
+   "m": 251,
+   "shows": "An empty beach of reddish sand between two green headlands.",
+   "seen": "2026-12-31"
+  },
   "spot:26": {
    "place": "Julio Enrique Monagas Park and Cave",
    "file": "File:2 bosque Monagas-2.jpg",
@@ -15,6 +31,39 @@
    "taken": "2026-10-20",
    "m": null,
    "shows": "A wide dirt trail under forest.",
+   "seen": "2026-12-31",
+   "title": "2 bosque Monagas-2"
+  },
+  "spot:56": {
+   "place": "El Yunque waterfalls: La Mina, Juan Diego, La Coca",
+   "file": "File:Flickr - ggallice - La Coca Falls.jpg",
+   "title": "Flickr - ggallice - La Coca Falls",
+   "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_ggallice_-_La_Coca_Falls.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Flickr_-_ggallice_-_La_Coca_Falls.jpg/500px-Flickr_-_ggallice_-_La_Coca_Falls.jpg",
+   "w": 500,
+   "h": 333,
+   "by": "Geoff Gallice from Gainesville, FL, USA",
+   "licence": "CC BY 2.0",
+   "names": "El Yunque National Forest, Puerto Rico [category: La Coca Falls]",
+   "taken": "2012-02-06 07:15",
+   "m": 1703,
+   "shows": "La Coca Falls: water sheeting down a rock face above boulders. One of the three waterfalls the listing names.",
+   "seen": "2026-12-31"
+  },
+  "spot:62": {
+   "place": "Cueva Ventana (Window Cave)",
+   "file": "File:La ventana cave, Utuado, PR - panoramio.jpg",
+   "title": "La ventana cave, Utuado, PR - panoramio",
+   "page": "https://commons.wikimedia.org/wiki/File:La_ventana_cave,_Utuado,_PR_-_panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/La_ventana_cave%2C_Utuado%2C_PR_-_panoramio.jpg/500px-La_ventana_cave%2C_Utuado%2C_PR_-_panoramio.jpg",
+   "w": 500,
+   "h": 375,
+   "by": "Edgar Torres",
+   "licence": "CC BY 3.0",
+   "names": "Cueva Ventana, Arecibo, Puerto Rico",
+   "taken": "24 June 2012",
+   "m": 716,
+   "shows": "The valley of the Río Grande de Arecibo seen through the mouth of the cave.",
    "seen": "2026-12-31"
   },
   "spot:63": {
@@ -30,7 +79,8 @@
    "taken": "2018-03-17",
    "m": null,
    "shows": "Sea cliffs and rock arches on the Atlantic coast, seen from above the cave.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "Cueva del Indio, sea view on the cave, March 17th 2018"
   },
   "spot:76": {
    "place": "Salto Collazo",
@@ -45,7 +95,8 @@
    "taken": "2026-06-26",
    "m": null,
    "shows": "The waterfall behind the roadside wall painted with its name, from highway PR-111.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "Salto Collazo, San Sebastián, Puerto Rico (1)"
   },
   "spot:79": {
    "place": "El Túnel Negro",
@@ -60,7 +111,8 @@
    "taken": "2018-09-06",
    "m": 660,
    "shows": "The stone mouth of an old railway tunnel.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "Túnel negro"
   },
   "spot:81": {
    "place": "Puente Blanco",
@@ -75,6 +127,23 @@
    "taken": "June 1983 ",
    "m": 218,
    "shows": "A concrete arch railway bridge seen from the ravine below, in black and white (1983).",
+   "seen": "2026-12-31",
+   "title": "Puente Blanco"
+  },
+  "spot:82": {
+   "place": "El Mangó Waterfall",
+   "file": "File:Charco Mangó, Adjuntas - panoramio.jpg",
+   "title": "Charco Mangó, Adjuntas - panoramio",
+   "page": "https://commons.wikimedia.org/wiki/File:Charco_Mang%C3%B3,_Adjuntas_-_panoramio.jpg",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Charco_Mang%C3%B3%2C_Adjuntas_-_panoramio.jpg/500px-Charco_Mang%C3%B3%2C_Adjuntas_-_panoramio.jpg",
+   "w": 500,
+   "h": 667,
+   "by": "Víctor Detrés",
+   "licence": "CC BY 3.0",
+   "names": "Charco Mangó in Adjuntas, Puerto Rico",
+   "taken": "15 October 2011",
+   "m": 10,
+   "shows": "A green river pool below boulders, with a gravel bank.",
    "seen": "2026-12-31"
   },
   "spot:90": {
@@ -90,7 +159,8 @@
    "taken": "2023-02-12",
    "m": null,
    "shows": "A boulder with petroglyphs beside a rocky river.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "La Piedra Escrita en Jayuya, Puerto Rico"
   },
   "spot:99": {
    "place": "Faro de los Morrillos",
@@ -105,7 +175,8 @@
    "taken": "2018-11-12",
    "m": 30,
    "shows": "The gray lighthouse with green shutters behind a white fence.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "Historic Faro Los Morrillos de Cabo Rojo in Puerto Rico"
   },
   "trail:usfs/12": {
    "place": "usfs/12",
@@ -120,7 +191,8 @@
    "taken": "2015-02-12",
    "m": null,
    "shows": "Boulders and a clear pool of the river beside the trail.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "The La Mina river and trail in El Yunque"
   },
   "trail:usfs/13": {
    "place": "usfs/13",
@@ -135,7 +207,8 @@
    "taken": "2009-03-31",
    "m": null,
    "shows": "A stream over rocks under tall forest.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "Rio de La Mina Big Tree Trail El Yunque National Forest"
   },
   "trail:usfs/35": {
    "place": "usfs/35",
@@ -150,7 +223,8 @@
    "taken": "2013-02-05",
    "m": null,
    "shows": "A footpath through mossy cloud forest.",
-   "seen": "2026-12-31"
+   "seen": "2026-12-31",
+   "title": "YUNQUE PR 2013 RAIN FOREST"
   }
  }
 }

@@ -8116,14 +8116,14 @@
     "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
    }
   ],
-  "licence": "Each photo has its own license. The Observatory shows only photos under CC BY 4.0 or CC BY-SA 4.0, under CC0, or in the public domain.",
+  "licence": "Each photo has its own license. This record covers the photos under CC BY 4.0 or CC BY-SA 4.0, under CC0, or in the public domain; the photos under older versions have a source of their own for each license.",
   "licence_class": "open-with-conditions",
   "licence_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
   "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under the license named with each one.",
-  "access": "Wikimedia Commons' public API, no key. The files were searched by place name and by coordinates on 2026-12-31. A person looked at every candidate; 10 photos were kept (outdoor_src/photos.json). The pop-up loads Wikimedia's own 500 pixel copy: the Observatory keeps no copy of a picture.",
+  "access": "Wikimedia Commons' public API, no key. The files were searched by place name and by coordinates on 2026-12-31. A person looked at every candidate; 14 photos were kept (outdoor_src/photos.json), 10 of them under these licenses. The pop-up loads Wikimedia's own 500 pixel copy: the Observatory keeps no copy of a picture.",
   "cadence": "Read once, on December 31, 2026.",
-  "used_for": "The photo in the pop-up of 7 outdoor spots and 3 Forest Service trails.",
-  "terms_note": "A photo is shown only when its own description or title names the place and a reviewer looked at it: never because it was taken close by. Photos under older versions of the Creative Commons licenses (2.0 and 3.0), and photos that show people who can be recognized, were left out. A photo shows a place on another day, not how it is today.",
+  "used_for": "The photo in the pop-up of 11 outdoor spots and 3 Forest Service trails, counting the photos of every license.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it: never because it was taken close by. Photos that show people who can be recognized were left out. A photo shows a place on another day, not how it is today.",
   "verified": {
    "date": "2026-12-31",
    "status": "link-works-licence-stated"
@@ -8131,6 +8131,78 @@
   "authority": "secondary",
   "lineage": {
    "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, each with its own author and license. The photographer named with each photo is the authority for it; the Observatory links each photo's page and keeps no copy."
+  }
+ },
+ "commons_photos_by2": {
+  "id": "commons_photos_by2",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY 2.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY 2.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 1 photo under this license was kept: El Yunque waterfalls: La Mina, Juan Diego, La Coca.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 1 outdoor spot: El Yunque waterfalls: La Mina, Juan Diego, La Coca.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
+  }
+ },
+ "commons_photos_by3": {
+  "id": "commons_photos_by3",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY 3.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY 3.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 2 photos under this license were kept: Cueva Ventana (Window Cave); El Mangó Waterfall.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 2 outdoor spots: Cueva Ventana (Window Cave); El Mangó Waterfall.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
+  }
+ },
+ "commons_photos_bysa3": {
+  "id": "commons_photos_bysa3",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY-SA 3.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY-SA 3.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 1 photo under this license was kept: Playa Colorá.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 1 outdoor spot: Playa Colorá.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
   }
  }
 }

@@ -100,7 +100,8 @@ class PublishedFile(unittest.TestCase):
         for key, p in shown.items():
             r = reg[key]
             self.assertIn(r["licence"], O.PHOTO_LICENCES, key)
-            self.assertTrue(r["names"] and r["shows"] and r["seen"] and r["by"], key)   # the file's own words, what the reviewer saw, the day, the credit
+            self.assertTrue(r["names"] and r["shows"] and r["seen"] and r["by"] and r["title"], key)
+            self.assertEqual(p["photo_title"], r["title"], key)   # the 2.0 and 3.0 licenses ask for the title of the work   # the file's own words, what the reviewer saw, the day, the credit
             self.assertTrue(p["photo_page"].startswith("https://commons.wikimedia.org/wiki/File:"), key)
             self.assertTrue(p["photo"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")), key)
             self.assertEqual((p["photo_by"], p["photo_lic"]), (r["by"], r["licence"]), key)
@@ -110,12 +111,12 @@ class PublishedFile(unittest.TestCase):
     def test_a_photo_of_no_place_or_of_another_license_stops_the_build(self):
         import outdoor_spots as O
         import tempfile
-        ok = {"page": "https://commons.wikimedia.org/wiki/File:X.jpg", "thumb": "https://upload.wikimedia.org/x/500px-X.jpg", "w": 500, "h": 300, "by": "A", "licence": "CC BY-SA 4.0", "names": "X", "seen": "2026-12-31"}
+        ok = {"page": "https://commons.wikimedia.org/wiki/File:X.jpg", "thumb": "https://upload.wikimedia.org/x/500px-X.jpg", "w": 500, "h": 300, "by": "A", "title": "X", "licence": "CC BY-SA 4.0", "names": "X", "seen": "2026-12-31"}
         keep = O.PHOTOS
         try:
             with tempfile.TemporaryDirectory() as d:
                 O.PHOTOS = Path(d) / "photos.json"
-                for bad in ({"spot:9": ok}, {"spot:1": {**ok, "licence": "CC BY-NC 2.0"}}, {"spot:1": {**ok, "thumb": "https://example.org/x.jpg"}}, {"spot:1": {**ok, "by": ""}}, {"spot:1": {**ok, "names": ""}}):
+                for bad in ({"spot:9": ok}, {"spot:1": {**ok, "licence": "CC BY-NC 2.0"}}, {"spot:1": {**ok, "thumb": "https://example.org/x.jpg"}}, {"spot:1": {**ok, "by": ""}}, {"spot:1": {**ok, "names": ""}}, {"spot:1": {**ok, "title": ""}}):
                     O.PHOTOS.write_text(json.dumps({"photos": bad}), encoding="utf-8")
                     with self.assertRaises(SystemExit):
                         O.photos("spot:", {"1"})
@@ -127,6 +128,7 @@ class PublishedFile(unittest.TestCase):
     def test_the_popup_credits_the_photo(self):
         js = (ROOT / "site" / "js" / "core" / "facilities.js").read_text(encoding="utf-8")
         self.assertIn("p.photo_by", js)
+        self.assertIn("p.photo_title", js)
         self.assertIn("p.photo_lic_url", js)
         self.assertIn("It shows the place on another day, not how it is today.", js)
 

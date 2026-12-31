@@ -88,19 +88,21 @@ A line does not show that a trail is open, maintained, legal to enter or safe. E
 
 ## Photos (added 2026-12-31)
 
-7 spots and 3 Forest Service trails show a photo in their pop-up. The list is `outdoor_src/photos.json`, kept by hand. A photo is in it only when all three hold:
+11 spots and 3 Forest Service trails show a photo in their pop-up. The list is `outdoor_src/photos.json`, kept by hand. A photo is in it only when all three hold:
 
-1. It is a file of Wikimedia Commons under CC BY 4.0, CC BY-SA 4.0 or CC0, or in the public domain. These are the licenses the register of licenses holds (`dictionary_src/licences.json`).
-2. The file's own title or description names the place. The register keeps those words (`names`).
+1. It is a file of Wikimedia Commons under CC BY 4.0, CC BY-SA 4.0, CC BY 2.0, CC BY 3.0, CC BY-SA 3.0 or CC0, or in the public domain. Each of these has a record in the register of licenses (`dictionary_src/licences.json`), and each license in use has a source of its own (`commons_photos`, `commons_photos_by2`, `commons_photos_by3`, `commons_photos_bysa3`).
+2. The file's own title, description or category names the place. The register keeps those words (`names`).
 3. A reviewer looked at the picture and it shows what its description says (`shows`, `seen`).
 
 A photo is never attached because it was taken close by. The search of 2026-12-31 looked on Wikimedia Commons by coordinates (within 800 meters of each pin) and by name, and the candidates were looked at one by one. Examples of what the review turned away: a photo of "Playa Escondida" in Manatí offered for the Playa Escondida of Fajardo; photos of plants, birds and road signs taken near a pin; a photo titled "La Mina Falls" whose picture does not match that waterfall; a photo whose stated license looked doubtful; and two photos of La Coca Falls in which the visitors can be recognized.
 
-Left out by rule, not by the review: photos under CC BY or CC BY-SA 2.0 and 3.0 (the register of licenses has no record of those versions), which would add at least Cueva Ventana, Playa Colorá and El Mangó.
+The older versions (2.0 and 3.0) were admitted on 2026-12-31 at the project lead's request, after their texts were read. They ask for the title of the work with the credit, so the pop-up gives the title of every photo. Four photos came in this way: Playa Colorá, Cueva Ventana, El Mangó and La Coca Falls (shown with the listing "El Yunque waterfalls", which names it). No photo under CC BY-SA 2.0 is in use, so that license has no record.
+
+Photos kept on Flickr and other sites were not searched: Openverse, the search service that covers them, allows 10 searches a day without a key.
 
 **Google Maps photos are not copied.** Google's terms for Google Maps (last modified January 27, 2026, https://maps.google.com/help/terms_maps/) say a user may not "copy the content", "mass download or create bulk feeds of the content", or use Google Maps "to create or augment any other mapping-related dataset". The pop-up of a spot has a link that opens the point on Google Maps instead, and says that those photos are other people's and are not checked by the Observatory.
 
-The pop-up names the photographer and the license under each photo and links both the license and the photo's page. The picture loads from Wikimedia's servers when the pop-up opens; the Observatory keeps no copy. `outdoor_spots.py` and `outdoor_trails.py` stop when the list names a place that is not in the file, a license outside the four above, a file that is not on Wikimedia Commons, or a photo without its credit.
+The pop-up gives the title and the photographer of each photo, names its license and links both the license and the photo's page. A spot or trail with a photo says "(with photo)" in the label that shows on hover. The picture loads from Wikimedia's servers when the pop-up opens; the Observatory keeps no copy. `outdoor_spots.py` and `outdoor_trails.py` stop when the list names a place that is not in the file, a license outside the list above, a file that is not on Wikimedia Commons, or a photo without its credit.
 
 ## What would be better
 

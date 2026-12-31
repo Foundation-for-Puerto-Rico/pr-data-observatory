@@ -883,7 +883,7 @@
     if (!p.photo) return '';
     const lic = p.photo_lic_url ? `<a href="${esc(p.photo_lic_url)}" target="_blank" rel="noopener license" translate="no">${esc(p.photo_lic)}</a>` : esc(T('public domain'));
     return `<a href="${esc(p.photo_page)}" target="_blank" rel="noopener"><img class="pop-photo" src="${esc(p.photo)}" alt="${esc(T('Photo of {name}', { name: p.name }))}" loading="lazy" referrerpolicy="no-referrer" width="${+p.photo_w || 500}" height="${+p.photo_h || 333}" style="display:block;max-width:100%;height:auto;border-radius:4px;margin:4px 0"></a>`
-      + `<div class="meta">${esc(T('Photo:'))} <span translate="no">${esc(p.photo_by)}</span>, ${lic}, <a href="${esc(p.photo_page)}" target="_blank" rel="noopener" translate="no">Wikimedia Commons</a>. ${esc(T('It shows the place on another day, not how it is today.'))}</div>`;
+      + `<div class="meta">${esc(T('Photo:'))} <span translate="no">“${esc(p.photo_title)}”, ${esc(p.photo_by)}</span>, ${lic}, <a href="${esc(p.photo_page)}" target="_blank" rel="noopener" translate="no">Wikimedia Commons</a>. ${esc(T('It shows the place on another day, not how it is today.'))}</div>`;
   }
   const TRAIL_CLASS = { 1: TK('class 1, minimally developed'), 2: TK('class 2, moderately developed'), 3: TK('class 3, developed'), 4: TK('class 4, highly developed'), 5: TK('class 5, fully developed') };
   function trailPopup(p, d) {
@@ -1004,8 +1004,7 @@
     if (k === 'closedschools') return `${p.name} · ${T('last open {y}', { y: schoolYear(p.last) })}`;
     if (k === 'dams') return `${p.name} · ${T(LAYERS.dams.sized.labels[p.c] || LAYERS.dams.sized.labels.N)}`;
     if (k === 'beachwater') return p.name;
-    if (k === 'outdoor') return p.name;
-    if (k === 'trails') return p.name;
+    if (k === 'outdoor' || k === 'trails') return p.photo ? T('{name} (with photo)', { name: p.name }) : p.name;
     if (k === 'tides') return p.name;
     if (k === 'air') return `${p.municipio} · ${T(LAYERS.air.sized.labels[p.c] || LAYERS.air.sized.labels.other)}`;
     if (k === 'towers') return `${T(LAYERS.towers.sized.labels[p.type] || LAYERS.towers.sized.labels.other)}${p.h != null ? ' · ' + T('{h} m', { h: num(p.h, 1) }) : ''}`;

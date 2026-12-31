@@ -61,6 +61,7 @@ LEVELS = {"easy", "moderate", "challenging", "unrated"}   # unrated: the site sh
 GNIS_NATURAL = {"Falls", "Summit", "Spring", "Lake", "Cliff", "Beach", "Cape", "Island", "Arch", "Pillar", "Rapids"}   # classes one point can stand for; a valley or a stream cannot
 PHOTOS = ROOT / "outdoor_src" / "photos.json"   # the photos a person matched to a place, one by one (docs/outdoor-spots.md)
 PHOTO_LICENCES = {"CC BY 4.0": "https://creativecommons.org/licenses/by/4.0", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0",
+                  "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0", "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0",
                   "CC0": "https://creativecommons.org/publicdomain/zero/1.0/", "Public domain": None}   # the licenses of the register of licenses, and no conditions
 PHOTO_NONE = {}   # a place with no matched photo has no photo fields at all
 WARNING = "Rivers rise fast after rain. Stay out of the water when it turns brown or starts rising, even if the sky above you is clear."   # hikepr.com's words
@@ -156,9 +157,9 @@ def photos(prefix, ids):
             raise SystemExit(f"outdoor photos: {key} has a license the register does not hold, {r['licence']!r}")
         if not r["page"].startswith("https://commons.wikimedia.org/wiki/File:") or not r["thumb"].startswith(("https://upload.wikimedia.org/", "https://thumb.wikimedia.org/")) or "?" in r["thumb"]:
             raise SystemExit(f"outdoor photos: {key} is not a file of Wikimedia Commons")
-        if not (r.get("by") and r.get("names") and r.get("seen")):
-            raise SystemExit(f"outdoor photos: {key} lacks its credit, the name its own text gives, or the day a person looked at it")
-        out[i] = {"photo": r["thumb"], "photo_page": r["page"], "photo_by": r["by"], "photo_lic": r["licence"], "photo_lic_url": PHOTO_LICENCES[r["licence"]], "photo_w": r["w"], "photo_h": r["h"]}
+        if not (r.get("by") and r.get("title") and r.get("names") and r.get("seen")):
+            raise SystemExit(f"outdoor photos: {key} lacks its credit, its title, the name its own text gives, or the day a person looked at it")
+        out[i] = {"photo": r["thumb"], "photo_page": r["page"], "photo_title": r["title"], "photo_by": r["by"], "photo_lic": r["licence"], "photo_lic_url": PHOTO_LICENCES[r["licence"]], "photo_w": r["w"], "photo_h": r["h"]}
     return out
 
 
