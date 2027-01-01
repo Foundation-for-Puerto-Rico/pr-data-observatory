@@ -7,6 +7,7 @@ leaves inside the window and arrives after it leaves; the footpaths join stops o
 A small made-up network checks the cut of the window and the rule of current feeds without the published files.
 """
 import json
+import math
 import shutil
 import sys
 import tempfile
@@ -59,6 +60,24 @@ class Published(unittest.TestCase):
             self.assertNotIn((i, j), seen)
             seen.add((i, j))
             self.assertLessEqual(s, round(reach15.FOOT_M * reach15.DETOUR / reach15.WALK_MS))
+
+    def test_footpaths_follow_the_documented_rule(self):
+        """Every pair of stops within 250 m, once, at 1.25 times the straight line and 4.8 km/h: written out here, so a changed constant or unit fails."""
+        kx, ky = math.cos(math.radians(18.35)) * 111320, 110574
+        stops = [(x * kx, y * ky) for x, y in self.old["stops"]]
+        want = {(i, j): d for i in range(len(stops)) for j in range(i + 1, len(stops))
+                if (d := math.dist(stops[i], stops[j])) <= 251}
+        got = {(i, j): s for i, j, s in self.old["footpaths"]}
+        self.assertEqual({k for k, d in want.items() if d < 249} - set(got), set(), "pairs of near stops with no footpath")
+        self.assertEqual(set(got) - set(want), set(), "footpaths longer than 250 m")
+        for k, s in got.items():
+            self.assertAlmostEqual(s, want[k] * 1.25 * 3.6 / 4.8, delta=2)
+
+    def test_buses_and_trains_are_in_the_window(self):
+        """The page says that ATI's timetable has buses and Tren Urbano. If the feed loses one, correct the page (make_page.py) and this test."""
+        trips = json.loads((DATA / "trips.json").read_text(encoding="utf-8"))["trips"]
+        modes = {t["m"] for t in trips if t["o"] == "ati" and any(17 * 3600 <= s <= 17 * 3600 + 900 for s in t["t"][:-1])}
+        self.assertLessEqual({"bus", "rail"}, modes)
 
     def test_metro_area(self):
         a = self.old["area"]

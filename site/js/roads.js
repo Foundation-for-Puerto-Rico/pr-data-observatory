@@ -109,14 +109,14 @@ const Roads = (() => {
       return best;
     }
 
-    /** The nearest point on a road within maxM meters of the given position, or null. */
-    snap(lng, lat, maxM = 300) {
+    /** The nearest point on a road within maxM meters of the given position, or null. ok(class): which road classes count (every one when it is left out). */
+    snap(lng, lat, maxM = 300, ok = null) {
       if (!this.grid) this._buildGrid();
       const cx = Math.floor((lng + 70) / CELL), cy = Math.floor((lat - 17) / CELL), r = maxM <= 220 ? 1 : maxM <= 450 ? 2 : maxM <= 900 ? 4 : 8;
       const seen = new Set(); let best = null;
       for (let dx = -r; dx <= r; dx++) for (let dy = -r; dy <= r; dy++) {
         const a = this.grid.get((cx + dx) * 2048 + cy + dy); if (!a) continue;
-        for (const e of a) { if (seen.has(e)) continue; seen.add(e); const p = this._project(lng, lat, e); if (!best || p.dist < best.dist) best = p; }
+        for (const e of a) { if (seen.has(e)) continue; seen.add(e); if (ok && !ok(this.cls[e])) continue; const p = this._project(lng, lat, e); if (!best || p.dist < best.dist) best = p; }
       }
       return best && best.dist <= maxM ? best : null;
     }

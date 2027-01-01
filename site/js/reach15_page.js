@@ -26,6 +26,21 @@
     return T('free-flow speed, in theory');
   }
 
+  /** The sentences about the timetables in use, written from the data (reach15.json changes at night; text written by hand would go stale).
+      leftOut: the stops with no street near them, which the engine does not use. */
+  function transitText(TT, leftOut) {
+    const of = (f) => TT.systems.filter(f).map((s) => s[0]), list = (a) => (root.I18N && I18N.list ? I18N.list(a) : a.join(', '));
+    const ati = (TT.operators.find((o) => o[0] === 'ati') || [0, 0, 0])[2];
+    const runs = of((s) => s[1] === 'current' && s[2] > 0), idle = of((s) => s[1] === 'current' && !s[2]), ended = of((s) => s[1] === 'ended'), none = of((s) => s[1] === 'none');
+    const out = [Tn(ati, 'With the timetables current on {d}, ATI has {n} trip that leaves between 5:00 and 5:15 p.m.', 'With the timetables current on {d}, ATI has {n} trips that leave between 5:00 and 5:15 p.m.', { n: fmt(ati, 0), d: day(TT.as_of) })];
+    if (runs.length) out.push(Tn(runs.length, 'The municipal system of {m} also has trips at that time.', 'The municipal systems of {m} also have trips at that time.', { m: list(runs) }));
+    if (idle.length) out.push(Tn(idle.length, 'The timetable of {m} is current but adds no trip at that time (it gives times only at a few stops, or its service ends by 5:00).', 'The timetables of {m} are current but add no trip at that time (they give times only at a few stops, or their service ends by 5:00).', { m: list(idle) }));
+    if (ended.length) out.push(Tn(ended.length, 'The timetable of {m} has ended, so its buses are left out.', 'The timetables of {m} have ended, so their buses are left out.', { m: list(ended) }));
+    if (none.length) out.push(Tn(none.length, '{m} reports a bus system to the National Transit Database but publishes no timetable.', '{m} report a bus system to the National Transit Database but publish no timetable.', { m: list(none) }));
+    if (leftOut) out.push(Tn(leftOut, '{n} stop has no street within 300 m and is left out.', '{n} stops have no street within 300 m and are left out.', { n: fmt(leftOut, 0) }));
+    return out;
+  }
+
   // ── The page ──
   if (doc && $('#rcMap')) start();
 
@@ -80,7 +95,7 @@
       S.rush = +$('#rcRush').value; $('#rcRushOut').textContent = fmt(S.rush, 2);
       if (!root.Reach.inArea(TT.area, S.at[0], S.at[1])) { warn(T('That point is outside the San Juan metro area of this page. Select a point inside the outline.')); return; }
       const t0 = performance.now(), r = root.Reach.reachAll(R, S.at[0], S.at[1], MINUTES, { rush: S.rush }, TT, SN);
-      if (!r) { warn(T('There is no street within 300 m of that point. Select another.')); return; }
+      if (!r) { warn(T('There is no street within 300 m of that point, apart from expressways. Select another.')); return; }
       writeHash(S);
       status.className = 'pm-small';
       status.textContent = T('Point {lat}, {lng} · {m} m from the nearest street · computed in {ms} ms', { lat: S.at[1].toFixed(4), lng: S.at[0].toFixed(4), m: Math.round(r.snapM), ms: Math.round(performance.now() - t0) });
@@ -105,6 +120,7 @@
       R = new Roads(buf); TT = tt; SN = root.Reach.stopNodes(R, TT);
       L.geoJSON({ type: 'MultiPolygon', coordinates: TT.area.outline }, { interactive: false, style: { color: '#1d2433', weight: 1.5, dashArray: '4 4', fill: false } }).addTo(map);
       $('#rcWindow').textContent = T('Timetable of a typical weekday, 5:00 to 5:15 p.m., from the feeds current on {d}: {n} trips.', { d: day(TT.as_of), n: fmt(TT.trips, 0) });
+      $('#rcSystems').textContent = transitText(TT, SN.filter((s) => !s).length).join(' '); $('#rcSystems').hidden = false;
       map.on('click', (e) => { S.at = [e.latlng.lng, e.latlng.lat]; pin.setLatLng(e.latlng); status.className = 'pm-small'; status.textContent = T('Computing…'); root.setTimeout(() => run(true), 10); });
       $('#rcRush').addEventListener('change', () => run(false));
       $('#rcRush').addEventListener('input', () => { $('#rcRushOut').textContent = fmt(+$('#rcRush').value, 2); });
@@ -137,5 +153,6 @@
     if ((root.location.hash || '').slice(1) !== h) root.history.replaceState(null, '', '#' + h);
   }
 
-  root.Reach15Page = { note };
+  root.Reach15Page = { note, transitText };
+  if (typeof module !== 'undefined') module.exports = root.Reach15Page;
 })(typeof window !== 'undefined' ? window : globalThis);

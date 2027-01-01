@@ -24,6 +24,7 @@ COUNTS = {   # file -> how many records it holds
     "trips_sa.json": lambda d: len(d["trips"]),
     "trips_su.json": lambda d: len(d["trips"]),
     "operators.json": lambda d: len(d["operators"]),
+    "reach15.json": lambda d: len(d["connections"]),
     "transport.json": len,
     "population_blocks.json": len,
 }
