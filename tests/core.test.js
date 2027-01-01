@@ -711,7 +711,7 @@ test("exposure: the counts are the file’s, the island is their sum and a share
   assert.strictEqual(count.values[i], m.vars.flood_sfha.pop[m.geo.ids.indexOf('72127')]);
   assert.ok(Math.abs(share.values[i] - count.values[i] / m.total.pop[m.geo.ids.indexOf('72127')] * 100) < 1e-9);
   assert.ok(Math.abs(share.values[X.geo.pr] - 9.626327728939) < 1e-9, 'the island share');
-  assert.deepStrictEqual([share.year, share.exact], [2026, true]);
+  assert.deepStrictEqual([share.year, share.exact], [+m.as_of.slice(0, 4), true], 'the year of the snapshot is the year of its as_of (the nightly transit refresh moves it on 1 January)');
   for (const k of Object.keys(m.vars)) {   // a count is never more than its total
     for (const meas of ['pop', 'hu']) { const v = X.values(`exp_${k}_${meas}`, { norm: 'shareArea' }).values; assert.ok(v.every(x => x == null || (x >= 0 && x <= 100)), `${k} ${meas}`); }
   }
@@ -730,7 +730,7 @@ test('exposure: the finer levels answer through the contract', () => {
     const s = X.series({ ...L, norm: 'value' }, null, level);
     assert.strictEqual(s.ids.length, n); assert.strictEqual(s.values.length, n);
     assert.strictEqual(s.values.reduce((a, b) => a + b, 0), 25302, `${level} counts add up to the island`);
-    assert.deepStrictEqual([s.meta.level, s.meta.period, s.meta.timeType, s.meta.island], [level, 2026, 'snapshot', 25302]);
+    assert.deepStrictEqual([s.meta.level, s.meta.period, s.meta.timeType, s.meta.island], [level, +m.as_of.slice(0, 4), 'snapshot', 25302]);
     const sh = X.series({ ...L, norm: 'shareArea' }, null, level);
     assert.strictEqual(sh.meta.unit, '%');
     assert.ok(Math.abs(sh.meta.island - 25302 / 3285874 * 100) < 1e-9);

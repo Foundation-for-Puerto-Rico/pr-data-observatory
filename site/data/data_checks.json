@@ -1,6 +1,6 @@
 {
  "about": "Written by node tests/data_checks.js (decision 122; docs/data-management.md, \"Data checks\", \"Facts from the source\" and \"Monthly spot check\"). The consistency rules, the number of series checked and every flag the rules raise, with the reason a person recorded in dictionary_src/audit_exceptions.json; and the facts from the source (dictionary_src/facts.json, tests/facts.js): how many agree, and how many series of each topic have facts (the list of facts is data_facts.json); the latest month of the spot check (dictionary_src/spot_checks, tests/spot_check.js); and the public list of corrections (dictionary_src/corrections.json). \"changed\" is the date the results last changed. A flag without a reason stops a change until it is fixed or explained; a fact that disagrees stops a change and the publishing of the site.",
- "changed": "2026-12-29",
+ "changed": "2027-01-01",
  "series": 770,
  "places": 79,
  "rules": [
@@ -74,8 +74,8 @@
     "en": "Every year is from 1800 to the year of the build.",
     "es": "Cada año está entre 1800 y el año de la compilación."
    },
-   "datasets": 3,
-   "explained": 3,
+   "datasets": 0,
+   "explained": 0,
    "to_fix": 0,
    "new": 0
   },
@@ -661,72 +661,6 @@
     "es": "La definición del conjunto de datos (100 significa que no bajó)."
    },
    "date": "2026-12-05"
-  },
-  {
-   "rule": "years",
-   "key": "ptax_personal_rate",
-   "label": {
-    "en": "Property tax rate on personal property (what the business pays)",
-    "es": "Tipo contributivo sobre la propiedad mueble (lo que paga el negocio)"
-   },
-   "doc": "economy.ptax_personal_rate",
-   "periods": [
-    "2027"
-   ],
-   "status": "explained",
-   "reason": {
-    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
-    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
-   },
-   "checked": {
-    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
-    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
-   },
-   "date": "2026-12-09"
-  },
-  {
-   "rule": "years",
-   "key": "ptax_real_cae",
-   "label": {
-    "en": "Special additional property tax for municipal debt (CAE), real property",
-    "es": "Contribución Adicional Especial (CAE) para la deuda municipal, propiedad inmueble"
-   },
-   "doc": "economy.ptax_real_cae",
-   "periods": [
-    "2027"
-   ],
-   "status": "explained",
-   "reason": {
-    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
-    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
-   },
-   "checked": {
-    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
-    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
-   },
-   "date": "2026-12-09"
-  },
-  {
-   "rule": "years",
-   "key": "ptax_real_rate",
-   "label": {
-    "en": "Property tax rate on real property (what the owner pays)",
-    "es": "Tipo contributivo sobre la propiedad inmueble (lo que paga el dueño)"
-   },
-   "doc": "economy.ptax_real_rate",
-   "periods": [
-    "2027"
-   ],
-   "status": "explained",
-   "reason": {
-    "en": "2027 is municipal fiscal year 2026-27, which began in July 2026. The CRIM certifies the rates before the fiscal year starts, so the year is already in force.",
-    "es": "2027 es el año fiscal municipal 2026-27, que comenzó en julio de 2026. El CRIM certifica los tipos antes de que empiece el año fiscal, así que el año ya está en vigor."
-   },
-   "checked": {
-    "en": "CRIM documents page: 'Tipos Contributivos 2026-2027' is posted (download/365.pdf).",
-    "es": "Página de documentos del CRIM: 'Tipos Contributivos 2026-2027' está publicado (download/365.pdf)."
-   },
-   "date": "2026-12-09"
   },
   {
    "rule": "island_value",
