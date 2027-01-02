@@ -260,6 +260,45 @@
     "en": "Credit DTRH as the credit line does. The terms of use of DTRH's site also apply to whoever reuses the figures that come from it.",
     "es": "Dé crédito al DTRH como lo hace el crédito. Los términos de uso del sitio del DTRH también aplican a quien reutilice las cifras que vienen de él."
    }
+  },
+  "cc-by-2.0": {
+   "name": "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+   "url": "https://creativecommons.org/licenses/by/2.0/legalcode",
+   "read": "2026-12-31",
+   "asks": {
+    "en": "Give the author's name, the title of the work and the address the licensor gives for it, keep the copyright notices, and include the license's address with every copy. Add no terms or technical locks that limit what the license allows, and remove the credit if the licensor asks.",
+    "es": "Dar el nombre del autor, el título de la obra y la dirección que el licenciante indica para ella, mantener los avisos de derechos de autor e incluir la dirección de la licencia con cada copia. No agregar términos ni candados técnicos que limiten lo que la licencia permite, y quitar el crédito si el licenciante lo pide."
+   },
+   "reuse": {
+    "en": "To copy or share this photo, name its author and its title, link its page and name the license with its address.",
+    "es": "Para copiar o compartir esta foto, nombre a su autor y su título, enlace su página y nombre la licencia con su dirección."
+   }
+  },
+  "cc-by-3.0": {
+   "name": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+   "url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "read": "2026-12-31",
+   "asks": {
+    "en": "Give the author's name, the title of the work and the address the licensor gives for it, keep the copyright notices, and include the license's address with every copy. Add no terms or technical locks that limit what the license allows, and remove the credit if the licensor asks. The credit must not suggest that the author endorses the use.",
+    "es": "Dar el nombre del autor, el título de la obra y la dirección que el licenciante indica para ella, mantener los avisos de derechos de autor e incluir la dirección de la licencia con cada copia. No agregar términos ni candados técnicos que limiten lo que la licencia permite, y quitar el crédito si el licenciante lo pide. El crédito no debe sugerir que el autor respalda el uso."
+   },
+   "reuse": {
+    "en": "To copy or share this photo, name its author and its title, link its page and name the license with its address.",
+    "es": "Para copiar o compartir esta foto, nombre a su autor y su título, enlace su página y nombre la licencia con su dirección."
+   }
+  },
+  "cc-by-sa-3.0": {
+   "name": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+   "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+   "read": "2026-12-31",
+   "asks": {
+    "en": "Give the author's name, the title of the work and the address the licensor gives for it, keep the copyright notices, and include the license's address with every copy. Add no terms or technical locks that limit what the license allows, and remove the credit if the licensor asks. The credit must not suggest that the author endorses the use. A work adapted from the original may be shared only under this license, a later version of it, or a Creative Commons license with the same elements.",
+    "es": "Dar el nombre del autor, el título de la obra y la dirección que el licenciante indica para ella, mantener los avisos de derechos de autor e incluir la dirección de la licencia con cada copia. No agregar términos ni candados técnicos que limiten lo que la licencia permite, y quitar el crédito si el licenciante lo pide. El crédito no debe sugerir que el autor respalda el uso. Una obra adaptada del original solo puede compartirse bajo esta licencia, una versión posterior de ella o una licencia Creative Commons con los mismos elementos."
+   },
+   "reuse": {
+    "en": "To copy or share this photo, name its author and its title, link its page and name the license with its address. To share something adapted from it, use the same license or a later version.",
+    "es": "Para copiar o compartir esta foto, nombre a su autor y su título, enlace su página y nombre la licencia con su dirección. Para compartir algo adaptado de ella, use la misma licencia o una versión posterior."
+   }
   }
  },
  "sources": {
@@ -443,6 +482,42 @@
    "met": {
     "en": "The credit line names the Office and its workbook. Where the figures are shown, the page says that each municipio certified its own figures.",
     "es": "El crédito nombra a la Oficina y su libro de Excel. Donde se muestran las cifras, la página indica que cada municipio certificó sus propias cifras."
+   }
+  },
+  "commons_photos": {
+   "licence": "cc-by-sa-4.0",
+   "also": {
+    "en": "Each photo has its own license: most are CC BY-SA 4.0, some are CC BY 4.0, which asks the same without the share-alike condition, and one is in the public domain. Wikimedia Commons asks reusers to credit the author, name the license and link to it.",
+    "es": "Cada foto tiene su propia licencia: la mayoría son CC BY-SA 4.0, algunas son CC BY 4.0, que pide lo mismo sin la condición de compartir igual, y una está en el dominio público. Wikimedia Commons pide a quien reutiliza dar crédito al autor, nombrar la licencia y enlazarla."
+   },
+   "met": {
+    "en": "The pop-up gives the photo's title and author and names the license under each photo, links the license and links the photo's page on Wikimedia Commons. The photo is shown unchanged, in the 500 pixel copy that Wikimedia serves. outdoor_src/photos.json keeps the same credit for each photo.",
+    "es": "La ventana da el título y el autor de la foto y nombra la licencia debajo de cada foto, enlaza la licencia y enlaza la página de la foto en Wikimedia Commons. La foto se muestra sin cambios, en la copia de 500 píxeles que sirve Wikimedia. outdoor_src/photos.json guarda el mismo crédito de cada foto."
+   },
+   "open": {
+    "en": "The files outdoor_spots.geojson and outdoor_trails.geojson hold only the address, the title, the credit and the license of each photo, not the picture.",
+    "es": "Los archivos outdoor_spots.geojson y outdoor_trails.geojson guardan solo la dirección, el título, el crédito y la licencia de cada foto, no la imagen."
+   }
+  },
+  "commons_photos_by2": {
+   "licence": "cc-by-2.0",
+   "met": {
+    "en": "The pop-up gives the photo's title and author, names the license with a link to it, and links the photo's page on Wikimedia Commons. The photo is shown unchanged, in the 500 pixel copy that Wikimedia serves.",
+    "es": "La ventana da el título y el autor de la foto, nombra la licencia con un enlace a ella y enlaza la página de la foto en Wikimedia Commons. La foto se muestra sin cambios, en la copia de 500 píxeles que sirve Wikimedia."
+   }
+  },
+  "commons_photos_by3": {
+   "licence": "cc-by-3.0",
+   "met": {
+    "en": "The pop-up gives the photo's title and author, names the license with a link to it, and links the photo's page on Wikimedia Commons. The photo is shown unchanged, in the 500 pixel copy that Wikimedia serves.",
+    "es": "La ventana da el título y el autor de la foto, nombra la licencia con un enlace a ella y enlaza la página de la foto en Wikimedia Commons. La foto se muestra sin cambios, en la copia de 500 píxeles que sirve Wikimedia."
+   }
+  },
+  "commons_photos_bysa3": {
+   "licence": "cc-by-sa-3.0",
+   "met": {
+    "en": "The pop-up gives the photo's title and author, names the license with a link to it, and links the photo's page on Wikimedia Commons. The photo is shown unchanged, in the 500 pixel copy that Wikimedia serves.",
+    "es": "La ventana da el título y el autor de la foto, nombra la licencia con un enlace a ella y enlaza la página de la foto en Wikimedia Commons. La foto se muestra sin cambios, en la copia de 500 píxeles que sirve Wikimedia."
    }
   }
  },
@@ -1122,6 +1197,13 @@
     "says": {
      "en": "The plan states no license or terms of reuse. It is a public plan published by a public body of Puerto Rico.",
      "es": "El plan no indica una licencia ni términos de reutilización. Es un plan público que publica un organismo público de Puerto Rico."
+    }
+   },
+   "hikepr": {
+    "kind": "private",
+    "says": {
+     "en": "The site states no license, no terms of use and no copyright notice, and names nobody who runs it. Its footer says: 'Spot details come from local hiking groups and public maps. Places on private land are left off.'",
+     "es": "El sitio no indica licencia, términos de uso ni aviso de derechos de autor, y no nombra a quien lo opera. Su pie de página dice que los detalles de los lugares provienen de grupos locales de senderismo y de mapas públicos, y que deja fuera los lugares en terreno privado."
     }
    }
   }

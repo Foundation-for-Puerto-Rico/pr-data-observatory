@@ -1,0 +1,151 @@
+[
+ {
+  "id": "environment.outdoor_spots",
+  "name": "Outdoor spots: waterfalls, river pools and trails listed by a website (map layer)",
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "points (longitude and latitude, WGS 84)",
+  "added": "2026-12-31",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Outdoor spots",
+  "plain": "A map layer of the waterfalls, river pools, caves and trails that the website hikepr.com lists, with what the Observatory's own layers say about each point. It is a private website's list and a draft that FPR has not reviewed: a pin does not show that a place is open or safe.",
+  "definition": "outdoor_spots.geojson: one point per spot of hikepr.com's list. From the site: name, area, level (unrated when the site calls the spot not yet scouted), tags and water_pin. Added by the observatory: kind, municipio, the protected area and the FEMA special flood hazard zone that hold the point, the nearest USGS river gauge, and the nearest OpenStreetMap feature within 300 m and federal place name within 500 m. Every field is listed in docs/outdoor-spots.md. lon and lat repeat the point. trail, trail_src (1 Forest Service, 2 OpenStreetMap), trail_km and trail_m name the nearest line of outdoor_trails.geojson within 300 meters of the pin. photo, photo_page, photo_title, photo_by, photo_lic, photo_lic_url, photo_w and photo_h are there only for a spot with a matched photo of Wikimedia Commons: the address of Wikimedia's 500 pixel copy, the photo's page, its title, its author and its license.",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2026,
+   "last": 2026,
+   "frequency": "Read once, on December 31, 2026. No rebuild is scheduled until FPR decides on the use of the source."
+  },
+  "method": "outdoor_spots.py keeps every spot as the site gives it, places it in the municipio whose 2020 Census outline holds it, and looks it up in the observatory's protected areas, flood zones and river gauges, in OpenStreetMap and in the USGS Geographic Names Information System. Nobody visited a spot or checked a pin on the ground.",
+  "sources": [
+   "hikepr",
+   "osm",
+   "usgs_gnis",
+   "census_tiger",
+   "padus",
+   "drna_anp",
+   "fema_nfhl",
+   "usgs_water",
+   "commons_photos",
+   "usfs_trails",
+   "commons_photos_by2",
+   "commons_photos_by3",
+   "commons_photos_bysa3"
+  ],
+  "source_detail": "hikepr.com, https://hikepr.com/spots.js?v=4, read 2026-12-31. OpenStreetMap through the Overpass API, data of 2026-12-31. USGS GNIS, Domestic Names file for Puerto Rico, read 2026-12-31.",
+  "how_to_read": "101 spots in 48 municipios: 33 waterfalls, 35 river pools or swimming holes, 10 caves, 8 on the coast, 2 petroglyph sites and 13 trails, peaks and others. The site rates 28 easy, 27 moderate and 11 challenging, and calls 35 not yet scouted. 30 points are inside a protected area and 13 inside a FEMA special flood hazard area. OpenStreetMap has a feature within 300 m of 31 spots, and the federal list of place names within 500 m of 19. Click a point for its details. A trail of outdoor_trails.geojson runs within 300 meters of 30 spots. The Observatory shows a photo with 19 of the spots.",
+  "caveats": [
+   "A private website's list with no stated license, operator or named sources. FPR has not reviewed its use: the layer is a draft.",
+   "A pin does not show that a place is open, legal to enter or safe. The site says it leaves off places on private land; that was not checked.",
+   "Rivers rise fast after rain, and people drown in river pools. The gauge in the pop-up may be on another river.",
+   "A spot the site calls not yet scouted may not be where the pin is.",
+   "A cross-check match shows that another source has a feature close by, not that it is the same place; no match does not show that a spot is wrong.",
+   "A photo is shown only when its own description, title or category names the place and a reviewer looked at it; most places have none. A photo shows the place on another day, not how it is today."
+  ],
+  "see_also": [],
+  "where": {
+   "files": [
+    "outdoor_spots.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Environment",
+     "href": "index.html#l=outdoor"
+    }
+   ]
+  },
+  "ask": {
+   "en": [
+    "waterfalls",
+    "swimming holes",
+    "river pools",
+    "hiking spots",
+    "charcos",
+    "caves"
+   ],
+   "es": [
+    "cascadas",
+    "charcos",
+    "pozas",
+    "veredas",
+    "cuevas",
+    "senderismo"
+   ]
+  }
+ },
+ {
+  "id": "environment.outdoor_trails",
+  "name": "Hiking trails: Forest Service and OpenStreetMap (map layer)",
+  "kind": "layer",
+  "value_type": "geometry",
+  "unit": "lines (longitude and latitude, WGS 84)",
+  "added": "2026-12-31",
+  "domain": "environment",
+  "domains": [
+   "environment",
+   "economy.visitor-economy"
+  ],
+  "group": "Outdoor spots",
+  "plain": "A map layer of hiking trails drawn as lines: the trails the USDA Forest Service manages in El Yunque, and the hiking routes and named footpaths that volunteers mapped in OpenStreetMap. A line does not show that a trail is open or safe.",
+  "definition": "outdoor_trails.geojson: one line per trail. s is the source: 1 the USDA Forest Service's National Forest System Trails, 2 OpenStreetMap. Every line has id, name, km, municipio and geoid. A Forest Service trail also has no (the agency's trail number), mi (the agency's length in miles; km is that figure converted), cls (the agency's trail class, 1 minimally developed to 5 fully developed), surface, grade (the typical grade) and, when OpenStreetMap maps the same trail, osm and osm_name. An OpenStreetMap line has kind (route: a relation tagged as a hiking or walking route; path: a way tagged highway=path that carries a name), km worked out from the line, and the tags surface, sac_scale, visibility, operator and access when a mapper set them. A Forest Service trail with a matched photo of Wikimedia Commons also has photo, photo_page, photo_title, photo_by, photo_lic, photo_lic_url, photo_w and photo_h.",
+  "geography": "Puerto Rico",
+  "coverage": {
+   "timeline": "snapshot",
+   "first": 2026,
+   "last": 2026,
+   "frequency": "Read once, on December 31, 2026. No rebuild is scheduled."
+  },
+  "method": "outdoor_trails.py asks the Forest Service's map service for the trail lines inside Puerto Rico's box and joins the pieces of one trail number, adding their miles. It asks OpenStreetMap, through the Overpass API, for the relations tagged route=hiking or route=foot and the ways tagged highway=path with a name. It leaves out anything tagged access=private or access=no, ways that carry the tags of the Census TIGER road import, paths named as a street, paths shorter than 100 meters, and named paths that a route already holds. An OpenStreetMap line with 80 percent of its points within 60 meters of a Forest Service trail is taken as the same trail and not drawn twice. Lines are simplified to about three meters. The municipio is the one whose 2020 Census outline holds the middle of the line. Nobody at the observatory walked a trail.",
+  "sources": [
+   "usfs_trails",
+   "osm",
+   "census_tiger",
+   "commons_photos"
+  ],
+  "source_detail": "USDA Forest Service, National Forest System Trails (EDW_TrailNFSPublish_01), read 2026-12-31. OpenStreetMap through the Overpass API, data of 2026-12-31.",
+  "how_to_read": "271 trails in 57 municipios. 15 are Forest Service trails in El Yunque, 17.5 miles (28.2 km) by the agency's figures; OpenStreetMap maps 7 of them as well. 256 come from OpenStreetMap alone: 58 hiking or walking routes and 198 named paths, 544.6 km as mapped. Many of the named paths are mountain bike trails. 30 of the 101 outdoor spots have one of these trails within 300 meters of their pin. The Observatory shows a photo with 3 of the Forest Service trails.",
+  "caveats": [
+   "A line does not show that a trail is open, maintained, legal to enter or safe. El Yunque closes trails after storms and landslides: check the forest's alerts before you go.",
+   "OpenStreetMap is made by volunteers and is incomplete. A place with no line may still have a trail, and a line may cross private land that no mapper marked as private.",
+   "The length of an OpenStreetMap line is worked out from the line as mapped, so a trail mapped in part reads shorter than it is. The Forest Service's length is the agency's own figure.",
+   "The OpenStreetMap lines include walking routes in towns (linear parks and waterfronts) and mountain bike trails, because mappers tag them the same way.",
+   "The Commonwealth forests' trails (DRNA) are in the layer only where a volunteer mapped them in OpenStreetMap: no official DRNA trail file is read.",
+   "A photo is shown only when its own description, title or category names the place and a reviewer looked at it; most places have none. A photo shows the place on another day, not how it is today."
+  ],
+  "see_also": [
+   "environment.outdoor_spots"
+  ],
+  "where": {
+   "files": [
+    "outdoor_trails.geojson:*"
+   ],
+   "view": [
+    {
+     "label": "Map, Layers tab: Environment",
+     "href": "index.html#l=trails"
+    }
+   ]
+  },
+  "ask": {
+   "en": [
+    "hiking trails",
+    "trails",
+    "el yunque trails",
+    "footpaths",
+    "mountain bike trails"
+   ],
+   "es": [
+    "veredas",
+    "senderos",
+    "veredas de el yunque",
+    "caminos",
+    "senderismo"
+   ]
+  }
+ }
+]

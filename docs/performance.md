@@ -451,3 +451,7 @@ describe them: 5.5 KB more on the dictionary page before it is ready . The data 
 **Close all flooded roads (2026-12-24).** The flood case adds the 23,477 closed roads to `road_closures.json` (168 to 269 KB compressed). The page reads it only when a visitor opens the road map, so no budget changes.
 
 **Data management page (2026-12-28).** `registry.json`, the page's first file, grows a little with each dataset. With the tree height file and the new crop tables it is 50.1 KB compressed, over its 50 KB budget, which is now 51 KB.
+
+**Outdoor spots (2026-12-31, draft).** The layer's entry, its dataset and its two sources (hikepr.com and USGS GNIS) bring the data dictionary page's data to 555.7 KB: its budget goes from 555 to 560 KB. The catalog index reaches 64.2 KB compressed: its budget goes from 64 to 66 KB (`tests/test_catalog.py`). The layer's own file, `outdoor_spots.geojson` (58 KB), loads only when the layer is switched on.
+
+**Hiking trails and photos (2026-12-31, draft).** The trails entry and its sources (USDA Forest Service trails and the Wikimedia Commons photos) bring the Spanish words of the catalog (`catalog_es.json`) to 176.2 KB raw, over the 176 KB budget, which is now 180 KB (`tests/test_catalog.py`); the compressed budget does not change. The layer's own file, `outdoor_trails.geojson` (360 KB, lines simplified to about three meters), loads only when the layer is switched on. A photo loads from Wikimedia's servers only when its pop-up opens.

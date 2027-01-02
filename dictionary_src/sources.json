@@ -8019,5 +8019,190 @@
   "lineage": {
    "en": "The USGS's own model: simulated tsunamis, and the shortest walk along paved streets to the edge of the flooded zone at a slow pace of 1.2 m/s."
   }
+ },
+ "hikepr": {
+  "id": "hikepr",
+  "kind": "data",
+  "name": "hikepr.com: waterfalls, swimming holes and trails of Puerto Rico (a private website's list)",
+  "publisher": "hikepr.com. The site names no person or organization that runs it.",
+  "url": "https://hikepr.com/",
+  "more_links": [],
+  "licence": "No license, terms of use or copyright notice stated. The site says its spot details come from local hiking groups and public maps, which it does not name.",
+  "licence_class": "unstated",
+  "licence_url": "https://hikepr.com/",
+  "credit": "Spots: hikepr.com, read December 31, 2026",
+  "access": "One file, spots.js, with one record per spot (101 on 2026-12-31). No key. The site's drive times are not read. Its robots file allows every reader.",
+  "cadence": "Not stated. Read once, on December 31, 2026; no rebuild is scheduled until FPR decides on the use of the source.",
+  "used_for": "The Outdoor spots map layer (outdoor_spots.geojson): the waterfalls, river pools (charcos), caves, petroglyph sites and trails the site lists.",
+  "terms_note": "Draft layer: FPR's legal counsel has not reviewed the use of this list. A pin is a private website's report, not a statement that a place is open, legal to enter or safe.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-unclear"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: the site says its spot details come from local hiking groups and public maps, and names neither. The observatory copies the list as the site publishes it and adds what its own layers say about each point."
+  },
+  "short": {
+   "en": "hikepr.com's list of outdoor spots",
+   "es": "lista de lugares al aire libre de hikepr.com"
+  }
+ },
+ "usgs_gnis": {
+  "id": "usgs_gnis",
+  "kind": "data",
+  "name": "USGS — Geographic Names Information System (GNIS), Domestic Names, Puerto Rico",
+  "publisher": "U.S. Geological Survey, for the U.S. Board on Geographic Names",
+  "url": "https://www.usgs.gov/us-board-on-geographic-names/download-gnis-data",
+  "more_links": [
+   {
+    "label": "The Puerto Rico file (for developers)",
+    "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_PR_Text.zip"
+   }
+  ],
+  "licence": "Public domain: USGS's page on copyrights and credits says the data and information it authors or produces are in the U.S. public domain",
+  "licence_class": "open",
+  "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "credit": "Place names: U.S. Geological Survey, Geographic Names Information System, read December 2026.",
+  "access": "One zip file of delimited text, no key: 5,818 named features of Puerto Rico on 2026-12-31, each with a class and one point.",
+  "cadence": "USGS updates the files several times a year. Read once, on December 31, 2026.",
+  "used_for": "A cross-check of the Outdoor spots layer: the official name and class of the nearest such feature within 500 meters of a spot.",
+  "terms_note": "GNIS places a feature by one point, often taken from an older map, so a match says a named feature is near, not that it is the same place.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
+ },
+ "usfs_trails": {
+  "id": "usfs_trails",
+  "kind": "data",
+  "name": "USDA Forest Service — National Forest System Trails (El Yunque National Forest)",
+  "publisher": "USDA Forest Service, Enterprise Data Warehouse",
+  "url": "https://data.fs.usda.gov/geodata/edw/datasets.php",
+  "more_links": [
+   {
+    "label": "The map service (for developers)",
+    "url": "https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_TrailNFSPublish_01/MapServer/0"
+   },
+   {
+    "label": "El Yunque National Forest: trails, alerts and closures",
+    "url": "https://www.fs.usda.gov/r08/elyunque"
+   }
+  ],
+  "licence": "A work of the U.S. government. The Forest Service's metadata for the layer states access constraints of 'None' and a disclaimer of warranty; it names no license.",
+  "licence_class": "open",
+  "licence_url": "https://data.fs.usda.gov/geodata/edw/edw_resources/meta/S_USA.TrailNFS_Publish.xml",
+  "credit": "Trails: USDA Forest Service, National Forest System Trails, read December 2026.",
+  "access": "An ArcGIS map service, no key. outdoor_trails.py asks for the trail lines inside Puerto Rico's box: 15 trails of El Yunque National Forest on 2026-12-31, each with a number, a name, a length in miles, a trail class, a surface and a typical grade.",
+  "cadence": "Irregular, by the Forest Service's metadata (published May 14, 2025). Read once, on December 31, 2026.",
+  "used_for": "The Hiking trails map layer (outdoor_trails.geojson): the trails the agency manages in El Yunque, and the nearest trail named in the pop-up of an outdoor spot.",
+  "terms_note": "The layer says where a trail is and how it is built, not whether it is open today: the forest closes trails after storms and landslides. Every trail of El Yunque is marked 'not accessible' in the accessibility field.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "authoritative"
+ },
+ "commons_photos": {
+  "id": "commons_photos",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [
+   {
+    "label": "Reusing content outside Wikimedia",
+    "url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia"
+   }
+  ],
+  "licence": "Each photo has its own license. This record covers the photos under CC BY 4.0 or CC BY-SA 4.0, under CC0, or in the public domain; the photos under older versions have a source of their own for each license.",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under the license named with each one.",
+  "access": "Wikimedia Commons' public API, no key. The files were searched by place name and by coordinates on 2026-12-31. A person looked at every candidate; 22 photos were kept (outdoor_src/photos.json), 16 of them under these licenses. The pop-up loads Wikimedia's own 500 pixel copy: the Observatory keeps no copy of a picture.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 19 outdoor spots and 3 Forest Service trails, counting the photos of every license.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it: never because it was taken close by. Photos that show people who can be recognized were left out. A photo shows a place on another day, not how it is today.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, each with its own author and license. The photographer named with each photo is the authority for it; the Observatory links each photo's page and keeps no copy."
+  }
+ },
+ "commons_photos_by2": {
+  "id": "commons_photos_by2",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY 2.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution 2.0 Generic (CC BY 2.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY 2.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 3 photos under this license were kept: El Yunque waterfalls: La Mina, Juan Diego, La Coca; Camuy River Cave Park; Toro Negro: Doña Juana Falls + Charco de los Suspiros.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 3 outdoor spots: El Yunque waterfalls: La Mina, Juan Diego, La Coca; Camuy River Cave Park; Toro Negro: Doña Juana Falls + Charco de los Suspiros.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
+  }
+ },
+ "commons_photos_by3": {
+  "id": "commons_photos_by3",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY 3.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution 3.0 Unported (CC BY 3.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY 3.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 2 photos under this license were kept: Cueva Ventana (Window Cave); El Mangó Waterfall.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 2 outdoor spots: Cueva Ventana (Window Cave); El Mangó Waterfall.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
+  }
+ },
+ "commons_photos_bysa3": {
+  "id": "commons_photos_bysa3",
+  "kind": "data",
+  "name": "Wikimedia Commons — photographs of outdoor places in Puerto Rico under CC BY-SA 3.0",
+  "publisher": "The photographers named with each photo; the files are kept by the Wikimedia Foundation",
+  "url": "https://commons.wikimedia.org/wiki/Category:Nature_of_Puerto_Rico",
+  "more_links": [],
+  "licence": "Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0)",
+  "licence_class": "open-with-conditions",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+  "credit": "Photos: the photographers named with each one, through Wikimedia Commons, under CC BY-SA 3.0.",
+  "access": "As the source commons_photos: Wikimedia Commons' public API, no key, searched on 2026-12-31; a person looked at every candidate (outdoor_src/photos.json). 1 photo under this license was kept: Playa Colorá.",
+  "cadence": "Read once, on December 31, 2026.",
+  "used_for": "The photo in the pop-up of 1 outdoor spot: Playa Colorá.",
+  "terms_note": "A photo is shown only when its own description, title or category names the place and a reviewer looked at it. This version of the license asks for the title of the work with the credit, so the pop-up gives it.",
+  "verified": {
+   "date": "2026-12-31",
+   "status": "link-works-licence-stated"
+  },
+  "authority": "secondary",
+  "lineage": {
+   "en": "A compilation: Wikimedia Commons keeps files that many photographers uploaded, some copied from Flickr or Panoramio under the license their author chose there. The photographer named with each photo is the authority for it."
+  }
  }
 }
