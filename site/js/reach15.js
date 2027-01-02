@@ -56,8 +56,9 @@
     const ms = A.ms[s.edge] || P.WALK_MS, walk = s.dist / P.WALK_MS, a = s.along / s.total * s.len;
     return [[s.u, walk + a / ms], [s.v, walk + (s.len - a) / ms]];
   }
+  // a trip starts, and a stop is reached, on a street: never on an expressway, where nobody can walk (a point beside one would reach nothing on foot)
   function snap(R, lng, lat) {
-    const s = R.snap(lng, lat, P.SNAP_M); if (!s) return null;
+    const s = R.snap(lng, lat, P.SNAP_M, (c) => !NO_MOTORWAY(c)); if (!s) return null;
     return { ...s, u: R.eu[s.edge], v: R.ev[s.edge], len: R.len[s.edge] * 2 };
   }
 

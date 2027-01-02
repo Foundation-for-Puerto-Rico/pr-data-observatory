@@ -10,7 +10,7 @@ import check_refresh as C  # noqa: E402
 def files(routes=100, trips=1000, ops=40, stops=500, places=50, munis=78, place_fields=("name", "type")):
     d = {
         "transit_routes.geojson": {"features": [{}] * routes},
-        "trips.json": {"trips": [0] * trips}, "trips_sa.json": {"trips": [0] * trips}, "trips_su.json": {"trips": [0] * trips},
+        "trips.json": {"trips": [0] * trips}, "reach15.json": {"connections": [0] * trips}, "trips_sa.json": {"trips": [0] * trips}, "trips_su.json": {"trips": [0] * trips},
         "operators.json": {"operators": [{}] * ops}, "transport.json": [{}] * stops, "population_blocks.json": [[0, 0, 1, 0]] * 300,
         "place_access.json": {"ts_m": [0] * places}, "transit_supply.json": {"days": [{}] * 3},
         "places.json": [{f: 1 for f in place_fields}] * places, "municipalities.json": {str(i): {} for i in range(munis)},

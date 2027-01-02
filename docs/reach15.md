@@ -8,9 +8,9 @@ A Knowledge Area page: from one point of the San Juan metro area, the street are
 |---|---|
 | `reach15.py` | Writes `site/data/reach15.json`: the timetable window, the metro outline and the state of each metro municipio's bus system. `--check` compares the published file with a rebuild (the date aside). |
 | `site/js/reach15.js` | The engine, shared with the tests: one Dijkstra per mode over `roads.bin`, and a connection scan over the window for public transit. |
-| `site/js/reach15_page.js` | The page: the Leaflet map, the canvas that grows each area, the bar chart and the rush-hour slider. Keeps the point and the factor in the address (`#p=<lat>,<lng>&r=<factor>`). |
+| `site/js/reach15_page.js` | The page (and `transitText`, which writes the sentences about the timetables from `reach15.json`, so they change with it): the Leaflet map, the canvas that grows each area, the bar chart and the rush-hour slider. Keeps the point and the factor in the address (`#p=<lat>,<lng>&r=<factor>`). |
 | `docs/analysis/reach15-2026-12/make_page.py` | Writes `site/reach-15.html` and its Spanish (`i18n_src/es/reach15.json`). Run `python i18n.py` after it. |
-| `tests/test_reach15.py`, `tests/reach15.test.js` | The window and the metro area; the order of the six modes from five metro points. |
+| `tests/test_reach15.py`, `tests/reach15.test.js` | See "What the tests check". |
 
 ## The timetable follows the nightly refresh
 
@@ -46,6 +46,22 @@ The list is `reach15.METRO`. Trips can end outside the area: the timetable keeps
 | Car, rush hour | Free-flow speed × 0.55 (slider, 0.3 to 1) | Vienna's TomTom ratio, 16.5 ÷ 29.2 km/h (estimate) |
 
 No Puerto Rico source was found for the three Vienna values. The page says so in a caution note above the map, marks the three modes with an asterisk and a striped bar, and repeats "estimate from Vienna" under each one. To replace a value, change `SPEED` in `site/js/reach15.js`, the note in `make_page.py`, and the test that pins the values (`tests/reach15.test.js`).
+
+## Where a trip starts
+
+A starting point and a stop are taken to the nearest street that is not an expressway, up to 300 m away (`snap` in `site/js/reach15.js`). Before, a point beside an expressway was placed on it, where nobody can walk: about 4% of the starting points in the metro area reached almost nothing on foot, by bicycle or by public transit. Stops with no street within 300 m are left out, and the page says how many.
+
+The trip starts at 5:00 p.m. exactly. The public transit area depends on that minute: from Río Piedras, with the timetables of December 28, 2026, it goes from 2.2 to 3.3 km² for a start between 5:00 and 5:28, and is 3.0 km² at 5:00.
+
+## What the tests check
+
+- **Known answers.** A made-up straight street and one or two made-up buses, where the area can be worked out by hand: speeds, units, one-way streets, a bus that already left, a change on foot, a stop away from the street. The result must be within 3%.
+- **The data.** The stops lie on the streets, the buses move at the speed of a bus, no trip is counted twice, the footpaths follow the written rule and the outline is in its place. `check_refresh.py` stops the nightly refresh when the hops fall by more than a quarter.
+- **The page.** Its text has no figure that changes with the timetables, and its speeds and distances are those of the engine.
+
+The order of the six modes alone does not catch a wrong calculation: boarding buses that already left triples the transit area and keeps the order.
+
+What they do not catch: a feed with a wrong end date, and the age of the street network. `roads.bin` was published on October 2, 2026; the date of the OpenStreetMap extract it came from was not recorded.
 
 ## Performance
 
