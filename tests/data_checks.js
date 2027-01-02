@@ -155,7 +155,10 @@ const ABOUT = 'Written by node tests/data_checks.js (decision 122; docs/data-man
 
 function build(root = ROOT) {
   const { E, year } = load(root);
-  const found = flags(E, year);
+  // a year is in range up to the year of the last full build or the current year in Puerto Rico, whichever is later: a snapshot that a nightly job
+  // rebuilds (transit exposure, the climb on the walk to a stop) takes the year of the day it runs, so on 1 January it is newer than the last full build
+  // (found 2027-01-01). The build year itself still dates the other snapshots (datasets.apply), so it is not moved.
+  const found = flags(E, Math.max(year, +today().slice(0, 4)));
   const exc = readJson(EXCEPTIONS).exceptions, es = spanishLabels(root);
   const FX = require(path.join(__dirname, 'facts.js')), checked = FX.check(E, root);   // step 2: facts from the source
   const SC = require(path.join(__dirname, 'spot_check.js'));   // step 3: the monthly spot check
